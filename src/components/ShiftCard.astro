@@ -446,7 +446,7 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
           </div>
         </div>
 
-        {/* 3. Sources — Direct Primary Source Links */}
+        {/* 3. Sources — Primary Source Pills + Alphabetized APA 7th Reference List */}
         <section class="mt-7 border-t border-[#E6E6E6] pt-5 dark:border-[#202020]">
           <h2 class="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-[#787878]">
             {t.sourcesLabel}
@@ -468,6 +468,26 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
               ))
             }
           </div>
+
+          <ul class="mt-4 space-y-2 text-[12.5px] leading-[1.6] text-[#5C5C5C] dark:text-[#8E8E8E]">
+            {
+              [...signal.sources]
+                .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+                .map((src) => (
+                  <li class="pl-5 -indent-5">
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="transition-colors hover:text-[#141414] dark:hover:text-[#EAEAEA]"
+                    >
+                      {src.name}
+                      <span class="ml-1 font-mono text-[10.5px] opacity-65" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))
+            }
+          </ul>
         </section>
       </div>
     </article>
