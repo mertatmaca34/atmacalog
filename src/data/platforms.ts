@@ -48,40 +48,80 @@ export function getPlatformMeta(name: string): PlatformMeta {
   if (n.includes('substack')) {
     return { label: name, url: 'https://substack.com/browse/technology', iconSvg: ICONS.substack };
   }
-  if (n.includes('deepmind')) {
-    return { label: name, url: 'https://deepmind.google/discover/blog/', iconSvg: ICONS.ai };
+  if (n.includes('deepmind') || n.includes('google blog') || n.includes('google ai')) {
+    return { label: name, url: 'https://blog.google/technology/ai/', iconSvg: ICONS.ai };
   }
-  if (n.includes('openai') || n.includes('anthropic')) {
+  if (n.includes('openai')) {
+    return { label: name, url: 'https://openai.com/news/', iconSvg: ICONS.ai };
+  }
+  if (n.includes('anthropic')) {
     return { label: name, url: 'https://www.anthropic.com/research', iconSvg: ICONS.ai };
   }
-  if (n.includes('artificial analysis') || n.includes('dora')) {
-    const url = n.includes('dora') ? 'https://dora.dev/' : 'https://artificialanalysis.ai/';
+  if (n.includes('artificial analysis') || n.includes('dora') || n.includes('metr') || n.includes('figma')) {
+    const url = n.includes('dora')
+      ? 'https://dora.dev/'
+      : n.includes('metr')
+        ? 'https://metr.org/'
+        : n.includes('figma')
+          ? 'https://www.figma.com/'
+          : 'https://artificialanalysis.ai/';
     return { label: name, url, iconSvg: ICONS.chart };
   }
-  if (n.includes('nejm') || n.includes('jama') || n.includes('pubmed') || n.includes('nature medicine')) {
+  if (
+    n.includes('nejm') ||
+    n.includes('jama') ||
+    n.includes('pubmed') ||
+    n.includes('nature medicine') ||
+    n.includes('apa') ||
+    n.includes('fda')
+  ) {
     const url = n.includes('nejm')
       ? 'https://ai.nejm.org/'
       : n.includes('jama')
         ? 'https://jamanetwork.com/'
         : n.includes('pubmed')
           ? 'https://pubmed.ncbi.nlm.nih.gov/'
-          : 'https://www.nature.com/nm/';
+          : n.includes('apa')
+            ? 'https://www.apa.org/'
+            : n.includes('fda')
+              ? 'https://www.fda.gov/'
+              : 'https://www.nature.com/nm/';
     return { label: name, url, iconSvg: ICONS.medical };
   }
-  if (n.includes('eur-lex') || n.includes('thomson') || n.includes('lawyer')) {
+  if (
+    n.includes('eur-lex') ||
+    n.includes('thomson') ||
+    n.includes('lawyer') ||
+    n.includes('echr') ||
+    n.includes('aihm') ||
+    n.includes('cedh') ||
+    n.includes('european commission') ||
+    n.includes('illinois') ||
+    n.includes('utah')
+  ) {
     const url = n.includes('eur-lex')
       ? 'https://eur-lex.europa.eu/'
-      : n.includes('lawyer')
-        ? 'https://www.artificiallawyer.com/'
-        : 'https://www.thomsonreuters.com/en/insights.html';
+      : n.includes('echr') || n.includes('aihm') || n.includes('cedh')
+        ? 'https://hudoc.echr.coe.int/'
+        : n.includes('european commission')
+          ? 'https://digital-strategy.ec.europa.eu/'
+          : n.includes('illinois')
+            ? 'https://www.ilga.gov/'
+            : n.includes('utah')
+              ? 'https://le.utah.gov/'
+              : n.includes('lawyer')
+                ? 'https://www.artificiallawyer.com/'
+                : 'https://www.thomsonreuters.com/en/insights.html';
     return { label: name, url, iconSvg: ICONS.legal };
   }
-  if (n.includes('arxiv') || n.includes('stanford') || n.includes('nature')) {
+  if (n.includes('arxiv') || n.includes('stanford') || n.includes('nature') || n.includes('harvard')) {
     const url = n.includes('arxiv')
       ? 'https://arxiv.org/list/cs.AI/recent'
       : n.includes('stanford')
         ? 'https://hai.stanford.edu/'
-        : 'https://www.nature.com/nature/articles?type=careers';
+        : n.includes('harvard')
+          ? 'https://www.harvard.edu/'
+          : 'https://www.nature.com/nature/articles?type=careers';
     return { label: name, url, iconSvg: ICONS.paper };
   }
 

@@ -1,0 +1,126 @@
+{
+  "id": "SIG-2026-007",
+  "translationKey": "november-2026-frontier-pricing-routing",
+  "lang": "fr",
+  "slug": "modeles-frontier-novembre-2026-routage-deux-niveaux",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-27",
+  "readTimeMinutes": 5,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "vague frontier novembre 2026 et tarification à deux étages",
+  "title": "Vague frontier de novembre 2026 : Fable 5.2, GPT-6.2 et Gemini 4 condamnent la fidélité à un modèle unique",
+  "subtitle": "En trois semaines, Anthropic, OpenAI et Google ont tous aligné des gammes 1M tokens opposant un niveau planificateur à 8$/40$ à un niveau exécutant à 1,50$–2$ — tandis que l’étude METR rappelle les pièges du ressenti.",
+  "sourcePlatforms": [
+    "OpenAI",
+    "Google Blog",
+    "Anthropic",
+    "METR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "verdict": {
+    "score": "Architecture hybride",
+    "label": "Routage Planificateur / Exécutant",
+    "summary": "Avec 1M+ de contexte devenu la norme chez les trois laboratoires, envoyer tout le trafic vers les modèles à 8$/40$ détruit les marges. Confier la planification au niveau supérieur et l’exécution courante aux modèles à 1,50$–2$ divise nettement la facture.",
+    "comparisons": [
+      {
+        "metric": "Niveau Planificateur (1M entrée / sortie)",
+        "candidate": "Claude Fable 5.2 · GPT-6.2 Astra (8 $ / 40 $)",
+        "baseline": "Gemini 4 Carbon (2 $/10 $ -> 4 $/20 $ le 1er déc.)"
+      },
+      {
+        "metric": "Niveau Exécutant quotidien",
+        "candidate": "Gemini 4 Hydrogen (1,50 $ / 7,50 $) · GPT-6.2 Sol (2 $ / 10 $)",
+        "baseline": "Coût par token 4x à 5x inférieur aux modèles de tête"
+      },
+      {
+        "metric": "Micro-niveau à fort volume",
+        "candidate": "GPT-6 Luna · Claude Haiku 5.5 (0,10 $ / 0,50 $)",
+        "baseline": "Écart de coût 80x pour le tri et le routage"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Trois laboratoires publient en novembre 2026 des familles 1M+ strictement étagées",
+      "detail": "Claude Fable 5.2 (9 nov.), Gemini 4 Hydrogen (12 nov.), GPT-6.2 Astra/Sol (17 nov.) et Gemini 4 Carbon/Neon convergent sur la même grille."
+    },
+    "commoditized": {
+      "headline": "L’architecture mono-fournisseur et le choix de modèle au classement public",
+      "detail": "Quand le contexte de 1M tokens et le cache de prompt se banalisent, brancher toute une application sur un seul modèle phare gonfle la facture sans gain net."
+    },
+    "newValue": {
+      "headline": "Le routage fin par sous-tâche et les bancs de mesure chronométrés internes",
+      "detail": "Les équipes qui arbitrent entre planificateurs à 8$/40$, exécutants à 1,50$–2$ et classifieurs à 0,10$ sur des tâches réelles protègent à la fois vitesse et marge."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "En novembre 2026, Anthropic a lancé Claude Fable 5.2 (8$/40$, contexte 1M, 9 nov.), Google a déployé Gemini 4 Hydrogen (1,50$/7,50$, 12 nov.), Carbon (2$/10$ en lancement puis 4$/20$ au 1er décembre) et Neon, et OpenAI a publié GPT-6.2 Astra (8$/40$) avec Sol (2$/10$, 17 nov.).",
+      "Les trois acteurs convergent vers un même découpage économique : un orchestrateur coûteux pour la planification longue, relayé par des modèles exécutants 4x à 5x moins chers et des micro-modèles à 0,10$/0,50$.",
+      "L’essai contrôlé de METR sur des mainteneurs open source expérimentés (arXiv:2507.09089) a établi que les développeurs se croyaient 20 % plus rapides alors que leurs tâches prenaient 19 % plus de temps ; la mesure chronométrée prime sur l’intuition."
+    ],
+    "keyMetric": {
+      "value": "4x – 80x",
+      "label": "Écart tarifaire API en novembre 2026 entre planificateurs (8$/40$), exécutants (1,50$–2$) et micro-modèles (0,10$/0,50$)"
+    },
+    "whoFeelsItFirst": "Architectes logiciels pilotant les budgets API, start-up d’agents et équipes plateforme"
+  },
+  "deepDive": {
+    "analysis": [
+      "Les trois semaines de sorties simultanées de novembre 2026 ont clos la question du « meilleur modèle unique ». Le 9 novembre, Anthropic a ouvert Claude Fable 5.2 (fenêtre de 1 million de tokens, sortie jusqu’à 128 000 tokens) à 8 dollars en entrée et 40 dollars en sortie par million. Google a enchaîné le 12 novembre avec Gemini 4 Hydrogen (1,50 $/7,50 $) pour l’exécution d’agents au quotidien, accompagné de Gemini 4 Carbon (2 $/10 $ en tarif d’appel avant passage à 4 $/20 $ le 1er décembre) et de Gemini 4 Neon, calibré sur le coût par tâche terminée. Le 17 novembre, OpenAI a introduit sa gamme GPT-6.2 à 1,05 million de tokens scindée entre Astra (8 $/40 $, 0,40 $ en cache) et Sol (2 $/10 $, 0,10 $ en cache).",
+      "Au-delà des marques, la structure tarifaire du marché s’est figée en trois paliers nets : les modèles de raisonnement long se calent entre 4 et 8 dollars en entrée (20 à 40 en sortie), les modèles de travail quotidiens entre 1,50 et 2 dollars (7,50 à 10 en sortie), et les couches à fort volume comme GPT-6 Luna ou Claude Haiku 5.5 descendent à 0,10 $/0,50 $.",
+      "Un écart de 4 à 80 fois transforme le routage de modèles en décision d’architecture centrale. Faire passer chaque lecture de dépôt, chaque reprise de test et chaque extraction JSON dans un modèle à 8 $/40 $ ronge silencieusement la marge brute. Les équipes les plus rigoureuses dissocient la boucle en deux rôles : un planificateur chargé de la spécification et des vérifications critiques, et un exécutant quatre à cinq fois moins coûteux chargé des éditions bornées.",
+      "La grille tarifaire ne dispense pourtant jamais d’une mesure réelle. L’essai randomisé mené par METR auprès de développeurs open source aguerris (arXiv:2507.09089) a mis en lumière un biais de perception massif : les participants anticipaient 24 % de gain et estimaient encore aller 20 % plus vite à l’issue de l’épreuve, alors que les tâches assistées par IA avaient en réalité pris 19 % plus de temps. Avant de migrer vers les sorties de novembre 2026, seuls 20 à 30 tickets internes chronométrés de bout en bout — taux de cache et reprises inclus — fournissent un arbitrage fiable."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Séparer chaque boucle d’agent en deux points d’accès Planificateur et Exécutant",
+        "detail": "Réserver le palier 8 $/40 $ à la conception et à l’audit final, puis router les modifications de code bornées et l’exécution d’outils vers le palier 1,50 $–2 $."
+      },
+      {
+        "timeframe": "14 jours",
+        "title": "Suivre le coût par tâche fusionnée et le taux de succès du cache",
+        "detail": "Ne pas comparer les prix catalogue isolément : à 1M de contexte, la réutilisation du cache et le nombre de tentatives ratées dictent la facture réelle."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Chronométrer un jeu interne de 25 tâches de production",
+        "detail": "Écarter l’effet d’illusion documenté par METR en mesurant le temps réel jusqu’aux tests verts avant de basculer le trafic de production."
+      }
+    ],
+    "watchOut": "Bâtir sa rentabilité sur un tarif de lancement temporaire — comme le palier 2 $/10 $ de Gemini 4 Carbon avant son doublement au 1er décembre 2026 — peut écraser les marges dès le mois suivant."
+  },
+  "mentalModel": "Lorsque tous les laboratoires alignent 1M de contexte et trois paliers de prix, l’avantage ne vient plus du modèle le plus cher mais du routage de chaque sous-tâche vers le niveau minimal qui passe la vérification.",
+  "sources": [
+    {
+      "name": "OpenAI — Introducing GPT-6.2 Astra and Sol (17 nov. 2026)",
+      "type": "Annonce officielle",
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-and-sol/"
+    },
+    {
+      "name": "Google Blog — Introducing Gemini 4 Neon & Gemini 4 Carbon",
+      "type": "Annonce officielle",
+      "url": "https://blog.google/technology/ai/gemini-4-neon/"
+    },
+    {
+      "name": "Anthropic — Research & Claude Fable 5.2 Releases",
+      "type": "Source officielle",
+      "url": "https://www.anthropic.com/research"
+    },
+    {
+      "name": "METR — Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (arXiv:2507.09089)",
+      "type": "Essai contrôlé",
+      "url": "https://arxiv.org/abs/2507.09089"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,126 @@
+{
+  "id": "SIG-2026-007",
+  "translationKey": "november-2026-frontier-pricing-routing",
+  "lang": "en",
+  "slug": "november-2026-frontier-models-planner-worker-routing",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-27",
+  "readTimeMinutes": 5,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "november 2026 frontier wave and two-tier api pricing",
+  "title": "The November 2026 frontier wave: Fable 5.2, GPT-6.2, and Gemini 4 make single-model loyalty a margin error",
+  "subtitle": "Anthropic, OpenAI, and Google all shipped 1M-context releases within three weeks, locking in an $8/$40 planner tier against a $1.50–$2 worker tier—while METR's controlled data warns against choosing models by gut feel.",
+  "sourcePlatforms": [
+    "OpenAI",
+    "Google Blog",
+    "Anthropic",
+    "METR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "verdict": {
+    "score": "Hybrid Stack",
+    "label": "Planner / Worker Model Routing",
+    "summary": "With 1M+ token context now standard across Anthropic, OpenAI, and Google, sending every tool call to $8/$40 reasoning flagships burns budget needlessly. Route architecture and final verification to the top tier and bulk execution to $1.50–$2 workhorses.",
+    "comparisons": [
+      {
+        "metric": "Top Planner / Reasoning Tier (per 1M In / Out)",
+        "candidate": "Claude Fable 5.2 · GPT-6.2 Astra ($8 / $40)",
+        "baseline": "Gemini 4 Carbon ($2/$10 intro -> $4/$20 on Dec 1)"
+      },
+      {
+        "metric": "Daily Agentic Worker Tier",
+        "candidate": "Gemini 4 Hydrogen ($1.50 / $7.50) · GPT-6.2 Sol ($2 / $10)",
+        "baseline": "4x–5x cheaper per token than flagship planners"
+      },
+      {
+        "metric": "High-Volume Micro Tier",
+        "candidate": "GPT-6 Luna · Claude Haiku 5.5 ($0.10 / $0.50)",
+        "baseline": "80x cost spread for routing and triage"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Three frontier labs shipped tiered 1M+ context model families in November 2026",
+      "detail": "Claude Fable 5.2 (Nov 9), Gemini 4 Hydrogen (Nov 12), GPT-6.2 Astra/Sol (Nov 17), and Gemini 4 Carbon/Neon converged on identical tier structures."
+    },
+    "commoditized": {
+      "headline": "Single-vendor prompt loyalty and chasing public leaderboard headlines",
+      "detail": "When every major lab offers 1M+ tokens and deep prompt caching, wiring an entire app to one flagship endpoint destroys unit economics."
+    },
+    "newValue": {
+      "headline": "Task-level model routing and timed internal evaluation harnesses",
+      "detail": "Teams that route subtasks across $8/$40 planners, $1.50–$2 workers, and $0.10 classifiers based on measured completion time win on both speed and margin."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Within three weeks in November 2026, Anthropic launched Claude Fable 5.2 ($8/$40, 1M context, Nov 9), Google rolled out Gemini 4 Hydrogen ($1.50/$7.50, Nov 12), Carbon ($2/$10 intro rising to $4/$20 Dec 1), and Neon, and OpenAI released GPT-6.2 Astra ($8/$40) alongside Sol ($2/$10, Nov 17).",
+      "All three labs converged on a planner/worker pricing architecture: expensive long-horizon orchestrators paired with 4x–5x cheaper daily execution models and $0.10/$0.50 micro classifiers.",
+      "METR's randomized study of experienced open-source maintainers (arXiv:2507.09089) proved developers believed AI made them 20% faster while tasks actually took 19% longer—making internal timing tests mandatory before switching models."
+    ],
+    "keyMetric": {
+      "value": "4x – 80x",
+      "label": "November 2026 API price spread between flagship planners ($8/$40), worker models ($1.50–$2), and micro tiers ($0.10/$0.50)"
+    },
+    "whoFeelsItFirst": "Software architects controlling LLM spend, agentic product startups, and platform engineering teams"
+  },
+  "deepDive": {
+    "analysis": [
+      "Three weeks of back-to-back releases in November 2026 effectively retired the question of which single frontier model deserves an organization's entire API budget. On November 9, Anthropic introduced Claude Fable 5.2 with a 1M-token context window and 128K output cap at $8 input / $40 output per million tokens. Google followed on November 12 with Gemini 4 Hydrogen ($1.50/$7.50) as a daily agentic runner, alongside Gemini 4 Carbon (introductory $2/$10 rising to $4/$20 on December 1) and cost-per-task-tuned Gemini 4 Neon. On November 17, OpenAI shipped its 1.05M-context GPT-6.2 family split cleanly between Astra ($8/$40, $0.40 cached) and Sol ($2/$10, $0.10 cached).",
+      "Strip away the brand names and the market structure is strikingly uniform. Frontier reasoning for multi-hour orchestration has settled into a $4–$8 input / $20–$40 output band. Everyday coding and tool-execution workhorses sit at $1.50–$2.00 input / $7.50–$10.00 output. High-volume extraction and classification tiers—GPT-6 Luna and Claude Haiku 5.5—sit down at $0.10/$0.50.",
+      "That 4x-to-80x cost gradient turns model routing from an optimization afterthought into core system architecture. Pushing every repository read, lint retry, and structured JSON extraction through an $8/$40 reasoning model quietly wrecks gross margins. Engineering teams adapting fastest separate their loops into a planner (decomposing specs, reviewing edge cases, verifying security boundaries) and a worker (executing well-scoped edits and test runs on a $1.50–$2 model).",
+      "Crucially, raw token tables still fail without empirical task timing. METR's randomized controlled trial of experienced open-source developers (arXiv:2507.09089) documented a stark perception gap: maintainers predicted a 24% speedup and still estimated a 20% gain afterward even though AI-assisted tasks actually took 19% longer. Switching between November 2026 releases on social-media vibes repeats that mistake; real migration decisions require timing 20–30 internal tasks end to end, including retries and cache hit rates."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Split agent loops into distinct Planner and Worker endpoints",
+        "detail": "Reserve $8/$40 reasoning models for specification design, debugging root causes, and final audits; route bounded code edits and data parsing to $1.50–$2 models."
+      },
+      {
+        "timeframe": "14 Days",
+        "title": "Track cost-per-merged-task alongside cache hit rate",
+        "detail": "Stop benchmarking headline list prices alone; with 1M context windows, prompt caching efficiency and retry frequency dominate real monthly API bills."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Run a stopwatch evaluation on 25 historical production tickets",
+        "detail": "Counter the METR perception bias by measuring actual wall-clock time to passing tests and clean review across candidate models before shifting production traffic."
+      }
+    ],
+    "watchOut": "Locking product pricing to promotional launch tiers—such as Gemini 4 Carbon's $2/$10 introductory rate before its December 1 step-up to $4/$20—can compress margins overnight."
+  },
+  "mentalModel": "Once every frontier lab matches 1M context and tiered pricing, competitive edge shifts from picking one winning model to routing each subtask to the cheapest tier that passes verification.",
+  "sources": [
+    {
+      "name": "OpenAI — Introducing GPT-6.2 Astra and Sol (Nov 17, 2026)",
+      "type": "Official Release",
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-and-sol/"
+    },
+    {
+      "name": "Google Blog — Introducing Gemini 4 Neon & Gemini 4 Carbon",
+      "type": "Official Release",
+      "url": "https://blog.google/technology/ai/gemini-4-neon/"
+    },
+    {
+      "name": "Anthropic — Research & Claude Fable 5.2 Releases",
+      "type": "Official Source",
+      "url": "https://www.anthropic.com/research"
+    },
+    {
+      "name": "METR — Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (arXiv:2507.09089)",
+      "type": "Controlled Trial",
+      "url": "https://arxiv.org/abs/2507.09089"
+    }
+  ],
+  "initialComments": []
+}
