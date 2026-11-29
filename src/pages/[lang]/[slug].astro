@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShiftCard from '../../components/ShiftCard.astro';
+import RightRail from '../../components/RightRail.astro';
+import { UI, type Lang } from '../../i18n/ui';
+import {
+  buildLanguageSwitchMap,
+  getAllSignals,
+  getGundemSignals,
+  type SignalData,
+} from '../../lib/signals';
+
+export async function getStaticPaths() {
+  const allSignals = await getAllSignals();
+  return allSignals.map((signal) => ({
+    params: { lang: signal.lang, slug: signal.slug },
+    props: { signal, allSignals },
+  }));
+}
+
+interface Props {
+  signal: SignalData;
+  allSignals: SignalData[];
+}
+
+const { signal, allSignals } = Astro.props;
+const lang = signal.lang as Lang;
+const t = UI[lang];
+const langSignals = allSignals.filter((s) => s.lang === lang);
+const gundemSignals = getGundemSignals(langSignals);
+const langLinks = buildLanguageSwitchMap(allSignals, signal.translationKey);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${signal.title} — AtmacaLog`}
+  description={signal.subtitle}
+  langLinks={langLinks}
+  gundemSignals={gundemSignals}
+  activeSlug={signal.slug}
+  ogType="article"
+  publishedAt={signal.publishedAt}
+>
+  <div class="flex min-h-full">
+    <main class="mx-auto w-full max-w-[720px] flex-1 px-4 py-6 sm:px-8 sm:py-8">
+      <div class="mx-auto mb-5 max-w-[700px]">
+        <a
+          id="back-to-feed-link"
+          href={`/${lang}/`}
+          class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+        >
+          <span aria-hidden="true">←</span>
+          <span>{t.backToFeed}</span>
+        </a>
+      </div>
+
+      <ShiftCard signal={signal} lang={lang} variant="detail" />
+    </main>
+
+    <RightRail lang={lang} />
+  </div>
+</BaseLayout>

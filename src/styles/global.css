@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    --al-accent: #D97745;
+    --al-accent-soft: rgba(234, 140, 85, 0.12);
+    --al-accent-border: rgba(217, 119, 69, 0.32);
+  }
+
+  html.dark {
+    --al-accent: #C4B5FD;
+    --al-accent-soft: rgba(196, 181, 253, 0.10);
+    --al-accent-border: rgba(196, 181, 253, 0.28);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAFAFA;
+    color: #141414;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #111111;
+    color: #F2F2F2;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgba(234, 140, 85, 0.22);
+    color: #111111;
+  }
+
+  html.dark ::selection {
+    background-color: rgba(196, 181, 253, 0.22);
+    color: #FFFFFF;
+  }
+}
+
+/* Collapsible Left Sidebar State (visible by default >=540px; toggleable via ≡ everywhere) */
+html.sidebar-collapsed #left-gundem-sidebar {
+  display: none;
+}
+
+@media (max-width: 539px) {
+  #left-gundem-sidebar {
+    position: fixed;
+    left: 0;
+    top: 57px;
+    width: 248px;
+    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-reveal {
+  animation: panelReveal 150ms ease-out;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

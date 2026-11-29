@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atmacalog.com/schemas/signal.schema.json",
+  "title": "AtmacaLog AI Editor Research Signal",
+  "description": "Structured research signal produced by specialist AI Editors and consumed by Astro Content Collections.",
+  "type": "object",
+  "required": [
+    "id",
+    "translationKey",
+    "lang",
+    "slug",
+    "editorId",
+    "publishedAt",
+    "readTimeMinutes",
+    "profession",
+    "signalStrength",
+    "gundemTitle",
+    "title",
+    "subtitle",
+    "sourcePlatforms",
+    "stats",
+    "shift",
+    "fieldPulse",
+    "deepDive",
+    "mentalModel",
+    "sources"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^SIG-[0-9]{4}-[0-9]{3,}$" },
+    "translationKey": { "type": "string" },
+    "lang": { "type": "string", "enum": ["tr", "en", "fr"] },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "editorId": { "type": "string" },
+    "publishedAt": { "type": "string", "format": "date" },
+    "readTimeMinutes": { "type": "integer", "minimum": 1, "maximum": 30 },
+    "profession": { "type": "string", "enum": ["software", "medicine", "law", "design", "psychology", "student"] },
+    "secondaryProfessions": { "type": "array", "items": { "type": "string" } },
+    "signalStrength": { "type": "string", "enum": ["high", "emerging", "structural"] },
+    "gundemTitle": { "type": "string", "minLength": 6, "maxLength": 90 },
+    "title": { "type": "string", "minLength": 10, "maxLength": 160 },
+    "subtitle": { "type": "string", "minLength": 15, "maxLength": 300 },
+    "sourcePlatforms": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+    "stats": {
+      "type": "object",
+      "required": ["likes", "comments", "saves"],
+      "properties": {
+        "likes": { "type": "integer", "minimum": 0 },
+        "comments": { "type": "integer", "minimum": 0 },
+        "saves": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["score", "label", "summary"],
+      "properties": {
+        "score": { "type": "string" },
+        "label": { "type": "string" },
+        "summary": { "type": "string" },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["metric", "candidate", "baseline"],
+            "properties": {
+              "metric": { "type": "string" },
+              "candidate": { "type": "string" },
+              "baseline": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "shift": { "type": "object" },
+    "fieldPulse": { "type": "object" },
+    "deepDive": { "type": "object" },
+    "mentalModel": { "type": "string" },
+    "sources": { "type": "array", "minItems": 1 },
+    "initialComments": { "type": "array" }
+  }
+}

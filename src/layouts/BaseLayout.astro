@@ -1,0 +1,566 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import LeftGundem from '../components/LeftGundem.astro';
+import { SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
+import type { SignalData } from '../lib/signals';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  langLinks: Record<Lang, string>;
+  gundemSignals: SignalData[];
+  activeSlug?: string;
+  ogType?: 'website' | 'article';
+  publishedAt?: string;
+}
+
+const {
+  lang,
+  title,
+  description = UI[lang].metaDescription,
+  langLinks,
+  gundemSignals,
+  activeSlug,
+  ogType = 'website',
+  publishedAt,
+} = Astro.props;
+
+const t = UI[lang];
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog.com';
+const canonicalUrl = `${siteBase}${langLinks[lang]}`;
+---
+
+<!doctype html>
+<html lang={lang} class="dark antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {
+      SUPPORTED_LANGS.map((code) => (
+        <link rel="alternate" hreflang={code} href={`${siteBase}${langLinks[code]}`} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={`${siteBase}${langLinks.en}`} />
+
+    <meta property="og:site_name" content="AtmacaLog" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    {publishedAt && <meta property="article:published_time" content={publishedAt} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-FOUC theme & sidebar bootstrap -->
+    <script is:inline>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem('atmacalog-theme');
+          const isDark = savedTheme ? savedTheme === 'dark' : true;
+          document.documentElement.classList.toggle('dark', isDark);
+
+          const savedSidebar = localStorage.getItem('atmacalog-sidebar');
+          if (savedSidebar === 'collapsed') {
+            document.documentElement.classList.add('sidebar-collapsed');
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-[#FAFAFA] text-[#141414] dark:bg-[#111111] dark:text-[#F2F2F2]">
+    <Header lang={lang} langLinks={langLinks} />
+
+    <div class="mx-auto flex w-full max-w-[1440px] flex-1">
+      <LeftGundem lang={lang} signals={gundemSignals} activeSlug={activeSlug} />
+      <div class="min-w-0 flex-1">
+        <slot />
+      </div>
+    </div>
+
+    <footer class="border-t border-[#E6E6E6] bg-[#FAFAFA] dark:border-[#222222] dark:bg-[#111111]">
+      <div class="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-6 text-xs text-[#737373] sm:flex-row sm:items-center sm:justify-between">
+        <span>{t.footerNote}</span>
+        <span class="font-mono">{t.footerMethod}</span>
+      </div>
+    </footer>
+
+    <!-- Unified lightweight vanilla JS state: Stack Overflow Votes, Saves, Follows, Mutes, Reports, Share, Comments, Menus -->
+    <script is:inline>
+      (function () {
+        const KEYS = {
+          votes: 'atmacalog-votes-v3',
+          saves: 'atmacalog-saves-v2',
+          follows: 'atmacalog-follows-v2',
+          mutes: 'atmacalog-mutes-v3',
+          reports: 'atmacalog-reports-v3',
+          comments: 'atmacalog-comments-v2',
+          notifsRead: 'atmacalog-notifs-read-v2',
+          theme: 'atmacalog-theme',
+          sidebar: 'atmacalog-sidebar',
+          lang: 'atmacalog-lang',
+        };
+
+        const DEFAULT_FOLLOWS = ['mert-models', 'kaan-eng', 'kerem-law'];
+
+        function readJson(key, fallback) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (_) {
+            return fallback;
+          }
+        }
+
+        function writeJson(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (_) {}
+        }
+
+        function getVotes() {
+          const v = readJson(KEYS.votes, {});
+          return v && typeof v === 'object' ? v : {};
+        }
+
+        function getSaves() {
+          return new Set(readJson(KEYS.saves, []));
+        }
+
+        function getFollows() {
+          const stored = readJson(KEYS.follows, null);
+          return new Set(Array.isArray(stored) ? stored : DEFAULT_FOLLOWS);
+        }
+
+        function getMutes() {
+          return new Set(readJson(KEYS.mutes, []));
+        }
+
+        function getReports() {
+          return new Set(readJson(KEYS.reports, []));
+        }
+
+        function getCommentsMap() {
+          return readJson(KEYS.comments, {});
+        }
+
+        function syncAllState() {
+          const votes = getVotes();
+          const saves = getSaves();
+          const follows = getFollows();
+          const mutes = getMutes();
+          const reports = getReports();
+          const commentsMap = getCommentsMap();
+          const lang = document.documentElement.lang || 'tr';
+
+          // Render user-submitted comments first so their vote buttons also sync
+          const userCommentsHost = document.getElementById('user-submitted-comments');
+          if (userCommentsHost) {
+            const tKey = userCommentsHost.getAttribute('data-tkey');
+            const userList = Array.isArray(commentsMap[tKey]) ? commentsMap[tKey] : [];
+            const roleLabel = userCommentsHost.getAttribute('data-you-role') || 'Okur';
+            userCommentsHost.innerHTML = userList
+              .map(function (c, idx) {
+                const safeText = String(c.text)
+                  .replace(/&/g, '&amp;')
+                  .replace(/</g, '&lt;')
+                  .replace(/>/g, '&gt;');
+                const cid = c.id || ('u' + idx);
+                const vKey = 'c:' + tKey + ':' + cid;
+                return (
+                  '<div class="flex items-start gap-3 border-b border-[#E6E6E6] py-4 dark:border-[#202020]">' +
+                  '<div class="flex w-7 shrink-0 flex-col items-center pt-0.5">' +
+                  '<button type="button" data-vote-btn="up" data-vote-key="' + vKey + '" data-active="false" class="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded text-[#8A8A8A] transition-colors hover:bg-[#EFEFEF] hover:text-[#141414] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666] dark:hover:bg-[#1E1E1E] dark:hover:text-[#E5E5E5]"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 5 21 17 3 17"/></svg></button>' +
+                  '<span data-vote-score="' + vKey + '" data-vote-base="1" class="font-mono text-[11px] font-medium tabular-nums text-[#525252] dark:text-[#969696]">1</span>' +
+                  '<button type="button" data-vote-btn="down" data-vote-key="' + vKey + '" data-active="false" class="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded text-[#8A8A8A] transition-colors hover:bg-[#EFEFEF] hover:text-[#141414] data-[active=true]:text-[#141414] dark:text-[#666666] dark:hover:bg-[#1E1E1E] dark:hover:text-[#E5E5E5] dark:data-[active=true]:text-[#E5E5E5]"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 19 21 7 3 7"/></svg></button>' +
+                  '</div>' +
+                  '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center justify-between gap-2 text-xs">' +
+                  '<div class="flex items-center gap-2">' +
+                  '<span class="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--al-accent-soft)] font-mono text-[10px] font-semibold text-[var(--al-accent)]">MA</span>' +
+                  '<span class="font-medium text-[#141414] dark:text-[#F2F2F2]">Mert Atmaca</span>' +
+                  '<span class="text-[#737373]">· ' + roleLabel + '</span>' +
+                  '</div>' +
+                  '<span class="text-[#737373]">' + (c.time || (lang === 'tr' ? 'şimdi' : lang === 'fr' ? 'à l’instant' : 'just now')) + '</span>' +
+                  '</div>' +
+                  '<p class="mt-1.5 text-[14px] leading-relaxed text-[#333333] dark:text-[#D4D4D4]">' + safeText + '</p>' +
+                  '</div>' +
+                  '</div>'
+                );
+              })
+              .join('');
+          }
+
+          // Update Stack Overflow Vote buttons & scores (posts + comments)
+          document.querySelectorAll('[data-vote-btn]').forEach(function (btn) {
+            const key = btn.getAttribute('data-vote-key');
+            const dir = btn.getAttribute('data-vote-btn');
+            const val = Number(votes[key] || 0);
+            const active = (dir === 'up' && val === 1) || (dir === 'down' && val === -1);
+            btn.dataset.active = active ? 'true' : 'false';
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-vote-score]').forEach(function (el) {
+            const key = el.getAttribute('data-vote-score');
+            const base = parseInt(el.getAttribute('data-vote-base') || '0', 10);
+            const delta = Number(votes[key] || 0);
+            el.textContent = String(base + delta);
+          });
+
+          // Update Comment counts
+          document.querySelectorAll('[data-comment-count-key]').forEach(function (el) {
+            const tKey = el.getAttribute('data-comment-count-key');
+            const base = parseInt(el.getAttribute('data-base-comments') || '0', 10);
+            const extra = Array.isArray(commentsMap[tKey]) ? commentsMap[tKey].length : 0;
+            el.textContent = String(base + extra);
+          });
+
+          // Update Save buttons
+          document.querySelectorAll('[data-save-btn]').forEach(function (btn) {
+            const tKey = btn.getAttribute('data-save-btn');
+            const active = saves.has(tKey);
+            btn.dataset.active = active ? 'true' : 'false';
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          // Update Follow AI Editor buttons (both text pills and hover quick-follow +/✓ badges)
+          document.querySelectorAll('[data-follow-editor]').forEach(function (btn) {
+            const edId = btn.getAttribute('data-follow-editor');
+            const active = follows.has(edId);
+            btn.dataset.active = active ? 'true' : 'false';
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            const labelFollow = btn.getAttribute('data-label-follow') || 'Takip Et';
+            const labelFollowing = btn.getAttribute('data-label-following') || 'Takipte';
+            if (btn.getAttribute('data-quick-follow') === 'true') {
+              btn.title = active ? labelFollowing : labelFollow;
+              btn.setAttribute('aria-label', active ? labelFollowing : labelFollow);
+              const plus = btn.querySelector('[data-qf-plus]');
+              const chk = btn.querySelector('[data-qf-check]');
+              if (plus) plus.classList.toggle('hidden', active);
+              if (chk) chk.classList.toggle('hidden', !active);
+            } else {
+              btn.textContent = active ? labelFollowing : labelFollow;
+            }
+          });
+
+          // Update Mute & Report editor menu items
+          document.querySelectorAll('[data-mute-editor]').forEach(function (btn) {
+            const edId = btn.getAttribute('data-mute-editor');
+            const active = mutes.has(edId);
+            btn.dataset.active = active ? 'true' : 'false';
+            btn.textContent = active
+              ? (btn.getAttribute('data-label-muted') || 'Sessizde')
+              : (btn.getAttribute('data-label-mute') || 'Sessize al');
+          });
+          document.querySelectorAll('[data-report-editor]').forEach(function (btn) {
+            const edId = btn.getAttribute('data-report-editor');
+            const active = reports.has(edId);
+            btn.dataset.active = active ? 'true' : 'false';
+            btn.textContent = active
+              ? (btn.getAttribute('data-label-reported') || 'Bildirildi')
+              : (btn.getAttribute('data-label-report') || 'Bildir');
+          });
+
+          // Update Left Gündem live interaction counts (votes + comments)
+          document.querySelectorAll('[data-gundem-count]').forEach(function (el) {
+            const tKey = el.getAttribute('data-gundem-count');
+            const base = parseInt(el.getAttribute('data-gundem-base') || '0', 10);
+            const voteDelta = Number(votes[tKey] || 0);
+            const extraComments = Array.isArray(commentsMap[tKey]) ? commentsMap[tKey].length : 0;
+            el.textContent = String(base + voteDelta + extraComments);
+          });
+
+          // Update Saved & Following badges in sidebar & profile dropdown
+          document.querySelectorAll('[data-saved-total]').forEach(function (el) {
+            el.textContent = String(saves.size);
+          });
+          document.querySelectorAll('[data-followed-total]').forEach(function (el) {
+            el.textContent = String(follows.size);
+          });
+
+          // Update notifications unread badge
+          const notifsRead = readJson(KEYS.notifsRead, false);
+          document.querySelectorAll('[data-notif-badge]').forEach(function (el) {
+            el.hidden = !!notifsRead;
+          });
+
+          window.dispatchEvent(new CustomEvent('atmacalog:state-sync', {
+            detail: { votes, saves, follows }
+          }));
+        }
+
+        // Sidebar collapse toggle
+        const sidebarToggle = document.getElementById('sidebar-toggle-btn');
+        if (sidebarToggle) {
+          sidebarToggle.addEventListener('click', function () {
+            const collapsed = document.documentElement.classList.toggle('sidebar-collapsed');
+            try {
+              localStorage.setItem(KEYS.sidebar, collapsed ? 'collapsed' : 'open');
+            } catch (_) {}
+          });
+        }
+
+        // Dropdown helpers (Notifications, Profile & Editor Actions)
+        const notifBtn = document.getElementById('notif-toggle-btn');
+        const notifMenu = document.getElementById('notif-dropdown');
+        const profileBtn = document.getElementById('profile-toggle-btn');
+        const profileMenu = document.getElementById('profile-dropdown');
+
+        function closeEditorMenus() {
+          document.querySelectorAll('[data-editor-menu-popover]').forEach(function (m) {
+            m.hidden = true;
+          });
+          document.querySelectorAll('[data-editor-menu-toggle]').forEach(function (b) {
+            b.setAttribute('aria-expanded', 'false');
+          });
+        }
+
+        function closeMenus() {
+          if (notifMenu) notifMenu.hidden = true;
+          if (profileMenu) profileMenu.hidden = true;
+          closeEditorMenus();
+        }
+
+        if (notifBtn && notifMenu) {
+          notifBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const willOpen = notifMenu.hidden;
+            closeMenus();
+            notifMenu.hidden = !willOpen;
+          });
+        }
+
+        if (profileBtn && profileMenu) {
+          profileBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const willOpen = profileMenu.hidden;
+            closeMenus();
+            profileMenu.hidden = !willOpen;
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          if (notifMenu && !notifMenu.hidden && !notifMenu.contains(e.target) && e.target !== notifBtn) {
+            notifMenu.hidden = true;
+          }
+          if (profileMenu && !profileMenu.hidden && !profileMenu.contains(e.target) && e.target !== profileBtn) {
+            profileMenu.hidden = true;
+          }
+          if (!e.target.closest('[data-editor-menu-wrap]')) {
+            closeEditorMenus();
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeMenus();
+        });
+
+        // Delegated clicks: Vote, Save, Share, Editor Menu, Follow, Mute, Report, Theme, Language, DeepDive tabs
+        document.addEventListener('click', function (e) {
+          const voteBtn = e.target.closest('[data-vote-btn]');
+          if (voteBtn) {
+            const key = voteBtn.getAttribute('data-vote-key');
+            const dir = voteBtn.getAttribute('data-vote-btn') === 'up' ? 1 : -1;
+            const votes = getVotes();
+            if (Number(votes[key] || 0) === dir) delete votes[key];
+            else votes[key] = dir;
+            writeJson(KEYS.votes, votes);
+            syncAllState();
+            return;
+          }
+
+          const edToggle = e.target.closest('[data-editor-menu-toggle]');
+          if (edToggle) {
+            e.stopPropagation();
+            const wrap = edToggle.closest('[data-editor-menu-wrap]');
+            const pop = wrap && wrap.querySelector('[data-editor-menu-popover]');
+            if (pop) {
+              const willOpen = pop.hidden;
+              closeMenus();
+              pop.hidden = !willOpen;
+              edToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            }
+            return;
+          }
+
+          const shareBtn = e.target.closest('[data-share-url]');
+          if (shareBtn) {
+            const rel = shareBtn.getAttribute('data-share-url') || '';
+            const fullUrl = rel.startsWith('http') ? rel : (window.location.origin + rel);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(fullUrl).catch(function () {});
+            }
+            shareBtn.dataset.copied = 'true';
+            const fb = shareBtn.querySelector('[data-share-feedback]');
+            const copiedTxt = shareBtn.getAttribute('data-copied-label') || 'Kopyalandı';
+            const defTxt = shareBtn.getAttribute('data-default-label') || '';
+            if (fb) {
+              fb.textContent = copiedTxt;
+              fb.classList.remove('hidden');
+            }
+            setTimeout(function () {
+              shareBtn.dataset.copied = 'false';
+              if (fb) {
+                if (defTxt) fb.textContent = defTxt;
+                else fb.classList.add('hidden');
+              }
+            }, 1500);
+            return;
+          }
+
+          const saveBtn = e.target.closest('[data-save-btn]');
+          if (saveBtn) {
+            const tKey = saveBtn.getAttribute('data-save-btn');
+            const set = getSaves();
+            if (set.has(tKey)) set.delete(tKey);
+            else set.add(tKey);
+            writeJson(KEYS.saves, Array.from(set));
+            syncAllState();
+            return;
+          }
+
+          const followBtn = e.target.closest('[data-follow-editor]');
+          if (followBtn) {
+            e.stopPropagation();
+            const edId = followBtn.getAttribute('data-follow-editor');
+            const set = getFollows();
+            if (set.has(edId)) set.delete(edId);
+            else set.add(edId);
+            writeJson(KEYS.follows, Array.from(set));
+            syncAllState();
+            return;
+          }
+
+          const muteBtn = e.target.closest('[data-mute-editor]');
+          if (muteBtn) {
+            e.stopPropagation();
+            const edId = muteBtn.getAttribute('data-mute-editor');
+            const set = getMutes();
+            if (set.has(edId)) set.delete(edId);
+            else set.add(edId);
+            writeJson(KEYS.mutes, Array.from(set));
+            syncAllState();
+            return;
+          }
+
+          const reportBtn = e.target.closest('[data-report-editor]');
+          if (reportBtn) {
+            e.stopPropagation();
+            const edId = reportBtn.getAttribute('data-report-editor');
+            const set = getReports();
+            set.add(edId);
+            writeJson(KEYS.reports, Array.from(set));
+            syncAllState();
+            return;
+          }
+
+          if (e.target.closest('[data-mark-notifs-read]')) {
+            writeJson(KEYS.notifsRead, true);
+            syncAllState();
+            return;
+          }
+
+          const themeChoice = e.target.closest('[data-set-theme]');
+          if (themeChoice) {
+            const next = themeChoice.getAttribute('data-set-theme');
+            const isDark = next === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            try {
+              localStorage.setItem(KEYS.theme, isDark ? 'dark' : 'light');
+            } catch (_) {}
+            return;
+          }
+
+          const langLink = e.target.closest('[data-lang-link]');
+          if (langLink) {
+            const code = langLink.getAttribute('data-lang-link');
+            if (code) {
+              try {
+                localStorage.setItem(KEYS.lang, code);
+              } catch (_) {}
+            }
+            return;
+          }
+
+          const tabBtn = e.target.closest('[data-reading-tab]');
+          if (tabBtn) {
+            const groupId = tabBtn.getAttribute('data-toggle-group');
+            const mode = tabBtn.getAttribute('data-reading-tab');
+            if (!groupId || !mode) return;
+            const scope = document.querySelector('[data-reading-scope="' + groupId + '"]');
+            if (!scope) return;
+            scope.querySelectorAll('[data-reading-tab]').forEach(function (t) {
+              const active = t.getAttribute('data-reading-tab') === mode;
+              t.setAttribute('aria-selected', active ? 'true' : 'false');
+              t.dataset.active = active ? 'true' : 'false';
+            });
+            scope.querySelectorAll('[data-reading-panel]').forEach(function (p) {
+              const match = p.getAttribute('data-reading-panel') === mode;
+              p.hidden = !match;
+              if (match) {
+                p.classList.remove('panel-reveal');
+                void p.offsetWidth;
+                p.classList.add('panel-reveal');
+              }
+            });
+          }
+        });
+
+        // Comment form submission on detail page (Instagram-style up-arrow button + Enter)
+        const commentForm = document.getElementById('comment-composer-form');
+        if (commentForm) {
+          const inputEl = document.getElementById('comment-composer-input');
+          const submitBtn = document.getElementById('comment-submit-btn');
+
+          function syncSubmitBtn() {
+            if (!inputEl || !submitBtn) return;
+            const hasText = inputEl.value.trim().length > 0;
+            submitBtn.disabled = !hasText;
+            submitBtn.dataset.ready = hasText ? 'true' : 'false';
+          }
+
+          if (inputEl) {
+            inputEl.addEventListener('input', syncSubmitBtn);
+            syncSubmitBtn();
+          }
+
+          commentForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!inputEl) return;
+            const text = inputEl.value.trim();
+            if (!text) return;
+            const tKey = commentForm.getAttribute('data-tkey');
+            const map = getCommentsMap();
+            if (!Array.isArray(map[tKey])) map[tKey] = [];
+            map[tKey].unshift({
+              id: 'u' + Date.now(),
+              text: text,
+              time: commentForm.getAttribute('data-just-now') || 'şimdi',
+            });
+            writeJson(KEYS.comments, map);
+            inputEl.value = '';
+            syncSubmitBtn();
+            syncAllState();
+          });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', syncAllState);
+        } else {
+          syncAllState();
+        }
+      })();
+    </script>
+  </body>
+</html>

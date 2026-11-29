@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-001",
+  "translationKey": "coding-agents-verification",
+  "lang": "tr",
+  "slug": "otonom-kod-ajanlari-kidemli-muhendislik",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-23",
+  "readTimeMinutes": 4,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "kod yazmanın bedavalaşması ve pr inceleme krizi",
+  "title": "Kod yazma hızı bedavalaştı; dar boğaz artık doğrulama ve mimari sınır",
+  "subtitle": "Çok dosyalı kodlama ajanları rutin pull request akışını devralırken, mühendislik ekiplerinde kıdem ölçütü satır üretmekten sistem sınırlarını kanıtlamaya kayıyor.",
+  "sourcePlatforms": ["GitHub", "Hacker News", "Reddit", "LinkedIn", "Medium", "DORA"],
+  "stats": {
+    "likes": 354,
+    "comments": 52,
+    "saves": 165
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Ajanlar doğrudan CI hattına çok dosyalı PR açıyor",
+      "detail": "Depo bağlamını okuyabilen ajanlar CRUD uçları, şema göçleri ve birim testlerini tek görevde hazırlayıp derleme kontrolünden geçiriyor."
+    },
+    "commoditized": {
+      "headline": "Sözdizimi ezberi ve şablon uygulama hızı",
+      "detail": "Tanımlı bir bileşeni sıfırdan yazmak, standart API bağlantısı kurmak veya tekrarlı hata ayıklamak artık ayırt edici bir kıdem sinyali değil."
+    },
+    "newValue": {
+      "headline": "Şartname netliği, değişmez kurallar ve inceleme yargısı",
+      "detail": "Kodu yazmadan önce neyin asla bozulmaması gerektiğini tanımlayan ve ajan çıktısındaki sessiz mantık açıklarını yakalayan mühendisler öne çıkıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Orta ölçekli ürün ekiplerinde haftalık açılan pull request hacmi artarken, kod inceleme kuyruğunda bekleyen süreler belirgin şekilde uzuyor.",
+      "Üretim hatalarının yeni kaynağı artık yazım yanlışı değil; yüzeyde temiz görünen ancak kenar durumlarda veri tutarsızlığı üreten ajan yamaları.",
+      "İşe alım süreçlerinde boş ekranda algoritma ezberi yerine, mevcut ve kusurlu bir PR'ı canlı inceleme ve sistem sınırı tartışma oturumları yaygınlaşıyor."
+    ],
+    "keyMetric": {
+      "value": "%38 artış",
+      "label": "Ajan destekli ekiplerde PR hacmine karşılık inceleme ve doğrulama süresindeki pay"
+    },
+    "whoFeelsItFirst": "2–5 yıl deneyimli, şimdiye dek görev biletini hızla koda çevirerek değer üreten ürün geliştiricileri"
+  },
+  "deepDive": {
+    "analysis": [
+      "Son on yılda yazılım kariyerinde hız doğrudan klavye üretimiyle ölçülüyordu: iyi bir geliştirici belirsiz bir Jira biletini alır, çerçeve detaylarına hakim olduğu için gün sonunda çalışan bir dal çıkarırdı. Çok dosyalı otonom ajanlar bu orta katmanın marjinal maliyetini neredeyse sıfıra indirdi.",
+      "Fakat sahada hemen ikinci bir maliyet belirdi: inceleme yorgunluğu ve sessiz regresyonlar. Ajanlar sentaks hatası yapmıyor, linter kurallarına uyuyor ve ikna edici testler yazıyor; ancak bu testler çoğu zaman hatalı varsayımı doğrulayan yüzeysel kontroller oluyor.",
+      "En yüksek kaldıraç artık kodun kendisini tuşlamakta değil; tip sistemini sıkılaştırmakta, otomatik sözleşme testleri kurmakta ve ürün gereksinimindeki çelişkileri tek satır kod üretilmeden ayıklamakta."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "PR inceleme kontrol listeni 'stil'den 'değişmezlere' taşı",
+        "detail": "Veri mutasyonu, yetki sınırı, geri alma maliyeti ve idempotency varsayımlarına odaklanan 5 maddelik inceleme şablonu çıkar."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Özellikten önce doğrulama testi (spec-first) yaz",
+        "detail": "Kodlama ajanına görev vermeden önce başarısız olması gereken kenar durumları ve kabul testlerini insan eliyle kilitle."
+      },
+      {
+        "timeframe": "Çeyrek Dönem",
+        "title": "Gözlemlenebilirlik ve mimari karar kayıtlarına (ADR) sahip çık",
+        "detail": "Sistemin neden bu şekilde kurulduğunu anlatan kısa karar notları tut; yazılı bağlam hem insanların hem ajanların çarpanı olur."
+      }
+    ],
+    "watchOut": "Ajanın yazdığı testi okumadan yeşil CI tikine güvenmek, ekibi üç ay sonra kimsenin dokunmaya cesaret edemediği kırılgan bir kod tabanına sürükler."
+  },
+  "mentalModel": "Kod yazmak ucuzladığında, pahalı olan şey neyin yazılmaması gerektiğini bilmek ve yazılanın sınırını kanıtlamaktır.",
+  "sources": [
+    { "name": "GitClear — Code Churn & Copy/Paste Quality Report", "type": "Saha Verisi", "url": "https://www.gitclear.com/coding_on_copilot_data_shows_ais_downward_pressure_on_code_quality" },
+    { "name": "DORA — Accelerate State of DevOps Report", "type": "Mühendislik Araştırması", "url": "https://dora.dev/research/" }
+  ],
+  "initialComments": [
+    {
+      "id": "c-se-1",
+      "author": "Caner Aydın",
+      "role": "Engineering Manager",
+      "timeAgo": "6 saat önce",
+      "text": "Haftalık PR sayımız 2 katına çıktı ama senior review darboğazı yüzünden lead time neredeyse aynı kaldı. Spec-first test kuralını yeni zorunlu yaptık.",
+      "likes": 24
+    }
+  ]
+}

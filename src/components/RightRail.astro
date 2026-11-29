@@ -1,0 +1,86 @@
+---
+import { AI_EDITORS, RESEARCH_RADAR_SOURCES } from '../data/editors';
+import { getPlatformMeta } from '../data/platforms';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const radarPlatforms = RESEARCH_RADAR_SOURCES.map((src) => getPlatformMeta(src));
+---
+
+<aside class="hidden w-[290px] shrink-0 border-l border-[#E6E6E6] px-6 py-6 xl:block dark:border-[#1E1E1E]">
+  <div class="sticky top-[80px] space-y-7">
+    <!-- Clickable Specialist AI Editors -->
+    <section>
+      <h2 class="text-[12.5px] font-medium tracking-tight text-[#666666] dark:text-[#969696]">
+        {t.editorsTitle}
+      </h2>
+      <ul class="mt-3.5 space-y-3.5">
+        {
+          AI_EDITORS.map((ed) => (
+            <li class="flex items-start justify-between gap-2.5">
+              <a
+                href={`/${lang}/editor/${ed.id}/`}
+                class="group flex min-w-0 items-start gap-2.5"
+              >
+                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E0E0E0] bg-[#F2F2F2] font-mono text-[10.5px] font-medium text-[#525252] transition-colors group-hover:border-[var(--al-accent-border)] group-hover:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#181818] dark:text-[#9A9A9A]">
+                  {ed.monogram}
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="truncate text-[13px] font-medium text-[#262626] transition-colors group-hover:text-[#000000] dark:text-[#C8C8C8] dark:group-hover:text-[#F5F5F5]">
+                      {ed.name}
+                    </span>
+                    <span class="rounded border border-[#E2E2E2] px-1 py-0 font-mono text-[9.5px] uppercase text-[#808080] dark:border-[#282828] dark:text-[#666666]">
+                      AI
+                    </span>
+                  </div>
+                  <p class="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-[#7A7A7A] dark:text-[#6B6B6B]">
+                    {ed.role[lang]}
+                  </p>
+                </div>
+              </a>
+              <button
+                type="button"
+                data-follow-editor={ed.id}
+                data-label-follow={t.follow}
+                data-label-following={t.following}
+                data-active={ed.defaultFollowed ? 'true' : 'false'}
+                class="shrink-0 cursor-pointer rounded-full border border-[#DCDCDC] bg-transparent px-2.5 py-0.5 text-[11px] font-normal text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#2B2B2B] dark:text-[#8A8A8A] dark:hover:border-[#4A4A4A] dark:hover:text-[#D4D4D4]"
+              >
+                {ed.defaultFollowed ? t.following : t.follow}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Research Radar: Clickable Platform Chips with Minimal Brand Logos -->
+    <section class="border-t border-[#EBEBEB] pt-6 dark:border-[#1E1E1E]">
+      <h2 class="text-[12.5px] font-medium tracking-tight text-[#666666] dark:text-[#969696]">
+        {t.radarTitle}
+      </h2>
+      <p class="mt-1 text-[11.5px] text-[#808080] dark:text-[#636363]">{t.radarSubtitle}</p>
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        {
+          radarPlatforms.map((plat) => (
+            <a
+              href={plat.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full border border-[#E6E6E6] bg-[#F6F6F6] px-2.5 py-1 text-[11px] text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:bg-[var(--al-accent-soft)] hover:text-[#141414] dark:border-[#232323] dark:bg-[#161616] dark:text-[#888888] dark:hover:text-[#F2F2F2]"
+            >
+              <Fragment set:html={plat.iconSvg} />
+              <span>{plat.label}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</aside>

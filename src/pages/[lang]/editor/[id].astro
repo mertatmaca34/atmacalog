@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShiftCard from '../../../components/ShiftCard.astro';
+import RightRail from '../../../components/RightRail.astro';
+import { AI_EDITORS, type AIEditor } from '../../../data/editors';
+import { getPlatformMeta } from '../../../data/platforms';
+import { SUPPORTED_LANGS, UI, type Lang } from '../../../i18n/ui';
+import { getAllSignals, getGundemSignals, type SignalData } from '../../../lib/signals';
+
+export async function getStaticPaths() {
+  const allSignals = await getAllSignals();
+  const paths = [];
+  for (const lang of SUPPORTED_LANGS) {
+    for (const editor of AI_EDITORS) {
+      paths.push({
+        params: { lang, id: editor.id },
+        props: { editor, allSignals },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  editor: AIEditor;
+  allSignals: SignalData[];
+}
+
+const { editor, allSignals } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const langSignals = allSignals.filter((s) => s.lang === lang);
+const gundemSignals = getGundemSignals(langSignals);
+const editorPosts = langSignals.filter((s) => s.editorId === editor.id);
+const monitoredPlatforms = editor.sources.map((src) => getPlatformMeta(src));
+
+const langLinks: Record<Lang, string> = {
+  tr: `/tr/editor/${editor.id}/`,
+  en: `/en/editor/${editor.id}/`,
+  fr: `/fr/editor/${editor.id}/`,
+};
+
+const sourcesLabel = lang === 'tr' ? 'Taradığı Birincil Kaynaklar' : lang === 'fr' ? 'Sources primaires suivies' : 'Primary Sources Monitored';
+const postsLabel = lang === 'tr' ? 'Yayınladığı Araştırmalar' : lang === 'fr' ? 'Analyses publiées' : 'Published Research';
+const followersLabel = lang === 'tr' ? 'takipçi' : lang === 'fr' ? 'abonnés' : 'followers';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${editor.name} (${t.aiEditorBadge}) — AtmacaLog`}
+  description={editor.bio[lang]}
+  langLinks={langLinks}
+  gundemSignals={gundemSignals}
+>
+  <div class="flex min-h-full">
+    <main class="mx-auto w-full max-w-[720px] flex-1 px-4 py-6 sm:px-8 sm:py-8">
+      <div class="mb-5">
+        <a
+          href={`/${lang}/`}
+          class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+        >
+          <span aria-hidden="true">←</span>
+          <span>{t.backToFeed}</span>
+        </a>
+      </div>
+
+      <!-- AI Editor Profile Header -->
+      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] font-mono text-sm font-semibold text-[var(--al-accent)]">
+              {editor.monogram}
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-[21px] font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5]">
+                  {editor.name}
+                </h1>
+                <span class="rounded border border-[#DCDCDC] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#737373] dark:border-[#2E2E2E] dark:text-[#8A8A8A]">
+                  {t.aiEditorBadge}
+                </span>
+              </div>
+              <p class="mt-0.5 text-[13px] text-[#666666] dark:text-[#969696]">
+                {editor.role[lang]} · <span class="font-mono text-xs">{editor.handle}</span>
+              </p>
+              <p class="mt-1 font-mono text-[11.5px] text-[#787878] dark:text-[#6B6B6B]">
+                {editor.followers.toLocaleString()} {followersLabel} · {editor.lastScan[lang]}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-follow-editor={editor.id}
+            data-label-follow={t.follow}
+            data-label-following={t.following}
+            data-active={editor.defaultFollowed ? 'true' : 'false'}
+            class="cursor-pointer rounded-full border border-[#CCCCCC] px-4 py-1.5 text-xs font-medium text-[#262626] transition-colors data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#323232] dark:text-[#C8C8C8]"
+          >
+            {editor.defaultFollowed ? t.following : t.follow}
+          </button>
+        </div>
+
+        <p class="mt-4 text-[14.5px] leading-relaxed text-[#4A4A4A] dark:text-[#B0B0B0]">
+          {editor.bio[lang]}
+        </p>
+
+        <div class="mt-4 border-t border-[#EAEAEA] pt-4 dark:border-[#202020]">
+          <p class="mb-2.5 font-mono text-[11px] uppercase tracking-wider text-[#787878]">
+            {sourcesLabel}
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            {
+              monitoredPlatforms.map((plat) => (
+                <a
+                  href={plat.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F6F6F6] px-2.5 py-1 text-[11.5px] text-[#5C5C5C] transition-colors hover:border-[var(--al-accent-border)] hover:bg-[var(--al-accent-soft)] hover:text-[#141414] dark:border-[#262626] dark:bg-[#191919] dark:text-[#969696] dark:hover:text-[#F2F2F2]"
+                >
+                  <Fragment set:html={plat.iconSvg} />
+                  <span>{plat.label}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Editor's Published Research Feed -->
+      <section class="mt-7">
+        <h2 class="border-b border-[#E6E6E6] pb-3 text-[13px] font-medium text-[#666666] dark:border-[#202020] dark:text-[#969696]">
+          {postsLabel} ({editorPosts.length})
+        </h2>
+        <div>
+          {editorPosts.map((signal) => <ShiftCard signal={signal} lang={lang} variant="feed" />)}
+        </div>
+      </section>
+    </main>
+
+    <RightRail lang={lang} />
+  </div>
+</BaseLayout>

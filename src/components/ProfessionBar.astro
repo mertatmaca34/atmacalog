@@ -1,0 +1,246 @@
+---
+import { PROFESSION_ORDER, UI, type Lang, type ProfessionKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  counts: Record<ProfessionKey, number>;
+}
+
+const { lang, counts } = Astro.props;
+const t = UI[lang];
+---
+
+<div class="space-y-3">
+  <!-- Clean 2-tab Medium Feed Header (Sizin İçin | Takip Edilenler) + Sort Toggle -->
+  <div class="flex items-center justify-between gap-3 border-b border-[#E6E6E6] dark:border-[#202020]">
+    <nav id="feed-mode-tabs" class="no-scrollbar flex items-center gap-6 overflow-x-auto text-[13.5px]">
+      <button
+        type="button"
+        data-feed-tab="foryou"
+        data-active="true"
+        class="shrink-0 cursor-pointer border-b-2 border-transparent pb-3 font-normal text-[#737373] transition-colors hover:text-[#141414] data-[active=true]:border-[var(--al-accent)] data-[active=true]:font-medium data-[active=true]:text-[#141414] dark:text-[#787878] dark:hover:text-[#D4D4D4] dark:data-[active=true]:text-[#F0F0F0]"
+      >
+        {t.feedTabs.forYou}
+      </button>
+      <button
+        type="button"
+        data-feed-tab="following"
+        data-active="false"
+        class="shrink-0 cursor-pointer border-b-2 border-transparent pb-3 font-normal text-[#737373] transition-colors hover:text-[#141414] data-[active=true]:border-[var(--al-accent)] data-[active=true]:font-medium data-[active=true]:text-[#141414] dark:text-[#787878] dark:hover:text-[#D4D4D4] dark:data-[active=true]:text-[#F0F0F0]"
+      >
+        {t.feedTabs.following}
+      </button>
+      <button
+        type="button"
+        data-feed-tab="saved"
+        data-active="false"
+        hidden
+        id="feed-tab-saved-dynamic"
+        class="shrink-0 cursor-pointer border-b-2 border-transparent pb-3 font-normal text-[#737373] transition-colors hover:text-[#141414] data-[active=true]:border-[var(--al-accent)] data-[active=true]:font-medium data-[active=true]:text-[#141414] dark:text-[#787878] dark:hover:text-[#D4D4D4] dark:data-[active=true]:text-[#F0F0F0]"
+      >
+        {t.feedTabs.saved}
+      </button>
+    </nav>
+
+    <button
+      id="feed-sort-toggle"
+      type="button"
+      data-sort="newest"
+      data-label-newest={t.sortLabels.newest}
+      data-label-oldest={t.sortLabels.oldest}
+      class="mb-2.5 shrink-0 cursor-pointer rounded-full border border-[#E2E2E2] px-2.5 py-0.5 font-mono text-[11px] text-[#737373] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] dark:border-[#262626] dark:text-[#6E6E6E] dark:hover:border-[#3A3A3A] dark:hover:text-[#C8C8C8]"
+    >
+      ↓ {t.sortLabels.newest}
+    </button>
+  </div>
+
+  <!-- Calm Profession Filter Strip -->
+  <nav
+    id="profession-filter-bar"
+    aria-label={t.professionFilterAria}
+    class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1"
+  >
+    {
+      PROFESSION_ORDER.map((key) => {
+        const isAll = key === 'all';
+        const count = counts[key];
+        return (
+          <button
+            id={`profession-filter-${key}`}
+            type="button"
+            data-profession-btn={key}
+            aria-pressed={isAll ? 'true' : 'false'}
+            data-active={isAll ? 'true' : 'false'}
+            class:list={[
+              'inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] font-normal transition-colors',
+              'border-transparent bg-transparent text-[#6B6B6B] hover:bg-[#F0F0F0] hover:text-[#141414]',
+              'dark:text-[#7E7E7E] dark:hover:bg-[#1A1A1A] dark:hover:text-[#C8C8C8]',
+              'data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)]',
+            ]}
+          >
+            <span>{t.professions[key]}</span>
+            <span class="font-mono text-[11px] opacity-70 tabular-nums">{count}</span>
+          </button>
+        );
+      })
+    }
+  </nav>
+</div>
+
+<script is:inline>
+  (function () {
+    function initFeedControls() {
+      const STORAGE_PROF = 'atmacalog-profession';
+      const bar = document.getElementById('profession-filter-bar');
+      const feedList = document.getElementById('feed-posts-list');
+      if (!bar || !feedList) return;
+
+      const profButtons = Array.from(bar.querySelectorAll('[data-profession-btn]'));
+      const validProfs = new Set(profButtons.map((b) => b.getAttribute('data-profession-btn')));
+      const tabButtons = Array.from(document.querySelectorAll('[data-feed-tab]'));
+      const savedDynamicTab = document.getElementById('feed-tab-saved-dynamic');
+      const sortBtn = document.getElementById('feed-sort-toggle');
+      const searchInput = document.getElementById('global-search-input');
+      const emptyState = document.getElementById('profession-empty-state');
+      const resetBtn = document.getElementById('profession-reset-btn');
+
+      let activeTab = 'foryou';
+      let activeProf = 'all';
+      let activeSort = 'newest';
+      let query = '';
+
+      function readStoredSet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          const arr = raw ? JSON.parse(raw) : fallback;
+          return new Set(Array.isArray(arr) ? arr : fallback);
+        } catch (_) {
+          return new Set(fallback);
+        }
+      }
+
+      function applyAll(persistProf) {
+        const saves = readStoredSet('atmacalog-saves-v2', []);
+        const follows = readStoredSet('atmacalog-follows-v2', ['mert-models', 'kaan-eng', 'kerem-law']);
+        const q = query.trim().toLowerCase();
+
+        if (savedDynamicTab) {
+          savedDynamicTab.hidden = activeTab !== 'saved';
+        }
+
+        tabButtons.forEach((b) => {
+          b.dataset.active = b.getAttribute('data-feed-tab') === activeTab ? 'true' : 'false';
+        });
+        profButtons.forEach((b) => {
+          const isCur = b.getAttribute('data-profession-btn') === activeProf;
+          b.dataset.active = isCur ? 'true' : 'false';
+          b.setAttribute('aria-pressed', isCur ? 'true' : 'false');
+        });
+
+        const cards = Array.from(feedList.querySelectorAll('[data-signal-card]'));
+        cards.sort((a, b) => {
+          const da = a.getAttribute('data-published') || '';
+          const db = b.getAttribute('data-published') || '';
+          return activeSort === 'newest' ? db.localeCompare(da) : da.localeCompare(db);
+        });
+        cards.forEach((c) => feedList.appendChild(c));
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const primary = card.getAttribute('data-profession');
+          const secondary = (card.getAttribute('data-secondary-professions') || '').split(',').filter(Boolean);
+          const tKey = card.getAttribute('data-tkey') || '';
+          const edId = card.getAttribute('data-editor-id') || '';
+
+          const profOk = activeProf === 'all' || primary === activeProf || secondary.includes(activeProf);
+          const tabOk =
+            activeTab === 'foryou' ||
+            (activeTab === 'saved' && saves.has(tKey)) ||
+            (activeTab === 'following' && follows.has(edId));
+          const qOk = !q || (card.textContent || '').toLowerCase().includes(q);
+
+          const show = profOk && tabOk && qOk;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (emptyState) emptyState.hidden = visible > 0;
+
+        if (persistProf) {
+          try {
+            localStorage.setItem(STORAGE_PROF, activeProf);
+          } catch (_) {}
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          activeTab = btn.getAttribute('data-feed-tab') || 'foryou';
+          applyAll(false);
+        });
+      });
+
+      profButtons.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          activeProf = btn.getAttribute('data-profession-btn') || 'all';
+          applyAll(true);
+        });
+      });
+
+      if (sortBtn) {
+        sortBtn.addEventListener('click', function () {
+          activeSort = activeSort === 'newest' ? 'oldest' : 'newest';
+          const lbl =
+            activeSort === 'newest'
+              ? '↓ ' + (sortBtn.getAttribute('data-label-newest') || 'En Yeni')
+              : '↑ ' + (sortBtn.getAttribute('data-label-oldest') || 'En Eski');
+          sortBtn.textContent = lbl;
+          applyAll(false);
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          query = searchInput.value || '';
+          applyAll(false);
+        });
+        searchInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            searchInput.value = '';
+            query = '';
+            applyAll(false);
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeTab = 'foryou';
+          activeProf = 'all';
+          query = '';
+          if (searchInput) searchInput.value = '';
+          applyAll(true);
+        });
+      }
+
+      window.addEventListener('atmacalog:state-sync', function () {
+        if (activeTab === 'saved' || activeTab === 'following') applyAll(false);
+      });
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlTab = params.get('tab');
+        if (urlTab && ['foryou', 'following', 'saved'].includes(urlTab)) activeTab = urlTab;
+        const urlProf = params.get('profession');
+        const savedProf = localStorage.getItem(STORAGE_PROF);
+        if (urlProf && validProfs.has(urlProf)) activeProf = urlProf;
+        else if (savedProf && validProfs.has(savedProf)) activeProf = savedProf;
+      } catch (_) {}
+
+      applyAll(false);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFeedControls);
+    else initFeedControls();
+  })();
+</script>
