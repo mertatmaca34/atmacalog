@@ -20,8 +20,44 @@ export const STORAGE_KEYS = {
 } as const;
 
 export const DEFAULT_FOLLOWS: string[] = [];
+const DIRTY_PROF_KEY = 'atmacalog-profession-dirty';
+const DIRTY_PROF_TTL_MS = 30_000;
 const VALID_PROFESSIONS = new Set(['all', 'software', 'medicine', 'law', 'design', 'psychology', 'student']);
 const VALID_LANGS = new Set(['tr', 'en', 'fr']);
+
+function readPendingProfession(): string | null {
+  try {
+    const raw = sessionStorage.getItem(DIRTY_PROF_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { profession?: unknown; ts?: unknown };
+    if (
+      typeof parsed?.profession === 'string' &&
+      VALID_PROFESSIONS.has(parsed.profession) &&
+      typeof parsed?.ts === 'number' &&
+      Date.now() - parsed.ts < DIRTY_PROF_TTL_MS
+    ) {
+      return parsed.profession;
+    }
+    sessionStorage.removeItem(DIRTY_PROF_KEY);
+  } catch (_) {}
+  return null;
+}
+
+function writePendingProfession(profession: string) {
+  try {
+    sessionStorage.setItem(DIRTY_PROF_KEY, JSON.stringify({ profession, ts: Date.now() }));
+  } catch (_) {}
+}
+
+function clearPendingProfession(expected?: string) {
+  try {
+    if (expected) {
+      const current = readPendingProfession();
+      if (current && current !== expected) return;
+    }
+    sessionStorage.removeItem(DIRTY_PROF_KEY);
+  } catch (_) {}
+}
 
 export interface CloudPreferencesRow {
   user_id: string;
@@ -300,6 +336,7 @@ export async function pushPreferencesToCloud(overrides?: { displayName?: string 
     return false;
   }
 
+  clearPendingProfession(payload.profession);
   setSyncStatus('synced', data?.updated_at ?? new Date().toISOString());
   return true;
 }
@@ -321,6 +358,7 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
   setSyncStatus('syncing');
 
   const localBefore = readLocalPreferences();
+  const pendingProf = readPendingProfession();
 
   const { data, error } = await supabase
     .from('user_preferences')
@@ -347,23 +385,45 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
   const mergedSaves = Array.from(new Set([...cloudSaves, ...localBefore.saves]));
   const hasNewLocalSaves = mergedSaves.length > cloudSaves.length;
 
-  applyCloudToLocal(data, mergedSaves);
+  // Preserve a just-selected profile default if the user navigated before its upsert finished
+  const hasPendingProfOverride = !!pendingProf && pendingProf !== data.profession;
+  const effectiveRow: CloudPreferencesRow = hasPendingProfOverride
+    ? { ...data, profession: pendingProf }
+    : data;
+
+  applyCloudToLocal(effectiveRow, mergedSaves);
   hydratedUserId = user.id;
 
-  if (hasNewLocalSaves) {
+  if (hasNewLocalSaves || hasPendingProfOverride) {
     await pushPreferencesToCloud();
   } else {
+    clearPendingProfession();
     setSyncStatus('synced', data.updated_at ?? new Date().toISOString());
   }
 }
 
-export function setProfessionPreference(profession: string) {
-  if (!VALID_PROFESSIONS.has(profession)) return;
+export function setProfessionPreference(profession: string): Promise<boolean> {
+  if (!VALID_PROFESSIONS.has(profession)) return Promise.resolve(false);
   try {
     localStorage.setItem(STORAGE_KEYS.profession, profession);
   } catch (_) {}
+  writePendingProfession(profession);
   window.dispatchEvent(new CustomEvent('atmacalog:profession-sync', { detail: { profession } }));
-  scheduleCloudPush();
+  if (pushTimer) {
+    clearTimeout(pushTimer);
+    pushTimer = null;
+  }
+  if (supabase && activeUser) {
+    if (isApplyingCloud) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          void pushPreferencesToCloud().then(resolve);
+        }, 80);
+      });
+    }
+    return pushPreferencesToCloud();
+  }
+  return Promise.resolve(false);
 }
 
 export function initReaderAuthSync() {

@@ -89,8 +89,87 @@ const t = UI[lang];
 
 <script is:inline>
   (function () {
+    const STORAGE_PROF = 'atmacalog-profession';
+    const DIRTY_PROF_KEY = 'atmacalog-profession-dirty';
+    let applySyncedProfession = null;
+    let queuedSyncedProf = null;
+
+    function readDefaultProfession(validProfs) {
+      try {
+        const rawDirty = sessionStorage.getItem(DIRTY_PROF_KEY);
+        if (rawDirty) {
+          const parsed = JSON.parse(rawDirty);
+          if (
+            parsed &&
+            typeof parsed.profession === 'string' &&
+            validProfs.has(parsed.profession) &&
+            typeof parsed.ts === 'number' &&
+            Date.now() - parsed.ts < 30000
+          ) {
+            return parsed.profession;
+          }
+        }
+      } catch (_) {}
+      try {
+        const saved = localStorage.getItem(STORAGE_PROF);
+        if (saved && validProfs.has(saved)) return saved;
+      } catch (_) {}
+      return 'all';
+    }
+
+    function hasSignedInSession() {
+      try {
+        const auth = window.__atmacalogAuth;
+        if (auth && typeof auth.getState === 'function') {
+          const st = auth.getState();
+          if (st && st.user) return true;
+        }
+        for (let i = 0; i < localStorage.length; i += 1) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('sb-') && k.endsWith('-auth-token') && localStorage.getItem(k)) {
+            return true;
+          }
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    // Listen immediately (even before DOMContentLoaded) so early cloud hydration is never missed
+    window.addEventListener('atmacalog:profession-sync', function (ev) {
+      const syncedProf = ev && ev.detail && ev.detail.profession;
+      if (!syncedProf) return;
+      if (typeof applySyncedProfession === 'function') {
+        applySyncedProfession(syncedProf);
+      } else {
+        queuedSyncedProf = syncedProf;
+      }
+    });
+
+    // Immediate zero-flash pill highlight as soon as the filter strip is parsed
+    (function preHighlightPills() {
+      const bar = document.getElementById('profession-filter-bar');
+      if (!bar) return;
+      const profButtons = Array.from(bar.querySelectorAll('[data-profession-btn]'));
+      const validProfs = new Set(profButtons.map((b) => b.getAttribute('data-profession-btn')));
+      let initial = 'all';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlTab = params.get('tab');
+        const urlProf = params.get('profession');
+        if (urlProf && validProfs.has(urlProf)) {
+          initial = urlProf;
+        } else if (urlTab !== 'saved') {
+          initial = readDefaultProfession(validProfs);
+        }
+      } catch (_) {}
+      profButtons.forEach((b) => {
+        const isCur = b.getAttribute('data-profession-btn') === initial;
+        b.dataset.active = isCur ? 'true' : 'false';
+        b.setAttribute('aria-pressed', isCur ? 'true' : 'false');
+      });
+    })();
+
     function initFeedControls() {
-      const STORAGE_PROF = 'atmacalog-profession';
       const bar = document.getElementById('profession-filter-bar');
       const feedList = document.getElementById('feed-posts-list');
       if (!bar || !feedList) return;
@@ -108,6 +187,8 @@ const t = UI[lang];
       let activeProf = 'all';
       let activeSort = 'newest';
       let query = '';
+      let hasExplicitUrlProf = false;
+      let userManuallyChangedProf = false;
 
       function readStoredSet(key, fallback) {
         try {
@@ -119,7 +200,7 @@ const t = UI[lang];
         }
       }
 
-      function applyAll(persistProf) {
+      function applyAll(persistForGuest) {
         const saves = readStoredSet('atmacalog-saves-v2', []);
         const follows = readStoredSet('atmacalog-follows-v2', []);
         const mutes = readStoredSet('atmacalog-mutes-v3', []);
@@ -168,11 +249,11 @@ const t = UI[lang];
 
         if (emptyState) emptyState.hidden = visible > 0;
 
-        if (persistProf) {
+        // Signed-in users manage their default profession from Profile so temporary feed browsing never overwrites it
+        if (persistForGuest && !hasSignedInSession()) {
           try {
             localStorage.setItem(STORAGE_PROF, activeProf);
           } catch (_) {}
-          window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { profession: activeProf } }));
         }
       }
 
@@ -185,6 +266,7 @@ const t = UI[lang];
 
       profButtons.forEach((btn) => {
         btn.addEventListener('click', function () {
+          userManuallyChangedProf = true;
           activeProf = btn.getAttribute('data-profession-btn') || 'all';
           applyAll(true);
         });
@@ -218,6 +300,7 @@ const t = UI[lang];
 
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
+          userManuallyChangedProf = true;
           activeTab = 'foryou';
           activeProf = 'all';
           query = '';
@@ -230,10 +313,31 @@ const t = UI[lang];
         applyAll(false);
       });
 
-      window.addEventListener('atmacalog:profession-sync', function (ev) {
-        const syncedProf = ev && ev.detail && ev.detail.profession;
-        if (syncedProf && validProfs.has(syncedProf)) {
+      applySyncedProfession = function (syncedProf) {
+        if (
+          !hasExplicitUrlProf &&
+          !userManuallyChangedProf &&
+          activeTab !== 'saved' &&
+          syncedProf &&
+          validProfs.has(syncedProf)
+        ) {
           activeProf = syncedProf;
+          applyAll(false);
+        }
+      };
+
+      // Re-sync default if user returns via browser back/forward cache or edits Profile in another tab
+      window.addEventListener('pageshow', function (ev) {
+        if (ev && ev.persisted && !hasExplicitUrlProf && activeTab !== 'saved') {
+          userManuallyChangedProf = false;
+          activeProf = readDefaultProfession(validProfs);
+          applyAll(false);
+        }
+      });
+
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === STORAGE_PROF && !hasExplicitUrlProf && !userManuallyChangedProf && activeTab !== 'saved') {
+          activeProf = readDefaultProfession(validProfs);
           applyAll(false);
         }
       });
@@ -243,11 +347,19 @@ const t = UI[lang];
         const urlTab = params.get('tab');
         if (urlTab && ['foryou', 'following', 'saved'].includes(urlTab)) activeTab = urlTab;
         const urlProf = params.get('profession');
-        const savedProf = localStorage.getItem(STORAGE_PROF);
-        if (urlProf && validProfs.has(urlProf)) activeProf = urlProf;
-        else if (savedProf && validProfs.has(savedProf)) activeProf = savedProf;
+        if (urlProf && validProfs.has(urlProf)) {
+          hasExplicitUrlProf = true;
+          activeProf = urlProf;
+        } else if (activeTab === 'saved') {
+          activeProf = 'all';
+        } else if (queuedSyncedProf && validProfs.has(queuedSyncedProf)) {
+          activeProf = queuedSyncedProf;
+        } else {
+          activeProf = readDefaultProfession(validProfs);
+        }
       } catch (_) {}
 
+      queuedSyncedProf = null;
       applyAll(false);
     }
 

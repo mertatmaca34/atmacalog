@@ -401,9 +401,12 @@ const signalIndex = langSignals.map((s) => ({
         btn.addEventListener('click', function () {
           const val = btn.getAttribute('data-profile-prof') || 'all';
           if (window.__atmacalogAuth && window.__atmacalogAuth.setProfessionPreference) {
-            window.__atmacalogAuth.setProfessionPreference(val);
+            void window.__atmacalogAuth.setProfessionPreference(val);
           } else {
-            try { localStorage.setItem('atmacalog-profession', val); } catch (_) {}
+            try {
+              localStorage.setItem('atmacalog-profession', val);
+              sessionStorage.setItem('atmacalog-profession-dirty', JSON.stringify({ profession: val, ts: Date.now() }));
+            } catch (_) {}
           }
           renderProfileLists();
         });
