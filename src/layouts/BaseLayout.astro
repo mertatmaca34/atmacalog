@@ -8,6 +8,7 @@ import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import LeftGundem from '../components/LeftGundem.astro';
+import RightRail from '../components/RightRail.astro';
 import { LEGAL_CONTENT, LEGAL_PAGE_KEYS, SITE_LEGAL_META } from '../data/legal';
 import { SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
 import type { SignalData } from '../lib/signals';
@@ -21,6 +22,7 @@ interface Props {
   activeSlug?: string;
   ogType?: 'website' | 'article';
   publishedAt?: string;
+  showRightRail?: boolean;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   activeSlug,
   ogType = 'website',
   publishedAt,
+  showRightRail = true,
 } = Astro.props;
 
 const t = UI[lang];
@@ -80,48 +83,63 @@ const latestSignals = gundemSignals.slice(0, 3);
       })();
     </script>
   </head>
-  <body class="flex min-h-screen flex-col bg-[#FAFAFA] text-[#141414] dark:bg-[#111111] dark:text-[#F2F2F2]">
+  <body class="flex min-h-dvh flex-col bg-[#FAFAFA] text-[#141414] dark:bg-[#111111] dark:text-[#F2F2F2] min-[540px]:h-dvh min-[540px]:overflow-hidden">
     <Header lang={lang} langLinks={langLinks} latestSignals={latestSignals} />
 
-    <div class="mx-auto flex w-full max-w-[1440px] flex-1">
+    <!-- 3-Column Independent-Scroll App Shell -->
+    <div class="mx-auto flex w-full max-w-[1440px] flex-1 min-[540px]:min-h-0 min-[540px]:overflow-hidden">
       <LeftGundem lang={lang} signals={gundemSignals} activeSlug={activeSlug} />
-      <div class="min-w-0 flex-1">
-        <slot />
-      </div>
-    </div>
 
-    <footer class="border-t border-[#E6E6E6] bg-[#FAFAFA] dark:border-[#222222] dark:bg-[#111111]">
-      <div class="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-6 text-xs text-[#737373]">
-        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <span>{t.footerNote}</span>
-          <nav aria-label="Legal" class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            {
-              LEGAL_PAGE_KEYS.map((key) => (
+      <div
+        id="center-scroll-pane"
+        tabindex="-1"
+        class="al-scroll-pane flex min-w-0 flex-1 flex-col focus:outline-none min-[540px]:h-full min-[540px]:overflow-y-auto min-[540px]:overscroll-y-contain"
+      >
+        <div class="flex-1">
+          <slot />
+        </div>
+
+        <footer class="mt-8 border-t border-[#E6E6E6] bg-[#FAFAFA] dark:border-[#222222] dark:bg-[#111111]">
+          <div
+            class:list={[
+              'mx-auto flex w-full flex-col gap-3 px-4 py-6 text-xs text-[#737373] sm:px-8',
+              showRightRail ? 'max-w-[720px]' : 'max-w-[820px]',
+            ]}
+          >
+            <div class="flex flex-col gap-2">
+              <span>{t.footerNote}</span>
+              <nav aria-label="Legal" class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                {
+                  LEGAL_PAGE_KEYS.map((key) => (
+                    <a
+                      href={`/${lang}/legal/${key}/`}
+                      class="transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+                    >
+                      {LEGAL_CONTENT[lang][key].navLabel}
+                    </a>
+                  ))
+                }
+              </nav>
+            </div>
+
+            <div class="flex flex-col gap-1.5 border-t border-[#ECECEC] pt-3 text-[11px] text-[#808080] sm:flex-row sm:items-center sm:justify-between dark:border-[#1E1E1E] dark:text-[#666666]">
+              <span>
+                © 2026 {SITE_LEGAL_META.siteName} · {SITE_LEGAL_META.publisherName} ·{' '}
                 <a
-                  href={`/${lang}/legal/${key}/`}
-                  class="transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+                  href={`mailto:${SITE_LEGAL_META.contactEmail}`}
+                  class="underline decoration-current/30 underline-offset-2 hover:text-[#141414] dark:hover:text-[#D4D4D4]"
                 >
-                  {LEGAL_CONTENT[lang][key].navLabel}
+                  {SITE_LEGAL_META.contactEmail}
                 </a>
-              ))
-            }
-          </nav>
-        </div>
-
-        <div class="flex flex-col gap-1.5 border-t border-[#ECECEC] pt-3 text-[11px] text-[#808080] sm:flex-row sm:items-center sm:justify-between dark:border-[#1E1E1E] dark:text-[#666666]">
-          <span>
-            © 2026 {SITE_LEGAL_META.siteName} · {SITE_LEGAL_META.publisherName} ·{' '}
-            <a
-              href={`mailto:${SITE_LEGAL_META.contactEmail}`}
-              class="underline decoration-current/30 underline-offset-2 hover:text-[#141414] dark:hover:text-[#D4D4D4]"
-            >
-              {SITE_LEGAL_META.contactEmail}
-            </a>
-          </span>
-          <span class="font-mono">{t.footerMethod}</span>
-        </div>
+              </span>
+              <span class="font-mono">{t.footerMethod}</span>
+            </div>
+          </div>
+        </footer>
       </div>
-    </footer>
+
+      {showRightRail && <RightRail lang={lang} />}
+    </div>
 
     <!-- Lightweight vanilla JS for strictly local functional preferences: Saves, Follows, Mutes, Share, Theme, Language, Reading Tabs -->
     <script is:inline>
@@ -291,7 +309,22 @@ const latestSignals = gundemSignals.slice(0, 3);
         });
 
         document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') closeMenus();
+          if (e.key === 'Escape') {
+            closeMenus();
+            return;
+          }
+
+          // Allow immediate keyboard scrolling of the center column on desktop 3-pane layout
+          if (window.innerWidth >= 540 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            const scrollKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
+            if (scrollKeys.includes(e.key)) {
+              const active = document.activeElement;
+              if (!active || active === document.body || active === document.documentElement) {
+                const centerPane = document.getElementById('center-scroll-pane');
+                if (centerPane) centerPane.focus({ preventScroll: true });
+              }
+            }
+          }
         });
 
         // Delegated clicks: Save, Share, Editor Menu, Follow, Mute, Theme, Language, DeepDive tabs

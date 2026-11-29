@@ -16,9 +16,10 @@ const weekLabel = lang === 'tr' ? 'tümü' : lang === 'fr' ? 'tous' : 'all';
 
 <aside
   id="left-gundem-sidebar"
-  class="z-30 w-[224px] shrink-0 border-r border-[#E6E6E6] bg-[#FAFAFA] px-3 py-4 md:w-[250px] md:px-3.5 dark:border-[#1E1E1E] dark:bg-[#111111]"
+  tabindex="-1"
+  class="al-scroll-pane z-30 w-[224px] shrink-0 border-r border-[#E6E6E6] bg-[#FAFAFA] px-3 py-4 pb-8 focus:outline-none md:w-[250px] md:px-3.5 min-[540px]:h-full min-[540px]:overflow-y-auto min-[540px]:overscroll-y-contain dark:border-[#1E1E1E] dark:bg-[#111111]"
 >
-  <!-- Clean Left Gündem (flows naturally as page scrolls) -->
+  <!-- Independent Scrollable Left Gündem -->
   <div>
     <div class="mb-2.5 flex items-center justify-between gap-2 px-2">
       <h2 class="text-[14px] font-semibold tracking-tight text-[#333333] dark:text-[#B5B5B5]">
@@ -81,7 +82,7 @@ const weekLabel = lang === 'tr' ? 'tümü' : lang === 'fr' ? 'tous' : 'all';
     </ul>
   </div>
 
-  <!-- Library shortcut flows naturally below gündem as user scrolls -->
+  <!-- Library shortcut inside left scroll pane -->
   <div class="mt-5 border-t border-[#EAEAEA] pt-3 dark:border-[#1E1E1E]">
     <a
       href={`/${lang}/?tab=saved`}

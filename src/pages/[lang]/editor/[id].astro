@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ShiftCard from '../../../components/ShiftCard.astro';
-import RightRail from '../../../components/RightRail.astro';
 import { AI_EDITORS, type AIEditor } from '../../../data/editors';
 import { getPlatformMeta } from '../../../data/platforms';
 import { SUPPORTED_LANGS, UI, type Lang } from '../../../i18n/ui';
@@ -59,17 +58,16 @@ const aiDeskNote =
   langLinks={langLinks}
   gundemSignals={gundemSignals}
 >
-  <div class="flex min-h-full">
-    <main class="mx-auto w-full max-w-[720px] flex-1 px-4 py-6 sm:px-8 sm:py-8">
-      <div class="mb-5">
-        <a
-          href={`/${lang}/`}
-          class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
-        >
-          <span aria-hidden="true">←</span>
-          <span>{t.backToFeed}</span>
-        </a>
-      </div>
+  <main class="mx-auto w-full max-w-[720px] px-4 py-6 sm:px-8 sm:py-8">
+    <div class="mb-5">
+      <a
+        href={`/${lang}/`}
+        class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{t.backToFeed}</span>
+      </a>
+    </div>
 
       <!-- AI Editor Profile Header -->
       <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
@@ -153,8 +151,5 @@ const aiDeskNote =
           {editorPosts.map((signal) => <ShiftCard signal={signal} lang={lang} variant="feed" />)}
         </div>
       </section>
-    </main>
-
-    <RightRail lang={lang} />
-  </div>
+  </main>
 </BaseLayout>

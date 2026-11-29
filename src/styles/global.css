@@ -36,7 +36,7 @@
   }
 
   body {
-    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   ::selection {
@@ -60,8 +60,49 @@ html.sidebar-collapsed #left-gundem-sidebar {
     position: fixed;
     left: 0;
     top: 57px;
+    bottom: 0;
     width: 248px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     box-shadow: 8px 0 28px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* Subtle slim scrollbars for independent 3-column scroll panes */
+.al-scroll-pane::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.al-scroll-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.al-scroll-pane::-webkit-scrollbar-thumb {
+  background-color: rgba(20, 20, 20, 0.14);
+  border-radius: 9999px;
+}
+
+.al-scroll-pane:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(20, 20, 20, 0.28);
+}
+
+html.dark .al-scroll-pane::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+html.dark .al-scroll-pane:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+@supports (-moz-appearance: none) {
+  .al-scroll-pane {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(20, 20, 20, 0.18) transparent;
+  }
+
+  html.dark .al-scroll-pane {
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
   }
 }
 

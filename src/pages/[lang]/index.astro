@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProfessionBar from '../../components/ProfessionBar.astro';
 import ShiftCard from '../../components/ShiftCard.astro';
-import RightRail from '../../components/RightRail.astro';
 import { SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
 import {
   buildLanguageSwitchMap,
@@ -34,37 +33,33 @@ const langLinks = buildLanguageSwitchMap(allSignals);
   langLinks={langLinks}
   gundemSignals={gundemSignals}
 >
-  <div class="flex min-h-full">
-    <!-- Center Medium-proportioned Main Feed -->
-    <main class="mx-auto w-full max-w-[720px] flex-1 px-4 py-6 sm:px-8 sm:py-7">
-      <ProfessionBar lang={lang} counts={counts} />
+  <!-- Center Medium-proportioned Main Feed -->
+  <main class="mx-auto w-full max-w-[720px] px-4 py-6 sm:px-8 sm:py-7">
+    <ProfessionBar lang={lang} counts={counts} />
 
-      <div id="feed-posts-list" class="mt-2">
-        {signals.map((signal) => <ShiftCard signal={signal} lang={lang} variant="feed" />)}
-      </div>
+    <div id="feed-posts-list" class="mt-2">
+      {signals.map((signal) => <ShiftCard signal={signal} lang={lang} variant="feed" />)}
+    </div>
 
-      <!-- Clean Empty State -->
-      <div
-        id="profession-empty-state"
-        hidden
-        class="mt-8 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-6 py-12 text-center dark:border-[#262626] dark:bg-[#161616]"
+    <!-- Clean Empty State -->
+    <div
+      id="profession-empty-state"
+      hidden
+      class="mt-8 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-6 py-12 text-center dark:border-[#262626] dark:bg-[#161616]"
+    >
+      <h2 class="text-[16px] font-semibold text-[#141414] dark:text-[#F2F2F2]">
+        {t.emptyState.title}
+      </h2>
+      <p class="mx-auto mt-2 max-w-md text-[13.5px] leading-relaxed text-[#737373]">
+        {t.emptyState.body}
+      </p>
+      <button
+        id="profession-reset-btn"
+        type="button"
+        class="mt-5 cursor-pointer rounded-full bg-[#141414] px-4 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-85 dark:bg-[#F2F2F2] dark:text-[#111111]"
       >
-        <h2 class="text-[16px] font-semibold text-[#141414] dark:text-[#F2F2F2]">
-          {t.emptyState.title}
-        </h2>
-        <p class="mx-auto mt-2 max-w-md text-[13.5px] leading-relaxed text-[#737373]">
-          {t.emptyState.body}
-        </p>
-        <button
-          id="profession-reset-btn"
-          type="button"
-          class="mt-5 cursor-pointer rounded-full bg-[#141414] px-4 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-85 dark:bg-[#F2F2F2] dark:text-[#111111]"
-        >
-          {t.emptyState.resetButton}
-        </button>
-      </div>
-    </main>
-
-    <RightRail lang={lang} />
-  </div>
+        {t.emptyState.resetButton}
+      </button>
+    </div>
+  </main>
 </BaseLayout>
