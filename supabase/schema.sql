@@ -9,7 +9,7 @@ create table if not exists public.user_preferences (
   profession text not null default 'all'
     check (profession in ('all', 'software', 'medicine', 'law', 'design', 'psychology', 'student')),
   saved_keys text[] not null default '{}',
-  followed_editors text[] not null default array['mert-models', 'kaan-eng', 'kerem-law'],
+  followed_editors text[] not null default '{}',
   muted_editors text[] not null default '{}',
   preferred_lang text not null default 'tr'
     check (preferred_lang in ('tr', 'en', 'fr')),

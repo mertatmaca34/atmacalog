@@ -19,7 +19,7 @@ export const STORAGE_KEYS = {
   lang: 'atmacalog-lang',
 } as const;
 
-export const DEFAULT_FOLLOWS = ['mert-models', 'kaan-eng', 'kerem-law'];
+export const DEFAULT_FOLLOWS: string[] = [];
 const VALID_PROFESSIONS = new Set(['all', 'software', 'medicine', 'law', 'design', 'psychology', 'student']);
 const VALID_LANGS = new Set(['tr', 'en', 'fr']);
 

@@ -81,7 +81,7 @@ const signalIndex = langSignals.map((s) => ({
           <p class="mt-0.5 text-[11.5px] text-[#737373]">{a.profilePage.guestStatsSaved}</p>
         </div>
         <div class="rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] px-3.5 py-3 dark:border-[#242424] dark:bg-[#121212]">
-          <p data-followed-total class="font-mono text-lg font-semibold text-[#141414] dark:text-[#F2F2F2]">3</p>
+          <p data-followed-total class="font-mono text-lg font-semibold text-[#141414] dark:text-[#F2F2F2]">0</p>
           <p class="mt-0.5 text-[11.5px] text-[#737373]">{a.profilePage.guestStatsFollowed}</p>
         </div>
       </div>
@@ -131,15 +131,7 @@ const signalIndex = langSignals.map((s) => ({
               <span data-user-initials>U</span>
             </div>
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h1 data-user-name class="text-[20px] font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5]"></h1>
-                <span
-                  id="profile-sync-pill"
-                  class="rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--al-accent)]"
-                >
-                  {a.syncedBadge}
-                </span>
-              </div>
+              <h1 data-user-name class="text-[20px] font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5]"></h1>
               <p data-user-email class="mt-0.5 font-mono text-xs text-[#737373]"></p>
             </div>
           </div>
@@ -325,9 +317,6 @@ const signalIndex = langSignals.map((s) => ({
       signalIndex,
       lang,
       removeLabel: a.profilePage.savedRemove,
-      syncedLabel: a.syncedBadge,
-      syncingLabel: a.syncingBadge,
-      syncErrorLabel: a.syncErrorBadge,
     }}
   >
     (function () {
@@ -404,12 +393,6 @@ const signalIndex = langSignals.map((s) => ({
         const nameInput = document.getElementById('profile-name-input');
         if (nameInput && state.displayName && document.activeElement !== nameInput) {
           nameInput.value = state.displayName;
-        }
-        const pill = document.getElementById('profile-sync-pill');
-        if (pill) {
-          if (state.syncStatus === 'syncing') pill.textContent = syncingLabel;
-          else if (state.syncStatus === 'error') pill.textContent = syncErrorLabel;
-          else pill.textContent = syncedLabel;
         }
       }
 

@@ -19,7 +19,7 @@ export const AI_EDITORS: AIEditor[] = [
     handle: '@modeldesk',
     monogram: 'MD',
     profession: 'software',
-    defaultFollowed: true,
+    defaultFollowed: false,
     role: {
       tr: 'Frontier Modeller & Benchmark',
       en: 'Frontier Models & Benchmarks',
@@ -38,7 +38,7 @@ export const AI_EDITORS: AIEditor[] = [
     handle: '@codepulse',
     monogram: 'CP',
     profession: 'software',
-    defaultFollowed: true,
+    defaultFollowed: false,
     role: {
       tr: 'Yazılım Mimarisi & Ajanlar',
       en: 'Software Architecture & Agents',
@@ -57,7 +57,7 @@ export const AI_EDITORS: AIEditor[] = [
     handle: '@jurisline',
     monogram: 'JL',
     profession: 'law',
-    defaultFollowed: true,
+    defaultFollowed: false,
     role: {
       tr: 'Hukuk Teknolojisi & Regülasyon',
       en: 'Legal Tech & Regulation',
