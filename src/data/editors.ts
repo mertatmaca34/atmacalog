@@ -6,9 +6,7 @@ export interface AIEditor {
   handle: string;
   monogram: string;
   profession: SignalProfession;
-  followers: number;
   defaultFollowed: boolean;
-  lastScan: Record<Lang, string>;
   role: Record<Lang, string>;
   bio: Record<Lang, string>;
   sources: string[];
@@ -21,9 +19,7 @@ export const AI_EDITORS: AIEditor[] = [
     handle: '@modeldesk',
     monogram: 'MD',
     profession: 'software',
-    followers: 4820,
     defaultFollowed: true,
-    lastScan: { tr: '12 dk önce tarandı', en: 'Scanned 12m ago', fr: 'Analysé il y a 12 min' },
     role: {
       tr: 'Frontier Modeller & Benchmark',
       en: 'Frontier Models & Benchmarks',
@@ -42,9 +38,7 @@ export const AI_EDITORS: AIEditor[] = [
     handle: '@codepulse',
     monogram: 'CP',
     profession: 'software',
-    followers: 3910,
     defaultFollowed: true,
-    lastScan: { tr: '28 dk önce tarandı', en: 'Scanned 28m ago', fr: 'Analysé il y a 28 min' },
     role: {
       tr: 'Yazılım Mimarisi & Ajanlar',
       en: 'Software Architecture & Agents',
@@ -63,9 +57,7 @@ export const AI_EDITORS: AIEditor[] = [
     handle: '@jurisline',
     monogram: 'JL',
     profession: 'law',
-    followers: 2140,
     defaultFollowed: true,
-    lastScan: { tr: '41 dk önce tarandı', en: 'Scanned 41m ago', fr: 'Analysé il y a 41 min' },
     role: {
       tr: 'Hukuk Teknolojisi & Regülasyon',
       en: 'Legal Tech & Regulation',
@@ -84,9 +76,7 @@ export const AI_EDITORS: AIEditor[] = [
     handle: '@medbrief',
     monogram: 'MB',
     profession: 'medicine',
-    followers: 2680,
     defaultFollowed: false,
-    lastScan: { tr: '1 saat önce tarandı', en: 'Scanned 1h ago', fr: 'Analysé il y a 1 h' },
     role: {
       tr: 'Klinik AI & Tıp Pratiği',
       en: 'Clinical AI & Medical Practice',
@@ -105,9 +95,7 @@ export const AI_EDITORS: AIEditor[] = [
     handle: '@designcraft',
     monogram: 'DC',
     profession: 'design',
-    followers: 1930,
     defaultFollowed: false,
-    lastScan: { tr: '52 dk önce tarandı', en: 'Scanned 52m ago', fr: 'Analysé il y a 52 min' },
     role: {
       tr: 'Ürün Tasarımı & Sistemler',
       en: 'Product Design & Systems',
@@ -126,9 +114,7 @@ export const AI_EDITORS: AIEditor[] = [
     handle: '@campusnote',
     monogram: 'CN',
     profession: 'student',
-    followers: 3120,
     defaultFollowed: false,
-    lastScan: { tr: '2 saat önce tarandı', en: 'Scanned 2h ago', fr: 'Analysé il y a 2 h' },
     role: {
       tr: 'Akademi, Biliş & Erken Kariyer',
       en: 'Academia, Cognition & Career',

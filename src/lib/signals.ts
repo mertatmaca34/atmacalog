@@ -4,6 +4,12 @@ import { SUPPORTED_LANGS, type Lang, type ProfessionKey } from '../i18n/ui';
 export type SignalEntry = CollectionEntry<'signals'>;
 export type SignalData = SignalEntry['data'];
 
+const STRENGTH_RANK: Record<SignalData['signalStrength'], number> = {
+  high: 3,
+  structural: 2,
+  emerging: 1,
+};
+
 export async function getAllSignals(): Promise<SignalData[]> {
   const entries = await getCollection('signals');
   return entries
@@ -11,7 +17,7 @@ export async function getAllSignals(): Promise<SignalData[]> {
     .sort(
       (a, b) =>
         b.publishedAt.localeCompare(a.publishedAt) ||
-        b.stats.likes - a.stats.likes ||
+        STRENGTH_RANK[b.signalStrength] - STRENGTH_RANK[a.signalStrength] ||
         a.id.localeCompare(b.id)
     );
 }
@@ -24,7 +30,9 @@ export async function getSignalsByLang(lang: Lang): Promise<SignalData[]> {
 export function getGundemSignals(signals: SignalData[]): SignalData[] {
   return [...signals].sort(
     (a, b) =>
-      b.stats.likes + b.stats.comments - (a.stats.likes + a.stats.comments)
+      b.publishedAt.localeCompare(a.publishedAt) ||
+      STRENGTH_RANK[b.signalStrength] - STRENGTH_RANK[a.signalStrength] ||
+      a.id.localeCompare(b.id)
   );
 }
 

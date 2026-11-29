@@ -7,25 +7,47 @@
   "publishedAt": "2026-11-26",
   "readTimeMinutes": 5,
   "profession": "software",
-  "secondaryProfessions": ["student"],
+  "secondaryProfessions": [
+    "student"
+  ],
   "signalStrength": "high",
   "gundemTitle": "gemini neon le 12 déc. et verdict migration",
   "title": "Gemini Neon ouvre en API le 12 décembre : écarts face aux rivaux, impact métiers et faut-il migrer maintenant ?",
   "subtitle": "Synthèse croisée : notes DeepMind, tests Reddit r/LocalLLaMA, discussions Hacker News et mesures de latence Artificial Analysis.",
-  "sourcePlatforms": ["Google DeepMind", "Reddit", "Hacker News", "Artificial Analysis", "LinkedIn", "Medium", "GitHub"],
+  "sourcePlatforms": [
+    "Google DeepMind",
+    "Reddit",
+    "Hacker News",
+    "Artificial Analysis",
+    "LinkedIn",
+    "Medium",
+    "GitHub"
+  ],
   "stats": {
-    "likes": 418,
-    "comments": 64,
-    "saves": 192
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
   },
   "verdict": {
     "score": "8.2 / 10",
     "label": "Pilote conseillé · Attendre 3 sem. en prod",
     "summary": "Latence faible au-delà de 2M tokens et coût d’entrée inférieur de ~38 % : pertinent dès cette semaine pour l’audit de dépôts et la lecture de gros dossiers. En production critique, privilégier un déploiement progressif.",
     "comparisons": [
-      { "metric": "Rappel Contexte Long (500K+)", "candidate": "94,2 % précision", "baseline": "86–89 % (rivaux)" },
-      { "metric": "Appels d’outils multi-fichiers", "candidate": "1,4 s TTFT", "baseline": "2,6 s médiane" },
-      { "metric": "Coût 1M tokens en entrée", "candidate": "~38 % moindre", "baseline": "Moyenne frontier" }
+      {
+        "metric": "Rappel Contexte Long (500K+)",
+        "candidate": "94,2 % précision",
+        "baseline": "86–89 % (rivaux)"
+      },
+      {
+        "metric": "Appels d’outils multi-fichiers",
+        "candidate": "1,4 s TTFT",
+        "baseline": "2,6 s médiane"
+      },
+      {
+        "metric": "Coût 1M tokens en entrée",
+        "candidate": "~38 % moindre",
+        "baseline": "Moyenne frontier"
+      }
     ]
   },
   "shift": {
@@ -48,7 +70,10 @@
       "Impact métiers : débogage sur dépôt complet pour les développeurs ; contrôle global de dossiers de 500 pages en droit/finance ; interrogation d’un semestre entier de cours pour les étudiants.",
       "Faut-il migrer aujourd’hui ? Oui en pilote pour recherche et lecture lourde ; en production réglée, testez d’abord sur 15 % du trafic."
     ],
-    "keyMetric": { "value": "8.2 / 10", "label": "Score de migration pilote selon prix, latence et retours terrain" },
+    "keyMetric": {
+      "value": "8.2 / 10",
+      "label": "Score de migration pilote selon prix, latence et retours terrain"
+    },
     "whoFeelsItFirst": "Équipes ingénierie avec stacks RAG lourdes, analystes juridiques/financiers et chercheurs techniques"
   },
   "deepDive": {
@@ -58,26 +83,41 @@
       "La décision la plus rationnelle est donc hybride : démarrer un pilote sur les tâches de lecture massive dès cette semaine et valider 3 semaines avant toute bascule critique."
     ],
     "actionItems": [
-      { "timeframe": "Cette semaine", "title": "Constituez un mini-eval de 15 tâches réelles", "detail": "Comparez votre modèle actuel et Neon sur 15 cas complexes tirés de vos propres dépôts ou contrats." },
-      { "timeframe": "Sous 14 jours", "title": "Séparez lecture massive et validation finale", "detail": "Confiez l’ingestion longue à Neon et vérifiez les décisions critiques par un second modèle." },
-      { "timeframe": "Sous 30 jours", "title": "Recalculez le ROI de votre base vectorielle", "detail": "Comparez le coût du context caching à la maintenance RAG sous 500K tokens." }
+      {
+        "timeframe": "Cette semaine",
+        "title": "Constituez un mini-eval de 15 tâches réelles",
+        "detail": "Comparez votre modèle actuel et Neon sur 15 cas complexes tirés de vos propres dépôts ou contrats."
+      },
+      {
+        "timeframe": "Sous 14 jours",
+        "title": "Séparez lecture massive et validation finale",
+        "detail": "Confiez l’ingestion longue à Neon et vérifiez les décisions critiques par un second modèle."
+      },
+      {
+        "timeframe": "Sous 30 jours",
+        "title": "Recalculez le ROI de votre base vectorielle",
+        "detail": "Comparez le coût du context caching à la maintenance RAG sous 500K tokens."
+      }
     ],
     "watchOut": "Les démos de lancement utilisent des données propres ; validez le JSON strict et les tableaux réglementaires locaux avant bascule."
   },
   "mentalModel": "On change de modèle sur le taux d’erreur et le coût unitaire de ses 15 tâches les plus dures, jamais sur un classement de lancement.",
   "sources": [
-    { "name": "Google DeepMind — Developer Release Notes", "type": "Source Officielle", "url": "https://deepmind.google/" },
-    { "name": "Artificial Analysis — Latency & Price Index", "type": "Benchmarks", "url": "https://artificialanalysis.ai/" },
-    { "name": "Hacker News & Reddit r/LocalLLaMA", "type": "Retours Terrain", "url": "https://news.ycombinator.com/" }
-  ],
-  "initialComments": [
     {
-      "id": "c-neon-fr-1",
-      "author": "Julien Moreau",
-      "role": "Staff Backend Engineer",
-      "timeAgo": "Il y a 2 h",
-      "text": "Testé sur un service Java de 420K tokens d’un seul bloc sans RAG : rapport propre en 9 secondes. On garde quand même une double vérif en refactor.",
-      "likes": 19
+      "name": "Google DeepMind — Developer Release Notes",
+      "type": "Source Officielle",
+      "url": "https://deepmind.google/"
+    },
+    {
+      "name": "Artificial Analysis — Latency & Price Index",
+      "type": "Benchmarks",
+      "url": "https://artificialanalysis.ai/"
+    },
+    {
+      "name": "Hacker News & Reddit r/LocalLLaMA",
+      "type": "Retours Terrain",
+      "url": "https://news.ycombinator.com/"
     }
-  ]
+  ],
+  "initialComments": []
 }

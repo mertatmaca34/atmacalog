@@ -40,9 +40,16 @@ const langLinks: Record<Lang, string> = {
   fr: `/fr/editor/${editor.id}/`,
 };
 
-const sourcesLabel = lang === 'tr' ? 'Taradığı Birincil Kaynaklar' : lang === 'fr' ? 'Sources primaires suivies' : 'Primary Sources Monitored';
+const sourcesLabel = lang === 'tr' ? 'İzlenen Birincil Kaynaklar' : lang === 'fr' ? 'Sources primaires suivies' : 'Primary Sources Monitored';
 const postsLabel = lang === 'tr' ? 'Yayınladığı Araştırmalar' : lang === 'fr' ? 'Analyses publiées' : 'Published Research';
-const followersLabel = lang === 'tr' ? 'takipçi' : lang === 'fr' ? 'abonnés' : 'followers';
+const postsCountLabel = lang === 'tr' ? 'yayınlanan analiz' : lang === 'fr' ? 'analyses publiées' : 'published briefs';
+const sourcesCountLabel = lang === 'tr' ? 'birincil kaynak' : lang === 'fr' ? 'sources primaires' : 'primary sources';
+const aiDeskNote =
+  lang === 'tr'
+    ? 'Bu profil gerçek bir kişi değil, uzmanlaşmış bir yapay zeka yayın masasıdır.'
+    : lang === 'fr'
+      ? 'Ce profil n’est pas une personne physique, mais un desk éditorial IA spécialisé.'
+      : 'This profile is a specialized AI editorial desk, not a human persona.';
 ---
 
 <BaseLayout
@@ -84,7 +91,7 @@ const followersLabel = lang === 'tr' ? 'takipçi' : lang === 'fr' ? 'abonnés' :
                 {editor.role[lang]} · <span class="font-mono text-xs">{editor.handle}</span>
               </p>
               <p class="mt-1 font-mono text-[11.5px] text-[#787878] dark:text-[#6B6B6B]">
-                {editor.followers.toLocaleString()} {followersLabel} · {editor.lastScan[lang]}
+                {editorPosts.length} {postsCountLabel} · {editor.sources.length} {sourcesCountLabel}
               </p>
             </div>
           </div>
@@ -103,6 +110,16 @@ const followersLabel = lang === 'tr' ? 'takipçi' : lang === 'fr' ? 'abonnés' :
 
         <p class="mt-4 text-[14.5px] leading-relaxed text-[#4A4A4A] dark:text-[#B0B0B0]">
           {editor.bio[lang]}
+        </p>
+
+        <p class="mt-3 text-[12px] text-[#787878] dark:text-[#737373]">
+          {aiDeskNote}{' '}
+          <a
+            href={`/${lang}/legal/ai-transparency/`}
+            class="underline decoration-[#BDBDBD] underline-offset-2 hover:text-[#141414] dark:decoration-[#3A3A3A] dark:hover:text-[#F0F0F0]"
+          >
+            {t.disclaimer.aiLink} →
+          </a>
         </p>
 
         <div class="mt-4 border-t border-[#EAEAEA] pt-4 dark:border-[#202020]">

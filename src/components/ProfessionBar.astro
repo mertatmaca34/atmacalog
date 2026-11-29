@@ -122,6 +122,7 @@ const t = UI[lang];
       function applyAll(persistProf) {
         const saves = readStoredSet('atmacalog-saves-v2', []);
         const follows = readStoredSet('atmacalog-follows-v2', ['mert-models', 'kaan-eng', 'kerem-law']);
+        const mutes = readStoredSet('atmacalog-mutes-v3', []);
         const q = query.trim().toLowerCase();
 
         if (savedDynamicTab) {
@@ -152,6 +153,7 @@ const t = UI[lang];
           const tKey = card.getAttribute('data-tkey') || '';
           const edId = card.getAttribute('data-editor-id') || '';
 
+          const notMuted = activeTab === 'saved' || !mutes.has(edId);
           const profOk = activeProf === 'all' || primary === activeProf || secondary.includes(activeProf);
           const tabOk =
             activeTab === 'foryou' ||
@@ -159,7 +161,7 @@ const t = UI[lang];
             (activeTab === 'following' && follows.has(edId));
           const qOk = !q || (card.textContent || '').toLowerCase().includes(q);
 
-          const show = profOk && tabOk && qOk;
+          const show = notMuted && profOk && tabOk && qOk;
           card.hidden = !show;
           if (show) visible += 1;
         });
@@ -224,7 +226,7 @@ const t = UI[lang];
       }
 
       window.addEventListener('atmacalog:state-sync', function () {
-        if (activeTab === 'saved' || activeTab === 'following') applyAll(false);
+        applyAll(false);
       });
 
       try {

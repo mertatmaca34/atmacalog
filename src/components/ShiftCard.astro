@@ -19,7 +19,14 @@ const groupId = `${variant}-${signal.slug}`;
 const defaultMode = isDetail ? 'deep' : 'pulse';
 const detailHref = `/${lang}/${signal.slug}/`;
 const editorHref = `/${lang}/editor/${editor.id}/`;
+const reportHref = `/${lang}/legal/contact/?topic=report&article=${encodeURIComponent(signal.slug)}&editor=${encodeURIComponent(editor.id)}`;
 const formattedDate = formatSignalDate(signal.publishedAt, lang);
+
+const REGULATED_PROFESSIONS = new Set(['medicine', 'law', 'psychology']);
+const isRegulatedTopic =
+  REGULATED_PROFESSIONS.has(signal.profession) ||
+  (signal.secondaryProfessions ?? []).some((p) => REGULATED_PROFESSIONS.has(p));
+
 const platformLinks = signal.sourcePlatforms.map((plat) => {
   const base = getPlatformMeta(plat);
   const key = plat.toLowerCase().replace(/^google\s+/, '').replace(/\s*\(twitter\)/, '');
@@ -42,132 +49,77 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
       data-tkey={signal.translationKey}
       data-editor-id={signal.editorId}
       data-published={signal.publishedAt}
-      data-base-likes-sort={signal.stats.likes}
       data-profession={signal.profession}
       data-secondary-professions={(signal.secondaryProfessions ?? []).join(',')}
-      class="flex items-start gap-4 border-b border-[#E6E6E6] py-5 first:pt-4 dark:border-[#1E1E1E]"
+      class="border-b border-[#E6E6E6] py-5 first:pt-4 dark:border-[#1E1E1E]"
     >
-      {/* Left Stack Overflow-style Vertical Action Rail: Up / Score / Down + Save + Share */}
-      <div class="flex w-9 shrink-0 flex-col items-center gap-1 pt-0.5">
-        <button
-          type="button"
-          data-vote-btn="up"
-          data-vote-key={signal.translationKey}
-          data-active="false"
-          aria-label={t.actions.upvote}
-          title={t.actions.upvote}
-          class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#DFDFDF] bg-transparent text-[#6E6E6E] transition-colors hover:border-[#BDBDBD] hover:bg-[#F3F3F3] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:text-[#7E7E7E] dark:hover:border-[#3D3D3D] dark:hover:bg-[#1B1B1B] dark:hover:text-[#F0F0F0]"
+      {/* 1. Feed Byline: AI EDİTÖR badge + profession + date */}
+      <div class="mb-2 flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#7A7A7A] dark:text-[#787878]">
+        <a
+          href={`/${lang}/legal/ai-transparency/`}
+          class="rounded border border-[#DCDCDC] bg-[#F3F3F3] px-1.5 py-0 font-mono text-[10px] font-medium uppercase tracking-wide text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2B2B2B] dark:bg-[#191919] dark:text-[#A3A3A3]"
         >
-          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <polygon points="12 5 21 17 3 17" />
-          </svg>
-        </button>
-
-        <span
-          data-vote-score={signal.translationKey}
-          data-vote-base={signal.stats.likes}
-          class="py-0.5 font-mono text-[13px] font-semibold tabular-nums text-[#262626] dark:text-[#D4D4D4]"
-        >
-          {signal.stats.likes}
-        </span>
-
-        <button
-          type="button"
-          data-vote-btn="down"
-          data-vote-key={signal.translationKey}
-          data-active="false"
-          aria-label={t.actions.downvote}
-          title={t.actions.downvote}
-          class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#DFDFDF] bg-transparent text-[#6E6E6E] transition-colors hover:border-[#BDBDBD] hover:bg-[#F3F3F3] hover:text-[#141414] data-[active=true]:border-[#BDBDBD] data-[active=true]:bg-[#EAEAEA] data-[active=true]:text-[#141414] dark:border-[#2A2A2A] dark:text-[#7E7E7E] dark:hover:border-[#3D3D3D] dark:hover:bg-[#1B1B1B] dark:hover:text-[#F0F0F0] dark:data-[active=true]:border-[#3D3D3D] dark:data-[active=true]:bg-[#242424] dark:data-[active=true]:text-[#F0F0F0]"
-        >
-          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <polygon points="12 19 21 7 3 7" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          data-save-btn={signal.translationKey}
-          data-active="false"
-          aria-label={t.actions.save}
-          title={t.actions.save}
-          class="group mt-1 inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E0E0E0]"
-        >
-          <svg
-            class="h-3.5 w-3.5 group-data-[active=true]:fill-current"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          >
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          data-share-url={detailHref}
-          data-share-title={signal.title}
-          data-copied-label={t.actions.copied}
-          aria-label={t.actions.share}
-          title={t.actions.share}
-          class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] data-[copied=true]:text-[var(--al-accent)] dark:text-[#666666] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E0E0E0]"
-        >
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
-            <polyline points="16 6 12 2 8 6" />
-            <line x1="12" y1="2" x2="12" y2="15" />
-          </svg>
-        </button>
+          {t.aiEditorBadge}
+        </a>
+        <span aria-hidden="true">·</span>
+        <span>{t.bylineIn(t.professions[signal.profession])}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={signal.publishedAt}>{formattedDate}</time>
       </div>
 
-      {/* Right Main Card Content */}
-      <div class="min-w-0 flex-1">
-        {/* 1. Feed Byline: AI EDİTÖR badge only (NO editor name in main feed) */}
-        <div class="mb-2 flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#7A7A7A] dark:text-[#787878]">
-          <span class="rounded border border-[#DCDCDC] bg-[#F3F3F3] px-1.5 py-0 font-mono text-[10px] font-medium uppercase tracking-wide text-[#525252] dark:border-[#2B2B2B] dark:bg-[#191919] dark:text-[#A3A3A3]">
-            {t.aiEditorBadge}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>{t.bylineIn(t.professions[signal.profession])}</span>
-          <span aria-hidden="true">·</span>
-          <time datetime={signal.publishedAt}>{formattedDate}</time>
-        </div>
+      {/* 2. Hero Headline */}
+      <h2 class="text-[19.5px] leading-[1.3] font-bold tracking-[-0.016em] text-[#111111] sm:text-[20.5px] dark:text-[#F5F5F5]">
+        <a href={detailHref} class="transition-opacity hover:opacity-85">
+          {signal.title}
+        </a>
+      </h2>
 
-        {/* 2. SOLE BRIGHT WHITE HERO HEADLINE */}
-        <h2 class="text-[19.5px] leading-[1.3] font-bold tracking-[-0.016em] text-[#111111] sm:text-[20.5px] dark:text-[#F5F5F5]">
-          <a href={detailHref} class="transition-opacity hover:opacity-85">
-            {signal.title}
-          </a>
-        </h2>
+      {/* 3. Research Excerpt */}
+      <p class="mt-1.5 line-clamp-2 text-[14px] leading-[1.52] font-normal text-[#666666] dark:text-[#8E8E8E]">
+        {signal.subtitle}
+      </p>
 
-        {/* 3. Calm 2-line Research Excerpt */}
-        <p class="mt-1.5 line-clamp-2 text-[14px] leading-[1.52] font-normal text-[#666666] dark:text-[#8E8E8E]">
-          {signal.subtitle}
-        </p>
+      {/* 4. Honest Metadata + Functional Local Save & Share */}
+      <div class="mt-3 flex items-center justify-between gap-3 text-[12px] text-[#7A7A7A] dark:text-[#6E6E6E]">
+        <span class="text-[11.5px] text-[#8A8A8A] dark:text-[#636363]">
+          {t.sourcesScanned(signal.sourcePlatforms.length)} · {t.readTimeLabel(signal.readTimeMinutes)}
+        </span>
 
-        {/* 4. Minimal Metadata Line (NO duplicate vote/save/share underneath) */}
-        <div class="mt-3 flex flex-wrap items-center gap-3 text-[12px] text-[#7A7A7A] dark:text-[#6E6E6E]">
-          <a
-            href={`${detailHref}#comments`}
-            aria-label={t.actions.comment}
-            class="inline-flex items-center gap-1.5 transition-colors hover:text-[#141414] dark:hover:text-[#D4D4D4]"
+        <div class="flex items-center gap-1">
+          <button
+            type="button"
+            data-save-btn={signal.translationKey}
+            data-active="false"
+            aria-label={t.actions.save}
+            title={t.actions.save}
+            class="group inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E0E0E0]"
           >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-            <span
-              data-comment-count-key={signal.translationKey}
-              data-base-comments={signal.stats.comments}
-              class="font-mono text-[11.5px] tabular-nums"
+            <svg
+              class="h-3.5 w-3.5 group-data-[active=true]:fill-current"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
             >
-              {signal.stats.comments}
-            </span>
-          </a>
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+          </button>
 
-          <span class="text-[11.5px] text-[#8A8A8A] dark:text-[#636363]">
-            {t.sourcesScanned(signal.sourcePlatforms.length)} · {t.readTimeLabel(signal.readTimeMinutes)}
-          </span>
+          <button
+            type="button"
+            data-share-url={detailHref}
+            data-share-title={signal.title}
+            data-copied-label={t.actions.copied}
+            aria-label={t.actions.share}
+            title={t.actions.share}
+            class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] data-[copied=true]:text-[var(--al-accent)] dark:text-[#666666] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E0E0E0]"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
+              <polyline points="16 6 12 2 8 6" />
+              <line x1="12" y1="2" x2="12" y2="15" />
+            </svg>
+          </button>
         </div>
       </div>
     </article>
@@ -177,19 +129,25 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
       data-reading-scope={groupId}
       class="mx-auto max-w-[700px]"
     >
-      {/* 1. Compact Header: Category · Date · Read Time (Left) & Editor Button w/ Hover Quick-Follow & Click Menu (Right — NO Share here) */}
+      {/* 1. Compact Header: Category · AI Editor Badge · Date · Read Time (Left) & Editor Menu (Right) */}
       <header class="border-b border-[#E6E6E6] pb-4 dark:border-[#1F1F1F]">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[#787878] dark:text-[#848484]">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--al-accent)]">
               {t.professions[signal.profession]}
             </span>
+            <a
+              href={`/${lang}/legal/ai-transparency/`}
+              class="rounded border border-[#DCDCDC] bg-[#F3F3F3] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2B2B2B] dark:bg-[#191919] dark:text-[#A3A3A3]"
+            >
+              {t.aiEditorBadge}
+            </a>
             <time datetime={signal.publishedAt}>{formattedDate}</time>
             <span aria-hidden="true">·</span>
             <span>{t.readTimeLabel(signal.readTimeMinutes)}</span>
           </div>
 
-          {/* Editor Button with Hover Quick-Follow (+/✓) at top-right corner & Click Action Popover (Follow / Mute / Report / Profile) */}
+          {/* Editor Button with Hover Quick-Follow (+/✓) & Click Action Popover (Follow / Mute / Real Report Link / Profile) */}
           <div class="group/ed relative inline-flex" data-editor-menu-wrap>
             <button
               type="button"
@@ -220,12 +178,12 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
               <svg data-qf-check class="hidden h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
             </button>
 
-            {/* Click Dropdown Menu: Follow, Mute, Report, View Profile */}
+            {/* Click Dropdown Menu: Follow, Mute, Real Report Link, View Profile */}
             <div
               data-editor-menu-popover
               hidden
               role="menu"
-              class="absolute top-full right-0 z-40 mt-2 w-48 overflow-hidden rounded-lg border border-[#E2E2E2] bg-[#FFFFFF] py-1 text-[12.5px] shadow-xl dark:border-[#2C2C2C] dark:bg-[#191919]"
+              class="absolute top-full right-0 z-40 mt-2 w-52 overflow-hidden rounded-lg border border-[#E2E2E2] bg-[#FFFFFF] py-1 text-[12.5px] shadow-xl dark:border-[#2C2C2C] dark:bg-[#191919]"
             >
               <div class="border-b border-[#EFEFEF] px-3 py-2 dark:border-[#242424]">
                 <p class="font-medium text-[#141414] dark:text-[#F0F0F0]">{editor.name}</p>
@@ -256,17 +214,13 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
                 {t.actions.mute}
               </button>
 
-              <button
-                type="button"
+              <a
+                href={reportHref}
                 role="menuitem"
-                data-report-editor={editor.id}
-                data-label-report={t.actions.report}
-                data-label-reported={t.actions.reported}
-                data-active="false"
-                class="flex w-full cursor-pointer items-center justify-between px-3 py-2 text-left text-[#333333] transition-colors hover:bg-[#F4F4F4] data-[active=true]:text-[var(--al-accent)] dark:text-[#C8C8C8] dark:hover:bg-[#222222]"
+                class="block w-full px-3 py-2 text-left text-[#333333] transition-colors hover:bg-[#F4F4F4] hover:text-[var(--al-accent)] dark:text-[#C8C8C8] dark:hover:bg-[#222222]"
               >
                 {t.actions.report}
-              </button>
+              </a>
 
               <div class="mt-1 border-t border-[#EFEFEF] pt-1 dark:border-[#242424]">
                 <a
@@ -286,274 +240,176 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
           {signal.title}
         </h1>
 
-        <div class="mt-4 flex items-center justify-start">
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
           <DeepDiveToggle lang={lang} groupId={groupId} defaultMode={defaultMode} compact />
+
+          {/* Functional Local Save & Share Buttons */}
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-save-btn={signal.translationKey}
+              data-active="false"
+              aria-label={t.actions.save}
+              title={t.actions.save}
+              class="group inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E4E4E4] text-[#787878] transition-colors hover:border-[#BDBDBD] hover:bg-[#F2F2F2] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#262626] dark:text-[#737373] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E5E5E5]"
+            >
+              <svg class="h-4 w-4 group-data-[active=true]:fill-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+            </button>
+
+            <div class="relative flex flex-col items-center">
+              <button
+                type="button"
+                data-share-url={detailHref}
+                data-share-title={signal.title}
+                data-copied-label={t.actions.copied}
+                aria-label={t.actions.share}
+                title={t.actions.share}
+                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E4E4E4] text-[#787878] transition-colors hover:border-[#BDBDBD] hover:bg-[#F2F2F2] hover:text-[#141414] data-[copied=true]:border-[var(--al-accent-border)] data-[copied=true]:text-[var(--al-accent)] dark:border-[#262626] dark:text-[#737373] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E5E5E5]"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
+                  <polyline points="16 6 12 2 8 6" />
+                  <line x1="12" y1="2" x2="12" y2="15" />
+                </svg>
+                <span
+                  data-share-feedback
+                  class="pointer-events-none absolute top-full mt-1 hidden whitespace-nowrap rounded border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--al-accent)]"
+                ></span>
+              </button>
+            </div>
+          </div>
         </div>
       </header>
 
-      {/* 2. Stack Overflow 2-Column Post Body: Vertical Vote + Save + Share Rail (Left) | Article Content + Sources (Right) */}
-      <div class="flex items-start gap-5 pt-5">
-        {/* Stack Overflow-style Vertical Action Column */}
+      {/* Regulated Profession Disclaimer Banner (Medicine, Law, Psychology) */}
+      {
+        isRegulatedTopic && (
+          <aside
+            role="note"
+            aria-label={t.disclaimer.badge}
+            class="mt-5 rounded-xl border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-4 py-3 text-[12.5px] leading-relaxed text-[#404040] dark:text-[#D4D4D4]"
+          >
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[var(--al-accent)]">
+                {t.disclaimer.badge}
+              </span>
+              <span>{t.disclaimer.regulatedBody}</span>
+            </div>
+            <div class="mt-1.5 flex flex-wrap items-center gap-3 text-[11.5px] font-medium text-[#525252] dark:text-[#A8A8A8]">
+              <a
+                href={`/${lang}/legal/terms/`}
+                class="underline decoration-current/40 underline-offset-2 hover:text-[#141414] dark:hover:text-[#FFFFFF]"
+              >
+                {t.disclaimer.termsLink}
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={`/${lang}/legal/ai-transparency/`}
+                class="underline decoration-current/40 underline-offset-2 hover:text-[#141414] dark:hover:text-[#FFFFFF]"
+              >
+                {t.disclaimer.aiLink}
+              </a>
+            </div>
+          </aside>
+        )
+      }
+
+      {/* 2. Article Body */}
+      <div class="pt-5">
         <div
-          data-post-vote-rail
-          class="flex w-10 shrink-0 flex-col items-center gap-1.5 pt-0.5"
+          id={`panel-pulse-${groupId}`}
+          role="tabpanel"
+          data-reading-panel="pulse"
+          hidden={defaultMode !== 'pulse'}
+          class="space-y-5"
         >
-          <button
-            type="button"
-            data-vote-btn="up"
-            data-vote-key={signal.translationKey}
-            data-active="false"
-            aria-label={t.actions.upvote}
-            title={t.actions.upvote}
-            class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DCDCDC] bg-transparent text-[#5E5E5E] transition-colors hover:border-[#BDBDBD] hover:bg-[#F3F3F3] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#2C2C2C] dark:text-[#8A8A8A] dark:hover:border-[#404040] dark:hover:bg-[#1B1B1B] dark:hover:text-[#F0F0F0]"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="12 5 21 17 3 17" />
-            </svg>
-          </button>
+          <ul class="space-y-3 text-[14.5px] leading-[1.72] text-[#262626] dark:text-[#D4D4D4]">
+            {
+              signal.fieldPulse.summary.map((point) => (
+                <li class="flex items-start gap-3">
+                  <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--al-accent)]" />
+                  <span>{point}</span>
+                </li>
+              ))
+            }
+          </ul>
 
-          <span
-            data-vote-score={signal.translationKey}
-            data-vote-base={signal.stats.likes}
-            class="py-0.5 font-mono text-[16px] font-semibold tabular-nums text-[#1A1A1A] dark:text-[#E5E5E5]"
-          >
-            {signal.stats.likes}
-          </span>
-
-          <button
-            type="button"
-            data-vote-btn="down"
-            data-vote-key={signal.translationKey}
-            data-active="false"
-            aria-label={t.actions.downvote}
-            title={t.actions.downvote}
-            class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DCDCDC] bg-transparent text-[#5E5E5E] transition-colors hover:border-[#BDBDBD] hover:bg-[#F3F3F3] hover:text-[#141414] data-[active=true]:border-[#BDBDBD] data-[active=true]:bg-[#EAEAEA] data-[active=true]:text-[#141414] dark:border-[#2C2C2C] dark:text-[#8A8A8A] dark:hover:border-[#404040] dark:hover:bg-[#1B1B1B] dark:hover:text-[#F0F0F0] dark:data-[active=true]:border-[#404040] dark:data-[active=true]:bg-[#252525] dark:data-[active=true]:text-[#F0F0F0]"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="12 19 21 7 3 7" />
-            </svg>
-          </button>
-
-          {/* Save / Bookmark right below downvote */}
-          <button
-            type="button"
-            data-save-btn={signal.translationKey}
-            data-active="false"
-            aria-label={t.actions.save}
-            title={t.actions.save}
-            class="group mt-1.5 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#787878] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] data-[active=true]:text-[var(--al-accent)] dark:text-[#737373] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E5E5E5]"
-          >
-            <svg class="h-[17px] w-[17px] group-data-[active=true]:fill-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-            </svg>
-          </button>
-
-          {/* Share right below save */}
-          <div class="relative flex flex-col items-center">
-            <button
-              type="button"
-              data-share-url={detailHref}
-              data-share-title={signal.title}
-              data-copied-label={t.actions.copied}
-              aria-label={t.actions.share}
-              title={t.actions.share}
-              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#787878] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] data-[copied=true]:text-[var(--al-accent)] dark:text-[#737373] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E5E5E5]"
-            >
-              <svg class="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
-                <polyline points="16 6 12 2 8 6" />
-                <line x1="12" y1="2" x2="12" y2="15" />
-              </svg>
-              <span
-                data-share-feedback
-                class="pointer-events-none absolute top-full mt-1 hidden whitespace-nowrap rounded border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--al-accent)]"
-              ></span>
-            </button>
+          <div class="grid grid-cols-1 gap-4 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-4 sm:grid-cols-2 dark:border-[#222222] dark:bg-[#151515]">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[#787878]">{t.fieldPulse.keyIndicator}</p>
+              <p class="mt-1 text-[16px] font-semibold text-[var(--al-accent)]">{signal.fieldPulse.keyMetric.value}</p>
+              <p class="mt-0.5 text-[13px] leading-relaxed text-[#666666] dark:text-[#8E8E8E]">{signal.fieldPulse.keyMetric.label}</p>
+            </div>
+            <div class="sm:border-l sm:border-[#EAEAEA] sm:pl-4 dark:sm:border-[#222222]">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[#787878]">{t.fieldPulse.whoFeelsItFirst}</p>
+              <p class="mt-1 text-[14.5px] leading-[1.65] text-[#2E2E2E] dark:text-[#CFCFCF]">{signal.fieldPulse.whoFeelsItFirst}</p>
+            </div>
           </div>
         </div>
 
-        {/* Main Post Content Column */}
-        <div class="min-w-0 flex-1">
-          <div
-            id={`panel-pulse-${groupId}`}
-            role="tabpanel"
-            data-reading-panel="pulse"
-            hidden={defaultMode !== 'pulse'}
-            class="space-y-5"
-          >
-            <ul class="space-y-3 text-[14.5px] leading-[1.72] text-[#262626] dark:text-[#D4D4D4]">
-              {
-                signal.fieldPulse.summary.map((point) => (
-                  <li class="flex items-start gap-3">
-                    <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--al-accent)]" />
-                    <span>{point}</span>
-                  </li>
-                ))
-              }
-            </ul>
-
-            <div class="grid grid-cols-1 gap-4 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-4 sm:grid-cols-2 dark:border-[#222222] dark:bg-[#151515]">
-              <div>
-                <p class="font-mono text-[11px] uppercase tracking-wider text-[#787878]">{t.fieldPulse.keyIndicator}</p>
-                <p class="mt-1 text-[16px] font-semibold text-[var(--al-accent)]">{signal.fieldPulse.keyMetric.value}</p>
-                <p class="mt-0.5 text-[13px] leading-relaxed text-[#666666] dark:text-[#8E8E8E]">{signal.fieldPulse.keyMetric.label}</p>
-              </div>
-              <div class="sm:border-l sm:border-[#EAEAEA] sm:pl-4 dark:sm:border-[#222222]">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-[#787878]">{t.fieldPulse.whoFeelsItFirst}</p>
-                <p class="mt-1 text-[14.5px] leading-[1.65] text-[#2E2E2E] dark:text-[#CFCFCF]">{signal.fieldPulse.whoFeelsItFirst}</p>
-              </div>
-            </div>
+        <div
+          id={`panel-deep-${groupId}`}
+          role="tabpanel"
+          data-reading-panel="deep"
+          hidden={defaultMode !== 'deep'}
+          class="space-y-6"
+        >
+          <div class="space-y-4 text-[14.5px] leading-[1.72] text-[#262626] dark:text-[#D4D4D4]">
+            {signal.deepDive.analysis.map((paragraph) => <p>{paragraph}</p>)}
           </div>
-
-          <div
-            id={`panel-deep-${groupId}`}
-            role="tabpanel"
-            data-reading-panel="deep"
-            hidden={defaultMode !== 'deep'}
-            class="space-y-6"
-          >
-            <div class="space-y-4 text-[14.5px] leading-[1.72] text-[#262626] dark:text-[#D4D4D4]">
-              {signal.deepDive.analysis.map((paragraph) => <p>{paragraph}</p>)}
-            </div>
-          </div>
-
-          {/* 3. Sources — Clean Clickable Platform Logo Buttons Only (Direct Source URLs) */}
-          <section class="mt-7 border-t border-[#E6E6E6] pt-5 dark:border-[#202020]">
-            <h2 class="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-[#787878]">
-              {t.sourcesLabel}
-            </h2>
-
-            <div class="flex flex-wrap items-center gap-1.5">
-              {
-                platformLinks.map((plat) => (
-                  <a
-                    href={plat.url}
-                    title={plat.title}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-[#F6F6F6] px-2.5 py-1 text-[11.5px] text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:bg-[var(--al-accent-soft)] hover:text-[#141414] dark:border-[#252525] dark:bg-[#161616] dark:text-[#969696] dark:hover:text-[#F2F2F2]"
-                  >
-                    <Fragment set:html={plat.iconSvg} />
-                    <span>{plat.label}</span>
-                  </a>
-                ))
-              }
-            </div>
-          </section>
         </div>
-      </div>
 
-      {/* 5. Comments (Instagram-style compact composer + Stack Overflow vertical vote stack per comment) */}
-      <section id="comments" class="mt-8 border-t border-[#E6E6E6] pt-7 dark:border-[#1F1F1F]">
-        <div class="mb-4 flex items-center justify-between">
-          <h2 class="text-[14.5px] font-medium text-[#262626] dark:text-[#D4D4D4]">
-            {t.comments.title}
+        {/* 3. Sources — Direct Primary Source Links */}
+        <section class="mt-7 border-t border-[#E6E6E6] pt-5 dark:border-[#202020]">
+          <h2 class="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-[#787878]">
+            {t.sourcesLabel}
           </h2>
-          <span
-            data-comment-count-key={signal.translationKey}
-            data-base-comments={signal.stats.comments}
-            class="font-mono text-xs text-[#737373]"
-          >
-            {signal.stats.comments}
-          </span>
-        </div>
 
-        <form
-          id="comment-composer-form"
-          data-tkey={signal.translationKey}
-          data-just-now={t.comments.justNow}
-          class="mb-5 flex items-center gap-2 rounded-full border border-[#E2E2E2] bg-[#FFFFFF] py-1.5 pr-1.5 pl-4 transition-colors focus-within:border-[var(--al-accent-border)] dark:border-[#262626] dark:bg-[#151515]"
-        >
-          <input
-            id="comment-composer-input"
-            type="text"
-            autocomplete="off"
-            placeholder={t.comments.placeholder}
-            class="w-full bg-transparent text-[13.5px] text-[#141414] placeholder-[#808080] focus:outline-none dark:text-[#E8E8E8] dark:placeholder-[#666666]"
-          />
-          <button
-            id="comment-submit-btn"
-            type="submit"
-            disabled
-            data-ready="false"
-            aria-label={t.comments.submit}
-            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECECEC] text-[#A3A3A3] transition-all disabled:cursor-not-allowed disabled:opacity-50 data-[ready=true]:cursor-pointer data-[ready=true]:bg-[var(--al-accent)] data-[ready=true]:text-[#FFFFFF] data-[ready=true]:opacity-100 dark:bg-[#222222] dark:text-[#5C5C5C] dark:data-[ready=true]:text-[#111111]"
-          >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 19V5" />
-              <path d="m5 12 7-7 7 7" />
-            </svg>
-          </button>
-        </form>
+          <div class="flex flex-wrap items-center gap-1.5">
+            {
+              platformLinks.map((plat) => (
+                <a
+                  href={plat.url}
+                  title={plat.title}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E4] bg-[#F6F6F6] px-2.5 py-1 text-[11.5px] text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:bg-[var(--al-accent-soft)] hover:text-[#141414] dark:border-[#252525] dark:bg-[#161616] dark:text-[#969696] dark:hover:text-[#F2F2F2]"
+                >
+                  <Fragment set:html={plat.iconSvg} />
+                  <span>{plat.label}</span>
+                </a>
+              ))
+            }
+          </div>
+        </section>
 
-        <div
-          id="user-submitted-comments"
-          data-tkey={signal.translationKey}
-          data-you-role={t.comments.youRole}
-        ></div>
-
-        <div class="divide-y divide-[#E6E6E6] dark:divide-[#202020]">
-          {
-            (signal.initialComments ?? []).map((c) => {
-              const voteKey = `c:${signal.translationKey}:${c.id}`;
-              return (
-                <div class="flex items-start gap-3 py-4">
-                  {/* Stack Overflow vertical vote stack for comment */}
-                  <div class="flex w-7 shrink-0 flex-col items-center pt-0.5">
-                    <button
-                      type="button"
-                      data-vote-btn="up"
-                      data-vote-key={voteKey}
-                      data-active="false"
-                      aria-label={t.actions.upvote}
-                      class="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded text-[#8A8A8A] transition-colors hover:bg-[#EFEFEF] hover:text-[#141414] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666] dark:hover:bg-[#1E1E1E] dark:hover:text-[#E5E5E5]"
-                    >
-                      <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <polygon points="12 5 21 17 3 17" />
-                      </svg>
-                    </button>
-                    <span
-                      data-vote-score={voteKey}
-                      data-vote-base={c.likes}
-                      class="font-mono text-[11px] font-medium tabular-nums text-[#525252] dark:text-[#969696]"
-                    >
-                      {c.likes}
-                    </span>
-                    <button
-                      type="button"
-                      data-vote-btn="down"
-                      data-vote-key={voteKey}
-                      data-active="false"
-                      aria-label={t.actions.downvote}
-                      class="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded text-[#8A8A8A] transition-colors hover:bg-[#EFEFEF] hover:text-[#141414] data-[active=true]:text-[#141414] dark:text-[#666666] dark:hover:bg-[#1E1E1E] dark:hover:text-[#E5E5E5] dark:data-[active=true]:text-[#E5E5E5]"
-                    >
-                      <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <polygon points="12 19 21 7 3 7" />
-                      </svg>
-                    </button>
-                  </div>
-
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2 text-xs">
-                      <div class="flex items-center gap-2">
-                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#EFEFEF] font-mono text-[10px] font-medium text-[#525252] dark:bg-[#202020] dark:text-[#9A9A9A]">
-                          {c.author.slice(0, 2).toUpperCase()}
-                        </span>
-                        <span class="font-medium text-[#262626] dark:text-[#C8C8C8]">{c.author}</span>
-                        <span class="text-[#787878] dark:text-[#666666]">· {c.role}</span>
-                      </div>
-                      <span class="text-[#787878] dark:text-[#666666]">{c.timeAgo}</span>
-                    </div>
-                    <p class="mt-1.5 text-[14px] leading-relaxed text-[#404040] dark:text-[#B5B5B5]">
-                      {c.text}
-                    </p>
-                  </div>
-                </div>
-              );
-            })
-          }
-        </div>
-      </section>
+        {/* 4. Honest Corrections, Copyright & AI Methodology Channel */}
+        <section class="mt-8 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 dark:border-[#222222] dark:bg-[#151515]">
+          <h2 class="text-[14px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
+            {t.feedback.title}
+          </h2>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-[#666666] dark:text-[#969696]">
+            {t.feedback.body}
+          </p>
+          <div class="mt-3.5 flex flex-wrap items-center gap-2.5">
+            <a
+              href={reportHref}
+              class="inline-flex items-center gap-1.5 rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--al-accent)] transition-opacity hover:opacity-85"
+            >
+              <span>{t.feedback.reportCta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={`/${lang}/legal/ai-transparency/`}
+              class="inline-flex items-center rounded-full border border-[#DCDCDC] px-3.5 py-1.5 text-[12px] text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] dark:border-[#2B2B2B] dark:text-[#9A9A9A] dark:hover:border-[#4A4A4A] dark:hover:text-[#F0F0F0]"
+            >
+              {t.feedback.aiMethodologyCta}
+            </a>
+          </div>
+        </section>
+      </div>
     </article>
   )
 }

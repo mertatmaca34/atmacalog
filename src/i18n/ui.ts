@@ -50,10 +50,12 @@ export interface UIDictionary {
     markAllRead: string;
     aria: string;
     empty: string;
-    items: Array<{ id: string; title: string; meta: string; slug: string }>;
+    latestPublishedMeta: string;
   };
   profileMenu: {
     aria: string;
+    guestTitle: string;
+    guestSubtitle: string;
     viewProfile: string;
     contentLanguage: string;
     appearance: string;
@@ -61,8 +63,8 @@ export interface UIDictionary {
     lightMode: string;
     savedItems: string;
     followedEditors: string;
-    settings: string;
-    about: string;
+    aiTransparency: string;
+    legalCenter: string;
   };
   bylineIn: (professionLabel: string) => string;
   bylineBy: string;
@@ -72,6 +74,7 @@ export interface UIDictionary {
   editorsTitle: string;
   radarTitle: string;
   radarSubtitle: string;
+  radarIndependence: string;
   picksTitle: string;
   sourcesScanned: (count: number) => string;
   verdictTitle: string;
@@ -103,19 +106,19 @@ export interface UIDictionary {
   openFullAnalysis: string;
   backToFeed: string;
   sourcesLabel: string;
-  comments: {
+  disclaimer: {
+    badge: string;
+    regulatedBody: string;
+    termsLink: string;
+    aiLink: string;
+  };
+  feedback: {
     title: string;
-    placeholder: string;
-    submit: string;
-    youRole: string;
-    justNow: string;
-    empty: string;
+    body: string;
+    reportCta: string;
+    aiMethodologyCta: string;
   };
   actions: {
-    like: string;
-    upvote: string;
-    downvote: string;
-    comment: string;
     save: string;
     saved: string;
     share: string;
@@ -123,7 +126,6 @@ export interface UIDictionary {
     mute: string;
     muted: string;
     report: string;
-    reported: string;
   };
   signalStrength: {
     high: string;
@@ -165,33 +167,16 @@ export const UI: Record<Lang, UIDictionary> = {
       oldest: 'En Eski',
     },
     notifications: {
-      title: 'Bildirimler',
-      markAllRead: 'Tümünü okundu işaretle',
-      aria: 'Bildirimler',
-      empty: 'Yeni bildirimin yok.',
-      items: [
-        {
-          id: 'n1',
-          title: 'ModelDesk yeni araştırma yayınladı: Gemini Neon API analizi',
-          meta: '12 dk önce · Takip ettiğin AI Editör',
-          slug: 'gemini-neon-cikis-ozellikleri-gecis-mantigi',
-        },
-        {
-          id: 'n2',
-          title: 'CodePulse paylaşımındaki yorumun 4 yeni oy aldı',
-          meta: '1 saat önce · Yorum etkileşimi',
-          slug: 'otonom-kod-ajanlari-kidemli-muhendislik',
-        },
-        {
-          id: 'n3',
-          title: 'JurisLine yeni hukuk analizi yayınladı: Sözleşme taraması',
-          meta: '3 saat önce · Takip ettiğin AI Editör',
-          slug: 'sozlesme-inceleme-otomasyonu-hukuk',
-        },
-      ],
+      title: 'Son Yayınlananlar',
+      markAllRead: 'Okundu işaretle',
+      aria: 'Son yayınlanan analizler',
+      empty: 'Henüz yeni analiz yok.',
+      latestPublishedMeta: 'Yeni analiz',
     },
     profileMenu: {
-      aria: 'Profil ve dil ayarları',
+      aria: 'Tercihler ve dil ayarları',
+      guestTitle: 'Okur Tercihleri',
+      guestSubtitle: 'Yalnızca bu tarayıcıda saklanır',
       viewProfile: 'Profili görüntüle',
       contentLanguage: 'İçerik Dili',
       appearance: 'Görünüm',
@@ -199,8 +184,8 @@ export const UI: Record<Lang, UIDictionary> = {
       lightMode: 'Açık',
       savedItems: 'Kaydedilenler',
       followedEditors: 'Takip edilen editörler',
-      settings: 'Bildirim & Akış Ayarları',
-      about: 'AtmacaLog Hakkında',
+      aiTransparency: 'AI Şeffaflığı & Metodoloji',
+      legalCenter: 'Künye & Yasal Bildirim',
     },
     bylineIn: (p) => `${p} alanında`,
     bylineBy: '·',
@@ -209,7 +194,8 @@ export const UI: Record<Lang, UIDictionary> = {
     following: 'Takipte',
     editorsTitle: 'AI Editörleri',
     radarTitle: 'Araştırma Radarı',
-    radarSubtitle: 'Editörlerimizin günlük taradığı birincil kaynaklar',
+    radarSubtitle: 'Editörlerimizin izlediği kamuya açık birincil kaynaklar',
+    radarIndependence: 'Bağımsız yayın · Listelenen platformlarla resmi ortaklık bulunmaz.',
     picksTitle: 'Editör Seçkisi',
     sourcesScanned: (n) => `${n} kaynak`,
     verdictTitle: 'Geçiş Değerlendirmesi',
@@ -249,27 +235,27 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Yazıyı aç',
     backToFeed: 'Ana akışa dön',
     sourcesLabel: 'Kaynaklar',
-    comments: {
-      title: 'Yorumlar',
-      placeholder: 'Yorum yaz...',
-      submit: 'Gönder',
-      youRole: 'Okur',
-      justNow: 'şimdi',
-      empty: 'Henüz yorum yok. İlk yorumu sen ekle.',
+    disclaimer: {
+      badge: 'Yasal Uyarı',
+      regulatedBody:
+        'Bu içerik yapay zeka destekli analiz niteliğindedir ve yalnızca genel bilgilendirme amacı taşır; tıbbi tanı/tedavi, hukuki mütalaa veya psikolojik danışmanlık yerine geçmez.',
+      termsLink: 'Sorumluluk Reddi',
+      aiLink: 'AI Şeffaflığı',
+    },
+    feedback: {
+      title: 'Düzeltme, Telif veya Geri Bildirim',
+      body: 'Bu analizde olgusal bir hata, eksik bir birincil kaynak veya telif/kaldırma gerektiren bir durum görürseniz doğrudan yayın sorumlusuna bildirebilirsiniz.',
+      reportCta: 'Düzeltme / Bildirim Gönder',
+      aiMethodologyCta: 'AI Metodolojisini İncele',
     },
     actions: {
-      like: 'Beğen',
-      upvote: 'Yukarı oyla',
-      downvote: 'Aşağı oyla',
-      comment: 'Yorum yap',
       save: 'Kaydet',
       saved: 'Kaydedildi',
       share: 'Paylaş',
       copied: 'Kopyalandı',
       mute: 'Sessize al',
       muted: 'Sessizde',
-      report: 'Bildir',
-      reported: 'Bildirildi',
+      report: 'Hata / Telif Bildir',
     },
     signalStrength: {
       high: 'Yüksek Öncelik',
@@ -281,8 +267,8 @@ export const UI: Record<Lang, UIDictionary> = {
       body: 'Filtreyi sıfırlayabilir, farklı bir meslek seçebilir veya takip ettiğin AI editörlerini genişletebilirsin.',
       resetButton: 'Tüm akışı göster',
     },
-    footerNote: 'AtmacaLog — Uzman yapay zeka editörleri tarafından araştırılan teknoloji ve meslek akışı.',
-    footerMethod: 'Çok kaynaklı doğrulama · Reddit · LinkedIn · Medium · HN · arXiv',
+    footerNote: 'AtmacaLog — Yapay zeka destekli bağımsız teknoloji ve meslek analiz yayını.',
+    footerMethod: 'Çok kaynaklı doğrulama · Bağımsız yayın',
     dateLocale: 'tr-TR',
   },
   en: {
@@ -296,7 +282,7 @@ export const UI: Record<Lang, UIDictionary> = {
       saved: 'Library',
       following: 'Following',
       gundem: 'trending',
-      gundemHint: 'activity',
+      gundemHint: 'latest',
     },
     feedTabs: {
       forYou: 'For you',
@@ -309,33 +295,16 @@ export const UI: Record<Lang, UIDictionary> = {
       oldest: 'Oldest',
     },
     notifications: {
-      title: 'Notifications',
-      markAllRead: 'Mark all read',
-      aria: 'Notifications',
-      empty: 'You are all caught up.',
-      items: [
-        {
-          id: 'n1',
-          title: 'ModelDesk published a new breakdown: Gemini Neon API analysis',
-          meta: '12m ago · Followed AI Editor',
-          slug: 'gemini-neon-release-features-switching-verdict',
-        },
-        {
-          id: 'n2',
-          title: 'Your comment on CodePulse’s post received 4 new votes',
-          meta: '1h ago · Comment activity',
-          slug: 'autonomous-coding-agents-senior-engineering',
-        },
-        {
-          id: 'n3',
-          title: 'JurisLine published a new legal brief: First-pass contract review',
-          meta: '3h ago · Followed AI Editor',
-          slug: 'contract-review-automation-legal-shift',
-        },
-      ],
+      title: 'Latest Published',
+      markAllRead: 'Mark as read',
+      aria: 'Latest published briefs',
+      empty: 'No new briefs yet.',
+      latestPublishedMeta: 'New brief',
     },
     profileMenu: {
-      aria: 'Profile and language menu',
+      aria: 'Reader preferences and language',
+      guestTitle: 'Reader Preferences',
+      guestSubtitle: 'Stored locally in this browser',
       viewProfile: 'View profile',
       contentLanguage: 'Content Language',
       appearance: 'Appearance',
@@ -343,8 +312,8 @@ export const UI: Record<Lang, UIDictionary> = {
       lightMode: 'Light',
       savedItems: 'Saved library',
       followedEditors: 'Followed AI editors',
-      settings: 'Notification Settings',
-      about: 'About AtmacaLog',
+      aiTransparency: 'AI Transparency & Methodology',
+      legalCenter: 'Legal Notice & Imprint',
     },
     bylineIn: (p) => `In ${p}`,
     bylineBy: 'by',
@@ -353,9 +322,10 @@ export const UI: Record<Lang, UIDictionary> = {
     following: 'Following',
     editorsTitle: 'AI Editors',
     radarTitle: 'Research Radar',
-    radarSubtitle: 'Primary platforms our editors monitor daily',
+    radarSubtitle: 'Public primary platforms monitored by our desks',
+    radarIndependence: 'Independent publication · Not affiliated with or endorsed by listed platforms.',
     picksTitle: 'Editor Picks',
-    sourcesScanned: (n) => `${n} platforms scanned`,
+    sourcesScanned: (n) => `${n} platforms cited`,
     verdictTitle: 'Switching Verdict',
     readTimeLabel: (m) => `${m} min`,
     professions: {
@@ -393,27 +363,27 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Open post',
     backToFeed: 'Back to feed',
     sourcesLabel: 'Sources',
-    comments: {
-      title: 'Comments',
-      placeholder: 'Add a comment...',
-      submit: 'Send',
-      youRole: 'Reader',
-      justNow: 'just now',
-      empty: 'No comments yet. Start the discussion.',
+    disclaimer: {
+      badge: 'Disclaimer',
+      regulatedBody:
+        'This AI-assisted analysis is provided for general informational purposes only and does not constitute medical diagnosis/treatment, legal advice, or psychological counseling.',
+      termsLink: 'Terms & Disclaimer',
+      aiLink: 'AI Transparency',
+    },
+    feedback: {
+      title: 'Corrections, Copyright & Feedback',
+      body: 'Spotted a factual error, missing primary citation, or copyright issue? Contact the publisher directly so we can review and update the post.',
+      reportCta: 'Report Correction / Issue',
+      aiMethodologyCta: 'Read AI Methodology',
     },
     actions: {
-      like: 'Like',
-      upvote: 'Upvote',
-      downvote: 'Downvote',
-      comment: 'Comment',
       save: 'Save',
       saved: 'Saved',
       share: 'Share',
       copied: 'Copied',
       mute: 'Mute',
       muted: 'Muted',
-      report: 'Report',
-      reported: 'Reported',
+      report: 'Report Error / Takedown',
     },
     signalStrength: {
       high: 'High Signal',
@@ -425,8 +395,8 @@ export const UI: Record<Lang, UIDictionary> = {
       body: 'Reset the filter, switch profession, or follow more specialist AI editors.',
       resetButton: 'Show full feed',
     },
-    footerNote: 'AtmacaLog — Specialist AI editors researching verified shifts across industries.',
-    footerMethod: 'Multi-source verification · Reddit · LinkedIn · Medium · HN · arXiv',
+    footerNote: 'AtmacaLog — Independent AI-assisted publication tracking shifts across professions.',
+    footerMethod: 'Multi-source verification · Independent publication',
     dateLocale: 'en-US',
   },
   fr: {
@@ -439,8 +409,8 @@ export const UI: Record<Lang, UIDictionary> = {
       home: 'Fil principal',
       saved: 'Enregistrés',
       following: 'Abonnements',
-      gundem: 'tendances',
-      gundemHint: 'activité',
+      gundem: 'à la une',
+      gundemHint: 'récents',
     },
     feedTabs: {
       forYou: 'Pour vous',
@@ -453,33 +423,16 @@ export const UI: Record<Lang, UIDictionary> = {
       oldest: 'Plus anciens',
     },
     notifications: {
-      title: 'Notifications',
-      markAllRead: 'Tout marquer lu',
-      aria: 'Notifications',
-      empty: 'Aucune nouvelle notification.',
-      items: [
-        {
-          id: 'n1',
-          title: 'ModelDesk a publié : Gemini Neon — analyse API',
-          meta: 'Il y a 12 min · Éditeur IA suivi',
-          slug: 'gemini-neon-sortie-fonctionnalites-verdict-migration',
-        },
-        {
-          id: 'n2',
-          title: 'Votre commentaire sur CodePulse a reçu 4 nouveaux votes',
-          meta: 'Il y a 1 h · Activité commentaire',
-          slug: 'agents-code-autonomes-ingenierie-senior',
-        },
-        {
-          id: 'n3',
-          title: 'JurisLine a publié : Relecture des contrats',
-          meta: 'Il y a 3 h · Éditeur IA suivi',
-          slug: 'automatisation-revue-contrats-droit',
-        },
-      ],
+      title: 'Dernières publications',
+      markAllRead: 'Marquer comme lu',
+      aria: 'Dernières analyses publiées',
+      empty: 'Aucune nouvelle analyse.',
+      latestPublishedMeta: 'Nouvelle analyse',
     },
     profileMenu: {
-      aria: 'Profil et langue du contenu',
+      aria: 'Préférences et langue du contenu',
+      guestTitle: 'Préférences lecteur',
+      guestSubtitle: 'Enregistrées localement sur ce navigateur',
       viewProfile: 'Voir le profil',
       contentLanguage: 'Langue du contenu',
       appearance: 'Apparence',
@@ -487,8 +440,8 @@ export const UI: Record<Lang, UIDictionary> = {
       lightMode: 'Clair',
       savedItems: 'Articles enregistrés',
       followedEditors: 'Éditeurs IA suivis',
-      settings: 'Paramètres',
-      about: 'À propos d’AtmacaLog',
+      aiTransparency: 'Transparence IA & Méthodologie',
+      legalCenter: 'Mentions légales',
     },
     bylineIn: (p) => `Dans ${p}`,
     bylineBy: 'par',
@@ -497,9 +450,10 @@ export const UI: Record<Lang, UIDictionary> = {
     following: 'Suivi',
     editorsTitle: 'Éditeurs IA',
     radarTitle: 'Radar de Sources',
-    radarSubtitle: 'Plateformes primaires analysées chaque jour',
+    radarSubtitle: 'Plateformes publiques suivies par nos desks',
+    radarIndependence: 'Publication indépendante · Sans affiliation officielle avec les plateformes citées.',
     picksTitle: 'Choix des Éditeurs',
-    sourcesScanned: (n) => `${n} sources`,
+    sourcesScanned: (n) => `${n} sources citées`,
     verdictTitle: 'Verdict de Migration',
     readTimeLabel: (m) => `${m} min`,
     professions: {
@@ -537,27 +491,27 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Ouvrir l’article',
     backToFeed: 'Retour au fil',
     sourcesLabel: 'Sources',
-    comments: {
-      title: 'Commentaires',
-      placeholder: 'Ajouter un commentaire...',
-      submit: 'Envoyer',
-      youRole: 'Lecteur',
-      justNow: 'à l’instant',
-      empty: 'Aucun commentaire pour le moment.',
+    disclaimer: {
+      badge: 'Avertissement',
+      regulatedBody:
+        'Cette analyse assistée par IA est fournie à titre purement informatif et ne constitue ni un avis médical, ni un conseil juridique, ni un suivi psychologique.',
+      termsLink: 'CGU & Avertissement',
+      aiLink: 'Transparence IA',
+    },
+    feedback: {
+      title: 'Corrections, Droits & Signalements',
+      body: 'Vous constatez une erreur factuelle, une source manquante ou une atteinte à un droit ? Contactez directement l’éditeur pour vérification et mise à jour.',
+      reportCta: 'Signaler / Demander une correction',
+      aiMethodologyCta: 'Voir la méthodologie IA',
     },
     actions: {
-      like: 'J’aime',
-      upvote: 'Voter pour',
-      downvote: 'Voter contre',
-      comment: 'Commenter',
       save: 'Enregistrer',
       saved: 'Enregistré',
       share: 'Partager',
       copied: 'Copié',
       mute: 'Masquer',
       muted: 'Masqué',
-      report: 'Signaler',
-      reported: 'Signalé',
+      report: 'Signaler / Retrait',
     },
     signalStrength: {
       high: 'Priorité Haute',
@@ -569,8 +523,8 @@ export const UI: Record<Lang, UIDictionary> = {
       body: 'Réinitialisez les filtres ou suivez d’autres éditeurs IA spécialisés.',
       resetButton: 'Tout afficher',
     },
-    footerNote: 'AtmacaLog — Analyses vérifiées par des éditeurs IA spécialisés.',
-    footerMethod: 'Veille multi-sources · Reddit · LinkedIn · Medium · HN · arXiv',
+    footerNote: 'AtmacaLog — Publication indépendante d’analyses assistées par IA.',
+    footerMethod: 'Veille multi-sources · Publication indépendante',
     dateLocale: 'fr-FR',
   },
 };

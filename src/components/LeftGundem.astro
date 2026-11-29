@@ -1,5 +1,5 @@
 ---
-import { UI, type Lang } from '../i18n/ui';
+import { formatSignalDate, UI, type Lang } from '../i18n/ui';
 import type { SignalData } from '../lib/signals';
 
 interface Props {
@@ -10,15 +10,15 @@ interface Props {
 
 const { lang, signals, activeSlug } = Astro.props;
 const t = UI[lang];
-const todayLabel = lang === 'tr' ? 'bugün' : lang === 'fr' ? 'auj.' : 'today';
-const weekLabel = lang === 'tr' ? 'hafta' : lang === 'fr' ? 'sem.' : 'week';
+const todayLabel = lang === 'tr' ? 'güncel' : lang === 'fr' ? 'récents' : 'recent';
+const weekLabel = lang === 'tr' ? 'tümü' : lang === 'fr' ? 'tous' : 'all';
 ---
 
 <aside
   id="left-gundem-sidebar"
   class="z-30 w-[224px] shrink-0 border-r border-[#E6E6E6] bg-[#FAFAFA] px-3 py-4 md:w-[250px] md:px-3.5 dark:border-[#1E1E1E] dark:bg-[#111111]"
 >
-  <!-- Pure Ekşi Sözlük-style Sol Gündem (flows naturally as page scrolls) -->
+  <!-- Clean Left Gündem (flows naturally as page scrolls) -->
   <div>
     <div class="mb-2.5 flex items-center justify-between gap-2 px-2">
       <h2 class="text-[14px] font-semibold tracking-tight text-[#333333] dark:text-[#B5B5B5]">
@@ -28,7 +28,7 @@ const weekLabel = lang === 'tr' ? 'hafta' : lang === 'fr' ? 'sem.' : 'week';
         <button
           type="button"
           data-gundem-window="today"
-          data-active="true"
+          data-active="false"
           class="cursor-pointer rounded px-1.5 py-0.5 text-[#737373] transition-colors data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666]"
         >
           {todayLabel}
@@ -36,7 +36,7 @@ const weekLabel = lang === 'tr' ? 'hafta' : lang === 'fr' ? 'sem.' : 'week';
         <button
           type="button"
           data-gundem-window="week"
-          data-active="false"
+          data-active="true"
           class="cursor-pointer rounded px-1.5 py-0.5 text-[#737373] transition-colors data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666]"
         >
           {weekLabel}
@@ -48,7 +48,7 @@ const weekLabel = lang === 'tr' ? 'hafta' : lang === 'fr' ? 'sem.' : 'week';
       {
         signals.map((item, idx) => {
           const isActive = item.slug === activeSlug;
-          const totalInteractions = item.stats.likes + item.stats.comments;
+          const shortDate = formatSignalDate(item.publishedAt, lang);
           const isToday = idx < 4;
           return (
             <li data-gundem-item data-is-today={isToday ? 'true' : 'false'}>
@@ -62,18 +62,17 @@ const weekLabel = lang === 'tr' ? 'hafta' : lang === 'fr' ? 'sem.' : 'week';
                 ]}
               >
                 <span class="line-clamp-2">{item.gundemTitle}</span>
-                <span
-                  data-gundem-count={item.translationKey}
-                  data-gundem-base={totalInteractions}
+                <time
+                  datetime={item.publishedAt}
                   class:list={[
-                    'shrink-0 pt-0.5 font-mono text-[11px] tabular-nums',
+                    'shrink-0 pt-0.5 font-mono text-[10.5px] whitespace-nowrap tabular-nums',
                     isActive
                       ? 'text-[var(--al-accent)]'
                       : 'text-[#808080] dark:text-[#666666] dark:group-hover:text-[#A3A3A3]',
                   ]}
                 >
-                  {totalInteractions}
-                </span>
+                  {shortDate}
+                </time>
               </a>
             </li>
           );
