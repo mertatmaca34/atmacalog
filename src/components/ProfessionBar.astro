@@ -172,6 +172,7 @@ const t = UI[lang];
           try {
             localStorage.setItem(STORAGE_PROF, activeProf);
           } catch (_) {}
+          window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { profession: activeProf } }));
         }
       }
 
@@ -227,6 +228,14 @@ const t = UI[lang];
 
       window.addEventListener('atmacalog:state-sync', function () {
         applyAll(false);
+      });
+
+      window.addEventListener('atmacalog:profession-sync', function (ev) {
+        const syncedProf = ev && ev.detail && ev.detail.profession;
+        if (syncedProf && validProfs.has(syncedProf)) {
+          activeProf = syncedProf;
+          applyAll(false);
+        }
       });
 
       try {

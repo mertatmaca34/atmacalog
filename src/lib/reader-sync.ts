@@ -1,0 +1,512 @@
+import {
+  deleteCurrentAccount,
+  isSupabaseConfigured,
+  sendMagicLink,
+  signInWithGoogle,
+  signInWithProvider,
+  signOutAccount,
+  supabase,
+  type OAuthProvider,
+  type User,
+} from './supabase';
+
+export const STORAGE_KEYS = {
+  saves: 'atmacalog-saves-v2',
+  follows: 'atmacalog-follows-v2',
+  mutes: 'atmacalog-mutes-v3',
+  profession: 'atmacalog-profession',
+  theme: 'atmacalog-theme',
+  lang: 'atmacalog-lang',
+} as const;
+
+export const DEFAULT_FOLLOWS = ['mert-models', 'kaan-eng', 'kerem-law'];
+const VALID_PROFESSIONS = new Set(['all', 'software', 'medicine', 'law', 'design', 'psychology', 'student']);
+const VALID_LANGS = new Set(['tr', 'en', 'fr']);
+
+export interface CloudPreferencesRow {
+  user_id: string;
+  display_name: string | null;
+  avatar_url: string | null;
+  profession: string;
+  saved_keys: string[];
+  followed_editors: string[];
+  muted_editors: string[];
+  preferred_lang: string;
+  theme: string;
+  updated_at?: string;
+}
+
+export interface ReaderProfileState {
+  configured: boolean;
+  loading: boolean;
+  user: User | null;
+  displayName: string;
+  avatarUrl: string;
+  email: string;
+  syncStatus: 'idle' | 'syncing' | 'synced' | 'error';
+  lastSyncedAt: string | null;
+}
+
+let activeUser: User | null = null;
+let activeProfileMeta = {
+  displayName: '',
+  avatarUrl: '',
+  email: '',
+};
+let syncStatus: ReaderProfileState['syncStatus'] = 'idle';
+let lastSyncedAt: string | null = null;
+let isApplyingCloud = false;
+let pushTimer: ReturnType<typeof setTimeout> | null = null;
+let hydratedUserId: string | null = null;
+let initialized = false;
+
+function readJsonArray(key: string, fallback: string[]): string[] {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return [...fallback];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [...fallback];
+  } catch (_) {
+    return [...fallback];
+  }
+}
+
+function writeJsonArray(key: string, values: string[]) {
+  try {
+    localStorage.setItem(key, JSON.stringify(Array.from(new Set(values))));
+  } catch (_) {}
+}
+
+export function readLocalPreferences() {
+  const docLang = document.documentElement.lang || 'tr';
+  const storedLang = (() => {
+    try {
+      return localStorage.getItem(STORAGE_KEYS.lang) || docLang;
+    } catch (_) {
+      return docLang;
+    }
+  })();
+  const storedProf = (() => {
+    try {
+      return localStorage.getItem(STORAGE_KEYS.profession) || 'all';
+    } catch (_) {
+      return 'all';
+    }
+  })();
+  const storedTheme = (() => {
+    try {
+      return localStorage.getItem(STORAGE_KEYS.theme) || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    } catch (_) {
+      return 'dark';
+    }
+  })();
+
+  return {
+    saves: readJsonArray(STORAGE_KEYS.saves, []),
+    follows: readJsonArray(STORAGE_KEYS.follows, DEFAULT_FOLLOWS),
+    mutes: readJsonArray(STORAGE_KEYS.mutes, []),
+    profession: VALID_PROFESSIONS.has(storedProf) ? storedProf : 'all',
+    preferred_lang: VALID_LANGS.has(storedLang) ? storedLang : 'tr',
+    theme: storedTheme === 'light' ? 'light' : 'dark',
+  };
+}
+
+export function getInitials(name: string, email: string): string {
+  const clean = (name || email || 'U').trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+  return clean.slice(0, 2).toUpperCase();
+}
+
+function deriveUserMeta(user: User, cloudRow?: Partial<CloudPreferencesRow> | null) {
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  const providerName =
+    (typeof meta.full_name === 'string' && meta.full_name) ||
+    (typeof meta.name === 'string' && meta.name) ||
+    (typeof meta.user_name === 'string' && meta.user_name) ||
+    (user.email ? user.email.split('@')[0] : 'Reader');
+  const providerAvatar =
+    (typeof meta.avatar_url === 'string' && meta.avatar_url) ||
+    (typeof meta.picture === 'string' && meta.picture) ||
+    '';
+
+  return {
+    displayName: (cloudRow?.display_name && cloudRow.display_name.trim()) || providerName,
+    avatarUrl: (cloudRow?.avatar_url && cloudRow.avatar_url.trim()) || providerAvatar,
+    email: user.email || '',
+  };
+}
+
+export function getReaderState(): ReaderProfileState {
+  return {
+    configured: isSupabaseConfigured,
+    loading: false,
+    user: activeUser,
+    displayName: activeProfileMeta.displayName,
+    avatarUrl: activeProfileMeta.avatarUrl,
+    email: activeProfileMeta.email,
+    syncStatus,
+    lastSyncedAt,
+  };
+}
+
+function emitAuthState() {
+  const state = getReaderState();
+  updateGlobalAuthUI(state);
+  window.dispatchEvent(new CustomEvent('atmacalog:auth-change', { detail: state }));
+}
+
+function setSyncStatus(next: ReaderProfileState['syncStatus'], timestamp?: string | null) {
+  syncStatus = next;
+  if (timestamp !== undefined) lastSyncedAt = timestamp;
+  emitAuthState();
+}
+
+export function updateGlobalAuthUI(state: ReaderProfileState) {
+  const signedIn = !!state.user;
+  const initials = getInitials(state.displayName, state.email);
+
+  document.querySelectorAll<HTMLElement>('[data-auth-guest]').forEach((el) => {
+    el.hidden = signedIn;
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-auth-user]').forEach((el) => {
+    el.hidden = !signedIn;
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-user-name]').forEach((el) => {
+    el.textContent = state.displayName || state.email || '';
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-user-email]').forEach((el) => {
+    el.textContent = state.email || '';
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-user-initials]').forEach((el) => {
+    el.textContent = initials;
+    el.hidden = !!(signedIn && state.avatarUrl);
+  });
+
+  document.querySelectorAll<HTMLImageElement>('[data-user-avatar]').forEach((img) => {
+    if (signedIn && state.avatarUrl) {
+      if (img.src !== state.avatarUrl) img.src = state.avatarUrl;
+      img.alt = state.displayName || 'Profile';
+      img.hidden = false;
+      img.onerror = () => {
+        img.hidden = true;
+        const wrap = img.parentElement;
+        const fallback = wrap?.querySelector<HTMLElement>('[data-user-initials]');
+        if (fallback) fallback.hidden = false;
+      };
+    } else {
+      img.hidden = true;
+    }
+  });
+}
+
+function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[]) {
+  isApplyingCloud = true;
+  try {
+    writeJsonArray(STORAGE_KEYS.saves, mergedSaves);
+    writeJsonArray(
+      STORAGE_KEYS.follows,
+      Array.isArray(row.followed_editors) ? row.followed_editors : DEFAULT_FOLLOWS
+    );
+    writeJsonArray(
+      STORAGE_KEYS.mutes,
+      Array.isArray(row.muted_editors) ? row.muted_editors : []
+    );
+
+    if (row.profession && VALID_PROFESSIONS.has(row.profession)) {
+      localStorage.setItem(STORAGE_KEYS.profession, row.profession);
+    }
+
+    if (row.theme === 'dark' || row.theme === 'light') {
+      localStorage.setItem(STORAGE_KEYS.theme, row.theme);
+      document.documentElement.classList.toggle('dark', row.theme === 'dark');
+    }
+
+    if (row.preferred_lang && VALID_LANGS.has(row.preferred_lang)) {
+      localStorage.setItem(STORAGE_KEYS.lang, row.preferred_lang);
+    }
+
+    const syncFn = (window as unknown as Record<string, unknown>).__atmacalogSyncDom;
+    if (typeof syncFn === 'function') {
+      (syncFn as () => void)();
+    } else {
+      window.dispatchEvent(
+        new CustomEvent('atmacalog:state-sync', {
+          detail: {
+            source: 'cloud',
+            saves: new Set(mergedSaves),
+            follows: new Set(row.followed_editors ?? DEFAULT_FOLLOWS),
+            mutes: new Set(row.muted_editors ?? []),
+            profession: row.profession,
+          },
+        })
+      );
+    }
+
+    window.dispatchEvent(
+      new CustomEvent('atmacalog:profession-sync', {
+        detail: { profession: row.profession || 'all' },
+      })
+    );
+  } catch (_) {
+  } finally {
+    setTimeout(() => {
+      isApplyingCloud = false;
+    }, 50);
+  }
+}
+
+export async function pushPreferencesToCloud(overrides?: { displayName?: string }): Promise<boolean> {
+  if (!supabase || !activeUser || isApplyingCloud) return false;
+
+  const local = readLocalPreferences();
+  const nextDisplayName =
+    overrides?.displayName !== undefined
+      ? overrides.displayName.trim() || activeProfileMeta.displayName
+      : activeProfileMeta.displayName;
+
+  if (overrides?.displayName !== undefined) {
+    activeProfileMeta.displayName = nextDisplayName;
+  }
+
+  setSyncStatus('syncing');
+
+  const payload: CloudPreferencesRow = {
+    user_id: activeUser.id,
+    display_name: nextDisplayName,
+    avatar_url: activeProfileMeta.avatarUrl || null,
+    profession: local.profession,
+    saved_keys: local.saves,
+    followed_editors: local.follows,
+    muted_editors: local.mutes,
+    preferred_lang: local.preferred_lang,
+    theme: local.theme,
+  };
+
+  const { data, error } = await supabase
+    .from('user_preferences')
+    .upsert(payload, { onConflict: 'user_id' })
+    .select('updated_at')
+    .maybeSingle();
+
+  if (error) {
+    setSyncStatus('error');
+    return false;
+  }
+
+  setSyncStatus('synced', data?.updated_at ?? new Date().toISOString());
+  return true;
+}
+
+export function scheduleCloudPush() {
+  if (!supabase || !activeUser || isApplyingCloud) return;
+  if (pushTimer) clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => {
+    pushTimer = null;
+    void pushPreferencesToCloud();
+  }, 350);
+}
+
+export async function hydrateUserFromCloud(user: User): Promise<void> {
+  if (!supabase) return;
+
+  activeUser = user;
+  activeProfileMeta = deriveUserMeta(user);
+  setSyncStatus('syncing');
+
+  const localBefore = readLocalPreferences();
+
+  const { data, error } = await supabase
+    .from('user_preferences')
+    .select('*')
+    .eq('user_id', user.id)
+    .maybeSingle<CloudPreferencesRow>();
+
+  if (error) {
+    setSyncStatus('error');
+    return;
+  }
+
+  if (!data) {
+    // First time row missing: create from current local guest preferences
+    await pushPreferencesToCloud();
+    hydratedUserId = user.id;
+    return;
+  }
+
+  activeProfileMeta = deriveUserMeta(user, data);
+
+  // Merge guest saves with cloud saves so nothing saved pre-login is lost
+  const cloudSaves = Array.isArray(data.saved_keys) ? data.saved_keys : [];
+  const mergedSaves = Array.from(new Set([...cloudSaves, ...localBefore.saves]));
+  const hasNewLocalSaves = mergedSaves.length > cloudSaves.length;
+
+  applyCloudToLocal(data, mergedSaves);
+  hydratedUserId = user.id;
+
+  if (hasNewLocalSaves) {
+    await pushPreferencesToCloud();
+  } else {
+    setSyncStatus('synced', data.updated_at ?? new Date().toISOString());
+  }
+}
+
+export function setProfessionPreference(profession: string) {
+  if (!VALID_PROFESSIONS.has(profession)) return;
+  try {
+    localStorage.setItem(STORAGE_KEYS.profession, profession);
+  } catch (_) {}
+  window.dispatchEvent(new CustomEvent('atmacalog:profession-sync', { detail: { profession } }));
+  scheduleCloudPush();
+}
+
+export function initReaderAuthSync() {
+  if (initialized) return;
+  initialized = true;
+
+  // Expose clean helper for inline scripts & profile/auth pages
+  const api = {
+    isConfigured: isSupabaseConfigured,
+    getState: getReaderState,
+    readLocalPreferences,
+    signInWithGoogle,
+    signInWithProvider,
+    sendMagicLink,
+    signOut: async () => {
+      const res = await signOutAccount();
+      activeUser = null;
+      hydratedUserId = null;
+      activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
+      setSyncStatus('idle', null);
+      return res;
+    },
+    deleteAccount: async () => {
+      const res = await deleteCurrentAccount();
+      if (res.ok) {
+        activeUser = null;
+        hydratedUserId = null;
+        activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
+        try {
+          localStorage.removeItem(STORAGE_KEYS.saves);
+          localStorage.removeItem(STORAGE_KEYS.follows);
+          localStorage.removeItem(STORAGE_KEYS.mutes);
+          localStorage.removeItem(STORAGE_KEYS.profession);
+        } catch (_) {}
+        setSyncStatus('idle', null);
+      }
+      return res;
+    },
+    pushPreferences: pushPreferencesToCloud,
+    scheduleCloudPush,
+    setProfessionPreference,
+    hydrateCurrentSession: async () => {
+      if (!supabase) return null;
+      const { data } = await supabase.auth.getSession();
+      if (data.session?.user) {
+        await hydrateUserFromCloud(data.session.user);
+        return data.session.user;
+      }
+      return null;
+    },
+  };
+
+  (window as unknown as Record<string, unknown>).__atmacalogAuth = api;
+
+  // Push local preference changes when signed in
+  window.addEventListener('atmacalog:state-sync', (ev) => {
+    const detail = (ev as CustomEvent).detail as { source?: string } | undefined;
+    if (detail?.source === 'cloud') return;
+    scheduleCloudPush();
+  });
+
+  window.addEventListener('atmacalog:pref-change', () => {
+    scheduleCloudPush();
+  });
+
+  // Delegated click handlers for OAuth (Google / GitHub) & Sign-Out across all pages
+  document.addEventListener('click', async (e) => {
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
+
+    const oauthBtn =
+      target.closest<HTMLElement>('[data-oauth-signin]') ||
+      target.closest<HTMLElement>('[data-google-signin]');
+    if (oauthBtn) {
+      e.preventDefault();
+      const lang = document.documentElement.lang || 'tr';
+      const rawProv = oauthBtn.getAttribute('data-oauth-signin');
+      const provider: OAuthProvider = rawProv === 'github' ? 'github' : 'google';
+
+      if (!isSupabaseConfigured) {
+        const notice = document.querySelector<HTMLElement>('[data-auth-config-notice]');
+        if (notice) {
+          notice.hidden = false;
+          notice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          window.location.href = `/${lang}/auth/`;
+        }
+        return;
+      }
+
+      oauthBtn.setAttribute('aria-busy', 'true');
+      oauthBtn.classList.add('opacity-70', 'pointer-events-none');
+      const res = await signInWithProvider(provider, lang);
+      if (!res.ok) {
+        oauthBtn.removeAttribute('aria-busy');
+        oauthBtn.classList.remove('opacity-70', 'pointer-events-none');
+        const errBox = document.querySelector<HTMLElement>('[data-auth-error]');
+        if (errBox) {
+          errBox.textContent = res.message || 'Authentication error';
+          errBox.hidden = false;
+        }
+      }
+      return;
+    }
+
+    const signOutBtn = target.closest<HTMLElement>('[data-signout-btn]');
+    if (signOutBtn) {
+      e.preventDefault();
+      await api.signOut();
+      const isProfilePage = /^\/(tr|en|fr)\/profile\/?$/.test(window.location.pathname);
+      if (isProfilePage) {
+        const lang = document.documentElement.lang || 'tr';
+        window.location.href = `/${lang}/`;
+      }
+    }
+  });
+
+  // Initial UI render in guest mode
+  emitAuthState();
+
+  if (!supabase) return;
+
+  // Hydrate existing session & listen for cross-tab auth changes
+  void supabase.auth.getSession().then(({ data }) => {
+    if (data.session?.user && hydratedUserId !== data.session.user.id) {
+      void hydrateUserFromCloud(data.session.user);
+    }
+  });
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT' || !session?.user) {
+      activeUser = null;
+      hydratedUserId = null;
+      activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
+      setSyncStatus('idle', null);
+      return;
+    }
+
+    if (
+      (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'USER_UPDATED') &&
+      hydratedUserId !== session.user.id
+    ) {
+      void hydrateUserFromCloud(session.user);
+    }
+  });
+}

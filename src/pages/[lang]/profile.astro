@@ -1,0 +1,538 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTH_UI } from '../../data/auth-ui';
+import { AI_EDITORS } from '../../data/editors';
+import { formatSignalDate, PROFESSION_ORDER, SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
+import { getAllSignals, getGundemSignals, type SignalData } from '../../lib/signals';
+
+export async function getStaticPaths() {
+  const allSignals = await getAllSignals();
+  return SUPPORTED_LANGS.map((lang) => ({
+    params: { lang },
+    props: { allSignals },
+  }));
+}
+
+interface Props {
+  allSignals: SignalData[];
+}
+
+const { allSignals } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const a = AUTH_UI[lang];
+const langSignals = allSignals.filter((s) => s.lang === lang);
+const gundemSignals = getGundemSignals(langSignals);
+
+const langLinks: Record<Lang, string> = {
+  tr: '/tr/profile/',
+  en: '/en/profile/',
+  fr: '/fr/profile/',
+};
+
+// Lightweight static signal index for rendering saved reading list on the client
+const signalIndex = langSignals.map((s) => ({
+  tKey: s.translationKey,
+  slug: s.slug,
+  title: s.title,
+  profession: t.professions[s.profession],
+  date: formatSignalDate(s.publishedAt, lang),
+  href: `/${lang}/${s.slug}/`,
+}));
+---
+
+<BaseLayout
+  lang={lang}
+  title={a.profilePage.pageTitle}
+  description={a.profilePage.metaDescription}
+  langLinks={langLinks}
+  gundemSignals={gundemSignals}
+  showRightRail={false}
+>
+  <main class="mx-auto w-full max-w-[820px] px-4 py-6 sm:px-8 sm:py-8">
+    <div class="mb-5">
+      <a
+        href={`/${lang}/`}
+        class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{t.backToFeed}</span>
+      </a>
+    </div>
+
+    <!-- Guest State Card (Shown when signed out) -->
+    <section
+      data-auth-guest
+      class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-6 sm:p-7 dark:border-[#222222] dark:bg-[#151515]"
+    >
+      <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--al-accent)]">
+        {a.profilePage.eyebrow}
+      </p>
+      <h1 class="mt-2 text-[22px] font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5]">
+        {a.profilePage.guestTitle}
+      </h1>
+      <p class="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#5C5C5C] dark:text-[#9A9A9A]">
+        {a.profilePage.guestBody}
+      </p>
+
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:max-w-sm">
+        <div class="rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] px-3.5 py-3 dark:border-[#242424] dark:bg-[#121212]">
+          <p data-saved-total class="font-mono text-lg font-semibold text-[#141414] dark:text-[#F2F2F2]">0</p>
+          <p class="mt-0.5 text-[11.5px] text-[#737373]">{a.profilePage.guestStatsSaved}</p>
+        </div>
+        <div class="rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] px-3.5 py-3 dark:border-[#242424] dark:bg-[#121212]">
+          <p data-followed-total class="font-mono text-lg font-semibold text-[#141414] dark:text-[#F2F2F2]">3</p>
+          <p class="mt-0.5 text-[11.5px] text-[#737373]">{a.profilePage.guestStatsFollowed}</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-oauth-signin="google"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] px-4 py-2 text-[13px] font-medium text-[#141414] transition-colors hover:border-[#999999] hover:bg-[#F7F7F7] dark:border-[#323232] dark:bg-[#1D1D1D] dark:text-[#F5F5F5] dark:hover:border-[#4A4A4A] dark:hover:bg-[#242424]"
+        >
+          <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89Z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.02c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.12A12 12 0 0 0 12 24Z" />
+            <path fill="#FBBC05" d="M5.28 14.26a7.2 7.2 0 0 1 0-4.52V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.12Z" />
+            <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.12c.95-2.85 3.6-4.97 6.72-4.97Z" />
+          </svg>
+          <span>{a.profilePage.guestSyncCta}</span>
+        </button>
+
+        <a
+          href={`/${lang}/auth/`}
+          class="inline-flex items-center px-2 py-1.5 text-[12.5px] text-[#737373] transition-colors hover:text-[#141414] dark:text-[#8E8E8E] dark:hover:text-[#F0F0F0]"
+        >
+          {a.profilePage.guestOtherCta} →
+        </a>
+      </div>
+
+      <div
+        data-auth-config-notice
+        hidden
+        role="status"
+        class="mt-4 rounded-lg border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-4 py-3 text-[12.5px] leading-relaxed text-[#404040] dark:text-[#D4D4D4]"
+      >
+        <p class="font-semibold text-[#141414] dark:text-[#F5F5F5]">{a.authPage.configTitle}</p>
+        <p class="mt-1">{a.authPage.configBody}</p>
+      </div>
+    </section>
+
+    <!-- Signed-In Profile View -->
+    <div data-auth-user hidden class="space-y-6">
+      <!-- 1. Identity & Sync Header -->
+      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] font-mono text-base font-semibold text-[var(--al-accent)]">
+              <img data-user-avatar hidden class="h-full w-full object-cover" referrerpolicy="no-referrer" alt="" />
+              <span data-user-initials>U</span>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 data-user-name class="text-[20px] font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5]"></h1>
+                <span
+                  id="profile-sync-pill"
+                  class="rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--al-accent)]"
+                >
+                  {a.syncedBadge}
+                </span>
+              </div>
+              <p data-user-email class="mt-0.5 font-mono text-xs text-[#737373]"></p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-signout-btn
+            class="cursor-pointer rounded-full border border-[#DCDCDC] px-3.5 py-1.5 text-xs font-medium text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] dark:border-[#2E2E2E] dark:text-[#A3A3A3] dark:hover:border-[#4A4A4A] dark:hover:text-[#F2F2F2]"
+          >
+            {a.signOut}
+          </button>
+        </div>
+
+        <!-- Inline Display Name Editor -->
+        <form id="profile-name-form" class="mt-5 flex flex-wrap items-end gap-2.5 border-t border-[#EAEAEA] pt-4 dark:border-[#202020]">
+          <div class="min-w-[200px] flex-1">
+            <label for="profile-name-input" class="block font-mono text-[11px] uppercase tracking-wider text-[#787878]">
+              {a.profilePage.displayNameLabel}
+            </label>
+            <input
+              id="profile-name-input"
+              type="text"
+              maxlength="60"
+              class="mt-1.5 w-full rounded-lg border border-[#DCDCDC] bg-[#FAFAFA] px-3 py-1.5 text-[13.5px] text-[#141414] focus:border-[var(--al-accent)] focus:outline-none dark:border-[#2C2C2C] dark:bg-[#121212] dark:text-[#F2F2F2]"
+            />
+          </div>
+          <button
+            type="submit"
+            class="cursor-pointer rounded-lg bg-[#141414] px-4 py-1.5 text-[13px] font-medium text-white transition-opacity hover:opacity-85 dark:bg-[#F2F2F2] dark:text-[#111111]"
+          >
+            {a.profilePage.saveNameButton}
+          </button>
+          <span id="profile-name-toast" hidden class="font-mono text-xs text-[var(--al-accent)]">
+            {a.profilePage.nameSavedToast}
+          </span>
+        </form>
+      </section>
+
+      <!-- 2. Default Profession Filter -->
+      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+        <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
+          {a.profilePage.professionTitle}
+        </h2>
+        <p class="mt-1 text-[13px] text-[#737373]">{a.profilePage.professionHint}</p>
+
+        <div id="profile-profession-pills" class="mt-4 flex flex-wrap gap-1.5">
+          {
+            PROFESSION_ORDER.map((key) => (
+              <button
+                type="button"
+                data-profile-prof={key}
+                data-active="false"
+                class="cursor-pointer rounded-full border border-[#E2E2E2] bg-transparent px-3.5 py-1 text-[12.5px] text-[#5C5C5C] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:text-[#969696] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
+              >
+                {t.professions[key]}
+              </button>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 3. Synced Saved Reading List -->
+      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
+            {a.profilePage.savedTitle}
+          </h2>
+          <span data-saved-total class="font-mono text-xs text-[#737373]">0</span>
+        </div>
+
+        <ul id="profile-saved-list" class="mt-4 divide-y divide-[#EFEFEF] dark:divide-[#202020]"></ul>
+        <p id="profile-saved-empty" class="mt-3 text-[13px] leading-relaxed text-[#737373]">
+          {a.profilePage.savedEmpty}
+        </p>
+      </section>
+
+      <!-- 4. Synced Followed & Muted AI Editors -->
+      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+        <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
+          {a.profilePage.editorsTitle}
+        </h2>
+        <p class="mt-1 text-[13px] text-[#737373]">{a.profilePage.editorsHint}</p>
+
+        <ul class="mt-4 divide-y divide-[#EFEFEF] dark:divide-[#202020]">
+          {
+            AI_EDITORS.map((ed) => (
+              <li class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+                <a href={`/${lang}/editor/${ed.id}/`} class="group flex min-w-0 items-center gap-3">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E0E0E0] bg-[#F2F2F2] font-mono text-[11px] font-medium text-[#525252] group-hover:border-[var(--al-accent-border)] group-hover:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#181818] dark:text-[#9A9A9A]">
+                    {ed.monogram}
+                  </span>
+                  <div class="min-w-0">
+                    <p class="truncate text-[13.5px] font-medium text-[#141414] dark:text-[#EAEAEA]">
+                      {ed.name}
+                    </p>
+                    <p class="truncate text-[12px] text-[#737373]">{ed.role[lang]}</p>
+                  </div>
+                </a>
+
+                <div class="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    data-profile-unmute={ed.id}
+                    hidden
+                    class="cursor-pointer rounded-full border border-[#DCDCDC] px-2.5 py-0.5 font-mono text-[11px] text-[#737373] hover:text-[#141414] dark:border-[#2E2E2E] dark:hover:text-[#F0F0F0]"
+                  >
+                    {a.profilePage.mutedBadge} · {a.profilePage.unmuteButton}
+                  </button>
+                  <button
+                    type="button"
+                    data-follow-editor={ed.id}
+                    data-label-follow={t.follow}
+                    data-label-following={t.following}
+                    data-active={ed.defaultFollowed ? 'true' : 'false'}
+                    class="cursor-pointer rounded-full border border-[#DCDCDC] px-3 py-1 text-[11.5px] text-[#525252] transition-colors data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#2E2E2E] dark:text-[#9A9A9A]"
+                  >
+                    {ed.defaultFollowed ? t.following : t.follow}
+                  </button>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- 5. KVKK / GDPR Data Export & Account Deletion -->
+      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+        <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
+          {a.profilePage.accountTitle}
+        </h2>
+
+        <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-[13px] text-[#525252] dark:text-[#A3A3A3]">{a.profilePage.exportHint}</p>
+          </div>
+          <button
+            id="profile-export-btn"
+            type="button"
+            class="shrink-0 cursor-pointer rounded-full border border-[#DCDCDC] px-3.5 py-1.5 text-xs font-medium text-[#262626] transition-colors hover:border-[#999999] dark:border-[#2E2E2E] dark:text-[#D4D4D4] dark:hover:border-[#4A4A4A]"
+          >
+            {a.profilePage.exportButton}
+          </button>
+        </div>
+
+        <div class="mt-4 border-t border-[#EAEAEA] pt-4 dark:border-[#202020]">
+          <p class="text-[12.5px] text-[#737373]">{a.profilePage.deleteHint}</p>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button
+              id="profile-delete-start"
+              type="button"
+              class="cursor-pointer rounded-full border border-red-300/70 px-3.5 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 dark:border-red-900/70 dark:text-red-400 dark:hover:bg-red-950/30"
+            >
+              {a.profilePage.deleteButton}
+            </button>
+            <div id="profile-delete-confirm-wrap" hidden class="flex flex-wrap items-center gap-2">
+              <button
+                id="profile-delete-confirm"
+                type="button"
+                class="cursor-pointer rounded-full bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
+              >
+                {a.profilePage.deleteConfirmButton}
+              </button>
+              <button
+                id="profile-delete-cancel"
+                type="button"
+                class="cursor-pointer rounded-full border border-[#DCDCDC] px-3.5 py-1.5 text-xs text-[#666666] dark:border-[#2E2E2E] dark:text-[#A3A3A3]"
+              >
+                {a.profilePage.deleteCancelButton}
+              </button>
+            </div>
+          </div>
+          <p id="profile-delete-error" hidden class="mt-2 text-xs text-red-600 dark:text-red-400">
+            {a.profilePage.deleteFailed}
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script
+    is:inline
+    define:vars={{
+      signalIndex,
+      lang,
+      removeLabel: a.profilePage.savedRemove,
+      syncedLabel: a.syncedBadge,
+      syncingLabel: a.syncingBadge,
+      syncErrorLabel: a.syncErrorBadge,
+    }}
+  >
+    (function () {
+      const byKey = new Map(signalIndex.map(function (item) { return [item.tKey, item]; }));
+
+      function readJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function renderProfileLists() {
+        const saves = readJson('atmacalog-saves-v2', []);
+        const mutes = new Set(readJson('atmacalog-mutes-v3', []));
+        const prof = (function () {
+          try { return localStorage.getItem('atmacalog-profession') || 'all'; } catch (_) { return 'all'; }
+        })();
+
+        // Profession pills
+        document.querySelectorAll('[data-profile-prof]').forEach(function (btn) {
+          btn.dataset.active = btn.getAttribute('data-profile-prof') === prof ? 'true' : 'false';
+        });
+
+        // Unmute buttons
+        document.querySelectorAll('[data-profile-unmute]').forEach(function (btn) {
+          const edId = btn.getAttribute('data-profile-unmute');
+          btn.hidden = !mutes.has(edId);
+        });
+
+        // Saved list
+        const listEl = document.getElementById('profile-saved-list');
+        const emptyEl = document.getElementById('profile-saved-empty');
+        if (listEl && emptyEl) {
+          listEl.innerHTML = '';
+          const matched = saves.map(function (k) { return byKey.get(k); }).filter(Boolean);
+          emptyEl.hidden = matched.length > 0;
+          matched.forEach(function (item) {
+            const li = document.createElement('li');
+            li.className = 'flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0';
+
+            const link = document.createElement('a');
+            link.href = item.href;
+            link.className = 'min-w-0 flex-1 group';
+
+            const titleP = document.createElement('p');
+            titleP.className = 'text-[14px] font-medium leading-snug text-[#141414] transition-opacity group-hover:opacity-80 dark:text-[#EFEFEF]';
+            titleP.textContent = item.title;
+
+            const metaP = document.createElement('p');
+            metaP.className = 'mt-1 font-mono text-[11px] text-[#737373]';
+            metaP.textContent = item.profession + ' · ' + item.date;
+
+            link.appendChild(titleP);
+            link.appendChild(metaP);
+
+            const rmBtn = document.createElement('button');
+            rmBtn.type = 'button';
+            rmBtn.setAttribute('data-save-btn', item.tKey);
+            rmBtn.className = 'shrink-0 cursor-pointer rounded-full border border-[#E2E2E2] px-2.5 py-0.5 text-[11px] text-[#737373] transition-colors hover:border-[#999999] hover:text-[#141414] dark:border-[#2A2A2A] dark:hover:border-[#4A4A4A] dark:hover:text-[#F0F0F0]';
+            rmBtn.textContent = removeLabel;
+
+            li.appendChild(link);
+            li.appendChild(rmBtn);
+            listEl.appendChild(li);
+          });
+        }
+      }
+
+      function renderAuthDetails(state) {
+        if (!state) return;
+        const nameInput = document.getElementById('profile-name-input');
+        if (nameInput && state.displayName && document.activeElement !== nameInput) {
+          nameInput.value = state.displayName;
+        }
+        const pill = document.getElementById('profile-sync-pill');
+        if (pill) {
+          if (state.syncStatus === 'syncing') pill.textContent = syncingLabel;
+          else if (state.syncStatus === 'error') pill.textContent = syncErrorLabel;
+          else pill.textContent = syncedLabel;
+        }
+      }
+
+      // Profession pill clicks
+      document.querySelectorAll('[data-profile-prof]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-profile-prof') || 'all';
+          if (window.__atmacalogAuth && window.__atmacalogAuth.setProfessionPreference) {
+            window.__atmacalogAuth.setProfessionPreference(val);
+          } else {
+            try { localStorage.setItem('atmacalog-profession', val); } catch (_) {}
+          }
+          renderProfileLists();
+        });
+      });
+
+      // Unmute clicks
+      document.querySelectorAll('[data-profile-unmute]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const edId = btn.getAttribute('data-profile-unmute');
+          const mutes = new Set(readJson('atmacalog-mutes-v3', []));
+          mutes.delete(edId);
+          try { localStorage.setItem('atmacalog-mutes-v3', JSON.stringify(Array.from(mutes))); } catch (_) {}
+          if (window.__atmacalogSyncDom) window.__atmacalogSyncDom();
+          renderProfileLists();
+        });
+      });
+
+      // Display name save
+      const nameForm = document.getElementById('profile-name-form');
+      if (nameForm) {
+        nameForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const input = document.getElementById('profile-name-input');
+          const toast = document.getElementById('profile-name-toast');
+          const val = (input && input.value ? input.value.trim() : '');
+          if (!val || !window.__atmacalogAuth) return;
+          const ok = await window.__atmacalogAuth.pushPreferences({ displayName: val });
+          if (ok && toast) {
+            toast.hidden = false;
+            setTimeout(function () { toast.hidden = true; }, 2000);
+          }
+        });
+      }
+
+      // JSON data export (KVKK / GDPR portability)
+      const exportBtn = document.getElementById('profile-export-btn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          const state = window.__atmacalogAuth ? window.__atmacalogAuth.getState() : null;
+          const prefs = window.__atmacalogAuth ? window.__atmacalogAuth.readLocalPreferences() : {};
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            service: 'AtmacaLog',
+            account: state && state.user ? {
+              id: state.user.id,
+              email: state.email,
+              displayName: state.displayName,
+            } : null,
+            preferences: prefs,
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'atmacalog-profile-data.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      // 2-step Account Delete
+      const delStart = document.getElementById('profile-delete-start');
+      const delWrap = document.getElementById('profile-delete-confirm-wrap');
+      const delConfirm = document.getElementById('profile-delete-confirm');
+      const delCancel = document.getElementById('profile-delete-cancel');
+      const delErr = document.getElementById('profile-delete-error');
+
+      if (delStart && delWrap) {
+        delStart.addEventListener('click', function () {
+          delStart.hidden = true;
+          delWrap.hidden = false;
+        });
+      }
+      if (delCancel && delStart && delWrap) {
+        delCancel.addEventListener('click', function () {
+          delWrap.hidden = true;
+          delStart.hidden = false;
+          if (delErr) delErr.hidden = true;
+        });
+      }
+      if (delConfirm) {
+        delConfirm.addEventListener('click', async function () {
+          if (!window.__atmacalogAuth) return;
+          delConfirm.setAttribute('disabled', 'true');
+          const res = await window.__atmacalogAuth.deleteAccount();
+          if (res && res.ok) {
+            window.location.replace('/' + lang + '/');
+          } else {
+            delConfirm.removeAttribute('disabled');
+            if (delErr) delErr.hidden = false;
+          }
+        });
+      }
+
+      window.addEventListener('atmacalog:state-sync', renderProfileLists);
+      window.addEventListener('atmacalog:profession-sync', renderProfileLists);
+      window.addEventListener('atmacalog:auth-change', function (e) {
+        renderAuthDetails(e.detail);
+        renderProfileLists();
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          renderProfileLists();
+          if (window.__atmacalogAuth) renderAuthDetails(window.__atmacalogAuth.getState());
+        });
+      } else {
+        renderProfileLists();
+        if (window.__atmacalogAuth) renderAuthDetails(window.__atmacalogAuth.getState());
+      }
+    })();
+  </script>
+</BaseLayout>

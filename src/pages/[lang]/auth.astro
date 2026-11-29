@@ -1,0 +1,389 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTH_UI } from '../../data/auth-ui';
+import { SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
+import { getAllSignals, getGundemSignals, type SignalData } from '../../lib/signals';
+
+export async function getStaticPaths() {
+  const allSignals = await getAllSignals();
+  return SUPPORTED_LANGS.map((lang) => ({
+    params: { lang },
+    props: { allSignals },
+  }));
+}
+
+interface Props {
+  allSignals: SignalData[];
+}
+
+const { allSignals } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const a = AUTH_UI[lang];
+const langSignals = allSignals.filter((s) => s.lang === lang);
+const gundemSignals = getGundemSignals(langSignals);
+
+const langLinks: Record<Lang, string> = {
+  tr: '/tr/auth/',
+  en: '/en/auth/',
+  fr: '/fr/auth/',
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={a.authPage.pageTitle}
+  description={a.authPage.metaDescription}
+  langLinks={langLinks}
+  gundemSignals={gundemSignals}
+  showRightRail={false}
+>
+  <main class="mx-auto w-full max-w-[460px] px-4 py-7 sm:py-10">
+    <div class="mb-4">
+      <a
+        href={`/${lang}/`}
+        class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{t.backToFeed}</span>
+      </a>
+    </div>
+
+    <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-6 sm:p-7 dark:border-[#222222] dark:bg-[#151515]">
+      <!-- Brand Eyebrow -->
+      <div class="flex items-center gap-2">
+        <svg viewBox="0 0 46 28" class="h-[15px] w-[25px] shrink-0 text-[var(--al-accent)]" fill="none" aria-hidden="true">
+          <path d="M2 24.5L13.8 8.2C15.8 5.5 18.7 4.2 22.2 4.2L15.4 14.4L10.4 24.5H2Z" fill="currentColor" opacity="0.45" />
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M12.6 24.5L21.5 10.6C23.9 6.8 27.4 4.8 31.8 4.8C36.3 4.8 39.9 6.9 42.2 10.5C43.2 12 43.8 13.7 44 15.4C42.1 13.3 39.8 12.4 37.1 12.5C35.2 12.6 33.8 13.5 32.9 15C32.1 16.3 31.8 18 32 20L32.4 24.5H12.6ZM31.4 8.7L36.2 9.8L33 11.3L31.4 8.7Z"
+            fill="currentColor"
+          />
+        </svg>
+        <p class="font-mono text-[10.5px] uppercase tracking-wider text-[var(--al-accent)]">
+          {a.authPage.eyebrow}
+        </p>
+      </div>
+
+      <h1 class="mt-3 text-[21px] leading-[1.28] font-bold tracking-[-0.02em] text-[#111111] dark:text-[#F5F5F5]">
+        {a.authPage.title}
+      </h1>
+
+      <p class="mt-1.5 text-[13.5px] leading-relaxed text-[#666666] dark:text-[#969696]">
+        {a.authPage.subtitle}
+      </p>
+
+      <!-- Compact Sync Capability Chips -->
+      <div class="mt-3.5 flex flex-wrap gap-1.5">
+        {
+          a.authPage.chips.map((chip) => (
+            <span class="rounded-full border border-[#E6E6E6] bg-[#F7F7F7] px-2.5 py-0.5 text-[11px] text-[#5C5C5C] dark:border-[#242424] dark:bg-[#1A1A1A] dark:text-[#9A9A9A]">
+              {chip}
+            </span>
+          ))
+        }
+      </div>
+
+      <!-- Dynamic Live Guest-Merge Notice (appears automatically if local saves or custom profession exist) -->
+      <div
+        id="auth-local-merge"
+        hidden
+        class="mt-4 rounded-lg border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#333333] dark:text-[#DCDCDC]"
+      >
+        <span id="auth-local-merge-text"></span>
+      </div>
+
+      <!-- Default Auth Form View -->
+      <div id="auth-methods-view" class="mt-5">
+        <!-- 1. Universal One-Click Google OAuth -->
+        <button
+          id="auth-google-btn"
+          type="button"
+          data-oauth-signin="google"
+          class="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] px-4 py-2.5 text-[13.5px] font-medium text-[#141414] transition-colors hover:border-[#999999] hover:bg-[#F7F7F7] dark:border-[#323232] dark:bg-[#1E1E1E] dark:text-[#F5F5F5] dark:hover:border-[#4A4A4A] dark:hover:bg-[#252525]"
+        >
+          <svg viewBox="0 0 24 24" class="h-[17px] w-[17px] shrink-0" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89Z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.02c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.12A12 12 0 0 0 12 24Z" />
+            <path fill="#FBBC05" d="M5.28 14.26a7.2 7.2 0 0 1 0-4.52V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.12Z" />
+            <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.12c.95-2.85 3.6-4.97 6.72-4.97Z" />
+          </svg>
+          <span>{a.continueWithGoogle}</span>
+        </button>
+
+        <!-- Subtle Divider -->
+        <div class="my-4 flex items-center gap-3">
+          <div class="h-px flex-1 bg-[#EAEAEA] dark:bg-[#242424]"></div>
+          <span class="font-mono text-[10.5px] text-[#808080] dark:text-[#666666]">
+            {a.authPage.orEmailDivider}
+          </span>
+          <div class="h-px flex-1 bg-[#EAEAEA] dark:bg-[#242424]"></div>
+        </div>
+
+        <!-- 2. Passwordless Magic Link Email Form -->
+        <form id="auth-magic-form" class="space-y-2.5" novalidate>
+          <div>
+            <label for="auth-email-input" class="sr-only">{a.authPage.emailLabel}</label>
+            <input
+              id="auth-email-input"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              required
+              placeholder={a.authPage.emailPlaceholder}
+              class="w-full rounded-lg border border-[#DCDCDC] bg-[#FAFAFA] px-3.5 py-2.5 text-[13.5px] text-[#141414] placeholder-[#8A8A8A] transition-colors focus:border-[var(--al-accent)] focus:bg-[#FFFFFF] focus:outline-none dark:border-[#2C2C2C] dark:bg-[#121212] dark:text-[#F2F2F2] dark:placeholder-[#666666] dark:focus:bg-[#161616]"
+            />
+          </div>
+          <button
+            id="auth-magic-submit"
+            type="submit"
+            class="inline-flex w-full cursor-pointer items-center justify-center rounded-lg bg-[#141414] px-4 py-2.5 text-[13.5px] font-medium text-white transition-opacity hover:opacity-88 dark:bg-[#F2F2F2] dark:text-[#111111]"
+          >
+            {a.authPage.emailSubmit}
+          </button>
+        </form>
+      </div>
+
+      <!-- Sent Confirmation State (Shown after Magic Link email is sent) -->
+      <div id="auth-magic-sent" hidden class="mt-5 rounded-lg border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] p-4">
+        <div class="flex items-start gap-2.5">
+          <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-[var(--al-accent)]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <div class="min-w-0 flex-1 text-[13px] leading-relaxed">
+            <p class="font-semibold text-[#141414] dark:text-[#F5F5F5]">{a.authPage.sentTitle}</p>
+            <p class="mt-1 text-[#4A4A4A] dark:text-[#C8C8C8]">
+              {a.authPage.sentBodyPrefix}{' '}
+              <strong id="auth-sent-email" class="font-mono text-[12px] text-[#141414] dark:text-[#F5F5F5]"></strong>{' '}
+              {a.authPage.sentBodySuffix}
+            </p>
+            <div class="mt-3 flex flex-wrap items-center gap-3 text-[12px]">
+              <button
+                id="auth-resend-btn"
+                type="button"
+                disabled
+                class="cursor-pointer font-medium text-[var(--al-accent)] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {a.authPage.resendWait} (60s)
+              </button>
+              <span aria-hidden="true" class="text-[#999999]">·</span>
+              <button
+                id="auth-change-email-btn"
+                type="button"
+                class="cursor-pointer text-[#666666] underline decoration-current/40 underline-offset-2 hover:text-[#141414] dark:text-[#9A9A9A] dark:hover:text-[#F0F0F0]"
+              >
+                {a.authPage.changeEmail}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Validation / Auth Error -->
+      <p
+        data-auth-error
+        hidden
+        role="alert"
+        class="mt-3 rounded-lg border border-red-300/60 bg-red-50 px-3.5 py-2 text-[12.5px] text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300"
+      ></p>
+
+      <!-- Graceful Unconfigured Notice (only shown if .env keys aren't set yet) -->
+      <div
+        data-auth-config-notice
+        hidden
+        role="status"
+        class="mt-4 rounded-lg border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-4 py-3 text-[12px] leading-relaxed text-[#404040] dark:text-[#D4D4D4]"
+      >
+        <p class="font-semibold text-[#141414] dark:text-[#F5F5F5]">{a.authPage.configTitle}</p>
+        <p class="mt-1">{a.authPage.configBody}</p>
+      </div>
+
+      <p class="mt-5 border-t border-[#EAEAEA] pt-3.5 text-[11.5px] leading-relaxed text-[#787878] dark:border-[#202020] dark:text-[#6E6E6E]">
+        {a.authPage.privacyNote}{' '}
+        <a
+          href={`/${lang}/legal/privacy/`}
+          class="underline decoration-current/40 underline-offset-2 hover:text-[#141414] dark:hover:text-[#F0F0F0]"
+        >
+          {a.authPage.privacyLinkLabel}
+        </a>
+      </p>
+    </section>
+
+    <!-- Anti-dark-pattern escape hatch -->
+    <div class="mt-4 text-center">
+      <a
+        href={`/${lang}/`}
+        class="text-[12px] text-[#787878] transition-colors hover:text-[#141414] dark:text-[#6E6E6E] dark:hover:text-[#D4D4D4]"
+      >
+        {a.authPage.continueGuest} →
+      </a>
+    </div>
+  </main>
+
+  <script
+    is:inline
+    define:vars={{
+      lang,
+      profLabels: t.professions,
+      copy: {
+        mergePrefix: a.authPage.mergePrefix,
+        mergeSavedUnit: a.authPage.mergeSavedUnit,
+        mergeProfPrefix: a.authPage.mergeProfPrefix,
+        mergeSuffix: a.authPage.mergeSuffix,
+        emailSubmit: a.authPage.emailSubmit,
+        emailSending: a.authPage.emailSending,
+        emailInvalid: a.authPage.emailInvalid,
+        resendWait: a.authPage.resendWait,
+        resendNow: a.authPage.resendNow,
+      },
+    }}
+  >
+    (function () {
+      function checkSignedIn(state) {
+        if (state && state.user) {
+          window.location.replace('/' + lang + '/profile/');
+        }
+      }
+
+      window.addEventListener('atmacalog:auth-change', function (e) {
+        checkSignedIn(e.detail);
+      });
+      if (window.__atmacalogAuth && window.__atmacalogAuth.getState) {
+        checkSignedIn(window.__atmacalogAuth.getState());
+      }
+
+      // Live Guest-Merge Callout: only show when the visitor actually has local saves or custom profession
+      try {
+        const rawSaves = localStorage.getItem('atmacalog-saves-v2');
+        const saves = rawSaves ? JSON.parse(rawSaves) : [];
+        const prof = localStorage.getItem('atmacalog-profession') || 'all';
+        const parts = [];
+        if (Array.isArray(saves) && saves.length > 0) {
+          parts.push(saves.length + ' ' + copy.mergeSavedUnit);
+        }
+        if (prof && prof !== 'all' && profLabels[prof]) {
+          parts.push(copy.mergeProfPrefix + ' ' + profLabels[prof]);
+        }
+        if (parts.length > 0) {
+          const box = document.getElementById('auth-local-merge');
+          const txt = document.getElementById('auth-local-merge-text');
+          if (box && txt) {
+            txt.textContent = copy.mergePrefix + ' ' + parts.join(' · ') + ' ' + copy.mergeSuffix;
+            box.hidden = false;
+          }
+        }
+      } catch (_) {}
+
+      // Passwordless Email (Magic Link) Flow
+      const form = document.getElementById('auth-magic-form');
+      const emailInput = document.getElementById('auth-email-input');
+      const submitBtn = document.getElementById('auth-magic-submit');
+      const methodsView = document.getElementById('auth-methods-view');
+      const sentView = document.getElementById('auth-magic-sent');
+      const sentEmailEl = document.getElementById('auth-sent-email');
+      const resendBtn = document.getElementById('auth-resend-btn');
+      const changeBtn = document.getElementById('auth-change-email-btn');
+      const errBox = document.querySelector('[data-auth-error]');
+      const cfgNotice = document.querySelector('[data-auth-config-notice]');
+
+      let lastEmail = '';
+      let cooldownTimer = null;
+
+      function startCooldown(seconds) {
+        if (!resendBtn) return;
+        let rem = seconds;
+        resendBtn.disabled = true;
+        resendBtn.textContent = copy.resendWait + ' (' + rem + 's)';
+        if (cooldownTimer) clearInterval(cooldownTimer);
+        cooldownTimer = setInterval(function () {
+          rem -= 1;
+          if (rem <= 0) {
+            clearInterval(cooldownTimer);
+            cooldownTimer = null;
+            resendBtn.disabled = false;
+            resendBtn.textContent = copy.resendNow;
+          } else {
+            resendBtn.textContent = copy.resendWait + ' (' + rem + 's)';
+          }
+        }, 1000);
+      }
+
+      async function triggerMagicLink(email) {
+        if (errBox) errBox.hidden = true;
+        if (cfgNotice) cfgNotice.hidden = true;
+
+        const clean = (email || '').trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) {
+          if (errBox) {
+            errBox.textContent = copy.emailInvalid;
+            errBox.hidden = false;
+          }
+          if (emailInput) emailInput.focus();
+          return;
+        }
+
+        if (!window.__atmacalogAuth || !window.__atmacalogAuth.isConfigured) {
+          if (cfgNotice) cfgNotice.hidden = false;
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = copy.emailSending;
+        }
+
+        const res = await window.__atmacalogAuth.sendMagicLink(clean, lang);
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = copy.emailSubmit;
+        }
+
+        if (!res || !res.ok) {
+          if (res && res.reason === 'not_configured') {
+            if (cfgNotice) cfgNotice.hidden = false;
+            return;
+          }
+          if (errBox) {
+            errBox.textContent = (res && res.message) || copy.emailInvalid;
+            errBox.hidden = false;
+          }
+          return;
+        }
+
+        lastEmail = clean;
+        if (sentEmailEl) sentEmailEl.textContent = clean;
+        if (methodsView) methodsView.hidden = true;
+        if (sentView) sentView.hidden = false;
+        startCooldown(60);
+      }
+
+      if (form && emailInput) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          void triggerMagicLink(emailInput.value);
+        });
+      }
+
+      if (resendBtn) {
+        resendBtn.addEventListener('click', function () {
+          if (!lastEmail) return;
+          void triggerMagicLink(lastEmail);
+        });
+      }
+
+      if (changeBtn) {
+        changeBtn.addEventListener('click', function () {
+          if (sentView) sentView.hidden = true;
+          if (methodsView) methodsView.hidden = false;
+          if (errBox) errBox.hidden = true;
+          if (emailInput) {
+            emailInput.focus();
+            emailInput.select();
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

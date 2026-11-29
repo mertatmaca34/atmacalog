@@ -1,4 +1,5 @@
 ---
+import { AUTH_UI } from '../data/auth-ui';
 import { formatSignalDate, SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
 import type { SignalData } from '../lib/signals';
 
@@ -10,6 +11,7 @@ interface Props {
 
 const { lang, langLinks, latestSignals = [] } = Astro.props;
 const t = UI[lang];
+const a = AUTH_UI[lang];
 ---
 
 <header class="sticky top-0 z-50 h-[57px] shrink-0 border-b border-[#E5E5E5] bg-[#FAFAFA]/95 backdrop-blur-md dark:border-[#232323] dark:bg-[#111111]/95">
@@ -147,7 +149,17 @@ const t = UI[lang];
         </div>
       </div>
 
-      <!-- Guest Reader Preferences Button & Dropdown (Language, Appearance, Local Library, Legal) -->
+      <!-- Sign-In Link (Visible only in Guest Mode) -->
+      <a
+        id="header-signin-link"
+        href={`/${lang}/auth/`}
+        data-auth-guest
+        class="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-3 text-[11.5px] font-medium text-[var(--al-accent)] transition-opacity hover:opacity-85"
+      >
+        <span>{a.headerSignIn}</span>
+      </a>
+
+      <!-- Reader Preferences / Profile Button & Dropdown -->
       <div class="relative">
         <button
           id="profile-toggle-btn"
@@ -155,7 +167,9 @@ const t = UI[lang];
           aria-label={t.profileMenu.aria}
           class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[#D4D4D4] bg-[#FFFFFF] px-2.5 text-[11.5px] font-medium text-[#262626] transition-colors hover:border-[#999999] hover:text-[#000000] dark:border-[#333333] dark:bg-[#191919] dark:text-[#D4D4D4] dark:hover:border-[#4A4A4A] dark:hover:text-[#FFFFFF]"
         >
+          <!-- Guest Sliders Icon -->
           <svg
+            data-auth-guest
             viewBox="0 0 24 24"
             class="h-3.5 w-3.5 shrink-0"
             fill="none"
@@ -170,21 +184,70 @@ const t = UI[lang];
             <line x1="4" y1="17" x2="20" y2="17"></line>
             <circle cx="15" cy="17" r="2"></circle>
           </svg>
+          <!-- Signed-In Avatar / Monogram -->
+          <span
+            data-auth-user
+            hidden
+            class="relative flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] font-mono text-[9px] font-semibold text-[var(--al-accent)]"
+          >
+            <img data-user-avatar hidden class="h-full w-full object-cover" referrerpolicy="no-referrer" alt="" />
+            <span data-user-initials>U</span>
+          </span>
           <span class="font-mono uppercase">{lang}</span>
         </button>
 
-        <!-- Reader Preferences Menu -->
+        <!-- Reader Preferences & Account Menu -->
         <div
           id="profile-dropdown"
           hidden
           class="absolute right-0 mt-2 w-64 overflow-hidden rounded-lg border border-[#E2E2E2] bg-[#FFFFFF] shadow-2xl dark:border-[#2C2C2C] dark:bg-[#191919]"
         >
-          <!-- Local Reader Header (No Fake Login Identity) -->
-          <div class="border-b border-[#ECECEC] px-4 py-3 dark:border-[#262626]">
+          <!-- Guest Header + Quick OAuth / Passwordless Sign-In -->
+          <div data-auth-guest class="border-b border-[#ECECEC] px-4 py-3 dark:border-[#262626]">
             <p class="truncate text-[13px] font-semibold text-[#141414] dark:text-[#F5F5F5]">
               {t.profileMenu.guestTitle}
             </p>
             <p class="mt-0.5 text-[11px] text-[#737373]">{t.profileMenu.guestSubtitle}</p>
+            <button
+              type="button"
+              data-oauth-signin="google"
+              class="mt-2.5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#D4D4D4] bg-[#FAFAFA] px-3 py-1.5 text-[12px] font-medium text-[#141414] transition-colors hover:border-[#999999] hover:bg-[#F0F0F0] dark:border-[#303030] dark:bg-[#222222] dark:text-[#F2F2F2] dark:hover:border-[#4A4A4A] dark:hover:bg-[#2A2A2A]"
+            >
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89Z" />
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.02c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.12A12 12 0 0 0 12 24Z" />
+                <path fill="#FBBC05" d="M5.28 14.26a7.2 7.2 0 0 1 0-4.52V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.12Z" />
+                <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.12c.95-2.85 3.6-4.97 6.72-4.97Z" />
+              </svg>
+              <span>{a.continueWithGoogle}</span>
+            </button>
+            <a
+              href={`/${lang}/auth/`}
+              class="mt-2 block text-center text-[11px] text-[#737373] transition-colors hover:text-[#141414] dark:text-[#8A8A8A] dark:hover:text-[#F0F0F0]"
+            >
+              {a.otherSignInMethods} →
+            </a>
+          </div>
+
+          <!-- Signed-In Header -->
+          <div data-auth-user hidden class="border-b border-[#ECECEC] px-4 py-3 dark:border-[#262626]">
+            <div class="flex items-center gap-2.5">
+              <div class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] font-mono text-[11px] font-semibold text-[var(--al-accent)]">
+                <img data-user-avatar hidden class="h-full w-full object-cover" referrerpolicy="no-referrer" alt="" />
+                <span data-user-initials>U</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p data-user-name class="truncate text-[13px] font-semibold text-[#141414] dark:text-[#F5F5F5]"></p>
+                <p data-user-email class="truncate font-mono text-[10.5px] text-[#737373]"></p>
+              </div>
+            </div>
+            <a
+              href={`/${lang}/profile/`}
+              class="mt-2.5 inline-flex w-full items-center justify-between rounded-md border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--al-accent)] transition-opacity hover:opacity-85"
+            >
+              <span>{a.myProfile}</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
 
           <!-- Content Language Switcher -->
@@ -274,6 +337,17 @@ const t = UI[lang];
             >
               {t.profileMenu.legalCenter}
             </a>
+          </div>
+
+          <!-- Sign-Out Action (Signed-In Users Only) -->
+          <div data-auth-user hidden class="border-t border-[#ECECEC] py-1.5 dark:border-[#262626]">
+            <button
+              type="button"
+              data-signout-btn
+              class="block w-full cursor-pointer px-4 py-1.5 text-left text-[12px] text-[#737373] transition-colors hover:bg-[#F5F5F5] hover:text-[#141414] dark:text-[#8E8E8E] dark:hover:bg-[#232323] dark:hover:text-[#F2F2F2]"
+            >
+              {a.signOut}
+            </button>
           </div>
         </div>
       </div>

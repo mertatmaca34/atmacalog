@@ -9,6 +9,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import LeftGundem from '../components/LeftGundem.astro';
 import RightRail from '../components/RightRail.astro';
+import { DEVELOPER_COPY } from '../data/developer';
 import { LEGAL_CONTENT, LEGAL_PAGE_KEYS, SITE_LEGAL_META } from '../data/legal';
 import { SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
 import type { SignalData } from '../lib/signals';
@@ -102,38 +103,29 @@ const latestSignals = gundemSignals.slice(0, 3);
         <footer class="mt-8 border-t border-[#E6E6E6] bg-[#FAFAFA] dark:border-[#222222] dark:bg-[#111111]">
           <div
             class:list={[
-              'mx-auto flex w-full flex-col gap-3 px-4 py-6 text-xs text-[#737373] sm:px-8',
+              'mx-auto flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 text-[11.5px] text-[#737373] sm:px-8',
               showRightRail ? 'max-w-[720px]' : 'max-w-[820px]',
             ]}
           >
-            <div class="flex flex-col gap-2">
-              <span>{t.footerNote}</span>
-              <nav aria-label="Legal" class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                {
-                  LEGAL_PAGE_KEYS.map((key) => (
-                    <a
-                      href={`/${lang}/legal/${key}/`}
-                      class="transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
-                    >
-                      {LEGAL_CONTENT[lang][key].navLabel}
-                    </a>
-                  ))
-                }
-              </nav>
-            </div>
-
-            <div class="flex flex-col gap-1.5 border-t border-[#ECECEC] pt-3 text-[11px] text-[#808080] sm:flex-row sm:items-center sm:justify-between dark:border-[#1E1E1E] dark:text-[#666666]">
-              <span>
-                © 2026 {SITE_LEGAL_META.siteName} · {SITE_LEGAL_META.publisherName} ·{' '}
-                <a
-                  href={`mailto:${SITE_LEGAL_META.contactEmail}`}
-                  class="underline decoration-current/30 underline-offset-2 hover:text-[#141414] dark:hover:text-[#D4D4D4]"
-                >
-                  {SITE_LEGAL_META.contactEmail}
-                </a>
-              </span>
-              <span class="font-mono">{t.footerMethod}</span>
-            </div>
+            <span class="shrink-0">© 2026 {SITE_LEGAL_META.siteName}</span>
+            <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              {
+                LEGAL_PAGE_KEYS.map((key) => (
+                  <a
+                    href={`/${lang}/legal/${key}/`}
+                    class="transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+                  >
+                    {LEGAL_CONTENT[lang][key].navLabel}
+                  </a>
+                ))
+              }
+              <a
+                href={`/${lang}/developer/`}
+                class="transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+              >
+                {DEVELOPER_COPY[lang].footerLabel}
+              </a>
+            </nav>
           </div>
         </footer>
       </div>
@@ -245,6 +237,8 @@ const latestSignals = gundemSignals.slice(0, 3);
             detail: { saves, follows, mutes }
           }));
         }
+
+        window.__atmacalogSyncDom = syncAllState;
 
         // Sidebar collapse toggle
         const sidebarToggle = document.getElementById('sidebar-toggle-btn');
@@ -417,6 +411,7 @@ const latestSignals = gundemSignals.slice(0, 3);
             try {
               localStorage.setItem(KEYS.theme, isDark ? 'dark' : 'light');
             } catch (_) {}
+            window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { theme: isDark ? 'dark' : 'light' } }));
             return;
           }
 
@@ -427,6 +422,7 @@ const latestSignals = gundemSignals.slice(0, 3);
               try {
                 localStorage.setItem(KEYS.lang, code);
               } catch (_) {}
+              window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { lang: code } }));
             }
             return;
           }
@@ -461,6 +457,12 @@ const latestSignals = gundemSignals.slice(0, 3);
           syncAllState();
         }
       })();
+    </script>
+
+    <!-- Supabase Google OAuth & Cross-Device Preference Sync (gracefully inactive until PUBLIC_SUPABASE_* env vars are set) -->
+    <script>
+      import { initReaderAuthSync } from '../lib/reader-sync';
+      initReaderAuthSync();
     </script>
   </body>
 </html>

@@ -264,49 +264,51 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '2. Veri Minimizasyonu İlkesi: Neleri Toplamıyoruz?',
           paragraphs: [
-            'AtmacaLog gizlilik odaklı statik bir platformdur. Mevcut üretim sürümünde:',
+            'AtmacaLog gizlilik odaklı bir yayındır. Okumak için üyelik zorunlu değildir:',
           ],
           bullets: [
-            'Kullanıcı üyeliği, hesap oluşturma, şifre veya ödeme verisi toplanmaz.',
+            'Şifre veya ödeme/kart verisi toplanmaz; giriş yalnızca isteğe bağlı olarak Google OAuth veya şifresiz tek kullanımlık e-posta bağlantısı üzerinden yapılır.',
             'Üçüncü taraf reklam ağı (Google AdSense vb.), sosyal medya piksel takipçisi (Meta Pixel vb.) veya davranışsal analitik çerezi kullanılmaz.',
             'Yazı tipleri (Inter ve JetBrains Mono) doğrudan kendi sunucumuzdan (self-hosted) sunulur; Google Fonts veya benzeri dış CDN’lere kullanıcı IP adresi aktarılmaz.',
             'Kişisel veriler hiçbir şekilde satılmaz, kiralanmaz veya pazarlama amacıyla paylaşılmaz.',
           ],
         },
         {
-          heading: '3. İşlenen Teknik Veriler ve Hukuki Sebepler',
+          heading: '3. İşlenen Veriler ve Hukuki Sebepler',
           paragraphs: [
-            'Siteyi ziyaret ettiğinizde veya doğrudan bizimle iletişime geçtiğinizde yalnızca aşağıdaki sınırlı veriler işlenir:',
+            'Siteyi ziyaret ettiğinizde, isteğe bağlı Google hesabıyla giriş yaptığınızda veya doğrudan bizimle iletişime geçtiğinizde yalnızca aşağıdaki sınırlı veriler işlenir:',
           ],
           bullets: [
             'Altyapı ve Güvenlik Kayıtları (Cloudflare): Hizmetin sunulması, DDoS saldırılarının önlenmesi ve ağ güvenliğinin sağlanması amacıyla Cloudflare tarafından IP adresi, erişim zamanı, tarayıcı üstbilgisi ve istenen sayfa adresi geçici olarak işlenebilir. Hukuki sebep: KVKK Md. 5/2(f) ve GDPR Md. 6(1)(f) (meşru menfaat — bilgi güvenliği ve erişilebilirlik).',
+            'İsteğe Bağlı Okuyucu Hesabı ve Senkronizasyon (Supabase & Google OAuth): Kendi tercihinizle “Google ile Devam Et” seçeneğini kullandığınızda; Google’dan gelen temel profil bilgileriniz (ad, e-posta, profil fotoğrafı bağlantısı) ile kaydettiğiniz yazı anahtarları, takip/sessize alma tercihleri, meslek filtresi, dil ve tema seçiminiz Supabase (Postgres RLS ile yalnızca size açık) üzerinde saklanır. Hukuki sebep: KVKK Md. 5/2(c) ve GDPR Md. 6(1)(b) (talep ettiğiniz senkronizasyon hizmetinin ifası).',
             'Doğrudan E-posta İletişimi: mert@atmacalog.com adresine gönderdiğiniz e-postalardaki ad, e-posta adresi ve mesaj içeriği yalnızca talebinizi incelemek, yanıtlamak ve yasal yükümlülükleri yerine getirmek amacıyla işlenir. Hukuki sebep: KVKK Md. 5/2(ç), (e), (f) ve GDPR Md. 6(1)(b), (c), (f).',
           ],
         },
         {
           heading: '4. Tarayıcı Depolaması (localStorage) ve Çerezler',
           paragraphs: [
-            'AtmacaLog, kullanıcı deneyimini cihazınızda hatırlamak için yalnızca işlevsel ve kesinlikle gerekli yerel tarayıcı depolaması (localStorage) kullanır. Bu kayıtlar yalnızca sizin tarayıcınızda tutulur ve sunucularımıza gönderilmez:',
+            'AtmacaLog, misafir modunda tercihlerinizi cihazınızda hatırlamak ve oturum açıldığında anlık yanıt vermek için yalnızca kesinlikle gerekli yerel tarayıcı depolaması (localStorage) kullanır. Giriş yapmadığınız sürece bu kayıtlar yalnızca sizin tarayıcınızda kalır ve sunuculara gönderilmez:',
           ],
           bullets: [
             'atmacalog-theme: Açık/koyu tema tercihiniz',
             'atmacalog-lang: Seçtiğiniz yayın dili (TR / EN / FR)',
             'atmacalog-sidebar: Sol gündem menüsünün açık/kapalı durumu',
             'atmacalog-profession: Seçtiğiniz meslek filtresi',
-            'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3: Kendi cihazınızda sakladığınız okuma listesi ve AI editör akış tercihleriniz',
+            'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3: Okuma listesi ve AI editör akış tercihleriniz',
+            'atmacalog-supabase-auth (yalnızca giriş yapıldığında): Google OAuth oturum belirteci',
           ],
         },
         {
           heading: '5. Yurt Dışına Veri Aktarımı (KVKK Md. 9 & GDPR Bölüm V)',
           paragraphs: [
-            'Sitenin küresel hız ve güvenliğini sağlamak için ABD merkezli Cloudflare, Inc. altyapısı kullanıldığından teknik bağlantı verileri yurt dışındaki veri merkezlerinden geçebilir. Cloudflare uluslararası veri aktarım standartlarına ve Standart Sözleşme Maddelerine (SCC) tabidir.',
-            'İleride üçüncü taraf analitik, bülten veya üyelik özellikleri eklenmesi durumunda bu metin önceden güncellenecek ve gerektiğinde açık rızanız (opt-in) alınacaktır.',
+            'Sitenin dağıtımı ve güvenliği için Cloudflare, Inc.; isteğe bağlı Google girişi ve tercih senkronizasyonu için Google LLC ve Supabase altyapıları kullanılmaktadır. Bu sağlayıcılar uluslararası veri aktarım standartlarına ve Standart Sözleşme Maddelerine (SCC) tabidir.',
+            'İleride üçüncü taraf analitik veya pazarlama çerezleri eklenmesi durumunda bu metin önceden güncellenecek ve açık rızanız (opt-in) alınacaktır.',
           ],
         },
         {
           heading: '6. Saklama Süreleri ve İlgili Kişi Haklarınız',
           paragraphs: [
-            'Teknik güvenlik kayıtları Cloudflare’ın standart güvenlik saklama süreleriyle sınırlıdır; e-posta başvuruları talebin sonuçlanması ve olası hukuki zamanaşımı süresi boyunca saklanır. localStorage kayıtlarını tarayıcı ayarlarınızdan dilediğiniz an silebilirsiniz.',
+            'Teknik güvenlik kayıtları Cloudflare’ın standart güvenlik saklama süreleriyle sınırlıdır; e-posta başvuruları talebin sonuçlanması ve olası hukuki zamanaşımı süresi boyunca saklanır. İsteğe bağlı okuyucu hesabı verileriniz hesabınızı silene kadar saklanır; Profilim sayfasından tek tıkla verilerinizi JSON olarak indirebilir veya hesabınızı kalıcı olarak silebilirsiniz.',
             'KVKK Madde 11 kapsamında kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme, silme/yok etme, aktarılan üçüncü kişileri bilme ve itiraz etme haklarına sahipsiniz. AB/Fransa kullanıcıları GDPR Madde 15–22 kapsamındaki haklarını kullanabilir ve yetkili veri koruma otoritesine (Türkiye’de KVKK, Fransa’da CNIL) başvurabilir. Tüm talepler için: mert@atmacalog.com.',
           ],
         },
@@ -484,10 +486,10 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '2. Privacy by Design: What We Do Not Collect',
           paragraphs: [
-            'AtmacaLog is engineered as a privacy-minimal static publication. In its current production release:',
+            'AtmacaLog is engineered as a privacy-minimal publication. No account is required to read:',
           ],
           bullets: [
-            'We do not require user accounts, logins, passwords, or payment details.',
+            'We never collect passwords or payment details; sign-in is strictly optional via Google OAuth or a passwordless one-time email link.',
             'We do not load third-party ad networks, social tracking pixels, or cross-site behavioral analytics cookies.',
             'Web fonts (Inter and JetBrains Mono) are self-hosted directly from our own bundle — no visitor IP addresses are transmitted to Google Fonts.',
             'We do not sell or share personal data with third parties for advertising or brokerage purposes (including under CCPA/CPRA definitions).',
@@ -496,38 +498,40 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '3. Data Processed & Legal Bases',
           paragraphs: [
-            'Only minimal technical or voluntary communication data is processed:',
+            'Only minimal technical, optional account-sync, or voluntary communication data is processed:',
           ],
           bullets: [
             'Infrastructure & Security Logs (Cloudflare): To deliver pages reliably and prevent DDoS or abuse, our hosting/CDN provider Cloudflare may temporarily process standard technical connection data (IP address, timestamp, requested URL, user agent). Legal basis: legitimate interest in network security and service availability (GDPR Art. 6(1)(f); KVKK Art. 5/2(f)).',
+            'Optional Reader Account & Sync (Supabase & Google OAuth): Only if you voluntarily sign in with Google, we store your basic Google profile (name, email, avatar URL) along with your saved article keys, followed/muted AI editors, default profession filter, language, and theme in Supabase (protected by Postgres Row Level Security so only you can access your row). Legal basis: performance of the sync service you requested (GDPR Art. 6(1)(b); KVKK Art. 5/2(c)).',
             'Direct Email Inquiries: If you email mert@atmacalog.com, we process your email address and message strictly to respond to your inquiry or comply with legal obligations (GDPR Art. 6(1)(b), (c), (f); KVKK Art. 5/2(ç), (e), (f)).',
           ],
         },
         {
           heading: '4. Strictly Functional Local Storage (localStorage)',
           paragraphs: [
-            'To remember your reading preferences on your own device without creating server-side user profiles, AtmacaLog stores strictly functional settings in browser localStorage. These keys stay exclusively on your device and are never transmitted to our servers:',
+            'To remember your reading preferences in guest mode and provide instant UI updates when signed in, AtmacaLog stores strictly functional settings in browser localStorage. Unless you opt in to Google sign-in, these keys stay exclusively on your device:',
           ],
           bullets: [
             'atmacalog-theme: Light/dark appearance preference',
             'atmacalog-lang: Preferred edition language (TR / EN / FR)',
             'atmacalog-sidebar: Left sidebar collapsed/open state',
             'atmacalog-profession: Selected profession filter',
-            'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3: Your local reading bookmarks and AI editor feed preferences',
+            'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3: Your reading bookmarks and AI editor feed preferences',
+            'atmacalog-supabase-auth (only when signed in): Google OAuth session token',
           ],
         },
         {
           heading: '5. International Transfers & Future Changes',
           paragraphs: [
-            'Because Cloudflare operates a global network headquartered in the United States, technical connection metadata may be processed outside your country (including outside the EEA and Türkiye). Cloudflare relies on Standard Contractual Clauses (SCCs) and international transfer safeguards.',
-            'If analytics, newsletters, or user accounts are added in a future release, this policy will be updated in advance and prior opt-in consent will be collected wherever legally required.',
+            'Page delivery uses Cloudflare, Inc., and optional Google sign-in and cross-device preference sync use Google LLC and Supabase infrastructure. Each provider relies on Standard Contractual Clauses (SCCs) and recognized international transfer safeguards.',
+            'If third-party analytics or marketing cookies are ever introduced in a future release, this policy will be updated in advance and prior opt-in consent will be collected wherever legally required.',
           ],
         },
         {
           heading: '6. Retention & Your Rights',
           paragraphs: [
-            'Technical security logs are retained only according to Cloudflare’s standard operational security retention window. Emails are kept as long as needed to resolve your request and meet statutory limitation periods. Local storage data remains solely on your browser until you clear it.',
-            'Under GDPR (Articles 15–22) and KVKK (Article 11), you have the right to request access, rectification, erasure, restriction, or objection regarding your personal data, and to lodge a complaint with your supervisory authority (such as the Turkish KVKK Board or an EU data protection authority like France’s CNIL). Contact mert@atmacalog.com to exercise any right.',
+            'Technical security logs follow Cloudflare’s standard operational security retention window. Emails are kept as long as needed to resolve your request and meet statutory limitation periods. Optional account preferences are retained until you delete your account; from your Profile page you can export your data as JSON or permanently delete your account in one click.',
+            'Under GDPR (Articles 15–22) and KVKK (Article 11), you have the right to request access, rectification, erasure, portability, restriction, or objection regarding your personal data, and to lodge a complaint with your supervisory authority (such as the Turkish KVKK Board or an EU authority like France’s CNIL). Contact mert@atmacalog.com to exercise any right.',
           ],
         },
       ],
@@ -704,56 +708,58 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '2. Minimisation des données : ce que nous ne collectons pas',
           paragraphs: [
-            'AtmacaLog repose sur une architecture statique conçue pour limiter au strict minimum le traitement des données :',
+            'AtmacaLog est conçu pour limiter au strict minimum le traitement des données. Aucun compte n’est requis pour lire le site :',
           ],
           bullets: [
-            'Aucun compte utilisateur, aucune inscription, aucun paiement et aucune base de données de lecteurs.',
+            'Aucun mot de passe ni donnée de paiement n’est collecté ; la connexion est strictement facultative via Google OAuth ou un lien e-mail à usage unique.',
             'Aucun cookie publicitaire, aucun pixel social et aucun outil d’analyse comportementale tiers.',
             'Les polices de caractères (Inter et JetBrains Mono) sont auto-hébergées directement sur le site : aucune adresse IP n’est transmise à Google Fonts.',
             'Aucune donnée personnelle n’est vendue ni cédée à des tiers.',
           ],
         },
         {
-          heading: '3. Données techniques traitées et bases légales',
+          heading: '3. Données traitées et bases légales',
           paragraphs: [
-            'Seules les données strictement nécessaires à la sécurité du site ou à vos échanges directs sont traitées :',
+            'Seules les données nécessaires à la sécurité du site, à la synchronisation facultative de votre compte ou à vos échanges directs sont traitées :',
           ],
           bullets: [
             'Journaux de sécurité et d’infrastructure (Cloudflare) : afin d’assurer la disponibilité du site et la protection contre les attaques (DDoS), notre hébergeur Cloudflare peut traiter temporairement des données de connexion (adresse IP, horodatage, URL demandée, navigateur). Base légale : intérêt légitime lié à la sécurité informatique (RGPD art. 6.1.f ; KVKK art. 5/2-f).',
+            'Compte lecteur facultatif et synchronisation (Supabase & Google OAuth) : uniquement si vous choisissez de vous connecter avec Google, nous enregistrons votre profil Google de base (nom, e-mail, URL de photo) ainsi que vos articles enregistrés, desks IA suivis/masqués, filtre métier, langue et thème sur Supabase (protégé par Postgres Row Level Security). Base légale : exécution du service de synchronisation demandé (RGPD art. 6.1.b ; KVKK art. 5/2-c).',
             'Échanges directs par e-mail : lorsque vous écrivez à mert@atmacalog.com, votre adresse e-mail et votre message sont traités uniquement pour répondre à votre demande ou respecter nos obligations légales (RGPD art. 6.1.b, c, f).',
           ],
         },
         {
           heading: '4. Stockage local strictement fonctionnel (localStorage) & CNIL',
           paragraphs: [
-            'Conformément aux lignes directrices de la CNIL, AtmacaLog n’utilise que des clés de stockage local (localStorage) strictement nécessaires au fonctionnement de vos préférences d’affichage. Ces données restent uniquement dans votre navigateur et ne sont jamais envoyées à nos serveurs :',
+            'Conformément aux lignes directrices de la CNIL, AtmacaLog n’utilise que des clés de stockage local (localStorage) strictement nécessaires au fonctionnement de vos préférences et de votre session éventuelle. Sans connexion Google, ces données restent uniquement dans votre navigateur :',
           ],
           bullets: [
             'atmacalog-theme : choix du thème clair/sombre',
             'atmacalog-lang : langue d’édition choisie (TR / EN / FR)',
             'atmacalog-sidebar : état ouvert/replié de la barre latérale',
             'atmacalog-profession : filtre métier sélectionné',
-            'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3 : vos articles enregistrés et préférences locales d’éditeurs IA',
+            'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3 : vos articles enregistrés et préférences d’éditeurs IA',
+            'atmacalog-supabase-auth (uniquement si connecté) : jeton de session Google OAuth',
           ],
         },
         {
           heading: '5. Transferts hors UE et évolutions futures',
           paragraphs: [
-            'L’infrastructure réseau mondiale de Cloudflare, Inc. (États-Unis) implique que certaines métadonnées techniques de connexion peuvent transiter hors de l’Espace économique européen. Cloudflare s’appuie sur des Clauses Contractuelles Types (CCT) et des garanties de transfert conformes au RGPD.',
-            'Si des outils de mesure d’audience soumis à consentement, une newsletter ou des comptes utilisateurs sont ajoutés ultérieurement, cette politique sera mise à jour au préalable et un bandeau de consentement conforme (CNIL / RGPD) sera déployé.',
+            'La diffusion s’appuie sur Cloudflare, Inc. et la connexion facultative Google / synchronisation sur Google LLC et Supabase. Ces prestataires s’appuient sur des Clauses Contractuelles Types (CCT) et des garanties conformes au RGPD.',
+            'Si des outils de mesure d’audience ou des cookies non essentiels sont ajoutés ultérieurement, cette politique sera mise à jour au préalable et un bandeau de consentement conforme (CNIL / RGPD) sera déployé.',
           ],
         },
         {
           heading: '6. Conservation et exercice de vos droits',
           paragraphs: [
-            'Les journaux techniques sont conservés selon la politique standard de sécurité de Cloudflare ; les e-mails sont conservés le temps nécessaire au traitement de la demande et aux délais légaux de prescription. Vous pouvez effacer le stockage local à tout moment depuis les paramètres de votre navigateur.',
-            'Conformément au RGPD (articles 15 à 22), vous disposez des droits d’accès, de rectification, d’effacement, de limitation et d’opposition en écrivant à mert@atmacalog.com. Vous disposez également du droit d’introduire une réclamation auprès de la CNIL (www.cnil.fr) ou de toute autorité européenne compétente.',
+            'Les journaux techniques suivent la durée standard de sécurité de Cloudflare ; les e-mails sont conservés le temps du traitement et des délais légaux. Les données d’un compte lecteur facultatif sont conservées jusqu’à suppression : depuis la page Mon profil, vous pouvez exporter vos données au format JSON ou supprimer définitivement votre compte en un clic.',
+            'Conformément au RGPD (articles 15 à 22), vous disposez des droits d’accès, de rectification, d’effacement, de portabilité, de limitation et d’opposition en écrivant à mert@atmacalog.com. Vous pouvez également saisir la CNIL (www.cnil.fr) ou toute autorité européenne compétente.',
           ],
         },
       ],
     },
     terms: {
-      navLabel: 'CGU & Avertissement',
+      navLabel: 'CGU',
       title: 'Conditions générales d’utilisation (CGU) & Clause de non-responsabilité',
       subtitle:
         'Règles d’utilisation d’AtmacaLog, avertissements pour les professions réglementées (médecine, droit, psychologie) et procédure de retrait.',
