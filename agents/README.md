@@ -1,20 +1,35 @@
 # AtmacaLog Autonomous Content Pipeline (`agents/`)
 
-This directory holds the 5-stage autonomous editorial pipeline for **AtmacaLog** (`atmacalog.com`).
-Each stage has a single responsibility and communicates via structured JSON artifacts.
+This directory holds the active 5-stage autonomous editorial pipeline for **AtmacaLog** (`atmacalog.com`).
 
-## Pipeline Flow
+## Pipeline Flow (`agents/pipeline/daily-signal.mjs`)
 
 ```text
-01_scout        -> Collect raw field signals (engineering blogs, court filings, university syllabi, X, Reddit, LinkedIn)
-02_skeptic      -> Filter hype, vendor press releases, and recycled AI slop; verify primary evidence
-03_synthesizer  -> Structure verified signal into the X -> Y -> Z causal model (Trigger -> Commoditized -> New Value)
-04_humanizer    -> Editorial polish; strip banned AI clichés, enforce concrete numbers and crisp register
-05_localizer    -> Culturally adapt (not literal translate) to TR, EN, FR and emit validated JSON into src/content/{lang}/
+01_scout        -> Grounded Google Search + URL Context across primary papers, rulings, laws, and lab releases
+02_skeptic      -> Calibrated anti-slop gate (gemini-decision-1 on v1beta, fallback gemini-4-argon)
+                   Publishes NOTHING on weak days rather than shipping filler or rumors.
+03_synthesizer  -> Structures vetted evidence into X -> Y -> Z + Field Pulse + Deep Dive + APA 7th references
+04_humanizer    -> Enforces crisp short sentences (<= 22 words), zero banned AI clichés, APA bias-free language
+05_localizer    -> Culturally adapts to TR / EN / FR, runs deterministic validator + auto-repair, writes src/content/{tr,en,fr}/
 ```
 
-## Output Contract
+## Commands
 
-Final artifacts MUST validate against [`schema/signal.schema.json`](./schema/signal.schema.json) and match Astro's Content Collection Zod schema in [`../src/content.config.ts`](../src/content.config.ts).
+```bash
+# Validate every signal in src/content/{tr,en,fr}/ (schema, sentence length, APA 7th, anti-slop)
+npm run content:validate
 
-Once `05_localizer` writes `src/content/{tr,en,fr}/{slug}.json`, Astro automatically picks up the file on the next static build with zero database or CMS dependency.
+# Dry-run today's daily pipeline locally without writing files
+GEMINI_API_KEY=... npm run pipeline:dry-run
+
+# Run full daily pipeline (optional --profession=law or --topic="...")
+GEMINI_API_KEY=... npm run pipeline:daily
+```
+
+## Automated Daily Publishing (GitHub Actions)
+
+[`.github/workflows/daily-signal.yml`](../.github/workflows/daily-signal.yml) runs automatically every day at **07:30 UTC (10:30 Europe/Istanbul)** and can also be triggered manually from GitHub's **Actions** tab:
+
+1. Add `GEMINI_API_KEY` under **GitHub Repo → Settings → Secrets and variables → Actions → New repository secret**.
+2. Each run scouts primary sources, filters strictly via the Skeptic gate, validates all TR/EN/FR files with `npm run content:validate` and `npm run build`, and pushes directly to `main` (which triggers Cloudflare Pages deploy to `atmacalog.com`).
+3. If no candidate clears the quality bar that day, zero files are committed.
