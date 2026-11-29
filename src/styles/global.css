@@ -50,21 +50,49 @@
   }
 }
 
-/* Collapsible Left Sidebar State (visible by default >=540px; toggleable via ≡ everywhere) */
-html.sidebar-collapsed #left-gundem-sidebar {
-  display: none;
+/* Collapsible Left Sidebar:
+   - Desktop (>=768px): open by default, toggleable via html.sidebar-collapsed
+   - Mobile (<768px): closed by default (zero-FOUC), toggleable via html.mobile-sidebar-open */
+@media (min-width: 768px) {
+  html.sidebar-collapsed #left-gundem-sidebar {
+    display: none;
+  }
+
+  #mobile-sidebar-backdrop {
+    display: none !important;
+  }
 }
 
-@media (max-width: 539px) {
+@media (max-width: 767px) {
   #left-gundem-sidebar {
+    display: none;
     position: fixed;
     left: 0;
     top: 57px;
     bottom: 0;
-    width: 248px;
+    width: 264px;
+    max-width: 82vw;
+    z-index: 40;
     overflow-y: auto;
     overscroll-behavior: contain;
     box-shadow: 8px 0 28px rgba(0, 0, 0, 0.45);
+  }
+
+  html.mobile-sidebar-open #left-gundem-sidebar {
+    display: block;
+  }
+
+  #mobile-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 57px 0 0 0;
+    z-index: 35;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(1px);
+  }
+
+  html.mobile-sidebar-open #mobile-sidebar-backdrop {
+    display: block;
   }
 }
 

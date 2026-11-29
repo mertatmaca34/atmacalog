@@ -84,17 +84,18 @@ const latestSignals = gundemSignals.slice(0, 3);
       })();
     </script>
   </head>
-  <body class="flex min-h-dvh flex-col bg-[#FAFAFA] text-[#141414] dark:bg-[#111111] dark:text-[#F2F2F2] min-[540px]:h-dvh min-[540px]:overflow-hidden">
+  <body class="flex min-h-dvh flex-col bg-[#FAFAFA] text-[#141414] dark:bg-[#111111] dark:text-[#F2F2F2] md:h-dvh md:overflow-hidden">
     <Header lang={lang} langLinks={langLinks} latestSignals={latestSignals} />
 
     <!-- 3-Column Independent-Scroll App Shell -->
-    <div class="mx-auto flex w-full max-w-[1440px] flex-1 min-[540px]:min-h-0 min-[540px]:overflow-hidden">
+    <div class="mx-auto flex w-full max-w-[1440px] flex-1 md:min-h-0 md:overflow-hidden">
+      <div id="mobile-sidebar-backdrop" aria-hidden="true"></div>
       <LeftGundem lang={lang} signals={gundemSignals} activeSlug={activeSlug} />
 
       <div
         id="center-scroll-pane"
         tabindex="-1"
-        class="al-scroll-pane flex min-w-0 flex-1 flex-col focus:outline-none min-[540px]:h-full min-[540px]:overflow-y-auto min-[540px]:overscroll-y-contain"
+        class="al-scroll-pane flex min-w-0 flex-1 flex-col focus:outline-none md:h-full md:overflow-y-auto md:overscroll-y-contain"
       >
         <div class="flex-1">
           <slot />
@@ -240,16 +241,41 @@ const latestSignals = gundemSignals.slice(0, 3);
 
         window.__atmacalogSyncDom = syncAllState;
 
-        // Sidebar collapse toggle
+        // Sidebar collapse toggle (desktop persistent vs mobile default-closed drawer)
         const sidebarToggle = document.getElementById('sidebar-toggle-btn');
+        const mobileBackdrop = document.getElementById('mobile-sidebar-backdrop');
+        const MOBILE_BREAKPOINT = 768;
+
+        function closeMobileSidebar() {
+          document.documentElement.classList.remove('mobile-sidebar-open');
+          if (sidebarToggle) sidebarToggle.setAttribute('aria-expanded', 'false');
+        }
+
         if (sidebarToggle) {
           sidebarToggle.addEventListener('click', function () {
+            if (window.innerWidth < MOBILE_BREAKPOINT) {
+              const isOpen = document.documentElement.classList.toggle('mobile-sidebar-open');
+              sidebarToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+              if (isOpen) closeMenus();
+              return;
+            }
             const collapsed = document.documentElement.classList.toggle('sidebar-collapsed');
+            sidebarToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
             try {
               localStorage.setItem(KEYS.sidebar, collapsed ? 'collapsed' : 'open');
             } catch (_) {}
           });
         }
+
+        if (mobileBackdrop) {
+          mobileBackdrop.addEventListener('click', closeMobileSidebar);
+        }
+
+        window.addEventListener('resize', function () {
+          if (window.innerWidth >= MOBILE_BREAKPOINT) {
+            document.documentElement.classList.remove('mobile-sidebar-open');
+          }
+        });
 
         // Dropdown helpers (Latest Briefs, Reader Preferences & Editor Actions)
         const notifBtn = document.getElementById('notif-toggle-btn');
@@ -277,6 +303,7 @@ const latestSignals = gundemSignals.slice(0, 3);
             e.stopPropagation();
             const willOpen = notifMenu.hidden;
             closeMenus();
+            if (willOpen) closeMobileSidebar();
             notifMenu.hidden = !willOpen;
           });
         }
@@ -286,6 +313,7 @@ const latestSignals = gundemSignals.slice(0, 3);
             e.stopPropagation();
             const willOpen = profileMenu.hidden;
             closeMenus();
+            if (willOpen) closeMobileSidebar();
             profileMenu.hidden = !willOpen;
           });
         }
@@ -305,11 +333,12 @@ const latestSignals = gundemSignals.slice(0, 3);
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
             closeMenus();
+            closeMobileSidebar();
             return;
           }
 
           // Allow immediate keyboard scrolling of the center column on desktop 3-pane layout
-          if (window.innerWidth >= 540 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          if (window.innerWidth >= MOBILE_BREAKPOINT && !e.metaKey && !e.ctrlKey && !e.altKey) {
             const scrollKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
             if (scrollKeys.includes(e.key)) {
               const active = document.activeElement;
