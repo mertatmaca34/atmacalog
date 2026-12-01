@@ -182,6 +182,7 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
    - TECHNICAL TERM RULE: Link technical or legal terms (e.g., [C2PA](https://c2pa.org/), [Article 50](https://...)) inline using Markdown links on first mention when a verified URL exists — NEVER hide behind the term; explain what it actually does in plain everyday words right beside it.
 
 2. ANTI-AI-SLOP NEGATIVE CONSTRAINTS (STRICTLY BANNED):
+   - BAN em-dashes (\`—\`) completely in Turkish (and avoid em-dash crutches in all languages). Use normal commas, periods, colons, or parentheses instead.
    - BAN the dramatic "Not X, but Y" / "X değil, Y" contrast crutch (e.g. "Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek", "It's not about X, it's about Y").
    - BAN stiff translated-English corporate phrasing (e.g. TR: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "oyun değiştirici", "devrim niteliğinde", "sihirli değnek", "iki ucu keskin"; EN: "game-changer", "delve into", "paradigm shift", "double-edged sword", "reshapes the landscape"; ES: "cambio de paradigma", "arma de doble filo"; DE: "Paradigmenwechsel", "zweischneidiges Schwert"; FR: "changer la donne", "révolutionnaire"; PT: "mudança de paradigma", "faca de dois gumes"). Use natural native spoken verbs instead.
    - BAN metronome rhythm: vary sentence lengths naturally. Mix a clean 2-clause explanation with a short direct sentence.

@@ -48,6 +48,7 @@ async function adaptSingleLanguage(llm, canonicalEn, lang) {
       ? `
 TURKISH DIRECT HUMAN RULES (CRITICAL — ZERO TEMPLATE HEADERS, ZERO TRANSLATIONESE):
 - Tell it straight like a real person talking to a friend over coffee — short, clear, zero beating around the bush.
+- NEVER use em-dashes ("—") in Turkish prose; use regular commas, periods, or parentheses instead.
 - NEVER use numbered template labels ("1. Yanlış anlaşılan şey:", "2. Asıl gerçek:", "3. Ne yapmak zorundalar?", "4. Kıssadan hisse:"). Just write 3-4 natural paragraphs that flow straight.
 - NEVER use translated-English Turkish phrases: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "şirket içi hukuk ekipleri", "mühendislik birimi", "ciro bazlı yaptırımlar".
 - NEVER use dramatic "X değil, Y" contrasts ("Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek").
