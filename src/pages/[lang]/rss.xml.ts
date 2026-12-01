@@ -40,12 +40,13 @@ export function renderRssXml(siteBase: string, lang: Lang, signals: SignalData[]
       .map((cat) => `      <category>${escapeXml(cat)}</category>`)
       .join('\n');
 
+    const stripMdLinks = (text: string) => text.replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g, '$1');
     const summaryLines = [
-      signal.subtitle,
+      stripMdLinks(signal.subtitle),
       '',
-      ...signal.fieldPulse.summary.map((bullet) => `• ${bullet}`),
+      ...signal.fieldPulse.summary.map((bullet) => `• ${stripMdLinks(bullet)}`),
       '',
-      `${t.mentalModelLabel}: ${signal.mentalModel}`,
+      `${t.mentalModelLabel}: ${stripMdLinks(signal.mentalModel)}`,
     ].join('\n');
 
     return [

@@ -97,7 +97,7 @@ Write directly like one sharp person explaining what happened to a friend — ze
 - AUDIENCE SCOPE: If the news is about companies, address companies; if it affects everyone, address everyone; if it affects a specific role/team, address that exact group.
 - NEVER use "Not X, but Y" / "It's not about X, it's about Y" contrast templates.
 - Vary sentence lengths naturally (no robotic metronome staccato).
-- fieldPulse.summary: 3 punchy plain-language bullets with exact numbers.
+- fieldPulse.summary: 3 punchy plain-language bullets with exact numbers, linking ONLY 1-2 unfamiliar key terms ("what is this?" legal/technical/benchmark terms) inline as [Term](https://verified-url).
 - deepDive.actionItems: 3 concrete actions tailored to the affected audience.
 
 VETTED CANDIDATE:

@@ -18,25 +18,6 @@ const t = UI[lang];
   class="inline-flex items-center rounded-full border border-[#E5E5E5] bg-[#F4F4F4] p-0.5 dark:border-[#242424] dark:bg-[#141414]"
 >
   <button
-    id={`tab-deep-${groupId}`}
-    type="button"
-    role="tab"
-    data-toggle-group={groupId}
-    data-reading-tab="deep"
-    aria-selected={defaultMode === 'deep' ? 'true' : 'false'}
-    aria-controls={`panel-deep-${groupId}`}
-    data-active={defaultMode === 'deep' ? 'true' : 'false'}
-    class:list={[
-      'cursor-pointer rounded-full text-center font-medium transition-colors duration-150',
-      compact ? 'px-3 py-1 text-[11.5px]' : 'px-3.5 py-1 text-xs',
-      'text-[#737373] hover:text-[#141414] dark:text-[#787878] dark:hover:text-[#D4D4D4]',
-      'data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)]',
-    ]}
-  >
-    {t.readingModes.deepDive}
-  </button>
-
-  <button
     id={`tab-pulse-${groupId}`}
     type="button"
     role="tab"
@@ -53,5 +34,24 @@ const t = UI[lang];
     ]}
   >
     {t.readingModes.pulse}
+  </button>
+
+  <button
+    id={`tab-deep-${groupId}`}
+    type="button"
+    role="tab"
+    data-toggle-group={groupId}
+    data-reading-tab="deep"
+    aria-selected={defaultMode === 'deep' ? 'true' : 'false'}
+    aria-controls={`panel-deep-${groupId}`}
+    data-active={defaultMode === 'deep' ? 'true' : 'false'}
+    class:list={[
+      'cursor-pointer rounded-full text-center font-medium transition-colors duration-150',
+      compact ? 'px-3 py-1 text-[11.5px]' : 'px-3.5 py-1 text-xs',
+      'text-[#737373] hover:text-[#141414] dark:text-[#787878] dark:hover:text-[#D4D4D4]',
+      'data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)]',
+    ]}
+  >
+    {t.readingModes.deepDive}
   </button>
 </div>
