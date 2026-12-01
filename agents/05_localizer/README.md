@@ -1,5 +1,5 @@
-# 05 — Localizer
+# 05 — Localizer (`agents/05_localizer/index.mjs`)
 
-Performs cultural adaptation (not mechanical translation) into Turkish (`tr`), English (`en`), and French (`fr`), links entries via `translationKey`, validates against `agents/schema/signal.schema.json`, and writes JSON files directly into `src/content/{lang}/`.
+Culturally adapts the vetted signal across all 6 languages (`en`, `es`, `de`, `fr`, `pt`, `tr`), links entries via `translationKey`, validates every language against schema/sentence-length/APA/anti-slop gates with auto-repair, and writes atomically with automatic rollback on global validation failure.
 
-*Status: Scheduled for Phase 2 pipeline implementation.*
+*Status: Active in production 5-stage hourly pipeline.*

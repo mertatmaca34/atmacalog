@@ -1,0 +1,126 @@
+{
+  "id": "SIG-2026-007",
+  "translationKey": "november-2026-frontier-pricing-routing",
+  "lang": "pt",
+  "slug": "onda-frontier-novembro-2026-roteamento-dois-niveis",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-27",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "nov 2026 consolida precos frontier em duas camadas",
+  "title": "Onda frontier de novembro de 2026: por que Fable 5.2, GPT-6.2 e Gemini 4 encerraram stacks de modelo único",
+  "subtitle": "Três grandes laboratórios lançaram famílias 1M+ no mesmo mês. A diferença de 4x–5x entre planejador e executor torna o roteamento essencial.",
+  "sourcePlatforms": [
+    "OpenAI",
+    "Google Blog",
+    "Anthropic",
+    "METR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "verdict": {
+    "score": "Stack híbrido",
+    "label": "Roteamento Planejador + Executor",
+    "summary": "Contexto de 1M de tokens virou padrão. Enviar arquitetura para modelos frontier e execução diária para camadas de $1.50–$2 corta custos fortemente.",
+    "comparisons": [
+      {
+        "metric": "Camada Frontier de Raciocínio (1M In / Out)",
+        "candidate": "Claude Fable 5.2 · GPT-6.2 Astra ($8 / $40)",
+        "baseline": "Gemini 4 Carbon ($2/$10 -> $4/$20 em 1 dez.)"
+      },
+      {
+        "metric": "Camada Diária de Agente / Executor",
+        "candidate": "Gemini 4 Hydrogen ($1.50 / $7.50) · GPT-6.2 Sol ($2 / $10)",
+        "baseline": "Custo por token 4x–5x menor que planejadores"
+      },
+      {
+        "metric": "Camada Micro de Alto Volume",
+        "candidate": "GPT-6 Luna · Claude Haiku 5.5 ($0.10 / $0.50)",
+        "baseline": "Diferença de 80x para roteamento e classificação"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Três laboratórios lançaram famílias escalonadas 1M+ em novembro de 2026",
+      "detail": "Fable 5.2 (9 nov.), Gemini 4 Hydrogen/Carbon/Neon (12 nov.+) e GPT-6.2 Astra/Sol (17 nov.) chegaram em sequência."
+    },
+    "commoditized": {
+      "headline": "Ajuste fino de prompt para um só fornecedor e corrida por rankings",
+      "detail": "Contexto de 1M e cache de prompt agora são básicos. Rodar cada passo no modelo de topo desperdiça orçamento."
+    },
+    "newValue": {
+      "headline": "Roteamento por tarefa e avaliações cronometradas internas",
+      "detail": "Vencem times que provam quais etapas exigem planejadores de $8/$40 e quais rodam em executores de $1.50–$2."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Anthropic lançou o Claude Fable 5.2 ($8/$40) e a OpenAI lançou GPT-6.2 Astra ($8/$40) e Sol ($2/$10) (Anthropic, 2026; OpenAI, 2026). O Google trouxe Gemini 4 Hydrogen ($1.50/$7.50), Carbon e Neon (Google, 2026).",
+      "Os três laboratórios convergiram para a mesma economia: um planejador caro pareado com um executor diário 4x–5x mais barato.",
+      "Becker et al. (2025) mostraram que devs experientes se sentiram 20% mais rápidos, mas levaram 19% mais tempo. Escolher modelo no instinto custa caro."
+    ],
+    "keyMetric": {
+      "value": "4x – 80x",
+      "label": "Diferença de preço entre planejadores ($8/$40), executores ($1.50–$2) e camada micro ($0.10/$0.50)"
+    },
+    "whoFeelsItFirst": "Arquitetos de software que gerem orçamentos de API e times operando agentes em múltiplas etapas"
+  },
+  "deepDive": {
+    "analysis": [
+      "Três semanas de lançamentos em novembro de 2026 encerraram a disputa pelo “único melhor modelo”. A Anthropic lançou o Claude Fable 5.2 com contexto 1M a $8/$40 em 9 de novembro (Anthropic, 2026). O Google respondeu com Gemini 4 Hydrogen ($1.50/$7.50), Carbon (subindo para $4/$20 em 1º de dezembro) e Neon (Google, 2026). A OpenAI lançou GPT-6.2 Astra ($8/$40) e Sol ($2/$10) em 17 de novembro (OpenAI, 2026).",
+      "Cada fornecedor chegou separadamente à mesma geometria de preços. Planejadores frontier ficam em $4–$8 na entrada e $20–$40 na saída. Camadas diárias de execução concentram-se em $1.50–$2.00 na entrada. Micro-roteadores como GPT-6 Luna e Haiku 5.5 caem para $0.10/$0.50.",
+      "Rodar todo o ciclo de um agente no modelo mais caro queima orçamento em chamadas triviais e leitura de arquivos. O roteamento planejador-executor mantém arquitetura e checagens de segurança no topo, movendo edições e testes para executores 4x–5x mais baratos.",
+      "Preço de token isolado nunca define a escolha certa. Becker et al. (2025) descobriram que desenvolvedores open-source acreditaram ganhar 20% de velocidade quando o tempo real subiu 19%. Baseie migrações em 20–30 tarefas cronometradas do seu próprio repositório, medindo retentativas e custo total por tarefa resolvida."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Divida pipelines de agentes em endpoints Planejador e Executor",
+        "detail": "Mantenha arquitetura e depuração de causa raiz na camada superior. Direcione testes rotineiros e edições a executores de $1.50–$2."
+      },
+      {
+        "timeframe": "14 dias",
+        "title": "Monitore taxa de acerto de cache e custo por tarefa resolvida",
+        "detail": "Com 1M de contexto, a fatura real depende da taxa de cache e dos ciclos de retentativa, não da tabela nominal."
+      },
+      {
+        "timeframe": "30 dias",
+        "title": "Monte um conjunto interno de benchmarks cronometrados",
+        "detail": "Meça mensalmente o tempo real de merge e o retrabalho no seu próprio código para eliminar viés de percepção."
+      }
+    ],
+    "watchOut": "Projetar margens de longo prazo com preços promocionais comprime a rentabilidade de repente. O Gemini 4 Carbon sobe para $4/$20 em 1º de dezembro."
+  },
+  "mentalModel": "Contexto de 1M e tarifas escalonadas já viraram padrão. A vantagem vem de rotear cada etapa à camada certa, não de pagar o modelo mais caro.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, November 17). Introducing GPT-6.2 Astra and Sol.",
+      "type": "Lançamento oficial",
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-and-sol/"
+    },
+    {
+      "name": "Google. (2026, November). Introducing Gemini 4 Neon and Gemini 4 Carbon. Google Blog.",
+      "type": "Lançamento oficial",
+      "url": "https://blog.google/technology/ai/gemini-4-neon/"
+    },
+    {
+      "name": "Anthropic. (2026, November). Research and Claude Fable 5.2 releases.",
+      "type": "Fonte oficial",
+      "url": "https://www.anthropic.com/research"
+    },
+    {
+      "name": "Becker, J., Rush, N., Barnes, E., & Rein, D. (2025). Measuring the impact of early-2025 AI on experienced open-source developer productivity. METR (arXiv:2507.09089).",
+      "type": "Experimento controlado",
+      "url": "https://arxiv.org/abs/2507.09089"
+    }
+  ],
+  "initialComments": []
+}

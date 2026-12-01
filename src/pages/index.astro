@@ -1,28 +1,38 @@
 ---
 import '../styles/global.css';
+import { LANG_META, SUPPORTED_LANGS } from '../i18n/ui';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog.com';
 ---
 
 <!doctype html>
-<html lang="tr">
+<html lang="en" class="dark antialiased">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AtmacaLog — AI &amp; Professional Shift Signals</title>
     <meta
       name="description"
-      content="Noise-free, cause-and-effect intelligence on how AI reshapes professions. Available in Turkish, English, and French."
+      content="Noise-free, primary-source intelligence on how AI reshapes professions. Available in English, Spanish, German, French, Portuguese, and Turkish."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" hreflang="tr" href="https://atmacalog.com/tr/" />
-    <link rel="alternate" hreflang="en" href="https://atmacalog.com/en/" />
-    <link rel="alternate" hreflang="fr" href="https://atmacalog.com/fr/" />
-    <link rel="alternate" hreflang="x-default" href="https://atmacalog.com/en/" />
+    <link rel="canonical" href={`${siteBase}/en/`} />
+    {
+      SUPPORTED_LANGS.map((code) => (
+        <link rel="alternate" hreflang={code} href={`${siteBase}/${code}/`} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={`${siteBase}/en/`} />
 
     <script is:inline>
       (function () {
+        const SUPPORTED = ['en', 'es', 'de', 'fr', 'pt', 'tr'];
         try {
+          const savedTheme = localStorage.getItem('atmacalog-theme');
+          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : true);
+
           const saved = localStorage.getItem('atmacalog-lang');
-          if (saved === 'tr' || saved === 'en' || saved === 'fr') {
+          if (saved && SUPPORTED.includes(saved)) {
             window.location.replace('/' + saved + '/');
             return;
           }
@@ -32,16 +42,8 @@ import '../styles/global.css';
               : [navigator.language || 'en'];
           for (const raw of prefs) {
             const code = String(raw).toLowerCase().slice(0, 2);
-            if (code === 'tr') {
-              window.location.replace('/tr/');
-              return;
-            }
-            if (code === 'fr') {
-              window.location.replace('/fr/');
-              return;
-            }
-            if (code === 'en') {
-              window.location.replace('/en/');
+            if (SUPPORTED.includes(code)) {
+              window.location.replace('/' + code + '/');
               return;
             }
           }
@@ -50,34 +52,26 @@ import '../styles/global.css';
       })();
     </script>
     <noscript>
-      <meta http-equiv="refresh" content="0;url=/tr/" />
+      <meta http-equiv="refresh" content="0;url=/en/" />
     </noscript>
   </head>
-  <body class="flex min-h-screen items-center justify-center bg-paper px-6 text-ink">
-    <main class="max-w-md text-center">
-      <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">AtmacaLog</p>
-      <h1 class="mt-3 text-xl font-medium tracking-tight text-ink">
-        Select edition / Dil seçin / Choisir l’édition
+  <body class="flex min-h-dvh items-center justify-center bg-[#FAFAFA] px-6 text-[#141414] dark:bg-[#111111] dark:text-[#F2F2F2]">
+    <main class="max-w-lg text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--al-accent)]">AtmacaLog</p>
+      <h1 class="mt-3 text-xl font-semibold tracking-tight">
+        Select edition · Idioma · Sprache · Dil seçin
       </h1>
-      <div class="mt-6 flex items-center justify-center gap-3 font-mono text-sm">
-        <a
-          href="/tr/"
-          class="rounded-md border border-rule bg-white px-4 py-2 transition-colors hover:border-ink"
-        >
-          Türkçe (/tr)
-        </a>
-        <a
-          href="/en/"
-          class="rounded-md border border-rule bg-white px-4 py-2 transition-colors hover:border-ink"
-        >
-          English (/en)
-        </a>
-        <a
-          href="/fr/"
-          class="rounded-md border border-rule bg-white px-4 py-2 transition-colors hover:border-ink"
-        >
-          Français (/fr)
-        </a>
+      <div class="mt-6 grid grid-cols-2 gap-2.5 font-mono text-xs sm:grid-cols-3">
+        {
+          SUPPORTED_LANGS.map((code) => (
+            <a
+              href={`/${code}/`}
+              class="rounded-lg border border-[#E2E2E2] bg-[#FFFFFF] px-4 py-2.5 transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#161616]"
+            >
+              {LANG_META[code].nativeName} (/{code})
+            </a>
+          ))
+        }
       </div>
     </main>
   </body>

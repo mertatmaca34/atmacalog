@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ShiftCard from '../../components/ShiftCard.astro';
 import { UI, type Lang } from '../../i18n/ui';
+import { buildSignalJsonLd } from '../../lib/seo';
 import {
   buildLanguageSwitchMap,
   getAllSignals,
@@ -28,6 +29,8 @@ const t = UI[lang];
 const langSignals = allSignals.filter((s) => s.lang === lang);
 const gundemSignals = getGundemSignals(langSignals);
 const langLinks = buildLanguageSwitchMap(allSignals, signal.translationKey);
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog.com';
+const articleJsonLd = buildSignalJsonLd(siteBase, lang, signal);
 ---
 
 <BaseLayout
@@ -39,6 +42,7 @@ const langLinks = buildLanguageSwitchMap(allSignals, signal.translationKey);
   activeSlug={signal.slug}
   ogType="article"
   publishedAt={signal.publishedAt}
+  jsonLd={articleJsonLd}
 >
   <main class="mx-auto w-full max-w-[720px] px-4 py-6 sm:px-8 sm:py-8">
     <div class="mx-auto mb-5 max-w-[700px]">

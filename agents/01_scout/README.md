@@ -1,5 +1,5 @@
-# 01 — Scout
+# 01 — Scout (`agents/01_scout/index.mjs`)
 
-Discovers primary field signals across engineering blogs, academic preprints, bar association memos, clinical deployment logs, Reddit, X, and LinkedIn.
+Polls real primary RSS/Atom/PubMed/Hacker-News-primary-domain sources, deduplicates URLs and topics against `src/content/**`, and triages verified candidates without ever fabricating URLs.
 
-*Status: Scheduled for Phase 2 pipeline implementation.*
+*Status: Active in production 5-stage hourly pipeline.*

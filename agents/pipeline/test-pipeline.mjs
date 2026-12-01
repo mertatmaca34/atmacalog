@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+/**
+ * Deterministic unit & contract tests for the AtmacaLog 5-stage autonomous pipeline.
+ * Runs in CI without requiring live LLM keys.
+ */
+
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  checkCadenceGate,
+  isDuplicateCandidate,
+  jaccardSimilarity,
+  loadInventory,
+  normalizeUrl,
+  slugifyAscii,
+  tokenizeTitle,
+} from './dedupe.mjs';
+import { resolveProviderConfig } from './llm-client.mjs';
+import { evaluateSkepticVerdict } from '../02_skeptic/index.mjs';
+import { validateAllContent } from './validate-content.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CONTENT_DIR = path.resolve(__dirname, '../../src/content');
+
+// 1. URL normalization & UTM stripping
+assert.equal(
+  normalizeUrl('https://www.arxiv.org/abs/2504.18412/?utm_source=hn&ref=front#top'),
+  'https://arxiv.org/abs/2504.18412'
+);
+
+// 2. ASCII slugification across all 6 languages
+assert.equal(slugifyAscii('Ärzte, Prüfung & Çeviri: Índice 2026!'), 'arzte-prufung-ceviri-indice-2026');
+
+// 3. Inventory & deduplication against live 6-language content
+const inventory = loadInventory(CONTENT_DIR);
+assert.equal(inventory.existingKeys.length >= 8, true, 'Expected at least 8 existing signals');
+
+const urlDup = isDuplicateCandidate(
+  { title: 'Brand new title', primaryUrls: ['https://arxiv.org/abs/2504.18412?utm_medium=social'] },
+  inventory
+);
+assert.equal(urlDup.duplicate, true, 'Should catch duplicate primary URL');
+
+const titleDup = isDuplicateCandidate(
+  {
+    title: 'ECHR two-year lawyer ban for AI hallucinated citations',
+    primaryUrls: ['https://example.org/new-url'],
+  },
+  inventory
+);
+assert.equal(titleDup.duplicate, true, 'Should catch high-similarity duplicate title');
+
+const fresh = isDuplicateCandidate(
+  {
+    title: 'OECD publishes 2026 empirical audit of autonomous robotics in surgical centers',
+    primaryUrls: ['https://www.oecd.org/2026/surgical-robotics-audit'],
+  },
+  inventory
+);
+assert.equal(fresh.duplicate, false, 'Fresh unrelated primary source should not be flagged duplicate');
+
+// 4. Jaccard similarity sanity
+assert.ok(jaccardSimilarity(tokenizeTitle('Ambient AI scribes NEJM trial'), tokenizeTitle('NEJM trial ambient AI scribes')) > 0.9);
+
+// 5. Hourly cadence gate (cooldown + daily cap)
+const blockedDaily = checkCadenceGate({
+  inventory: { publishedTodayCount: 2, todayIso: '2026-12-01' },
+  maxPerDay: 2,
+  cooldownHours: 4,
+});
+assert.equal(blockedDaily.allowed, false, 'Should block when daily cap reached');
+
+const blockedCooldown = checkCadenceGate({
+  inventory: { publishedTodayCount: 1, todayIso: '2026-12-01' },
+  maxPerDay: 3,
+  cooldownHours: 4,
+  lastPublishedIso: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+});
+assert.equal(blockedCooldown.allowed, false, 'Should block inside cooldown window');
+
+const allowedForce = checkCadenceGate({
+  inventory: { publishedTodayCount: 5, todayIso: '2026-12-01' },
+  maxPerDay: 2,
+  cooldownHours: 4,
+  force: true,
+});
+assert.equal(allowedForce.allowed, true, 'Force flag should bypass cadence gate');
+
+// 6. Skeptic strict worth-publishing gate
+const weakVerdict = evaluateSkepticVerdict({
+  hasPrimarySource: true,
+  hasHardEvidence: true,
+  notDuplicateOrSlop: true,
+  worthPublishingNow: true,
+  workflowShiftScore: 1.8,
+  shareabilityScore: 2.0,
+});
+assert.equal(weakVerdict.passed, false, 'Weak candidate must be rejected');
+
+const strongVerdict = evaluateSkepticVerdict({
+  hasPrimarySource: true,
+  hasHardEvidence: true,
+  notDuplicateOrSlop: true,
+  worthPublishingNow: true,
+  workflowShiftScore: 2.5,
+  shareabilityScore: 2.6,
+});
+assert.equal(strongVerdict.passed, true, 'Strong primary-source candidate should pass');
+
+// 7. Multi-provider auto-detection
+assert.equal(resolveProviderConfig({ GITHUB_MODELS_TOKEN: 'github_pat_test' }).provider, 'github-models');
+assert.equal(resolveProviderConfig({ LLM_API_KEY: 'github_pat_test' }).provider, 'github-models');
+assert.equal(resolveProviderConfig({ GITHUB_TOKEN: 'ghs_actions_token' }).provider, 'github-models');
+assert.equal(resolveProviderConfig({ GEMINI_API_KEY: 'AIzaTest' }).provider, 'gemini');
+assert.equal(resolveProviderConfig({ OPENAI_API_KEY: 'sk-test' }).provider, 'openai');
+assert.equal(resolveProviderConfig({ ANTHROPIC_API_KEY: 'sk-ant-test' }).provider, 'anthropic');
+
+// 8. Full 6-language content validation parity
+const validation = validateAllContent();
+assert.equal(validation.ok, true, `Content validation failed: ${validation.errors.join('; ')}`);
+assert.equal(validation.fileCount, validation.signalCount * 6, 'Every signal must exist in all 6 languages');
+
+console.log(
+  `[PIPELINE TESTS PASSED] Deduplication, cadence gate, Skeptic thresholds, provider auto-detection, and 6-lang parity (${validation.fileCount} files) verified.`
+);

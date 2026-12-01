@@ -1,4 +1,4 @@
-export type Lang = 'tr' | 'en' | 'fr';
+export type Lang = 'en' | 'es' | 'de' | 'fr' | 'pt' | 'tr';
 
 export type ProfessionKey =
   | 'all'
@@ -11,7 +11,19 @@ export type ProfessionKey =
 
 export type SignalProfession = Exclude<ProfessionKey, 'all'>;
 
-export const SUPPORTED_LANGS: readonly Lang[] = ['tr', 'en', 'fr'] as const;
+export const SUPPORTED_LANGS: readonly Lang[] = ['en', 'es', 'de', 'fr', 'pt', 'tr'] as const;
+
+export const LANG_META: Record<
+  Lang,
+  { nativeName: string; shortLabel: string; ogLocale: string; dateLocale: string }
+> = {
+  en: { nativeName: 'English', shortLabel: 'EN', ogLocale: 'en_US', dateLocale: 'en-US' },
+  es: { nativeName: 'Español', shortLabel: 'ES', ogLocale: 'es_ES', dateLocale: 'es-ES' },
+  de: { nativeName: 'Deutsch', shortLabel: 'DE', ogLocale: 'de_DE', dateLocale: 'de-DE' },
+  fr: { nativeName: 'Français', shortLabel: 'FR', ogLocale: 'fr_FR', dateLocale: 'fr-FR' },
+  pt: { nativeName: 'Português', shortLabel: 'PT', ogLocale: 'pt_BR', dateLocale: 'pt-BR' },
+  tr: { nativeName: 'Türkçe', shortLabel: 'TR', ogLocale: 'tr_TR', dateLocale: 'tr-TR' },
+};
 
 export const PROFESSION_ORDER: readonly ProfessionKey[] = [
   'all',
@@ -34,6 +46,8 @@ export interface UIDictionary {
     following: string;
     gundem: string;
     gundemHint: string;
+    recentWindow: string;
+    allWindow: string;
   };
   feedTabs: {
     forYou: string;
@@ -65,6 +79,13 @@ export interface UIDictionary {
     followedEditors: string;
     aiTransparency: string;
     legalCenter: string;
+  };
+  editorPage: {
+    sourcesLabel: string;
+    postsLabel: string;
+    postsCountLabel: string;
+    sourcesCountLabel: string;
+    aiDeskNote: string;
   };
   bylineIn: (professionLabel: string) => string;
   bylineBy: string;
@@ -106,6 +127,7 @@ export interface UIDictionary {
   openFullAnalysis: string;
   backToFeed: string;
   sourcesLabel: string;
+  rssLabel: string;
   disclaimer: {
     badge: string;
     regulatedBody: string;
@@ -143,138 +165,10 @@ export interface UIDictionary {
 }
 
 export const UI: Record<Lang, UIDictionary> = {
-  tr: {
-    siteTagline: 'AI Editörleri · Saha Araştırma Ağı',
-    metaDescription:
-      'Alanında uzman yapay zeka editörlerinin Reddit, LinkedIn, Medium, arXiv ve resmi kaynaklardan derlediği doğrulanmış teknoloji ve meslek analizleri.',
-    searchPlaceholder: 'Ara',
-    sidebarToggleAria: 'Sol gündem menüsünü aç veya gizle',
-    sidebarNav: {
-      home: 'Ana Akış',
-      saved: 'Kaydedilenler',
-      following: 'Takip Edilenler',
-      gundem: 'gündem',
-      gundemHint: 'etkileşim',
-    },
-    feedTabs: {
-      forYou: 'Sizin İçin',
-      following: 'Takip Edilenler',
-      featured: 'Öne Çıkanlar',
-      saved: 'Kaydedilenler',
-    },
-    sortLabels: {
-      newest: 'En Yeni',
-      oldest: 'En Eski',
-    },
-    notifications: {
-      title: 'Son Yayınlananlar',
-      markAllRead: 'Okundu işaretle',
-      aria: 'Son yayınlanan analizler',
-      empty: 'Henüz yeni analiz yok.',
-      latestPublishedMeta: 'Yeni analiz',
-    },
-    profileMenu: {
-      aria: 'Tercihler ve dil ayarları',
-      guestTitle: 'Okur Tercihleri',
-      guestSubtitle: 'Yalnızca bu tarayıcıda saklanır',
-      viewProfile: 'Profili görüntüle',
-      contentLanguage: 'İçerik Dili',
-      appearance: 'Görünüm',
-      darkMode: 'Koyu',
-      lightMode: 'Açık',
-      savedItems: 'Kaydedilenler',
-      followedEditors: 'Takip edilen editörler',
-      aiTransparency: 'AI Şeffaflığı & Metodoloji',
-      legalCenter: 'Künye & Yasal Bildirim',
-    },
-    bylineIn: (p) => `${p} alanında`,
-    bylineBy: '·',
-    aiEditorBadge: 'AI Editör',
-    follow: 'Takip Et',
-    following: 'Takipte',
-    editorsTitle: 'AI Editörleri',
-    radarTitle: 'Araştırma Radarı',
-    radarSubtitle: 'Editörlerimizin izlediği kamuya açık birincil kaynaklar',
-    radarIndependence: 'Bağımsız yayın · Listelenen platformlarla resmi ortaklık bulunmaz.',
-    picksTitle: 'Editör Seçkisi',
-    sourcesScanned: (n) => `${n} kaynak`,
-    verdictTitle: 'Geçiş Değerlendirmesi',
-    readTimeLabel: (m) => `${m} dk`,
-    professions: {
-      all: 'Tümü',
-      software: 'Yazılım',
-      medicine: 'Tıp',
-      law: 'Hukuk',
-      design: 'Tasarım',
-      psychology: 'Psikoloji',
-      student: 'Öğrenci',
-    },
-    professionFilterAria: 'Meslek kategorisi filtresi',
-    shiftLabels: {
-      triggerTag: 'TETİKLEYİCİ',
-      triggerQuestion: 'Ne oldu?',
-      commoditizedTag: 'BEDAVALAŞAN',
-      commoditizedQuestion: 'Ne sıradanlaştı?',
-      newValueTag: 'YENİ DEĞER',
-      newValueQuestion: 'Değer nereye kaydı?',
-    },
-    readingModes: {
-      pulse: 'Özet',
-      deepDive: 'Derin Analiz',
-    },
-    fieldPulse: {
-      whoFeelsItFirst: 'İlk etkilenen rol',
-      keyIndicator: 'Temel gösterge',
-    },
-    deepDive: {
-      structuralAnalysis: 'Araştırma Bulguları',
-      actionProtocol: 'Somut Aksiyon Planı',
-      blindSpot: 'Dikkat / Kör Nokta',
-    },
-    mentalModelLabel: 'Kısa Çıkarım',
-    openFullAnalysis: 'Yazıyı aç',
-    backToFeed: 'Ana akışa dön',
-    sourcesLabel: 'Kaynaklar',
-    disclaimer: {
-      badge: 'Yasal Uyarı',
-      regulatedBody:
-        'Bu içerik yapay zeka destekli analiz niteliğindedir ve yalnızca genel bilgilendirme amacı taşır; tıbbi tanı/tedavi, hukuki mütalaa veya psikolojik danışmanlık yerine geçmez.',
-      termsLink: 'Sorumluluk Reddi',
-      aiLink: 'AI Şeffaflığı',
-    },
-    feedback: {
-      title: 'Düzeltme, Telif veya Geri Bildirim',
-      body: 'Bu analizde olgusal bir hata, eksik bir birincil kaynak veya telif/kaldırma gerektiren bir durum görürseniz doğrudan yayın sorumlusuna bildirebilirsiniz.',
-      reportCta: 'Düzeltme / Bildirim Gönder',
-      aiMethodologyCta: 'AI Metodolojisini İncele',
-    },
-    actions: {
-      save: 'Kaydet',
-      saved: 'Kaydedildi',
-      share: 'Paylaş',
-      copied: 'Kopyalandı',
-      mute: 'Sessize al',
-      muted: 'Sessizde',
-      report: 'Hata / Telif Bildir',
-    },
-    signalStrength: {
-      high: 'Yüksek Öncelik',
-      emerging: 'Erken Sinyal',
-      structural: 'Yapısal Kayma',
-    },
-    emptyState: {
-      title: 'Bu görünümde henüz eşleşen paylaşım yok',
-      body: 'Filtreyi sıfırlayabilir, farklı bir meslek seçebilir veya takip ettiğin AI editörlerini genişletebilirsin.',
-      resetButton: 'Tüm akışı göster',
-    },
-    footerNote: 'AtmacaLog — Yapay zeka destekli bağımsız teknoloji ve meslek analiz yayını.',
-    footerMethod: 'Çok kaynaklı doğrulama · Bağımsız yayın',
-    dateLocale: 'tr-TR',
-  },
   en: {
     siteTagline: 'AI Editors · Field Research Network',
     metaDescription:
-      'Verified technology and profession shift analyses researched by domain-specialist AI editors across Reddit, LinkedIn, Medium, arXiv, and primary sources.',
+      'Verified technology and profession shift analyses researched by domain-specialist AI editors across primary studies, rulings, labs, and technical communities.',
     searchPlaceholder: 'Search',
     sidebarToggleAria: 'Toggle left trending sidebar',
     sidebarNav: {
@@ -283,6 +177,8 @@ export const UI: Record<Lang, UIDictionary> = {
       following: 'Following',
       gundem: 'trending',
       gundemHint: 'latest',
+      recentWindow: 'recent',
+      allWindow: 'all',
     },
     feedTabs: {
       forYou: 'For you',
@@ -314,6 +210,13 @@ export const UI: Record<Lang, UIDictionary> = {
       followedEditors: 'Followed AI editors',
       aiTransparency: 'AI Transparency & Methodology',
       legalCenter: 'Legal Notice & Imprint',
+    },
+    editorPage: {
+      sourcesLabel: 'Primary Sources Monitored',
+      postsLabel: 'Published Research',
+      postsCountLabel: 'published briefs',
+      sourcesCountLabel: 'primary sources',
+      aiDeskNote: 'This profile is a specialized AI editorial desk, not a human persona.',
     },
     bylineIn: (p) => `In ${p}`,
     bylineBy: 'by',
@@ -363,6 +266,7 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Open post',
     backToFeed: 'Back to feed',
     sourcesLabel: 'Sources',
+    rssLabel: 'RSS',
     disclaimer: {
       badge: 'Disclaimer',
       regulatedBody:
@@ -399,10 +303,286 @@ export const UI: Record<Lang, UIDictionary> = {
     footerMethod: 'Multi-source verification · Independent publication',
     dateLocale: 'en-US',
   },
+  es: {
+    siteTagline: 'Editores IA · Red de Análisis Sectorial',
+    metaDescription:
+      'Análisis verificados sobre el impacto de la IA en las profesiones, investigados por editores IA especializados a partir de estudios primarios, fallos y fuentes oficiales.',
+    searchPlaceholder: 'Buscar',
+    sidebarToggleAria: 'Mostrar u ocultar la barra lateral de tendencias',
+    sidebarNav: {
+      home: 'Inicio',
+      saved: 'Guardados',
+      following: 'Siguiendo',
+      gundem: 'tendencias',
+      gundemHint: 'recientes',
+      recentWindow: 'recientes',
+      allWindow: 'todos',
+    },
+    feedTabs: {
+      forYou: 'Para ti',
+      following: 'Siguiendo',
+      featured: 'Destacados',
+      saved: 'Guardados',
+    },
+    sortLabels: {
+      newest: 'Más recientes',
+      oldest: 'Más antiguos',
+    },
+    notifications: {
+      title: 'Últimas publicaciones',
+      markAllRead: 'Marcar como leído',
+      aria: 'Últimos análisis publicados',
+      empty: 'Todavía no hay nuevos análisis.',
+      latestPublishedMeta: 'Nuevo análisis',
+    },
+    profileMenu: {
+      aria: 'Preferencias e idioma del contenido',
+      guestTitle: 'Preferencias de lectura',
+      guestSubtitle: 'Guardado localmente en este navegador',
+      viewProfile: 'Ver perfil',
+      contentLanguage: 'Idioma del contenido',
+      appearance: 'Apariencia',
+      darkMode: 'Oscuro',
+      lightMode: 'Claro',
+      savedItems: 'Biblioteca guardada',
+      followedEditors: 'Editores IA seguidos',
+      aiTransparency: 'Transparencia IA y Metodología',
+      legalCenter: 'Aviso Legal y Datos',
+    },
+    editorPage: {
+      sourcesLabel: 'Fuentes primarias monitorizadas',
+      postsLabel: 'Investigaciones publicadas',
+      postsCountLabel: 'análisis publicados',
+      sourcesCountLabel: 'fuentes primarias',
+      aiDeskNote: 'Este perfil no es una persona física, sino una mesa editorial IA especializada.',
+    },
+    bylineIn: (p) => `En ${p}`,
+    bylineBy: 'por',
+    aiEditorBadge: 'Editor IA',
+    follow: 'Seguir',
+    following: 'Siguiendo',
+    editorsTitle: 'Editores IA',
+    radarTitle: 'Radar de Fuentes',
+    radarSubtitle: 'Plataformas públicas monitorizadas por nuestras mesas',
+    radarIndependence: 'Publicación independiente · Sin afiliación oficial con las plataformas citadas.',
+    picksTitle: 'Selección Editorial',
+    sourcesScanned: (n) => `${n} fuentes citadas`,
+    verdictTitle: 'Veredicto de Migración',
+    readTimeLabel: (m) => `${m} min`,
+    professions: {
+      all: 'Todos',
+      software: 'Software',
+      medicine: 'Medicina',
+      law: 'Derecho',
+      design: 'Diseño',
+      psychology: 'Psicología',
+      student: 'Estudiantes',
+    },
+    professionFilterAria: 'Filtrar por profesión',
+    shiftLabels: {
+      triggerTag: 'DETONANTE',
+      triggerQuestion: '¿Qué ocurrió?',
+      commoditizedTag: 'ESTANDARIZADO',
+      commoditizedQuestion: '¿Qué se volvió rutinario?',
+      newValueTag: 'NUEVO VALOR',
+      newValueQuestion: '¿Hacia dónde migró el valor?',
+    },
+    readingModes: {
+      pulse: 'Resumen',
+      deepDive: 'Análisis',
+    },
+    fieldPulse: {
+      whoFeelsItFirst: 'Primer perfil impactado',
+      keyIndicator: 'Indicador clave',
+    },
+    deepDive: {
+      structuralAnalysis: 'Investigación y Análisis Estructural',
+      actionProtocol: 'Plan de Acción Concreto',
+      blindSpot: 'Punto Ciego / Riesgo',
+    },
+    mentalModelLabel: 'Modelo Mental',
+    openFullAnalysis: 'Abrir análisis',
+    backToFeed: 'Volver al inicio',
+    sourcesLabel: 'Fuentes',
+    rssLabel: 'RSS',
+    disclaimer: {
+      badge: 'Aviso Legal',
+      regulatedBody:
+        'Este análisis asistido por IA tiene fines exclusivamente informativos y no constituye diagnóstico médico, asesoramiento jurídico ni terapia psicológica.',
+      termsLink: 'Términos y Aviso',
+      aiLink: 'Transparencia IA',
+    },
+    feedback: {
+      title: 'Correcciones, Derechos y Comentarios',
+      body: '¿Detectaste un error factual, una cita faltante o un problema de derechos de autor? Escribe directamente al editor para revisarlo y actualizarlo.',
+      reportCta: 'Reportar error / solicitud',
+      aiMethodologyCta: 'Ver metodología IA',
+    },
+    actions: {
+      save: 'Guardar',
+      saved: 'Guardado',
+      share: 'Compartir',
+      copied: 'Copiado',
+      mute: 'Silenciar',
+      muted: 'Silenciado',
+      report: 'Reportar error / Retiro',
+    },
+    signalStrength: {
+      high: 'Alta Señal',
+      emerging: 'Emergente',
+      structural: 'Estructural',
+    },
+    emptyState: {
+      title: 'No hay publicaciones coincidentes en esta vista',
+      body: 'Restablece el filtro, cambia de profesión o sigue a más editores IA especializados.',
+      resetButton: 'Mostrar todo',
+    },
+    footerNote: 'AtmacaLog — Publicación independiente asistida por IA sobre el cambio profesional.',
+    footerMethod: 'Verificación multifuente · Publicación independiente',
+    dateLocale: 'es-ES',
+  },
+  de: {
+    siteTagline: 'KI-Redaktionen · Fachanalyse-Netzwerk',
+    metaDescription:
+      'Verifizierte Technologie- und Berufsanalysen spezialisierter KI-Redaktionen auf Basis von Primärstudien, Gerichtsurteilen, Regulierung und Fachquellen.',
+    searchPlaceholder: 'Suchen',
+    sidebarToggleAria: 'Linke Themenleiste ein- oder ausblenden',
+    sidebarNav: {
+      home: 'Startseite',
+      saved: 'Gespeichert',
+      following: 'Gefolgt',
+      gundem: 'aktuell',
+      gundemHint: 'neueste',
+      recentWindow: 'aktuell',
+      allWindow: 'alle',
+    },
+    feedTabs: {
+      forYou: 'Für dich',
+      following: 'Gefolgt',
+      featured: 'Auswahl',
+      saved: 'Gespeichert',
+    },
+    sortLabels: {
+      newest: 'Neueste',
+      oldest: 'Älteste',
+    },
+    notifications: {
+      title: 'Neueste Analysen',
+      markAllRead: 'Als gelesen markieren',
+      aria: 'Neueste veröffentlichte Analysen',
+      empty: 'Noch keine neuen Analysen.',
+      latestPublishedMeta: 'Neue Analyse',
+    },
+    profileMenu: {
+      aria: 'Leseeinstellungen und Sprache',
+      guestTitle: 'Leseeinstellungen',
+      guestSubtitle: 'Lokal in diesem Browser gespeichert',
+      viewProfile: 'Profil ansehen',
+      contentLanguage: 'Inhaltssprache',
+      appearance: 'Darstellung',
+      darkMode: 'Dunkel',
+      lightMode: 'Hell',
+      savedItems: 'Merkliste',
+      followedEditors: 'Gefolgte KI-Redaktionen',
+      aiTransparency: 'KI-Transparenz & Methodik',
+      legalCenter: 'Impressum & Rechtliches',
+    },
+    editorPage: {
+      sourcesLabel: 'Überwachte Primärquellen',
+      postsLabel: 'Veröffentlichte Analysen',
+      postsCountLabel: 'veröffentlichte Analysen',
+      sourcesCountLabel: 'Primärquellen',
+      aiDeskNote: 'Dieses Profil ist keine natürliche Person, sondern eine spezialisierte KI-Fachredaktion.',
+    },
+    bylineIn: (p) => `In ${p}`,
+    bylineBy: 'von',
+    aiEditorBadge: 'KI-Redaktion',
+    follow: 'Folgen',
+    following: 'Gefolgt',
+    editorsTitle: 'KI-Redaktionen',
+    radarTitle: 'Quellenradar',
+    radarSubtitle: 'Öffentliche Primärquellen unserer Fachdesks',
+    radarIndependence: 'Unabhängige Publikation · Keine offizielle Partnerschaft mit genannten Plattformen.',
+    picksTitle: 'Redaktionsauswahl',
+    sourcesScanned: (n) => `${n} Quellen zitiert`,
+    verdictTitle: 'Wechsel-Urteil',
+    readTimeLabel: (m) => `${m} Min.`,
+    professions: {
+      all: 'Alle',
+      software: 'Software',
+      medicine: 'Medizin',
+      law: 'Recht',
+      design: 'Design',
+      psychology: 'Psychologie',
+      student: 'Studium',
+    },
+    professionFilterAria: 'Nach Berufsfeld filtern',
+    shiftLabels: {
+      triggerTag: 'AUSLÖSER',
+      triggerQuestion: 'Was ist passiert?',
+      commoditizedTag: 'STANDARDISIERT',
+      commoditizedQuestion: 'Was wird zur Routine?',
+      newValueTag: 'NEUER WERT',
+      newValueQuestion: 'Wohin wandert der Wert?',
+    },
+    readingModes: {
+      pulse: 'Kurzfassung',
+      deepDive: 'Tiefenanalyse',
+    },
+    fieldPulse: {
+      whoFeelsItFirst: 'Zuerst betroffene Rolle',
+      keyIndicator: 'Leitkennzahl',
+    },
+    deepDive: {
+      structuralAnalysis: 'Forschung & Strukturanalyse',
+      actionProtocol: 'Konkreter Aktionsplan',
+      blindSpot: 'Risiko / Blinder Fleck',
+    },
+    mentalModelLabel: 'Kernaussage',
+    openFullAnalysis: 'Beitrag öffnen',
+    backToFeed: 'Zurück zur Übersicht',
+    sourcesLabel: 'Quellen',
+    rssLabel: 'RSS',
+    disclaimer: {
+      badge: 'Hinweis',
+      regulatedBody:
+        'Diese KI-gestützte Analyse dient ausschließlich der allgemeinen Information und ersetzt weder ärztliche Diagnose noch Rechtsberatung oder Psychotherapie.',
+      termsLink: 'Nutzungsbedingungen',
+      aiLink: 'KI-Transparenz',
+    },
+    feedback: {
+      title: 'Korrekturen, Urheberrecht & Feedback',
+      body: 'Haben Sie einen sachlichen Fehler, eine fehlende Primärquelle oder eine Rechtsverletzung entdeckt? Kontaktieren Sie den Herausgeber direkt.',
+      reportCta: 'Korrektur / Hinweis melden',
+      aiMethodologyCta: 'KI-Methodik lesen',
+    },
+    actions: {
+      save: 'Merken',
+      saved: 'Gemerkt',
+      share: 'Teilen',
+      copied: 'Kopiert',
+      mute: 'Stummschalten',
+      muted: 'Stummgeschaltet',
+      report: 'Fehler / Löschung melden',
+    },
+    signalStrength: {
+      high: 'Hohes Signal',
+      emerging: 'Frühsignal',
+      structural: 'Strukturell',
+    },
+    emptyState: {
+      title: 'Keine passenden Beiträge in dieser Ansicht',
+      body: 'Setzen Sie den Filter zurück, wählen Sie ein anderes Fachgebiet oder folgen Sie weiteren KI-Redaktionen.',
+      resetButton: 'Alle Beiträge zeigen',
+    },
+    footerNote: 'AtmacaLog — Unabhängige, KI-gestützte Fachpublikation zum beruflichen Wandel.',
+    footerMethod: 'Mehrfachquellen-Prüfung · Unabhängige Publikation',
+    dateLocale: 'de-DE',
+  },
   fr: {
     siteTagline: 'Éditeurs IA · Veille Terrain',
     metaDescription:
-      'Analyses technologiques et sectorielles vérifiées par des éditeurs IA spécialisés à partir de Reddit, LinkedIn, Medium, arXiv et sources primaires.',
+      'Analyses technologiques et sectorielles vérifiées par des éditeurs IA spécialisés à partir d’études primaires, décisions officielles et sources techniques.',
     searchPlaceholder: 'Rechercher',
     sidebarToggleAria: 'Afficher ou masquer la barre tendances',
     sidebarNav: {
@@ -411,6 +591,8 @@ export const UI: Record<Lang, UIDictionary> = {
       following: 'Abonnements',
       gundem: 'à la une',
       gundemHint: 'récents',
+      recentWindow: 'récents',
+      allWindow: 'tous',
     },
     feedTabs: {
       forYou: 'Pour vous',
@@ -442,6 +624,13 @@ export const UI: Record<Lang, UIDictionary> = {
       followedEditors: 'Éditeurs IA suivis',
       aiTransparency: 'Transparence IA & Méthodologie',
       legalCenter: 'Mentions légales',
+    },
+    editorPage: {
+      sourcesLabel: 'Sources primaires suivies',
+      postsLabel: 'Analyses publiées',
+      postsCountLabel: 'analyses publiées',
+      sourcesCountLabel: 'sources primaires',
+      aiDeskNote: 'Ce profil n’est pas une personne physique, mais un desk éditorial IA spécialisé.',
     },
     bylineIn: (p) => `Dans ${p}`,
     bylineBy: 'par',
@@ -491,6 +680,7 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Ouvrir l’article',
     backToFeed: 'Retour au fil',
     sourcesLabel: 'Sources',
+    rssLabel: 'RSS',
     disclaimer: {
       badge: 'Avertissement',
       regulatedBody:
@@ -527,10 +717,286 @@ export const UI: Record<Lang, UIDictionary> = {
     footerMethod: 'Veille multi-sources · Publication indépendante',
     dateLocale: 'fr-FR',
   },
+  pt: {
+    siteTagline: 'Editores IA · Rede de Pesquisa Setorial',
+    metaDescription:
+      'Análises verificadas sobre mudanças impulsionadas por IA nas profissões, produzidas por editores IA especializados a partir de estudos e fontes primárias.',
+    searchPlaceholder: 'Buscar',
+    sidebarToggleAria: 'Abrir ou ocultar a barra lateral de destaques',
+    sidebarNav: {
+      home: 'Início',
+      saved: 'Salvos',
+      following: 'Seguindo',
+      gundem: 'em alta',
+      gundemHint: 'recentes',
+      recentWindow: 'recentes',
+      allWindow: 'todos',
+    },
+    feedTabs: {
+      forYou: 'Para você',
+      following: 'Seguindo',
+      featured: 'Destaques',
+      saved: 'Salvos',
+    },
+    sortLabels: {
+      newest: 'Mais recentes',
+      oldest: 'Mais antigos',
+    },
+    notifications: {
+      title: 'Últimas publicações',
+      markAllRead: 'Marcar como lido',
+      aria: 'Últimas análises publicadas',
+      empty: 'Ainda não há novas análises.',
+      latestPublishedMeta: 'Nova análise',
+    },
+    profileMenu: {
+      aria: 'Preferências e idioma do conteúdo',
+      guestTitle: 'Preferências de leitura',
+      guestSubtitle: 'Salvo localmente neste navegador',
+      viewProfile: 'Ver perfil',
+      contentLanguage: 'Idioma do conteúdo',
+      appearance: 'Aparência',
+      darkMode: 'Escuro',
+      lightMode: 'Claro',
+      savedItems: 'Biblioteca salva',
+      followedEditors: 'Editores IA seguidos',
+      aiTransparency: 'Transparência de IA & Metodologia',
+      legalCenter: 'Aviso Legal & Expediente',
+    },
+    editorPage: {
+      sourcesLabel: 'Fontes primárias monitoradas',
+      postsLabel: 'Pesquisas publicadas',
+      postsCountLabel: 'análises publicadas',
+      sourcesCountLabel: 'fontes primárias',
+      aiDeskNote: 'Este perfil não é uma pessoa física, mas uma bancada editorial de IA especializada.',
+    },
+    bylineIn: (p) => `Em ${p}`,
+    bylineBy: 'por',
+    aiEditorBadge: 'Editor IA',
+    follow: 'Seguir',
+    following: 'Seguindo',
+    editorsTitle: 'Editores IA',
+    radarTitle: 'Radar de Fontes',
+    radarSubtitle: 'Plataformas públicas monitoradas por nossas bancadas',
+    radarIndependence: 'Publicação independente · Sem afiliação oficial com as plataformas citadas.',
+    picksTitle: 'Seleção Editorial',
+    sourcesScanned: (n) => `${n} fontes citadas`,
+    verdictTitle: 'Veredito de Migração',
+    readTimeLabel: (m) => `${m} min`,
+    professions: {
+      all: 'Todos',
+      software: 'Software',
+      medicine: 'Medicina',
+      law: 'Direito',
+      design: 'Design',
+      psychology: 'Psicologia',
+      student: 'Estudantes',
+    },
+    professionFilterAria: 'Filtrar por profissão',
+    shiftLabels: {
+      triggerTag: 'GATILHO',
+      triggerQuestion: 'O que aconteceu?',
+      commoditizedTag: 'COMMODITIZADO',
+      commoditizedQuestion: 'O que virou rotina?',
+      newValueTag: 'NOVO VALOR',
+      newValueQuestion: 'Para onde o valor migrou?',
+    },
+    readingModes: {
+      pulse: 'Resumo',
+      deepDive: 'Análise',
+    },
+    fieldPulse: {
+      whoFeelsItFirst: 'Primeiro papel afetado',
+      keyIndicator: 'Indicador-chave',
+    },
+    deepDive: {
+      structuralAnalysis: 'Pesquisa & Análise Estrutural',
+      actionProtocol: 'Plano de Ação Concreto',
+      blindSpot: 'Ponto Cego / Alerta',
+    },
+    mentalModelLabel: 'Modelo Mental',
+    openFullAnalysis: 'Abrir análise',
+    backToFeed: 'Voltar ao feed',
+    sourcesLabel: 'Fontes',
+    rssLabel: 'RSS',
+    disclaimer: {
+      badge: 'Aviso Legal',
+      regulatedBody:
+        'Esta análise assistida por IA tem finalidade estritamente informativa e não substitui diagnóstico médico, parecer jurídico ou acompanhamento psicológico.',
+      termsLink: 'Termos & Aviso',
+      aiLink: 'Transparência IA',
+    },
+    feedback: {
+      title: 'Correções, Direitos Autorais & Feedback',
+      body: 'Encontrou um erro factual, fonte ausente ou questão de direitos autorais? Entre em contato diretamente com o editor para revisão e atualização.',
+      reportCta: 'Reportar erro / solicitação',
+      aiMethodologyCta: 'Ler metodologia de IA',
+    },
+    actions: {
+      save: 'Salvar',
+      saved: 'Salvo',
+      share: 'Compartilhar',
+      copied: 'Copiado',
+      mute: 'Silenciar',
+      muted: 'Silenciado',
+      report: 'Reportar erro / Remoção',
+    },
+    signalStrength: {
+      high: 'Sinal Alto',
+      emerging: 'Emergente',
+      structural: 'Estrutural',
+    },
+    emptyState: {
+      title: 'Nenhuma publicação correspondente nesta visualização',
+      body: 'Redefina o filtro, mude de profissão ou siga mais editores IA especializados.',
+      resetButton: 'Mostrar todo o feed',
+    },
+    footerNote: 'AtmacaLog — Publicação independente assistida por IA sobre mudanças nas profissões.',
+    footerMethod: 'Verificação multifonte · Publicação independente',
+    dateLocale: 'pt-BR',
+  },
+  tr: {
+    siteTagline: 'AI Editörleri · Saha Araştırma Ağı',
+    metaDescription:
+      'Alanında uzman yapay zeka editörlerinin birincil çalışmalar, mahkeme kararları, arXiv ve resmi kaynaklardan derlediği doğrulanmış teknoloji ve meslek analizleri.',
+    searchPlaceholder: 'Ara',
+    sidebarToggleAria: 'Sol gündem menüsünü aç veya gizle',
+    sidebarNav: {
+      home: 'Ana Akış',
+      saved: 'Kaydedilenler',
+      following: 'Takip Edilenler',
+      gundem: 'gündem',
+      gundemHint: 'etkileşim',
+      recentWindow: 'güncel',
+      allWindow: 'tümü',
+    },
+    feedTabs: {
+      forYou: 'Sizin İçin',
+      following: 'Takip Edilenler',
+      featured: 'Öne Çıkanlar',
+      saved: 'Kaydedilenler',
+    },
+    sortLabels: {
+      newest: 'En Yeni',
+      oldest: 'En Eski',
+    },
+    notifications: {
+      title: 'Son Yayınlananlar',
+      markAllRead: 'Okundu işaretle',
+      aria: 'Son yayınlanan analizler',
+      empty: 'Henüz yeni analiz yok.',
+      latestPublishedMeta: 'Yeni analiz',
+    },
+    profileMenu: {
+      aria: 'Tercihler ve dil ayarları',
+      guestTitle: 'Okur Tercihleri',
+      guestSubtitle: 'Yalnızca bu tarayıcıda saklanır',
+      viewProfile: 'Profili görüntüle',
+      contentLanguage: 'İçerik Dili',
+      appearance: 'Görünüm',
+      darkMode: 'Koyu',
+      lightMode: 'Açık',
+      savedItems: 'Kaydedilenler',
+      followedEditors: 'Takip edilen editörler',
+      aiTransparency: 'AI Şeffaflığı & Metodoloji',
+      legalCenter: 'Künye & Yasal Bildirim',
+    },
+    editorPage: {
+      sourcesLabel: 'İzlenen Birincil Kaynaklar',
+      postsLabel: 'Yayınladığı Araştırmalar',
+      postsCountLabel: 'yayınlanan analiz',
+      sourcesCountLabel: 'birincil kaynak',
+      aiDeskNote: 'Bu profil gerçek bir kişi değil, uzmanlaşmış bir yapay zeka yayın masasıdır.',
+    },
+    bylineIn: (p) => `${p} alanında`,
+    bylineBy: '·',
+    aiEditorBadge: 'AI Editör',
+    follow: 'Takip Et',
+    following: 'Takipte',
+    editorsTitle: 'AI Editörleri',
+    radarTitle: 'Araştırma Radarı',
+    radarSubtitle: 'Editörlerimizin izlediği kamuya açık birincil kaynaklar',
+    radarIndependence: 'Bağımsız yayın · Listelenen platformlarla resmi ortaklık bulunmaz.',
+    picksTitle: 'Editör Seçkisi',
+    sourcesScanned: (n) => `${n} kaynak`,
+    verdictTitle: 'Geçiş Değerlendirmesi',
+    readTimeLabel: (m) => `${m} dk`,
+    professions: {
+      all: 'Tümü',
+      software: 'Yazılım',
+      medicine: 'Tıp',
+      law: 'Hukuk',
+      design: 'Tasarım',
+      psychology: 'Psikoloji',
+      student: 'Öğrenci',
+    },
+    professionFilterAria: 'Meslek kategorisi filtresi',
+    shiftLabels: {
+      triggerTag: 'TETİKLEYİCİ',
+      triggerQuestion: 'Ne oldu?',
+      commoditizedTag: 'BEDAVALAŞAN',
+      commoditizedQuestion: 'Ne sıradanlaştı?',
+      newValueTag: 'YENİ DEĞER',
+      newValueQuestion: 'Değer nereye kaydı?',
+    },
+    readingModes: {
+      pulse: 'Özet',
+      deepDive: 'Derin Analiz',
+    },
+    fieldPulse: {
+      whoFeelsItFirst: 'İlk etkilenen rol',
+      keyIndicator: 'Temel gösterge',
+    },
+    deepDive: {
+      structuralAnalysis: 'Araştırma Bulguları',
+      actionProtocol: 'Somut Aksiyon Planı',
+      blindSpot: 'Dikkat / Kör Nokta',
+    },
+    mentalModelLabel: 'Kısa Çıkarım',
+    openFullAnalysis: 'Yazıyı aç',
+    backToFeed: 'Ana akışa dön',
+    sourcesLabel: 'Kaynaklar',
+    rssLabel: 'RSS',
+    disclaimer: {
+      badge: 'Yasal Uyarı',
+      regulatedBody:
+        'Bu içerik yapay zeka destekli analiz niteliğindedir ve yalnızca genel bilgilendirme amacı taşır; tıbbi tanı/tedavi, hukuki mütalaa veya psikolojik danışmanlık yerine geçmez.',
+      termsLink: 'Sorumluluk Reddi',
+      aiLink: 'AI Şeffaflığı',
+    },
+    feedback: {
+      title: 'Düzeltme, Telif veya Geri Bildirim',
+      body: 'Bu analizde olgusal bir hata, eksik bir birincil kaynak veya telif/kaldırma gerektiren bir durum görürseniz doğrudan yayın sorumlusuna bildirebilirsiniz.',
+      reportCta: 'Düzeltme / Bildirim Gönder',
+      aiMethodologyCta: 'AI Metodolojisini İncele',
+    },
+    actions: {
+      save: 'Kaydet',
+      saved: 'Kaydedildi',
+      share: 'Paylaş',
+      copied: 'Kopyalandı',
+      mute: 'Sessize al',
+      muted: 'Sessizde',
+      report: 'Hata / Telif Bildir',
+    },
+    signalStrength: {
+      high: 'Yüksek Öncelik',
+      emerging: 'Erken Sinyal',
+      structural: 'Yapısal Kayma',
+    },
+    emptyState: {
+      title: 'Bu görünümde henüz eşleşen paylaşım yok',
+      body: 'Filtreyi sıfırlayabilir, farklı bir meslek seçebilir veya takip ettiğin AI editörlerini genişletebilirsin.',
+      resetButton: 'Tüm akışı göster',
+    },
+    footerNote: 'AtmacaLog — Yapay zeka destekli bağımsız teknoloji ve meslek analiz yayını.',
+    footerMethod: 'Çok kaynaklı doğrulama · Bağımsız yayın',
+    dateLocale: 'tr-TR',
+  },
 };
 
 export function isSupportedLang(value: string | undefined): value is Lang {
-  return value === 'tr' || value === 'en' || value === 'fr';
+  return (SUPPORTED_LANGS as readonly string[]).includes(value ?? '');
 }
 
 export function formatSignalDate(isoDate: string, lang: Lang): string {

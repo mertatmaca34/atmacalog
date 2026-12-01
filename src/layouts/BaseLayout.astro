@@ -11,7 +11,8 @@ import LeftGundem from '../components/LeftGundem.astro';
 import RightRail from '../components/RightRail.astro';
 import { DEVELOPER_COPY } from '../data/developer';
 import { LEGAL_CONTENT, LEGAL_PAGE_KEYS, SITE_LEGAL_META } from '../data/legal';
-import { SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
+import { LANG_META, SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
+import { buildSiteJsonLd } from '../lib/seo';
 import type { SignalData } from '../lib/signals';
 
 interface Props {
@@ -24,6 +25,8 @@ interface Props {
   ogType?: 'website' | 'article';
   publishedAt?: string;
   showRightRail?: boolean;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -36,12 +39,17 @@ const {
   ogType = 'website',
   publishedAt,
   showRightRail = true,
+  noindex = false,
+  jsonLd,
 } = Astro.props;
 
 const t = UI[lang];
 const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog.com';
 const canonicalUrl = `${siteBase}${langLinks[lang]}`;
 const latestSignals = gundemSignals.slice(0, 3);
+const structuredData = jsonLd ?? buildSiteJsonLd(siteBase, lang);
+const currentLocale = LANG_META[lang].ogLocale;
+const rssUrl = `${siteBase}/${lang}/rss.xml`;
 ---
 
 <!doctype html>
@@ -51,8 +59,15 @@ const latestSignals = gundemSignals.slice(0, 3);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`AtmacaLog (${LANG_META[lang].nativeName})`}
+      href={rssUrl}
+    />
 
     {
       SUPPORTED_LANGS.map((code) => (
@@ -66,7 +81,19 @@ const latestSignals = gundemSignals.slice(0, 3);
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
-    {publishedAt && <meta property="article:published_time" content={publishedAt} />}
+    <meta property="og:locale" content={currentLocale} />
+    {
+      SUPPORTED_LANGS.filter((code) => code !== lang).map((code) => (
+        <meta property="og:locale:alternate" content={LANG_META[code].ogLocale} />
+      ))
+    }
+    {publishedAt && <meta property="article:published_time" content={`${publishedAt}T00:00:00Z`} />}
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
 
     <!-- Zero-FOUC theme & sidebar bootstrap (local functional preferences only) -->
     <script is:inline>
@@ -125,6 +152,12 @@ const latestSignals = gundemSignals.slice(0, 3);
                 class="transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
               >
                 {DEVELOPER_COPY[lang].footerLabel}
+              </a>
+              <a
+                href={`/${lang}/rss.xml`}
+                class="font-mono uppercase transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+              >
+                {t.rssLabel}
               </a>
             </nav>
           </div>

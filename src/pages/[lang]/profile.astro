@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { AUTH_UI } from '../../data/auth-ui';
 import { AI_EDITORS } from '../../data/editors';
 import { formatSignalDate, PROFESSION_ORDER, SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
-import { getAllSignals, getGundemSignals, type SignalData } from '../../lib/signals';
+import { buildStaticLangLinks, getAllSignals, getGundemSignals, type SignalData } from '../../lib/signals';
 
 export async function getStaticPaths() {
   const allSignals = await getAllSignals();
@@ -24,11 +24,7 @@ const a = AUTH_UI[lang];
 const langSignals = allSignals.filter((s) => s.lang === lang);
 const gundemSignals = getGundemSignals(langSignals);
 
-const langLinks: Record<Lang, string> = {
-  tr: '/tr/profile/',
-  en: '/en/profile/',
-  fr: '/fr/profile/',
-};
+const langLinks = buildStaticLangLinks('profile');
 
 // Lightweight static signal index for rendering saved reading list on the client
 const signalIndex = langSignals.map((s) => ({
@@ -48,6 +44,7 @@ const signalIndex = langSignals.map((s) => ({
   langLinks={langLinks}
   gundemSignals={gundemSignals}
   showRightRail={false}
+  noindex={true}
 >
   <main class="mx-auto w-full max-w-[820px] px-4 py-6 sm:px-8 sm:py-8">
     <div class="mb-5">

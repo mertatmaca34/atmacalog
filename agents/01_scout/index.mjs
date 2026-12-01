@@ -1,0 +1,275 @@
+/**
+ * Stage 01 — Scout
+ * Polls real primary RSS/Atom/PubMed/Hacker-News-primary-domain sources,
+ * deduplicates against existing AtmacaLog content, and triages the top
+ * high-signal candidates strictly grounded in fetched primary URLs.
+ */
+
+import {
+  CANDIDATES_RESPONSE_SCHEMA,
+  EDITORIAL_CHARTER,
+  PRIMARY_FEED_SOURCES,
+  PRIMARY_RADAR_BY_PROFESSION,
+  PROFESSIONS,
+  TRUSTED_PRIMARY_DOMAINS,
+} from '../pipeline/editorial-rules.mjs';
+import { isDuplicateCandidate, normalizeUrl } from '../pipeline/dedupe.mjs';
+
+const USER_AGENT = 'AtmacaLog-Scout/2.0 (+https://atmacalog.com/en/legal/ai-transparency/)';
+
+function stripXmlTags(str) {
+  return String(str || '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractTag(block, tag) {
+  const re = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i');
+  const m = block.match(re);
+  return m ? stripXmlTags(m[1]) : '';
+}
+
+function extractAtomLink(block) {
+  const alt = block.match(/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)["'][^>]*\/?>/i);
+  if (alt) return alt[1].trim();
+  const any = block.match(/<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i);
+  if (any) return any[1].trim();
+  return extractTag(block, 'id');
+}
+
+function toIsoDate(rawDate) {
+  if (!rawDate) return '';
+  const ts = Date.parse(rawDate);
+  if (Number.isNaN(ts)) return '';
+  return new Date(ts).toISOString().slice(0, 10);
+}
+
+function isRecentEnough(isoDate, maxAgeDays = 14) {
+  if (!isoDate) return true;
+  const ageMs = Date.now() - Date.parse(`${isoDate}T00:00:00Z`);
+  return !Number.isNaN(ageMs) && ageMs <= maxAgeDays * 86400 * 1000 && ageMs >= -2 * 86400 * 1000;
+}
+
+function domainAllowed(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+    return TRUSTED_PRIMARY_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
+  } catch {
+    return false;
+  }
+}
+
+async function fetchText(url, timeoutMs = 12_000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': USER_AGENT, Accept: 'application/rss+xml, application/atom+xml, application/xml, application/json, text/xml, */*' },
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function parseRssItems(xml, source) {
+  const items = [];
+  const matches = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
+  for (const block of matches.slice(0, 10)) {
+    const title = extractTag(block, 'title');
+    const url = extractTag(block, 'link');
+    const publishedDate = toIsoDate(extractTag(block, 'pubDate') || extractTag(block, 'dc:date'));
+    const summary = extractTag(block, 'description').slice(0, 420);
+    if (title && /^https?:\/\//i.test(url)) {
+      items.push({
+        sourceId: source.id,
+        sourceName: source.name,
+        professionHint: source.professionHint,
+        title,
+        url,
+        publishedDate,
+        summary,
+      });
+    }
+  }
+  return items;
+}
+
+function parseAtomEntries(xml, source) {
+  const items = [];
+  const matches = xml.match(/<entry\b[\s\S]*?<\/entry>/gi) || [];
+  for (const block of matches.slice(0, 12)) {
+    const title = extractTag(block, 'title');
+    const url = extractAtomLink(block);
+    const publishedDate = toIsoDate(extractTag(block, 'published') || extractTag(block, 'updated'));
+    const summary = extractTag(block, 'summary').slice(0, 420);
+    const authorMatches = [...block.matchAll(/<name>([\s\S]*?)<\/name>/gi)].map((m) => stripXmlTags(m[1]));
+    if (title && /^https?:\/\//i.test(url)) {
+      items.push({
+        sourceId: source.id,
+        sourceName: source.name,
+        professionHint: source.professionHint,
+        title,
+        url,
+        publishedDate,
+        authors: authorMatches.slice(0, 5).join(', '),
+        summary,
+      });
+    }
+  }
+  return items;
+}
+
+async function fetchPubMedItems(source) {
+  const raw = await fetchText(source.url);
+  const search = JSON.parse(raw);
+  const ids = search?.esearchresult?.idlist || [];
+  if (!ids.length) return [];
+
+  const summaryUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`;
+  const summaryRaw = await fetchText(summaryUrl);
+  const summaryJson = JSON.parse(summaryRaw);
+  const result = summaryJson?.result || {};
+
+  const items = [];
+  for (const id of ids) {
+    const doc = result[id];
+    if (!doc?.title) continue;
+    const authors = (doc.authors || []).map((a) => a.name).slice(0, 5).join(', ');
+    items.push({
+      sourceId: source.id,
+      sourceName: `${source.name} (${doc.fulljournalname || doc.source || 'PubMed'})`,
+      professionHint: 'medicine',
+      title: stripXmlTags(doc.title),
+      url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
+      publishedDate: toIsoDate(doc.pubdate) || new Date().toISOString().slice(0, 10),
+      authors,
+      summary: `${doc.fulljournalname || doc.source || 'PubMed'} · PubDate: ${doc.pubdate || ''}`,
+    });
+  }
+  return items;
+}
+
+async function fetchHnPrimaryItems(source) {
+  const raw = await fetchText(source.url);
+  const json = JSON.parse(raw);
+  const items = [];
+  for (const hit of json?.hits || []) {
+    if (!hit?.url || !hit?.title) continue;
+    if (!domainAllowed(hit.url)) continue;
+    items.push({
+      sourceId: source.id,
+      sourceName: `Primary via HN (${new URL(hit.url).hostname})`,
+      professionHint: 'software',
+      title: hit.title,
+      url: hit.url,
+      publishedDate: toIsoDate(hit.created_at),
+      summary: `HN engagement: ${hit.points || 0} points, ${hit.num_comments || 0} comments.`,
+    });
+  }
+  return items;
+}
+
+export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 14 } = {}) {
+  const results = await Promise.allSettled(
+    PRIMARY_FEED_SOURCES.map(async (source) => {
+      try {
+        if (source.type === 'pubmed') return await fetchPubMedItems(source);
+        if (source.type === 'hn-algolia') return await fetchHnPrimaryItems(source);
+        const xml = await fetchText(source.url);
+        return source.type === 'atom' ? parseAtomEntries(xml, source) : parseRssItems(xml, source);
+      } catch (err) {
+        console.warn(`[01 SCOUT] Feed skipped (${source.id}): ${err.message}`);
+        return [];
+      }
+    })
+  );
+
+  const seenUrls = new Set();
+  const freshItems = [];
+
+  for (const r of results) {
+    if (r.status !== 'fulfilled') continue;
+    for (const item of r.value) {
+      const norm = normalizeUrl(item.url);
+      if (!norm || seenUrls.has(norm)) continue;
+      if (!isRecentEnough(item.publishedDate, maxAgeDays)) continue;
+
+      const dup = isDuplicateCandidate({ title: item.title, primaryUrls: [item.url] }, inventory);
+      if (dup.duplicate) continue;
+
+      seenUrls.add(norm);
+      freshItems.push(item);
+    }
+  }
+
+  return freshItems;
+}
+
+export async function runScout(llm, inventory, opts = {}) {
+  console.log('\n[01 SCOUT] Polling real primary sources (RSS / Atom / PubMed / Primary Domains)...');
+
+  const rawItems = await fetchAllPrimaryFeeds(inventory, { maxAgeDays: opts.topic ? 45 : 14 });
+  console.log(`[01 SCOUT] Collected ${rawItems.length} deduplicated recent primary feed item(s).`);
+
+  if (!rawItems.length && !opts.topic) {
+    return [];
+  }
+
+  const allowedUrlSet = new Set(rawItems.map((i) => normalizeUrl(i.url)));
+
+  const focusBlock = opts.topic
+    ? `Manual topic override requested: "${opts.topic}". Prefer matching primary items from the feed list below if relevant.`
+    : opts.profession
+      ? `Focus primarily on profession "${opts.profession}" (${PRIMARY_RADAR_BY_PROFESSION[opts.profession].join('; ')}).`
+      : `Under-covered priority professions: ${inventory.priorityProfessions.join(', ')}. Still select any major cross-profession primary breakthrough across: ${PROFESSIONS.join(', ')}.`;
+
+  const prompt = `
+Today is ${inventory.todayIso}.
+Review the REAL fetched primary-source feed items below and select AT MOST 4 genuinely high-signal candidates that materially impact professional work (software, medicine, law, design, psychology, student).
+
+CRITICAL RULES:
+- If NONE of the items below represent a substantial, data-backed professional shift, return {"candidates": []}. Do NOT force weak items.
+- EVERY candidate's "primaryUrls" MUST come verbatim from the fetched feed items below. NEVER invent or guess URLs.
+- Reject minor patch releases, generic blog opinions, tutorials, or anything duplicating existing AtmacaLog articles.
+
+${focusBlock}
+
+ALREADY PUBLISHED IN ATMACALOG (MUST NOT DUPLICATE):
+${inventory.existingTitles.map((t) => `- ${t}`).join('\n')}
+
+FETCHED PRIMARY-SOURCE ITEMS:
+${JSON.stringify(rawItems.slice(0, 40), null, 2)}
+`.trim();
+
+  const parsed = await llm.generateJson({
+    system: EDITORIAL_CHARTER,
+    prompt,
+    schema: CANDIDATES_RESPONSE_SCHEMA,
+    temperature: 0.15,
+  });
+
+  const candidates = (parsed.candidates || []).filter((c) => {
+    if (!Array.isArray(c.primaryUrls) || !c.primaryUrls.length) return false;
+    // Enforce zero hallucinated URLs when real feed items were provided
+    if (allowedUrlSet.size > 0) {
+      const grounded = c.primaryUrls.filter((u) => allowedUrlSet.has(normalizeUrl(u)));
+      if (!grounded.length) return false;
+      c.primaryUrls = grounded;
+    }
+    const dup = isDuplicateCandidate(c, inventory);
+    return !dup.duplicate;
+  });
+
+  console.log(`[01 SCOUT] Triage produced ${candidates.length} verified, non-duplicate candidate(s).`);
+  return candidates;
+}

@@ -3,7 +3,7 @@ import '../../styles/global.css';
 ---
 
 <!doctype html>
-<html lang="tr" class="dark antialiased">
+<html lang="en" class="dark antialiased">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,11 +12,12 @@ import '../../styles/global.css';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       (function () {
+        const SUPPORTED = ['en', 'es', 'de', 'fr', 'pt', 'tr'];
         try {
           const savedTheme = localStorage.getItem('atmacalog-theme');
           document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : true);
-          const savedLang = sessionStorage.getItem('atmacalog-auth-lang') || localStorage.getItem('atmacalog-lang') || 'tr';
-          if (['tr', 'en', 'fr'].includes(savedLang)) document.documentElement.lang = savedLang;
+          const savedLang = sessionStorage.getItem('atmacalog-auth-lang') || localStorage.getItem('atmacalog-lang') || 'en';
+          if (SUPPORTED.includes(savedLang)) document.documentElement.lang = savedLang;
         } catch (_) {}
       })();
     </script>
@@ -27,7 +28,7 @@ import '../../styles/global.css';
       <div id="cb-loading" class="mt-4 space-y-3">
         <div class="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-[#DCDCDC] border-t-[var(--al-accent)] dark:border-[#2E2E2E]"></div>
         <p id="cb-status" class="text-[13.5px] text-[#525252] dark:text-[#B5B5B5]">
-          Oturum doğrulanıyor ve tercihler senkronize ediliyor…
+          Verifying your session and syncing preferences…
         </p>
       </div>
 
@@ -35,45 +36,30 @@ import '../../styles/global.css';
         <p id="cb-error-msg" class="text-[13.5px] text-[#B91C1C] dark:text-[#FCA5A5]"></p>
         <a
           id="cb-home-link"
-          href="/tr/"
+          href="/en/"
           class="inline-flex items-center rounded-full border border-[#DCDCDC] px-4 py-1.5 text-xs font-medium text-[#262626] transition-colors hover:border-[#999999] dark:border-[#323232] dark:text-[#D4D4D4]"
         >
-          Ana sayfaya dön
+          Return to feed
         </a>
       </div>
     </main>
 
     <script>
+      import { AUTH_UI } from '../../data/auth-ui';
+      import { isSupportedLang, type Lang } from '../../i18n/ui';
       import { getSafeReturnPath, supabase } from '../../lib/supabase';
       import { hydrateUserFromCloud } from '../../lib/reader-sync';
 
-      const lang = (() => {
+      const lang: Lang = (() => {
         try {
-          const l = sessionStorage.getItem('atmacalog-auth-lang') || localStorage.getItem('atmacalog-lang') || 'tr';
-          return ['tr', 'en', 'fr'].includes(l) ? l : 'tr';
+          const l = sessionStorage.getItem('atmacalog-auth-lang') || localStorage.getItem('atmacalog-lang') || 'en';
+          return isSupportedLang(l) ? l : 'en';
         } catch (_) {
-          return 'tr';
+          return 'en';
         }
       })();
 
-      const labels = {
-        tr: {
-          working: 'Google oturumu doğrulanıyor ve tercihlerin senkronize ediliyor…',
-          failed: 'Giriş tamamlanamadı. Lütfen tekrar deneyin.',
-          back: 'Ana sayfaya dön',
-        },
-        en: {
-          working: 'Verifying your Google session and syncing preferences…',
-          failed: 'Sign-in could not be completed. Please try again.',
-          back: 'Return to feed',
-        },
-        fr: {
-          working: 'Vérification de votre session Google et synchronisation…',
-          failed: 'La connexion n’a pas pu être finalisée. Veuillez réessayer.',
-          back: 'Retour au flux',
-        },
-      }[lang as 'tr' | 'en' | 'fr'];
-
+      const labels = AUTH_UI[lang].callback;
       const statusEl = document.getElementById('cb-status');
       const loadingEl = document.getElementById('cb-loading');
       const errorBox = document.getElementById('cb-error');
@@ -83,7 +69,7 @@ import '../../styles/global.css';
       if (statusEl) statusEl.textContent = labels.working;
       if (homeLink) {
         homeLink.href = `/${lang}/`;
-        homeLink.textContent = labels.back;
+        homeLink.textContent = labels.backHome;
       }
 
       function showError(msg: string) {
@@ -94,7 +80,7 @@ import '../../styles/global.css';
 
       async function completeCallback() {
         if (!supabase) {
-          showError(labels.failed);
+          showError(labels.failedTitle);
           return;
         }
 
@@ -109,10 +95,9 @@ import '../../styles/global.css';
         if (code) {
           const { error } = await supabase.auth.exchangeCodeForSession(code);
           if (error) {
-            // Check if detectSessionInUrl already exchanged the code
             const existing = await supabase.auth.getSession();
             if (!existing.data.session) {
-              showError(error.message || labels.failed);
+              showError(error.message || labels.failedTitle);
               return;
             }
           }
@@ -120,7 +105,7 @@ import '../../styles/global.css';
 
         const { data, error } = await supabase.auth.getSession();
         if (error || !data.session?.user) {
-          showError(error?.message || labels.failed);
+          showError(error?.message || labels.failedTitle);
           return;
         }
 

@@ -1,9 +1,9 @@
-name: Daily High-Signal Editorial Publish
+name: Hourly Autonomous High-Signal Publish
 
 on:
   schedule:
-    # Every day at 07:30 UTC (10:30 Europe/Istanbul)
-    - cron: '30 7 * * *'
+    # Runs every hour on the hour (UTC). Publishes ONLY if a primary-source signal clears the Skeptic gate.
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       profession:
@@ -25,35 +25,33 @@ on:
         default: ''
         type: string
       dry_run:
-        description: 'Dry run only (validate without committing or publishing)'
+        description: 'Dry run only (validate without committing or pushing)'
+        required: false
+        default: false
+        type: boolean
+      force:
+        description: 'Bypass hourly cooldown & daily cap on manual run'
         required: false
         default: false
         type: boolean
 
 permissions:
   contents: write
+  models: read
 
 concurrency:
-  group: daily-signal-publish
+  group: autonomous-signal-publish
   cancel-in-progress: false
 
 jobs:
   publish-signal:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Verify GEMINI_API_KEY secret
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::error::GEMINI_API_KEY is not configured. Add it under GitHub Repo Settings -> Secrets and variables -> Actions -> New repository secret (GEMINI_API_KEY)."
-            exit 1
-          fi
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -64,19 +62,36 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate existing content baseline
-        run: npm run content:validate
+      - name: Verify baseline 6-language content & pipeline tests
+        run: |
+          npm run content:validate
+          npm run pipeline:test
 
-      - name: Run 5-stage Scout -> Skeptic -> Draft -> Localize pipeline
+      - name: Run 5-stage autonomous pipeline (01_scout -> 05_localizer)
         env:
+          # Uses GitHub Models via GITHUB_MODELS_TOKEN or built-in GITHUB_TOKEN (models:read),
+          # or switches automatically if OPENAI_API_KEY / GEMINI_API_KEY / ANTHROPIC_API_KEY / LLM_API_KEY is configured.
+          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_MODELS_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          ATMACALOG_MAX_SIGNALS_PER_DAY: ${{ vars.ATMACALOG_MAX_SIGNALS_PER_DAY || '2' }}
+          ATMACALOG_COOLDOWN_HOURS: ${{ vars.ATMACALOG_COOLDOWN_HOURS || '4' }}
           INPUT_PROFESSION: ${{ inputs.profession }}
           INPUT_TOPIC: ${{ inputs.topic }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_FORCE: ${{ inputs.force }}
         run: |
           ARGS=()
           if [ "$INPUT_DRY_RUN" = "true" ]; then
             ARGS+=("--dry-run")
+          fi
+          if [ "$INPUT_FORCE" = "true" ]; then
+            ARGS+=("--force")
           fi
           if [ -n "$INPUT_PROFESSION" ] && [ "$INPUT_PROFESSION" != "auto" ]; then
             ARGS+=("--profession=$INPUT_PROFESSION")
@@ -86,33 +101,38 @@ jobs:
           fi
           node agents/pipeline/daily-signal.mjs "${ARGS[@]}"
 
-      - name: Check for newly generated signal files
+      - name: Check for newly generated 6-language signal files
         id: changes
         run: |
           CHANGED="$(git status --porcelain src/content)"
           if [ -n "$CHANGED" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
-            echo "New content files:"
+            echo "New 6-language content files:"
             echo "$CHANGED"
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
-            echo "No new signal published today (either dry-run or Skeptic gate rejected weak candidates)."
+            echo "No worthy signal to publish this hour (cooldown active, dry-run, or Skeptic gate rejected all candidates)."
           fi
 
-      - name: Run strict schema, sentence-length, and APA 7th validator
+      - name: Quality Gate 1 — Strict 6-language schema, sentence-length, and APA 7th validator
         if: steps.changes.outputs.has_changes == 'true'
         run: npm run content:validate
 
-      - name: Verify full Astro static build
+      - name: Quality Gate 2 — Strict TypeScript & Astro diagnostics
+        if: steps.changes.outputs.has_changes == 'true'
+        run: npm run check
+
+      - name: Quality Gate 3 — Full Astro Zod + static production build
         if: steps.changes.outputs.has_changes == 'true'
         run: npm run build
 
-      - name: Commit and push new signal to main
+      - name: Commit and push verified 6-language signal directly to main
         if: steps.changes.outputs.has_changes == 'true'
         run: |
           git config user.name "AtmacaLog AI Desk"
           git config user.email "bot@atmacalog.com"
-          git add src/content/tr src/content/en src/content/fr
-          NEW_TITLE="$(node -e "const fs=require('fs'),cp=require('child_process'); const f=cp.execSync('git diff --cached --name-only src/content/tr').toString().trim().split('\n')[0]; if(f){ const j=JSON.parse(fs.readFileSync(f,'utf8')); console.log(j.id + ': ' + j.title.slice(0,72)); } else { console.log('daily verified signal'); }")"
+          git add src/content/en src/content/es src/content/de src/content/fr src/content/pt src/content/tr
+          NEW_TITLE="$(node -e "const fs=require('fs'),cp=require('child_process'); const f=cp.execSync('git diff --cached --name-only src/content/en').toString().trim().split('\n')[0]; if(f){ const j=JSON.parse(fs.readFileSync(f,'utf8')); console.log(j.id + ': ' + j.title.slice(0,72)); } else { console.log('verified 6-language signal'); }")"
           git commit -m "content: publish ${NEW_TITLE}"
+          git pull --rebase origin main
           git push origin main

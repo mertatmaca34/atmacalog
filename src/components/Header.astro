@@ -1,7 +1,7 @@
 ---
 import LogoMark from './LogoMark.astro';
 import { AUTH_UI } from '../data/auth-ui';
-import { formatSignalDate, SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
+import { formatSignalDate, LANG_META, SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
 import type { SignalData } from '../lib/signals';
 
 interface Props {
@@ -253,6 +253,8 @@ const a = AUTH_UI[lang];
                       id={`lang-switch-${code}`}
                       href={langLinks[code]}
                       data-lang-link={code}
+                      title={LANG_META[code].nativeName}
+                      aria-label={LANG_META[code].nativeName}
                       aria-current={active ? 'page' : undefined}
                       class:list={[
                         'rounded py-1 uppercase transition-colors',

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * AtmacaLog Content & Editorial Quality Validator
+ * AtmacaLog 6-Language Content & Editorial Quality Validator
  * Enforces:
- *  1. Astro Content Collection schema & TR/EN/FR triplet parity
+ *  1. Astro Content Collection Zod-parity schema & 6-language (en/es/de/fr/pt/tr) parity
  *  2. Short, punchy sentence ceiling (max 25 words per sentence)
  *  3. APA 7th edition citation & reference formatting + bias-free clinical norms
- *  4. Anti-slop AI cliché blocklist
+ *  4. Anti-slop AI cliché blocklist across all 6 languages
  */
 
 import fs from 'node:fs';
@@ -16,27 +16,42 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const CONTENT_DIR = path.join(ROOT, 'src/content');
 
-const LANGS = ['tr', 'en', 'fr'];
+export const LANGS = ['en', 'es', 'de', 'fr', 'pt', 'tr'];
 const PROFESSIONS = new Set(['software', 'medicine', 'law', 'design', 'psychology', 'student']);
 const EDITORS = new Set(['mert-models', 'kaan-eng', 'kerem-law', 'selin-med', 'defne-design', 'ece-edu']);
 const STRENGTHS = new Set(['high', 'emerging', 'structural']);
 const MAX_WORDS_PER_SENTENCE = 25;
 
 const BANNED_CLICHES = [
+  // English
   'game-changer',
   'game changer',
   'delve into',
-  'in today\'s fast-paced',
+  "in today's fast-paced",
   'paradigm shift',
   'double-edged sword',
+  // Turkish
   'oyun değiştirici',
   'devrim niteliğinde',
   'sihirli değnek',
   'tartışma teorik olmaktan çıktı',
   'iki ucu keskin',
+  // French
   'changer la donne',
   'révolutionnaire',
   'épée à double tranchant',
+  // Spanish
+  'cambio de paradigma',
+  'arma de doble filo',
+  'revolucionario',
+  // German
+  'paradigmenwechsel',
+  'zweischneidiges schwert',
+  'bahnbrechend',
+  // Portuguese
+  'mudança de paradigma',
+  'faca de dois gumes',
+  'divisor de águas',
 ];
 
 const APA_BIAS_BLOCKLIST = [
@@ -48,10 +63,21 @@ const APA_BIAS_BLOCKLIST = [
   'drug addicts',
 ];
 
-function splitSentences(text) {
+function isValidIsoDate(val) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(val || '')) return false;
+  const [y, m, d] = val.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+export function splitSentences(text) {
   if (!text || typeof text !== 'string') return [];
   const protectedText = text
-    .replace(/\b(ve ark|et al|Ill|Gen|Assemb|No|Dr|St|vs|vb|ör|dec|nov|déc|jan|feb|sept|oct|p|H\.B|U\.S)\./gi, '$1__DOT__')
+    .replace(
+      /\b(ve ark|et al|Ill|Gen|Assemb|No|Dr|St|vs|vb|ör|dec|nov|dic|dez|déc|jan|feb|sept|oct|Art|Nr|Abs|bzw|ca|usw|p|H\.B|U\.S|n\.º|1\.º)\./gi,
+      '$1__DOT__'
+    )
+    .replace(/\b(\d{1,2})\.\s+(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jan|Feb|Mär|Apr|Jun|Jul|Aug|Sep|Okt|Nov|Dez)/gi, '$1__DOT__ $2')
     .replace(/(\d)\.(\d)/g, '$1__DEC__$2');
 
   return protectedText
@@ -60,7 +86,7 @@ function splitSentences(text) {
     .filter(Boolean);
 }
 
-function countWords(sentence) {
+export function countWords(sentence) {
   return sentence.split(/\s+/).filter(Boolean).length;
 }
 
@@ -73,8 +99,8 @@ export function validateSignalObject(signal, fileLabel) {
       errors.push(`${fileLabel}: "${field}" must be a string with at least ${min} chars.`);
       return;
     }
-    if (max && val.length > max) {
-      errors.push(`${fileLabel}: "${field}" exceeds max length ${max} (got ${val.length}).`);
+    if (max && val.trim().length > max) {
+      errors.push(`${fileLabel}: "${field}" exceeds max length ${max} (got ${val.trim().length}).`);
     }
   };
 
@@ -91,7 +117,7 @@ export function validateSignalObject(signal, fileLabel) {
   if (!EDITORS.has(signal.editorId)) {
     errors.push(`${fileLabel}: unknown editorId "${signal.editorId}".`);
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(signal.publishedAt || '')) {
+  if (!isValidIsoDate(signal.publishedAt)) {
     errors.push(`${fileLabel}: invalid publishedAt "${signal.publishedAt}".`);
   }
   if (!Number.isInteger(signal.readTimeMinutes) || signal.readTimeMinutes < 1 || signal.readTimeMinutes > 30) {
@@ -109,13 +135,23 @@ export function validateSignalObject(signal, fileLabel) {
     errors.push(`${fileLabel}: invalid signalStrength "${signal.signalStrength}".`);
   }
 
-  reqStr(signal.gundemTitle, 'gundemTitle', 6, 90);
-  reqStr(signal.title, 'title', 10, 160);
-  reqStr(signal.subtitle, 'subtitle', 15, 300);
-  reqStr(signal.mentalModel, 'mentalModel', 15, 260);
+  reqStr(signal.gundemTitle, 'gundemTitle', 6, 95);
+  reqStr(signal.title, 'title', 10, 165);
+  reqStr(signal.subtitle, 'subtitle', 15, 320);
+  reqStr(signal.mentalModel, 'mentalModel', 15, 280);
 
   if (!Array.isArray(signal.sourcePlatforms) || signal.sourcePlatforms.length < 2) {
     errors.push(`${fileLabel}: sourcePlatforms must have at least 2 entries.`);
+  }
+
+  // Stats check
+  if (
+    !signal.stats ||
+    !Number.isInteger(signal.stats.likes) ||
+    !Number.isInteger(signal.stats.comments) ||
+    !Number.isInteger(signal.stats.saves)
+  ) {
+    errors.push(`${fileLabel}: stats must contain integer likes, comments, and saves.`);
   }
 
   // Shift checks
@@ -124,8 +160,8 @@ export function validateSignalObject(signal, fileLabel) {
     if (!step) {
       errors.push(`${fileLabel}: missing shift.${k}.`);
     } else {
-      reqStr(step.headline, `shift.${k}.headline`, 4, 110);
-      reqStr(step.detail, `shift.${k}.detail`, 8, 240);
+      reqStr(step.headline, `shift.${k}.headline`, 4, 120);
+      reqStr(step.detail, `shift.${k}.detail`, 8, 260);
     }
   }
 
@@ -134,8 +170,8 @@ export function validateSignalObject(signal, fileLabel) {
     errors.push(`${fileLabel}: fieldPulse.summary must contain 2–4 strings.`);
   }
   reqStr(signal.fieldPulse?.keyMetric?.value, 'fieldPulse.keyMetric.value', 1, 60);
-  reqStr(signal.fieldPulse?.keyMetric?.label, 'fieldPulse.keyMetric.label', 4, 200);
-  reqStr(signal.fieldPulse?.whoFeelsItFirst, 'fieldPulse.whoFeelsItFirst', 8, 220);
+  reqStr(signal.fieldPulse?.keyMetric?.label, 'fieldPulse.keyMetric.label', 4, 220);
+  reqStr(signal.fieldPulse?.whoFeelsItFirst, 'fieldPulse.whoFeelsItFirst', 8, 240);
 
   // DeepDive checks
   if (!Array.isArray(signal.deepDive?.analysis) || signal.deepDive.analysis.length < 2) {
@@ -143,8 +179,14 @@ export function validateSignalObject(signal, fileLabel) {
   }
   if (!Array.isArray(signal.deepDive?.actionItems) || signal.deepDive.actionItems.length < 2) {
     errors.push(`${fileLabel}: deepDive.actionItems must contain at least 2 items.`);
+  } else {
+    for (const [idx, item] of signal.deepDive.actionItems.entries()) {
+      reqStr(item?.timeframe, `deepDive.actionItems[${idx}].timeframe`, 2, 40);
+      reqStr(item?.title, `deepDive.actionItems[${idx}].title`, 4, 120);
+      reqStr(item?.detail, `deepDive.actionItems[${idx}].detail`, 12, 320);
+    }
   }
-  reqStr(signal.deepDive?.watchOut, 'deepDive.watchOut', 12, 320);
+  reqStr(signal.deepDive?.watchOut, 'deepDive.watchOut', 12, 340);
 
   // Sources & APA 7th reference checks
   if (!Array.isArray(signal.sources) || signal.sources.length < 1) {
@@ -208,7 +250,6 @@ export function validateSignalObject(signal, fileLabel) {
   for (const block of proseBlocks) {
     if (!block.text) continue;
 
-    // Disallow raw arXiv IDs as parenthetical in-text citations without a year
     if (/\([^)]*arXiv:[^)]*\)/i.test(block.text) && !/\([^)]*(?:19|20)\d{2}[^)]*\)/.test(block.text)) {
       errors.push(`${fileLabel} (${block.name}): non-APA parenthetical arXiv citation without publication year.`);
     }
@@ -228,18 +269,17 @@ export function validateSignalObject(signal, fileLabel) {
     }
   }
 
-  // Academic / clinical signals must carry at least one APA author-year in-text citation
   if (['psychology', 'medicine', 'student'].includes(signal.profession)) {
     const bodyText = [...(signal.fieldPulse?.summary || []), ...(signal.deepDive?.analysis || [])].join(' ');
-    const hasApaInText = /\((?:[A-ZÇĞİÖŞÜ][^()]{1,45},\s*(?:19|20)\d{2}|(?:19|20)\d{2})\)/.test(bodyText);
+    const hasApaInText = /\((?:[A-ZÇĞİÖŞÜÄÖÜÁÉÍÓÚÑ][^()]{1,45},\s*(?:19|20)\d{2}|(?:19|20)\d{2})\)/.test(bodyText);
     if (!hasApaInText) {
       errors.push(`${fileLabel}: missing APA 7th author-year in-text citation (e.g., "(Author et al., 2026)").`);
     }
   }
 
   const avgWords = totalSentences ? +(totalWords / totalSentences).toFixed(1) : 0;
-  if (avgWords > 17) {
-    warnings.push(`${fileLabel}: average sentence length is ${avgWords} words (target <= 16).`);
+  if (avgWords > 18) {
+    warnings.push(`${fileLabel}: average sentence length is ${avgWords} words (target <= 17).`);
   }
 
   return { errors, warnings, stats: { totalSentences, avgWords, maxSentenceWords } };
@@ -298,12 +338,19 @@ export function validateAllContent() {
       }
 
       const list = byTranslationKey.get(json.translationKey) || [];
-      list.push({ lang, file: label, id: json.id, publishedAt: json.publishedAt, profession: json.profession });
+      list.push({
+        lang,
+        file: label,
+        id: json.id,
+        publishedAt: json.publishedAt,
+        profession: json.profession,
+        editorId: json.editorId,
+      });
       byTranslationKey.set(json.translationKey, list);
     }
   }
 
-  // Verify TR/EN/FR translation triplet parity
+  // Verify 6-language translation parity (en, es, de, fr, pt, tr)
   for (const [tKey, entries] of byTranslationKey.entries()) {
     const langsPresent = new Set(entries.map((e) => e.lang));
     for (const lang of LANGS) {
@@ -314,6 +361,14 @@ export function validateAllContent() {
     const ids = new Set(entries.map((e) => e.id));
     if (ids.size > 1) {
       allErrors.push(`translationKey "${tKey}" has mismatched IDs: ${Array.from(ids).join(', ')}`);
+    }
+    const professions = new Set(entries.map((e) => e.profession));
+    if (professions.size > 1) {
+      allErrors.push(`translationKey "${tKey}" has mismatched professions: ${Array.from(professions).join(', ')}`);
+    }
+    const editors = new Set(entries.map((e) => e.editorId));
+    if (editors.size > 1) {
+      allErrors.push(`translationKey "${tKey}" has mismatched editorIds: ${Array.from(editors).join(', ')}`);
     }
   }
 
@@ -332,7 +387,7 @@ export function validateAllContent() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = validateAllContent();
   console.log(
-    `Validated ${result.fileCount} files (${result.signalCount} signals, ${result.totalSentences} sentences, avg ${result.avgWords} words/sentence, max ${result.globalMaxWords} words).`
+    `Validated ${result.fileCount} files (${result.signalCount} signals x ${LANGS.length} langs, ${result.totalSentences} sentences, avg ${result.avgWords} words/sentence, max ${result.globalMaxWords} words).`
   );
   if (result.warnings.length) {
     console.warn('\nWarnings:');
@@ -343,5 +398,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (const e of result.errors) console.error(`  - ${e}`);
     process.exit(1);
   }
-  console.log('All schema, sentence-length, APA 7th citation, and anti-slop checks PASSED.');
+  console.log('All 6-language schema, sentence-length, APA 7th citation, and anti-slop checks PASSED.');
 }

@@ -1,9 +1,22 @@
 /**
- * AtmacaLog Editorial Charter, APA 7th Norms, Anti-Slop Rubric & JSON Schemas
- * Shared by all stages of the automated daily signal pipeline.
+ * AtmacaLog Editorial Charter, 6-Language Specs, Primary Source Feeds & Schemas
+ * Shared by all 5 stages (01_scout -> 05_localizer) of the autonomous pipeline.
  */
 
+export const LANGS = ['en', 'es', 'de', 'fr', 'pt', 'tr'];
+
+export const LANG_NAMES = {
+  en: 'English',
+  es: 'Spanish (neutral international / Spain & LatAm professional register)',
+  de: 'German (DACH professional register)',
+  fr: 'French (international professional register)',
+  pt: 'Portuguese (Brazilian/international professional register)',
+  tr: 'Turkish (modern professional editorial register)',
+};
+
 export const PROFESSIONS = ['software', 'medicine', 'law', 'design', 'psychology', 'student'];
+
+export const EDITORS = ['mert-models', 'kaan-eng', 'kerem-law', 'selin-med', 'defne-design', 'ece-edu'];
 
 export const PROFESSION_EDITOR_MAP = {
   software: { default: 'kaan-eng', models: 'mert-models' },
@@ -42,22 +55,121 @@ export const PRIMARY_RADAR_BY_PROFESSION = {
   ],
 };
 
+/**
+ * Real, publicly accessible primary RSS/Atom/API endpoints polled by 01_scout.
+ * Every item discovered carries a real verifiable primary URL before any LLM step runs.
+ */
+export const PRIMARY_FEED_SOURCES = [
+  {
+    id: 'openai-news',
+    name: 'OpenAI News',
+    professionHint: 'software',
+    type: 'rss',
+    url: 'https://openai.com/news/rss.xml',
+  },
+  {
+    id: 'deepmind-blog',
+    name: 'Google DeepMind Blog',
+    professionHint: 'software',
+    type: 'rss',
+    url: 'https://deepmind.google/blog/rss.xml',
+  },
+  {
+    id: 'github-blog',
+    name: 'GitHub Blog',
+    professionHint: 'software',
+    type: 'rss',
+    url: 'https://github.blog/feed/',
+  },
+  {
+    id: 'arxiv-cs-se-ai',
+    name: 'arXiv cs.SE & cs.CY',
+    professionHint: 'software',
+    type: 'atom',
+    url: 'https://export.arxiv.org/api/query?search_query=(cat:cs.SE+OR+cat:cs.CY+OR+cat:cs.HC)+AND+(ti:AI+OR+ti:LLM+OR+ti:agent+OR+ti:clinical+OR+ti:legal+OR+ti:design)&sortBy=submittedDate&sortOrder=descending&max_results=12',
+  },
+  {
+    id: 'pubmed-clinical-ai',
+    name: 'PubMed Clinical AI Trials',
+    professionHint: 'medicine',
+    type: 'pubmed',
+    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=(%22artificial+intelligence%22%5BTitle%5D+OR+%22large+language+model%22%5BTitle%5D)+AND+(randomized%5BTitle/Abstract%5D+OR+trial%5BTitle/Abstract%5D+OR+cohort%5BTitle/Abstract%5D)&retmax=8&sort=pub+date&retmode=json',
+  },
+  {
+    id: 'ec-digital-strategy',
+    name: 'European Commission Digital Strategy',
+    professionHint: 'law',
+    type: 'rss',
+    url: 'https://digital-strategy.ec.europa.eu/en/rss.xml',
+  },
+  {
+    id: 'nature-ai',
+    name: 'Nature Digital & Careers',
+    professionHint: 'medicine',
+    type: 'rss',
+    url: 'https://www.nature.com/nm.rss',
+  },
+  {
+    id: 'hn-primary-filter',
+    name: 'Hacker News (Primary Domains Only)',
+    professionHint: 'software',
+    type: 'hn-algolia',
+    url: 'https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points>80&hitsPerPage=40',
+  },
+];
+
+/**
+ * Trusted primary domains allowed when filtering community aggregators like Hacker News.
+ */
+export const TRUSTED_PRIMARY_DOMAINS = [
+  'openai.com',
+  'anthropic.com',
+  'deepmind.google',
+  'blog.google',
+  'github.blog',
+  'github.com',
+  'arxiv.org',
+  'nejm.org',
+  'ai.nejm.org',
+  'jamanetwork.com',
+  'pubmed.ncbi.nlm.nih.gov',
+  'nature.com',
+  'thelancet.com',
+  'apa.org',
+  'fda.gov',
+  'ema.europa.eu',
+  'eur-lex.europa.eu',
+  'digital-strategy.ec.europa.eu',
+  'echr.coe.int',
+  'hudoc.echr.coe.int',
+  'stanford.edu',
+  'hai.stanford.edu',
+  'digitaleconomy.stanford.edu',
+  'nber.org',
+  'oecd.org',
+  'dora.dev',
+  'metr.org',
+  'figma.com',
+  'thomsonreuters.com',
+];
+
 export const EDITORIAL_CHARTER = `
 ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
-1. ZERO SLOP ("Otu boku paylaşma"):
+1. ZERO SLOP ("Paylaşmaya değer içerik yoksa paylaşma"):
    - NEVER publish rumors, Twitter/X drama, unverified leaks, "Top 10 AI tools" lists, generic vendor PR fluff, minor UI tweaks, or opinion blog posts without primary evidence.
    - ONLY publish developments backed by at least ONE verifiable primary source (peer-reviewed paper, official law/court ruling, randomized trial, official model release with concrete pricing/specs, or large institutional dataset) that materially changes how professionals work, bill, comply, or get hired.
+   - If nothing in the current cycle meets this bar, REJECT ALL and publish NOTHING.
 
 2. SHORT, PUNCHY SENTENCES:
    - Target 8–18 words per sentence. Hard ceiling: NEVER exceed 22 words in any sentence.
    - Split multi-clause sentences into two crisp standalone sentences.
    - Cut filler intros, throat-clearing, and redundant adjectives. State the exact fact, number, and consequence.
-   - BANNED CLICHÉS (never use): "game-changer", "delve into", "paradigm shift", "double-edged sword", "oyun değiştirici", "devrim niteliğinde", "sihirli değnek", "iki ucu keskin", "tartışma teorik olmaktan çıktı", "révolutionnaire", "changer la donne".
+   - BANNED CLICHÉS (never use in any language): "game-changer", "delve into", "paradigm shift", "double-edged sword", "oyun değiştirici", "devrim niteliğinde", "sihirli değnek", "iki ucu keskin", "changer la donne", "révolutionnaire", "cambio de paradigma", "arma de doble filo", "Paradigmenwechsel", "zweischneidiges Schwert", "mudança de paradigma", "faca de dois gumes".
 
 3. STRICT APA 7TH EDITION & REPORTING NORMS:
    - In-text citations MUST use APA 7th author-year format:
      * Single author: (Author, 2026)
-     * Two authors: (Author & Author, 2026) [TR: (Author ve Author, 2026)]
+     * Two authors: (Author & Author, 2026) [TR: (Author ve Author, 2026); ES: (Author y Author, 2026); PT: (Author e Author, 2026)]
      * Three or more authors: (FirstAuthor et al., 2026) [TR: (FirstAuthor ve ark., 2026)]
      * Organization first mention: Full Name (ABBR, 2026); later: (ABBR, 2026).
      * NEVER put raw "arXiv:XXXX" alone in parentheses without an author and publication year.
@@ -65,8 +177,8 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
      * Academic paper: "Author, A. A., & Author, B. B. (Year). Title in sentence case. Journal or Conference (arXiv/DOI)."
      * Institutional report / release: "Organization. (Year, Month Day). Title in sentence case."
      * Statute / regulation: "Act or Regulation Name, Citation (Year). Official Source."
-   - EMPIRICAL ACCURACY: NEVER misstate a survey denominator (e.g., if 77% of psychologists reported client use, NEVER write "77% of clients"). Clearly separate self-report surveys from randomized trials and controlled experiments.
-   - BIAS-FREE CLINICAL LANGUAGE (APA 7th, Ch. 5): Use respectful, person-first terminology for health and psychological conditions (e.g., "individuals with schizophrenia", never labeling people by diagnosis or flippant slang like "venting" / "dertleşme"). Respect professional ethics (informed consent, confidentiality, competence boundaries, crisis duty).
+   - EMPIRICAL ACCURACY: NEVER misstate a survey denominator. Separate self-report surveys from randomized trials and controlled experiments.
+   - BIAS-FREE CLINICAL LANGUAGE (APA 7th, Ch. 5): Use respectful, person-first terminology for health and psychological conditions.
 `.trim();
 
 export const CANDIDATES_RESPONSE_SCHEMA = {
@@ -74,7 +186,7 @@ export const CANDIDATES_RESPONSE_SCHEMA = {
   properties: {
     candidates: {
       type: 'array',
-      description: '3 to 5 candidate field signals discovered via primary sources.',
+      description: '0 to 5 candidate field signals strictly grounded in provided primary items.',
       items: {
         type: 'object',
         properties: {
@@ -84,10 +196,10 @@ export const CANDIDATES_RESPONSE_SCHEMA = {
           publishedDate: { type: 'string', description: 'YYYY-MM-DD' },
           primaryUrls: { type: 'array', items: { type: 'string' } },
           sourceOrganizations: { type: 'array', items: { type: 'string' } },
-          authorsAndYear: { type: 'string', description: 'Verified authors or organization and publication year for APA citation.' },
-          concreteNumbers: { type: 'string', description: 'Exact verifiable metrics, sample sizes, fines, prices, or deadlines.' },
-          workflowShiftSummary: { type: 'string', description: 'Concrete X -> Y -> Z impact on daily professional practice.' },
-          whyWorthSharing: { type: 'string', description: 'Why a skeptical senior practitioner would genuinely care.' },
+          authorsAndYear: { type: 'string' },
+          concreteNumbers: { type: 'string' },
+          workflowShiftSummary: { type: 'string' },
+          whyWorthSharing: { type: 'string' },
         },
         required: [
           'title',
@@ -106,7 +218,7 @@ export const CANDIDATES_RESPONSE_SCHEMA = {
   required: ['candidates'],
 };
 
-export const SKEPTIC_FALLBACK_SCHEMA = {
+export const SKEPTIC_EVALUATION_SCHEMA = {
   type: 'object',
   properties: {
     evaluations: {
@@ -118,6 +230,7 @@ export const SKEPTIC_FALLBACK_SCHEMA = {
           hasPrimarySource: { type: 'boolean' },
           hasHardEvidence: { type: 'boolean' },
           notDuplicateOrSlop: { type: 'boolean' },
+          worthPublishingNow: { type: 'boolean' },
           workflowShiftScore: { type: 'number', description: '0 to 3' },
           shareabilityScore: { type: 'number', description: '0 to 3' },
           rejectReason: { type: 'string' },
@@ -127,6 +240,7 @@ export const SKEPTIC_FALLBACK_SCHEMA = {
           'hasPrimarySource',
           'hasHardEvidence',
           'notDuplicateOrSlop',
+          'worthPublishingNow',
           'workflowShiftScore',
           'shareabilityScore',
           'rejectReason',
@@ -135,119 +249,4 @@ export const SKEPTIC_FALLBACK_SCHEMA = {
     },
   },
   required: ['evaluations'],
-};
-
-export const SIGNAL_JSON_SCHEMA = {
-  type: 'object',
-  properties: {
-    translationKey: { type: 'string' },
-    slug: { type: 'string', description: 'lowercase ASCII kebab-case slug only (a-z, 0-9, hyphens)' },
-    editorId: {
-      type: 'string',
-      enum: ['mert-models', 'kaan-eng', 'kerem-law', 'selin-med', 'defne-design', 'ece-edu'],
-    },
-    readTimeMinutes: { type: 'integer' },
-    profession: { type: 'string', enum: PROFESSIONS },
-    secondaryProfessions: { type: 'array', items: { type: 'string', enum: PROFESSIONS } },
-    signalStrength: { type: 'string', enum: ['high', 'emerging', 'structural'] },
-    gundemTitle: { type: 'string', description: 'Lowercase concise sidebar headline, 6-85 chars' },
-    title: { type: 'string', description: 'Crisp headline, 10-150 chars' },
-    subtitle: { type: 'string', description: '1-2 short sentences (max 20 words each), 15-260 chars' },
-    sourcePlatforms: { type: 'array', items: { type: 'string' } },
-    shift: {
-      type: 'object',
-      properties: {
-        trigger: {
-          type: 'object',
-          properties: { headline: { type: 'string' }, detail: { type: 'string' } },
-          required: ['headline', 'detail'],
-        },
-        commoditized: {
-          type: 'object',
-          properties: { headline: { type: 'string' }, detail: { type: 'string' } },
-          required: ['headline', 'detail'],
-        },
-        newValue: {
-          type: 'object',
-          properties: { headline: { type: 'string' }, detail: { type: 'string' } },
-          required: ['headline', 'detail'],
-        },
-      },
-      required: ['trigger', 'commoditized', 'newValue'],
-    },
-    fieldPulse: {
-      type: 'object',
-      properties: {
-        summary: { type: 'array', items: { type: 'string' } },
-        keyMetric: {
-          type: 'object',
-          properties: { value: { type: 'string' }, label: { type: 'string' } },
-          required: ['value', 'label'],
-        },
-        whoFeelsItFirst: { type: 'string' },
-      },
-      required: ['summary', 'keyMetric', 'whoFeelsItFirst'],
-    },
-    deepDive: {
-      type: 'object',
-      properties: {
-        analysis: { type: 'array', items: { type: 'string' } },
-        actionItems: {
-          type: 'array',
-          items: {
-            type: 'object',
-            properties: {
-              timeframe: { type: 'string' },
-              title: { type: 'string' },
-              detail: { type: 'string' },
-            },
-            required: ['timeframe', 'title', 'detail'],
-          },
-        },
-        watchOut: { type: 'string' },
-      },
-      required: ['analysis', 'actionItems', 'watchOut'],
-    },
-    mentalModel: { type: 'string' },
-    sources: {
-      type: 'array',
-      items: {
-        type: 'object',
-        properties: {
-          name: { type: 'string', description: 'Strict APA 7th reference entry including (Year).' },
-          type: { type: 'string' },
-          url: { type: 'string' },
-        },
-        required: ['name', 'type', 'url'],
-      },
-    },
-  },
-  required: [
-    'translationKey',
-    'slug',
-    'editorId',
-    'readTimeMinutes',
-    'profession',
-    'secondaryProfessions',
-    'signalStrength',
-    'gundemTitle',
-    'title',
-    'subtitle',
-    'sourcePlatforms',
-    'shift',
-    'fieldPulse',
-    'deepDive',
-    'mentalModel',
-    'sources',
-  ],
-};
-
-export const LOCALIZED_TRIPLET_SCHEMA = {
-  type: 'object',
-  properties: {
-    tr: SIGNAL_JSON_SCHEMA,
-    en: SIGNAL_JSON_SCHEMA,
-    fr: SIGNAL_JSON_SCHEMA,
-  },
-  required: ['tr', 'en', 'fr'],
 };

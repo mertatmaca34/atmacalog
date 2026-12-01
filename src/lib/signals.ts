@@ -36,15 +36,20 @@ export function getGundemSignals(signals: SignalData[]): SignalData[] {
   );
 }
 
+export function buildStaticLangLinks(suffix = ''): Record<Lang, string> {
+  const clean = suffix.replace(/^\/+|\/+$/g, '');
+  const entries = SUPPORTED_LANGS.map((lang) => [
+    lang,
+    clean ? `/${lang}/${clean}/` : `/${lang}/`,
+  ] as const);
+  return Object.fromEntries(entries) as Record<Lang, string>;
+}
+
 export function buildLanguageSwitchMap(
   allSignals: SignalData[],
   translationKey?: string
 ): Record<Lang, string> {
-  const map: Record<Lang, string> = {
-    tr: '/tr/',
-    en: '/en/',
-    fr: '/fr/',
-  };
+  const map = buildStaticLangLinks();
 
   if (!translationKey) return map;
 
