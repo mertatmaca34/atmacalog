@@ -21,9 +21,34 @@ export const STORAGE_KEYS = {
 
 export const DEFAULT_FOLLOWS: string[] = [];
 const DIRTY_PROF_KEY = 'atmacalog-profession-dirty';
+const DIRTY_LANG_KEY = 'atmacalog-lang-dirty';
 const DIRTY_PROF_TTL_MS = 30_000;
 const VALID_PROFESSIONS = new Set(['all', 'software', 'medicine', 'law', 'design', 'psychology', 'student']);
 const VALID_LANGS = new Set(['en', 'es', 'de', 'fr', 'pt', 'tr']);
+
+function readPendingLang(): string | null {
+  try {
+    const raw = sessionStorage.getItem(DIRTY_LANG_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { lang?: unknown; ts?: unknown };
+    if (
+      typeof parsed?.lang === 'string' &&
+      VALID_LANGS.has(parsed.lang) &&
+      typeof parsed?.ts === 'number' &&
+      Date.now() - parsed.ts < DIRTY_PROF_TTL_MS
+    ) {
+      return parsed.lang;
+    }
+    sessionStorage.removeItem(DIRTY_LANG_KEY);
+  } catch (_) {}
+  return null;
+}
+
+function clearPendingLang() {
+  try {
+    sessionStorage.removeItem(DIRTY_LANG_KEY);
+  } catch (_) {}
+}
 
 function readPendingProfession(): string | null {
   try {
@@ -359,6 +384,7 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
 
   const localBefore = readLocalPreferences();
   const pendingProf = readPendingProfession();
+  const pendingLang = readPendingLang();
 
   const { data, error } = await supabase
     .from('user_preferences')
@@ -374,6 +400,7 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
   if (!data) {
     // First time row missing: create from current local guest preferences
     await pushPreferencesToCloud();
+    clearPendingLang();
     hydratedUserId = user.id;
     return;
   }
@@ -385,19 +412,24 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
   const mergedSaves = Array.from(new Set([...cloudSaves, ...localBefore.saves]));
   const hasNewLocalSaves = mergedSaves.length > cloudSaves.length;
 
-  // Preserve a just-selected profile default if the user navigated before its upsert finished
+  // Preserve a just-selected profile default or manual language switch across navigation
   const hasPendingProfOverride = !!pendingProf && pendingProf !== data.profession;
-  const effectiveRow: CloudPreferencesRow = hasPendingProfOverride
-    ? { ...data, profession: pendingProf }
-    : data;
+  const hasPendingLangOverride = !!pendingLang && pendingLang !== data.preferred_lang;
+  const effectiveRow: CloudPreferencesRow = {
+    ...data,
+    ...(hasPendingProfOverride ? { profession: pendingProf } : {}),
+    ...(hasPendingLangOverride ? { preferred_lang: pendingLang } : {}),
+  };
 
   applyCloudToLocal(effectiveRow, mergedSaves);
   hydratedUserId = user.id;
 
-  if (hasNewLocalSaves || hasPendingProfOverride) {
+  if (hasNewLocalSaves || hasPendingProfOverride || hasPendingLangOverride) {
     await pushPreferencesToCloud();
+    clearPendingLang();
   } else {
     clearPendingProfession();
+    clearPendingLang();
     setSyncStatus('synced', data.updated_at ?? new Date().toISOString());
   }
 }

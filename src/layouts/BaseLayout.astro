@@ -483,6 +483,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             if (code) {
               try {
                 localStorage.setItem(KEYS.lang, code);
+                sessionStorage.setItem('atmacalog-lang-dirty', JSON.stringify({ lang: code, ts: Date.now() }));
               } catch (_) {}
               window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { lang: code } }));
             }
