@@ -269,6 +269,12 @@ export function validateSignalObject(signal, fileLabel) {
     }
   }
 
+  if (signal.lang === 'tr' && fullTextPlain.includes('—')) {
+    errors.push(
+      `${fileLabel}: contains banned em-dash ("—") in Turkish text. Use commas, periods, or parentheses instead.`
+    );
+  }
+
   if (signal.profession === 'psychology' || signal.profession === 'medicine') {
     for (const term of APA_BIAS_BLOCKLIST) {
       if (fullTextLower.includes(term)) {

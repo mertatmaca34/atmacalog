@@ -146,7 +146,7 @@ const sloppyDraft = {
   deepDive: {
     analysis: [
       '1. Yanlış anlaşılan şey: Bu paragraf şablon başlık kullanıyor.',
-      'İkinci paragraf yeterince uzun ve somut bilgi içeriyor.',
+      'İkinci paragraf — gereksiz uzun tire — kullanıyor.',
     ],
     actionItems: [
       { timeframe: 'Bugün', title: 'İlk aksiyon', detail: 'Yazılımcılarla oturup etiketi ekle.' },
@@ -161,6 +161,7 @@ const slopRes = validateSignalObject(sloppyDraft, 'tr/test-slop.json');
 assert.ok(slopRes.errors.some((e) => e.includes('kritik bir yanılgı oluştu')), 'Should block translation-ese');
 assert.ok(slopRes.errors.some((e) => e.includes('X değil, Y')), 'Should block X değil, Y AI contrast formula');
 assert.ok(slopRes.errors.some((e) => e.includes('numbered template header')), 'Should block robotic 1-4 template labels');
+assert.ok(slopRes.errors.some((e) => e.includes('em-dash')), 'Should block Turkish em-dashes');
 
 // 9. Full 6-language content validation parity
 const validation = validateAllContent();
