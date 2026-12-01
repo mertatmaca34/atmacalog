@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-045",
+  "translationKey": "phonebench-phone-agents-value-carrying-gap",
+  "lang": "fr",
+  "slug": "phonebench-agents-mobiles-chutent-a-10-pour-cent-taches-reelles",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "phonebench (178 tâches) : à 98% sur les benchmarks, les agents tombent à 10,5%",
+  "title": "Les agents mobiles affichent 98% sur les benchmarks mais échouent à 89,5% des tâches courantes",
+  "subtitle": "PhoneBench teste 7 modèles ouverts sur 178 requêtes multi-apps : le meilleur atteint 10,5% en moyenne, aucun ne dépasse 2,8% sur trois essais, et les anciens correcteurs valident jusqu'à 32,5% d'erreurs.",
+  "sourcePlatforms": [
+    "arXiv (2611.41383)",
+    "Sabi AI Lab"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "PhoneBench évalue 178 scénarios multi-apps avec vérificateurs audités",
+      "detail": "Le meilleur score chute à 10,5% (GLM-5.3-Flash) et un audit montre que 32,5% des tests GUI de MobileWorld acceptent des états faux."
+    },
+    "commoditized": {
+      "headline": "Mesurer des clics simples dans une application nommée d'avance",
+      "detail": "Les modèles réussissent déjà 79% à 89% des gestes courants lorsque la consigne désigne l'application et le champ exacts."
+    },
+    "newValue": {
+      "headline": "Recouper les données à jour entre apps et tester les scripts d'éval",
+      "detail": "Les équipes exigent désormais une réussite sur trois essais consécutifs et injectent de faux états pour fiabiliser leurs tests."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sabi AI Lab a publié [PhoneBench](https://arxiv.org/abs/2611.41383) (2026), évaluant sept agents ouverts sur 178 demandes mobiles multi-apps où des données périmées ou homonymes côtoient les bonnes valeurs.",
+      "Alors que les agents atteignent 98% sur [AndroidWorld](https://arxiv.org/html/2611.41383v1) et 82,1% sur MobileWorld GUI, `GLM-5.3-Flash` plafonne à 10,5% sur PhoneBench-Hard et aucun modèle ne dépasse 2,8% en [pass^3](https://arxiv.org/html/2611.41383v1) (succès aux trois essais).",
+      "En soumettant des états délibérément erronés aux anciens scripts, 32,5% des tâches GUI de MobileWorld (38/117) et 14,3% des tâches auditées d'AndroidWorld (13/91) ont validé des échecs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les démos d'agents sur smartphone paraissent mûres parce que les benchmarks historiques arrivent à saturation. Les systèmes atteignent 98% sur [AndroidWorld](https://arxiv.org/html/2611.41383v1) et 82,1% sur MobileWorld GUI quand la requête nomme l'application et l'élément visé. Avec [PhoneBench](https://arxiv.org/abs/2611.41383), les chercheurs ont testé sept modèles ouverts sur 178 tâches réalistes entre plusieurs apps (`PhoneBench-Hard`), mêlant messagerie, contacts, agenda et équivalents ouverts de Slack, X et Spotify.",
+      "Les scores s'effondrent dès que le contexte se complique. `GLM-5.3-Flash` arrive en tête avec 10,5% de moyenne sur trois essais, devant `Inkling-2-Small` (10,3%) et le modèle spécialisé `UI-Venus-2-9B` (8,4%). Sur le critère [pass^3](https://arxiv.org/html/2611.41383v1) (réussir les trois tentatives), aucun modèle ne dépasse 2,8%. Les agents manipulent bien l'interface, bouclant 79% à 89% des actions ordinaires, mais n'aboutissent que sur 6% à 18% des étapes exigeant d'extraire un numéro ou un horaire à jour. Demander une précision à l'utilisateur ne suffit pas non plus : seuls 3 des 817 épisodes ambigus réussissent.",
+      "L'audit technique révèle aussi pourquoi les scores précédents semblaient flatteurs. Face à des états finaux volontairement faux, 32,5% des vérificateurs GUI de MobileWorld (38/117) et 14,3% de ceux d'AndroidWorld (13/91) ont validé l'erreur, par exemple via une sous-chaîne acceptant `\"booking\"` parce qu'il contient `\"ok\"`. Les équipes produit et QA doivent imposer des seuils sur trois exécutions et auditer leurs propres tests."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Ajoutez des données obsolètes aux jeux de test",
+        "detail": "Remplissez les comptes de test avec d'anciens numéros, des réunions déplacées et des contacts homonymes plutôt que des profils épurés."
+      },
+      {
+        "timeframe": "14 jours",
+        "title": "Exigez la fiabilité pass^3 avant toute action sensible",
+        "detail": "Vérifiez qu'un flux multi-apps réussit trois fois de suite avant d'autoriser l'envoi de messages, paiements ou modifications d'agenda."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Testez vos scripts d'évaluation avec des quasi-erreurs",
+        "detail": "Injectez de faux états finaux dans votre CI pour repérer les filtres par sous-chaîne trop laxistes et les effets secondaires ignorés."
+      }
+    ],
+    "watchOut": "PhoneBench n'a testé que sept modèles ouverts sur des clones auto-hébergés en émulateur Android, excluant les modèles commerciaux fermés sur apps réelles."
+  },
+  "mentalModel": "Les agents mobiles naviguent bien à l'écran, mais échouent dès qu'il faut trier des données périmées et rester fiables trois fois de suite.",
+  "sources": [
+    {
+      "name": "Aijaz, O., Ranjan, N., Tabassum, A., Gupta, A., Prasad, A., Kharbanda, S., Seth, A., Banerjee, A., & Chhabra, R. (2026, November 30). PhoneBench: Phone agents ace existing benchmarks but fail everyday tasks (arXiv:2611.41383). arXiv.",
+      "type": "Rapport technique",
+      "url": "https://arxiv.org/abs/2611.41383"
+    },
+    {
+      "name": "Aijaz, O., Ranjan, N., Tabassum, A., Gupta, A., Prasad, A., Kharbanda, S., Seth, A., Banerjee, A., & Chhabra, R. (2026, November 30). PhoneBench HTML edition: Results, step diagnostics, and grader audit. arXiv.",
+      "type": "Texte intégral",
+      "url": "https://arxiv.org/html/2611.41383v1"
+    }
+  ],
+  "initialComments": []
+}

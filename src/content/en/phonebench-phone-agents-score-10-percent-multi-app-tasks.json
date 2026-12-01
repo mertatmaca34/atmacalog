@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-045",
+  "translationKey": "phonebench-phone-agents-value-carrying-gap",
+  "lang": "en",
+  "slug": "phonebench-phone-agents-score-10-percent-multi-app-tasks",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "phonebench (178 tasks): 98% gui benchmark agents drop to 10.5% in real use",
+  "title": "Phone Agents Hit 98% on Benchmarks Yet Fail 89.5% of Everyday Multi-App Tasks",
+  "subtitle": "PhoneBench tests 7 open models across 178 multi-app requests: top agents pass only 10.5% on average, under 2.8% across three runs, and existing graders accept up to 32.5% wrong outcomes.",
+  "sourcePlatforms": [
+    "arXiv (2611.41383)",
+    "Sabi AI Lab"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "PhoneBench tests 178 everyday multi-app tasks with verified state graders",
+      "detail": "Best score drops to 10.5% (GLM-5.3-Flash), while an audit shows 32.5% of MobileWorld GUI checkers accept wrong end states."
+    },
+    "commoditized": {
+      "headline": "Reporting single-try scores on direct single-app UI clicks",
+      "detail": "Top models already finish 79–89% of routine navigation chores when prompts name the exact app and field."
+    },
+    "newValue": {
+      "headline": "Cross-app value verification, disambiguation, and tested graders",
+      "detail": "Engineering teams now evaluate 3-run consistency and verify whether agents pick current values over stale ones."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sabi AI Lab introduced [PhoneBench](https://arxiv.org/abs/2611.41383) (2026), testing seven open GUI agents on 178 multi-app phone requests where outdated or look-alike details sit nearby.",
+      "While phone agents reach 98% on [AndroidWorld](https://arxiv.org/html/2611.41383v1) and 82.1% on MobileWorld GUI tasks, the top model on PhoneBench-Hard (`GLM-5.3-Flash`) averages 10.5%, and no model tops 2.8% across three tries (`pass^3`, solving every repeat).",
+      "Running wrong end states against existing benchmark checkers revealed that 32.5% of MobileWorld GUI tasks (38/117) and 14.3% of audited AndroidWorld tasks (13/91) pass faulty outcomes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Phone-use AI demos look ready for consumers because standard benchmarks are nearly saturated. Models reach 98% on [AndroidWorld](https://arxiv.org/html/2611.41383v1) and 82.1% on MobileWorld GUI tasks, where prompts usually name the exact app and item. In [PhoneBench](https://arxiv.org/abs/2611.41383), researchers tested seven open models across 178 realistic multi-app requests (`PhoneBench-Hard`) involving mail, chat, contacts, calendar, and open-source stand-ins for Slack, X, and Spotify.",
+      "Every model collapsed once requests mirrored real life. `GLM-5.3-Flash` topped the leaderboard at just 10.5% average success over three tries, followed by `Inkling-2-Small` at 10.3% and GUI-specialist `UI-Venus-2-9B` at 8.4%. Repeatability was even worse: on [pass^3](https://arxiv.org/html/2611.41383v1) (tasks solved on all three attempts), no model cleared 2.8%. Agents tapped buttons fine, finishing 79–89% of ordinary steps, yet passed only 6–18% of steps requiring them to extract a current phone number or meeting time over a stale thread reply. Asking the user rarely helped either, with only 3 successes across 817 ambiguous episodes.",
+      "The researchers also uncovered why older leaderboards looked rosy. When they fed deliberately wrong device states to shipped evaluation scripts, 32.5% of MobileWorld GUI tasks (38/117) and 14.3% of audited AndroidWorld tasks (13/91) marked failures as passes. Sloppy substring rules accepted `\"booking\"` because it contained `\"ok\"`, or ignored unrequested edits. Product and QA teams shipping mobile agents need 3-run consistency gates and adversarial grader tests before trusting headline scores."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Add stale-value distractors to agent evals",
+        "detail": "Seed test accounts with outdated phone numbers, rescheduled times, and duplicate contact names instead of testing clean single-entry mock data."
+      },
+      {
+        "timeframe": "14 Days",
+        "title": "Gate production mobile flows on pass^3 reliability",
+        "detail": "Require agents to pass each multi-app workflow three consecutive times before enabling autonomous sends, payments, or calendar edits."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Fuzz evaluation graders with near-miss states",
+        "detail": "Run deliberately wrong end states against your CI eval scripts to catch permissive substring checks and ignored side effects."
+      }
+    ],
+    "watchOut": "PhoneBench evaluated seven open models in self-hosted Android emulator stand-ins rather than closed commercial models on live proprietary apps."
+  },
+  "mentalModel": "Phone agents tap screens accurately, yet fail multi-app tasks whenever they must verify stale facts or stay reliable across three runs.",
+  "sources": [
+    {
+      "name": "Aijaz, O., Ranjan, N., Tabassum, A., Gupta, A., Prasad, A., Kharbanda, S., Seth, A., Banerjee, A., & Chhabra, R. (2026, November 30). PhoneBench: Phone agents ace existing benchmarks but fail everyday tasks (arXiv:2611.41383). arXiv.",
+      "type": "Technical Report",
+      "url": "https://arxiv.org/abs/2611.41383"
+    },
+    {
+      "name": "Aijaz, O., Ranjan, N., Tabassum, A., Gupta, A., Prasad, A., Kharbanda, S., Seth, A., Banerjee, A., & Chhabra, R. (2026, November 30). PhoneBench HTML edition: Results, step diagnostics, and grader audit. arXiv.",
+      "type": "Technical Report Full Text",
+      "url": "https://arxiv.org/html/2611.41383v1"
+    }
+  ],
+  "initialComments": []
+}

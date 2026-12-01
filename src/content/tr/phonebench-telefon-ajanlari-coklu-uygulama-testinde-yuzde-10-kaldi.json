@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-045",
+  "translationKey": "phonebench-phone-agents-value-carrying-gap",
+  "lang": "tr",
+  "slug": "phonebench-telefon-ajanlari-coklu-uygulama-testinde-yuzde-10-kaldi",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "phonebench (178 görev): %98'lik telefon ajanları gerçek testte %10,5'te kaldı",
+  "title": "Testlerde %98 Alan Telefon Ajanları Günlük Çoklu Uygulama Görevlerinin %89,5'ini Kaybetti",
+  "subtitle": "PhoneBench 7 açık modeli 178 günlük görevde ölçtü: en iyi model ortalama %10,5 çözdü, hiçbir model üç denemede %2,8'i geçemedi ve eski test scriptleri %32,5'e varan hatalı sonucu doğru saydı.",
+  "sourcePlatforms": [
+    "arXiv (2611.41383)",
+    "Sabi AI Lab"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "PhoneBench 178 çoklu uygulama görevini doğrulanmış testlerle ölçtü",
+      "detail": "En iyi ortalama %10,5'e (GLM-5.3-Flash) indi; denetim ise MobileWorld GUI testlerinin %32,5'inin hatalı sonucu geçti saydığını gösterdi."
+    },
+    "commoditized": {
+      "headline": "Tek uygulamada doğrudan buton tıklama skorlarını paylaşmak",
+      "detail": "İstem uygulama ve alan adını açıkça verdiğinde modeller sıradan adımların %79-89'unu zaten tamamlıyor."
+    },
+    "newValue": {
+      "headline": "Uygulamalar arası güncel veri doğrulaması ve test scripti denetimi",
+      "detail": "Mühendislik ekipleri artık üç denemelik tutarlılık ölçüyor ve kendi değerlendirme kodlarını hatalı çıktılara karşı sınıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sabi AI Lab, eski veya benzer kayıtların yan yana durduğu 178 günlük telefon görevinden oluşan [PhoneBench](https://arxiv.org/abs/2611.41383) (2026) testini yayımladı.",
+      "Telefon ajanları [AndroidWorld](https://arxiv.org/html/2611.41383v1)'de %98 ve MobileWorld GUI görevlerinde %82,1 puan alırken, PhoneBench-Hard'da en iyi model (`GLM-5.3-Flash`) ortalama %10,5'te kaldı; üç denemenin üçünde de başarılı olma oranında ([pass^3](https://arxiv.org/html/2611.41383v1)) hiçbir model %2,8'i geçemedi.",
+      "Mevcut benchmark kontrol kodlarına bilerek yanlış cihaz durumları verildiğinde, MobileWorld GUI görevlerinin %32,5'i (38/117) ve incelenen AndroidWorld görevlerinin %14,3'ü (13/91) hatalı sonucu doğru saydı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Ekrana dokunarak telefon kullanan yapay zeka ajanları, mevcut kıyaslama testleri doygunluğa ulaştığı için üretime hazır görünüyor. Modeller [AndroidWorld](https://arxiv.org/html/2611.41383v1)'de %98, MobileWorld GUI görevlerinde %82,1 başarı yakalıyor çünkü oradaki istemler uygulamanın ve öğenin adını doğrudan veriyor. Araştırmacılar [PhoneBench](https://arxiv.org/abs/2611.41383) çalışmasında yedi açık modeli e-posta, mesajlar, takvim, rehber ile Slack, X ve Spotify muadillerini içeren 178 günlük görevde (`PhoneBench-Hard`) sınadı.",
+      "Gerçek hayat senaryoları gelince tablo tersine döndü. `GLM-5.3-Flash` üç denemenin ortalamasında %10,5 ile birinci oldu, onu %10,3 ile `Inkling-2-Small` ve arayüz ajanı `UI-Venus-2-9B` (%8,4) izledi. Üç denemenin tamamında tutarlı çözüm anlamına gelen [pass^3](https://arxiv.org/html/2611.41383v1) ölçümünde hiçbir model %2,8'i aşamadı. Ajanlar butonlara basmakta zorlanmıyor ve sıradan adımların %79-89'unu tamamlıyor; fakat eski bir e-posta yerine güncellenmiş numarayı veya saati taşıması gereken kritik adımda başarı %6-18'e düşüyor. Belirsiz durumlarda kullanıcıya sormak da çare olmadı: 817 bölümün yalnızca 3'ü başarıyla bitti.",
+      "Araştırmacılar eski skorların neden şişkin durduğunu da yakaladı. Mevcut test scriptlerine kasten yanlış bitiş durumları yollandığında MobileWorld GUI görevlerinin %32,5'i (38/117) ve incelenen AndroidWorld görevlerinin %14,3'ü (13/91) hatayı onayladı; örneğin yalnızca `\"ok\"` kelimesini arayan kontrol kodu `\"booking\"` yanıtını kabul etti. Mobil ajan geliştiren ekiplerin tek seferlik demo skorları yerine üç deneme tutarlılığı ve hatalı durum denetimi kurması gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Test hesaplarına eski veri ve adaş kayıtlar ekleyin",
+        "detail": "Temiz deneme verisi yerine eski telefon numaraları, ertelenmiş toplantı saatleri ve aynı adlı kişilerle ajanları sınayın."
+      },
+      {
+        "timeframe": "14 Gün",
+        "title": "Otonom gönderimleri pass^3 eşiğine bağlayın",
+        "detail": "Mesaj atma, ödeme veya takvim değişikliği yetkisi vermeden önce çoklu uygulama akışının üç denemede de sorunsuz bitmesini şart koşun."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Ölçüm scriptlerini yakın hatalarla test edin",
+        "detail": "CI değerlendirme kodlarına bilerek eksik veya yanlış bitiş durumları vererek gevşek metin eşleşmelerini ve yan etkileri ayıklayın."
+      }
+    ],
+    "watchOut": "PhoneBench yalnızca yedi açık modeli Android emülatöründeki açık kaynaklı uygulama muadillerinde ölçtü; kapalı ticari modeller ve gerçek canlı uygulamalar kapsam dışında."
+  },
+  "mentalModel": "Telefon ajanları ekranlara doğru dokunuyor, ancak güncel veriyi eskilerden ayırt edemediğinde üç denemede bir bile tutarlı kalamıyor.",
+  "sources": [
+    {
+      "name": "Aijaz, O., Ranjan, N., Tabassum, A., Gupta, A., Prasad, A., Kharbanda, S., Seth, A., Banerjee, A., & Chhabra, R. (2026, November 30). PhoneBench: Phone agents ace existing benchmarks but fail everyday tasks (arXiv:2611.41383). arXiv.",
+      "type": "Teknik Rapor",
+      "url": "https://arxiv.org/abs/2611.41383"
+    },
+    {
+      "name": "Aijaz, O., Ranjan, N., Tabassum, A., Gupta, A., Prasad, A., Kharbanda, S., Seth, A., Banerjee, A., & Chhabra, R. (2026, November 30). PhoneBench HTML edition: Results, step diagnostics, and grader audit. arXiv.",
+      "type": "Tam Metin",
+      "url": "https://arxiv.org/html/2611.41383v1"
+    }
+  ],
+  "initialComments": []
+}

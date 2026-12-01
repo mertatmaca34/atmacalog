@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-045",
+  "translationKey": "phonebench-phone-agents-value-carrying-gap",
+  "lang": "es",
+  "slug": "phonebench-agentes-moviles-caen-al-10-por-ciento-tareas-reales",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "phonebench (178 tareas): agentes con 98% en gui caen al 10,5% en uso real",
+  "title": "Agentes móviles logran 98% en benchmarks, pero fallan el 89,5% de tareas cotidianas",
+  "subtitle": "PhoneBench evalúa 7 modelos abiertos en 178 peticiones entre apps: el mejor promedia 10,5%, ningún modelo supera el 2,8% en tres intentos seguidos y los evaluadores previos aceptan hasta 32,5% de errores.",
+  "sourcePlatforms": [
+    "arXiv (2611.41383)",
+    "Sabi AI Lab"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "PhoneBench evalúa 178 tareas multi-app con verificadores probados",
+      "detail": "El mejor promedio baja al 10,5% (GLM-5.3-Flash) y una auditoría detecta que 32,5% de pruebas GUI en MobileWorld aceptan estados erróneos."
+    },
+    "commoditized": {
+      "headline": "Medir clics aislados en una sola app con instrucciones directas",
+      "detail": "Los modelos ya completan entre 79% y 89% de los pasos rutinarios cuando el prompt nombra la app y el campo exacto."
+    },
+    "newValue": {
+      "headline": "Verificar datos vigentes entre apps y auditar los scripts de prueba",
+      "detail": "Los equipos ahora exigen consistencia en tres ejecuciones y prueban sus evaluadores contra errores cercanos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sabi AI Lab publicó [PhoneBench](https://arxiv.org/abs/2611.41383) (2026) con 178 peticiones cotidianas en Android donde conviven datos vigentes con números o citas desactualizadas.",
+      "Frente al 98% en [AndroidWorld](https://arxiv.org/html/2611.41383v1) y el 82,1% en MobileWorld GUI, el líder (`GLM-5.3-Flash`) promedia 10,5% en PhoneBench-Hard y ningún modelo supera el 2,8% en [pass^3](https://arxiv.org/html/2611.41383v1) (resolver los tres intentos).",
+      "Al ejecutar estados erróneos a propósito, 32,5% de las tareas GUI de MobileWorld (38/117) y 14,3% de las auditadas en AndroidWorld (13/91) aprobaron resultados falsos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Las demostraciones de agentes móviles parecen listas para producción porque los benchmarks clásicos están saturados. Los modelos alcanzan 98% en [AndroidWorld](https://arxiv.org/html/2611.41383v1) y 82,1% en MobileWorld GUI cuando la orden nombra la app y el elemento exacto. En [PhoneBench](https://arxiv.org/abs/2611.41383), los investigadores evaluaron siete modelos abiertos en 178 tareas cotidianas entre varias apps (`PhoneBench-Hard`), usando correo, mensajería, calendario, contactos y réplicas abiertas de Slack, X y Spotify.",
+      "El rendimiento se desplomó ante peticiones reales. `GLM-5.3-Flash` lideró con apenas 10,5% de media en tres intentos, seguido por `Inkling-2-Small` (10,3%) y el modelo especializado en interfaz `UI-Venus-2-9B` (8,4%). En [pass^3](https://arxiv.org/html/2611.41383v1) (éxito en los tres intentos seguidos), ningún modelo superó el 2,8%. Los agentes navegan bien y completan del 79% al 89% de los pasos comunes, pero aciertan solo entre 6% y 18% al rescatar un teléfono o una hora vigente frente a un dato antiguo cercano. Pedir aclaración tampoco salvó los casos ambiguos: solo 3 de 817 episodios tuvieron éxito.",
+      "La auditoría explicó parte del espejismo anterior. Al probar estados finales erróneos contra los scripts oficiales, 32,5% de las tareas GUI de MobileWorld (38/117) y 14,3% de las revisadas en AndroidWorld (13/91) dieron el visto bueno a fallos evidentes. Reglas simples por subcadena aceptaban `\"booking\"` por contener `\"ok\"` o ignoraban cambios colaterales. Los equipos de ingeniería y QA deben exigir consistencia en tres corridas y validar sus propios evaluadores antes de confiar en cifras de catálogo."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Añade datos antiguos y homónimos a tus pruebas",
+        "detail": "Incluye números de teléfono obsoletos, horarios reprogramados y contactos duplicados en cuentas de prueba en lugar de usar entornos limpios."
+      },
+      {
+        "timeframe": "14 días",
+        "title": "Exige fiabilidad pass^3 antes de automatizar envíos",
+        "detail": "Comprueba que el agente resuelva cada flujo multi-app tres veces seguidas antes de permitir mensajes, pagos o cambios de agenda."
+      },
+      {
+        "timeframe": "30 días",
+        "title": "Audita tus scripts de evaluación con fallos cercanos",
+        "detail": "Ejecuta estados finales incorrectos en CI para detectar comparaciones laxas por subcadena o efectos secundarios sin verificar."
+      }
+    ],
+    "watchOut": "PhoneBench evaluó siete modelos abiertos en clones autoalojados dentro de un emulador Android, sin incluir modelos comerciales cerrados ni apps propietarias en vivo."
+  },
+  "mentalModel": "Los agentes móviles pulsan pantallas con precisión, pero fallan en tareas reales al copiar datos caducados y carecer de consistencia.",
+  "sources": [
+    {
+      "name": "Aijaz, O., Ranjan, N., Tabassum, A., Gupta, A., Prasad, A., Kharbanda, S., Seth, A., Banerjee, A., & Chhabra, R. (2026, November 30). PhoneBench: Phone agents ace existing benchmarks but fail everyday tasks (arXiv:2611.41383). arXiv.",
+      "type": "Informe técnico",
+      "url": "https://arxiv.org/abs/2611.41383"
+    },
+    {
+      "name": "Aijaz, O., Ranjan, N., Tabassum, A., Gupta, A., Prasad, A., Kharbanda, S., Seth, A., Banerjee, A., & Chhabra, R. (2026, November 30). PhoneBench HTML edition: Results, step diagnostics, and grader audit. arXiv.",
+      "type": "Texto completo",
+      "url": "https://arxiv.org/html/2611.41383v1"
+    }
+  ],
+  "initialComments": []
+}
