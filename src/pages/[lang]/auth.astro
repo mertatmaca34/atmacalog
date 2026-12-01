@@ -3,7 +3,7 @@ import LogoMark from '../../components/LogoMark.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { AUTH_UI } from '../../data/auth-ui';
 import { SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
-import { getAllSignals, getGundemSignals, type SignalData } from '../../lib/signals';
+import { buildStaticLangLinks, getAllSignals, getGundemSignals, type SignalData } from '../../lib/signals';
 
 export async function getStaticPaths() {
   const allSignals = await getAllSignals();
@@ -24,11 +24,7 @@ const a = AUTH_UI[lang];
 const langSignals = allSignals.filter((s) => s.lang === lang);
 const gundemSignals = getGundemSignals(langSignals);
 
-const langLinks: Record<Lang, string> = {
-  tr: '/tr/auth/',
-  en: '/en/auth/',
-  fr: '/fr/auth/',
-};
+const langLinks = buildStaticLangLinks('auth');
 ---
 
 <BaseLayout
@@ -38,6 +34,7 @@ const langLinks: Record<Lang, string> = {
   langLinks={langLinks}
   gundemSignals={gundemSignals}
   showRightRail={false}
+  noindex={true}
 >
   <main class="mx-auto w-full max-w-[460px] px-4 py-7 sm:py-10">
     <div class="mb-4">

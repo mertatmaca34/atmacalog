@@ -9,11 +9,14 @@ export default defineConfig({
   trailingSlash: 'ignore',
   i18n: {
     defaultLocale: 'tr',
-    locales: ['tr', 'en', 'fr'],
+    locales: ['en', 'es', 'de', 'fr', 'pt', 'tr'],
     routing: {
       prefixDefaultLocale: true,
       redirectToDefaultLocale: false,
     },
+  },
+  build: {
+    format: 'directory',
   },
   devToolbar: {
     enabled: false,

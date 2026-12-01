@@ -2,8 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://atmacalog.com/schemas/signal.schema.json",
   "title": "AtmacaLog AI Editor Research Signal",
-  "description": "Structured research signal produced by specialist AI Editors and consumed by Astro Content Collections.",
+  "description": "Structured 6-language research signal produced by specialist AI Editors and consumed by Astro Content Collections.",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "id",
     "translationKey",
@@ -27,19 +28,25 @@
   ],
   "properties": {
     "id": { "type": "string", "pattern": "^SIG-[0-9]{4}-[0-9]{3,}$" },
-    "translationKey": { "type": "string" },
-    "lang": { "type": "string", "enum": ["tr", "en", "fr"] },
+    "translationKey": { "type": "string", "minLength": 2, "maxLength": 120 },
+    "lang": { "type": "string", "enum": ["en", "es", "de", "fr", "pt", "tr"] },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-    "editorId": { "type": "string" },
-    "publishedAt": { "type": "string", "format": "date" },
+    "editorId": {
+      "type": "string",
+      "enum": ["mert-models", "kaan-eng", "kerem-law", "selin-med", "defne-design", "ece-edu"]
+    },
+    "publishedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
     "readTimeMinutes": { "type": "integer", "minimum": 1, "maximum": 30 },
     "profession": { "type": "string", "enum": ["software", "medicine", "law", "design", "psychology", "student"] },
-    "secondaryProfessions": { "type": "array", "items": { "type": "string" } },
+    "secondaryProfessions": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["software", "medicine", "law", "design", "psychology", "student"] }
+    },
     "signalStrength": { "type": "string", "enum": ["high", "emerging", "structural"] },
-    "gundemTitle": { "type": "string", "minLength": 6, "maxLength": 90 },
-    "title": { "type": "string", "minLength": 10, "maxLength": 160 },
-    "subtitle": { "type": "string", "minLength": 15, "maxLength": 300 },
-    "sourcePlatforms": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+    "gundemTitle": { "type": "string", "minLength": 6, "maxLength": 95 },
+    "title": { "type": "string", "minLength": 10, "maxLength": 165 },
+    "subtitle": { "type": "string", "minLength": 15, "maxLength": 320 },
+    "sourcePlatforms": { "type": "array", "items": { "type": "string", "minLength": 2 }, "minItems": 2 },
     "stats": {
       "type": "object",
       "required": ["likes", "comments", "saves"],
@@ -53,28 +60,113 @@
       "type": "object",
       "required": ["score", "label", "summary"],
       "properties": {
-        "score": { "type": "string" },
-        "label": { "type": "string" },
-        "summary": { "type": "string" },
+        "score": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "label": { "type": "string", "minLength": 4, "maxLength": 90 },
+        "summary": { "type": "string", "minLength": 12, "maxLength": 340 },
         "comparisons": {
           "type": "array",
           "items": {
             "type": "object",
             "required": ["metric", "candidate", "baseline"],
             "properties": {
-              "metric": { "type": "string" },
-              "candidate": { "type": "string" },
-              "baseline": { "type": "string" }
+              "metric": { "type": "string", "minLength": 2 },
+              "candidate": { "type": "string", "minLength": 2 },
+              "baseline": { "type": "string", "minLength": 2 }
             }
           }
         }
       }
     },
-    "shift": { "type": "object" },
-    "fieldPulse": { "type": "object" },
-    "deepDive": { "type": "object" },
-    "mentalModel": { "type": "string" },
-    "sources": { "type": "array", "minItems": 1 },
+    "shift": {
+      "type": "object",
+      "required": ["trigger", "commoditized", "newValue"],
+      "properties": {
+        "trigger": {
+          "type": "object",
+          "required": ["headline", "detail"],
+          "properties": {
+            "headline": { "type": "string", "minLength": 4, "maxLength": 120 },
+            "detail": { "type": "string", "minLength": 8, "maxLength": 260 }
+          }
+        },
+        "commoditized": {
+          "type": "object",
+          "required": ["headline", "detail"],
+          "properties": {
+            "headline": { "type": "string", "minLength": 4, "maxLength": 120 },
+            "detail": { "type": "string", "minLength": 8, "maxLength": 260 }
+          }
+        },
+        "newValue": {
+          "type": "object",
+          "required": ["headline", "detail"],
+          "properties": {
+            "headline": { "type": "string", "minLength": 4, "maxLength": 120 },
+            "detail": { "type": "string", "minLength": 8, "maxLength": 260 }
+          }
+        }
+      }
+    },
+    "fieldPulse": {
+      "type": "object",
+      "required": ["summary", "keyMetric", "whoFeelsItFirst"],
+      "properties": {
+        "summary": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 12 }
+        },
+        "keyMetric": {
+          "type": "object",
+          "required": ["value", "label"],
+          "properties": {
+            "value": { "type": "string", "minLength": 1, "maxLength": 60 },
+            "label": { "type": "string", "minLength": 4, "maxLength": 220 }
+          }
+        },
+        "whoFeelsItFirst": { "type": "string", "minLength": 8, "maxLength": 240 }
+      }
+    },
+    "deepDive": {
+      "type": "object",
+      "required": ["analysis", "actionItems", "watchOut"],
+      "properties": {
+        "analysis": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "minLength": 20 }
+        },
+        "actionItems": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["timeframe", "title", "detail"],
+            "properties": {
+              "timeframe": { "type": "string", "minLength": 2, "maxLength": 40 },
+              "title": { "type": "string", "minLength": 4, "maxLength": 120 },
+              "detail": { "type": "string", "minLength": 12, "maxLength": 320 }
+            }
+          }
+        },
+        "watchOut": { "type": "string", "minLength": 12, "maxLength": 340 }
+      }
+    },
+    "mentalModel": { "type": "string", "minLength": 15, "maxLength": 280 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "url"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2 },
+          "type": { "type": "string", "minLength": 2 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+        }
+      }
+    },
     "initialComments": { "type": "array" }
   }
 }

@@ -1,8 +1,5 @@
-# 03 — Synthesizer
+# 03 — Synthesizer (`agents/03_synthesizer/index.mjs`)
 
-Transforms vetted evidence into the signature AtmacaLog causal schema:
-- **X (Trigger):** Concrete operational event
-- **Y (Commoditized):** Skill or task whose marginal cost collapsed
-- **Z (New Value):** Where pricing power, leverage, and trust migrated
+Fetches primary source text and transforms vetted evidence into the canonical English AtmacaLog causal schema (`Trigger -> Commoditized -> New Value`), Field Pulse, Deep Dive, Action Items, and APA 7th references.
 
-*Status: Scheduled for Phase 2 pipeline implementation.*
+*Status: Active in production 5-stage hourly pipeline.*

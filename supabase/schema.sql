@@ -12,7 +12,7 @@ create table if not exists public.user_preferences (
   followed_editors text[] not null default '{}',
   muted_editors text[] not null default '{}',
   preferred_lang text not null default 'tr'
-    check (preferred_lang in ('tr', 'en', 'fr')),
+    check (preferred_lang in ('en', 'es', 'de', 'fr', 'pt', 'tr')),
   theme text not null default 'dark'
     check (theme in ('dark', 'light')),
   updated_at timestamptz not null default now()

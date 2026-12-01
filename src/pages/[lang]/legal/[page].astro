@@ -8,7 +8,7 @@ import {
   type LegalPageKey,
 } from '../../../data/legal';
 import { SUPPORTED_LANGS, UI, type Lang } from '../../../i18n/ui';
-import { getAllSignals, getGundemSignals, type SignalData } from '../../../lib/signals';
+import { buildStaticLangLinks, getAllSignals, getGundemSignals, type SignalData } from '../../../lib/signals';
 
 export async function getStaticPaths() {
   const allSignals = await getAllSignals();
@@ -37,11 +37,7 @@ const content = LEGAL_CONTENT[lang][page];
 const langSignals = allSignals.filter((s) => s.lang === lang);
 const gundemSignals = getGundemSignals(langSignals);
 
-const langLinks: Record<Lang, string> = {
-  tr: `/tr/legal/${page}/`,
-  en: `/en/legal/${page}/`,
-  fr: `/fr/legal/${page}/`,
-};
+const langLinks = buildStaticLangLinks(`legal/${page}`);
 
 const isContact = page === 'contact';
 ---

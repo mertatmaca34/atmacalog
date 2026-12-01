@@ -1,35 +1,30 @@
 # AtmacaLog Autonomous Content Pipeline (`agents/`)
 
-This directory holds the active 5-stage autonomous editorial pipeline for **AtmacaLog** (`atmacalog.com`).
+This directory holds the production 5-stage autonomous editorial pipeline for **AtmacaLog** (`atmacalog.com`).
 
-## Pipeline Flow (`agents/pipeline/daily-signal.mjs`)
+## 5-Stage Pipeline Flow (`agents/pipeline/daily-signal.mjs`)
 
 ```text
-01_scout        -> Grounded Google Search + URL Context across primary papers, rulings, laws, and lab releases
-02_skeptic      -> Calibrated anti-slop gate (gemini-decision-1 on v1beta, fallback gemini-4-argon)
-                   Publishes NOTHING on weak days rather than shipping filler or rumors.
-03_synthesizer  -> Structures vetted evidence into X -> Y -> Z + Field Pulse + Deep Dive + APA 7th references
-04_humanizer    -> Enforces crisp short sentences (<= 22 words), zero banned AI clichés, APA bias-free language
-05_localizer    -> Culturally adapts to TR / EN / FR, runs deterministic validator + auto-repair, writes src/content/{tr,en,fr}/
+01_scout       -> Polls real primary feeds (OpenAI, DeepMind, GitHub, arXiv, PubMed, EC, Nature, HN primary domains) + URL/title deduplication
+02_skeptic     -> Ruthless worth-publishing / anti-slop gate (exits cleanly with 0 commits when nothing clears the bar)
+03_synthesizer -> Fetches winning primary URL(s) and synthesizes canonical EN X -> Y -> Z + APA 7th references
+04_humanizer   -> Enforces crisp <= 20-word sentences, zero clichés, empirical & APA clinical precision + repair loop
+05_localizer   -> Culturally adapts into EN / ES / DE / FR / PT / TR + deterministic validator + atomic write/rollback
 ```
 
-## Commands
+## Multi-Provider LLM Support (`agents/pipeline/llm-client.mjs`)
 
-```bash
-# Validate every signal in src/content/{tr,en,fr}/ (schema, sentence length, APA 7th, anti-slop)
-npm run content:validate
+Provider selection is automatic from environment variables / GitHub Actions secrets:
+1. **GitHub Models (default in GitHub Actions):** Uses `GITHUB_MODELS_TOKEN` or the built-in `GITHUB_TOKEN` (workflow grants `models: read`) against `https://models.github.ai/inference/chat/completions` (`openai/gpt-4.1`).
+2. **OpenAI / OpenAI-compatible:** Set `OPENAI_API_KEY` (and optional `LLM_BASE_URL`, `LLM_MODEL`).
+3. **Google Gemini:** Set `GEMINI_API_KEY`.
+4. **Anthropic:** Set `ANTHROPIC_API_KEY`.
 
-# Dry-run today's daily pipeline locally without writing files
-GEMINI_API_KEY=... npm run pipeline:dry-run
+## Hourly Timer & Quality Gates (`.github/workflows/daily-signal.yml`)
 
-# Run full daily pipeline (optional --profession=law or --topic="...")
-GEMINI_API_KEY=... npm run pipeline:daily
-```
-
-## Automated Daily Publishing (GitHub Actions)
-
-[`.github/workflows/daily-signal.yml`](../.github/workflows/daily-signal.yml) runs automatically every day at **07:30 UTC (10:30 Europe/Istanbul)** and can also be triggered manually from GitHub's **Actions** tab:
-
-1. Add `GEMINI_API_KEY` under **GitHub Repo → Settings → Secrets and variables → Actions → New repository secret**.
-2. Each run scouts primary sources, filters strictly via the Skeptic gate, validates all TR/EN/FR files with `npm run content:validate` and `npm run build`, and pushes directly to `main` (which triggers Cloudflare Pages deploy to `atmacalog.com`).
-3. If no candidate clears the quality bar that day, zero files are committed.
+- Runs every hour (`cron: '0 * * * *'`) and via manual `workflow_dispatch`.
+- Enforces hourly cadence controls (`ATMACALOG_MAX_SIGNALS_PER_DAY=2`, `ATMACALOG_COOLDOWN_HOURS=4`, bypassable on manual dispatch with `force=true`) plus the Skeptic gate so quiet hours commit **zero** files.
+- Before pushing to `main`, every generated 6-language bundle must pass:
+  1. `npm run content:validate` (6-language parity, schema, APA 7th, sentence-length, anti-slop)
+  2. `npm run check` (`astro check` strict TypeScript)
+  3. `npm run build` (Astro Zod Content Collection + static build)

@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DEVELOPER_COPY, DEVELOPER_META } from '../../data/developer';
 import { SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
-import { getAllSignals, getGundemSignals, type SignalData } from '../../lib/signals';
+import { buildStaticLangLinks, getAllSignals, getGundemSignals, type SignalData } from '../../lib/signals';
 
 export async function getStaticPaths() {
   const allSignals = await getAllSignals();
@@ -23,11 +23,7 @@ const copy = DEVELOPER_COPY[lang];
 const langSignals = allSignals.filter((s) => s.lang === lang);
 const gundemSignals = getGundemSignals(langSignals);
 
-const langLinks: Record<Lang, string> = {
-  tr: '/tr/developer/',
-  en: '/en/developer/',
-  fr: '/fr/developer/',
-};
+const langLinks = buildStaticLangLinks('developer');
 ---
 
 <BaseLayout

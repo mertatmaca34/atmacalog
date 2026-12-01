@@ -1,5 +1,5 @@
-# 02 — Skeptic
+# 02 — Skeptic (`agents/02_skeptic/index.mjs`)
 
-Filters out press-release hype, synthetic benchmarks without production proof, and derivative AI slop. Passes only signals backed by verifiable operational change.
+Ruthless worth-publishing and anti-slop gate. Rejects rumors, minor updates, vendor PR, and duplicate angles; returns `null` on quiet hours so the hourly timer commits zero files unless a genuinely high-signal primary development clears the bar.
 
-*Status: Scheduled for Phase 2 pipeline implementation.*
+*Status: Active in production 5-stage hourly pipeline.*

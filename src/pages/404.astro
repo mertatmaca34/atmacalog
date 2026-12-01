@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import { LANG_META, SUPPORTED_LANGS } from '../i18n/ui';
+---
+
+<!doctype html>
+<html lang="en" class="dark antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — AtmacaLog</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem('atmacalog-theme');
+          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : true);
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh items-center justify-center bg-[#FAFAFA] px-6 text-[#141414] dark:bg-[#111111] dark:text-[#F2F2F2]">
+    <main class="w-full max-w-md rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-7 text-center dark:border-[#222222] dark:bg-[#151515]">
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--al-accent)]">404 · AtmacaLog</p>
+      <h1 class="mt-3 text-xl font-semibold tracking-tight">Page not found</h1>
+      <p class="mt-2 text-sm text-[#666666] dark:text-[#969696]">
+        The signal or page you requested could not be found. Choose an edition below to return to the feed.
+      </p>
+      <div class="mt-6 grid grid-cols-3 gap-2 font-mono text-xs">
+        {
+          SUPPORTED_LANGS.map((code) => (
+            <a
+              href={`/${code}/`}
+              title={LANG_META[code].nativeName}
+              class="rounded-lg border border-[#E2E2E2] bg-[#FAFAFA] px-3 py-2 uppercase transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:bg-[#1A1A1A]"
+            >
+              {code}
+            </a>
+          ))
+        }
+      </div>
+    </main>
+  </body>
+</html>

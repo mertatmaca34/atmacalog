@@ -1,5 +1,5 @@
-# 04 — Humanizer
+# 04 — Humanizer (`agents/04_humanizer/index.mjs`)
 
-Applies strict editorial hygiene: removes banned AI clichés ("game-changer", "delve", "devrim niteliğinde", "oyun değiştirici"), sharpens verbs, tightens sentence cadence, and verifies the closing single-sentence Mental Model.
+Enforces crisp editorial cadence (<= 20-word sentences), removes banned AI clichés, verifies APA 7th citation & bias-free clinical norms, and runs up to 2 deterministic auto-repair passes.
 
-*Status: Scheduled for Phase 2 pipeline implementation.*
+*Status: Active in production 5-stage hourly pipeline.*

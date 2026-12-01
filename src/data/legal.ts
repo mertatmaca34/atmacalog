@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/ui';
+import { LEGAL_COMMON_EXTRA, LEGAL_CONTENT_EXTRA } from './legal-extra';
 
 export const LEGAL_PAGE_KEYS = [
   'notice',
@@ -20,7 +21,7 @@ export const SITE_LEGAL_META = {
   hostingAddress: '101 Townsend St., San Francisco, CA 94107, USA',
   hostingPhone: '+1 (888) 993-5273',
   hostingUrl: 'https://www.cloudflare.com',
-  lastUpdatedIso: '2026-11-29',
+  lastUpdatedIso: '2026-12-01',
 } as const;
 
 export interface LegalSection {
@@ -196,6 +197,7 @@ export const LEGAL_COMMON: Record<
       },
     ],
   },
+  ...LEGAL_COMMON_EXTRA,
 };
 
 export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>> = {
@@ -291,7 +293,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
           ],
           bullets: [
             'atmacalog-theme: Açık/koyu tema tercihiniz',
-            'atmacalog-lang: Seçtiğiniz yayın dili (TR / EN / FR)',
+            'atmacalog-lang: Seçtiğiniz yayın dili (EN / ES / DE / FR / PT / TR)',
             'atmacalog-sidebar: Sol gündem menüsünün açık/kapalı durumu',
             'atmacalog-profession: Seçtiğiniz meslek filtresi',
             'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3: Okuma listesi ve AI editör akış tercihleriniz',
@@ -433,7 +435,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '1. Publisher & Editorial Responsibility',
           paragraphs: [
-            'AtmacaLog (https://atmacalog.com) is an independent, individually operated multilingual (TR / EN / FR) technology and professional-shift analysis publication.',
+            'AtmacaLog (https://atmacalog.com) is an independent, individually operated multilingual (EN / ES / DE / FR / PT / TR) technology and professional-shift analysis publication.',
           ],
           bullets: [
             'Publisher & Editor Responsible: Mert Atmaca (Individual independent publisher — Türkiye)',
@@ -513,7 +515,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
           ],
           bullets: [
             'atmacalog-theme: Light/dark appearance preference',
-            'atmacalog-lang: Preferred edition language (TR / EN / FR)',
+            'atmacalog-lang: Preferred edition language (EN / ES / DE / FR / PT / TR)',
             'atmacalog-sidebar: Left sidebar collapsed/open state',
             'atmacalog-profession: Selected profession filter',
             'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3: Your reading bookmarks and AI editor feed preferences',
@@ -655,7 +657,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '1. Éditeur du site et Directeur de la publication',
           paragraphs: [
-            'Le site AtmacaLog (https://atmacalog.com) est une publication indépendante multilingue (TR / EN / FR) éditée à titre individuel et non professionnel.',
+            'Le site AtmacaLog (https://atmacalog.com) est une publication indépendante multilingue (EN / ES / DE / FR / PT / TR) éditée à titre individuel et non professionnel.',
           ],
           bullets: [
             'Éditeur et Directeur de la publication : Mert Atmaca (Particulier — éditeur indépendant, Türkiye)',
@@ -735,7 +737,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
           ],
           bullets: [
             'atmacalog-theme : choix du thème clair/sombre',
-            'atmacalog-lang : langue d’édition choisie (TR / EN / FR)',
+            'atmacalog-lang : langue d’édition choisie (EN / ES / DE / FR / PT / TR)',
             'atmacalog-sidebar : état ouvert/replié de la barre latérale',
             'atmacalog-profession : filtre métier sélectionné',
             'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3 : vos articles enregistrés et préférences d’éditeurs IA',
@@ -865,6 +867,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
       ],
     },
   },
+  ...LEGAL_CONTENT_EXTRA,
 };
 
 export function isLegalPageKey(value: string | undefined): value is LegalPageKey {

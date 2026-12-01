@@ -23,7 +23,7 @@ export const DEFAULT_FOLLOWS: string[] = [];
 const DIRTY_PROF_KEY = 'atmacalog-profession-dirty';
 const DIRTY_PROF_TTL_MS = 30_000;
 const VALID_PROFESSIONS = new Set(['all', 'software', 'medicine', 'law', 'design', 'psychology', 'student']);
-const VALID_LANGS = new Set(['tr', 'en', 'fr']);
+const VALID_LANGS = new Set(['en', 'es', 'de', 'fr', 'pt', 'tr']);
 
 function readPendingProfession(): string | null {
   try {
@@ -533,7 +533,7 @@ export function initReaderAuthSync() {
     if (signOutBtn) {
       e.preventDefault();
       await api.signOut();
-      const isProfilePage = /^\/(tr|en|fr)\/profile\/?$/.test(window.location.pathname);
+      const isProfilePage = /^\/(en|es|de|fr|pt|tr)\/profile\/?$/.test(window.location.pathname);
       if (isProfilePage) {
         const lang = document.documentElement.lang || 'tr';
         window.location.href = `/${lang}/`;

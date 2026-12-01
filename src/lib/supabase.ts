@@ -31,10 +31,12 @@ export interface AuthActionResult {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const SUPPORTED_AUTH_LANGS = ['en', 'es', 'de', 'fr', 'pt', 'tr'] as const;
+
 function rememberAuthReturn(lang: string, returnPath?: string) {
   try {
     const currentPath = window.location.pathname + window.location.search;
-    const isAuthPage = /^\/(tr|en|fr)\/auth\/?$/.test(window.location.pathname);
+    const isAuthPage = /^\/(en|es|de|fr|pt|tr)\/auth\/?$/.test(window.location.pathname);
     const target = returnPath || (isAuthPage ? `/${lang}/profile/` : currentPath);
     sessionStorage.setItem('atmacalog-auth-return', target);
     sessionStorage.setItem('atmacalog-auth-lang', lang);
@@ -48,7 +50,9 @@ export function getSafeReturnPath(fallbackLang = 'tr'): string {
       return raw;
     }
   } catch (_) {}
-  const lang = ['tr', 'en', 'fr'].includes(fallbackLang) ? fallbackLang : 'tr';
+  const lang = (SUPPORTED_AUTH_LANGS as readonly string[]).includes(fallbackLang)
+    ? fallbackLang
+    : 'tr';
   return `/${lang}/profile/`;
 }
 
