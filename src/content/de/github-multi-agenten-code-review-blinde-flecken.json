@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-009",
+  "translationKey": "github-copilot-multi-agent-code-review-blind-spots",
+  "lang": "de",
+  "slug": "github-multi-agenten-code-review-blinde-flecken",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "github 1,4 mio pr-test: gemischte ki-pruefer schlagen ein topmodell",
+  "title": "Ein Teures Modell Reicht Beim Code-Review Nicht: GitHub Testete 1,4 Millionen PRs",
+  "subtitle": "Für dasselbe Budget finden mehrere kleine Modelle aus verschiedenen Familien mehr kritische Bugs als ein einzelnes Flaggschiff-Modell.",
+  "sourcePlatforms": [
+    "The GitHub Blog",
+    "ReviewBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "GitHub testete Multi-Agenten-Reviews an 1,4 Millionen echten PRs",
+      "detail": "Bei 3 Dollar pro PR hob die Mischung aus GPT-6.1 Sol und Claude Opus 5.5 die Trefferquote bei kritischen Bugs von 61,3% auf 66,2%."
+    },
+    "commoditized": {
+      "headline": "Jeden PR einfach dem teuersten Einzelmodell zu überlassen",
+      "detail": "Dasselbe Modell öfter als dreimal laufen zu lassen bringt kaum noch etwas, weil jeder Durchlauf dieselben blinden Flecken hat."
+    },
+    "newValue": {
+      "headline": "Gestufte Multi-Modell-Reviews passend zum Risiko eines PRs",
+      "detail": "Kleine Änderungen laufen schnell im 4-Minuten-Modus, während riskante Merges vorab von verschiedenen Modellfamilien geprüft werden."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub-Entwickler testeten Multi-Agenten-Code-Reviews an 1,4 Millionen echten Pull Requests und 30.000 internen Prüfungen.",
+      "Für 3 Dollar pro PR steigerte die Kombination aus GPT-6.1 Sol und Claude Opus 5.5 die kritische Fehlererkennung auf ReviewBench von 61,3% auf 66,2%.",
+      "Der Max-Modus mit 8 Agenten dauert 12-20 Minuten und die Kosten steigen pro Stufe rund um das 6-Fache."
+    ],
+    "keyMetric": {
+      "value": "61,3% -> 66,2%",
+      "label": "Sprung bei kritischen Bug-Treffern für 3 Dollar pro PR durch gemischte Modellfamilien"
+    },
+    "whoFeelsItFirst": "Entwickler und Tech-Leads, die täglich Dutzende Pull Requests mergen"
+  },
+  "deepDive": {
+    "analysis": [
+      "Viele Softwareteams glauben, dass das größte und teuerste KI-Modell beim Code-Review automatisch die meisten Fehler findet. Am 30. November 2026 zeigten GitHub-Ingenieure anhand von [1,4 Millionen echten Pull Requests](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) das Gegenteil.",
+      "Für genau dasselbe Budget (etwa 3 Dollar pro PR) entdecken mehrere kleinere Prüfer aus unterschiedlichen Modellfamilien mehr kritische Bugs als ein einzelnes Spitzenmodell. Dasselbe Modell öfter als dreimal über den Code zu schicken bringt kaum noch neue Treffer, weil es immer wieder an denselben blinden Flecken vorbeischaut. Mit GPT-6.1 Sol und Claude Opus 5.5 zusammen stieg die Trefferquote bei kritischen Fehlern von 61,3% auf 66,2%.",
+      "Trotzdem lohnt sich der schwere Max-Modus mit 8 Agenten bei Mini-PRs nicht, denn die Wartezeit klettert von 4 auf 12-20 Minuten und die Rechnung steigt pro Stufe rund um das 6-Fache. Im Alltag reicht ein schneller 4-Minuten-Check, und vor dem Merge wirklich heikler Änderungen schaltet man gemischte Modelle dazu. Gegen Fehlalarme helfen entweder Abstimmungen (mindestens 2 Agenten müssen den Bug sehen) oder ein Koordinator-Agent, der andere Repo-Dateien prüft ([agentic aggregation](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)).",
+      "Selbst das teuerste Einzelmodell hat blinde Flecken; kleine PRs gehören schnell und günstig geprüft, kritischer Code vor dem Merge dagegen durch verschiedene Modelle, sonst landen Bugs in Produktion."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Review-Stufen nach Risiko trennen",
+        "detail": "Stell für Routine-PRs einen schnellen 4-Minuten-Modus als Standard ein, damit Entwickler im Flow bleiben."
+      },
+      {
+        "timeframe": "14 Tage",
+        "title": "Gemischte Modelle vor kritischen Merges aktivieren",
+        "detail": "Prüfe Änderungen an Zahlung, Rechten und Datenbanken vor dem Merge mit mehreren Modellfamilien."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Fehlalarm-Quote der KI-Kommentare messen",
+        "detail": "Schau nach, wie viele Hinweise Entwickler verwerfen, und justiere 2-Stimmen-Filter oder den Prüf-Agenten."
+      }
+    ],
+    "watchOut": "Wer den 8-Agenten-Modus bei jedem kleinen PR laufen lässt, zwingt Entwickler zu 12-20 Minuten Wartezeit und vervielfacht die Review-Kosten um das 6-Fache pro Stufe."
+  },
+  "mentalModel": "Selbst das teuerste Einzelmodell hat blinde Flecken; prüfe kleine PRs schnell und günstig, aber schick kritischen Code vor dem Merge durch verschiedene Modelle.",
+  "sources": [
+    {
+      "name": "Carderera de Diego, A., & Defoin, T. (2026, November 30). More agents, fewer blind spots: Inside GitHub Copilot code review. The GitHub Blog.",
+      "type": "Engineering-Bericht",
+      "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+    }
+  ],
+  "initialComments": []
+}

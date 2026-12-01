@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-009",
+  "translationKey": "github-copilot-multi-agent-code-review-blind-spots",
+  "lang": "fr",
+  "slug": "github-revue-code-multi-agents-angles-morts",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "test github 1,4m pr : croiser plusieurs modeles bat un seul geant",
+  "title": "Un Seul Modèle Cher Perd en Revue de Code : GitHub a Testé 1,4 Million de PR",
+  "subtitle": "À budget égal, faire tourner plusieurs petits modèles de familles différentes attrape plus de bugs critiques qu'un seul grand modèle.",
+  "sourcePlatforms": [
+    "The GitHub Blog",
+    "ReviewBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "GitHub a testé la revue multi-agents sur 1,4 million de vraies PR",
+      "detail": "À 3 dollars par PR, associer GPT-6.1 Sol et Claude Opus 5.5 fait passer la détection de bugs critiques de 61,3% à 66,2%."
+    },
+    "commoditized": {
+      "headline": "Confier chaque PR au seul modèle le plus cher du marché",
+      "detail": "Relancer le même modèle plus de trois fois ne rapporte presque plus rien à cause de ses angles morts partagés."
+    },
+    "newValue": {
+      "headline": "Des paliers de revue multi-modèles calibrés selon le risque",
+      "detail": "Les petites PR passent vite en 4 minutes et les merges critiques déclenchent une passe croisée entre plusieurs familles de modèles."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Les ingénieurs de GitHub ont mesuré la revue multi-agents sur 1,4 million de pull requests réelles et 30 000 revues internes.",
+      "Pour 3 dollars par PR, croiser GPT-6.1 Sol et Claude Opus 5.5 hausse la détection critique sur ReviewBench de 61,3% à 66,2%.",
+      "Le mode Max à 8 agents prend 12-20 minutes et la facture grimpe environ 6 fois par palier, inutile sur de petits changements."
+    ],
+    "keyMetric": {
+      "value": "61,3% -> 66,2%",
+      "label": "Gain de détection de bugs critiques à 3 dollars par PR en croisant les familles de modèles"
+    },
+    "whoFeelsItFirst": "Développeurs et tech leads qui fusionnent des dizaines de pull requests par jour"
+  },
+  "deepDive": {
+    "analysis": [
+      "Beaucoup d'équipes tech pensent que choisir le plus gros modèle d'IA disponible suffit pour attraper le maximum de bugs en revue de code. Le 30 novembre 2026, les ingénieurs de GitHub ont publié les chiffres de [1,4 million de pull requests réelles](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) qui prouvent le contraire.",
+      "Pour le même budget (disons 3 dollars par PR), lancer plusieurs petits modèles issus de familles différentes repère plus de bugs critiques qu'un seul grand modèle. Faire tourner le même modèle plus de trois fois finit par plafonner parce qu'il garde les mêmes angles morts. En combinant GPT-6.1 Sol et Claude Opus 5.5 sur la même PR, la détection de bugs critiques est passée de 61,3% à 66,2%.",
+      "Inutile pour autant de déclencher le mode Max à 8 agents sur chaque retouche mineure, car le temps d'attente passe de 4 minutes à 12-20 minutes et le coût grimpe d'environ 6 fois à chaque palier. Mieux vaut garder un palier rapide de 4 minutes au quotidien et réserver la revue croisée multi-modèles juste avant de fusionner du code sensible. Pour éliminer les faux positifs, on peut soit exiger qu'au moins 2 agents signalent le même bug (vote), soit laisser un agent coordinateur vérifier les autres fichiers du dépôt ([agentic aggregation](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)).",
+      "Même le modèle le plus cher a ses angles morts : passe vite les petites PR, puis croise plusieurs modèles avant de merger du code critique sinon les bugs filent en prod."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Séparer les paliers de revue selon le risque",
+        "detail": "Active par défaut un mode rapide de 4 minutes pour les PR courantes afin de ne pas casser le rythme des développeurs."
+      },
+      {
+        "timeframe": "14 Jours",
+        "title": "Ajouter une passe multi-modèles avant les merges critiques",
+        "detail": "Déclenche plusieurs familles de modèles sur l'authentification, le paiement et les migrations de base de données."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Suivre le taux de faux positifs ignorés",
+        "detail": "Mesure combien de remarques IA les devs ferment sans agir et règle le seuil à 2 votes ou l'agent vérificateur."
+      }
+    ],
+    "watchOut": "Activer le mode lourd à 8 agents sur chaque petite PR bloque les développeurs 12-20 minutes par push et multiplie la facture par 6 à chaque palier."
+  },
+  "mentalModel": "Même le modèle le plus cher a ses angles morts : passe vite les petites PR, puis croise plusieurs modèles avant de merger du code critique sinon les bugs filent en prod.",
+  "sources": [
+    {
+      "name": "Carderera de Diego, A., & Defoin, T. (2026, November 30). More agents, fewer blind spots: Inside GitHub Copilot code review. The GitHub Blog.",
+      "type": "Rapport d'Ingénierie",
+      "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+    }
+  ],
+  "initialComments": []
+}
