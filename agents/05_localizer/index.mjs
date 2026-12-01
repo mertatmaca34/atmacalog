@@ -70,7 +70,8 @@ ${trExtraGuide}
 
 STRUCTURE FOR "${lang}":
 - deepDive.analysis: 3 to 4 tight, natural human paragraphs (~110-190 words total), with ZERO numbered template labels.
-- mentalModel: ONE crisp, direct closing sentence in plain spoken ${LANG_NAMES[lang]} (max 280 chars).
+- mentalModel: ONE genuinely short, clean, direct sentence (~10-20 words, max 155 chars) with NO boilerplate prefix ("Yani özetle:", "Bottom line:", "En resumen:", "Kurz gesagt:", "En bref:", "Em resumo:") and NO preachy filler.
+- AUDIENCE SCOPE: Match who you talk about to who the story actually affects (companies -> companies, everyone -> everyone, specific role -> that role).
 - Keep ALL facts, numbers, dates, percentages, inline [Term](https://...) links, and exact sources[].url 100% intact.
 - Keep sources[].name in strict APA 7th reference format WITH "(Year)" and translate only sources[].type into ${LANG_NAMES[lang]}.
 - Create a natural, lowercase ASCII kebab-case "${lang}" slug (only a-z, 0-9, hyphens) and lowercase concise gundemTitle (<= 75 chars).

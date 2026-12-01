@@ -93,11 +93,12 @@ Write directly like one sharp person explaining what happened to a friend — ze
 - deepDive.analysis MUST contain 3 to 4 tight, natural paragraphs (~110-190 words total):
   * NEVER use numbered template labels or formulaic prefixes like "1. What people get wrong:", "2. The real story:", "3. What they have to do:", "4. The takeaway:".
   * Just tell it straight: what happened and what people miss, the exact numbers/catch (with inline verified [Term](https://...) links explained plainly), and what devs/lawyers/doctors actually need to change.
-- mentalModel MUST be ONE crisp, plain-spoken takeaway sentence (under 260 chars) — no robotic wrapper prefixes.
+- mentalModel MUST be ONE genuinely short, clean, direct sentence (~10-20 words, max 150 chars) with NO boilerplate prefix ("Bottom line:", "Yani özetle:") and NO preachy slang.
+- AUDIENCE SCOPE: If the news is about companies, address companies; if it affects everyone, address everyone; if it affects a specific role/team, address that exact group.
 - NEVER use "Not X, but Y" / "It's not about X, it's about Y" contrast templates.
 - Vary sentence lengths naturally (no robotic metronome staccato).
 - fieldPulse.summary: 3 punchy plain-language bullets with exact numbers.
-- deepDive.actionItems: 3 concrete actions naming exact human roles.
+- deepDive.actionItems: 3 concrete actions tailored to the affected audience.
 
 VETTED CANDIDATE:
 ${JSON.stringify(winner.candidate, null, 2)}

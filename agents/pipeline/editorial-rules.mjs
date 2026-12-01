@@ -163,7 +163,7 @@ deepDive.analysis:
   "'Bizim ürün yüksek riskli değil' demek kimseyi kurtarmıyor; içinde üretken yapay zeka olan her şirket ciro üzerinden ceza yiyebilir. Şirket avukatlarının uzun kanun özetleri yazmayı bırakıp yazılımcılarla yan yana oturarak bu etiketi koda ve API'ye koydurması şart."
 ]
 mentalModel:
-"Yasa ertelendi sanıp yatmayın, AI etiketleme zorunluluğu herkes için başlıyor; avukatlar yazılımcılarla oturup kodun ve API'nin içine o etiketi koydursun yoksa ceza yersiniz."
+"Yasa ertelendi diye düşünerek AI etiketleme zorunluluğunu unutmayın, bu herkes için başlıyor."
 `.trim();
 
 export const EDITORIAL_CHARTER = `
@@ -177,22 +177,22 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
 1. TALK LIKE A HUMAN, STRAIGHT TO THE POINT (ZERO RAMBLING, ZERO TEMPLATE HEADERS):
    - Explain what happened the way a sharp human tells a friend across the table — direct, clear, zero beating around the bush.
    - STRICTLY BAN robotic numbered template headers or formulaic section labels inside paragraphs (NEVER write "1. Yanlış anlaşılan şey:", "2. Asıl gerçek:", "3. Ne yapmak zorundalar?", "4. Kıssadan hisse:", "1. What people get wrong:", "2. The real story:", "3. What they have to do:", "4. The takeaway:", or "Yani özetle:" boilerplate).
-   - Write 3 to 4 tight, natural human paragraphs (total ~110–190 words) that flow organically: what happened / what people miss -> the real numbers or catch -> what practitioners actually have to change and what happens if they don't.
-   - \`mentalModel\` MUST be ONE crisp, direct closing sentence in plain spoken language — no robotic wrapper prefixes.
+   - Write 3 to 4 tight, natural human paragraphs (total ~110–190 words) that flow organically: what happened / what people miss -> the real numbers or catch -> what needs to change and why it matters.
+   - SHORT TAKEAWAY (\`mentalModel\`): MUST be ONE truly short, clean, direct sentence (~10–20 words, max 160 chars) with NO boilerplate prefix ("Yani özetle:", "Bottom line:"), NO slangy lecturing ("yatmayın", "yoksa ceza yersiniz"), and NO semicolon-crammed double sentences. Example: "Yasa ertelendi diye düşünerek AI etiketleme zorunluluğunu unutmayın, bu herkes için başlıyor."
    - TECHNICAL TERM RULE: Link technical or legal terms (e.g., [C2PA](https://c2pa.org/), [Article 50](https://...)) inline using Markdown links on first mention when a verified URL exists — NEVER hide behind the term; explain what it actually does in plain everyday words right beside it.
 
-2. ANTI-AI-SLOP NEGATIVE CONSTRAINTS (STRICTLY BANNED):
+2. AUDIENCE-SCOPE MATCHING (CRITICAL):
+   - ALWAYS match who you address to who the news actually affects:
+     * If the story is about companies / organizations -> talk about companies ("şirketler" / "companies").
+     * If the story applies to everyone / the general public -> talk about everyone ("herkes" / "everyone").
+     * If the story applies to a specific profession or team (e.g. developers, doctors, lawyers, students) -> talk about that exact group.
+   - NEVER distort scope by forcing "everyone" on a company-only story or forcing narrow job titles onto a universal rule.
+
+3. ANTI-AI-SLOP NEGATIVE CONSTRAINTS (STRICTLY BANNED):
    - BAN em-dashes (\`—\`) completely in Turkish (and avoid em-dash crutches in all languages). Use normal commas, periods, colons, or parentheses instead.
    - BAN the dramatic "Not X, but Y" / "X değil, Y" contrast crutch (e.g. "Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek", "It's not about X, it's about Y").
    - BAN stiff translated-English corporate phrasing (e.g. TR: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "oyun değiştirici", "devrim niteliğinde", "sihirli değnek", "iki ucu keskin"; EN: "game-changer", "delve into", "paradigm shift", "double-edged sword", "reshapes the landscape"; ES: "cambio de paradigma", "arma de doble filo"; DE: "Paradigmenwechsel", "zweischneidiges Schwert"; FR: "changer la donne", "révolutionnaire"; PT: "mudança de paradigma", "faca de dois gumes"). Use natural native spoken verbs instead.
    - BAN metronome rhythm: vary sentence lengths naturally. Mix a clean 2-clause explanation with a short direct sentence.
-
-3. CONCRETE PEOPLE & CONCRETE CONSEQUENCES:
-   - Replace abstract departments/institutions with real people:
-     * "Şirket içi hukuk ekipleri" -> "avukatlar" (lawyers)
-     * "mühendislik birimi" -> "yazılımcılar" (developers / engineers)
-     * "sağlık sistemleri" -> "doktorlar / hastane yöneticileri"
-   - Replace abstract risks with plain stakes ("ciro üzerinden ceza yersiniz", "canlıya bug kaçar", "fatura 6 katına çıkar").
 
 4. PRIMARY-SOURCE ACCURACY & APA 7TH REFERENCES:
    - Keep 100% factual accuracy: exact dates, exact sample sizes, exact prices, exact denominators.
