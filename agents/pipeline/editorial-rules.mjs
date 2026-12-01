@@ -153,32 +153,105 @@ export const TRUSTED_PRIMARY_DOMAINS = [
   'thomsonreuters.com',
 ];
 
+export const FOUR_STEP_LABELS = {
+  tr: {
+    step1: '1. Yanlış anlaşılan şey:',
+    step2: '2. Asıl gerçek:',
+    step3: '3. Ne yapmak zorundalar?',
+    step4: '4. Kıssadan hisse:',
+    tldrPrefix: 'Yani özetle:',
+  },
+  en: {
+    step1: '1. What people get wrong:',
+    step2: '2. The real story:',
+    step3: '3. What they have to do:',
+    step4: '4. The takeaway:',
+    tldrPrefix: 'Bottom line:',
+  },
+  es: {
+    step1: '1. Lo que se malinterpreta:',
+    step2: '2. La realidad:',
+    step3: '3. Qué tienen que hacer:',
+    step4: '4. La conclusión:',
+    tldrPrefix: 'En resumen:',
+  },
+  de: {
+    step1: '1. Was falsch verstanden wird:',
+    step2: '2. Was wirklich zählt:',
+    step3: '3. Was jetzt zu tun ist:',
+    step4: '4. Fazit:',
+    tldrPrefix: 'Kurz gesagt:',
+  },
+  fr: {
+    step1: '1. Le malentendu :',
+    step2: '2. La réalité :',
+    step3: '3. Ce qu’ils doivent faire :',
+    step4: '4. Moralité :',
+    tldrPrefix: 'En bref :',
+  },
+  pt: {
+    step1: '1. O que estão entendendo errado:',
+    step2: '2. A realidade:',
+    step3: '3. O que precisam fazer:',
+    step4: '4. Resumo da ópera:',
+    tldrPrefix: 'Em resumo:',
+  },
+};
+
+export const GOLD_STANDARD_TR_EXAMPLE = `
+GOLD-STANDARD STYLE BENCHMARK (TURKISH — MATCH THIS EXACT CLARITY, DIRECTNESS, AND RHYTHM):
+deepDive.analysis:
+[
+  "Avrupa Birliği'nin Yapay Zeka Yasası'nda şirketler büyük bir tongaya düşüyor.",
+  "1. Yanlış anlaşılan şey: AB, 'yüksek riskli' yapay zekalarla ilgili kuralları Aralık 2027'ye erteledi. Şirketler de bunu duyunca 'oh, daha 1 yılımız var' deyip saldı.",
+  "2. Asıl gerçek: Şeffaflık kuralları ([Madde 50](https://digital-strategy.ec.europa.eu/en/library/guidelines-implementation-transparency-obligations-certain-ai-systems-under-article-50-ai-act)) ertelenmedi, Ağustos 2026'dan beri zaten yürürlükte. Hatta eski sistemlere verilen geçiş süresi de 2 Aralık 2026'da bitiyor.",
+  "3. Ne yapmak zorundalar? Uygulamanda chatbot, deepfake veya yapay zekayla üretilmiş metin/ses/görsel/video varsa, kullanıcıya 'bu AI ile üretildi' diye açıkça göstermek ve dosyanın/API'nin arkasına makinenin okuyabileceği bir etiket (metadata / [C2PA](https://c2pa.org/)) gömmek zorundasın.",
+  "4. Kıssadan hisse: 'Bizim ürün yüksek riskli değil' demek kurtarmıyor, içinde herhangi bir üretken yapay zeka olan her şirket ciro üzerinden ceza yiyebilir. O yüzden şirket avukatlarının artık uzun uzun kanun özeti yazmayı bırakıp, yazılımcılarla yan yana oturarak 'API'ye ve arayüze bu AI etiketini gerçekten koyduk, işte kanıtı' diyecek teknik sistemi kurması gerekiyor."
+]
+mentalModel:
+"Yani özetle: \\"Yasa ertelendi sanıp yatmayın, AI etiketleme zorunluluğu herkes için başlıyor; avukatlar yazılımcılarla oturup kodun/API'nin içine o etiketi koydursun yoksa ceza yersiniz.\\""
+`.trim();
+
 export const EDITORIAL_CHARTER = `
 ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
-1. ZERO SLOP ("Paylaşmaya değer içerik yoksa paylaşma"):
+
+0. ZERO SLOP ("Paylaşmaya değer içerik yoksa paylaşma"):
    - NEVER publish rumors, Twitter/X drama, unverified leaks, "Top 10 AI tools" lists, generic vendor PR fluff, minor UI tweaks, or opinion blog posts without primary evidence.
    - ONLY publish developments backed by at least ONE verifiable primary source (peer-reviewed paper, official law/court ruling, randomized trial, official model release with concrete pricing/specs, or large institutional dataset) that materially changes how professionals work, bill, comply, or get hired.
    - If nothing in the current cycle meets this bar, REJECT ALL and publish NOTHING.
 
-2. SHORT, PUNCHY SENTENCES:
-   - Target 8–18 words per sentence. Hard ceiling: NEVER exceed 22 words in any sentence.
-   - Split multi-clause sentences into two crisp standalone sentences.
-   - Cut filler intros, throat-clearing, and redundant adjectives. State the exact fact, number, and consequence.
-   - BANNED CLICHÉS (never use in any language): "game-changer", "delve into", "paradigm shift", "double-edged sword", "oyun değiştirici", "devrim niteliğinde", "sihirli değnek", "iki ucu keskin", "changer la donne", "révolutionnaire", "cambio de paradigma", "arma de doble filo", "Paradigmenwechsel", "zweischneidiges Schwert", "mudança de paradigma", "faca de dois gumes".
+1. "EXPLAIN IT TO A FRIEND OVER COFFEE" FILTER (JARGON TRANSLATION):
+   - NEVER leave official, legal, academic, or corporate jargon untranslated. Explain every fact the way you would tell a sharp colleague or software engineer sitting across from you over coffee.
+   - TECHNICAL TERM RULE: Link technical or legal terms (e.g., [C2PA](https://c2pa.org/), [Article 50](https://...), [HUDOC](https://...)) inline using Markdown links on first mention when a verified URL exists — NEVER hide behind the term; immediately explain what it actually does in plain everyday words.
+   - Example: NEVER write "produce auditable labeling compliance evidence" / "denetlenebilir etiketleme kanıtı üretmek". Write "build the technical system so you can prove you actually put the label into the API and UI" / "API'ye ve arayüze bu etiketi gerçekten koyduk, işte kanıtı diyecek teknik sistemi kurmak".
 
-3. STRICT APA 7TH EDITION & REPORTING NORMS:
-   - In-text citations MUST use APA 7th author-year format:
-     * Single author: (Author, 2026)
-     * Two authors: (Author & Author, 2026) [TR: (Author ve Author, 2026); ES: (Author y Author, 2026); PT: (Author e Author, 2026)]
-     * Three or more authors: (FirstAuthor et al., 2026) [TR: (FirstAuthor ve ark., 2026)]
-     * Organization first mention: Full Name (ABBR, 2026); later: (ABBR, 2026).
-     * NEVER put raw "arXiv:XXXX" alone in parentheses without an author and publication year.
-   - Reference entries in sources[].name MUST follow APA 7th structure:
-     * Academic paper: "Author, A. A., & Author, B. B. (Year). Title in sentence case. Journal or Conference (arXiv/DOI)."
-     * Institutional report / release: "Organization. (Year, Month Day). Title in sentence case."
-     * Statute / regulation: "Act or Regulation Name, Citation (Year). Official Source."
-   - EMPIRICAL ACCURACY: NEVER misstate a survey denominator. Separate self-report surveys from randomized trials and controlled experiments.
-   - BIAS-FREE CLINICAL LANGUAGE (APA 7th, Ch. 5): Use respectful, person-first terminology for health and psychological conditions.
+2. FIXED 4-STEP SKELETON (ZERO RAMBLING):
+   - Every article's \`deepDive.analysis\` MUST be 5 crisp, tight elements (total ~140–230 words, zero academic fluff):
+     * Element 0: 1 punchy hook sentence framing the concrete event or trap.
+     * Element 1: "1. [Misconception / Event]" — what people assume or what just happened.
+     * Element 2: "2. [The Real Story]" — the missed detail, hard date, real metric, or hidden catch.
+     * Element 3: "3. [What They Have To Do]" — concrete action in code, clinic, courtroom, or daily workflow.
+     * Element 4: "4. [Takeaway]" — concrete actors and real-world stakes.
+   - \`mentalModel\` MUST be a single punchy, street-smart closing TL;DR in quotes starting with the localized summary opener (e.g. \`Yani özetle: "..."\` in TR, \`Bottom line: "..."\` in EN).
+
+3. ANTI-AI-SLOP NEGATIVE CONSTRAINTS (STRICTLY BANNED):
+   - BAN the dramatic "Not X, but Y" / "X değil, Y" contrast crutch (e.g. "Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek", "It's not about X, it's about Y"). Never stack contrastive clichés.
+   - BAN stiff translated-English corporate phrasing (e.g. TR: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "oyun değiştirici", "devrim niteliğinde", "sihirli değnek", "iki ucu keskin"; EN: "game-changer", "delve into", "paradigm shift", "double-edged sword", "reshapes the landscape"; ES: "cambio de paradigma", "arma de doble filo"; DE: "Paradigmenwechsel", "zweischneidiges Schwert"; FR: "changer la donne", "révolutionnaire"; PT: "mudança de paradigma", "faca de dois gumes"). Use vivid, natural native verbs instead ("büyük bir tongaya düşüyor", "kurtarmıyor", "saldı", "ceza yersiniz").
+   - BAN metronome rhythm: NEVER write every sentence the exact same length. Pair a fuller plain-language explanation with a short, punchy line.
+
+4. CONCRETE ACTORS & CONCRETE CONSEQUENCES:
+   - Replace abstract departments/institutions with real humans/roles:
+     * "Şirket içi hukuk ekipleri" -> "avukatlar" (in-house lawyers)
+     * "mühendislik birimi" -> "yazılımcılar" (engineers / devs)
+     * "sağlık sistemleri" -> "doktorlar / hastane yöneticileri"
+   - Replace abstract risks with concrete real-world stakes:
+     * "ciro bazlı yaptırımlar" -> "ciro üzerinden ceza yiyebilir / ceza yersiniz"
+     * "marj baskısı" -> "kâr marjınız bir gecede erir"
+
+5. PRIMARY-SOURCE ACCURACY & APA 7TH REFERENCES:
+   - Keep 100% factual accuracy: exact dates, exact sample sizes, exact prices, exact denominators (never misstate survey denominators).
+   - Reference entries in \`sources[].name\` MUST still follow strict APA 7th format with \`(Year)\` or \`(Year, Month Day)\` so every claim stays auditable.
+   - Use respectful, bias-free clinical terminology on health and psychology topics without sounding robotic.
 `.trim();
 
 export const CANDIDATES_RESPONSE_SCHEMA = {

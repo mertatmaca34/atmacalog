@@ -109,7 +109,7 @@ const signalSchema = z.object({
       .min(2),
     watchOut: z.string().trim().min(12).max(340),
   }),
-  mentalModel: z.string().trim().min(15).max(280),
+  mentalModel: z.string().trim().min(15).max(360),
   sources: z
     .array(
       z.object({

@@ -1,16 +1,22 @@
 /**
- * Stage 05 — Localizer (6-Language Cultural Adaptation & Atomic Publisher)
+ * Stage 05 — Localizer (6-Language Native Coffee-Table Adaptation & Atomic Publisher)
  * Culturally adapts the vetted canonical English signal into:
  *   en (canonical), es, de, fr, pt, tr
- * Runs deterministic schema + sentence-length + APA 7th + cliché checks per language,
- * auto-repairs up to 2 passes if needed, writes all 6 JSON files atomically,
- * and rolls back if global 6-language parity validation fails.
+ * Every language uses natural, spoken colleague-over-coffee phrasing (NEVER stiff translationese),
+ * follows the localized 4-step skeleton + quoted TL;DR mentalModel,
+ * passes deterministic anti-slop & schema checks with auto-repair, and writes atomically.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EDITORIAL_CHARTER, LANG_NAMES, LANGS } from '../pipeline/editorial-rules.mjs';
+import {
+  EDITORIAL_CHARTER,
+  FOUR_STEP_LABELS,
+  GOLD_STANDARD_TR_EXAMPLE,
+  LANG_NAMES,
+  LANGS,
+} from '../pipeline/editorial-rules.mjs';
 import { slugifyAscii } from '../pipeline/dedupe.mjs';
 import { validateAllContent, validateSignalObject } from '../pipeline/validate-content.mjs';
 
@@ -38,26 +44,41 @@ function lockLocalizedMetadata(localized, canonicalEn, lang) {
 }
 
 async function adaptSingleLanguage(llm, canonicalEn, lang) {
-  const apaNote =
+  const stepLabels = FOUR_STEP_LABELS[lang];
+  const trExtraGuide =
     lang === 'tr'
-      ? 'Use Turkish APA in-text style "(Author ve ark., 2026)" and "(Author ve Author, 2026)".'
-      : lang === 'es'
-        ? 'Use Spanish APA in-text style "(Author et al., 2026)" and "(Author y Author, 2026)".'
-        : lang === 'pt'
-          ? 'Use Portuguese APA in-text style "(Author et al., 2026)" and "(Author e Author, 2026)".'
-          : 'Use standard APA 7th in-text style "(Author et al., 2026)".';
+      ? `
+TURKISH NATIVE COFFEE-TABLE RULES (CRITICAL — ZERO TRANSLATIONESE):
+- Write like a sharp Turkish developer/lawyer explaining this to a friend over coffee.
+- NEVER use translated-English Turkish phrases: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "şirket içi hukuk ekipleri", "mühendislik birimi", "ciro bazlı yaptırımlar".
+- NEVER use dramatic "X değil, Y" contrasts ("Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek").
+- Use natural spoken Turkish verbs and concrete human roles ("avukatlar", "yazılımcılar", "doktorlar", "ciro üzerinden ceza yiyebilir", "deyip saldı", "kurtarmıyor").
+- Match this exact benchmark tone and compactness:
+${GOLD_STANDARD_TR_EXAMPLE}
+`.trim()
+      : `
+NATIVE COFFEE-TABLE REGISTER FOR ${LANG_NAMES[lang]}:
+- Rewrite natively as a sharp colleague explaining this over coffee in ${LANG_NAMES[lang]} — NEVER translate word-for-word from English.
+- Ban dramatic "Not X, but Y" contrast crutches and bureaucratic department phrasing; name real human roles and concrete real-world stakes.
+- Vary sentence length naturally (no metronome staccato).
+`.trim();
 
   const prompt = `
-Culturally adapt (NOT mechanical word-for-word translation) the vetted canonical English AtmacaLog signal below into ${LANG_NAMES[lang]} (lang: "${lang}").
+Culturally adapt the vetted canonical English AtmacaLog signal below into ${LANG_NAMES[lang]} (lang: "${lang}").
 
-RULES:
-1. Keep ALL facts, numbers, dates, percentages, and exact primary URLs 100% identical.
-2. Create a natural, lowercase ASCII kebab-case "${lang}" slug (e.g., no accents/diacritics, only a-z, 0-9, hyphens).
-3. Create a concise lowercase gundemTitle (<= 75 chars) natural in ${LANG_NAMES[lang]}.
-4. EVERY sentence MUST be <= 20 words (hard ceiling 24 words). Split longer ideas into crisp standalone sentences.
-5. ${apaNote}
-6. Keep sources[].name in strict APA 7th reference format WITH "(Year)" and keep exact sources[].url unchanged. Translate only sources[].type into natural ${LANG_NAMES[lang]}.
-7. Zero banned AI clichés in ${LANG_NAMES[lang]}.
+${trExtraGuide}
+
+FIXED 4-STEP STRUCTURE FOR "${lang}":
+- deepDive.analysis MUST have 5 crisp paragraphs:
+  0: 1-sentence hook
+  1: "${stepLabels.step1} ..."
+  2: "${stepLabels.step2} ..."
+  3: "${stepLabels.step3} ..."
+  4: "${stepLabels.step4} ..."
+- mentalModel MUST be ONE punchy quoted TL;DR starting with "${stepLabels.tldrPrefix} \\"...\\"" (max 340 chars).
+- Keep ALL facts, numbers, dates, percentages, inline [Term](https://...) links, and exact sources[].url 100% intact.
+- Keep sources[].name in strict APA 7th reference format WITH "(Year)" and translate only sources[].type into ${LANG_NAMES[lang]}.
+- Create a natural, lowercase ASCII kebab-case "${lang}" slug (only a-z, 0-9, hyphens) and lowercase concise gundemTitle (<= 75 chars).
 
 CANONICAL ENGLISH SIGNAL:
 ${JSON.stringify(canonicalEn, null, 2)}
@@ -67,7 +88,7 @@ ${JSON.stringify(canonicalEn, null, 2)}
     system: EDITORIAL_CHARTER,
     prompt,
     schema: SIGNAL_SCHEMA,
-    temperature: 0.2,
+    temperature: 0.25,
   });
   localized = lockLocalizedMetadata(localized, canonicalEn, lang);
 
@@ -89,9 +110,9 @@ ${JSON.stringify(canonicalEn, null, 2)}
     console.warn(`  [05 LOCALIZER] ${lang.toUpperCase()} repair pass ${attempt + 1}/2 (${res.errors.length} issue(s))...`);
     localized = await llm.generateJson({
       system: EDITORIAL_CHARTER,
-      prompt: `Fix EVERY validation error listed below for the "${lang}" (${LANG_NAMES[lang]}) adaptation. Shorten any long sentence by splitting it into two <= 18-word sentences. Keep all facts and URLs intact.\n\nERRORS:\n- ${res.errors.join('\n- ')}\n\nCURRENT JSON:\n${JSON.stringify(localized, null, 2)}`,
+      prompt: `Fix EVERY validation error listed below for the "${lang}" (${LANG_NAMES[lang]}) adaptation. Keep the exact 4-step coffee-table voice, all facts, inline links, and URLs intact.\n\nERRORS:\n- ${res.errors.join('\n- ')}\n\nCURRENT JSON:\n${JSON.stringify(localized, null, 2)}`,
       schema: SIGNAL_SCHEMA,
-      temperature: 0.1,
+      temperature: 0.15,
     });
     localized = lockLocalizedMetadata(localized, canonicalEn, lang);
   }
