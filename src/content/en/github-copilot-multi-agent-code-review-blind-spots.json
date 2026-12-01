@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-009",
+  "translationKey": "github-copilot-multi-agent-code-review-blind-spots",
+  "lang": "en",
+  "slug": "github-copilot-multi-agent-code-review-blind-spots",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "github 1.4m pr test: mixed smaller reviewers beat one big model",
+  "title": "One Expensive Model Loses at Code Review: GitHub Tested 1.4 Million PRs",
+  "subtitle": "At the same budget, running smaller models from different families side by side catches more critical bugs than one flagship reviewer.",
+  "sourcePlatforms": [
+    "The GitHub Blog",
+    "ReviewBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "GitHub tested multi-agent code review across 1.4 million real PRs",
+      "detail": "At $3 per PR, mixing GPT-6.1 Sol and Claude Opus 5.5 raised critical-bug recall from 61.3% to 66.2%."
+    },
+    "commoditized": {
+      "headline": "Handing every PR to a single flagship AI reviewer",
+      "detail": "Running the same model more than three times stops paying off because every pass shares the same training blind spots."
+    },
+    "newValue": {
+      "headline": "Tiered, multi-model PR workflows matched to change risk",
+      "detail": "Teams run fast 4-minute checks on routine PRs and trigger cross-family multi-agent reviews right before high-stakes merges."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub engineers tested multi-agent review setups across 1.4 million live pull requests and 30,000 internal reviews.",
+      "For $3 per PR, pairing GPT-6.1 Sol with Claude Opus 5.5 lifted critical-bug recall on ReviewBench from 61.3% to 66.2%.",
+      "The 8-agent Max tier takes 12-20 minutes and costs jump roughly 6x per tier, so running it on trivial PRs wastes time and budget."
+    ],
+    "keyMetric": {
+      "value": "61.3% -> 66.2%",
+      "label": "Critical-bug recall jump at $3 per PR by mixing model families instead of repeating one model"
+    },
+    "whoFeelsItFirst": "Developers and engineering leads merging dozens of pull requests every day"
+  },
+  "deepDive": {
+    "analysis": [
+      "Most engineering teams assume picking the single biggest, priciest AI model for pull request reviews will catch the most bugs. GitHub engineers published data from [1.4 million real pull requests](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) on November 30, 2026 showing the opposite.",
+      "For the exact same budget (say $3 per PR), running a few smaller reviewers from different model families side by side catches more critical bugs than one flagship model. Repeating the exact same model stops helping after three runs because every pass hits the same blind spots. Pairing GPT-6.1 Sol with Claude Opus 5.5 on the same PR pushed critical-bug recall from 61.3% to 66.2%.",
+      "Running the heaviest 8-agent Max mode on every tiny PR makes no sense either, since wait times jump from 4 minutes to 12-20 minutes and costs climb roughly 6x per tier. Developers should keep routine PRs on a fast 4-minute tier and trigger mixed-model checks as a final pass before merging risky code. To cut false alarms, teams can either require at least 2 reviewers to flag the same bug (voting) or let a coordinator agent inspect untouched repo files to verify each finding ([agentic aggregation](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)).",
+      "Even the priciest single model has blind spots; speed through small PRs cheaply, then throw mixed models at critical code before you merge so bugs stay out of production."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Split PR review tiers by risk",
+        "detail": "Default routine changes to a fast 4-minute lightweight or balanced review pass so developers stay in flow."
+      },
+      {
+        "timeframe": "14 Days",
+        "title": "Add a mixed-model pre-merge gate on critical paths",
+        "detail": "Trigger multi-family agent review on auth, billing, and database migrations right before final merge."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Track false-positive dismissal rates",
+        "detail": "Measure how many AI comments developers ignore and tune 2-vote thresholds or repo-checking verification."
+      }
+    ],
+    "watchOut": "Turning on an 8-agent Max review for every minor PR stalls developers for 12-20 minutes per push and multiplies review bills by 6x per tier."
+  },
+  "mentalModel": "Even the priciest single model has blind spots; keep small PRs fast and cheap, then run mixed models on critical code before merging so bugs stay out of production.",
+  "sources": [
+    {
+      "name": "Carderera de Diego, A., & Defoin, T. (2026, November 30). More agents, fewer blind spots: Inside GitHub Copilot code review. The GitHub Blog.",
+      "type": "Engineering Report",
+      "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+    }
+  ],
+  "initialComments": []
+}

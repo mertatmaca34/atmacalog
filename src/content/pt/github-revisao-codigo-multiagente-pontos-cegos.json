@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-009",
+  "translationKey": "github-copilot-multi-agent-code-review-blind-spots",
+  "lang": "pt",
+  "slug": "github-revisao-codigo-multiagente-pontos-cegos",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "teste do github em 1,4m prs: misturar modelos bate um gigante sozinho",
+  "title": "Um Único Modelo Caro Perde na Revisão de Código: GitHub Testou 1,4 Milhão de PRs",
+  "subtitle": "Com o mesmo orçamento, rodar vários modelos menores de famílias diferentes pega mais bugs críticos do que um único modelo gigante.",
+  "sourcePlatforms": [
+    "The GitHub Blog",
+    "ReviewBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "GitHub testou revisão multiagente em 1,4 milhão de PRs reais",
+      "detail": "Por 3 dólares por PR, misturar GPT-6.1 Sol e Claude Opus 5.5 subiu a detecção de bugs críticos de 61,3% para 66,2%."
+    },
+    "commoditized": {
+      "headline": "Deixar todo PR na mão de um único modelo topo de linha",
+      "detail": "Rodar o mesmo modelo mais de três vezes para de render porque todas as rodadas têm os mesmos pontos cegos."
+    },
+    "newValue": {
+      "headline": "Fluxos de revisão em camadas conforme o risco do PR",
+      "detail": "PRs rotineiros passam rápido em 4 minutos e merges críticos rodam modelos misturados antes de ir para produção."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Engenheiros do GitHub avaliaram revisão multiagente em 1,4 milhão de pull requests reais e 30 mil revisões internas.",
+      "Com 3 dólares por PR, combinar GPT-6.1 Sol e Claude Opus 5.5 subiu a detecção crítica no ReviewBench de 61,3% para 66,2%.",
+      "O modo Max com 8 agentes leva 12-20 minutos e o custo sobe cerca de 6 vezes por nível; ligar em todo PR queima tempo e verba."
+    ],
+    "keyMetric": {
+      "value": "61,3% -> 66,2%",
+      "label": "Salto na captura de bugs críticos por 3 dólares ao misturar famílias de modelos"
+    },
+    "whoFeelsItFirst": "Desenvolvedores e tech leads que fazem merge de dezenas de PRs por dia"
+  },
+  "deepDive": {
+    "analysis": [
+      "Muitas equipes acham que escolher o modelo de IA mais caro do mercado para revisar pull requests garante encontrar mais falhas. Em 30 de novembro de 2026, engenheiros do GitHub publicaram dados de [1,4 milhão de pull requests reais](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) provando o contrário.",
+      "Pelo mesmo orçamento (por exemplo 3 dólares por PR), rodar alguns modelos menores de famílias diferentes lado a lado pega mais bugs críticos do que um único modelo gigante. Repetir o mesmo modelo mais de três vezes para de ajudar porque ele continua caindo nos próprios pontos cegos. Quando juntaram GPT-6.1 Sol com Claude Opus 5.5 no mesmo PR, a detecção de bugs críticos saltou de 61,3% para 66,2%.",
+      "Também não faz sentido ligar o modo pesado de 8 agentes em qualquer PR pequeno, já que a espera sobe de 4 minutos para 12-20 minutos e a conta cresce cerca de 6 vezes a cada nível. O caminho prático é passar PRs do dia a dia num modo rápido de 4 minutos e acionar a revisão multimodelo antes de fazer merge em código sensível. Para cortar alarmes falsos, dá para exigir que pelo menos 2 agentes vejam o mesmo bug (votação) ou usar um agente coordenador que checa outros arquivos do repositório ([agentic aggregation](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)).",
+      "Até a IA mais cara tem pontos cegos; passe rápido pelos PRs pequenos e coloque modelos diferentes no código crítico antes do merge, senão o bug escapa para produção."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Separe os níveis de revisão por risco",
+        "detail": "Deixe o modo rápido de 4 minutos como padrão em mudanças de rotina para não travar os devs."
+      },
+      {
+        "timeframe": "14 Dias",
+        "title": "Coloque revisão multimodelo antes de merges críticos",
+        "detail": "Rode famílias diferentes de modelos em mudanças de pagamento, autenticação e banco de dados."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Acompanhe quantos alarmes falsos o time ignora",
+        "detail": "Meça os avisos descartados pelos desenvolvedores e calibre o corte de 2 votos ou o agente verificador."
+      }
+    ],
+    "watchOut": "Ligar o modo pesado de 8 agentes em todo PR menor faz os devs esperarem 12-20 minutos por push e multiplica a conta por 6 a cada nível."
+  },
+  "mentalModel": "Até a IA mais cara tem pontos cegos; passe rápido pelos PRs pequenos e jogue modelos diferentes no código crítico antes do merge para não vazar bug em produção.",
+  "sources": [
+    {
+      "name": "Carderera de Diego, A., & Defoin, T. (2026, November 30). More agents, fewer blind spots: Inside GitHub Copilot code review. The GitHub Blog.",
+      "type": "Relatório de Engenharia",
+      "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+    }
+  ],
+  "initialComments": []
+}
