@@ -14,6 +14,7 @@ export const STORAGE_KEYS = {
   saves: 'atmacalog-saves-v2',
   follows: 'atmacalog-follows-v2',
   mutes: 'atmacalog-mutes-v3',
+  reads: 'atmacalog-read-v1',
   profession: 'atmacalog-profession',
   theme: 'atmacalog-theme',
   lang: 'atmacalog-lang',

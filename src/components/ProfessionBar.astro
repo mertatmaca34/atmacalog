@@ -42,16 +42,29 @@ const t = UI[lang];
       </button>
     </nav>
 
-    <button
-      id="feed-sort-toggle"
-      type="button"
-      data-sort="newest"
-      data-label-newest={t.sortLabels.newest}
-      data-label-oldest={t.sortLabels.oldest}
-      class="mb-2.5 shrink-0 cursor-pointer rounded-full border border-[#E2E2E2] px-2.5 py-0.5 font-mono text-[11px] text-[#737373] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] dark:border-[#262626] dark:text-[#6E6E6E] dark:hover:border-[#3A3A3A] dark:hover:text-[#C8C8C8]"
-    >
-      ↓ {t.sortLabels.newest}
-    </button>
+    <div class="mb-2.5 flex shrink-0 items-center gap-1.5">
+      <button
+        id="feed-unread-toggle"
+        type="button"
+        data-unread-toggle
+        data-active="false"
+        aria-pressed="false"
+        class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E2E2] px-2.5 py-0.5 font-mono text-[11px] text-[#737373] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#262626] dark:text-[#6E6E6E] dark:hover:border-[#3A3A3A] dark:hover:text-[#C8C8C8]"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-current opacity-80" aria-hidden="true"></span>
+        <span>{t.readState.unreadOnly}</span>
+      </button>
+      <button
+        id="feed-sort-toggle"
+        type="button"
+        data-sort="newest"
+        data-label-newest={t.sortLabels.newest}
+        data-label-oldest={t.sortLabels.oldest}
+        class="cursor-pointer rounded-full border border-[#E2E2E2] px-2.5 py-0.5 font-mono text-[11px] text-[#737373] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] dark:border-[#262626] dark:text-[#6E6E6E] dark:hover:border-[#3A3A3A] dark:hover:text-[#C8C8C8]"
+      >
+        ↓ {t.sortLabels.newest}
+      </button>
+    </div>
   </div>
 
   <!-- Calm Profession Filter Strip -->
@@ -178,6 +191,7 @@ const t = UI[lang];
       const validProfs = new Set(profButtons.map((b) => b.getAttribute('data-profession-btn')));
       const tabButtons = Array.from(document.querySelectorAll('[data-feed-tab]'));
       const savedDynamicTab = document.getElementById('feed-tab-saved-dynamic');
+      const unreadBtn = document.getElementById('feed-unread-toggle');
       const sortBtn = document.getElementById('feed-sort-toggle');
       const searchInput = document.getElementById('global-search-input');
       const emptyState = document.getElementById('profession-empty-state');
@@ -186,6 +200,7 @@ const t = UI[lang];
       let activeTab = 'foryou';
       let activeProf = 'all';
       let activeSort = 'newest';
+      let unreadOnly = false;
       let query = '';
       let hasExplicitUrlProf = false;
       let userManuallyChangedProf = false;
@@ -204,10 +219,15 @@ const t = UI[lang];
         const saves = readStoredSet('atmacalog-saves-v2', []);
         const follows = readStoredSet('atmacalog-follows-v2', []);
         const mutes = readStoredSet('atmacalog-mutes-v3', []);
+        const reads = readStoredSet('atmacalog-read-v1', []);
         const q = query.trim().toLowerCase();
 
         if (savedDynamicTab) {
           savedDynamicTab.hidden = activeTab !== 'saved';
+        }
+        if (unreadBtn) {
+          unreadBtn.dataset.active = unreadOnly ? 'true' : 'false';
+          unreadBtn.setAttribute('aria-pressed', unreadOnly ? 'true' : 'false');
         }
 
         tabButtons.forEach((b) => {
@@ -240,9 +260,10 @@ const t = UI[lang];
             activeTab === 'foryou' ||
             (activeTab === 'saved' && saves.has(tKey)) ||
             (activeTab === 'following' && follows.has(edId));
+          const readOk = !unreadOnly || !reads.has(tKey);
           const qOk = !q || (card.textContent || '').toLowerCase().includes(q);
 
-          const show = notMuted && profOk && tabOk && qOk;
+          const show = notMuted && profOk && tabOk && readOk && qOk;
           card.hidden = !show;
           if (show) visible += 1;
         });
@@ -271,6 +292,13 @@ const t = UI[lang];
           applyAll(true);
         });
       });
+
+      if (unreadBtn) {
+        unreadBtn.addEventListener('click', function () {
+          unreadOnly = !unreadOnly;
+          applyAll(false);
+        });
+      }
 
       if (sortBtn) {
         sortBtn.addEventListener('click', function () {
@@ -303,6 +331,7 @@ const t = UI[lang];
           userManuallyChangedProf = true;
           activeTab = 'foryou';
           activeProf = 'all';
+          unreadOnly = false;
           query = '';
           if (searchInput) searchInput.value = '';
           applyAll(true);

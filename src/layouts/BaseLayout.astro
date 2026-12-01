@@ -174,6 +174,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           saves: 'atmacalog-saves-v2',
           follows: 'atmacalog-follows-v2',
           mutes: 'atmacalog-mutes-v3',
+          reads: 'atmacalog-read-v1',
           notifsRead: 'atmacalog-notifs-read-v2',
           theme: 'atmacalog-theme',
           sidebar: 'atmacalog-sidebar',
@@ -181,6 +182,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
         };
 
         const DEFAULT_FOLLOWS = [];
+        const MAX_READ_HISTORY = 500;
 
         function readJson(key, fallback) {
           try {
@@ -210,10 +212,38 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           return new Set(readJson(KEYS.mutes, []));
         }
 
+        function getReads() {
+          const stored = readJson(KEYS.reads, []);
+          return new Set(Array.isArray(stored) ? stored : []);
+        }
+
+        function markRead(tKey) {
+          if (!tKey) return;
+          const arr = readJson(KEYS.reads, []);
+          const list = Array.isArray(arr) ? arr.filter((x) => x !== tKey) : [];
+          list.push(tKey);
+          if (list.length > MAX_READ_HISTORY) {
+            list.splice(0, list.length - MAX_READ_HISTORY);
+          }
+          writeJson(KEYS.reads, list);
+        }
+
+        function toggleRead(tKey) {
+          if (!tKey) return;
+          const set = getReads();
+          if (set.has(tKey)) set.delete(tKey);
+          else {
+            markRead(tKey);
+            return;
+          }
+          writeJson(KEYS.reads, Array.from(set));
+        }
+
         function syncAllState() {
           const saves = getSaves();
           const follows = getFollows();
           const mutes = getMutes();
+          const reads = getReads();
 
           // Update Save buttons
           document.querySelectorAll('[data-save-btn]').forEach(function (btn) {
@@ -221,6 +251,29 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             const active = saves.has(tKey);
             btn.dataset.active = active ? 'true' : 'false';
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          // Update Feed cards, read toggles, left gündem items, and latest dropdown items
+          document.querySelectorAll('[data-signal-card]').forEach(function (card) {
+            const tKey = card.getAttribute('data-tkey');
+            card.dataset.read = reads.has(tKey) ? 'true' : 'false';
+          });
+
+          document.querySelectorAll('[data-read-toggle]').forEach(function (btn) {
+            const tKey = btn.getAttribute('data-read-toggle');
+            const active = reads.has(tKey);
+            btn.dataset.active = active ? 'true' : 'false';
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            const lbl = active
+              ? (btn.getAttribute('data-label-mark-unread') || 'Okunmadı yap')
+              : (btn.getAttribute('data-label-mark-read') || 'Okundu işaretle');
+            btn.title = lbl;
+            btn.setAttribute('aria-label', lbl);
+          });
+
+          document.querySelectorAll('[data-gundem-tkey], [data-notif-tkey]').forEach(function (el) {
+            const tKey = el.getAttribute('data-gundem-tkey') || el.getAttribute('data-notif-tkey');
+            el.dataset.read = reads.has(tKey) ? 'true' : 'false';
           });
 
           // Update Follow AI Editor buttons (both text pills and hover quick-follow +/✓ badges)
@@ -268,7 +321,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           });
 
           window.dispatchEvent(new CustomEvent('atmacalog:state-sync', {
-            detail: { saves, follows, mutes }
+            detail: { saves, follows, mutes, reads }
           }));
         }
 
@@ -463,6 +516,26 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             return;
           }
 
+          const readToggleBtn = e.target.closest('[data-read-toggle]');
+          if (readToggleBtn) {
+            const tKey = readToggleBtn.getAttribute('data-read-toggle');
+            toggleRead(tKey);
+            syncAllState();
+            return;
+          }
+
+          const readLink = e.target.closest('[data-read-link], [data-gundem-tkey], [data-notif-tkey]');
+          if (readLink) {
+            const tKey =
+              readLink.getAttribute('data-read-link') ||
+              readLink.getAttribute('data-gundem-tkey') ||
+              readLink.getAttribute('data-notif-tkey');
+            if (tKey) {
+              markRead(tKey);
+              syncAllState();
+            }
+          }
+
           const saveBtn = e.target.closest('[data-save-btn]');
           if (saveBtn) {
             const tKey = saveBtn.getAttribute('data-save-btn');
@@ -554,10 +627,53 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           }
         });
 
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', syncAllState);
-        } else {
+        function initReadTrackingAndProgress() {
+          const detailArticle = document.querySelector('[data-read-track]');
+          if (detailArticle) {
+            const tKey = detailArticle.getAttribute('data-read-track');
+            if (tKey) markRead(tKey);
+          }
+
           syncAllState();
+
+          const progressWrap = document.getElementById('article-read-progress');
+          const progressFill = document.getElementById('article-read-progress-fill');
+          const centerPane = document.getElementById('center-scroll-pane');
+          if (progressWrap && progressFill) {
+            function updateReadProgress() {
+              let pct = 0;
+              const useCenter = window.innerWidth >= MOBILE_BREAKPOINT && centerPane && centerPane.scrollHeight > centerPane.clientHeight + 8;
+              if (useCenter) {
+                const max = centerPane.scrollHeight - centerPane.clientHeight;
+                pct = max > 0 ? Math.min(100, Math.max(0, (centerPane.scrollTop / max) * 100)) : 0;
+              } else {
+                const doc = document.documentElement;
+                const max = doc.scrollHeight - window.innerHeight;
+                const y = window.scrollY || doc.scrollTop || 0;
+                pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
+              }
+              const rounded = Math.round(pct);
+              progressFill.style.width = pct.toFixed(1) + '%';
+              progressWrap.setAttribute('aria-valuenow', String(rounded));
+            }
+            if (centerPane) centerPane.addEventListener('scroll', updateReadProgress, { passive: true });
+            window.addEventListener('scroll', updateReadProgress, { passive: true });
+            window.addEventListener('resize', updateReadProgress, { passive: true });
+            updateReadProgress();
+          }
+        }
+
+        window.addEventListener('pageshow', syncAllState);
+        window.addEventListener('storage', function (ev) {
+          if (ev.key === KEYS.reads || ev.key === KEYS.saves || ev.key === KEYS.follows || ev.key === KEYS.mutes) {
+            syncAllState();
+          }
+        });
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initReadTrackingAndProgress);
+        } else {
+          initReadTrackingAndProgress();
         }
       })();
     </script>

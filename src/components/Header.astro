@@ -120,13 +120,28 @@ const a = AUTH_UI[lang];
                 latestSignals.map((item) => (
                   <a
                     href={`/${lang}/${item.slug}/`}
-                    class="block px-4 py-3 transition-colors hover:bg-[#F5F5F5] dark:hover:bg-[#222222]"
+                    data-notif-tkey={item.translationKey}
+                    data-read="false"
+                    class="block px-4 py-3 transition-colors transition-opacity hover:bg-[#F5F5F5] dark:hover:bg-[#222222]"
                   >
                     <p class="line-clamp-2 text-[13px] leading-snug text-[#141414] dark:text-[#EAEAEA]">
                       {item.title}
                     </p>
-                    <p class="mt-1 text-[11px] text-[#737373]">
-                      {formatSignalDate(item.publishedAt, lang)} · {t.professions[item.profession]} · {t.aiEditorBadge}
+                    <p class="mt-1 flex items-center gap-1.5 text-[11px] text-[#737373]">
+                      <svg
+                        data-notif-check
+                        class="h-3 w-3 shrink-0 text-[var(--al-accent)]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span>{formatSignalDate(item.publishedAt, lang)} · {t.professions[item.profession]} · {t.aiEditorBadge}</span>
                     </p>
                   </a>
                 ))

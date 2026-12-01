@@ -66,6 +66,13 @@ export interface UIDictionary {
     empty: string;
     latestPublishedMeta: string;
   };
+  readState: {
+    readBadge: string;
+    markRead: string;
+    markUnread: string;
+    unreadOnly: string;
+    readingProgressAria: string;
+  };
   profileMenu: {
     aria: string;
     guestTitle: string;
@@ -192,6 +199,13 @@ export const UI: Record<Lang, UIDictionary> = {
       aria: 'Latest published briefs',
       empty: 'No new briefs yet.',
       latestPublishedMeta: 'New brief',
+    },
+    readState: {
+      readBadge: 'Read',
+      markRead: 'Mark as read',
+      markUnread: 'Mark as unread',
+      unreadOnly: 'Unread',
+      readingProgressAria: 'Reading progress',
     },
     profileMenu: {
       aria: 'Reader preferences and language',
@@ -327,6 +341,13 @@ export const UI: Record<Lang, UIDictionary> = {
       empty: 'Todavía no hay nuevos análisis.',
       latestPublishedMeta: 'Nuevo análisis',
     },
+    readState: {
+      readBadge: 'Leído',
+      markRead: 'Marcar como leído',
+      markUnread: 'Marcar como no leído',
+      unreadOnly: 'No leídos',
+      readingProgressAria: 'Progreso de lectura',
+    },
     profileMenu: {
       aria: 'Preferencias e idioma del contenido',
       guestTitle: 'Preferencias de lectura',
@@ -460,6 +481,13 @@ export const UI: Record<Lang, UIDictionary> = {
       aria: 'Neueste veröffentlichte Analysen',
       empty: 'Noch keine neuen Analysen.',
       latestPublishedMeta: 'Neue Analyse',
+    },
+    readState: {
+      readBadge: 'Gelesen',
+      markRead: 'Als gelesen markieren',
+      markUnread: 'Als ungelesen markieren',
+      unreadOnly: 'Ungelesen',
+      readingProgressAria: 'Lesefortschritt',
     },
     profileMenu: {
       aria: 'Leseeinstellungen und Sprache',
@@ -595,6 +623,13 @@ export const UI: Record<Lang, UIDictionary> = {
       empty: 'Aucune nouvelle analyse.',
       latestPublishedMeta: 'Nouvelle analyse',
     },
+    readState: {
+      readBadge: 'Lu',
+      markRead: 'Marquer comme lu',
+      markUnread: 'Marquer comme non lu',
+      unreadOnly: 'Non lus',
+      readingProgressAria: 'Progression de lecture',
+    },
     profileMenu: {
       aria: 'Préférences et langue du contenu',
       guestTitle: 'Préférences lecteur',
@@ -729,6 +764,13 @@ export const UI: Record<Lang, UIDictionary> = {
       empty: 'Ainda não há novas análises.',
       latestPublishedMeta: 'Nova análise',
     },
+    readState: {
+      readBadge: 'Lido',
+      markRead: 'Marcar como lido',
+      markUnread: 'Marcar como não lido',
+      unreadOnly: 'Não lidos',
+      readingProgressAria: 'Progresso de leitura',
+    },
     profileMenu: {
       aria: 'Preferências e idioma do conteúdo',
       guestTitle: 'Preferências de leitura',
@@ -862,6 +904,13 @@ export const UI: Record<Lang, UIDictionary> = {
       aria: 'Son yayınlanan analizler',
       empty: 'Henüz yeni analiz yok.',
       latestPublishedMeta: 'Yeni analiz',
+    },
+    readState: {
+      readBadge: 'Okundu',
+      markRead: 'Okundu işaretle',
+      markUnread: 'Okunmadı yap',
+      unreadOnly: 'Okunmamış',
+      readingProgressAria: 'Okuma ilerlemesi',
     },
     profileMenu: {
       aria: 'Tercihler ve dil ayarları',
