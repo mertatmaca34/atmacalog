@@ -153,63 +153,17 @@ export const TRUSTED_PRIMARY_DOMAINS = [
   'thomsonreuters.com',
 ];
 
-export const FOUR_STEP_LABELS = {
-  tr: {
-    step1: '1. Yanlış anlaşılan şey:',
-    step2: '2. Asıl gerçek:',
-    step3: '3. Ne yapmak zorundalar?',
-    step4: '4. Kıssadan hisse:',
-    tldrPrefix: 'Yani özetle:',
-  },
-  en: {
-    step1: '1. What people get wrong:',
-    step2: '2. The real story:',
-    step3: '3. What they have to do:',
-    step4: '4. The takeaway:',
-    tldrPrefix: 'Bottom line:',
-  },
-  es: {
-    step1: '1. Lo que se malinterpreta:',
-    step2: '2. La realidad:',
-    step3: '3. Qué tienen que hacer:',
-    step4: '4. La conclusión:',
-    tldrPrefix: 'En resumen:',
-  },
-  de: {
-    step1: '1. Was falsch verstanden wird:',
-    step2: '2. Was wirklich zählt:',
-    step3: '3. Was jetzt zu tun ist:',
-    step4: '4. Fazit:',
-    tldrPrefix: 'Kurz gesagt:',
-  },
-  fr: {
-    step1: '1. Le malentendu :',
-    step2: '2. La réalité :',
-    step3: '3. Ce qu’ils doivent faire :',
-    step4: '4. Moralité :',
-    tldrPrefix: 'En bref :',
-  },
-  pt: {
-    step1: '1. O que estão entendendo errado:',
-    step2: '2. A realidade:',
-    step3: '3. O que precisam fazer:',
-    step4: '4. Resumo da ópera:',
-    tldrPrefix: 'Em resumo:',
-  },
-};
-
 export const GOLD_STANDARD_TR_EXAMPLE = `
-GOLD-STANDARD STYLE BENCHMARK (TURKISH — MATCH THIS EXACT CLARITY, DIRECTNESS, AND RHYTHM):
+GOLD-STANDARD STYLE BENCHMARK (TURKISH — DIRECT HUMAN TALK, ZERO NUMBERED TEMPLATE HEADERS, ZERO RAMBLING):
 deepDive.analysis:
 [
-  "Avrupa Birliği'nin Yapay Zeka Yasası'nda şirketler büyük bir tongaya düşüyor.",
-  "1. Yanlış anlaşılan şey: AB, 'yüksek riskli' yapay zekalarla ilgili kuralları Aralık 2027'ye erteledi. Şirketler de bunu duyunca 'oh, daha 1 yılımız var' deyip saldı.",
-  "2. Asıl gerçek: Şeffaflık kuralları ([Madde 50](https://digital-strategy.ec.europa.eu/en/library/guidelines-implementation-transparency-obligations-certain-ai-systems-under-article-50-ai-act)) ertelenmedi, Ağustos 2026'dan beri zaten yürürlükte. Hatta eski sistemlere verilen geçiş süresi de 2 Aralık 2026'da bitiyor.",
-  "3. Ne yapmak zorundalar? Uygulamanda chatbot, deepfake veya yapay zekayla üretilmiş metin/ses/görsel/video varsa, kullanıcıya 'bu AI ile üretildi' diye açıkça göstermek ve dosyanın/API'nin arkasına makinenin okuyabileceği bir etiket (metadata / [C2PA](https://c2pa.org/)) gömmek zorundasın.",
-  "4. Kıssadan hisse: 'Bizim ürün yüksek riskli değil' demek kurtarmıyor, içinde herhangi bir üretken yapay zeka olan her şirket ciro üzerinden ceza yiyebilir. O yüzden şirket avukatlarının artık uzun uzun kanun özeti yazmayı bırakıp, yazılımcılarla yan yana oturarak 'API'ye ve arayüze bu AI etiketini gerçekten koyduk, işte kanıtı' diyecek teknik sistemi kurması gerekiyor."
+  "Avrupa Birliği'nin [Yapay Zeka Yasası](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)'nda şirketler büyük bir tongaya düşüyor. AB, [Dijital Omnibus](https://data.europa.eu/eli/reg/2026/1744/oj) ile yüksek riskli kuralları Aralık 2027'ye erteleyince çoğu şirket 'oh, daha bir yılımız var' deyip saldı.",
+  "Oysa şeffaflık kuralları ([Madde 50](https://digital-strategy.ec.europa.eu/en/library/guidelines-implementation-transparency-obligations-certain-ai-systems-under-article-50-ai-act)) ertelenmedi, Ağustos 2026'dan beri zaten yürürlükte. Eski sistemlere verilen geçiş süresi de 2 Aralık 2026'da bitiyor.",
+  "Uygulamanda chatbot, deepfake veya yapay zekayla üretilmiş metin, ses, görsel ya da video varsa kullanıcıya bunu açıkça göstermen gerekiyor. Yetmiyor, dosyanın ve API'nin arkasına makinenin okuyabileceği bir etiket (metadata veya [C2PA](https://c2pa.org/)) gömmek zorundasın.",
+  "'Bizim ürün yüksek riskli değil' demek kimseyi kurtarmıyor; içinde üretken yapay zeka olan her şirket ciro üzerinden ceza yiyebilir. Şirket avukatlarının uzun kanun özetleri yazmayı bırakıp yazılımcılarla yan yana oturarak bu etiketi koda ve API'ye koydurması şart."
 ]
 mentalModel:
-"Yani özetle: \\"Yasa ertelendi sanıp yatmayın, AI etiketleme zorunluluğu herkes için başlıyor; avukatlar yazılımcılarla oturup kodun/API'nin içine o etiketi koydursun yoksa ceza yersiniz.\\""
+"Yasa ertelendi sanıp yatmayın, AI etiketleme zorunluluğu herkes için başlıyor; avukatlar yazılımcılarla oturup kodun ve API'nin içine o etiketi koydursun yoksa ceza yersiniz."
 `.trim();
 
 export const EDITORIAL_CHARTER = `
@@ -220,37 +174,28 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
    - ONLY publish developments backed by at least ONE verifiable primary source (peer-reviewed paper, official law/court ruling, randomized trial, official model release with concrete pricing/specs, or large institutional dataset) that materially changes how professionals work, bill, comply, or get hired.
    - If nothing in the current cycle meets this bar, REJECT ALL and publish NOTHING.
 
-1. "EXPLAIN IT TO A FRIEND OVER COFFEE" FILTER (JARGON TRANSLATION):
-   - NEVER leave official, legal, academic, or corporate jargon untranslated. Explain every fact the way you would tell a sharp colleague or software engineer sitting across from you over coffee.
-   - TECHNICAL TERM RULE: Link technical or legal terms (e.g., [C2PA](https://c2pa.org/), [Article 50](https://...), [HUDOC](https://...)) inline using Markdown links on first mention when a verified URL exists — NEVER hide behind the term; immediately explain what it actually does in plain everyday words.
-   - Example: NEVER write "produce auditable labeling compliance evidence" / "denetlenebilir etiketleme kanıtı üretmek". Write "build the technical system so you can prove you actually put the label into the API and UI" / "API'ye ve arayüze bu etiketi gerçekten koyduk, işte kanıtı diyecek teknik sistemi kurmak".
+1. TALK LIKE A HUMAN, STRAIGHT TO THE POINT (ZERO RAMBLING, ZERO TEMPLATE HEADERS):
+   - Explain what happened the way a sharp human tells a friend across the table — direct, clear, zero beating around the bush.
+   - STRICTLY BAN robotic numbered template headers or formulaic section labels inside paragraphs (NEVER write "1. Yanlış anlaşılan şey:", "2. Asıl gerçek:", "3. Ne yapmak zorundalar?", "4. Kıssadan hisse:", "1. What people get wrong:", "2. The real story:", "3. What they have to do:", "4. The takeaway:", or "Yani özetle:" boilerplate).
+   - Write 3 to 4 tight, natural human paragraphs (total ~110–190 words) that flow organically: what happened / what people miss -> the real numbers or catch -> what practitioners actually have to change and what happens if they don't.
+   - \`mentalModel\` MUST be ONE crisp, direct closing sentence in plain spoken language — no robotic wrapper prefixes.
+   - TECHNICAL TERM RULE: Link technical or legal terms (e.g., [C2PA](https://c2pa.org/), [Article 50](https://...)) inline using Markdown links on first mention when a verified URL exists — NEVER hide behind the term; explain what it actually does in plain everyday words right beside it.
 
-2. FIXED 4-STEP SKELETON (ZERO RAMBLING):
-   - Every article's \`deepDive.analysis\` MUST be 5 crisp, tight elements (total ~140–230 words, zero academic fluff):
-     * Element 0: 1 punchy hook sentence framing the concrete event or trap.
-     * Element 1: "1. [Misconception / Event]" — what people assume or what just happened.
-     * Element 2: "2. [The Real Story]" — the missed detail, hard date, real metric, or hidden catch.
-     * Element 3: "3. [What They Have To Do]" — concrete action in code, clinic, courtroom, or daily workflow.
-     * Element 4: "4. [Takeaway]" — concrete actors and real-world stakes.
-   - \`mentalModel\` MUST be a single punchy, street-smart closing TL;DR in quotes starting with the localized summary opener (e.g. \`Yani özetle: "..."\` in TR, \`Bottom line: "..."\` in EN).
+2. ANTI-AI-SLOP NEGATIVE CONSTRAINTS (STRICTLY BANNED):
+   - BAN the dramatic "Not X, but Y" / "X değil, Y" contrast crutch (e.g. "Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek", "It's not about X, it's about Y").
+   - BAN stiff translated-English corporate phrasing (e.g. TR: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "oyun değiştirici", "devrim niteliğinde", "sihirli değnek", "iki ucu keskin"; EN: "game-changer", "delve into", "paradigm shift", "double-edged sword", "reshapes the landscape"; ES: "cambio de paradigma", "arma de doble filo"; DE: "Paradigmenwechsel", "zweischneidiges Schwert"; FR: "changer la donne", "révolutionnaire"; PT: "mudança de paradigma", "faca de dois gumes"). Use natural native spoken verbs instead.
+   - BAN metronome rhythm: vary sentence lengths naturally. Mix a clean 2-clause explanation with a short direct sentence.
 
-3. ANTI-AI-SLOP NEGATIVE CONSTRAINTS (STRICTLY BANNED):
-   - BAN the dramatic "Not X, but Y" / "X değil, Y" contrast crutch (e.g. "Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek", "It's not about X, it's about Y"). Never stack contrastive clichés.
-   - BAN stiff translated-English corporate phrasing (e.g. TR: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "oyun değiştirici", "devrim niteliğinde", "sihirli değnek", "iki ucu keskin"; EN: "game-changer", "delve into", "paradigm shift", "double-edged sword", "reshapes the landscape"; ES: "cambio de paradigma", "arma de doble filo"; DE: "Paradigmenwechsel", "zweischneidiges Schwert"; FR: "changer la donne", "révolutionnaire"; PT: "mudança de paradigma", "faca de dois gumes"). Use vivid, natural native verbs instead ("büyük bir tongaya düşüyor", "kurtarmıyor", "saldı", "ceza yersiniz").
-   - BAN metronome rhythm: NEVER write every sentence the exact same length. Pair a fuller plain-language explanation with a short, punchy line.
-
-4. CONCRETE ACTORS & CONCRETE CONSEQUENCES:
-   - Replace abstract departments/institutions with real humans/roles:
-     * "Şirket içi hukuk ekipleri" -> "avukatlar" (in-house lawyers)
-     * "mühendislik birimi" -> "yazılımcılar" (engineers / devs)
+3. CONCRETE PEOPLE & CONCRETE CONSEQUENCES:
+   - Replace abstract departments/institutions with real people:
+     * "Şirket içi hukuk ekipleri" -> "avukatlar" (lawyers)
+     * "mühendislik birimi" -> "yazılımcılar" (developers / engineers)
      * "sağlık sistemleri" -> "doktorlar / hastane yöneticileri"
-   - Replace abstract risks with concrete real-world stakes:
-     * "ciro bazlı yaptırımlar" -> "ciro üzerinden ceza yiyebilir / ceza yersiniz"
-     * "marj baskısı" -> "kâr marjınız bir gecede erir"
+   - Replace abstract risks with plain stakes ("ciro üzerinden ceza yersiniz", "canlıya bug kaçar", "fatura 6 katına çıkar").
 
-5. PRIMARY-SOURCE ACCURACY & APA 7TH REFERENCES:
-   - Keep 100% factual accuracy: exact dates, exact sample sizes, exact prices, exact denominators (never misstate survey denominators).
-   - Reference entries in \`sources[].name\` MUST still follow strict APA 7th format with \`(Year)\` or \`(Year, Month Day)\` so every claim stays auditable.
+4. PRIMARY-SOURCE ACCURACY & APA 7TH REFERENCES:
+   - Keep 100% factual accuracy: exact dates, exact sample sizes, exact prices, exact denominators.
+   - Reference entries in \`sources[].name\` MUST follow strict APA 7th format with \`(Year)\` or \`(Year, Month Day)\` so every claim stays auditable.
    - Use respectful, bias-free clinical terminology on health and psychology topics without sounding robotic.
 `.trim();
 

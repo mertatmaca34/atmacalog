@@ -12,7 +12,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   EDITORIAL_CHARTER,
-  FOUR_STEP_LABELS,
   GOLD_STANDARD_TR_EXAMPLE,
   LANG_NAMES,
   LANGS,
@@ -44,22 +43,22 @@ function lockLocalizedMetadata(localized, canonicalEn, lang) {
 }
 
 async function adaptSingleLanguage(llm, canonicalEn, lang) {
-  const stepLabels = FOUR_STEP_LABELS[lang];
   const trExtraGuide =
     lang === 'tr'
       ? `
-TURKISH NATIVE COFFEE-TABLE RULES (CRITICAL — ZERO TRANSLATIONESE):
-- Write like a sharp Turkish developer/lawyer explaining this to a friend over coffee.
+TURKISH DIRECT HUMAN RULES (CRITICAL — ZERO TEMPLATE HEADERS, ZERO TRANSLATIONESE):
+- Tell it straight like a real person talking to a friend over coffee — short, clear, zero beating around the bush.
+- NEVER use numbered template labels ("1. Yanlış anlaşılan şey:", "2. Asıl gerçek:", "3. Ne yapmak zorundalar?", "4. Kıssadan hisse:"). Just write 3-4 natural paragraphs that flow straight.
 - NEVER use translated-English Turkish phrases: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "şirket içi hukuk ekipleri", "mühendislik birimi", "ciro bazlı yaptırımlar".
 - NEVER use dramatic "X değil, Y" contrasts ("Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek").
-- Use natural spoken Turkish verbs and concrete human roles ("avukatlar", "yazılımcılar", "doktorlar", "ciro üzerinden ceza yiyebilir", "deyip saldı", "kurtarmıyor").
 - Match this exact benchmark tone and compactness:
 ${GOLD_STANDARD_TR_EXAMPLE}
 `.trim()
       : `
-NATIVE COFFEE-TABLE REGISTER FOR ${LANG_NAMES[lang]}:
-- Rewrite natively as a sharp colleague explaining this over coffee in ${LANG_NAMES[lang]} — NEVER translate word-for-word from English.
-- Ban dramatic "Not X, but Y" contrast crutches and bureaucratic department phrasing; name real human roles and concrete real-world stakes.
+NATIVE DIRECT HUMAN REGISTER FOR ${LANG_NAMES[lang]}:
+- Rewrite natively as a sharp person telling a friend straight over coffee in ${LANG_NAMES[lang]} — NEVER translate word-for-word from English and NEVER beat around the bush.
+- NEVER use numbered template labels ("1. ...", "2. ...", "3. ...", "4. ..."). Write 3-4 tight, natural paragraphs.
+- Ban dramatic "Not X, but Y" contrast crutches and bureaucratic department phrasing; name real people and concrete real-world stakes.
 - Vary sentence length naturally (no metronome staccato).
 `.trim();
 
@@ -68,14 +67,9 @@ Culturally adapt the vetted canonical English AtmacaLog signal below into ${LANG
 
 ${trExtraGuide}
 
-FIXED 4-STEP STRUCTURE FOR "${lang}":
-- deepDive.analysis MUST have 5 crisp paragraphs:
-  0: 1-sentence hook
-  1: "${stepLabels.step1} ..."
-  2: "${stepLabels.step2} ..."
-  3: "${stepLabels.step3} ..."
-  4: "${stepLabels.step4} ..."
-- mentalModel MUST be ONE punchy quoted TL;DR starting with "${stepLabels.tldrPrefix} \\"...\\"" (max 340 chars).
+STRUCTURE FOR "${lang}":
+- deepDive.analysis: 3 to 4 tight, natural human paragraphs (~110-190 words total), with ZERO numbered template labels.
+- mentalModel: ONE crisp, direct closing sentence in plain spoken ${LANG_NAMES[lang]} (max 280 chars).
 - Keep ALL facts, numbers, dates, percentages, inline [Term](https://...) links, and exact sources[].url 100% intact.
 - Keep sources[].name in strict APA 7th reference format WITH "(Year)" and translate only sources[].type into ${LANG_NAMES[lang]}.
 - Create a natural, lowercase ASCII kebab-case "${lang}" slug (only a-z, 0-9, hyphens) and lowercase concise gundemTitle (<= 75 chars).

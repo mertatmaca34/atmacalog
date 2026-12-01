@@ -145,7 +145,7 @@ const sloppyDraft = {
   },
   deepDive: {
     analysis: [
-      'Bu paragraf yeterince uzun bir giriş cümlesi içeriyor.',
+      '1. Yanlış anlaşılan şey: Bu paragraf şablon başlık kullanıyor.',
       'İkinci paragraf yeterince uzun ve somut bilgi içeriyor.',
     ],
     actionItems: [
@@ -154,12 +154,13 @@ const sloppyDraft = {
     ],
     watchOut: 'Yüksek riskli değiliz demek kimseyi kurtarmıyor.',
   },
-  mentalModel: 'Yani özetle: "Etiketi koda koyun yoksa ceza yersiniz."',
+  mentalModel: 'Etiketi koda koyun yoksa ceza yersiniz.',
   sources: [{ name: 'European Commission. (2026). Article 50 guidelines.', type: 'Resmi Kılavuz', url: 'https://eur-lex.europa.eu/' }],
 };
 const slopRes = validateSignalObject(sloppyDraft, 'tr/test-slop.json');
 assert.ok(slopRes.errors.some((e) => e.includes('kritik bir yanılgı oluştu')), 'Should block translation-ese');
 assert.ok(slopRes.errors.some((e) => e.includes('X değil, Y')), 'Should block X değil, Y AI contrast formula');
+assert.ok(slopRes.errors.some((e) => e.includes('numbered template header')), 'Should block robotic 1-4 template labels');
 
 // 9. Full 6-language content validation parity
 const validation = validateAllContent();

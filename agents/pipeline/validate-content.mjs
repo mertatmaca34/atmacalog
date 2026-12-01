@@ -261,6 +261,14 @@ export function validateSignalObject(signal, fileLabel) {
     }
   }
 
+  for (const [idx, para] of (signal.deepDive?.analysis || []).entries()) {
+    if (/^\s*[1-4]\.\s+[^:?.]{2,48}[:?]\s+/.test(para || '')) {
+      errors.push(
+        `${fileLabel} (deepDive.analysis[${idx}]): contains robotic numbered template header ("${para.slice(0, 42)}..."). Write direct, natural human prose instead.`
+      );
+    }
+  }
+
   if (signal.profession === 'psychology' || signal.profession === 'medicine') {
     for (const term of APA_BIAS_BLOCKLIST) {
       if (fullTextLower.includes(term)) {
