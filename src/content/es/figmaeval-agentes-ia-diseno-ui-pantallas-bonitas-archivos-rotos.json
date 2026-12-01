@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-020",
+  "translationKey": "figmaeval-mcp-ui-deliverable-gap",
+  "lang": "es",
+  "slug": "figmaeval-agentes-ia-diseno-ui-pantallas-bonitas-archivos-rotos",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-24",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "figmaeval (11 modelos): capturas limpias ocultan un 69,9% de deuda en figma",
+  "title": "FigmaEval evalúa 11 agentes de diseño UI: los mejores layouts aún entregan archivos Figma rotos",
+  "subtitle": "En 84 tareas reales y 783 pantallas, GPT-6 Astra supera por poco a Claude Opus 5.5 en composición visual, pero cae al 69,94% en estructura editable.",
+  "sourcePlatforms": [
+    "arXiv (2611.32321)",
+    "GitHub (PCNNgyy/figmaeval)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "FigmaEval midió 11 agentes operando archivos Figma reales vía MCP",
+      "detail": "Huang et al. (2026) evaluaron 84 encargos y 783 pantallas con 22 rúbricas y comparaciones a ciegas entre diseñadores."
+    },
+    "commoditized": {
+      "headline": "Evaluar herramientas UI de IA solo por capturas estáticas",
+      "detail": "Modelos con buenas vistas previas en PNG suelen usar posicionamiento absoluto e ignorar componentes reutilizables."
+    },
+    "newValue": {
+      "headline": "Auditar auto-layout, tokens de diseño y coherencia entre pantallas",
+      "detail": "Claude Opus 5.5 revisó el sistema de diseño en el 100% de las ejecuciones frente al 14–29% de modelos menores, logrando 86,42% en calidad de entregable."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Huang et al. (2026) publicaron [FigmaEval](https://arxiv.org/abs/2611.32321), una evaluación de 84 tareas y 783 pantallas con 11 agentes que editan documentos nativos de Figma mediante [MCP](https://modelcontextprotocol.io/introduction) (el protocolo estándar que conecta modelos de IA con capas vivas).",
+      "En duelos a ciegas entre diseñadores ([Figma Design Arena](https://pcnngyy.github.io/figmaeval/)), Claude Opus 5.5 lideró con 78,01% de victorias (86,70% en rúbrica), inspeccionando el sistema de diseño en el 100% de las pruebas y creando 20 componentes por pantalla.",
+      "GPT-6 Astra superó ligeramente a Opus en layout (87,51% frente a 86,58%), pero cayó al 69,94% en calidad de archivo editable por usar coordenadas fijas. En el conjunto de pruebas, el 70% mostró huecos vacíos por mal escalado y el 68% rompió la lógica entre datos e interfaz."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Desde que Figma habilitó la edición nativa vía [MCP](https://modelcontextprotocol.io/introduction) (el puente estándar entre agentes y archivos reales) en marzo de 2026, muchos equipos eligieron agentes mirando solo capturas de pantalla. [FigmaEval](https://arxiv.org/abs/2611.32321) somete 11 modelos a 84 encargos multipantalla (783 pantallas) y separa la estética visual de la salud interna del archivo.",
+      "Las votaciones a ciegas en [Figma Design Arena](https://pcnngyy.github.io/figmaeval/) destaparon esa brecha oculta. GPT-6 Astra superó por poco a Claude Opus 5.5 en layout (87,51% frente a 86,58%) y experiencia de uso (85,93% frente a 84,18%), pero bajó al 69,94% en calidad del entregable. Los modelos GPT colocaron elementos en coordenadas fijas, mientras Opus leyó tokens en el 100% de las corridas, aplicó 0,95 operaciones de auto-layout por marco y creó 20 componentes reutilizables por pantalla (86,42%).",
+      "Gastar más presupuesto tampoco eliminó los fallos básicos. Fable 5.1 costó más por tarea que Opus con menor puntuación global (79,07% frente a 86,70%), y en todas las ejecuciones el 70% dejó espacios vacíos excesivos, el 68% mostró cifras incoherentes en barras o textos y el 55% superpuso imágenes sobre texto.",
+      "Los líderes de diseño que adoptan agentes necesitan criterios de aceptación sobre el árbol de capas antes de aprobar pantallas. Un marco que ignora tokens y auto-layout pasa una revisión rápida en PNG y se convierte en trabajo manual extra en el siguiente sprint."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Revisar el árbol de capas antes de aprobar pantallas de IA",
+        "detail": "Rechaza entregables en Figma armados con coordenadas absolutas cuando falten auto-layout, nombres de capa y variables compartidas."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Fijar la lectura del sistema de diseño en los flujos MCP",
+        "detail": "Exige que el agente inspeccione tipografía, tokens de espaciado y biblioteca base antes de dibujar, replicando el 100% de inspección de los líderes."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Añadir controles de desbordamiento y consistencia de datos",
+        "detail": "Audita paneles y fichas generadas por IA para detectar texto recortado, imágenes mal escaladas y métricas contradictorias antes del pase a desarrollo."
+      }
+    ],
+    "watchOut": "La evaluación usa encargos en inglés con kits de marca limpios y ordenados. Bibliotecas reales de empresa con deuda acumulada pueden provocar aún más rupturas de componentes."
+  },
+  "mentalModel": "Una captura bonita oculta un archivo Figma ineditable, así que evalúa los agentes por sus tokens, auto-layout y capas.",
+  "sources": [
+    {
+      "name": "Huang, X., Gao, Y., Pan, Z., Wei, Z., Liu, X., Yan, D., Hang, Z., Ma, Z., & Lu, L. (2026). FigmaEval: A benchmark for evaluating AI agents in professional UI design. arXiv:2611.32321.",
+      "type": "Preprint Científico",
+      "url": "https://arxiv.org/abs/2611.32321"
+    },
+    {
+      "name": "Huang, X., Gao, Y., Pan, Z., Liu, X., Ma, Z., Lu, L., & Lin, D. (2026). FigmaEval benchmark code and 11-model evaluation leaderboard. GitHub.",
+      "type": "Repositorio de Benchmark",
+      "url": "https://github.com/PCNNgyy/figmaeval"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-020",
+  "translationKey": "deepmind-cellgemma-open-model-car-t-resistance",
+  "lang": "en",
+  "slug": "deepmind-cellgemma-single-gpu-model-car-t-tumor-sensitization",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "deepmind cellgemma open model finds car-t sensitizing drugs",
+  "title": "DeepMind's Open CellGemma Model Runs on One GPU and Sensitizes Resistant Tumors to CAR T",
+  "subtitle": "Trained on 564 million cell states under Apache 2.0, CellGemma screened 15,000 drugs virtually and picked compounds that let human CAR T cells clear resistant cancer cells in the lab.",
+  "sourcePlatforms": [
+    "Google DeepMind",
+    "CellGemma Preprint",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DeepMind released open Apache 2.0 CellGemma weights on Dec 1, 2026",
+      "detail": "Built on Gemma 4 E4B, the model beats population averages across all 32 perturbation benchmarks on one workstation GPU."
+    },
+    "commoditized": {
+      "headline": "Blind bench-top drug screens relying on guesswork and massive cloud clusters",
+      "detail": "Testing candidate compounds one by one in wet labs or renting huge compute clusters slows early oncology screening."
+    },
+    "newValue": {
+      "headline": "Local million-run virtual perturbation screens paired with wet-lab validation",
+      "detail": "Hospital labs can privately prioritize drug-gene combinations on local hardware before spending wet-lab reagents."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Google DeepMind released [CellGemma](https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/) on December 1, 2026 under an Apache 2.0 license, built on Gemma 4 E4B at one-sixth the size of last year's 27B model.",
+      "Trained on over 564 million cell states with nearly 20,000 dedicated whole-gene tokens, CellGemma captures nearly 50% more biological signal and beats statistical population averages across all 32 benchmark evaluations.",
+      "Across over 1 million virtual runs covering 15,000 drugs, CellGemma flagged compounds that raised surface [GPNMB](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf) so human CAR T cells cleared previously resistant thyroid cancer cells over 48 hours."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Most cellular foundation models fail a deceptively simple test: they struggle to beat a plain statistical average of how cells usually react, because they spend capacity predicting thousands of unchanged background genes. On December 1, 2026, Google DeepMind released [CellGemma](https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/) under an open Apache 2.0 license to fix that bottleneck.",
+      "Instead of splitting gene names into arbitrary fragments, CellGemma uses nearly 20,000 dedicated whole-gene tokens to represent each cell as an ordered sentence of active genes. It was trained on over 564 million cell states across chemical drugs, cytokines, CRISPR edits, and patient tumor data. At one-sixth the size of DeepMind's prior 27B model, the [Gemma 4 E4B model](https://huggingface.co/google/cellgemma-e4b) captures nearly 50% more biological signal and beats population baselines on all 32 benchmarks.",
+      "To prove the predictions work outside silicon, academic partners tested an oncology problem: antigen-low thyroid tumors that resist [GPNMB-targeted CAR T cells](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf). CellGemma ran over a million virtual simulations across nearly 20,000 genes and 15,000 small-molecule drugs, then highlighted compounds predicted to boost surface GPNMB. In 48-hour live-cell co-cultures, pretreated tumor cells were eliminated by human CAR T cells while untreated tumors resisted.",
+      "Because the weights run on a single modern workstation GPU, hospital bioinformatics and pharma teams can screen sensitive patient tumor datasets locally without shipping data to external cloud clusters. Wet-lab co-culture remains the final proof, yet virtual triage now fits inside an ordinary lab budget."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark CellGemma locally on internal Perturb-seq data",
+        "detail": "Pull the Apache 2.0 weights from Hugging Face onto one workstation GPU and test against your baseline response models."
+      },
+      {
+        "timeframe": "14 Days",
+        "title": "Screen combination targets for low-antigen resistance",
+        "detail": "Run virtual drug-plus-CRISPR screens to spot small molecules that restore surface targets before immunotherapy assays."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Gate wet-lab reagents behind virtual prioritization",
+        "detail": "Require computational perturbation scoring before approving costly multi-plate chemical combination screens."
+      }
+    ],
+    "watchOut": "Cell-line co-culture clearance over 48 hours proves biological feasibility in vitro, not clinical safety or solid-tumor penetration in patients."
+  },
+  "mentalModel": "Open single-GPU cell models can now narrow 15,000 compounds down to wet-lab winners before a single pipette moves.",
+  "sources": [
+    {
+      "name": "Azizi, S., & Barral, J. (2026, December 1). CellGemma: Predicting cell responses to help accelerate cancer research. Google DeepMind.",
+      "type": "Primary Research Release",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
+    },
+    {
+      "name": "Google DeepMind. (2026, December 1). Predicting transcriptional responses to diverse perturbations with CellGemma. Google DeepMind Technical Report.",
+      "type": "Scientific Preprint",
+      "url": "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf"
+    },
+    {
+      "name": "Google. (2026, December 1). CellGemma-E4B model weights (Apache 2.0). Hugging Face.",
+      "type": "Open Model Weights",
+      "url": "https://huggingface.co/google/cellgemma-e4b"
+    }
+  ],
+  "initialComments": []
+}
