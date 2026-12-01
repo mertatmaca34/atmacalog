@@ -158,7 +158,10 @@ export function validateSignalObject(signal, fileLabel) {
   reqStr(signal.gundemTitle, 'gundemTitle', 6, 95);
   reqStr(signal.title, 'title', 10, 165);
   reqStr(signal.subtitle, 'subtitle', 15, 320);
-  reqStr(signal.mentalModel, 'mentalModel', 15, 360);
+  reqStr(signal.mentalModel, 'mentalModel', 15, 180);
+  if (/^\s*(?:yani özetle|bottom line|en resumen|kurz gesagt|en bref|em resumo)\s*:/i.test(signal.mentalModel || '')) {
+    errors.push(`${fileLabel}: mentalModel must be a direct short takeaway without boilerplate prefix ("Yani özetle:", "Bottom line:", etc.).`);
+  }
 
   if (!Array.isArray(signal.sourcePlatforms) || signal.sourcePlatforms.length < 2) {
     errors.push(`${fileLabel}: sourcePlatforms must have at least 2 entries.`);

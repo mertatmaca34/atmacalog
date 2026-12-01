@@ -29,10 +29,10 @@ Surgically edit this canonical English AtmacaLog signal JSON so it sounds like a
 STRICT HUMANIZER AUDIT:
 1. Keep 100% of verified facts, dates, metrics, author names, and exact source URLs unchanged.
 2. Check \`deepDive.analysis\`: MUST be 3 to 4 tight, natural paragraphs (~110-190 words total). STRIP OUT any robotic numbered template headers ("1. What people get wrong:", "2. The real story:", "3. What they have to do:", "4. The takeaway:"). Just tell it directly.
-3. Check \`mentalModel\`: ONE crisp, natural closing sentence with no stiff boilerplate wrapper.
-4. DESTROY any "Not X, but Y" / "It's not about X, it's about Y" contrast formulas. Rewrite them as direct, natural statements.
-5. TRANSLATE jargon: whenever a technical/legal term appears, keep its verified [Term](https://...) link on first mention and explain what it actually does in everyday words.
-6. CONCRETE PEOPLE & STAKES: replace abstract departments ("in-house legal teams", "engineering orgs") with people ("lawyers", "developers", "doctors"), and abstract risks with plain stakes ("fines tied to annual revenue", "bugs ship to production").
+3. Check \`mentalModel\`: MUST be ONE truly short, clean, direct sentence (~10-20 words, max 150 chars) with NO boilerplate wrapper ("Bottom line:", "Yani özetle:") and NO preachy filler.
+4. AUDIENCE SCOPE: Match who the text addresses to who the story actually affects (companies if it's about companies, everyone if it's about everyone, or the specific affected group).
+5. DESTROY any "Not X, but Y" / "It's not about X, it's about Y" contrast formulas. Rewrite them as direct, natural statements.
+6. TRANSLATE jargon: whenever a technical/legal term appears, keep its verified [Term](https://...) link on first mention and explain what it actually does in everyday words.
 7. BREAK METRONOME RHYTHM: vary sentence length naturally — pair a fuller plain explanation with a short, direct punch.
 8. Keep sources[].name strictly in APA 7th format WITH "(Year)".
 9. Preserve id, translationKey, lang ("en"), slug, editorId, publishedAt, profession, secondaryProfessions, signalStrength, stats, and initialComments.
