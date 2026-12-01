@@ -186,9 +186,6 @@ export function validateSignalObject(signal, fileLabel) {
   if (!Array.isArray(signal.fieldPulse?.summary) || signal.fieldPulse.summary.length < 2 || signal.fieldPulse.summary.length > 4) {
     errors.push(`${fileLabel}: fieldPulse.summary must contain 2–4 strings.`);
   }
-  reqStr(signal.fieldPulse?.keyMetric?.value, 'fieldPulse.keyMetric.value', 1, 60);
-  reqStr(signal.fieldPulse?.keyMetric?.label, 'fieldPulse.keyMetric.label', 4, 220);
-  reqStr(signal.fieldPulse?.whoFeelsItFirst, 'fieldPulse.whoFeelsItFirst', 8, 240);
 
   if (!Array.isArray(signal.deepDive?.analysis) || signal.deepDive.analysis.length < 2) {
     errors.push(`${fileLabel}: deepDive.analysis must contain at least 2 paragraphs.`);

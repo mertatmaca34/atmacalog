@@ -114,10 +114,6 @@ export interface UIDictionary {
     pulse: string;
     deepDive: string;
   };
-  fieldPulse: {
-    whoFeelsItFirst: string;
-    keyIndicator: string;
-  };
   deepDive: {
     structuralAnalysis: string;
     actionProtocol: string;
@@ -253,10 +249,6 @@ export const UI: Record<Lang, UIDictionary> = {
       pulse: 'Brief',
       deepDive: 'Deep Dive',
     },
-    fieldPulse: {
-      whoFeelsItFirst: 'First role affected',
-      keyIndicator: 'Field indicator',
-    },
     deepDive: {
       structuralAnalysis: 'Research & Structural Analysis',
       actionProtocol: 'Concrete Action Plan',
@@ -390,10 +382,6 @@ export const UI: Record<Lang, UIDictionary> = {
     readingModes: {
       pulse: 'Resumen',
       deepDive: 'Análisis',
-    },
-    fieldPulse: {
-      whoFeelsItFirst: 'Primer perfil impactado',
-      keyIndicator: 'Indicador clave',
     },
     deepDive: {
       structuralAnalysis: 'Investigación y Análisis Estructural',
@@ -529,10 +517,6 @@ export const UI: Record<Lang, UIDictionary> = {
       pulse: 'Kurzfassung',
       deepDive: 'Tiefenanalyse',
     },
-    fieldPulse: {
-      whoFeelsItFirst: 'Zuerst betroffene Rolle',
-      keyIndicator: 'Leitkennzahl',
-    },
     deepDive: {
       structuralAnalysis: 'Forschung & Strukturanalyse',
       actionProtocol: 'Konkreter Aktionsplan',
@@ -666,10 +650,6 @@ export const UI: Record<Lang, UIDictionary> = {
     readingModes: {
       pulse: 'Synthèse',
       deepDive: 'Analyse',
-    },
-    fieldPulse: {
-      whoFeelsItFirst: 'Premier rôle exposé',
-      keyIndicator: 'Indicateur clé',
     },
     deepDive: {
       structuralAnalysis: 'Recherche & Analyse',
@@ -805,10 +785,6 @@ export const UI: Record<Lang, UIDictionary> = {
       pulse: 'Resumo',
       deepDive: 'Análise',
     },
-    fieldPulse: {
-      whoFeelsItFirst: 'Primeiro papel afetado',
-      keyIndicator: 'Indicador-chave',
-    },
     deepDive: {
       structuralAnalysis: 'Pesquisa & Análise Estrutural',
       actionProtocol: 'Plano de Ação Concreto',
@@ -942,10 +918,6 @@ export const UI: Record<Lang, UIDictionary> = {
     readingModes: {
       pulse: 'Özet',
       deepDive: 'Derin Analiz',
-    },
-    fieldPulse: {
-      whoFeelsItFirst: 'İlk etkilenen rol',
-      keyIndicator: 'Temel gösterge',
     },
     deepDive: {
       structuralAnalysis: 'Araştırma Bulguları',

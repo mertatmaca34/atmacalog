@@ -90,11 +90,6 @@ const signalSchema = z.object({
   }),
   fieldPulse: z.object({
     summary: z.array(z.string().trim().min(12)).min(2).max(4),
-    keyMetric: z.object({
-      value: z.string().trim().min(1).max(60),
-      label: z.string().trim().min(4).max(220),
-    }),
-    whoFeelsItFirst: z.string().trim().min(8).max(240),
   }),
   deepDive: z.object({
     analysis: z.array(z.string().trim().min(20)).min(2),

@@ -140,8 +140,6 @@ const sloppyDraft = {
   },
   fieldPulse: {
     summary: ['İlk madde yeterince uzun yazıldı.', 'İkinci madde yeterince uzun yazıldı.'],
-    keyMetric: { value: '2 Aralık', label: 'Son gün etiketi' },
-    whoFeelsItFirst: 'Avukatlar ve yazılımcılar',
   },
   deepDive: {
     analysis: [
