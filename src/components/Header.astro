@@ -189,7 +189,7 @@ const a = AUTH_UI[lang];
         <div
           id="profile-dropdown"
           hidden
-          class="absolute right-0 mt-2 w-64 overflow-hidden rounded-lg border border-[#E2E2E2] bg-[#FFFFFF] shadow-2xl dark:border-[#2C2C2C] dark:bg-[#191919]"
+          class="absolute right-0 mt-2 w-64 rounded-lg border border-[#E2E2E2] bg-[#FFFFFF] shadow-2xl dark:border-[#2C2C2C] dark:bg-[#191919]"
         >
           <!-- Guest Header + Quick OAuth / Passwordless Sign-In -->
           <div data-auth-guest class="border-b border-[#ECECEC] px-4 py-3 dark:border-[#262626]">
@@ -244,30 +244,102 @@ const a = AUTH_UI[lang];
             <p class="mb-2 text-[11px] font-medium uppercase tracking-wider text-[#737373]">
               {t.profileMenu.contentLanguage}
             </p>
-            <div class="grid grid-cols-3 gap-1 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] p-0.5 text-center font-mono text-xs dark:border-[#2A2A2A] dark:bg-[#121212]">
-              {
-                SUPPORTED_LANGS.map((code) => {
-                  const active = code === lang;
-                  return (
-                    <a
-                      id={`lang-switch-${code}`}
-                      href={langLinks[code]}
-                      data-lang-link={code}
-                      title={LANG_META[code].nativeName}
-                      aria-label={LANG_META[code].nativeName}
-                      aria-current={active ? 'page' : undefined}
-                      class:list={[
-                        'rounded py-1 uppercase transition-colors',
-                        active
-                          ? 'bg-[#141414] font-semibold text-white dark:bg-[#F2F2F2] dark:text-[#111111]'
-                          : 'text-[#666666] hover:text-[#141414] dark:text-[#8A8A8A] dark:hover:text-[#F2F2F2]',
-                      ]}
-                    >
-                      {code}
-                    </a>
-                  );
-                })
-              }
+            <div class="relative" data-lang-dropdown>
+              <button
+                id="lang-dropdown-toggle"
+                type="button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="lang-dropdown-menu"
+                aria-label={`${t.profileMenu.contentLanguage}: ${LANG_META[lang].nativeName}`}
+                class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-2.5 py-1.5 text-left text-[12.5px] font-medium text-[#141414] transition-colors hover:border-[#CCCCCC] hover:bg-[#EFEFEF] focus:outline-none focus-visible:border-[var(--al-accent)] dark:border-[#2A2A2A] dark:bg-[#121212] dark:text-[#F2F2F2] dark:hover:border-[#3D3D3D] dark:hover:bg-[#1A1A1A]"
+              >
+                <span class="flex min-w-0 items-center gap-2">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="h-3.5 w-3.5 shrink-0 text-[#737373] dark:text-[#8A8A8A]"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M2 12h20"></path>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                  <span class="truncate">{LANG_META[lang].nativeName}</span>
+                </span>
+                <span class="flex shrink-0 items-center gap-1.5">
+                  <span class="rounded bg-[#E6E6E6] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#525252] dark:bg-[#232323] dark:text-[#A3A3A3]">
+                    {LANG_META[lang].shortLabel}
+                  </span>
+                  <svg
+                    data-lang-chevron
+                    viewBox="0 0 24 24"
+                    class="h-3.5 w-3.5 text-[#737373] transition-transform duration-150 dark:text-[#8A8A8A]"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </span>
+              </button>
+
+              <div
+                id="lang-dropdown-menu"
+                hidden
+                class="al-scroll-pane absolute left-0 right-0 top-full z-20 mt-1.5 max-h-56 overflow-y-auto rounded-md border border-[#E2E2E2] bg-[#FFFFFF] p-1 shadow-xl dark:border-[#2E2E2E] dark:bg-[#141414]"
+              >
+                {
+                  SUPPORTED_LANGS.map((code) => {
+                    const active = code === lang;
+                    return (
+                      <a
+                        id={`lang-switch-${code}`}
+                        href={langLinks[code]}
+                        data-lang-link={code}
+                        title={LANG_META[code].nativeName}
+                        aria-current={active ? 'page' : undefined}
+                        class:list={[
+                          'flex items-center justify-between gap-2 rounded px-2.5 py-1.5 text-[12.5px] transition-colors',
+                          active
+                            ? 'bg-[#F0F0F0] font-medium text-[#111111] dark:bg-[#242424] dark:text-[#F5F5F5]'
+                            : 'text-[#404040] hover:bg-[#F5F5F5] hover:text-[#111111] dark:text-[#BDBDBD] dark:hover:bg-[#1F1F1F] dark:hover:text-[#F5F5F5]',
+                        ]}
+                      >
+                        <span class="flex min-w-0 items-center gap-2">
+                          <span class="w-5 shrink-0 font-mono text-[10.5px] uppercase text-[#737373] dark:text-[#8A8A8A]">
+                            {LANG_META[code].shortLabel}
+                          </span>
+                          <span class="truncate">{LANG_META[code].nativeName}</span>
+                        </span>
+                        {
+                          active && (
+                            <svg
+                              viewBox="0 0 24 24"
+                              class="h-3.5 w-3.5 shrink-0 text-[var(--al-accent)]"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M20 6 9 17l-5-5"></path>
+                            </svg>
+                          )
+                        }
+                      </a>
+                    );
+                  })
+                }
+              </div>
             </div>
           </div>
 
