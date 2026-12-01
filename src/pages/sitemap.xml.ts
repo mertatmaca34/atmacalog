@@ -60,6 +60,18 @@ export const GET: APIRoute = async ({ site }) => {
     });
   }
 
+  // 1b. Localized AI model ranking evolution pages
+  const rankingsAlternates = buildStaticLangLinks('rankings');
+  for (const lang of SUPPORTED_LANGS) {
+    entries.push({
+      loc: rankingsAlternates[lang],
+      lastmod: latestDate,
+      changefreq: 'weekly',
+      priority: '0.8',
+      alternates: rankingsAlternates,
+    });
+  }
+
   // 2. All signal articles across 6 languages with translationKey hreflang parity
   for (const signal of allSignals) {
     const alternates = buildLanguageSwitchMap(allSignals, signal.translationKey);

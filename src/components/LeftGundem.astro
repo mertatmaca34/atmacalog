@@ -1,4 +1,5 @@
 ---
+import { RANKING_COPY } from '../data/model-rankings';
 import { formatSignalDate, UI, type Lang } from '../i18n/ui';
 import type { SignalData } from '../lib/signals';
 
@@ -100,8 +101,27 @@ const weekLabel = t.sidebarNav.allWindow;
     </ul>
   </div>
 
-  <!-- Library shortcut inside left scroll pane -->
-  <div class="mt-5 border-t border-[#EAEAEA] pt-3 dark:border-[#1E1E1E]">
+  <!-- Rankings & Library shortcuts inside left scroll pane -->
+  <div class="mt-5 space-y-1 border-t border-[#EAEAEA] pt-3 dark:border-[#1E1E1E]">
+    <a
+      href={`/${lang}/rankings/`}
+      class:list={[
+        'flex items-center justify-between rounded-md px-2 py-1.5 text-[12.5px] transition-colors',
+        Astro.url.pathname.includes('/rankings')
+          ? 'bg-[var(--al-accent-soft)] font-medium text-[var(--al-accent)]'
+          : 'text-[#666666] hover:bg-[#F2F2F2] hover:text-[#141414] dark:text-[#848484] dark:hover:bg-[#181818] dark:hover:text-[#D4D4D4]',
+      ]}
+    >
+      <span class="flex items-center gap-2">
+        <svg class="h-3.5 w-3.5 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 20V10" />
+          <path d="M12 20V4" />
+          <path d="M6 20v-6" />
+        </svg>
+        <span>{RANKING_COPY[lang].navLabel}</span>
+      </span>
+      <span class="font-mono text-[10px] text-[#808080] dark:text-[#666666]">v5</span>
+    </a>
     <a
       href={`/${lang}/?tab=saved`}
       class="flex items-center justify-between rounded-md px-2 py-1.5 text-[12.5px] text-[#666666] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] dark:text-[#848484] dark:hover:bg-[#181818] dark:hover:text-[#D4D4D4]"

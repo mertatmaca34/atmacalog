@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModelRankingChart from '../../components/ModelRankingChart.astro';
+import { RANKING_BENCHMARK_META, RANKING_COPY } from '../../data/model-rankings';
+import { SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
+import {
+  buildStaticLangLinks,
+  getAllSignals,
+  getGundemSignals,
+  type SignalData,
+} from '../../lib/signals';
+
+export async function getStaticPaths() {
+  const allSignals = await getAllSignals();
+  return SUPPORTED_LANGS.map((lang) => ({
+    params: { lang },
+    props: { allSignals },
+  }));
+}
+
+interface Props {
+  allSignals: SignalData[];
+}
+
+const { allSignals } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const copy = RANKING_COPY[lang];
+const langSignals = allSignals.filter((s) => s.lang === lang);
+const gundemSignals = getGundemSignals(langSignals);
+const langLinks = buildStaticLangLinks('rankings');
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.pageTitle}
+  description={copy.metaDescription}
+  langLinks={langLinks}
+  gundemSignals={gundemSignals}
+  showRightRail={false}
+>
+  <main class="mx-auto w-full max-w-[820px] px-4 py-6 sm:px-8 sm:py-8">
+    <div class="mb-5">
+      <a
+        href={`/${lang}/`}
+        class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{t.backToFeed}</span>
+      </a>
+    </div>
+
+    <ModelRankingChart lang={lang} signals={langSignals} variant="full" />
+
+    <!-- Methodology & Source Card -->
+    <section class="mt-6 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+      <h2 class="text-[15px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
+        {copy.methodology.title}
+      </h2>
+      <p class="mt-2 text-[13.5px] leading-[1.68] text-[#404040] dark:text-[#BDBDBD]">
+        {copy.methodology.body}
+      </p>
+
+      <ul class="mt-4 grid gap-2 text-[13px] text-[#333333] sm:grid-cols-2 dark:text-[#C8C8C8]">
+        {
+          copy.methodology.pillars.map((pillar) => (
+            <li class="flex items-start gap-2 rounded-lg border border-[#ECECEC] bg-[#FAFAFA] px-3 py-2 dark:border-[#242424] dark:bg-[#191919]">
+              <span
+                aria-hidden="true"
+                class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--al-accent)]"
+              />
+              <span>{pillar}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECECEC] pt-3.5 text-[12px] dark:border-[#222222]">
+        <a
+          href={RANKING_BENCHMARK_META.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[var(--al-accent)] transition-opacity hover:opacity-80"
+        >
+          {copy.methodology.sourceCta}
+        </a>
+        <span class="font-mono text-[11px] text-[#808080]">
+          {RANKING_BENCHMARK_META.updatedAt}
+        </span>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

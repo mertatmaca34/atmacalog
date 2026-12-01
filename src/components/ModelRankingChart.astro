@@ -1,0 +1,1404 @@
+---
+import { formatSignalDate, type Lang } from '../i18n/ui';
+import {
+  computeRankingSnapshots,
+  MODEL_RELEASES,
+  RANKING_BENCHMARK_META,
+  RANKING_COPY,
+} from '../data/model-rankings';
+import type { SignalData } from '../lib/signals';
+
+interface Props {
+  lang: Lang;
+  signals: SignalData[];
+  variant?: 'compact' | 'full';
+}
+
+const { lang, signals, variant = 'compact' } = Astro.props;
+const copy = RANKING_COPY[lang];
+const isCompact = variant === 'compact';
+
+const slugByTranslationKey = new Map<string, string>(
+  signals.filter((s) => s.lang === lang).map((s) => [s.translationKey, s.slug])
+);
+
+const hrefByModelId = new Map<string, string | null>(
+  MODEL_RELEASES.map((m) => {
+    const slug = slugByTranslationKey.get(m.translationKey);
+    return [m.id, slug ? `/${lang}/${slug}/` : null];
+  })
+);
+
+const snapshots = computeRankingSnapshots(MODEL_RELEASES);
+const totalSteps = snapshots.length;
+const lastStep = totalSteps - 1;
+const finalSnapshot = snapshots[lastStep];
+
+// Geometry constants for SVG Bump Chart & Score Trajectory Chart
+const vbWidth = isCompact ? 680 : 780;
+const vbHeight = isCompact ? 290 : 345;
+const padLeft = 34;
+const padRight = isCompact ? 118 : 134;
+const padTop = 20;
+const padBottom = 38;
+const plotW = vbWidth - padLeft - padRight;
+const plotH = vbHeight - padTop - padBottom;
+
+const colX = (stepIdx: number): number => {
+  if (totalSteps <= 1) return padLeft;
+  return Number((padLeft + (stepIdx / (totalSteps - 1)) * plotW).toFixed(1));
+};
+
+const colBandWidth = Number((plotW / Math.max(1, totalSteps - 1)).toFixed(1));
+
+const rankY = (rank: number): number => {
+  if (totalSteps <= 1) return padTop;
+  return Number((padTop + ((rank - 1) / (totalSteps - 1)) * plotH).toFixed(1));
+};
+
+// Score Y-axis spans 20..70
+const scoreMin = 20;
+const scoreMax = 70;
+const scoreTicks = [20, 30, 40, 50, 60, 70];
+const scoreY = (score: number): number => {
+  const clamped = Math.max(scoreMin, Math.min(scoreMax, score));
+  const ratio = (clamped - scoreMin) / (scoreMax - scoreMin);
+  return Number((padTop + plotH - ratio * plotH).toFixed(1));
+};
+
+// Smart non-overlapping score label vertical nudges where scores cluster tightly
+const scoreLabelDyById: Record<string, number> = {
+  'deepseek-v4-pro': -10,
+  'gpt-6-astra': -11,
+  'grok-4-7': -10,
+  'claude-opus-5-5': -11,
+  'mistral-large-4': -10,
+  'gemini-4-argon': -10,
+  'gemini-4-carbon': -11,
+  'claude-fable-5-2': -11,
+  'qwen4-max': 15,
+  'gpt-6-2-astra': -11,
+  'gemini-4-neon': 15,
+};
+
+interface BumpPoint {
+  stepIdx: number;
+  x: number;
+  y: number;
+  rank: number;
+  isLaunch: boolean;
+  isLeader: boolean;
+  dateLabel: string;
+}
+
+const modelSeries = MODEL_RELEASES.map((model, launchIdx) => {
+  const points: BumpPoint[] = [];
+  for (let s = launchIdx; s < totalSteps; s++) {
+    const row = snapshots[s].standings.find((r) => r.model.id === model.id)!;
+    points.push({
+      stepIdx: s,
+      x: colX(s),
+      y: rankY(row.rank),
+      rank: row.rank,
+      isLaunch: s === launchIdx,
+      isLeader: row.rank === 1,
+      dateLabel: formatSignalDate(snapshots[s].date, lang),
+    });
+  }
+
+  let pathD = '';
+  points.forEach((pt, idx) => {
+    if (idx === 0) {
+      pathD = `M ${pt.x} ${pt.y}`;
+      return;
+    }
+    const prev = points[idx - 1];
+    const ctrlOffset = Number(((pt.x - prev.x) * 0.45).toFixed(1));
+    pathD += ` C ${Number((prev.x + ctrlOffset).toFixed(1))} ${prev.y}, ${Number((pt.x - ctrlOffset).toFixed(1))} ${pt.y}, ${pt.x} ${pt.y}`;
+  });
+
+  const endPoint = points[points.length - 1];
+  return {
+    model,
+    launchIdx,
+    points,
+    pathD,
+    endPoint,
+    launchX: colX(launchIdx),
+    launchScoreY: scoreY(model.indexScore),
+    scoreDy: scoreLabelDyById[model.id] ?? -10,
+  };
+});
+
+// Build step-function Frontier Ceiling (#1 score envelope) path and area fill
+const envelopeLineParts: string[] = [];
+snapshots.forEach((snap, idx) => {
+  const x = colX(idx);
+  const y = scoreY(snap.leaderScore);
+  if (idx === 0) {
+    envelopeLineParts.push(`M ${x} ${y}`);
+  } else {
+    const prevY = scoreY(snapshots[idx - 1].leaderScore);
+    envelopeLineParts.push(`L ${x} ${prevY} L ${x} ${y}`);
+  }
+});
+const envelopeLinePath = envelopeLineParts.join(' ');
+const bottomBaselineY = scoreY(scoreMin);
+const envelopeAreaPath = `${envelopeLinePath} L ${colX(lastStep)} ${bottomBaselineY} L ${colX(0)} ${bottomBaselineY} Z`;
+
+// Crown handoffs (every step where #1 changed)
+const crownHandoffs = snapshots.filter((s) => s.isNewLeader);
+
+// Initial server-rendered rows for progressive enhancement / SEO
+const initialRows = isCompact ? finalSnapshot.standings.slice(0, 5) : finalSnapshot.standings;
+
+// Client-side JSON payload
+const clientPayload = {
+  isCompact,
+  lastStep,
+  copy: {
+    stepPrefix: copy.stepPrefix,
+    newBadge: copy.newBadge,
+    newLeaderBadge: copy.newLeaderBadge,
+    readPost: copy.readPost,
+    showAllRows: copy.showAllRows,
+    showTopRows: copy.showTopRows,
+    bumpHint: copy.bumpHint,
+    scoreHint: copy.scoreHint,
+    collapseAria: copy.collapseAria,
+    expandAria: copy.expandAria,
+    playAria: copy.playAria,
+    pauseAria: copy.pauseAria,
+  },
+  snapshots: snapshots.map((snap) => ({
+    stepIndex: snap.stepIndex,
+    date: snap.date,
+    dateLabel: formatSignalDate(snap.date, lang),
+    releasedModel: {
+      id: snap.releasedModel.id,
+      name: snap.releasedModel.name,
+      shortName: snap.releasedModel.shortName,
+      lab: snap.releasedModel.lab,
+      labColor: snap.releasedModel.labColor,
+      indexScore: snap.releasedModel.indexScore,
+      effortLabel: snap.releasedModel.effortLabel,
+      highlight: snap.releasedModel.highlight[lang],
+      href: hrefByModelId.get(snap.releasedModel.id) ?? null,
+    },
+    releasedRank: snap.releasedRank,
+    isNewLeader: snap.isNewLeader,
+    standings: snap.standings.map((row) => ({
+      id: row.model.id,
+      name: row.model.name,
+      shortName: row.model.shortName,
+      lab: row.model.lab,
+      labColor: row.model.labColor,
+      releaseDateLabel: formatSignalDate(row.model.releaseDate, lang),
+      indexScore: row.model.indexScore,
+      effortLabel: row.model.effortLabel,
+      href: hrefByModelId.get(row.model.id) ?? null,
+      rank: row.rank,
+      rankDelta: row.rankDelta,
+      isNew: row.isNew,
+    })),
+  })),
+};
+
+const safePayloadJson = JSON.stringify(clientPayload).replace(/</g, '\\u003c');
+const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
+---
+
+<section
+  data-ranking-chart
+  data-mode="bump"
+  data-active-step={String(lastStep)}
+  data-compact={isCompact ? 'true' : 'false'}
+  class="al-ranking-card rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-4 sm:p-5 dark:border-[#222222] dark:bg-[#151515]"
+>
+  <script type="application/json" data-ranking-payload set:html={safePayloadJson}></script>
+
+  <!-- Card Header -->
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-[10.5px] font-medium uppercase tracking-[0.09em] text-[var(--al-accent)]">
+          {copy.eyebrow}
+        </span>
+        <span class="text-[#CCCCCC] dark:text-[#333333]" aria-hidden="true">·</span>
+        <a
+          href={RANKING_BENCHMARK_META.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-[10.5px] text-[#737373] underline decoration-[#D4D4D4] underline-offset-2 transition-colors hover:text-[#141414] dark:text-[#8A8A8A] dark:decoration-[#333333] dark:hover:text-[#F2F2F2]"
+        >
+          {RANKING_BENCHMARK_META.name} ↗
+        </a>
+      </div>
+      <h2 class="mt-1 text-[16px] font-semibold tracking-tight text-[#141414] sm:text-[17.5px] dark:text-[#F3F3F3]">
+        {copy.title}
+      </h2>
+      <p class="mt-0.5 text-[12.5px] leading-snug text-[#666666] dark:text-[#8E8E8E]">
+        {copy.subtitle}
+      </p>
+    </div>
+
+    <!-- Header Controls: Mode Switch + Full View / Collapse -->
+    <div class="flex shrink-0 flex-wrap items-center gap-2">
+      <div
+        role="group"
+        aria-label="Chart mode"
+        class="inline-flex items-center rounded-full border border-[#E2E2E2] bg-[#F5F5F5] p-0.5 dark:border-[#2A2A2A] dark:bg-[#1B1B1B]"
+      >
+        <button
+          type="button"
+          data-chart-mode-btn="bump"
+          data-active="true"
+          class="cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium text-[#666666] transition-colors data-[active=true]:bg-[#FFFFFF] data-[active=true]:text-[#111111] data-[active=true]:shadow-xs dark:text-[#8E8E8E] dark:data-[active=true]:bg-[#2A2A2A] dark:data-[active=true]:text-[#F5F5F5]"
+        >
+          {copy.modeBump}
+        </button>
+        <button
+          type="button"
+          data-chart-mode-btn="score"
+          data-active="false"
+          class="cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium text-[#666666] transition-colors data-[active=true]:bg-[#FFFFFF] data-[active=true]:text-[#111111] data-[active=true]:shadow-xs dark:text-[#8E8E8E] dark:data-[active=true]:bg-[#2A2A2A] dark:data-[active=true]:text-[#F5F5F5]"
+        >
+          {copy.modeScore}
+        </button>
+      </div>
+
+      {
+        isCompact && (
+          <a
+            href={`/${lang}/rankings/`}
+            class="inline-flex h-7 items-center gap-1 rounded-full border border-[#E2E2E2] px-2.5 text-[11px] font-medium text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:text-[#B5B5B5]"
+          >
+            <span>{copy.fullViewLink}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+
+      {
+        isCompact && (
+          <button
+            type="button"
+            data-ranking-collapse-btn
+            aria-expanded="true"
+            aria-label={copy.collapseAria}
+            class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E2E2E2] text-[#666666] transition-colors hover:bg-[#F3F3F3] hover:text-[#111111] dark:border-[#2A2A2A] dark:text-[#9A9A9A] dark:hover:bg-[#222222] dark:hover:text-[#F2F2F2]"
+          >
+            <svg
+              data-collapse-chevron
+              viewBox="0 0 24 24"
+              class="h-3.5 w-3.5 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="18 15 12 9 6 15" />
+            </svg>
+          </button>
+        )
+      }
+    </div>
+  </div>
+
+  <!-- Collapsible Chart Body -->
+  <div data-ranking-body class="mt-3.5">
+    <p data-mode-hint class="mb-2 text-[11.5px] text-[#737373] dark:text-[#888888]">
+      {copy.bumpHint}
+    </p>
+
+    <!-- Scrollable SVG Viewport -->
+    <div class="al-scroll-pane overflow-x-auto pb-1">
+      <!-- View A: Rank Bump Chart -->
+      <div data-svg-view="bump" class="min-w-[560px]">
+        <svg
+          viewBox={`0 0 ${vbWidth} ${vbHeight}`}
+          class="h-auto w-full select-none"
+          role="img"
+          aria-label={copy.title}
+        >
+          <!-- Horizontal rank gridlines (#1..#11) -->
+          {
+            Array.from({ length: totalSteps }, (_, idx) => {
+              const rankNum = idx + 1;
+              const y = rankY(rankNum);
+              return (
+                <g>
+                  <line
+                    x1={padLeft}
+                    y1={y}
+                    x2={colX(lastStep)}
+                    y2={y}
+                    stroke="currentColor"
+                    class={
+                      rankNum === 1
+                        ? 'text-[#D4D4D4] dark:text-[#353535]'
+                        : 'text-[#EBEBEB] dark:text-[#232323]'
+                    }
+                    stroke-width={rankNum === 1 ? '1.15' : '0.85'}
+                    stroke-dasharray={rankNum === 1 ? undefined : '2.5 3.5'}
+                  />
+                  <text
+                    x={padLeft - 8}
+                    y={y + 3.5}
+                    text-anchor="end"
+                    fill="currentColor"
+                    class={
+                      rankNum === 1
+                        ? 'font-mono text-[10px] font-semibold text-[var(--al-accent)]'
+                        : 'font-mono text-[9.5px] text-[#8A8A8A] dark:text-[#666666]'
+                    }
+                  >
+                    #{rankNum}
+                  </text>
+                </g>
+              );
+            })
+          }
+
+          <!-- Active Column Highlight Bands + X-Axis Date Guides -->
+          {
+            snapshots.map((snap, sIdx) => {
+              const x = colX(sIdx);
+              const halfBand = colBandWidth / 2;
+              const bandX = Math.max(padLeft - 10, Number((x - halfBand).toFixed(1)));
+              const bandW = Number(colBandWidth.toFixed(1));
+              const isDefaultActive = sIdx === lastStep;
+              return (
+                <g class="cursor-pointer" data-step-col={String(sIdx)}>
+                  <rect
+                    data-step-band={String(sIdx)}
+                    x={Number((x - 13).toFixed(1))}
+                    y={padTop - 8}
+                    width="26"
+                    height={plotH + 16}
+                    rx="6"
+                    fill="var(--al-accent)"
+                    fill-opacity={isDefaultActive ? '0.13' : '0'}
+                    class="transition-all"
+                  />
+                  <line
+                    x1={x}
+                    y1={padTop - 4}
+                    x2={x}
+                    y2={padTop + plotH + 6}
+                    stroke="currentColor"
+                    class={
+                      isDefaultActive
+                        ? 'text-[var(--al-accent)] opacity-55'
+                        : 'text-[#EAEAEA] dark:text-[#232323]'
+                    }
+                    data-step-guide={String(sIdx)}
+                    stroke-width="1"
+                  />
+                  <text
+                    x={x}
+                    y={vbHeight - 10}
+                    text-anchor="middle"
+                    fill="currentColor"
+                    data-step-xlabel={String(sIdx)}
+                    class={
+                      isDefaultActive
+                        ? 'font-mono text-[9.5px] font-semibold text-[var(--al-accent)]'
+                        : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]'
+                    }
+                  >
+                    {formatSignalDate(snap.date, lang)}
+                  </text>
+                  <rect
+                    data-step-hit={String(sIdx)}
+                    x={bandX}
+                    y={padTop - 10}
+                    width={bandW}
+                    height={vbHeight - padTop}
+                    fill="transparent"
+                  />
+                </g>
+              );
+            })
+          }
+
+          <!-- Rank Trajectory Curves -->
+          {
+            modelSeries.map((series) => (
+              <path
+                data-model-line={series.model.id}
+                d={series.pathD}
+                fill="none"
+                stroke={series.model.labColor}
+                stroke-width={series.endPoint.rank <= 3 ? '2.5' : '1.9'}
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-opacity="0.9"
+                class="cursor-pointer transition-opacity duration-150"
+              />
+            ))
+          }
+
+          <!-- Rank Nodes at Each Release Step -->
+          {
+            modelSeries.map((series) =>
+              series.points.map((pt) => (
+                <g
+                  data-model-node-group={series.model.id}
+                  data-step-idx={String(pt.stepIdx)}
+                  class="cursor-pointer transition-opacity duration-150"
+                >
+                  {pt.isLeader && pt.isLaunch && (
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r="7.5"
+                      fill="none"
+                      stroke={series.model.labColor}
+                      stroke-width="1.25"
+                      stroke-opacity="0.65"
+                    />
+                  )}
+                  <circle
+                    data-model-dot={series.model.id}
+                    data-step-idx={String(pt.stepIdx)}
+                    data-base-r={pt.isLaunch ? '4.5' : '3'}
+                    cx={pt.x}
+                    cy={pt.y}
+                    r={pt.isLaunch ? '4.5' : '3'}
+                    fill={pt.isLaunch ? series.model.labColor : '#FFFFFF'}
+                    stroke={series.model.labColor}
+                    stroke-width="2"
+                  />
+                  <title>{`${series.model.name} (${series.model.lab}) · #${pt.rank} · ${series.model.indexScore} pts (${pt.dateLabel})`}</title>
+                </g>
+              ))
+            )
+          }
+
+          <!-- Right-aligned Final Rank End Labels (11 unique Y rows, zero overlap) -->
+          {
+            modelSeries.map((series) => (
+              <g
+                data-model-label={series.model.id}
+                class="cursor-pointer transition-opacity duration-150"
+              >
+                <circle
+                  cx={colX(lastStep) + 12}
+                  cy={series.endPoint.y}
+                  r="3"
+                  fill={series.model.labColor}
+                />
+                <text
+                  x={colX(lastStep) + 19}
+                  y={series.endPoint.y + 3.5}
+                  fill="currentColor"
+                  class="text-[10.5px] font-medium text-[#222222] dark:text-[#E2E2E2]"
+                >
+                  {`#${series.endPoint.rank} ${series.model.shortName}`}
+                </text>
+              </g>
+            ))
+          }
+        </svg>
+      </div>
+
+      <!-- View B: Frontier Index Score Trajectory -->
+      <div data-svg-view="score" hidden class="min-w-[560px]">
+        <svg
+          viewBox={`0 0 ${vbWidth} ${vbHeight}`}
+          class="h-auto w-full select-none"
+          role="img"
+          aria-label={copy.modeScore}
+        >
+          <!-- Horizontal Score Gridlines (20..70) -->
+          {
+            scoreTicks.map((tick) => {
+              const y = scoreY(tick);
+              return (
+                <g>
+                  <line
+                    x1={padLeft}
+                    y1={y}
+                    x2={colX(lastStep)}
+                    y2={y}
+                    stroke="currentColor"
+                    class="text-[#EBEBEB] dark:text-[#232323]"
+                    stroke-width="0.9"
+                    stroke-dasharray="2.5 3.5"
+                  />
+                  <text
+                    x={padLeft - 8}
+                    y={y + 3.5}
+                    text-anchor="end"
+                    fill="currentColor"
+                    class="font-mono text-[9.5px] text-[#8A8A8A] dark:text-[#666666]"
+                  >
+                    {tick}
+                  </text>
+                </g>
+              );
+            })
+          }
+
+          <!-- Active Column Highlight + X-Axis Date Guides -->
+          {
+            snapshots.map((snap, sIdx) => {
+              const x = colX(sIdx);
+              const halfBand = colBandWidth / 2;
+              const bandX = Math.max(padLeft - 10, Number((x - halfBand).toFixed(1)));
+              const isDefaultActive = sIdx === lastStep;
+              return (
+                <g class="cursor-pointer" data-step-col={String(sIdx)}>
+                  <rect
+                    data-score-band={String(sIdx)}
+                    x={Number((x - 13).toFixed(1))}
+                    y={padTop - 8}
+                    width="26"
+                    height={plotH + 16}
+                    rx="6"
+                    fill="var(--al-accent)"
+                    fill-opacity={isDefaultActive ? '0.13' : '0'}
+                  />
+                  <text
+                    x={x}
+                    y={vbHeight - 10}
+                    text-anchor="middle"
+                    fill="currentColor"
+                    data-score-xlabel={String(sIdx)}
+                    class={
+                      isDefaultActive
+                        ? 'font-mono text-[9.5px] font-semibold text-[var(--al-accent)]'
+                        : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]'
+                    }
+                  >
+                    {formatSignalDate(snap.date, lang)}
+                  </text>
+                  <rect
+                    data-step-hit={String(sIdx)}
+                    x={bandX}
+                    y={padTop - 10}
+                    width={Number(colBandWidth.toFixed(1))}
+                    height={vbHeight - padTop}
+                    fill="transparent"
+                  />
+                </g>
+              );
+            })
+          }
+
+          <!-- #1 Frontier Envelope Shaded Area + Step Line -->
+          <path d={envelopeAreaPath} fill="var(--al-accent)" fill-opacity="0.08" />
+          <path
+            d={envelopeLinePath}
+            fill="none"
+            stroke="var(--al-accent)"
+            stroke-width="2"
+            stroke-dasharray="5 3"
+          />
+          <text
+            x={colX(lastStep) + 12}
+            y={scoreY(finalSnapshot.leaderScore) + 3.5}
+            fill="var(--al-accent)"
+            class="font-mono text-[10px] font-semibold"
+          >
+            {`${copy.frontierEnvelopeLabel} (${finalSnapshot.leaderScore})`}
+          </text>
+
+          <!-- Model Launch Score Points -->
+          {
+            modelSeries.map((series) => (
+              <g data-score-point={series.model.id} class="cursor-pointer">
+                <circle
+                  cx={series.launchX}
+                  cy={series.launchScoreY}
+                  r="5.2"
+                  fill={series.model.labColor}
+                  stroke="#FFFFFF"
+                  stroke-width="1.5"
+                />
+                <text
+                  x={series.launchX}
+                  y={series.launchScoreY + series.scoreDy}
+                  text-anchor="middle"
+                  fill="currentColor"
+                  class="text-[9.5px] font-medium text-[#262626] dark:text-[#D8D8D8]"
+                >
+                  {`${series.model.shortName} (${series.model.indexScore})`}
+                </text>
+                <title>{`${series.model.name} · ${series.model.indexScore} pts (${series.model.effortLabel})`}</title>
+              </g>
+            ))
+          }
+        </svg>
+      </div>
+    </div>
+
+    <!-- Interactive Scrubber & Playback Controls -->
+    <div class="mt-3 flex flex-wrap items-center gap-2.5 rounded-lg border border-[#ECECEC] bg-[#FAFAFA] px-3 py-2 dark:border-[#242424] dark:bg-[#191919]">
+      <div class="flex items-center gap-1">
+        <button
+          type="button"
+          data-step-prev
+          aria-label={copy.prevAria}
+          class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#E0E0E0] bg-[#FFFFFF] text-[#404040] transition-colors hover:border-[#BDBDBD] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#2E2E2E] dark:bg-[#222222] dark:text-[#D4D4D4]"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-step-play
+          data-playing="false"
+          aria-label={copy.playAria}
+          class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] text-[var(--al-accent)] transition-opacity hover:opacity-85"
+        >
+          <svg data-play-icon viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
+            <polygon points="7 5 19 12 7 19 7 5" />
+          </svg>
+          <svg data-pause-icon viewBox="0 0 24 24" class="hidden h-3.5 w-3.5" fill="currentColor">
+            <rect x="6" y="5" width="4" height="14" />
+            <rect x="14" y="5" width="4" height="14" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-step-next
+          aria-label={copy.nextAria}
+          class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#E0E0E0] bg-[#FFFFFF] text-[#404040] transition-colors hover:border-[#BDBDBD] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#2E2E2E] dark:bg-[#222222] dark:text-[#D4D4D4]"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <input
+        type="range"
+        min="0"
+        max={String(lastStep)}
+        value={String(lastStep)}
+        data-step-slider
+        aria-label={copy.stepPrefix}
+        class="h-1.5 min-w-[140px] flex-1 cursor-pointer accent-[var(--al-accent)]"
+      />
+
+      <span
+        data-step-counter
+        class="shrink-0 font-mono text-[11px] font-medium tabular-nums text-[#525252] dark:text-[#B5B5B5]"
+      >
+        {`${copy.stepPrefix} ${lastStep + 1}/${totalSteps} · ${formatSignalDate(finalSnapshot.date, lang)}`}
+      </span>
+    </div>
+
+    <!-- Selected Release Callout Banner -->
+    <div
+      data-release-banner
+      class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#EAEAEA] bg-[#FCFCFC] px-3.5 py-2.5 dark:border-[#242424] dark:bg-[#181818]"
+    >
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            data-banner-dot
+            class="h-2.5 w-2.5 shrink-0 rounded-full"
+            style={`background-color: ${finalSnapshot.releasedModel.labColor};`}
+          ></span>
+          {
+            initialHref ? (
+              <a
+                data-banner-title-link
+                href={initialHref}
+                class="text-[13.5px] font-semibold text-[#111111] transition-colors hover:text-[var(--al-accent)] dark:text-[#F2F2F2]"
+              >
+                {finalSnapshot.releasedModel.name}
+              </a>
+            ) : (
+              <span data-banner-title-text class="text-[13.5px] font-semibold text-[#111111] dark:text-[#F2F2F2]">
+                {finalSnapshot.releasedModel.name}
+              </span>
+            )
+          }
+          <span
+            data-banner-lab
+            class="font-mono text-[11px] text-[#737373] dark:text-[#8E8E8E]"
+          >
+            {finalSnapshot.releasedModel.lab}
+          </span>
+          <span
+            data-banner-rank-pill
+            class:list={[
+              'rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold',
+              finalSnapshot.isNewLeader
+                ? 'border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] text-[var(--al-accent)]'
+                : 'bg-[#EFEFEF] text-[#404040] dark:bg-[#262626] dark:text-[#D4D4D4]',
+            ]}
+          >
+            {finalSnapshot.isNewLeader ? copy.newLeaderBadge : `#${finalSnapshot.releasedRank}`}
+          </span>
+          <span
+            data-banner-score
+            class="rounded border border-[#E2E2E2] px-1.5 py-0.5 font-mono text-[10.5px] tabular-nums text-[#525252] dark:border-[#2C2C2C] dark:text-[#B5B5B5]"
+          >
+            {`${finalSnapshot.releasedModel.indexScore} pts (${finalSnapshot.releasedModel.effortLabel})`}
+          </span>
+        </div>
+        <p data-banner-highlight class="mt-1 text-[12.5px] leading-snug text-[#525252] dark:text-[#A3A3A3]">
+          {finalSnapshot.releasedModel.highlight[lang]}
+        </p>
+      </div>
+
+      {
+        initialHref && (
+          <a
+            data-banner-read-link
+            href={initialHref}
+            class="shrink-0 rounded-full border border-[#DCDCDC] px-3 py-1 text-[11.5px] font-medium text-[#262626] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2E2E2E] dark:text-[#D4D4D4]"
+          >
+            {copy.readPost} →
+          </a>
+        )
+      }
+    </div>
+
+    <!-- Synchronized Overall Standings Table -->
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full border-collapse text-left text-[12.5px]">
+        <thead>
+          <tr class="border-b border-[#EAEAEA] font-mono text-[10.5px] uppercase tracking-wide text-[#808080] dark:border-[#242424] dark:text-[#737373]">
+            <th class="py-1.5 pr-2 font-medium">{copy.table.rank}</th>
+            <th class="py-1.5 px-2 font-medium">{copy.table.delta}</th>
+            <th class="py-1.5 px-2 font-medium">{copy.table.model}</th>
+            <th class="hidden py-1.5 px-2 font-medium sm:table-cell">{copy.table.date}</th>
+            <th class="py-1.5 pl-2 text-right font-medium">{copy.table.score}</th>
+          </tr>
+        </thead>
+        <tbody data-standings-body class="divide-y divide-[#F0F0F0] dark:divide-[#1F1F1F]">
+          {
+            initialRows.map((row) => {
+              const rowHref = hrefByModelId.get(row.model.id) ?? null;
+              const pct = Math.min(100, Math.round((row.model.indexScore / 70) * 100));
+              return (
+                <tr
+                  data-standings-row={row.model.id}
+                  class:list={[
+                    'transition-colors hover:bg-[#F7F7F7] dark:hover:bg-[#1B1B1B]',
+                    row.isNew ? 'bg-[var(--al-accent-soft)]/50' : '',
+                  ]}
+                >
+                  <td class="py-2 pr-2 font-mono font-semibold tabular-nums text-[#141414] dark:text-[#F2F2F2]">
+                    #{row.rank}
+                  </td>
+                  <td class="py-2 px-2 font-mono text-[11px] tabular-nums">
+                    {row.isNew ? (
+                      <span class="inline-block rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--al-accent)]">
+                        {copy.newBadge}
+                      </span>
+                    ) : row.rankDelta !== null && row.rankDelta < 0 ? (
+                      <span class="text-[#DC2626] dark:text-[#F87171]">↓{Math.abs(row.rankDelta)}</span>
+                    ) : (
+                      <span class="text-[#A3A3A3] dark:text-[#5E5E5E]">—</span>
+                    )}
+                  </td>
+                  <td class="py-2 px-2">
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="h-2 w-2 shrink-0 rounded-full"
+                        style={`background-color: ${row.model.labColor};`}
+                      ></span>
+                      {rowHref ? (
+                        <a
+                          href={rowHref}
+                          class="font-medium text-[#141414] transition-colors hover:text-[var(--al-accent)] dark:text-[#EAEAEA]"
+                        >
+                          {row.model.name}
+                        </a>
+                      ) : (
+                        <span class="font-medium text-[#141414] dark:text-[#EAEAEA]">{row.model.name}</span>
+                      )}
+                      <span class="hidden text-[11px] text-[#7A7A7A] sm:inline dark:text-[#737373]">
+                        {row.model.lab}
+                      </span>
+                    </div>
+                  </td>
+                  <td class="hidden py-2 px-2 font-mono text-[11px] text-[#737373] sm:table-cell dark:text-[#808080]">
+                    {formatSignalDate(row.model.releaseDate, lang)}
+                  </td>
+                  <td class="py-2 pl-2 text-right">
+                    <div class="inline-flex items-center justify-end gap-2">
+                      <span class="hidden h-1.5 w-16 overflow-hidden rounded-full bg-[#EAEAEA] sm:inline-block dark:bg-[#262626]">
+                        <span
+                          class="block h-full rounded-full"
+                          style={`width: ${pct}%; background-color: ${row.model.labColor};`}
+                        ></span>
+                      </span>
+                      <span class="font-mono font-semibold tabular-nums text-[#141414] dark:text-[#F2F2F2]">
+                        {row.model.indexScore}
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+
+      {
+        isCompact && (
+          <div class="mt-2.5 flex justify-center">
+            <button
+              type="button"
+              data-toggle-all-rows
+              data-show-all="false"
+              class="cursor-pointer rounded-full border border-[#E2E2E2] px-3 py-1 font-mono text-[11px] text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2B2B2B] dark:text-[#A3A3A3]"
+            >
+              {`${copy.showAllRows} (${totalSteps})`}
+            </button>
+          </div>
+        )
+      }
+    </div>
+
+    <!-- #1 Leadership Handoffs Strip (Full Page) -->
+    {
+      !isCompact && (
+        <div class="mt-5 border-t border-[#ECECEC] pt-4 dark:border-[#222222]">
+          <h3 class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#737373] dark:text-[#888888]">
+            {copy.crownHistoryTitle}
+          </h3>
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            {crownHandoffs.map((snap) => (
+              <button
+                type="button"
+                data-jump-step={String(snap.stepIndex)}
+                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E4E4E4] bg-[#FAFAFA] px-3 py-1.5 text-left text-[12px] transition-colors hover:border-[var(--al-accent-border)] hover:bg-[var(--al-accent-soft)] dark:border-[#262626] dark:bg-[#191919]"
+              >
+                <span
+                  class="h-2 w-2 shrink-0 rounded-full"
+                  style={`background-color: ${snap.leader.labColor};`}
+                />
+                <span class="font-semibold text-[#141414] dark:text-[#EFEFEF]">{snap.leader.name}</span>
+                <span class="font-mono text-[11px] text-[var(--al-accent)]">{snap.leaderScore}</span>
+                <span class="font-mono text-[10.5px] text-[#737373]">
+                  {formatSignalDate(snap.date, lang)}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    if (window.__alRankingChartInit) {
+      window.__alRankingChartInit();
+      return;
+    }
+
+    var COLLAPSE_STORAGE_KEY = 'atmacalog-rankings-collapsed';
+
+    function setupChart(root) {
+      if (root.dataset.chartBound === 'true') return;
+      root.dataset.chartBound = 'true';
+
+      var payloadEl = root.querySelector('[data-ranking-payload]');
+      if (!payloadEl) return;
+
+      var data;
+      try {
+        data = JSON.parse(payloadEl.textContent || '{}');
+      } catch (_) {
+        return;
+      }
+
+      var snapshots = Array.isArray(data.snapshots) ? data.snapshots : [];
+      if (snapshots.length === 0) return;
+
+      var copy = data.copy || {};
+      var isCompact = Boolean(data.isCompact);
+      var currentStep = typeof data.lastStep === 'number' ? data.lastStep : snapshots.length - 1;
+      var showAllRows = !isCompact;
+      var highlightedModelId = null;
+      var playTimer = null;
+
+      var bodyEl = root.querySelector('[data-ranking-body]');
+      var collapseBtn = root.querySelector('[data-ranking-collapse-btn]');
+      var collapseChevron = root.querySelector('[data-collapse-chevron]');
+      var modeHintEl = root.querySelector('[data-mode-hint]');
+      var sliderEl = root.querySelector('[data-step-slider]');
+      var counterEl = root.querySelector('[data-step-counter]');
+      var prevBtn = root.querySelector('[data-step-prev]');
+      var nextBtn = root.querySelector('[data-step-next]');
+      var playBtn = root.querySelector('[data-step-play]');
+      var playIcon = root.querySelector('[data-play-icon]');
+      var pauseIcon = root.querySelector('[data-pause-icon]');
+      var tableBody = root.querySelector('[data-standings-body]');
+      var toggleAllBtn = root.querySelector('[data-toggle-all-rows]');
+      var bannerEl = root.querySelector('[data-release-banner]');
+
+      function stopPlayback() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        if (playBtn) {
+          playBtn.dataset.playing = 'false';
+          playBtn.setAttribute('aria-label', copy.playAria || 'Play');
+        }
+        if (playIcon) playIcon.classList.remove('hidden');
+        if (pauseIcon) pauseIcon.classList.add('hidden');
+      }
+
+      function applyCollapseState(collapsed) {
+        if (!isCompact || !bodyEl) return;
+        if (collapsed) {
+          bodyEl.setAttribute('hidden', '');
+          if (collapseBtn) {
+            collapseBtn.setAttribute('aria-expanded', 'false');
+            collapseBtn.setAttribute('aria-label', copy.expandAria || 'Expand');
+          }
+          if (collapseChevron) collapseChevron.style.transform = 'rotate(180deg)';
+        } else {
+          bodyEl.removeAttribute('hidden');
+          if (collapseBtn) {
+            collapseBtn.setAttribute('aria-expanded', 'true');
+            collapseBtn.setAttribute('aria-label', copy.collapseAria || 'Collapse');
+          }
+          if (collapseChevron) collapseChevron.style.transform = '';
+        }
+      }
+
+      if (isCompact && collapseBtn) {
+        try {
+          if (localStorage.getItem(COLLAPSE_STORAGE_KEY) === 'true') {
+            applyCollapseState(true);
+          }
+        } catch (_) {}
+
+        collapseBtn.addEventListener('click', function () {
+          var willCollapse = bodyEl && !bodyEl.hasAttribute('hidden');
+          applyCollapseState(Boolean(willCollapse));
+          try {
+            localStorage.setItem(COLLAPSE_STORAGE_KEY, willCollapse ? 'true' : 'false');
+          } catch (_) {}
+        });
+      }
+
+      function applyHoverHighlight(modelId) {
+        highlightedModelId = modelId || null;
+
+        root.querySelectorAll('[data-model-line]').forEach(function (el) {
+          var id = el.getAttribute('data-model-line');
+          if (!highlightedModelId) {
+            el.style.opacity = '1';
+          } else {
+            el.style.opacity = id === highlightedModelId ? '1' : '0.16';
+          }
+        });
+
+        root.querySelectorAll('[data-model-label]').forEach(function (el) {
+          var id = el.getAttribute('data-model-label');
+          if (!highlightedModelId) {
+            el.style.opacity = '1';
+          } else {
+            el.style.opacity = id === highlightedModelId ? '1' : '0.22';
+          }
+        });
+
+        root.querySelectorAll('[data-model-node-group]').forEach(function (el) {
+          var id = el.getAttribute('data-model-node-group');
+          var sIdx = Number(el.getAttribute('data-step-idx'));
+          if (sIdx > currentStep) return;
+          if (!highlightedModelId) {
+            el.style.opacity = '1';
+          } else {
+            el.style.opacity = id === highlightedModelId ? '1' : '0.16';
+          }
+        });
+
+        root.querySelectorAll('[data-score-point]').forEach(function (el) {
+          var id = el.getAttribute('data-score-point');
+          if (!highlightedModelId) {
+            el.style.opacity = '1';
+          } else {
+            el.style.opacity = id === highlightedModelId ? '1' : '0.22';
+          }
+        });
+      }
+
+      function renderBanner(snap) {
+        if (!bannerEl) return;
+        var m = snap.releasedModel;
+        var dot = bannerEl.querySelector('[data-banner-dot]');
+        if (dot) dot.style.backgroundColor = m.labColor;
+
+        var titleLink = bannerEl.querySelector('[data-banner-title-link]');
+        var titleText = bannerEl.querySelector('[data-banner-title-text]');
+        if (titleLink) {
+          titleLink.textContent = m.name;
+          if (m.href) titleLink.setAttribute('href', m.href);
+        } else if (titleText) {
+          titleText.textContent = m.name;
+        }
+
+        var labEl = bannerEl.querySelector('[data-banner-lab]');
+        if (labEl) labEl.textContent = m.lab;
+
+        var rankPill = bannerEl.querySelector('[data-banner-rank-pill]');
+        if (rankPill) {
+          rankPill.textContent = snap.isNewLeader ? copy.newLeaderBadge || 'NEW #1' : '#' + snap.releasedRank;
+          if (snap.isNewLeader) {
+            rankPill.className =
+              'rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[var(--al-accent)]';
+          } else {
+            rankPill.className =
+              'rounded-full bg-[#EFEFEF] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#404040] dark:bg-[#262626] dark:text-[#D4D4D4]';
+          }
+        }
+
+        var scoreEl = bannerEl.querySelector('[data-banner-score]');
+        if (scoreEl) scoreEl.textContent = m.indexScore + ' pts (' + m.effortLabel + ')';
+
+        var highlightEl = bannerEl.querySelector('[data-banner-highlight]');
+        if (highlightEl) highlightEl.textContent = m.highlight;
+
+        var readLink = bannerEl.querySelector('[data-banner-read-link]');
+        if (readLink) {
+          if (m.href) {
+            readLink.setAttribute('href', m.href);
+            readLink.removeAttribute('hidden');
+          } else {
+            readLink.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      function renderTable(snap) {
+        if (!tableBody) return;
+        while (tableBody.firstChild) tableBody.removeChild(tableBody.firstChild);
+
+        var rows = isCompact && !showAllRows ? snap.standings.slice(0, 5) : snap.standings;
+        rows.forEach(function (row) {
+          var tr = document.createElement('tr');
+          tr.setAttribute('data-standings-row', row.id);
+          tr.className =
+            'transition-colors hover:bg-[#F7F7F7] dark:hover:bg-[#1B1B1B]' +
+            (row.isNew ? ' bg-[var(--al-accent-soft)]/50' : '');
+
+          tr.addEventListener('mouseenter', function () {
+            applyHoverHighlight(row.id);
+          });
+          tr.addEventListener('mouseleave', function () {
+            applyHoverHighlight(null);
+          });
+
+          // Rank col
+          var tdRank = document.createElement('td');
+          tdRank.className = 'py-2 pr-2 font-mono font-semibold tabular-nums text-[#141414] dark:text-[#F2F2F2]';
+          tdRank.textContent = '#' + row.rank;
+          tr.appendChild(tdRank);
+
+          // Delta col
+          var tdDelta = document.createElement('td');
+          tdDelta.className = 'py-2 px-2 font-mono text-[11px] tabular-nums';
+          if (row.isNew) {
+            var newSpan = document.createElement('span');
+            newSpan.className =
+              'inline-block rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--al-accent)]';
+            newSpan.textContent = copy.newBadge || 'NEW';
+            tdDelta.appendChild(newSpan);
+          } else if (typeof row.rankDelta === 'number' && row.rankDelta < 0) {
+            var dropSpan = document.createElement('span');
+            dropSpan.className = 'text-[#DC2626] dark:text-[#F87171]';
+            dropSpan.textContent = '↓' + Math.abs(row.rankDelta);
+            tdDelta.appendChild(dropSpan);
+          } else {
+            var flatSpan = document.createElement('span');
+            flatSpan.className = 'text-[#A3A3A3] dark:text-[#5E5E5E]';
+            flatSpan.textContent = '—';
+            tdDelta.appendChild(flatSpan);
+          }
+          tr.appendChild(tdDelta);
+
+          // Model col
+          var tdModel = document.createElement('td');
+          tdModel.className = 'py-2 px-2';
+          var wrap = document.createElement('div');
+          wrap.className = 'flex items-center gap-2';
+
+          var dot = document.createElement('span');
+          dot.className = 'h-2 w-2 shrink-0 rounded-full';
+          dot.style.backgroundColor = row.labColor;
+          wrap.appendChild(dot);
+
+          if (row.href) {
+            var link = document.createElement('a');
+            link.href = row.href;
+            link.className =
+              'font-medium text-[#141414] transition-colors hover:text-[var(--al-accent)] dark:text-[#EAEAEA]';
+            link.textContent = row.name;
+            wrap.appendChild(link);
+          } else {
+            var nameSpan = document.createElement('span');
+            nameSpan.className = 'font-medium text-[#141414] dark:text-[#EAEAEA]';
+            nameSpan.textContent = row.name;
+            wrap.appendChild(nameSpan);
+          }
+
+          var labSpan = document.createElement('span');
+          labSpan.className = 'hidden text-[11px] text-[#7A7A7A] sm:inline dark:text-[#737373]';
+          labSpan.textContent = row.lab;
+          wrap.appendChild(labSpan);
+
+          tdModel.appendChild(wrap);
+          tr.appendChild(tdModel);
+
+          // Date col
+          var tdDate = document.createElement('td');
+          tdDate.className = 'hidden py-2 px-2 font-mono text-[11px] text-[#737373] sm:table-cell dark:text-[#808080]';
+          tdDate.textContent = row.releaseDateLabel;
+          tr.appendChild(tdDate);
+
+          // Score col
+          var tdScore = document.createElement('td');
+          tdScore.className = 'py-2 pl-2 text-right';
+          var scoreWrap = document.createElement('div');
+          scoreWrap.className = 'inline-flex items-center justify-end gap-2';
+
+          var barTrack = document.createElement('span');
+          barTrack.className = 'hidden h-1.5 w-16 overflow-hidden rounded-full bg-[#EAEAEA] sm:inline-block dark:bg-[#262626]';
+          var barFill = document.createElement('span');
+          barFill.className = 'block h-full rounded-full';
+          barFill.style.width = Math.min(100, Math.round((row.indexScore / 70) * 100)) + '%';
+          barFill.style.backgroundColor = row.labColor;
+          barTrack.appendChild(barFill);
+          scoreWrap.appendChild(barTrack);
+
+          var valSpan = document.createElement('span');
+          valSpan.className = 'font-mono font-semibold tabular-nums text-[#141414] dark:text-[#F2F2F2]';
+          valSpan.textContent = String(row.indexScore);
+          scoreWrap.appendChild(valSpan);
+
+          tdScore.appendChild(scoreWrap);
+          tr.appendChild(tdScore);
+
+          tableBody.appendChild(tr);
+        });
+
+        if (toggleAllBtn) {
+          if (snap.standings.length <= 5) {
+            toggleAllBtn.setAttribute('hidden', '');
+          } else {
+            toggleAllBtn.removeAttribute('hidden');
+            toggleAllBtn.textContent = showAllRows
+              ? copy.showTopRows || 'Top 5'
+              : (copy.showAllRows || 'Show all') + ' (' + snap.standings.length + ')';
+          }
+        }
+      }
+
+      function renderStep(stepIdx) {
+        currentStep = Math.max(0, Math.min(snapshots.length - 1, stepIdx));
+        root.dataset.activeStep = String(currentStep);
+
+        var snap = snapshots[currentStep];
+        if (!snap) return;
+
+        if (sliderEl) sliderEl.value = String(currentStep);
+        if (prevBtn) prevBtn.disabled = currentStep <= 0;
+        if (nextBtn) nextBtn.disabled = currentStep >= snapshots.length - 1;
+        if (counterEl) {
+          counterEl.textContent =
+            (copy.stepPrefix || 'Release') +
+            ' ' +
+            (currentStep + 1) +
+            '/' +
+            snapshots.length +
+            ' · ' +
+            snap.dateLabel;
+        }
+
+        // Update active step columns across both SVG views
+        root.querySelectorAll('[data-step-band]').forEach(function (el) {
+          var s = Number(el.getAttribute('data-step-band'));
+          el.setAttribute('fill-opacity', s === currentStep ? '0.13' : '0');
+        });
+        root.querySelectorAll('[data-score-band]').forEach(function (el) {
+          var s = Number(el.getAttribute('data-score-band'));
+          el.setAttribute('fill-opacity', s === currentStep ? '0.13' : '0');
+        });
+        root.querySelectorAll('[data-step-xlabel]').forEach(function (el) {
+          var s = Number(el.getAttribute('data-step-xlabel'));
+          el.setAttribute(
+            'class',
+            s === currentStep
+              ? 'font-mono text-[9.5px] font-semibold text-[var(--al-accent)]'
+              : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]'
+          );
+        });
+        root.querySelectorAll('[data-score-xlabel]').forEach(function (el) {
+          var s = Number(el.getAttribute('data-score-xlabel'));
+          el.setAttribute(
+            'class',
+            s === currentStep
+              ? 'font-mono text-[9.5px] font-semibold text-[var(--al-accent)]'
+              : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]'
+          );
+        });
+
+        // Reveal nodes & highlight active step column dots
+        root.querySelectorAll('[data-model-node-group]').forEach(function (el) {
+          var s = Number(el.getAttribute('data-step-idx'));
+          el.style.opacity = s <= currentStep ? '1' : '0.12';
+        });
+        root.querySelectorAll('[data-model-dot]').forEach(function (el) {
+          var s = Number(el.getAttribute('data-step-idx'));
+          var baseR = el.getAttribute('data-base-r') || '3';
+          el.setAttribute('r', s === currentStep ? '5.5' : baseR);
+        });
+
+        renderBanner(snap);
+        renderTable(snap);
+        if (highlightedModelId) applyHoverHighlight(highlightedModelId);
+      }
+
+      // Wire mode buttons
+      root.querySelectorAll('[data-chart-mode-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextMode = btn.getAttribute('data-chart-mode-btn') || 'bump';
+          root.dataset.mode = nextMode;
+
+          root.querySelectorAll('[data-chart-mode-btn]').forEach(function (b) {
+            b.dataset.active = b.getAttribute('data-chart-mode-btn') === nextMode ? 'true' : 'false';
+          });
+
+          root.querySelectorAll('[data-svg-view]').forEach(function (view) {
+            if (view.getAttribute('data-svg-view') === nextMode) {
+              view.removeAttribute('hidden');
+            } else {
+              view.setAttribute('hidden', '');
+            }
+          });
+
+          if (modeHintEl) {
+            modeHintEl.textContent = nextMode === 'score' ? copy.scoreHint || '' : copy.bumpHint || '';
+          }
+        });
+      });
+
+      // Wire timeline scrubber & playback buttons
+      if (sliderEl) {
+        sliderEl.addEventListener('input', function () {
+          stopPlayback();
+          renderStep(Number(sliderEl.value));
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          stopPlayback();
+          renderStep(currentStep - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          stopPlayback();
+          renderStep(currentStep + 1);
+        });
+      }
+      if (playBtn) {
+        playBtn.addEventListener('click', function () {
+          if (playTimer) {
+            stopPlayback();
+            return;
+          }
+          if (currentStep >= snapshots.length - 1) {
+            renderStep(0);
+          }
+          playBtn.dataset.playing = 'true';
+          playBtn.setAttribute('aria-label', copy.pauseAria || 'Pause');
+          if (playIcon) playIcon.classList.add('hidden');
+          if (pauseIcon) pauseIcon.classList.remove('hidden');
+
+          playTimer = setInterval(function () {
+            if (currentStep >= snapshots.length - 1) {
+              stopPlayback();
+              return;
+            }
+            renderStep(currentStep + 1);
+          }, 1350);
+        });
+      }
+
+      // Wire SVG step columns
+      root.querySelectorAll('[data-step-col]').forEach(function (col) {
+        col.addEventListener('click', function () {
+          stopPlayback();
+          renderStep(Number(col.getAttribute('data-step-col')));
+        });
+      });
+
+      // Wire jump-to-step pills (Crown Handoffs)
+      root.querySelectorAll('[data-jump-step]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopPlayback();
+          renderStep(Number(btn.getAttribute('data-jump-step')));
+        });
+      });
+
+      // Wire hover highlighting across SVG lines, labels, dots, and initial table rows
+      root.querySelectorAll('[data-model-line]').forEach(function (el) {
+        var id = el.getAttribute('data-model-line');
+        el.addEventListener('mouseenter', function () { applyHoverHighlight(id); });
+        el.addEventListener('mouseleave', function () { applyHoverHighlight(null); });
+      });
+      root.querySelectorAll('[data-model-label]').forEach(function (el) {
+        var id = el.getAttribute('data-model-label');
+        el.addEventListener('mouseenter', function () { applyHoverHighlight(id); });
+        el.addEventListener('mouseleave', function () { applyHoverHighlight(null); });
+      });
+      root.querySelectorAll('[data-model-node-group]').forEach(function (el) {
+        var id = el.getAttribute('data-model-node-group');
+        var stepIdx = Number(el.getAttribute('data-step-idx'));
+        el.addEventListener('mouseenter', function () { applyHoverHighlight(id); });
+        el.addEventListener('mouseleave', function () { applyHoverHighlight(null); });
+        el.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          stopPlayback();
+          renderStep(stepIdx);
+        });
+      });
+      root.querySelectorAll('[data-score-point]').forEach(function (el) {
+        var id = el.getAttribute('data-score-point');
+        el.addEventListener('mouseenter', function () { applyHoverHighlight(id); });
+        el.addEventListener('mouseleave', function () { applyHoverHighlight(null); });
+      });
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', function () {
+          showAllRows = !showAllRows;
+          renderTable(snapshots[currentStep]);
+        });
+      }
+
+      // Initialize current step state
+      renderStep(currentStep);
+    }
+
+    window.__alRankingChartInit = function () {
+      document.querySelectorAll('[data-ranking-chart]').forEach(setupChart);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', window.__alRankingChartInit, { once: true });
+    } else {
+      window.__alRankingChartInit();
+    }
+  })();
+</script>
