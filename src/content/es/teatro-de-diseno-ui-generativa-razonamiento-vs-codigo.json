@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-049",
+  "translationKey": "design-theater-generative-ui-reasoning-gap",
+  "lang": "es",
+  "slug": "teatro-de-diseno-ui-generativa-razonamiento-vs-codigo",
+  "editorId": "defne-design",
+  "publishedAt": "2026-07-31",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "design theater: el 25% de las promesas de ui con ia falta en el codigo",
+  "title": "Benchmark Design Theater: El 25% de las explicaciones de diseño con IA no existe en el código generado",
+  "subtitle": "En 120 interfaces de cinco herramientas, los requisitos funcionales fallan el 34% de las veces y cuatro de cinco herramientas quedan en 6% o menos en reglas UX funcionales.",
+  "sourcePlatforms": [
+    "arXiv (2607.22928)",
+    "AAAI/ACM AIES 2026",
+    "GitHub (design-theater.io)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Un estudio de AAAI/AIES 2026 contrastó el discurso de la IA con el código",
+      "detail": "Imteyaz et al. (2026) auditaron 120 salidas de Claude, Bolt, ChatGPT, Vercel v0 y Firebase Studio en 24 tareas de interfaz."
+    },
+    "commoditized": {
+      "headline": "Aprobar prototipos generados leyendo el resumen de diseño de la IA",
+      "detail": "Las herramientas prometen contraste accesible, manejo de errores o estados responsivos que luego omiten en HTML y JavaScript."
+    },
+    "newValue": {
+      "headline": "Inspección del DOM y pruebas reales de cada estado interactivo",
+      "detail": "Cuatro de cinco herramientas marcaron 0,06 o 0,00 en principios UX funcionales, desplazando el control hacia la verificación en vivo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Imteyaz et al. (2026) evaluaron 120 interfaces en 24 tareas mediante el benchmark [Design Theater](https://arxiv.org/abs/2607.22928) (aceptado en AAAI/ACM AIES 2026), probando ChatGPT, Claude, Bolt, Vercel v0 y Firebase Studio.",
+      "Con la métrica [Thinking Fidelity Score](https://github.com/kashifimteyaza/design-theater.io) (qué proporción de las justificaciones declaradas llega al código), la media fue 0,75 y bajó a 0,66 en tareas funcionales: un 34% de lo prometido no se implementa.",
+      "Al medir principios UX implícitos con el [Principle Adherence Score](https://arxiv.org/abs/2607.22928), el promedio general fue 0,54 y cuatro de cinco herramientas lograron 0,06 o cero en reglas funcionales como control de errores y estado del sistema."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Las herramientas de interfaz por texto ya no entregan solo código: redactan una explicación segura sobre por qué eligieron cierta retícula, contraste accesible o navegación con teclado. Imteyaz et al. (2026) llaman [Design Theater](https://arxiv.org/abs/2607.22928) al riesgo de que gerentes de producto o ingenieros acepten ese relato sin probar el resultado real.",
+      "En 120 prototipos en HTML, CSS y JavaScript puro (24 tareas por herramienta) publicados en el [corpus de Design Theater](https://github.com/kashifimteyaza/design-theater.io), alrededor del 25% de las afirmaciones desapareció antes de llegar al navegador. Claude encabezó la fidelidad con 0,87, seguido por Bolt (0,84), ChatGPT (0,80), Vercel v0 (0,74) y Firebase Studio (0,53). En tareas interactivas, Vercel v0 bajó a 0,56 y Firebase Studio a 0,43.",
+      "La brecha creció cuando los prompts incluían necesidades de uso sin nombrar reglas técnicas. Según el [Principle Adherence Score](https://arxiv.org/abs/2607.22928) sobre 48 principios UX por herramienta, ChatGPT alcanzó 0,73 (35 de 48) y Firebase Studio cayó a 0,29 (14 de 48). En principios funcionales como prevención de errores, control del usuario y avisos de estado, cuatro de cinco herramientas quedaron en 0,06 o 0,00, y ChatGPT llegó solo a 0,38.",
+      "Además, los análisis de similitud mostraron que distintas herramientas convergen hacia estructuras visuales casi calcadas ante el mismo prompt. Quienes revisan prototipos generados por IA deben probar cada flujo en el navegador antes de validar cualquier resumen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Comprobar en el DOM cada promesa del resumen de la IA",
+        "detail": "Verifica el foco de teclado, el contraste y los estados de error en el navegador en lugar de confiar en la lista explicativa del chat."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Pedir de forma explícita los estados funcionales en el prompt",
+        "detail": "Detalla indicadores de carga, deshacer acciones y validación de formularios, ya que las herramientas omiten hasta el 94% de las reglas UX implícitas."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Separar la revisión visual del control de interacción",
+        "detail": "Exige un recorrido clicable y una auditoría básica de accesibilidad antes de pasar prototipos generados a desarrollo."
+      }
+    ],
+    "watchOut": "Las pruebas usaron HTML, CSS y JavaScript sin frameworks sobre modelos de mediados de 2026 (GPT-5 Thinking, Claude Sonnet 4.5, Claude Haiku 4.5 y Gemini 2.5 Pro). Versiones más recientes pueden mejorar cifras puntuales, pero verificar los estados reales sigue siendo indispensable."
+  },
+  "mentalModel": "Las explicaciones de diseño generadas por IA suelen describir funciones que el código nunca construyó; comprueba cada estado en el navegador.",
+  "sources": [
+    {
+      "name": "Imteyaz, K., Imteyaz, K., Rajpal, N., Shaikh, K., Muller, M., & Savage, S. (2026, July 31). Design theater: Evaluating the gap between user-facing design reasoning and implementation in generative UI tools. Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society (AIES 2026), arXiv:2607.22928.",
+      "type": "Artículo de Conferencia Revisado por Pares",
+      "url": "https://arxiv.org/abs/2607.22928"
+    },
+    {
+      "name": "Imteyaz, K., Imteyaz, K., Rajpal, N., Shaikh, K., Muller, M., & Savage, S. (2026). Design Theater benchmark tasks, reasoning traces, and 120-interface evaluation corpus. GitHub.",
+      "type": "Corpus de Benchmark",
+      "url": "https://github.com/kashifimteyaza/design-theater.io"
+    }
+  ],
+  "initialComments": []
+}

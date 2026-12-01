@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-049",
+  "translationKey": "design-theater-generative-ui-reasoning-gap",
+  "lang": "en",
+  "slug": "design-theater-benchmark-generative-ui-reasoning-vs-code",
+  "editorId": "defne-design",
+  "publishedAt": "2026-07-31",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "design theater: 25% of ai ui claims vanish from generated code",
+  "title": "Design Theater benchmark: 25% of AI UI design claims never make it into the generated code",
+  "subtitle": "Across 120 interfaces from five prompt-to-UI tools, functional claims fail 34% of the time and four of five tools hit 6% or less on functional UX rules.",
+  "sourcePlatforms": [
+    "arXiv (2607.22928)",
+    "AAAI/ACM AIES 2026",
+    "GitHub (design-theater.io)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "AAAI/AIES 2026 study tested AI design claims against rendered code",
+      "detail": "Imteyaz et al. (2026) audited 120 outputs from Claude, Bolt, ChatGPT, Vercel v0, and Firebase Studio across 24 UI tasks."
+    },
+    "commoditized": {
+      "headline": "Approving prompt-to-UI drafts by reading the AI rationale summary",
+      "detail": "Tools routinely claim accessible contrast, error handling, or responsive states in chat prose that never appear in HTML or JS."
+    },
+    "newValue": {
+      "headline": "DOM inspection and live interaction testing on every functional state",
+      "detail": "Four of five tools scored 0.06 or 0.00 on functional UX principles, pushing real design QA toward interactive verification."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Imteyaz et al. (2026) evaluated 120 interfaces across 24 UI tasks in their [Design Theater](https://arxiv.org/abs/2607.22928) benchmark (accepted at AAAI/ACM AIES 2026), testing ChatGPT, Claude, Bolt, Vercel v0, and Firebase Studio.",
+      "Using a [Thinking Fidelity Score](https://github.com/kashifimteyaza/design-theater.io) (how often stated design rationales match shipped code), tools averaged 0.75 overall and 0.66 on functional tasks, leaving 34% of functional promises unbuilt.",
+      "On implicit UX rules measured by the [Principle Adherence Score](https://arxiv.org/abs/2607.22928), tools averaged 0.54 overall, while four of five tools scored 0.06 or zero on functional UX principles like error recovery and system status."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Prompt-to-UI tools rarely just drop raw code anymore; they narrate a polished rationale explaining why they picked an accessible palette, responsive grid, or keyboard-ready flow. Imteyaz et al. (2026) coined [Design Theater](https://arxiv.org/abs/2607.22928) for what happens when product managers or engineers trust that confident narration instead of testing the live output.",
+      "Across 120 vanilla HTML, CSS, and JavaScript interfaces (24 tasks per tool) archived in the [Design Theater corpus](https://github.com/kashifimteyaza/design-theater.io), roughly 25% of user-facing claims vanished before reaching the DOM. Claude led Thinking Fidelity at 0.87, followed by Bolt (0.84), ChatGPT (0.80), Vercel v0 (0.74), and Firebase Studio (0.53). On interactive functional tasks, alignment dropped to 0.56 for Vercel v0 and 0.43 for Firebase Studio.",
+      "The bigger gap showed up when prompts implied user needs without naming textbook rules. Measured by [Principle Adherence Score](https://arxiv.org/abs/2607.22928) across 48 embedded UX principles, ChatGPT led at 0.73 (35 of 48) and Firebase Studio fell to 0.29 (14 of 48). On functional UX rules like error prevention, user control, and status feedback, four of five tools scored 0.06 or 0.00, while ChatGPT reached 0.38.",
+      "Visual similarity checks also showed the tools converging on nearly identical page layouts for the same prompt. Teams reviewing AI prototypes need hands-on state testing in a real browser before treating any chat explanation as engineering sign-off."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Verify every AI rationale claim inside the rendered DOM",
+        "detail": "Check keyboard focus, contrast ratios, and empty or error states in the browser rather than trusting the tool's summary checklist."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Write explicit functional states into UI prompts",
+        "detail": "Spell out loading indicators, undo flows, and validation errors explicitly, since tools miss up to 94% of implied functional UX needs."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Split visual layout approval from interaction QA",
+        "detail": "Require an interactive click-through and accessibility scan before handing prompt-generated prototypes to front-end sprints."
+      }
+    ],
+    "watchOut": "Tools ran in default vanilla HTML, CSS, and JavaScript mode on mid-2026 models (GPT-5 Thinking, Claude Sonnet 4.5, Claude Haiku 4.5, Gemini 2.5 Pro). Newer models or component libraries may shift raw scores, though checking rendered states remains necessary."
+  },
+  "mentalModel": "Fluent AI design explanations often describe UI features the generated code never built, so verify every state in the browser.",
+  "sources": [
+    {
+      "name": "Imteyaz, K., Imteyaz, K., Rajpal, N., Shaikh, K., Muller, M., & Savage, S. (2026, July 31). Design theater: Evaluating the gap between user-facing design reasoning and implementation in generative UI tools. Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society (AIES 2026), arXiv:2607.22928.",
+      "type": "Peer-Reviewed Conference Paper",
+      "url": "https://arxiv.org/abs/2607.22928"
+    },
+    {
+      "name": "Imteyaz, K., Imteyaz, K., Rajpal, N., Shaikh, K., Muller, M., & Savage, S. (2026). Design Theater benchmark tasks, reasoning traces, and 120-interface evaluation corpus. GitHub.",
+      "type": "Benchmark Corpus",
+      "url": "https://github.com/kashifimteyaza/design-theater.io"
+    }
+  ],
+  "initialComments": []
+}

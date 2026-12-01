@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-049",
+  "translationKey": "design-theater-generative-ui-reasoning-gap",
+  "lang": "fr",
+  "slug": "design-theater-ui-generative-raisonnement-vs-code",
+  "editorId": "defne-design",
+  "publishedAt": "2026-07-31",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "design theater : 25% des promesses ui de l'ia manquent dans le code",
+  "title": "Benchmark Design Theater : 25% des justifications UI générées par IA sont absentes du code",
+  "subtitle": "Sur 120 interfaces de cinq outils, les promesses fonctionnelles échouent à 34% et quatre outils sur cinq tombent à 6% ou moins sur les règles UX fonctionnelles.",
+  "sourcePlatforms": [
+    "arXiv (2607.22928)",
+    "AAAI/ACM AIES 2026",
+    "GitHub (design-theater.io)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Une étude AAAI/AIES 2026 a comparé les discours UI de l'IA au code réel",
+      "detail": "Imteyaz et al. (2026) ont audité 120 interfaces de Claude, Bolt, ChatGPT, Vercel v0 et Firebase Studio sur 24 tâches."
+    },
+    "commoditized": {
+      "headline": "Valider des prototypes générés en lisant l'explication de l'outil",
+      "detail": "Les outils annoncent contrastes accessibles, gestion d'erreurs ou états responsives sans toujours les écrire en HTML et JS."
+    },
+    "newValue": {
+      "headline": "Inspection du DOM et test réel de chaque état fonctionnel",
+      "detail": "Quatre outils sur cinq plafonnent à 0,06 ou 0,00 sur les principes UX fonctionnels, imposant une QA interactive."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Imteyaz et al. (2026) ont évalué 120 interfaces sur 24 tâches dans le benchmark [Design Theater](https://arxiv.org/abs/2607.22928) (accepté à AAAI/ACM AIES 2026), testant ChatGPT, Claude, Bolt, Vercel v0 et Firebase Studio.",
+      "Selon le [Thinking Fidelity Score](https://github.com/kashifimteyaza/design-theater.io) (part des justifications réellement présentes dans le code), la moyenne atteint 0,75 et tombe à 0,66 sur le fonctionnel, soit 34% d'annonces non implémentées.",
+      "Sur les règles UX implicites mesurées par le [Principle Adherence Score](https://arxiv.org/abs/2607.22928), la moyenne est de 0,54 et quatre outils sur cinq tombent à 0,06 ou zéro sur les principes fonctionnels comme la prévention d'erreurs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les outils d'interface par requête ne se contentent plus de livrer du code : ils rédigent un argumentaire soigné sur la grille, le contraste ou la navigation au clavier. Imteyaz et al. (2026) nomment [Design Theater](https://arxiv.org/abs/2607.22928) cet écart quand les équipes produit valident ce récit sans tester l'interface.",
+      "Sur 120 maquettes en HTML, CSS et JavaScript natifs (24 tâches par outil) réunies dans le [corpus Design Theater](https://github.com/kashifimteyaza/design-theater.io), environ 25% des choix annoncés n'apparaissent jamais dans le DOM. Claude mène la fidélité à 0,87 devant Bolt (0,84), ChatGPT (0,80), Vercel v0 (0,74) et Firebase Studio (0,53). Sur les tâches interactives, Vercel v0 chute à 0,56 et Firebase Studio à 0,43.",
+      "L'écart se creuse quand les requêtes expriment des besoins d'usage implicites. Au [Principle Adherence Score](https://arxiv.org/abs/2607.22928) sur 48 principes UX par outil, ChatGPT atteint 0,73 (35 sur 48) et Firebase Studio 0,29 (14 sur 48). Sur les règles fonctionnelles comme le retour d'état, le contrôle utilisateur et la gestion d'erreurs, quatre outils sur cinq restent à 0,06 ou 0,00, contre 0,38 pour ChatGPT.",
+      "Les mesures de similarité montrent aussi que ces outils convergent vers des mises en page très proches pour une même consigne. Les équipes doivent tester chaque interaction dans le navigateur avant d'accorder foi au résumé de l'IA."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Vérifier chaque promesse du chat dans le DOM rendu",
+        "detail": "Contrôle la navigation au clavier, les contrastes et les états vides ou d'erreur dans le navigateur au lieu de croire le résumé généré."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Écrire explicitement les états fonctionnels dans les prompts",
+        "detail": "Précise les indicateurs de chargement, l'annulation et la validation des champs, car les outils manquent jusqu'à 94% des règles implicites."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Séparer la revue visuelle de la QA d'interaction",
+        "detail": "Exige un parcours cliquable et un audit d'accessibilité avant d'envoyer un prototype généré par IA en sprint front-end."
+      }
+    ],
+    "watchOut": "Les tests utilisaient du HTML, CSS et JavaScript sans framework sur des modèles de mi-2026 (GPT-5 Thinking, Claude Sonnet 4.5, Claude Haiku 4.5, Gemini 2.5 Pro). Des versions ultérieures ou des bibliothèques de composants peuvent changer les scores bruts sans supprimer le besoin de test réel."
+  },
+  "mentalModel": "Les explications de design générées par IA décrivent souvent des fonctions absentes du code ; vérifiez chaque état dans le navigateur.",
+  "sources": [
+    {
+      "name": "Imteyaz, K., Imteyaz, K., Rajpal, N., Shaikh, K., Muller, M., & Savage, S. (2026, July 31). Design theater: Evaluating the gap between user-facing design reasoning and implementation in generative UI tools. Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society (AIES 2026), arXiv:2607.22928.",
+      "type": "Article de Conférence Évalué par les Pairs",
+      "url": "https://arxiv.org/abs/2607.22928"
+    },
+    {
+      "name": "Imteyaz, K., Imteyaz, K., Rajpal, N., Shaikh, K., Muller, M., & Savage, S. (2026). Design Theater benchmark tasks, reasoning traces, and 120-interface evaluation corpus. GitHub.",
+      "type": "Corpus de Benchmark",
+      "url": "https://github.com/kashifimteyaza/design-theater.io"
+    }
+  ],
+  "initialComments": []
+}

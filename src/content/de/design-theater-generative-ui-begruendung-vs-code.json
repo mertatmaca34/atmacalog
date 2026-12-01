@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-049",
+  "translationKey": "design-theater-generative-ui-reasoning-gap",
+  "lang": "de",
+  "slug": "design-theater-generative-ui-begruendung-vs-code",
+  "editorId": "defne-design",
+  "publishedAt": "2026-07-31",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "design theater: 25% der ki-designversprechen fehlen im ui-code",
+  "title": "Design-Theater-Benchmark: 25% der KI-Designbegründungen fehlen im generierten UI-Code",
+  "subtitle": "In 120 Interfaces aus fünf Tools scheitern funktionale Aussagen zu 34%, und vier von fünf Tools erreichen höchstens 6% bei funktionalen UX-Prinzipien.",
+  "sourcePlatforms": [
+    "arXiv (2607.22928)",
+    "AAAI/ACM AIES 2026",
+    "GitHub (design-theater.io)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "AAAI/AIES-2026-Studie prüfte KI-Designversprechen gegen echten Code",
+      "detail": "Imteyaz et al. (2026) untersuchten 120 Ausgaben von Claude, Bolt, ChatGPT, Vercel v0 und Firebase Studio anhand von 24 UI-Aufgaben."
+    },
+    "commoditized": {
+      "headline": "KI-Prototypen anhand der beigelegten Design-Begründung freigeben",
+      "detail": "Tools versprechen im Text oft Kontraste, Fehlerbehandlung oder Tastaturführung, setzen diese aber im HTML und JS nicht um."
+    },
+    "newValue": {
+      "headline": "DOM-Prüfung und echtes Durchklicken aller funktionalen Zustände",
+      "detail": "Vier von fünf Tools landeten bei 0,06 oder 0,00 für funktionale UX-Regeln und machen interaktive QA zur Pflicht."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Imteyaz et al. (2026) prüften 120 Interfaces über 24 UI-Aufgaben im Benchmark [Design Theater](https://arxiv.org/abs/2607.22928) (angenommen bei AAAI/ACM AIES 2026) mit ChatGPT, Claude, Bolt, Vercel v0 und Firebase Studio.",
+      "Beim [Thinking Fidelity Score](https://github.com/kashifimteyaza/design-theater.io) (wie oft genannte Begründungen wirklich im Code landen) erreichten die Tools im Schnitt 0,75 und bei funktionalen Aufgaben 0,66: 34% der funktionalen Zusagen fehlten.",
+      "Beim [Principle Adherence Score](https://arxiv.org/abs/2607.22928) für implizite UX-Regeln lag der Schnitt bei 0,54, während vier von fünf Tools bei funktionalen Prinzipien wie Statusanzeigen oder Fehlervermeidung bei 0,06 oder null standen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Generative UI-Tools liefern längst nicht nur Code, sondern eine überzeugend klingende Erklärung zu Rasterwahl, Barrierefreiheit und Interaktion. Imteyaz et al. (2026) nennen es [Design Theater](https://arxiv.org/abs/2607.22928), wenn Produktteams dieser Erklärung vertrauen, ohne die fertige Oberfläche zu prüfen.",
+      "Über 120 Interfaces in reinem HTML, CSS und JavaScript (24 Aufgaben pro Tool) aus dem [Design-Theater-Korpus](https://github.com/kashifimteyaza/design-theater.io) fehlte rund ein Viertel der angekündigten Entscheidungen im DOM. Claude führte mit einem Thinking Fidelity Score von 0,87 vor Bolt (0,84), ChatGPT (0,80), Vercel v0 (0,74) und Firebase Studio (0,53). Bei funktionalen Aufgaben fielen Vercel v0 auf 0,56 und Firebase Studio auf 0,43.",
+      "Noch deutlicher wurde die Lücke bei UX-Anforderungen, die indirekt im Prompt steckten. Beim [Principle Adherence Score](https://arxiv.org/abs/2607.22928) über 48 eingebettete UX-Prinzipien je Tool kam ChatGPT auf 0,73 (35 von 48) und Firebase Studio auf 0,29 (14 von 48). Bei funktionalen Prinzipien wie Systemstatus, Nutzerkontrolle und Fehlervermeidung blieben vier von fünf Tools bei 0,06 oder 0,00, und ChatGPT erreichte 0,38.",
+      "Zudem rückten die Layouts verschiedener Tools beim gleichen Prompt visuell eng zusammen. Wer KI-Prototypen bewertet, muss alle Interaktionen direkt im Browser testen, statt Textkommentaren zu glauben."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Jede Design-Aussage im gerenderten DOM nachprüfen",
+        "detail": "Teste Tastaturfokus, Kontraste sowie Leer- und Fehlerzustände direkt im Browser, statt der Checkliste des Tools zu vertrauen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Funktionale Zustände direkt im UI-Prompt benennen",
+        "detail": "Fordere Ladeanzeigen, Rückgängig-Pfade und Eingabevalidierung explizit an, da implizite funktionale UX-Regeln fast immer fehlen."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Visuelle Freigabe von Interaktions-QA trennen",
+        "detail": "Mache einen Klicktest und eine kurze Barrierefreiheitsprüfung zur Bedingung, bevor KI-Prototypen ins Frontend-Sprint-Backlog gehen."
+      }
+    ],
+    "watchOut": "Getestet wurde ohne externe Frameworks auf Modellen von Mitte 2026 (GPT-5 Thinking, Claude Sonnet 4.5, Claude Haiku 4.5, Gemini 2.5 Pro). Neuere Modelle oder Komponentenbibliotheken können Rohwerte verschieben, ersetzen aber keine Prüfung im Browser."
+  },
+  "mentalModel": "Überzeugende KI-Designbegründungen beschreiben oft Funktionen, die im generierten Code fehlen; prüfe jeden Zustand im Browser.",
+  "sources": [
+    {
+      "name": "Imteyaz, K., Imteyaz, K., Rajpal, N., Shaikh, K., Muller, M., & Savage, S. (2026, July 31). Design theater: Evaluating the gap between user-facing design reasoning and implementation in generative UI tools. Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society (AIES 2026), arXiv:2607.22928.",
+      "type": "Peer-Reviewter Konferenzbeitrag",
+      "url": "https://arxiv.org/abs/2607.22928"
+    },
+    {
+      "name": "Imteyaz, K., Imteyaz, K., Rajpal, N., Shaikh, K., Muller, M., & Savage, S. (2026). Design Theater benchmark tasks, reasoning traces, and 120-interface evaluation corpus. GitHub.",
+      "type": "Benchmark-Korpus",
+      "url": "https://github.com/kashifimteyaza/design-theater.io"
+    }
+  ],
+  "initialComments": []
+}
