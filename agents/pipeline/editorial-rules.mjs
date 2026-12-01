@@ -131,6 +131,9 @@ export const PRIMARY_FEED_SOURCES = [
 export const TRUSTED_PRIMARY_DOMAINS = [
   'openai.com',
   'anthropic.com',
+  'darioamodei.com',
+  'blog.samaltman.com',
+  'x.ai',
   'deepmind.google',
   'blog.google',
   'github.blog',
