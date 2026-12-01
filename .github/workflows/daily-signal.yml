@@ -1,9 +1,9 @@
-name: Hourly Autonomous High-Signal Publish
+name: Autonomous 10-Min High-Signal Publish
 
 on:
   schedule:
-    # Runs every hour on the hour (UTC). Publishes ONLY if a primary-source signal clears the Skeptic gate.
-    - cron: '0 * * * *'
+    # Runs every 10 minutes (UTC). Scans up to 6 months back; publishes ONLY if a primary-source signal clears the Skeptic gate.
+    - cron: '*/10 * * * *'
   workflow_dispatch:
     inputs:
       profession:
@@ -30,7 +30,7 @@ on:
         default: false
         type: boolean
       force:
-        description: 'Bypass hourly cooldown & daily cap on manual run'
+        description: 'Bypass cooldown & daily cap on manual run'
         required: false
         default: false
         type: boolean
@@ -46,7 +46,7 @@ concurrency:
 jobs:
   publish-signal:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -79,8 +79,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
-          ATMACALOG_MAX_SIGNALS_PER_DAY: ${{ vars.ATMACALOG_MAX_SIGNALS_PER_DAY || '2' }}
-          ATMACALOG_COOLDOWN_HOURS: ${{ vars.ATMACALOG_COOLDOWN_HOURS || '4' }}
+          ATMACALOG_LOOKBACK_DAYS: ${{ vars.ATMACALOG_LOOKBACK_DAYS || '180' }}
+          ATMACALOG_MAX_SIGNALS_PER_DAY: ${{ vars.ATMACALOG_MAX_SIGNALS_PER_DAY || '24' }}
+          ATMACALOG_COOLDOWN_HOURS: ${{ vars.ATMACALOG_COOLDOWN_HOURS || '0' }}
           INPUT_PROFESSION: ${{ inputs.profession }}
           INPUT_TOPIC: ${{ inputs.topic }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
@@ -111,7 +112,7 @@ jobs:
             echo "$CHANGED"
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
-            echo "No worthy signal to publish this hour (cooldown active, dry-run, or Skeptic gate rejected all candidates)."
+            echo "No worthy signal to publish in this 10-minute cycle (dry-run or Skeptic gate rejected all candidates)."
           fi
 
       - name: Quality Gate 1 — Strict 6-language schema, sentence-length, and APA 7th validator

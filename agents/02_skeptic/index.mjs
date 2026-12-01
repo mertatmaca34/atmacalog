@@ -56,17 +56,18 @@ export async function runSkepticGate(llm, candidates, inventory) {
   }
 
   const prompt = `
-You are AtmacaLog's ruthless Skeptic editor on an HOURLY radar.
+You are AtmacaLog's ruthless Skeptic editor running every 10 minutes with up to a 6-month lookback window.
 Your default decision is REJECT ("paylaşmaya değer içerik yoksa paylaşma").
-It is FAR better to publish ZERO posts this hour than to publish a mediocre update, rumor, incremental feature tweak, or duplicate angle.
+It is FAR better to publish ZERO posts in this 10-minute cycle than to publish a mediocre update, rumor, incremental feature tweak, or duplicate angle.
+However, high-engagement OR genuinely important developments from the past 6 months that we have NOT covered yet ARE welcome when backed by primary evidence and dated to their original publication date.
 
 Score each candidate strictly:
 - hasPrimarySource: backed by peer-reviewed paper, official statute/ruling, official lab launch with concrete specs/pricing, or institutional dataset.
 - hasHardEvidence: concrete verifiable metrics, sample sizes, fines, prices, or compliance deadlines (NOT vague marketing claims).
 - notDuplicateOrSlop: genuinely distinct from every existing published article below and free of AI hype/listicle slop.
-- worthPublishingNow: would a busy senior practitioner genuinely want an alert for THIS right now?
+- worthPublishingNow: is this a high-engagement or genuinely important milestone (from today or the past 6 months) that professionals in its field should read?
 - workflowShiftScore (0 to 3): 0=noise, 1=interesting tech news only, 2=clear operational/economic/legal shift, 3=major structural shift.
-- shareabilityScore (0 to 3): 0=filler, 1=routine, 2=bookmark-worthy, 3=must-read breakthrough.
+- shareabilityScore (0 to 3): 0=filler, 1=routine, 2=bookmark-worthy / strong community engagement, 3=must-read breakthrough.
 
 EXISTING PUBLISHED SIGNALS (DO NOT DUPLICATE):
 ${inventory.existingTitles.map((t) => `- ${t}`).join('\n')}

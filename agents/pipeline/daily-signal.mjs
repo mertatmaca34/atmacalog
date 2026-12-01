@@ -36,8 +36,9 @@ function parseArgs(argv) {
     force: false,
     profession: null,
     topic: null,
-    maxPerDay: Number(process.env.ATMACALOG_MAX_SIGNALS_PER_DAY || 2),
-    cooldownHours: Number(process.env.ATMACALOG_COOLDOWN_HOURS || 4),
+    lookbackDays: Number(process.env.ATMACALOG_LOOKBACK_DAYS || 180),
+    maxPerDay: Number(process.env.ATMACALOG_MAX_SIGNALS_PER_DAY || 24),
+    cooldownHours: Number(process.env.ATMACALOG_COOLDOWN_HOURS ?? 0),
   };
 
   for (const arg of argv) {
@@ -48,6 +49,9 @@ function parseArgs(argv) {
       if (PROFESSIONS.includes(p)) opts.profession = p;
     } else if (arg.startsWith('--topic=')) {
       opts.topic = arg.slice('--topic='.length).trim();
+    } else if (arg.startsWith('--lookback-days=')) {
+      const n = Number(arg.slice('--lookback-days='.length));
+      if (Number.isFinite(n) && n >= 1) opts.lookbackDays = n;
     } else if (arg.startsWith('--max-per-day=')) {
       const n = Number(arg.slice('--max-per-day='.length));
       if (Number.isFinite(n) && n >= 1) opts.maxPerDay = n;
@@ -96,7 +100,7 @@ async function main() {
   const lastPublishedIso = getLastContentCommitIso();
 
   console.log(
-    `AtmacaLog 5-Stage Pipeline | Provider: ${providerCfg.provider} (${providerCfg.model}) | Date: ${inventory.todayIso} | Next ID: ${inventory.nextId} | Dry-Run: ${opts.dryRun}`
+    `AtmacaLog 5-Stage Pipeline | Provider: ${providerCfg.provider} (${providerCfg.model}) | Date: ${inventory.todayIso} | Lookback: ${opts.lookbackDays}d | Next ID: ${inventory.nextId} | Dry-Run: ${opts.dryRun}`
   );
   console.log('Current profession inventory (EN):', inventory.professionCounts);
 
@@ -129,7 +133,7 @@ async function main() {
     `\n[WINNER SELECTED] ${winner.candidate.title} (${winner.combined}/6.0 via ${winner.engine})`
   );
 
-  const draftEn = await runSynthesizer(llm, winner, inventory);
+  const draftEn = await runSynthesizer(llm, winner, inventory, opts);
   const polishedEn = await runHumanizer(llm, draftEn);
   const bundle = await runLocalizer(llm, polishedEn);
 

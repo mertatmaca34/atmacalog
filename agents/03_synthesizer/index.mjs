@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EDITORIAL_CHARTER } from '../pipeline/editorial-rules.mjs';
-import { slugifyAscii } from '../pipeline/dedupe.mjs';
+import { resolveSignalPublishedDate, slugifyAscii } from '../pipeline/dedupe.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SIGNAL_SCHEMA = JSON.parse(
@@ -55,8 +55,15 @@ async function fetchPrimarySourceExcerpt(url) {
   }
 }
 
-export async function runSynthesizer(llm, winner, inventory) {
+export async function runSynthesizer(llm, winner, inventory, opts = {}) {
   console.log(`\n[03 SYNTHESIZER] Grounding and drafting canonical EN signal for: "${winner.candidate.title}"`);
+
+  const lookbackDays = Number(opts.lookbackDays || process.env.ATMACALOG_LOOKBACK_DAYS || 180);
+  const resolvedPublishedAt = resolveSignalPublishedDate(
+    winner.candidate.publishedDate,
+    inventory.todayIso,
+    lookbackDays
+  );
 
   const urls = (winner.candidate.primaryUrls || []).slice(0, 3);
   const excerpts = await Promise.all(
@@ -72,7 +79,7 @@ Produce ONE canonical English ("en") AtmacaLog signal JSON object grounded stric
 FIXED METADATA:
 - id: "${inventory.nextId}"
 - lang: "en"
-- publishedAt: "${inventory.todayIso}"
+- publishedAt: "${resolvedPublishedAt}" (MUST reflect the story's original primary-source date when covering an older item within the last 6 months!)
 - Choose the matching editorId:
   * software (models/pricing/benchmarks) -> "mert-models"
   * software (engineering/agents/dev tools) -> "kaan-eng"
@@ -116,7 +123,7 @@ ${JSON.stringify(excerpts, null, 2)}
 
   draft.id = inventory.nextId;
   draft.lang = 'en';
-  draft.publishedAt = inventory.todayIso;
+  draft.publishedAt = resolvedPublishedAt;
   draft.slug = slugifyAscii(draft.slug || draft.title);
   draft.translationKey = slugifyAscii(draft.translationKey || draft.slug);
   draft.stats = { likes: 0, comments: 0, saves: 0 };

@@ -13,6 +13,7 @@ import {
   jaccardSimilarity,
   loadInventory,
   normalizeUrl,
+  resolveSignalPublishedDate,
   slugifyAscii,
   tokenizeTitle,
 } from './dedupe.mjs';
@@ -162,11 +163,17 @@ assert.ok(slopRes.errors.some((e) => e.includes('numbered template header')), 'S
 assert.ok(slopRes.errors.some((e) => e.includes('em-dash')), 'Should block Turkish em-dashes');
 assert.ok(slopRes.errors.some((e) => e.includes('boilerplate prefix')), 'Should block boilerplate mentalModel prefixes');
 
-// 9. Full 6-language content validation parity
+// 9. 6-month original-date resolution (backfill items keep their real date)
+assert.equal(resolveSignalPublishedDate('2026-08-15', '2026-12-01', 180), '2026-08-15', 'Should preserve original date within 6 months');
+assert.equal(resolveSignalPublishedDate('2026-12-25', '2026-12-01', 180), '2026-12-01', 'Should clamp future date to today');
+assert.equal(resolveSignalPublishedDate('2025-01-10', '2026-12-01', 180), '2026-12-01', 'Should fall back when older than lookback window');
+assert.equal(resolveSignalPublishedDate('', '2026-12-01', 180), '2026-12-01', 'Should fall back on missing date');
+
+// 10. Full 6-language content validation parity
 const validation = validateAllContent();
 assert.equal(validation.ok, true, `Content validation failed: ${validation.errors.join('; ')}`);
 assert.equal(validation.fileCount, validation.signalCount * 6, 'Every signal must exist in all 6 languages');
 
 console.log(
-  `[PIPELINE TESTS PASSED] Deduplication, cadence gate, Skeptic thresholds, anti-slop negative constraints, provider auto-detection, and 6-lang parity (${validation.fileCount} files) verified.`
+  `[PIPELINE TESTS PASSED] Deduplication, cadence gate, 6-month original dating, Skeptic thresholds, anti-slop negative constraints, provider auto-detection, and 6-lang parity (${validation.fileCount} files) verified.`
 );

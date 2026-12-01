@@ -51,7 +51,7 @@ function toIsoDate(rawDate) {
   return new Date(ts).toISOString().slice(0, 10);
 }
 
-function isRecentEnough(isoDate, maxAgeDays = 14) {
+function isRecentEnough(isoDate, maxAgeDays = 180) {
   if (!isoDate) return true;
   const ageMs = Date.now() - Date.parse(`${isoDate}T00:00:00Z`);
   return !Number.isNaN(ageMs) && ageMs <= maxAgeDays * 86400 * 1000 && ageMs >= -2 * 86400 * 1000;
@@ -84,7 +84,7 @@ async function fetchText(url, timeoutMs = 12_000) {
 function parseRssItems(xml, source) {
   const items = [];
   const matches = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
-  for (const block of matches.slice(0, 10)) {
+  for (const block of matches.slice(0, 25)) {
     const title = extractTag(block, 'title');
     const url = extractTag(block, 'link');
     const publishedDate = toIsoDate(extractTag(block, 'pubDate') || extractTag(block, 'dc:date'));
@@ -107,7 +107,7 @@ function parseRssItems(xml, source) {
 function parseAtomEntries(xml, source) {
   const items = [];
   const matches = xml.match(/<entry\b[\s\S]*?<\/entry>/gi) || [];
-  for (const block of matches.slice(0, 12)) {
+  for (const block of matches.slice(0, 25)) {
     const title = extractTag(block, 'title');
     const url = extractAtomLink(block);
     const publishedDate = toIsoDate(extractTag(block, 'published') || extractTag(block, 'updated'));
@@ -159,8 +159,13 @@ async function fetchPubMedItems(source) {
   return items;
 }
 
-async function fetchHnPrimaryItems(source) {
-  const raw = await fetchText(source.url);
+async function fetchHnPrimaryItems(source, maxAgeDays = 180) {
+  let targetUrl = source.url;
+  if (source.type === 'hn-algolia-6m') {
+    const cutoffSec = Math.floor((Date.now() - maxAgeDays * 86400 * 1000) / 1000);
+    targetUrl = `${source.url}&numericFilters=created_at_i>${cutoffSec},points>250`;
+  }
+  const raw = await fetchText(targetUrl);
   const json = JSON.parse(raw);
   const items = [];
   for (const hit of json?.hits || []) {
@@ -179,12 +184,14 @@ async function fetchHnPrimaryItems(source) {
   return items;
 }
 
-export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 14 } = {}) {
+export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {}) {
   const results = await Promise.allSettled(
     PRIMARY_FEED_SOURCES.map(async (source) => {
       try {
         if (source.type === 'pubmed') return await fetchPubMedItems(source);
-        if (source.type === 'hn-algolia') return await fetchHnPrimaryItems(source);
+        if (source.type === 'hn-algolia' || source.type === 'hn-algolia-6m') {
+          return await fetchHnPrimaryItems(source, maxAgeDays);
+        }
         const xml = await fetchText(source.url);
         return source.type === 'atom' ? parseAtomEntries(xml, source) : parseRssItems(xml, source);
       } catch (err) {
@@ -216,10 +223,11 @@ export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 14 } = {}) 
 }
 
 export async function runScout(llm, inventory, opts = {}) {
-  console.log('\n[01 SCOUT] Polling real primary sources (RSS / Atom / PubMed / Primary Domains)...');
+  const maxAgeDays = Number(opts.lookbackDays || process.env.ATMACALOG_LOOKBACK_DAYS || 180);
+  console.log(`\n[01 SCOUT] Polling primary sources (lookback: ${maxAgeDays} days / ~6 months)...`);
 
-  const rawItems = await fetchAllPrimaryFeeds(inventory, { maxAgeDays: opts.topic ? 45 : 14 });
-  console.log(`[01 SCOUT] Collected ${rawItems.length} deduplicated recent primary feed item(s).`);
+  const rawItems = await fetchAllPrimaryFeeds(inventory, { maxAgeDays });
+  console.log(`[01 SCOUT] Collected ${rawItems.length} deduplicated primary feed item(s) within ${maxAgeDays} days.`);
 
   if (!rawItems.length && !opts.topic) {
     return [];
@@ -231,15 +239,17 @@ export async function runScout(llm, inventory, opts = {}) {
     ? `Manual topic override requested: "${opts.topic}". Prefer matching primary items from the feed list below if relevant.`
     : opts.profession
       ? `Focus primarily on profession "${opts.profession}" (${PRIMARY_RADAR_BY_PROFESSION[opts.profession].join('; ')}).`
-      : `Under-covered priority professions: ${inventory.priorityProfessions.join(', ')}. Still select any major cross-profession primary breakthrough across: ${PROFESSIONS.join(', ')}.`;
+      : `Under-covered priority professions: ${inventory.priorityProfessions.join(', ')}. Still select any high-engagement or genuinely important primary breakthrough across ALL professions: ${PROFESSIONS.join(', ')}.`;
 
   const prompt = `
-Today is ${inventory.todayIso}.
+Today is ${inventory.todayIso}. You may cover genuinely important or high-engagement developments from the past ${maxAgeDays} days (~6 months).
 Review the REAL fetched primary-source feed items below and select AT MOST 4 genuinely high-signal candidates that materially impact professional work (software, medicine, law, design, psychology, student).
 
 CRITICAL RULES:
-- If NONE of the items below represent a substantial, data-backed professional shift, return {"candidates": []}. Do NOT force weak items.
+- If NONE of the items below represent a substantial, data-backed, or high-engagement professional shift, return {"candidates": []}. Do NOT force weak items.
 - EVERY candidate's "primaryUrls" MUST come verbatim from the fetched feed items below. NEVER invent or guess URLs.
+- Preserve each item's REAL original publication date in "publishedDate" (YYYY-MM-DD) — if the news is older (within the last 6 months), keep its real original date!
+- Classify each candidate into its most accurate profession (software, medicine, law, design, psychology, student).
 - Reject minor patch releases, generic blog opinions, tutorials, or anything duplicating existing AtmacaLog articles.
 
 ${focusBlock}

@@ -86,14 +86,14 @@ export const PRIMARY_FEED_SOURCES = [
     name: 'arXiv cs.SE & cs.CY',
     professionHint: 'software',
     type: 'atom',
-    url: 'https://export.arxiv.org/api/query?search_query=(cat:cs.SE+OR+cat:cs.CY+OR+cat:cs.HC)+AND+(ti:AI+OR+ti:LLM+OR+ti:agent+OR+ti:clinical+OR+ti:legal+OR+ti:design)&sortBy=submittedDate&sortOrder=descending&max_results=12',
+    url: 'https://export.arxiv.org/api/query?search_query=(cat:cs.SE+OR+cat:cs.CY+OR+cat:cs.HC)+AND+(ti:AI+OR+ti:LLM+OR+ti:agent+OR+ti:clinical+OR+ti:legal+OR+ti:design)&sortBy=submittedDate&sortOrder=descending&max_results=20',
   },
   {
     id: 'pubmed-clinical-ai',
     name: 'PubMed Clinical AI Trials',
     professionHint: 'medicine',
     type: 'pubmed',
-    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=(%22artificial+intelligence%22%5BTitle%5D+OR+%22large+language+model%22%5BTitle%5D)+AND+(randomized%5BTitle/Abstract%5D+OR+trial%5BTitle/Abstract%5D+OR+cohort%5BTitle/Abstract%5D)&retmax=8&sort=pub+date&retmode=json',
+    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=(%22artificial+intelligence%22%5BTitle%5D+OR+%22large+language+model%22%5BTitle%5D)+AND+(randomized%5BTitle/Abstract%5D+OR+trial%5BTitle/Abstract%5D+OR+cohort%5BTitle/Abstract%5D)&retmax=15&sort=pub+date&retmode=json',
   },
   {
     id: 'ec-digital-strategy',
@@ -111,10 +111,17 @@ export const PRIMARY_FEED_SOURCES = [
   },
   {
     id: 'hn-primary-filter',
-    name: 'Hacker News (Primary Domains Only)',
+    name: 'Hacker News Recent (Primary Domains Only)',
     professionHint: 'software',
     type: 'hn-algolia',
     url: 'https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points>80&hitsPerPage=40',
+  },
+  {
+    id: 'hn-primary-6m-top',
+    name: 'Hacker News 6-Month High-Engagement (Primary Domains Only)',
+    professionHint: 'software',
+    type: 'hn-algolia-6m',
+    url: 'https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=50',
   },
 ];
 
