@@ -150,7 +150,7 @@ export function loadInventory(contentDir) {
   };
 }
 
-export function checkCadenceGate({ inventory, maxPerDay = 2, cooldownHours = 4, lastPublishedIso = null, force = false }) {
+export function checkCadenceGate({ inventory, maxPerDay = 24, cooldownHours = 0, lastPublishedIso = null, force = false }) {
   if (force) {
     return { allowed: true, reason: 'Forced override enabled.' };
   }
@@ -160,7 +160,7 @@ export function checkCadenceGate({ inventory, maxPerDay = 2, cooldownHours = 4, 
       reason: `Daily cap reached (${inventory.publishedTodayCount}/${maxPerDay} signals published on ${inventory.todayIso}).`,
     };
   }
-  if (lastPublishedIso) {
+  if (lastPublishedIso && cooldownHours > 0) {
     const elapsedMs = Date.now() - Date.parse(lastPublishedIso);
     const minMs = cooldownHours * 3600 * 1000;
     if (!Number.isNaN(elapsedMs) && elapsedMs < minMs) {
@@ -172,4 +172,36 @@ export function checkCadenceGate({ inventory, maxPerDay = 2, cooldownHours = 4, 
     }
   }
   return { allowed: true, reason: '' };
+}
+
+/**
+ * Resolves the accurate publishedAt date (YYYY-MM-DD) for a signal.
+ * If the primary source is from an earlier date within the lookback window (default 180 days / 6 months),
+ * preserves the story's original publication date so historical/backfill items appear at their real date.
+ */
+export function resolveSignalPublishedDate(candidateDate, todayIso, maxAgeDays = 180) {
+  const safeToday = /^\d{4}-\d{2}-\d{2}$/.test(todayIso || '')
+    ? todayIso
+    : new Date().toISOString().slice(0, 10);
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(candidateDate || '')) {
+    return safeToday;
+  }
+
+  const candTs = Date.parse(`${candidateDate}T00:00:00Z`);
+  const todayTs = Date.parse(`${safeToday}T00:00:00Z`);
+  if (Number.isNaN(candTs) || Number.isNaN(todayTs)) {
+    return safeToday;
+  }
+
+  if (candTs > todayTs) {
+    return safeToday;
+  }
+
+  const ageDays = (todayTs - candTs) / (86400 * 1000);
+  if (ageDays <= maxAgeDays) {
+    return candidateDate;
+  }
+
+  return safeToday;
 }
