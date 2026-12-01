@@ -18,7 +18,7 @@ import {
 } from './dedupe.mjs';
 import { resolveProviderConfig } from './llm-client.mjs';
 import { evaluateSkepticVerdict } from '../02_skeptic/index.mjs';
-import { validateAllContent } from './validate-content.mjs';
+import { validateAllContent, validateSignalObject } from './validate-content.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = path.resolve(__dirname, '../../src/content');
@@ -116,11 +116,56 @@ assert.equal(resolveProviderConfig({ GEMINI_API_KEY: 'AIzaTest' }).provider, 'ge
 assert.equal(resolveProviderConfig({ OPENAI_API_KEY: 'sk-test' }).provider, 'openai');
 assert.equal(resolveProviderConfig({ ANTHROPIC_API_KEY: 'sk-ant-test' }).provider, 'anthropic');
 
-// 8. Full 6-language content validation parity
+// 8. Anti-AI-slop negative constraints (translation-Turkish + X değil, Y)
+const sloppyDraft = {
+  id: 'SIG-2026-999',
+  translationKey: 'test-slop',
+  lang: 'tr',
+  slug: 'test-slop',
+  editorId: 'kerem-law',
+  publishedAt: '2026-12-01',
+  readTimeMinutes: 2,
+  profession: 'law',
+  secondaryProfessions: [],
+  signalStrength: 'high',
+  gundemTitle: 'test gundem basligi',
+  title: 'Test başlığı yeterince uzun',
+  subtitle: 'Kritik bir yanılgı oluştu ve uzun raporlar pratik koruma üretmiyor.',
+  sourcePlatforms: ['EUR-Lex', 'European Commission'],
+  stats: { likes: 0, comments: 0, saves: 0 },
+  shift: {
+    trigger: { headline: 'Kısa tetikleyici', detail: 'Detay cümlesi burada yer alıyor.' },
+    commoditized: { headline: 'Kısa sıradanlaşan', detail: 'Detay cümlesi burada yer alıyor.' },
+    newValue: { headline: 'Kısa yeni değer', detail: 'Görev artık metin özetlemek değil, teknik sistem kurmak.' },
+  },
+  fieldPulse: {
+    summary: ['İlk madde yeterince uzun yazıldı.', 'İkinci madde yeterince uzun yazıldı.'],
+    keyMetric: { value: '2 Aralık', label: 'Son gün etiketi' },
+    whoFeelsItFirst: 'Avukatlar ve yazılımcılar',
+  },
+  deepDive: {
+    analysis: [
+      'Bu paragraf yeterince uzun bir giriş cümlesi içeriyor.',
+      'İkinci paragraf yeterince uzun ve somut bilgi içeriyor.',
+    ],
+    actionItems: [
+      { timeframe: 'Bugün', title: 'İlk aksiyon', detail: 'Yazılımcılarla oturup etiketi ekle.' },
+      { timeframe: 'Bu hafta', title: 'İkinci aksiyon', detail: 'Arayüzdeki uyarıyı canlıda kontrol et.' },
+    ],
+    watchOut: 'Yüksek riskli değiliz demek kimseyi kurtarmıyor.',
+  },
+  mentalModel: 'Yani özetle: "Etiketi koda koyun yoksa ceza yersiniz."',
+  sources: [{ name: 'European Commission. (2026). Article 50 guidelines.', type: 'Resmi Kılavuz', url: 'https://eur-lex.europa.eu/' }],
+};
+const slopRes = validateSignalObject(sloppyDraft, 'tr/test-slop.json');
+assert.ok(slopRes.errors.some((e) => e.includes('kritik bir yanılgı oluştu')), 'Should block translation-ese');
+assert.ok(slopRes.errors.some((e) => e.includes('X değil, Y')), 'Should block X değil, Y AI contrast formula');
+
+// 9. Full 6-language content validation parity
 const validation = validateAllContent();
 assert.equal(validation.ok, true, `Content validation failed: ${validation.errors.join('; ')}`);
 assert.equal(validation.fileCount, validation.signalCount * 6, 'Every signal must exist in all 6 languages');
 
 console.log(
-  `[PIPELINE TESTS PASSED] Deduplication, cadence gate, Skeptic thresholds, provider auto-detection, and 6-lang parity (${validation.fileCount} files) verified.`
+  `[PIPELINE TESTS PASSED] Deduplication, cadence gate, Skeptic thresholds, anti-slop negative constraints, provider auto-detection, and 6-lang parity (${validation.fileCount} files) verified.`
 );

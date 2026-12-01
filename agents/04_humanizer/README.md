@@ -1,5 +1,5 @@
 # 04 — Humanizer (`agents/04_humanizer/index.mjs`)
 
-Enforces crisp editorial cadence (<= 20-word sentences), removes banned AI clichés, verifies APA 7th citation & bias-free clinical norms, and runs up to 2 deterministic auto-repair passes.
+Runs the "Explain to a friend over coffee" jargon-translation and Anti-AI-Slop pass: bans `"X değil, Y"` / `"Not X, but Y"` contrasts, removes translationese, replaces abstract departments/risks with real humans and concrete stakes, enforces varied rhythm, and runs deterministic repair loops.
 
 *Status: Active in production 5-stage hourly pipeline.*

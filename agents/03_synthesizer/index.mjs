@@ -1,14 +1,15 @@
 /**
  * Stage 03 — Synthesizer
  * Reads the vetted primary source URL(s) and synthesizes verified facts
- * into the canonical English AtmacaLog causal schema (Trigger -> Commoditized -> New Value)
- * with APA 7th references.
+ * into the canonical English AtmacaLog 4-step Coffee-Table format
+ * (Hook -> 1. Misconception -> 2. Real Story -> 3. Action -> 4. Takeaway + TL;DR quote)
+ * with auditable APA 7th references.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EDITORIAL_CHARTER } from '../pipeline/editorial-rules.mjs';
+import { EDITORIAL_CHARTER, FOUR_STEP_LABELS } from '../pipeline/editorial-rules.mjs';
 import { slugifyAscii } from '../pipeline/dedupe.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -65,6 +66,8 @@ export async function runSynthesizer(llm, winner, inventory) {
     }))
   );
 
+  const labels = FOUR_STEP_LABELS.en;
+
   const prompt = `
 Produce ONE canonical English ("en") AtmacaLog signal JSON object grounded strictly in the vetted candidate and fetched primary source excerpts below.
 
@@ -79,7 +82,7 @@ FIXED METADATA:
   * medicine -> "selin-med"
   * design -> "defne-design"
   * psychology or student -> "ece-edu"
-- readTimeMinutes: 3 or 4
+- readTimeMinutes: 2 or 3
 - stats: {"likes": 0, "comments": 0, "saves": 0}
 - initialComments: []
 - translationKey: clean lowercase ASCII kebab-case unique key (not in: ${inventory.existingKeys.join(', ')})
@@ -87,13 +90,19 @@ FIXED METADATA:
 - sourcePlatforms: 2 to 4 concise primary source names (e.g., ["NEJM AI", "PubMed"] or ["EUR-Lex", "European Commission"])
 - sources: MUST include the verified primary URL(s) from the candidate below, formatted strictly in APA 7th reference style with "(Year)" or "(Year, Month Day)". NEVER invent URLs.
 
-EDITORIAL STRUCTURE:
-- gundemTitle: concise lowercase sidebar headline (<= 75 chars)
-- shift: concrete Trigger -> Commoditized -> New Value causal shift
-- fieldPulse.summary: 3 crisp bullets with exact verified metrics & APA 7th in-text citations
-- deepDive.analysis: 3 to 4 crisp paragraphs with APA 7th in-text citations
-- deepDive.actionItems: 3 concrete timeframe-based practitioner actions
-- EVERY sentence MUST be <= 20 words (NEVER exceed 24 words).
+VOICE & FIXED 4-STEP STRUCTURE (MANDATORY):
+Write like you are explaining this over coffee to a sharp developer or colleague — plain, concrete, zero corporate/legal stiffness:
+- deepDive.analysis MUST contain EXACTLY 5 tight paragraphs:
+  0: One crisp hook sentence stating the concrete event or trap.
+  1: "${labels.step1} ..." (1-2 plain sentences on what people assume or what triggered the story)
+  2: "${labels.step2} ..." (1-2 plain sentences on the missed date, hard number, or hidden catch; link key technical/legal terms inline like [Term](https://verified-url) and explain what they mean in plain words)
+  3: "${labels.step3} ..." (1-2 concrete sentences on what devs, lawyers, doctors, or teams must change in code or workflow)
+  4: "${labels.step4} ..." (1-2 sentences naming real people/roles and concrete consequences like fines, lost time, or busted margins)
+- mentalModel MUST be ONE punchy quoted TL;DR starting with "${labels.tldrPrefix} \\"...\\"" (under 300 chars).
+- NEVER use "Not X, but Y" / "It's not about X, it's about Y" contrast templates.
+- Vary sentence lengths naturally (no robotic metronome staccato).
+- fieldPulse.summary: 3 punchy plain-language bullets with exact numbers.
+- deepDive.actionItems: 3 concrete actions naming exact human roles.
 
 VETTED CANDIDATE:
 ${JSON.stringify(winner.candidate, null, 2)}
@@ -106,10 +115,9 @@ ${JSON.stringify(excerpts, null, 2)}
     system: EDITORIAL_CHARTER,
     prompt,
     schema: SIGNAL_SCHEMA,
-    temperature: 0.2,
+    temperature: 0.25,
   });
 
-  // Enforce deterministic fixed fields
   draft.id = inventory.nextId;
   draft.lang = 'en';
   draft.publishedAt = inventory.todayIso;

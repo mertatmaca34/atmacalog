@@ -3,9 +3,9 @@
  * AtmacaLog 6-Language Content & Editorial Quality Validator
  * Enforces:
  *  1. Astro Content Collection Zod-parity schema & 6-language (en/es/de/fr/pt/tr) parity
- *  2. Short, punchy sentence ceiling (max 25 words per sentence)
- *  3. APA 7th edition citation & reference formatting + bias-free clinical norms
- *  4. Anti-slop AI cliché blocklist across all 6 languages
+ *  2. Anti-AI-Slop negative constraints: banned clichés, translation-Turkish phrasing, and "X değil, Y" contrast spam
+ *  3. Natural rhythm ceiling (max 45 words per sentence — prevents walls of text without forcing robotic metronome rhythm)
+ *  4. Strict APA 7th reference list & verified HTTP(S) primary source URLs
  */
 
 import fs from 'node:fs';
@@ -20,22 +20,29 @@ export const LANGS = ['en', 'es', 'de', 'fr', 'pt', 'tr'];
 const PROFESSIONS = new Set(['software', 'medicine', 'law', 'design', 'psychology', 'student']);
 const EDITORS = new Set(['mert-models', 'kaan-eng', 'kerem-law', 'selin-med', 'defne-design', 'ece-edu']);
 const STRENGTHS = new Set(['high', 'emerging', 'structural']);
-const MAX_WORDS_PER_SENTENCE = 25;
+const MAX_WORDS_PER_SENTENCE = 45;
 
 const BANNED_CLICHES = [
-  // English
+  // English clichés & AI slop
   'game-changer',
   'game changer',
   'delve into',
   "in today's fast-paced",
   'paradigm shift',
   'double-edged sword',
-  // Turkish
+  'reshapes the landscape',
+  // Turkish AI clichés & translation-ese
   'oyun değiştirici',
   'devrim niteliğinde',
   'sihirli değnek',
   'tartışma teorik olmaktan çıktı',
   'iki ucu keskin',
+  'kritik bir yanılgı oluştu',
+  'pratik koruma üretmiyor',
+  'süreçleri dönüştürüyor',
+  'önem arz ediyor',
+  'denetlenebilir etiketleme kanıtı',
+  'ciro bazlı yaptırımlar',
   // French
   'changer la donne',
   'révolutionnaire',
@@ -54,6 +61,13 @@ const BANNED_CLICHES = [
   'divisor de águas',
 ];
 
+const AI_CONTRAST_PATTERNS = [
+  // Turkish "X değil, Y" dramatic contrast crutch
+  /\b\w+(?:de|da|te|ta|mek|mak|ten|tan)\s+değil,\s+/gi,
+  // English "It's not X, it's Y" / "not about X, but Y"
+  /\bit(?:'s| is)\s+not\s+(?:just\s+|about\s+)?[^.!?]{2,40},\s*(?:it(?:'s| is)|but)\b/gi,
+];
+
 const APA_BIAS_BLOCKLIST = [
   'dert dinlemek',
   'dertleşme',
@@ -70,19 +84,25 @@ function isValidIsoDate(val) {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
+function stripMarkdownLinks(text) {
+  return String(text || '').replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g, '$1');
+}
+
 export function splitSentences(text) {
   if (!text || typeof text !== 'string') return [];
-  const protectedText = text
+  const plain = stripMarkdownLinks(text);
+  const protectedText = plain
     .replace(
       /\b(ve ark|et al|Ill|Gen|Assemb|No|Dr|St|vs|vb|ör|dec|nov|dic|dez|déc|jan|feb|sept|oct|Art|Nr|Abs|bzw|ca|usw|p|H\.B|U\.S|n\.º|1\.º)\./gi,
       '$1__DOT__'
     )
+    .replace(/^([1-4])\.\s+/gm, '$1__STEP__ ')
     .replace(/\b(\d{1,2})\.\s+(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jan|Feb|Mär|Apr|Jun|Jul|Aug|Sep|Okt|Nov|Dez)/gi, '$1__DOT__ $2')
     .replace(/(\d)\.(\d)/g, '$1__DEC__$2');
 
   return protectedText
     .split(/(?<=[.!?])\s+/)
-    .map((s) => s.replace(/__DOT__/g, '.').replace(/__DEC__/g, '.').trim())
+    .map((s) => s.replace(/__DOT__/g, '.').replace(/__DEC__/g, '.').replace(/__STEP__/g, '.').trim())
     .filter(Boolean);
 }
 
@@ -138,13 +158,12 @@ export function validateSignalObject(signal, fileLabel) {
   reqStr(signal.gundemTitle, 'gundemTitle', 6, 95);
   reqStr(signal.title, 'title', 10, 165);
   reqStr(signal.subtitle, 'subtitle', 15, 320);
-  reqStr(signal.mentalModel, 'mentalModel', 15, 280);
+  reqStr(signal.mentalModel, 'mentalModel', 15, 360);
 
   if (!Array.isArray(signal.sourcePlatforms) || signal.sourcePlatforms.length < 2) {
     errors.push(`${fileLabel}: sourcePlatforms must have at least 2 entries.`);
   }
 
-  // Stats check
   if (
     !signal.stats ||
     !Number.isInteger(signal.stats.likes) ||
@@ -154,7 +173,6 @@ export function validateSignalObject(signal, fileLabel) {
     errors.push(`${fileLabel}: stats must contain integer likes, comments, and saves.`);
   }
 
-  // Shift checks
   for (const k of ['trigger', 'commoditized', 'newValue']) {
     const step = signal.shift?.[k];
     if (!step) {
@@ -165,7 +183,6 @@ export function validateSignalObject(signal, fileLabel) {
     }
   }
 
-  // FieldPulse checks
   if (!Array.isArray(signal.fieldPulse?.summary) || signal.fieldPulse.summary.length < 2 || signal.fieldPulse.summary.length > 4) {
     errors.push(`${fileLabel}: fieldPulse.summary must contain 2–4 strings.`);
   }
@@ -173,7 +190,6 @@ export function validateSignalObject(signal, fileLabel) {
   reqStr(signal.fieldPulse?.keyMetric?.label, 'fieldPulse.keyMetric.label', 4, 220);
   reqStr(signal.fieldPulse?.whoFeelsItFirst, 'fieldPulse.whoFeelsItFirst', 8, 240);
 
-  // DeepDive checks
   if (!Array.isArray(signal.deepDive?.analysis) || signal.deepDive.analysis.length < 2) {
     errors.push(`${fileLabel}: deepDive.analysis must contain at least 2 paragraphs.`);
   }
@@ -188,7 +204,6 @@ export function validateSignalObject(signal, fileLabel) {
   }
   reqStr(signal.deepDive?.watchOut, 'deepDive.watchOut', 12, 340);
 
-  // Sources & APA 7th reference checks
   if (!Array.isArray(signal.sources) || signal.sources.length < 1) {
     errors.push(`${fileLabel}: sources must contain at least 1 primary source.`);
   } else {
@@ -214,7 +229,6 @@ export function validateSignalObject(signal, fileLabel) {
     }
   }
 
-  // Collect all prose fields for sentence-length, cliché, and APA checks
   const proseBlocks = [
     { name: 'subtitle', text: signal.subtitle },
     { name: 'shift.trigger.detail', text: signal.shift?.trigger?.detail },
@@ -231,11 +245,19 @@ export function validateSignalObject(signal, fileLabel) {
   let totalSentences = 0;
   let maxSentenceWords = 0;
 
-  const fullTextLower = [signal.title, ...proseBlocks.map((b) => b.text || '')].join('\n').toLowerCase();
+  const fullTextPlain = [signal.title, ...proseBlocks.map((b) => stripMarkdownLinks(b.text || ''))].join('\n');
+  const fullTextLower = fullTextPlain.toLowerCase();
 
   for (const cliché of BANNED_CLICHES) {
     if (fullTextLower.includes(cliché)) {
-      errors.push(`${fileLabel}: contains banned AI cliché "${cliché}".`);
+      errors.push(`${fileLabel}: contains banned AI cliché / translation-ese "${cliché}".`);
+    }
+  }
+
+  for (const pattern of AI_CONTRAST_PATTERNS) {
+    const hits = fullTextPlain.match(pattern) || [];
+    if (hits.length > 0) {
+      errors.push(`${fileLabel}: contains banned "X değil, Y" / "Not X, but Y" AI contrast formula ("${hits[0].trim()}").`);
     }
   }
 
@@ -269,18 +291,7 @@ export function validateSignalObject(signal, fileLabel) {
     }
   }
 
-  if (['psychology', 'medicine', 'student'].includes(signal.profession)) {
-    const bodyText = [...(signal.fieldPulse?.summary || []), ...(signal.deepDive?.analysis || [])].join(' ');
-    const hasApaInText = /\((?:[A-ZÇĞİÖŞÜÄÖÜÁÉÍÓÚÑ][^()]{1,45},\s*(?:19|20)\d{2}|(?:19|20)\d{2})\)/.test(bodyText);
-    if (!hasApaInText) {
-      errors.push(`${fileLabel}: missing APA 7th author-year in-text citation (e.g., "(Author et al., 2026)").`);
-    }
-  }
-
   const avgWords = totalSentences ? +(totalWords / totalSentences).toFixed(1) : 0;
-  if (avgWords > 18) {
-    warnings.push(`${fileLabel}: average sentence length is ${avgWords} words (target <= 17).`);
-  }
 
   return { errors, warnings, stats: { totalSentences, avgWords, maxSentenceWords } };
 }
@@ -350,7 +361,6 @@ export function validateAllContent() {
     }
   }
 
-  // Verify 6-language translation parity (en, es, de, fr, pt, tr)
   for (const [tKey, entries] of byTranslationKey.entries()) {
     const langsPresent = new Set(entries.map((e) => e.lang));
     for (const lang of LANGS) {
@@ -398,5 +408,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (const e of result.errors) console.error(`  - ${e}`);
     process.exit(1);
   }
-  console.log('All 6-language schema, sentence-length, APA 7th citation, and anti-slop checks PASSED.');
+  console.log('All 6-language schema, anti-AI-slop, and APA 7th reference checks PASSED.');
 }
