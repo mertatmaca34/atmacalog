@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EDITORIAL_CHARTER, FOUR_STEP_LABELS } from '../pipeline/editorial-rules.mjs';
+import { EDITORIAL_CHARTER } from '../pipeline/editorial-rules.mjs';
 import { slugifyAscii } from '../pipeline/dedupe.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -66,8 +66,6 @@ export async function runSynthesizer(llm, winner, inventory) {
     }))
   );
 
-  const labels = FOUR_STEP_LABELS.en;
-
   const prompt = `
 Produce ONE canonical English ("en") AtmacaLog signal JSON object grounded strictly in the vetted candidate and fetched primary source excerpts below.
 
@@ -90,15 +88,12 @@ FIXED METADATA:
 - sourcePlatforms: 2 to 4 concise primary source names (e.g., ["NEJM AI", "PubMed"] or ["EUR-Lex", "European Commission"])
 - sources: MUST include the verified primary URL(s) from the candidate below, formatted strictly in APA 7th reference style with "(Year)" or "(Year, Month Day)". NEVER invent URLs.
 
-VOICE & FIXED 4-STEP STRUCTURE (MANDATORY):
-Write like you are explaining this over coffee to a sharp developer or colleague — plain, concrete, zero corporate/legal stiffness:
-- deepDive.analysis MUST contain EXACTLY 5 tight paragraphs:
-  0: One crisp hook sentence stating the concrete event or trap.
-  1: "${labels.step1} ..." (1-2 plain sentences on what people assume or what triggered the story)
-  2: "${labels.step2} ..." (1-2 plain sentences on the missed date, hard number, or hidden catch; link key technical/legal terms inline like [Term](https://verified-url) and explain what they mean in plain words)
-  3: "${labels.step3} ..." (1-2 concrete sentences on what devs, lawyers, doctors, or teams must change in code or workflow)
-  4: "${labels.step4} ..." (1-2 sentences naming real people/roles and concrete consequences like fines, lost time, or busted margins)
-- mentalModel MUST be ONE punchy quoted TL;DR starting with "${labels.tldrPrefix} \\"...\\"" (under 300 chars).
+VOICE & NATURAL HUMAN FLOW (MANDATORY):
+Write directly like one sharp person explaining what happened to a friend — zero corporate stiffness, zero beating around the bush:
+- deepDive.analysis MUST contain 3 to 4 tight, natural paragraphs (~110-190 words total):
+  * NEVER use numbered template labels or formulaic prefixes like "1. What people get wrong:", "2. The real story:", "3. What they have to do:", "4. The takeaway:".
+  * Just tell it straight: what happened and what people miss, the exact numbers/catch (with inline verified [Term](https://...) links explained plainly), and what devs/lawyers/doctors actually need to change.
+- mentalModel MUST be ONE crisp, plain-spoken takeaway sentence (under 260 chars) — no robotic wrapper prefixes.
 - NEVER use "Not X, but Y" / "It's not about X, it's about Y" contrast templates.
 - Vary sentence lengths naturally (no robotic metronome staccato).
 - fieldPulse.summary: 3 punchy plain-language bullets with exact numbers.

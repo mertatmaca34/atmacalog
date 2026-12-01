@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EDITORIAL_CHARTER, FOUR_STEP_LABELS } from '../pipeline/editorial-rules.mjs';
+import { EDITORIAL_CHARTER } from '../pipeline/editorial-rules.mjs';
 import { slugifyAscii } from '../pipeline/dedupe.mjs';
 import { validateSignalObject } from '../pipeline/validate-content.mjs';
 
@@ -21,24 +21,18 @@ const SIGNAL_SCHEMA = JSON.parse(
 );
 
 export async function runHumanizer(llm, draftEn) {
-  console.log('\n[04 HUMANIZER] Running Coffee-Table Jargon Translation & Anti-AI-Slop polish...');
-  const labels = FOUR_STEP_LABELS.en;
+  console.log('\n[04 HUMANIZER] Running direct human-talk & Anti-AI-Slop polish...');
 
   const polishPrompt = `
-Surgically edit this canonical English AtmacaLog signal JSON so it sounds like a sharp friend explaining it over coffee — zero corporate stiffness, zero AI clichés.
+Surgically edit this canonical English AtmacaLog signal JSON so it sounds like a sharp human explaining it straight to a friend — zero corporate stiffness, zero beating around the bush, zero AI clichés.
 
 STRICT HUMANIZER AUDIT:
 1. Keep 100% of verified facts, dates, metrics, author names, and exact source URLs unchanged.
-2. Check \`deepDive.analysis\`: MUST be 5 crisp paragraphs:
-   - [0]: 1-sentence hook
-   - [1]: "${labels.step1} ..."
-   - [2]: "${labels.step2} ..."
-   - [3]: "${labels.step3} ..."
-   - [4]: "${labels.step4} ..."
-3. Check \`mentalModel\`: MUST be a single punchy street-smart quote starting with "${labels.tldrPrefix} \\"...\\"".
+2. Check \`deepDive.analysis\`: MUST be 3 to 4 tight, natural paragraphs (~110-190 words total). STRIP OUT any robotic numbered template headers ("1. What people get wrong:", "2. The real story:", "3. What they have to do:", "4. The takeaway:"). Just tell it directly.
+3. Check \`mentalModel\`: ONE crisp, natural closing sentence with no stiff boilerplate wrapper.
 4. DESTROY any "Not X, but Y" / "It's not about X, it's about Y" contrast formulas. Rewrite them as direct, natural statements.
 5. TRANSLATE jargon: whenever a technical/legal term appears, keep its verified [Term](https://...) link on first mention and explain what it actually does in everyday words.
-6. CONCRETE ACTORS & CONSEQUENCES: replace abstract departments ("in-house legal teams", "engineering orgs") with people ("lawyers", "developers", "doctors"), and abstract risks ("turnover-based sanctions") with plain stakes ("fines tied to annual revenue").
+6. CONCRETE PEOPLE & STAKES: replace abstract departments ("in-house legal teams", "engineering orgs") with people ("lawyers", "developers", "doctors"), and abstract risks with plain stakes ("fines tied to annual revenue", "bugs ship to production").
 7. BREAK METRONOME RHYTHM: vary sentence length naturally — pair a fuller plain explanation with a short, direct punch.
 8. Keep sources[].name strictly in APA 7th format WITH "(Year)".
 9. Preserve id, translationKey, lang ("en"), slug, editorId, publishedAt, profession, secondaryProfessions, signalStrength, stats, and initialComments.
