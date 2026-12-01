@@ -1,0 +1,94 @@
+{
+  "id": "SIG-2026-024",
+  "translationKey": "nejm-ai-llm-care-cost-3x-physicians",
+  "lang": "en",
+  "slug": "nejm-ai-llm-care-plans-cost-3x-physicians",
+  "editorId": "selin-med",
+  "publishedAt": "2026-10-15",
+  "readTimeMinutes": 3,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software",
+    "law"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "nejm ai: llm care plans cost 3.2x physician orders",
+  "title": "LLMs Recommend $314 in Care Where Doctors Spend $97: NEJM AI Audits 24 Models",
+  "subtitle": "Across 200 real outpatient and ER notes priced at 2026 Medicare rates, 20 general and 4 medical AI systems ordered 3.2 times as much testing and specialist care as treating physicians.",
+  "sourcePlatforms": [
+    "NEJM AI",
+    "Stanford Health Policy",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NEJM AI prices 4,800 AI treatment plans against 2026 Medicare rates",
+      "detail": "General-purpose LLMs averaged $314 per visit vs. $97 for treating physicians, and medical-specific models ran 2.7x to 3.5x higher."
+    },
+    "commoditized": {
+      "headline": "Unconstrained AI assessment-and-plan drafts",
+      "detail": "Default chatbot workups pad visits with boilerplate lab panels and extra referrals even when clinicians order nothing."
+    },
+    "newValue": {
+      "headline": "Clinical restraint, parsimonious order auditing, and cost-aware triage",
+      "detail": "Physicians and health systems now need clear guardrails that verify when watchful waiting beats automatic diagnostic escalation."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Aran et al. (2026) tested 24 AI systems across 200 deidentified outpatient and ER notes in [NEJM AI](https://ai.nejm.org/doi/10.1056/AIoa2600537), pricing every recommended test and referral under the 2026 [Medicare Physician Fee Schedule](https://healthpolicy.fsi.stanford.edu/news/comparative-cost-care-recommended-llms-vs-treating-physicians).",
+      "General-purpose models averaged $314 per visit compared with $97 for the treating physicians (+$216, 3.2x higher, p < .001), while specialized medical models ranged from 2.7x to 3.5x.",
+      "Treating clinicians ordered zero diagnostic tests in 66% of visits, yet every AI model added testing on those encounters, and cost-aware prompts only trimmed the gap to 2.5x or 1.4x."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Most medical AI benchmarks ask whether a model passes board exams or spots rare diagnoses. Aran et al. (2026) asked a question hospital CFOs and insurers care about just as much: what happens to the bill if doctors actually follow AI treatment plans?",
+      "Working from 200 real outpatient and emergency notes in [MTSamples](https://github.com/dviraran/mtsample_study), the Stanford and Technion team ran 24 AI systems (4,800 total plans) and priced every order against 2026 [Medicare](https://healthpolicy.fsi.stanford.edu/news/comparative-cost-care-recommended-llms-vs-treating-physicians) rates. General-purpose models averaged $314 per visit against $97 for treating physicians, driven by $105 in extra diagnostics, $111 in extra specialist referrals, and nearly double the new prescriptions (1.14 vs. 0.59).",
+      "Medical fine-tuning offered no relief, as four clinical AI tools still ran 2.7x to 3.5x above physician baseline. The trigger was simple: in the 66% of visits where the clinician ordered no tests at all, every AI system added routine lab panels anyway, and a 1,000-rating physician audit judged 22.4% of AI diagnostic spending inappropriate.",
+      "Prompting models to stay cost-aware cut the ratio to 2.5x, and a parsimonious prompt reached 1.4x, still above human care. Health systems deploying clinical decision support must audit over-ordering and preserve physician sign-off on every test and referral."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit AI decision-support order rates against baseline",
+        "detail": "Track lab, imaging, and referral counts per 100 visits before and after enabling clinical LLM suggestions in your EHR."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Require explicit clinical justification on routine panels",
+        "detail": "Configure clinical decision-support prompts to default to watchful waiting when red-flag criteria are absent."
+      },
+      {
+        "timeframe": "Quarter",
+        "title": "Add utilization cost to clinical AI procurement scorecards",
+        "detail": "Test vendor models on low-acuity outpatient notes for excess testing, not only diagnostic recall on complex vignettes."
+      }
+    ],
+    "watchOut": "Medical-specific LLMs are just as prone to defensive over-ordering as general chatbots; treating AI drafts as standing orders can inflate utilization fast."
+  },
+  "mentalModel": "Today's clinical LLMs default to defensive over-testing, so physicians must stay the gatekeepers of every order.",
+  "sources": [
+    {
+      "name": "Aran, D., Goldhaber-Fiebert, J. D., Many, I., Nguyen, A., Yang, D., & Shelly, S. (2026). Comparative cost of care recommended by large language models versus treating physicians. NEJM AI, 3(11), AIoa2600537.",
+      "type": "Peer-Reviewed Study",
+      "url": "https://ai.nejm.org/doi/10.1056/AIoa2600537"
+    },
+    {
+      "name": "Duff-Brown, B. (2026, November 4). Comparative cost of care recommended by LLMs vs. treating physicians. Stanford Health Policy, Freeman Spogli Institute.",
+      "type": "Institutional Report",
+      "url": "https://healthpolicy.fsi.stanford.edu/news/comparative-cost-care-recommended-llms-vs-treating-physicians"
+    },
+    {
+      "name": "Aran, D., Goldhaber-Fiebert, J. D., Many, I., Nguyen, A., Yang, D., & Shelly, S. (2026). Comparative cost of care recommended by clinicians vs. large language models (Code and dataset). GitHub.",
+      "type": "Open Dataset",
+      "url": "https://github.com/dviraran/mtsample_study"
+    }
+  ],
+  "initialComments": []
+}
