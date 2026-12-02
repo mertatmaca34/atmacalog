@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-098",
+  "translationKey": "openai-combatting-adversarial-distillation",
+  "lang": "en",
+  "slug": "openai-combatting-adversarial-distillation-reasoning-traces",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-20",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "openai cuts reasoning-trace extraction from 54% to 0.2% in gpt-6.2",
+  "title": "OpenAI Cuts Reasoning Extraction From 54% to 0.2% in GPT-6.2 and Ties CoT to Unedited History",
+  "subtitle": "Published November 20, 2026, OpenAI's anti-distillation stack now scans tool-call arguments for leaked reasoning and drops saved chain-of-thought whenever an earlier message changes.",
+  "sourcePlatforms": [
+    "OpenAI",
+    "ExploitBench / SEC-bench Pro"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI detailed GPT-6.2 anti-distillation defenses on November 20, 2026",
+      "detail": "Adaptive black-box extraction of earlier protected reasoning fell from 54.0% on GPT-6 Astra to 0.2% on GPT-6.2 Astra."
+    },
+    "commoditized": {
+      "headline": "Reusing encrypted reasoning across edited threads or mixed models",
+      "detail": "Rewriting an earlier turn now drops downstream reasoning in the API, and older model families can no longer read GPT-6.2 traces."
+    },
+    "newValue": {
+      "headline": "Append-only agent histories and tool-argument leak monitoring",
+      "detail": "Engineering teams keep conversation prefixes immutable and handle classifier blocks on streaming tool-call arguments cleanly."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenAI reported on November 20, 2026 that [protected reasoning](https://openai.com/index/combatting-adversarial-distillation) (the hidden chain-of-thought steps behind an answer) transfers more offensive cyber skill during distillation than summaries alone.",
+      "In adaptive black-box red-teaming, earlier-turn extraction fell from 54.0% on GPT-6 Astra to 0.2% on GPT-6.2 Astra, while current-turn extraction dropped from 22.9% to 0.9%.",
+      "Under the updated API rules, [tool-call arguments](https://openai.com/index/combatting-adversarial-distillation) face live output classifiers, and editing an earlier message drops all following reasoning."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Developers using OpenAI's reasoning models just got a quiet API constraint alongside a major security update. On November 20, 2026, OpenAI published its [anti-distillation defense report](https://openai.com/index/combatting-adversarial-distillation) showing why hidden chain-of-thought traces sit at the center of model cloning.",
+      "In a controlled teacher-student test, OpenAI fine-tuned the same pretrained model on coding and defensive cybersecurity runs from Astra-level teachers. Students given exact [protected reasoning](https://openai.com/index/combatting-adversarial-distillation) (raw internal thinking steps) beat students given public summaries on ExploitBench and SEC-bench Pro, and stayed ahead at top inference budgets after reinforcement learning.",
+      "To stop attackers from harvesting those traces, GPT-6.2 Astra and Sol combine adversarial training, input and output classifiers, and strict history binding. Adaptive black-box extraction of earlier turns dropped from 54.0% on GPT-6 Astra to 0.2% on GPT-6.2 Astra, and current-turn extraction fell from 22.9% to 0.9%.",
+      "For production engineers, two mechanics matter immediately. Output classifiers now scan [tool-call arguments](https://openai.com/index/combatting-adversarial-distillation) in streaming and non-streaming calls, and rewriting any prior prompt forces the API to discard downstream reasoning."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Keep multi-turn agent message prefixes append-only",
+        "detail": "Avoid mutating earlier user or tool messages mid-session if your harness relies on preserving GPT-6.2 Astra or Sol reasoning state."
+      },
+      {
+        "timeframe": "14 Days",
+        "title": "Handle classifier blocks inside tool-call streams",
+        "detail": "Ensure JSON parsers and retry handlers recover cleanly when output classifiers halt a streaming tool-call argument."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Separate older model fallbacks from GPT-6.2 reasoning caches",
+        "detail": "Verify your fallback router never passes GPT-6.2 protected reasoning payloads into older model families that are now blocked from reading them."
+      }
+    ],
+    "watchOut": "OpenAI tested extraction against its own adaptive red-teamers and did not publish raw ExploitBench scores, while account-network bans and cross-provider indicator sharing can flag automated scraping patterns."
+  },
+  "mentalModel": "Keep agent message histories append-only on GPT-6.2 because editing an earlier turn wipes following reasoning state.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, November 20). Combatting adversarial distillation. OpenAI.",
+      "type": "Official Safety & API Report",
+      "url": "https://openai.com/index/combatting-adversarial-distillation"
+    }
+  ],
+  "initialComments": []
+}

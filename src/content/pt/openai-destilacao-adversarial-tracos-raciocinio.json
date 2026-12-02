@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-098",
+  "translationKey": "openai-combatting-adversarial-distillation",
+  "lang": "pt",
+  "slug": "openai-destilacao-adversarial-tracos-raciocinio",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-20",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "openai reduz extracao de raciocinio de 54% para 0.2% no gpt-6.2",
+  "title": "OpenAI reduz extração de raciocínio de 54% para 0.2% no GPT-6.2 e vincula a cadeia ao histórico intacto",
+  "subtitle": "Publicado em 20 de novembro de 2026, o pacote antidestilação da OpenAI analisa argumentos de chamadas de ferramentas e descarta o raciocínio salvo sempre que uma mensagem anterior é alterada.",
+  "sourcePlatforms": [
+    "OpenAI",
+    "ExploitBench / SEC-bench Pro"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "A OpenAI detalhou as defesas antidestilação do GPT-6.2 em 20 de novembro de 2026",
+      "detail": "A extração adaptativa em caixa-preta de raciocínio anterior caiu de 54.0% no GPT-6 Astra para 0.2% no GPT-6.2 Astra."
+    },
+    "commoditized": {
+      "headline": "Reaproveitar raciocínio criptografado entre threads editadas ou modelos antigos",
+      "detail": "Reescrever um turno anterior faz a API descartar o raciocínio seguinte, e famílias antigas não leem mais traços do GPT-6.2."
+    },
+    "newValue": {
+      "headline": "Históricos de agentes somente de acréscimo e checagem de argumentos em ferramentas",
+      "detail": "Equipes mantêm prefixos de conversa imutáveis e tratam bloqueios de classificadores em argumentos de tool calls em streaming."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A OpenAI mostrou em 20 de novembro de 2026 que o [raciocínio protegido](https://openai.com/index/combatting-adversarial-distillation) (as etapas internas ocultas antes da resposta) transfere mais capacidade ciberofensiva na destilação do que resumos públicos.",
+      "Em red-teaming adaptativo de caixa-preta, a extração de turnos anteriores caiu de 54.0% no GPT-6 Astra para 0.2% no GPT-6.2 Astra, enquanto a do turno atual recuou de 22.9% para 0.9%.",
+      "Pelas novas regras da API, os [argumentos de chamadas de ferramentas](https://openai.com/index/combatting-adversarial-distillation) passam por classificadores de saída e editar uma mensagem antiga apaga o raciocínio posterior."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quem integra os modelos de raciocínio da OpenAI ganhou uma restrição prática na API junto ao reforço de segurança. Em 20 de novembro de 2026, a OpenAI publicou seu [relatório contra destilação adversarial](https://openai.com/index/combatting-adversarial-distillation) explicando por que traços internos viraram alvo central de clonagem.",
+      "Num experimento controlado entre professor e aluno, a OpenAI treinou o mesmo modelo base com execuções de código e cibersegurança defensiva de professores Astra. Alunos treinados com [raciocínio protegido](https://openai.com/index/combatting-adversarial-distillation) exato superaram os treinados com resumos no ExploitBench e no SEC-bench Pro após SFT e no maior orçamento de inferência após RL.",
+      "Para travar esse vazamento, GPT-6.2 Astra e Sol unem treino adversarial, classificadores de entrada e saída e vínculo estrito ao histórico. Em avaliação adaptativa de caixa-preta, a extração de pedidos anteriores caiu de 54.0% no GPT-6 Astra para 0.2% no GPT-6.2 Astra, e a do pedido atual baixou de 22.9% para 0.9%.",
+      "Em produção, duas mudanças pesam já. Classificadores de saída agora inspecionam [argumentos de ferramentas](https://openai.com/index/combatting-adversarial-distillation) em streaming e fora dele, e reescrever qualquer mensagem anterior faz a API descartar todo o raciocínio seguinte."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Manter históricos multi-turno apenas por acréscimo",
+        "detail": "Evite editar mensagens anteriores do usuário ou de ferramentas no meio da sessão quando o fluxo depender do estado de raciocínio do GPT-6.2."
+      },
+      {
+        "timeframe": "14 Dias",
+        "title": "Tratar interrupções em chamadas de ferramentas",
+        "detail": "Garanta que seus parsers JSON e rotinas de retentativa lidem bem quando um classificador bloquear um argumento em streaming."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Separar fallbacks antigos do cache do GPT-6.2",
+        "detail": "Confirme que o roteamento de contingência não envia cargas de raciocínio do GPT-6.2 para famílias antigas já bloqueadas."
+      }
+    ],
+    "watchOut": "A OpenAI mediu essas quedas contra seus próprios agentes automatizados de red-team sem divulgar notas brutas no ExploitBench, e sua detecção pune redes inteiras de contas com troca de indicadores entre provedores."
+  },
+  "mentalModel": "Mantenha históricos de agentes sem edição no GPT-6.2, porque alterar um turno anterior apaga o raciocínio seguinte.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, 20 de novembro). Combatting adversarial distillation. OpenAI.",
+      "type": "Relatório Oficial de Segurança e API",
+      "url": "https://openai.com/index/combatting-adversarial-distillation"
+    }
+  ],
+  "initialComments": []
+}
