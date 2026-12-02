@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-056",
+  "translationKey": "openai-research-acceleration-jagged-frontier",
+  "lang": "fr",
+  "slug": "openai-acceleration-recherche-frontiere-inegale",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "telemetrie openai : 2 400 $/jour en agents, 75 % d'echec sur le serving",
+  "title": "Télémétrie OpenAI : 2 400 $ par jour en agents de code, mais le code de serving échoue encore à 75 %",
+  "subtitle": "Les données internes d'OpenAI révèlent une dépense en agents double des salaires hors actions et 5,7 journées-agent par chercheur, avec un succès de 79 % en suivi contre 25 % sur le serving.",
+  "sourcePlatforms": [
+    "OpenAI Research",
+    "METR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI a publié sa télémétrie interne sur les coûts et succès des agents",
+      "detail": "En octobre 2026, la dépense médiane a atteint 2 400 $ par jour et par chercheur (23 000 $ au p90), avec 46 % de réussite autonome sur des tâches de 2 à 4 heures."
+    },
+    "commoditized": {
+      "headline": "Suivi routinier des entraînements et scripts de plusieurs heures",
+      "detail": "Les agents réussissent 79 % du suivi d'entraînements sans intervention, portant l'usage à 5,7 journées-agent (blocs de 8 heures) par chercheur et par jour."
+    },
+    "newValue": {
+      "headline": "Architecture d'inférence, lancements critiques et pilotage budgétaire",
+      "detail": "Les agents échouent encore sur 75 % du code de serving et 65 % des lancements, maintenant les ingénieurs seniors au cœur du dispositif."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le rapport d'OpenAI du 18 novembre sur [l'accélération de la recherche](https://openai.com/index/research-acceleration-jagged-frontier/) chiffre l'usage réel des agents : la médiane a atteint 2 400 $ par jour au tarif API en octobre (+62 %), et 23 000 $ pour le 90e centile.",
+      "Mesuré en [journées-agent](https://openai.com/index/research-acceleration-jagged-frontier/) (tranches de 8 heures d'exécution), le volume a été multiplié par 11, passant de 0,5 à 5,7 par jour, soit environ le double de la masse salariale hors actions.",
+      "L'autonomie reste très inégale : 79 % de réussite pour surveiller des entraînements, 35 % pour les lancer et seulement 25 % pour le code d'inférence et de serving, rejoignant le constat de [METR](https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/) sur le seuil de rentabilité humain-IA."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Beaucoup d'équipes techniques débattent pour savoir si les agents de code remplacent les développeurs, sans chiffrer ce que coûte un usage intensif en jetons. Le rapport publié le 18 novembre par OpenAI sur les indicateurs d'[auto-amélioration récursive (RSI)](https://openai.com/index/research-acceleration-jagged-frontier/) (la capacité de l'IA à accélérer la création de la génération suivante) ouvre pour la première fois ses comptes internes.",
+      "En octobre 2026, le chercheur médian consommait 2 400 $ par jour en agents au tarif API public, en hausse de 62 % par rapport aux 1 500 $ de septembre. Le dernier décile atteignait 23 000 $ par jour (+105 %). Sur l'organisation de recherche, cette dépense équivalait au double des rémunérations hors actions, tout en ne représentant que 2 % du calcul total. En [journées-agent](https://openai.com/index/research-acceleration-jagged-frontier/) (huit heures d'exécution), l'usage est passé de 0,5 à 5,7 par jour, et les chercheurs déclarent préférer céder 40 % de leurs effectifs ou 30 % de leur calcul plutôt que perdre les agents pendant trois mois.",
+      "Pourtant, l'autonomie se heurte vite aux systèmes complexes. Entre mars et octobre, le taux de succès sans intervention a doublé de 23 % à 46 % sur les tâches de 2 à 4 heures, et grimpé de 13 % à 35 % sur celles de 4 à 8 heures. Selon la nature du travail, l'écart reste brutal : 79 % de réussite en suivi d'entraînement, 35 % au lancement et seulement 25 % pour écrire du code d'inférence et de serving. Un pilote indépendant de [METR](https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/) du 30 novembre a montré un point de bascule similaire, les binômes humain-IA ne rattrapant les agents autonomes qu'au-delà de 1 100 à 2 100 $ de coût total salaires inclus.",
+      "Les directions techniques doivent budgéter les jetons comme une ligne d'effectif à part entière, confier la surveillance et les scripts bornés aux agents parallèles, et garder leurs ingénieurs seniors sur l'infrastructure de serving."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Séparer tâches automatisables et code critique",
+        "detail": "Confiez le suivi, le tri de logs et les scripts de 2 à 4 heures aux agents parallèles tout en gardant le serving sous contrôle humain."
+      },
+      {
+        "timeframe": "14 Jours",
+        "title": "Suivre le coût API face à la masse salariale",
+        "detail": "Mesurez la dépense API équivalente par développeur et rapportez-la au temps de relecture et aux tâches validées."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Verrouiller la validation avant de multiplier les agents",
+        "detail": "Avant de dépasser quatre agents simultanés par ingénieur, imposez des tests automatisés et un passage strict en préproduction."
+      }
+    ],
+    "watchOut": "Lancer des flottes d'agents simultanés sans harnais de test automatique fait exploser la facture API alors que 75 % des modifications de serving échouent encore."
+  },
+  "mentalModel": "Budgétez les agents de code comme des effectifs techniques et gardez vos seniors sur le serving là où l'autonomie échoue encore.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, November 18). Research acceleration: The jagged frontier. OpenAI.",
+      "type": "Rapport de Télémétrie",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+    },
+    {
+      "name": "Bravansky, M., & Mahamud, K. (2026, November 30). Measuring AI uplift on a fixed research task. METR.",
+      "type": "Note de Recherche",
+      "url": "https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/"
+    }
+  ],
+  "initialComments": []
+}
