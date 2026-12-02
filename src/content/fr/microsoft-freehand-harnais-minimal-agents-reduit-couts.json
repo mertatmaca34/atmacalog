@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-123",
+  "translationKey": "microsoft-freehand-minimal-agent-harness-bitter-lesson",
+  "lang": "fr",
+  "slug": "microsoft-freehand-harnais-minimal-agents-reduit-couts",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "microsoft freehand : un harnais minimal coupe les couts de 49 % sur modeles frontieres",
+  "title": "Microsoft Freehand Bat Codex, Claude Code et Gemini CLI dans les 11 Configurations en Rendant la Main au Modèle",
+  "subtitle": "Microsoft Research a testé un harnais bash d'environ 200 mots sur cinq benchmarks : l'échafaudage lourd aide les plus petits modèles mais freine les modèles frontières.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Microsoft Research (GitHub)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Microsoft Research a comparé harnais minimal et harnais lourds sur 5 benchmarks",
+      "detail": "Freehand a devancé Codex, Claude Code et Gemini CLI dans les 11 réglages frontières de 5,1 points en moyenne pour un coût réduit de 49 %."
+    },
+    "commoditized": {
+      "headline": "Enfermer les modèles frontières dans 20+ outils figés, timeouts fixes et compaction auto",
+      "detail": "Des coupures à 30 secondes et des outils de lecture figés ont provoqué 334 appels de suivi et 57 à 70 $ de facture là où un script coûtait moins de 10 $."
+    },
+    "newValue": {
+      "headline": "Adapter le harnais au palier de modèle : shell nu en pointe, garde-fous en dessous",
+      "detail": "Les équipes associent shell minimal, historique éditable et compteur de coûts aux modèles phares tout en gardant les harnais guidés pour Sonnet ou Sol."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une étude de Microsoft Research du 1er décembre 2026 (2026, [arXiv:2612.02442v1](https://arxiv.org/abs/2612.02442v1)) montre que les [harnais lourds](https://microsoft.github.io/FreeHand/) servent de béquille aux modèles intermédiaires mais brident les modèles frontières.",
+      "Remplacer workflows figés, 20+ outils et compaction auto par un prompt de 200 mots, un seul outil `bash`, un historique éditable et un compteur a gagné 5,1 points et réduit la facture de 49 % sur 11 configurations.",
+      "Sur Terminal-Bench 4 avec des modèles plus modestes (GPT-6 Sol, Claude Sonnet 5.5, DeepSeek V4.1 Flash), les harnais natifs gardent l'avantage de 5,1 à 6,7 points."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La plupart des équipes supposent qu'un agent de code travaille mieux avec de longues consignes, vingt outils spécialisés, des timeouts fixes et une compaction automatique du contexte. Microsoft Research a testé cette hypothèse avec [Freehand](https://github.com/microsoft/FreeHand), en réduisant l'interface à une description d'environ 200 mots (350 tokens), un outil `bash` où le modèle choisit chaque délai, un fichier d'historique modifiable et un compteur par tour.",
+      "Sur cinq benchmarks (Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1 et AutomationBench), Freehand a battu Codex, Claude Code et Gemini CLI dans les 11 réglages avec GPT-6-astra, Claude Opus 5.5 et Gemini 4 Carbon. Les scores progressent de 5,1 points en moyenne pour 49 % de coût en moins, et les concurrents ont mis 17 % à 62 % de temps supplémentaire lors d'exécutions simultanées.",
+      "Les traces expliquent l'écart. Sur une tâche d'OSWorld 2.1, Codex a enchaîné 430 appels et dépensé 57,45 $ avec ses outils GUI avant d'échouer, tandis que Freehand a écrit un script groupé, purgé les vieilles captures et réussi pour 9,95 $. Sur Terminal-Bench 4, un timeout figé à 30 secondes a poussé un autre harnais bash à 334 appels de polling (70,77 $), contre une attente unique allant jusqu'à 24 minutes et 2,28 $ sous Freehand.",
+      "Avec des modèles plus petits, l'ordre s'inverse. Sur Terminal-Bench 4, Codex devance Freehand avec GPT-6 Sol (34,9 % contre 29,2 %), Claude Code mène avec Claude Sonnet 5.5 (41,6 % contre 34,9 %) et DeepSeek Harness avec DeepSeek V4.1 Flash (28,9 % contre 23,8 %). Il faut donc ajuster la lourdeur du harnais à la capacité du modèle."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Traquer les timeouts fixes et boucles de polling",
+        "detail": "Repérez dans les journaux d'agents les builds coupés à 30 secondes ou les vérifications répétées, et laissez les modèles phares fixer leur délai par commande."
+      },
+      {
+        "timeframe": "14 Jours",
+        "title": "Segmenter les harnais selon le palier du modèle",
+        "detail": "Testez un harnais minimal orienté shell avec Opus ou Astra sur les tâches longues, tout en gardant les suites d'outils structurées pour Sonnet ou Sol."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Isoler les agents sans sandbox dans des conteneurs",
+        "detail": "Exécutez tout test d'un harnais bash sans invite de validation comme Freehand dans un conteneur ou une VM éphémère avec des droits restreints."
+      }
+    ],
+    "watchOut": "Freehand est une version Alpha sans sandbox intégré, sans demande de confirmation et sans prise en charge native de Windows pour l'instant (macOS, Linux et WSL2 uniquement). Gemini 4 Carbon n'a été évalué que sur Terminal-Bench 4."
+  },
+  "mentalModel": "Un harnais lourd sécurise les modèles intermédiaires, mais ralentit et alourdit la facture des modèles frontières capables de gérer temps et mémoire.",
+  "sources": [
+    {
+      "name": "Zeng, Z., Zhao, Y., Tian, M., Yang, Y., Dai, Q., Liu, B., Qiu, K., Zhuang, B., Zhu, J., & Luo, C. (2026, December 1). Freehand: The Bitter Lesson comes to agent harnesses (arXiv:2612.02442v1). arXiv.",
+      "type": "Empirical Benchmark Paper",
+      "url": "https://arxiv.org/abs/2612.02442v1"
+    },
+    {
+      "name": "Microsoft Research. (2026, December 1). From crutch to cage: The Bitter Lesson of agent harnesses (Freehand project page and GitHub repository).",
+      "type": "Project Page & Open-Source Code",
+      "url": "https://microsoft.github.io/FreeHand/"
+    },
+    {
+      "name": "Microsoft Research. (2026, December 1). microsoft/FreeHand: Benchmark tables and security model. GitHub.",
+      "type": "GitHub Repository",
+      "url": "https://github.com/microsoft/FreeHand"
+    }
+  ],
+  "initialComments": []
+}

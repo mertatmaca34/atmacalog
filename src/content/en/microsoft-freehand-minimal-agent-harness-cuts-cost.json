@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-123",
+  "translationKey": "microsoft-freehand-minimal-agent-harness-bitter-lesson",
+  "lang": "en",
+  "slug": "microsoft-freehand-minimal-agent-harness-cuts-cost",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "microsoft freehand: stripping agent harnesses cuts cost 49% on frontier models",
+  "title": "Microsoft Freehand Outscores Codex, Claude Code, and Gemini CLI Across 11 Settings by Handing Control Back to the Model",
+  "subtitle": "Microsoft Research tested a ~200-word bash harness across five benchmarks and found heavy scaffolding speeds up weaker models while slowing and overcharging frontier ones.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Microsoft Research (GitHub)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Microsoft Research tested minimal vs. heavy agent harnesses across 5 benchmarks",
+      "detail": "Freehand outscored Codex, Claude Code, and Gemini CLI in all 11 frontier settings by 5.1 points on average at 49% lower cost per task."
+    },
+    "commoditized": {
+      "headline": "Wrapping frontier models in 20+ preset tools, fixed timeouts, and auto-compaction",
+      "detail": "Hardcoded 30-second timeouts and rigid read tools forced up to 334 polling steps and $57-$70 task bills where one script solved the task for under $10."
+    },
+    "newValue": {
+      "headline": "Tiered agent harnesses: minimal runtime for frontier models, guardrails for smaller ones",
+      "detail": "Teams pair a minimal shell, self-managed context file, and token meter on flagship models, while keeping structured harnesses on Sonnet or Sol-tier models."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 1, 2026 Microsoft Research paper (2026, [arXiv:2612.02442v1](https://arxiv.org/abs/2612.02442v1)) shows that heavy [agent harnesses](https://microsoft.github.io/FreeHand/) act like a crutch for mid-tier models and a cage for frontier models.",
+      "Replacing preset workflows, 20+ tools, fixed timeouts, and auto-compaction with a ~200-word prompt, one `bash` tool, editable history, and a cost meter raised scores by 5.1 points and cut cost 49% across 11 frontier settings.",
+      "On Terminal-Bench 4 with smaller models (GPT-6 Sol, Claude Sonnet 5.5, DeepSeek V4.1 Flash), first-party harnesses still won by 5.1 to 6.7 points."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Most teams assume coding agents perform better when wrapped in long system prompts, twenty specialized tools, fixed command timeouts, and automatic context compaction. Microsoft Research tested that assumption in [Freehand](https://github.com/microsoft/FreeHand), stripping the runtime down to a ~200-word description (about 350 tokens), one `bash` tool with model-chosen timeouts, an editable conversation file, and a per-turn cost meter.",
+      "Across five benchmarks (Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1, and AutomationBench), Freehand beat Codex, Claude Code, and Gemini CLI in all 11 settings with GPT-6-astra, Claude Opus 5.5, and Gemini 4 Carbon. Scores rose by 5.1 points on average while cost fell 49%. In controlled lockstep reruns, competing harnesses took 17% to 62% longer.",
+      "Single-run traces explain why presets backfire. On one OSWorld 2.1 task, Codex spent 430 calls and $57.45 clicking through GUI tools and failed, while Freehand wrote a batch script, pruned old screenshots from its context file, and finished for $9.95. On Terminal-Bench 4, a hardcoded 30-second timeout forced a bash-only baseline into 334 polling calls costing $70.77, whereas Freehand waited up to 24 minutes in one call for $2.28.",
+      "The reversal appears as soon as you swap in smaller models. On Terminal-Bench 4, Codex beat Freehand with GPT-6 Sol (34.9% vs. 29.2%), Claude Code led with Claude Sonnet 5.5 (41.6% vs. 34.9%), and DeepSeek Harness led with DeepSeek V4.1 Flash (28.9% vs. 23.8%). Engineering teams should stop enforcing one heavy harness across every model tier."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit fixed command timeouts and polling loops",
+        "detail": "Check agent logs for repeated status checks or premature 30-second kills on builds and tests, and let flagship models specify per-command timeouts."
+      },
+      {
+        "timeframe": "14 Days",
+        "title": "Split harness complexity by model tier",
+        "detail": "Run minimal shell-first harnesses on Opus or Astra-class models for long tasks, and keep structured tool menus when routing to Sonnet or Sol-class models."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Isolate unsandboxed shell agents in containers",
+        "detail": "When testing minimal bash harnesses like Freehand, run every session inside an ephemeral container or VM with scoped credentials because no approval prompt blocks commands."
+      }
+    ],
+    "watchOut": "Freehand is Alpha software with no built-in sandbox, no approval prompts, and no native Windows support yet (macOS, Linux, and WSL2 only). Also, Gemini 4 Carbon was benchmarked on Terminal-Bench 4 alone rather than all five suites."
+  },
+  "mentalModel": "Heavy agent scaffolding helps mid-tier models stay on track, yet slows down and overcharges frontier models that can manage timeouts and context themselves.",
+  "sources": [
+    {
+      "name": "Zeng, Z., Zhao, Y., Tian, M., Yang, Y., Dai, Q., Liu, B., Qiu, K., Zhuang, B., Zhu, J., & Luo, C. (2026, December 1). Freehand: The Bitter Lesson comes to agent harnesses (arXiv:2612.02442v1). arXiv.",
+      "type": "Empirical Benchmark Paper",
+      "url": "https://arxiv.org/abs/2612.02442v1"
+    },
+    {
+      "name": "Microsoft Research. (2026, December 1). From crutch to cage: The Bitter Lesson of agent harnesses (Freehand project page and GitHub repository).",
+      "type": "Project Page & Open-Source Code",
+      "url": "https://microsoft.github.io/FreeHand/"
+    },
+    {
+      "name": "Microsoft Research. (2026, December 1). microsoft/FreeHand: Benchmark tables and security model. GitHub.",
+      "type": "GitHub Repository",
+      "url": "https://github.com/microsoft/FreeHand"
+    }
+  ],
+  "initialComments": []
+}

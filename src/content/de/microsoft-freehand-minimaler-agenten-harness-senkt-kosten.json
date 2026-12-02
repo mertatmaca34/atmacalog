@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-123",
+  "translationKey": "microsoft-freehand-minimal-agent-harness-bitter-lesson",
+  "lang": "de",
+  "slug": "microsoft-freehand-minimaler-agenten-harness-senkt-kosten",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "microsoft freehand: minimaler agenten-harness senkt kosten um 49 prozent",
+  "title": "Microsoft Freehand schlägt Codex, Claude Code und Gemini CLI in allen 11 Settings, weil das Modell selbst entscheidet",
+  "subtitle": "Microsoft Research testete einen ~200-Wörter-Bash-Harness auf fünf Benchmarks: Starre Vorgaben stützen schwächere Modelle, bremsen aber Frontier-Modelle aus.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Microsoft Research (GitHub)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Microsoft Research verglich minimale und schwere Agenten-Harnesses auf 5 Benchmarks",
+      "detail": "Freehand übertraf Codex, Claude Code und Gemini CLI in allen 11 Frontier-Settings um durchschnittlich 5,1 Punkte bei 49 % geringeren Kosten pro Aufgabe."
+    },
+    "commoditized": {
+      "headline": "Frontier-Modelle in über 20 feste Tools, harte Timeouts und Auto-Kompaktierung zwängen",
+      "detail": "Feste 30-Sekunden-Abbrüche und starre Lesetools führten zu 334 Polling-Schritten und 57–70 US-Dollar Kosten, wo ein eigenes Skript unter 10 US-Dollar blieb."
+    },
+    "newValue": {
+      "headline": "Harness-Architektur nach Modellklasse: schlanke Shell oben, Leitplanken darunter",
+      "detail": "Teams geben Flaggschiffen nur Shell, editierbare Historie und Kostenanzeige, behalten aber strukturierte Tool-Menüs für Sonnet- oder Sol-Modelle bei."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine Studie von Microsoft Research vom 1. Dezember 2026 (2026, [arXiv:2612.02442v1](https://arxiv.org/abs/2612.02442v1)) zeigt, dass schwere [Agenten-Harnesses](https://microsoft.github.io/FreeHand/) mittlere Modelle stützen, Frontier-Modelle jedoch einengen.",
+      "Ein ~200-Wörter-Prompt, ein einziges `bash`-Tool, editierbarer Verlauf und ein Kostenzähler steigerten den Score in 11 Settings um 5,1 Punkte und senkten die Kosten um 49 %.",
+      "Auf Terminal-Bench 4 mit kleineren Modellen (GPT-6 Sol, Claude Sonnet 5.5, DeepSeek V4.1 Flash) lagen die Hersteller-Harnesses weiter um 5,1 bis 6,7 Punkte vorn."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Viele Entwicklungsteams gehen davon aus, dass Coding-Agenten mit langen Regelprompts, zwanzig Spezialtools, festen Timeouts und automatischer Kontext-Kompaktierung besser arbeiten. Microsoft Research prüfte genau das mit [Freehand](https://github.com/microsoft/FreeHand) und reduzierte den Harness auf rund 200 Wörter Laufzeitbeschreibung (ca. 350 Tokens), ein einzelnes `bash`-Tool mit frei wählbarem Timeout, eine editierbare Verlaufsdatei und einen Kostenzähler.",
+      "Über fünf Benchmarks (Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1 und AutomationBench) schlug Freehand Codex, Claude Code und Gemini CLI in allen 11 Settings mit GPT-6-astra, Claude Opus 5.5 und Gemini 4 Carbon. Der Score lag im Schnitt 5,1 Punkte höher bei 49 % weniger Kosten. In parallelen Vergleichsläufen brauchten die anderen Harnesses 17 % bis 62 % länger.",
+      "Einzelne Traces zeigen den Grund. Bei einer OSWorld-2.1-Aufgabe verbrauchte Codex mit seinen GUI-Tools 430 Aufrufe und 57,45 US-Dollar und scheiterte; Freehand bündelte Klicks per Skript, löschte alte Screenshots aus der Historie und buchte für 9,95 US-Dollar. Auf Terminal-Bench 4 zwang ein fester 30-Sekunden-Timeout eine andere Bash-Schicht in 334 Polling-Aufrufe für 70,77 US-Dollar, während Freehand einmal bis zu 24 Minuten wartete und 2,28 US-Dollar kostete.",
+      "Bei kleineren Modellen kehrt sich das Bild um. Auf Terminal-Bench 4 führten Codex mit GPT-6 Sol (34,9 % vs. 29,2 %), Claude Code mit Claude Sonnet 5.5 (41,6 % vs. 34,9 %) und DeepSeek Harness mit DeepSeek V4.1 Flash (28,9 % vs. 23,8 %). Teams sollten ihre Harness-Tiefe daher konsequent an der Modellklasse ausrichten."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Feste Timeouts und Polling-Schleifen prüfen",
+        "detail": "Suchen Sie in Agenten-Logs nach wiederholten Statusabfragen oder nach 30 Sekunden abgebrochenen Builds und erlauben Sie Top-Modellen eigene Command-Timeouts."
+      },
+      {
+        "timeframe": "14 Tage",
+        "title": "Harness-Komplexität nach Modellstufe trennen",
+        "detail": "Testen Sie schlanke Shell-Harnesses mit Opus- oder Astra-Modellen bei langen Aufgaben und belassen Sie geführte Tool-Suiten bei Sonnet- oder Sol-Modellen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Shell-Agenten ohne Sandbox in Container sperren",
+        "detail": "Starten Sie unbeschränkte Bash-Harnesses wie Freehand ausschließlich in kurzlebigen Containern oder VMs mit begrenzten Zugangsdaten, da es keine Rückfragen gibt."
+      }
+    ],
+    "watchOut": "Freehand ist eine Alpha-Version ohne eingebaute Sandbox, ohne Freigabe-Dialoge und bislang ohne native Windows-Unterstützung (nur macOS, Linux und WSL2). Zudem wurde Gemini 4 Carbon nur auf Terminal-Bench 4 getestet."
+  },
+  "mentalModel": "Schwere Agenten-Harnesses geben mittleren Modellen Halt, bremsen aber Frontier-Modelle aus, die Laufzeit und Kontext selbst steuern können.",
+  "sources": [
+    {
+      "name": "Zeng, Z., Zhao, Y., Tian, M., Yang, Y., Dai, Q., Liu, B., Qiu, K., Zhuang, B., Zhu, J., & Luo, C. (2026, December 1). Freehand: The Bitter Lesson comes to agent harnesses (arXiv:2612.02442v1). arXiv.",
+      "type": "Empirical Benchmark Paper",
+      "url": "https://arxiv.org/abs/2612.02442v1"
+    },
+    {
+      "name": "Microsoft Research. (2026, December 1). From crutch to cage: The Bitter Lesson of agent harnesses (Freehand project page and GitHub repository).",
+      "type": "Project Page & Open-Source Code",
+      "url": "https://microsoft.github.io/FreeHand/"
+    },
+    {
+      "name": "Microsoft Research. (2026, December 1). microsoft/FreeHand: Benchmark tables and security model. GitHub.",
+      "type": "GitHub Repository",
+      "url": "https://github.com/microsoft/FreeHand"
+    }
+  ],
+  "initialComments": []
+}

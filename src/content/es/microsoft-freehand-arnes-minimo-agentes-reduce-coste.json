@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-123",
+  "translationKey": "microsoft-freehand-minimal-agent-harness-bitter-lesson",
+  "lang": "es",
+  "slug": "microsoft-freehand-arnes-minimo-agentes-reduce-coste",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "microsoft freehand: quitar reglas al arnes recorta 49% el coste en modelos frontera",
+  "title": "Microsoft Freehand Supera a Codex, Claude Code y Gemini CLI en los 11 Escenarios al Devolver el Control al Modelo",
+  "subtitle": "Microsoft Research probó un arnés bash de unas 200 palabras en cinco benchmarks: las reglas fijas ayudan a modelos pequeños, pero frenan y encarecen a los de frontera.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Microsoft Research (GitHub)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Microsoft Research comparó arneses mínimos frente a estándar en 5 benchmarks",
+      "detail": "Freehand superó a Codex, Claude Code y Gemini CLI en los 11 ajustes de frontera con +5,1 puntos de media y un coste por tarea un 49 % menor."
+    },
+    "commoditized": {
+      "headline": "Envolver modelos frontera en más de 20 herramientas fijas, timeouts rígidos y compactación",
+      "detail": "Cortes de 30 segundos y herramientas de lectura rígidas provocaron 334 sondeos y facturas de 57 a 70 dólares donde un script lo resolvió por menos de 10."
+    },
+    "newValue": {
+      "headline": "Arneses según nivel de modelo: shell mínimo en frontera y guías en modelos menores",
+      "detail": "Los equipos combinan shell mínimo, historial editable y medidor de coste en modelos tope, manteniendo arneses guiados en modelos tipo Sonnet o Sol."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio de Microsoft Research del 1 de diciembre de 2026 (2026, [arXiv:2612.02442v1](https://arxiv.org/abs/2612.02442v1)) muestra que los [arneses pesados](https://microsoft.github.io/FreeHand/) ayudan a modelos intermedios pero enjaulan a los de frontera.",
+      "Sustituir flujos fijos, más de 20 herramientas, timeouts cerrados y compactación automática por un prompt de 200 palabras, un solo `bash`, historial editable y medidor subió 5,1 puntos y redujo el coste un 49 % en 11 pruebas.",
+      "En Terminal-Bench 4 con modelos menores (GPT-6 Sol, Claude Sonnet 5.5, DeepSeek V4.1 Flash), los arneses oficiales siguieron ganando por entre 5,1 y 6,7 puntos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Casi todos los equipos asumen que un agente rinde más cuando se le rodea de reglas largas, veinte herramientas especializadas, límites fijos de tiempo y compactación automática. Microsoft Research puso esa idea a prueba con [Freehand](https://github.com/microsoft/FreeHand), dejando solo una descripción de unas 200 palabras (unos 350 tokens), una herramienta `bash` donde el modelo fija cada timeout, un archivo editable de historial y un medidor de coste por turno.",
+      "En cinco benchmarks (Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1 y AutomationBench), Freehand superó a Codex, Claude Code y Gemini CLI en los 11 escenarios con GPT-6-astra, Claude Opus 5.5 y Gemini 4 Carbon. La puntuación subió 5,1 puntos de media con un 49 % menos de coste. En repeticiones simultáneas, los demás arneses tardaron entre un 17 % y un 62 % más.",
+      "Las trazas individuales muestran por qué fallan los ajustes previos. En una tarea de OSWorld 2.1, Codex gastó 430 llamadas y 57,45 dólares con herramientas GUI antes de fallar, mientras Freehand agrupó acciones en un script propio, borró capturas viejas del contexto y cerró la compra por 9,95 dólares. En Terminal-Bench 4, un límite fijo de 30 segundos llevó a otro arnés bash a 334 pasos de sondeo (70,77 dólares), frente a una espera de hasta 24 minutos en una sola llamada con Freehand (2,28 dólares).",
+      "El resultado se invierte en cuanto bajan las capacidades del modelo. En Terminal-Bench 4, Codex venció con GPT-6 Sol (34,9 % frente a 29,2 %), Claude Code con Claude Sonnet 5.5 (41,6 % frente a 34,9 %) y DeepSeek Harness con DeepSeek V4.1 Flash (28,9 % frente a 23,8 %). Conviene adaptar el peso del arnés al nivel del modelo."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Audita timeouts fijos y bucles de sondeo",
+        "detail": "Revisa registros de agentes para detectar compilaciones o pruebas cortadas cada 30 segundos y permite que los modelos frontera fijen el timeout por comando."
+      },
+      {
+        "timeframe": "14 Días",
+        "title": "Separa la complejidad del arnés por gama de modelo",
+        "detail": "Prueba flujos mínimos centrados en shell con modelos Opus o Astra en tareas largas y reserva los menús guiados de herramientas para niveles Sonnet o Sol."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Aísla agentes sin sandbox en contenedores",
+        "detail": "Si evalúas arneses bash sin confirmaciones como Freehand, ejecuta cada sesión dentro de un contenedor o máquina virtual efímera con credenciales limitadas."
+      }
+    ],
+    "watchOut": "Freehand está en fase Alpha sin sandbox integrado, sin avisos de aprobación y sin soporte nativo en Windows todavía (solo macOS, Linux y WSL2). Además, Gemini 4 Carbon solo se evaluó en Terminal-Bench 4 y no en las cinco suites."
+  },
+  "mentalModel": "Los arneses cargados sostienen a los modelos intermedios, pero frenan y encarecen a los modelos frontera capaces de gestionar su propio tiempo y memoria.",
+  "sources": [
+    {
+      "name": "Zeng, Z., Zhao, Y., Tian, M., Yang, Y., Dai, Q., Liu, B., Qiu, K., Zhuang, B., Zhu, J., & Luo, C. (2026, December 1). Freehand: The Bitter Lesson comes to agent harnesses (arXiv:2612.02442v1). arXiv.",
+      "type": "Empirical Benchmark Paper",
+      "url": "https://arxiv.org/abs/2612.02442v1"
+    },
+    {
+      "name": "Microsoft Research. (2026, December 1). From crutch to cage: The Bitter Lesson of agent harnesses (Freehand project page and GitHub repository).",
+      "type": "Project Page & Open-Source Code",
+      "url": "https://microsoft.github.io/FreeHand/"
+    },
+    {
+      "name": "Microsoft Research. (2026, December 1). microsoft/FreeHand: Benchmark tables and security model. GitHub.",
+      "type": "GitHub Repository",
+      "url": "https://github.com/microsoft/FreeHand"
+    }
+  ],
+  "initialComments": []
+}
