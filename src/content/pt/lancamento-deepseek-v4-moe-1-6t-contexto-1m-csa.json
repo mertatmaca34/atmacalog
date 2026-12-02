@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-157",
+  "translationKey": "deepseek-v4-architecture-preview-launch",
+  "lang": "pt",
+  "slug": "lancamento-deepseek-v4-moe-1-6t-contexto-1m-csa",
+  "editorId": "mert-models",
+  "publishedAt": "2026-04-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "deepseek-v4 estreia arquitetura moe 1,6t/49b com 1m de contexto e atenção csa",
+  "title": "DeepSeek revela DeepSeek-V4: MoE de 1,6T (49B ativos), 1M de contexto e Compressed Sparse Attention",
+  "subtitle": "Anunciado em 24 de abril de 2026 e detalhado no arXiv:2606.19348, o DeepSeek-V4 une 1M de contexto, atenção CSA, estabilidade mHC e tarifas abaixo de US$ 1 fora de pico.",
+  "sourcePlatforms": [
+    "DeepSeek",
+    "arXiv"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DeepSeek-V4 estreou em 24 de abril de 2026 antes do lançamento GA de agosto",
+      "detail": "Trouxe um MoE Pro de 1,6T totais / 49B ativos e linha Flash, cortando pressão de cache KV em 1M de contexto."
+    },
+    "commoditized": {
+      "headline": "Assumir que inferência MoE de 1M exige largura de banda proibitiva",
+      "detail": "Compressed Sparse Attention (CSA) e mHC reduzem FLOPs por token e memória KV frente ao V3."
+    },
+    "newValue": {
+      "headline": "Raciocínio aberto de 1M de tokens com arbitragem entre pico e fora de pico",
+      "detail": "Equipes agendam lotes na janela com 50% de desconto (~US$ 0,66/US$ 1,98) ou rodam pesos MIT localmente."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A DeepSeek apresentou o [DeepSeek-V4](https://arxiv.org/abs/2606.19348) em 24 de abril de 2026 com um MoE principal de 1,6 trilhão de parâmetros (49B ativos por token) e linha Flash em janela de 1M.",
+      "Seu artigo técnico ([arXiv:2606.19348](https://arxiv.org/abs/2606.19348)) descreve Compressed Sparse Attention (CSA) e Manifold-Constrained Hyper-Connections (mHC) para cortar cache KV e FLOPs abaixo do V3.",
+      "Na [API da DeepSeek](https://api-docs.deepseek.com/), o Pro divide preços entre pico (~US$ 1,32/US$ 3,96) e fora de pico com 50% off (~US$ 0,66/US$ 1,98) e cache a US$ 0,044/US$ 0,022, batendo até 93,5% no LiveCodeBench."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Antes de o DeepSeek-V4-Pro chegar à disponibilidade geral em agosto, a DeepSeek revelou a arquitetura [DeepSeek-V4](https://arxiv.org/abs/2606.19348) em 24 de abril de 2026. O modelo Pro chega a 1,6 trilhão de parâmetros totais ativando 49 bilhões por token, acompanhado pela linha Flash.",
+      "Levar redes MoE a um milhão de tokens costuma travar na memória do cache KV. No [arXiv:2606.19348](https://arxiv.org/abs/2606.19348), a DeepSeek resolveu esse gargalo unindo Compressed Sparse Attention (CSA) e Manifold-Constrained Hyper-Connections (mHC).",
+      "Esse ganho de eficiência aparece direto na [API da DeepSeek](https://api-docs.deepseek.com/). O Pro separa horário de pico (~US$ 1,32 entrada, US$ 3,96 saída) de fora de pico com 50% de desconto (~US$ 0,66/US$ 1,98), além de cache a US$ 0,044 e US$ 0,022.",
+      "Em código, o V4 Pro chegou a 93,5% no LiveCodeBench em configurações dedicadas e formou a base para o lançamento GA de 13 de agosto e para o V4.1 Flash."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Agende lotes pesados de V4 na janela fora de pico com 50% off",
+        "detail": "Mova indexação noturna e avaliações em massa para a faixa barata (~US$ 0,66/US$ 1,98 e US$ 0,022 em cache)."
+      },
+      {
+        "timeframe": "14 dias",
+        "title": "Compare V4 Flash e V4 Pro em chamadas curtas de ferramentas",
+        "detail": "Veja se o modelo Flash com menos parâmetros ativos já atende antes de pagar a tabela Pro."
+      },
+      {
+        "timeframe": "30 dias",
+        "title": "Meça economia de cache KV em clusters vLLM locais de 1M",
+        "detail": "Teste o consumo de memória da CSA quando políticas de dados exigirem hospedagem própria."
+      }
+    ],
+    "watchOut": "Os preços oficiais da DeepSeek dobram fora do horário promocional; provedores terceiros nos EUA e na UE também aplicam tabelas próprias."
+  },
+  "mentalModel": "DeepSeek-V4 levou escala MoE 1,6T/49B, Compressed Sparse Attention e 1M de contexto para tarifas abaixo de US$ 1 fora de pico.",
+  "sources": [
+    {
+      "name": "DeepSeek-AI. (2026). DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv:2606.19348). arXiv.",
+      "type": "Artigo Técnico",
+      "url": "https://arxiv.org/abs/2606.19348"
+    },
+    {
+      "name": "DeepSeek. (2026). DeepSeek API Documentation & Pricing. DeepSeek.",
+      "type": "Documentação Oficial",
+      "url": "https://api-docs.deepseek.com/"
+    }
+  ],
+  "initialComments": []
+}

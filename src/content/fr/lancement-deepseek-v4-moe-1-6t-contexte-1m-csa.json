@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-157",
+  "translationKey": "deepseek-v4-architecture-preview-launch",
+  "lang": "fr",
+  "slug": "lancement-deepseek-v4-moe-1-6t-contexte-1m-csa",
+  "editorId": "mert-models",
+  "publishedAt": "2026-04-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "deepseek-v4 dévoile un moe 1,6t/49b avec contexte 1m et attention csa",
+  "title": "DeepSeek dévoile DeepSeek-V4 : MoE 1,6T (49B actifs), contexte 1M et Compressed Sparse Attention",
+  "subtitle": "Annoncé le 24 avril 2026 et détaillé dans arXiv:2606.19348, DeepSeek-V4 associe contexte 1M, attention CSA, stabilité mHC et tarifs heures creuses sous le dollar.",
+  "sourcePlatforms": [
+    "DeepSeek",
+    "arXiv"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DeepSeek-V4 a débuté le 24 avril 2026 avant sa sortie GA d’août",
+      "detail": "A introduit un MoE Pro de 1,6T totaux / 49B actifs avec une branche Flash, réduisant l’empreinte KV sur 1M tokens."
+    },
+    "commoditized": {
+      "headline": "Croire qu’un MoE à contexte 1M impose une bande passante mémoire prohibitive",
+      "detail": "La Compressed Sparse Attention (CSA) et les hyper-connexions mHC réduisent FLOPs par token et cache KV."
+    },
+    "newValue": {
+      "headline": "Raisonnement ouvert sur 1M de tokens avec arbitrage heures pleines/creuses",
+      "detail": "Les équipes planifient leurs lots à -50 % en heures creuses (~$0.66/$1.98) ou déploient les poids MIT en interne."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "DeepSeek a présenté [DeepSeek-V4](https://arxiv.org/abs/2606.19348) le 24 avril 2026 avec un MoE amiral de 1,6 billion de paramètres (49B actifs par token) et une gamme Flash plus légère sur 1M de contexte.",
+      "Son article ([arXiv:2606.19348](https://arxiv.org/abs/2606.19348)) décrit la Compressed Sparse Attention (CSA) et les Manifold-Constrained Hyper-Connections (mHC) pour abaisser mémoire KV et FLOPs sous V3.",
+      "Sur l’[API DeepSeek](https://api-docs.deepseek.com/), Pro distingue heures pleines (~$1.32/$3.96) et creuses à -50 % (~$0.66/$1.98) avec cache à $0.044/$0.022, atteignant jusqu’à 93,5 % sur LiveCodeBench."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Avant la disponibilité générale de DeepSeek-V4-Pro en août, DeepSeek a levé le voile sur l’architecture [DeepSeek-V4](https://arxiv.org/abs/2606.19348) le 24 avril 2026. Le modèle Pro atteint 1,6 billion de paramètres totaux dont 49 milliards actifs par token, épaulé par une branche Flash.",
+      "Étendre un MoE à un million de tokens bute généralement sur la mémoire du cache KV. Dans [arXiv:2606.19348](https://arxiv.org/abs/2606.19348), DeepSeek contourne ce verrou via la Compressed Sparse Attention (CSA) et les Manifold-Constrained Hyper-Connections (mHC).",
+      "Ces gains architecturaux se traduisent directement dans la grille de l’[API DeepSeek](https://api-docs.deepseek.com/). Le palier Pro sépare heures pleines (~$1.32 en entrée, $3.96 en sortie) et heures creuses à -50 % (~$0.66/$1.98), avec cache à $0.044 et $0.022.",
+      "Sur les benchmarks de code, V4 Pro a atteint 93,5 % sur LiveCodeBench en configuration dédiée et posé le socle de la sortie GA du 13 août puis de V4.1 Flash."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Planifier les traitements lourds V4 en heures creuses (-50 %)",
+        "detail": "Déplacer indexations nocturnes et évaluations par lots dans la fenêtre économique (~$0.66/$1.98, $0.022 en cache)."
+      },
+      {
+        "timeframe": "14 jours",
+        "title": "Comparer V4 Flash et V4 Pro sur les appels d’outils courts",
+        "detail": "Vérifier si la variante Flash suffit avant d’engager le palier Pro."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Évaluer l’empreinte KV sur clusters vLLM internes à 1M",
+        "detail": "Mesurer les gains mémoire CSA si les contraintes de souveraineté imposent l’auto-hébergement."
+      }
+    ],
+    "watchOut": "La grille officielle DeepSeek double entre heures creuses et heures pleines ; les passerelles tierces US/UE appliquent leurs propres tarifs mixtes."
+  },
+  "mentalModel": "DeepSeek-V4 a combiné MoE 1,6T/49B, Compressed Sparse Attention et contexte 1M à des tarifs heures creuses sous le dollar.",
+  "sources": [
+    {
+      "name": "DeepSeek-AI. (2026). DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv:2606.19348). arXiv.",
+      "type": "Article Technique",
+      "url": "https://arxiv.org/abs/2606.19348"
+    },
+    {
+      "name": "DeepSeek. (2026). DeepSeek API Documentation & Pricing. DeepSeek.",
+      "type": "Documentation Officielle",
+      "url": "https://api-docs.deepseek.com/"
+    }
+  ],
+  "initialComments": []
+}

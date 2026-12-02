@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-157",
+  "translationKey": "deepseek-v4-architecture-preview-launch",
+  "lang": "tr",
+  "slug": "deepseek-v4-cikti-1-6t-moe-1m-baglam-csa-mhc",
+  "editorId": "mert-models",
+  "publishedAt": "2026-04-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "deepseek-v4 1.6t/49b moe mimarisini 1m bağlam ve csa ile tanıttı",
+  "title": "DeepSeek, DeepSeek-V4’ü duyurdu: 1.6T MoE (49B aktif), 1M bağlam ve Sıkıştırılmış Seyrek Dikkat (CSA)",
+  "subtitle": "24 Nisan 2026’da ön izlenen ve arXiv:2606.19348 makalesinde açıklanan DeepSeek-V4, 1M bağlamı CSA bellek tasarrufu, mHC kararlılığı ve 1 dolar altı gece tarifesiyle birleştiriyor.",
+  "sourcePlatforms": [
+    "DeepSeek",
+    "arXiv"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DeepSeek-V4, Ağustos GA sürümünden önce 24 Nisan 2026’da sahneye çıktı",
+      "detail": "1.6T toplam / 49B aktif Pro MoE ve Flash ailesiyle 1M bağlamdaki KV önbellek yükünü ciddi ölçüde düşürdü."
+    },
+    "commoditized": {
+      "headline": "1M bağlamlı MoE çıkarımının aşırı bellek bant genişliği gerektirdiğini varsaymak",
+      "detail": "Compressed Sparse Attention (CSA) ve mHC, token başına FLOP sayısını ve KV önbellek baskısını kırpıyor."
+    },
+    "newValue": {
+      "headline": "Zirve/gece fiyat arbitrajıyla açık ağırlıklı 1M token akıl yürütme",
+      "detail": "Ekipler toplu işleri %50 indirimli gece penceresinde (~$0.66/$1.98) koşturuyor veya MIT ağırlıklarını kendi kuruyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "DeepSeek, 24 Nisan 2026’da [DeepSeek-V4](https://arxiv.org/abs/2606.19348)’ü 1.6 trilyon toplam (token başına 49B aktif) parametreli MoE amirali ve daha hafif Flash serisiyle 1M bağlamda tanıttı.",
+      "Teknik makale ([arXiv:2606.19348](https://arxiv.org/abs/2606.19348)), KV önbellek belleğini ve işlem yükünü V3’ün altına çeken Sıkıştırılmış Seyrek Dikkat (CSA) ve mHC yapısını ayrıntılıyor.",
+      "[DeepSeek API](https://api-docs.deepseek.com/) üzerinde Pro fiyatlaması yoğun (~$1.32/$3.96) ve %50 gece indirimi (~$0.66/$1.98, önbellek $0.044/$0.022) diye ayrılıyor; özel kod kurulumlarında LiveCodeBench %93.5’e ulaşıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "DeepSeek-V4-Pro Ağustos’ta genel kullanıma açılmadan önce DeepSeek, 24 Nisan 2026’da [DeepSeek-V4](https://arxiv.org/abs/2606.19348) mimarisini duyurdu. Amiral Pro sürümü 1.6 trilyon toplam parametreden token başına 49 milyarını etkinleştirirken, daha hafif Flash dalı hızlı çıkarım için tasarlandı.",
+      "MoE ağlarını bir milyon tokena ölçeklemek normalde KV önbellek belleğine takılır. [arXiv:2606.19348](https://arxiv.org/abs/2606.19348) makalesinde DeepSeek, derin ağlardaki sinyal kararlılığını koruyan Manifold-Constrained Hyper-Connections (mHC) ve Compressed Sparse Attention (CSA) ile bu darboğazı çözdü.",
+      "Bu mimari verimlilik doğrudan [DeepSeek API](https://api-docs.deepseek.com/) fiyatlarına yansıdı. Pro tarifesi yoğun saatlerde ~$1.32 giriş ve $3.96 çıkışken %50 indirimli gece saatlerinde ~$0.66/$1.98’e, önbellek isabetleri ise $0.044 ve $0.022’ye indi.",
+      "Kodlama ölçümlerinde V4 Pro özel yapılandırmalarda LiveCodeBench’te %93.5’e kadar çıktı ve 13 Ağustos GA sürümü ile V4.1 Flash güncellemelerinin temelini oluşturdu."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Toplu V4 depo işlerini %50 gece indirimi saatlerine al",
+        "detail": "Gece kod indeksleme ve toplu testleri ucuz pencereye (~$0.66/$1.98, $0.022 önbellek) kaydır."
+      },
+      {
+        "timeframe": "14 Gün",
+        "title": "Kısa araç çağrısı döngülerinde V4 Flash ile Pro’yu kıyasla",
+        "detail": "Daha az aktif parametreli Flash katmanının doğruluk eşiğini geçip geçmediğini ölç."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Yerel 1M vLLM kümelerinde KV önbellek tasarrufunu test et",
+        "detail": "Veri yerleşimi kendi sunucunu gerektiriyorsa açık ağırlıklarda CSA bellek tüketimini doğrula."
+      }
+    ],
+    "watchOut": "Resmi DeepSeek API tarifesi gece ve yoğun saat arasında 2 kat oynar; üçüncü taraf ABD/AB ağ geçitleri de farklı karma fiyatlar uygular."
+  },
+  "mentalModel": "DeepSeek-V4, 1.6T/49B MoE ölçeğini, CSA dikkat mekanizmasını ve 1M bağlamı 1 dolar altı gece API fiyatına indirdi.",
+  "sources": [
+    {
+      "name": "DeepSeek-AI. (2026). DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv:2606.19348). arXiv.",
+      "type": "Teknik Makale",
+      "url": "https://arxiv.org/abs/2606.19348"
+    },
+    {
+      "name": "DeepSeek. (2026). DeepSeek API Documentation & Pricing. DeepSeek.",
+      "type": "Resmi Dokümantasyon",
+      "url": "https://api-docs.deepseek.com/"
+    }
+  ],
+  "initialComments": []
+}
