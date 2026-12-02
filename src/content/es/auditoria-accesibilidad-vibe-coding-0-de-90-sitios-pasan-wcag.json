@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-110",
+  "translationKey": "huq-2026-vibe-coding-accessibility-skills",
+  "lang": "es",
+  "slug": "auditoria-accesibilidad-vibe-coding-0-de-90-sitios-pasan-wcag",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-22",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "vibe coding (90 sitios): 0 de 90 cumplen wcag y las skills generales rompen funciones",
+  "title": "0 de 90 sitios creados con vibe coding aprueban accesibilidad, y las skills generales rompen funciones en 19 puntos",
+  "subtitle": "Investigadores de UC Irvine probaron Codex, Claude Code y OpenCode en 90 aplicaciones web: todas fallaron en contraste y una skill general bajó la corrección funcional de 97,44 a 78,43.",
+  "sourcePlatforms": [
+    "arXiv (2611.29822)",
+    "WCAG 2.2 (W3C)",
+    "axe-core / IBM / QualWeb"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Auditoría completa de accesibilidad en 90 webs hechas por agentes",
+      "detail": "Huq et al. (2026) evaluaron Codex, Claude Code y OpenCode en 3 aplicaciones con recorridos en Playwright y usuarios ciegos."
+    },
+    "commoditized": {
+      "headline": "Publicar interfaces de vibe coding o añadir skills genéricas de auditoría",
+      "detail": "80 de 90 webs lograron 100 en pruebas funcionales, pero 0 fueron accesibles y una skill general redujo la funcionalidad en 19,01 puntos."
+    },
+    "newValue": {
+      "headline": "Scripts acotados de contraste junto con pruebas de regresión funcional",
+      "detail": "Una skill específica de contraste bajó esos fallos del 12,53% al 3,98% manteniendo la corrección funcional en 94,27."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Huq et al. (2026) generaron 90 sitios web completos en tres proyectos usando Codex, Claude Code y OpenCode, y auditaron [recorridos completos en Playwright](https://arxiv.org/abs/2611.29822) con [axe-core](https://github.com/dequelabs/axe-core) (motor automático de pruebas de accesibilidad), IBM Equal Access y QualWeb.",
+      "Aunque 80 de los 90 sitios base lograron 100/100 en pruebas funcionales, cero de 90 cumplieron [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (el estándar web internacional de accesibilidad), con una media de 80,43 elementos defectuosos y fallos de contraste en el 100%.",
+      "Al repetir 24 configuraciones con una Skill general de accesibilidad, la nota subió de 88,06 a 92,13 sin lograr ningún sitio limpio, mientras la corrección funcional cayó 19,01 puntos; una Skill enfocada solo en contraste mantuvo la funcionalidad casi intacta."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quienes diseñan prototipos con agentes de código suelen dar por hecho que si la interfaz funciona en pantalla ya está lista para pulirse. Huq et al. (2026) pusieron a prueba esa idea en 90 sitios generados con Codex, Claude Code y OpenCode, evaluando flujos reales con [axe-core](https://github.com/dequelabs/axe-core) (un verificador automático de accesibilidad en el navegador) y tres evaluadores ciegos.",
+      "En lo funcional casi todo marchaba bien: 80 de 90 sitios base obtuvieron 100/100. Pero cero de 90 superaron [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (la norma técnica que exigen leyes como la ADA y la Ley Europea de Accesibilidad). Los 90 incumplieron el contraste de color, sumaron una media de 80,43 elementos con errores en 13 criterios y ninguno ejecutó una verificación de accesibilidad aunque el modelo la mencionara al razonar.",
+      "El modelo elegido sí influyó (`sonnet-5` promedió 92,85 frente a 84,77 de `gpt-5.6-sol`), mientras que el agente y el esfuerzo de razonamiento no cambiaron el resultado. Al inyectar una `SKILL.md` general en 24 réplicas, la accesibilidad subió de 88,06 a 92,13 con un 53,4% más de tokens. Aun así ningún sitio quedó limpio, y la corrección funcional cayó 19,01 puntos (30,56 menos en el planificador) por controles rotos y etiquetas `aria-label` incoherentes.",
+      "Un script específico para revisar contraste funcionó mucho mejor: redujo los fallos de contraste del 12,53% al 3,98% y dejó la funcionalidad en 94,27. Los equipos de diseño deben integrar herramientas acotadas en CI y exigir pruebas funcionales tras cada corrección automática."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Audita recorridos interactivos y no solo la portada",
+        "detail": "Ejecuta axe-core o Playwright en formularios, modales, gráficos y menús móviles de prototipos hechos con IA antes de aprobar el diseño."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Cambia prompts amplios por scripts de validación concretos",
+        "detail": "Sustituye reglas genéricas en SKILL.md por comprobaciones deterministas de contraste, etiquetas y teclado que no reescriban lógica estable."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Exige pruebas de regresión tras cada ajuste de accesibilidad",
+        "detail": "Bloquea los pull requests de agentes cuando un cambio en ARIA o estilos rompa los flujos funcionales o la lectura por voz."
+      }
+    ],
+    "watchOut": "El estudio evaluó frontends en React y Vite sobre tres proyectos y con tres usuarios ciegos; las aplicaciones reales con autenticación pueden sufrir aún más regresiones."
+  },
+  "mentalModel": "El vibe coding falla siempre en accesibilidad, y las skills genéricas rompen funciones si no se combinan con scripts acotados y pruebas de regresión.",
+  "sources": [
+    {
+      "name": "Huq, S. F., Haider, M. A., Saifullah, A. J., Zimmermann, T., & Malek, S. (2026, November 22). Can vibe coding produce accessible websites: An empirical study on LLM coding agents and skills. arXiv:2611.29822.",
+      "type": "Preprint Revisado por Pares",
+      "url": "https://arxiv.org/abs/2611.29822"
+    },
+    {
+      "name": "W3C. (2024, December 12). Web Content Accessibility Guidelines (WCAG) 2.2. World Wide Web Consortium.",
+      "type": "Estándar Técnico",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "name": "Deque Systems. (2026). axe-core: Accessibility engine for automated Web UI testing. GitHub.",
+      "type": "Herramienta de Auditoría",
+      "url": "https://github.com/dequelabs/axe-core"
+    }
+  ],
+  "initialComments": []
+}

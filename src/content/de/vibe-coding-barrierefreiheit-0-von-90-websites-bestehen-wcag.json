@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-110",
+  "translationKey": "huq-2026-vibe-coding-accessibility-skills",
+  "lang": "de",
+  "slug": "vibe-coding-barrierefreiheit-0-von-90-websites-bestehen-wcag",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-22",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "vibe coding (90 sites): 0 von 90 erfüllen wcag, allgemeine skills kosten funktion",
+  "title": "0 von 90 Vibe-Coding-Websites bestehen Barrierefreiheit, und breite Skills senken Funktion um 19 Punkte",
+  "subtitle": "Forscher der UC Irvine testeten Codex, Claude Code und OpenCode an 90 Web-Apps: Alle scheiterten beim Kontrast, während ein allgemeiner Skill die Funktionskorrektheit von 97,44 auf 78,43 drückte.",
+  "sourcePlatforms": [
+    "arXiv (2611.29822)",
+    "WCAG 2.2 (W3C)",
+    "axe-core / IBM / QualWeb"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "End-to-End-Audit von 90 Websites aus KI-Coding-Agenten",
+      "detail": "Huq et al. (2026) prüften Codex, Claude Code und OpenCode an 3 Webprojekten mit Playwright-Abläufen und blinden Testern."
+    },
+    "commoditized": {
+      "headline": "Vibe-Coding-UIs ausliefern oder breite Audit-Skills einbinden",
+      "detail": "80 von 90 Basis-Websites erreichten 100 Funktionspunkte, doch 0 waren barrierefrei und ein allgemeiner Skill drückte Funktion um 19,01 Punkte."
+    },
+    "newValue": {
+      "headline": "Gezielte Kontrast-Skripte plus funktionale Regressionstests",
+      "detail": "Ein fokussierter Kontrast-Skill senkte Kontrastfehler von 12,53% auf 3,98% bei 94,27 Funktionskorrektheit."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Huq et al. (2026) ließen Codex, Claude Code und OpenCode 90 vollständige Websites bauen und prüften ganze [Playwright-Nutzungsabläufe](https://arxiv.org/abs/2611.29822) mit [axe-core](https://github.com/dequelabs/axe-core) (einem automatischen Barrierefreiheits-Scanner), IBM Equal Access und QualWeb.",
+      "Während 80 von 90 Basis-Websites 100/100 Funktionspunkte holten, erfüllte keine einzige [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (den internationalen Web-Accessibility-Standard): Im Schnitt traten 80,43 fehlerhafte Elemente auf, und 100% verfehlten den Farbkontrast.",
+      "Bei 24 verglichenen Neubauten hob ein allgemeiner Barrierefreiheits-Skill die Punktzahl von 88,06 auf 92,13, lieferte aber weiter null fehlerfreie Seiten und drückte die Funktionskorrektheit um 19,01 Punkte; ein reiner Kontrast-Skill hielt die Funktion stabil."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Design- und Produktteams gehen bei KI-Prototypen oft davon aus, dass eine laufende Oberfläche nur noch Feinschliff braucht. Huq et al. (2026) prüften diese Annahme an 90 Websites von Codex, Claude Code und OpenCode über vier Modelle hinweg mit [axe-core](https://github.com/dequelabs/axe-core) (einem Open-Source-Prüftool für DOM-Barrieren) und drei blinden Testpersonen.",
+      "Technisch lief fast alles: 80 von 90 Basis-Websites bestanden alle Funktionstests mit 100 Punkten. Trotzdem bestand null von 90 die Vorgaben der [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (der verbindlichen Grundlage für ADA und EU-Barrierefreiheitsgesetz). Jede einzelne Website verletzte den Farbkontrast, im Schnitt fielen 80,43 Elemente über 13 Kriterien durch, und kein einziger Basislauf führte trotz Erwähnung im Denkprotokoll eine echte Prüfaktion aus.",
+      "Die Modellwahl wirkte sich deutlich aus (`sonnet-5` erreichte 92,85 gegenüber 84,77 bei `gpt-5.6-sol`), Agent und Denkaufwand blieben statistisch ohne Effekt. Eine allgemeine `SKILL.md` steigerte in 24 gepaarten Durchläufen den Wert von 88,06 auf 92,13 bei 53,4% höherem Token-Verbrauch, doch keine Seite wurde fehlerfrei und die Funktionskorrektheit sackte um 19,01 Punkte ab (minus 30,56 im Essensplaner), weil Agenten funktionierende Controls und `aria-label`-Texte beschädigten.",
+      "Ein eng begrenztes Kontrast-Skript senkte Kontrastverstöße von 12,53% auf 3,98% und hielt die Funktion bei 94,27. Teams sollten fokussierte Prüfskripte in der CI verankern und nach jedem KI-Fix funktionale Regressionstests erzwingen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Interaktive Abläufe statt nur Startseiten prüfen",
+        "detail": "Führe axe-core oder Playwright-Checks über Formulare, Modale, Diagramme und mobile Menüs von KI-Prototypen vor der Design-Freigabe aus."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Allgemeine Barrierefreiheits-Prompts durch Skripte ersetzen",
+        "detail": "Nutze deterministische Kontrast-, Label- und Tastatur-Checks statt offener SKILL.md-Regeln, damit laufende Komponentenlogik intakt bleibt."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Jeden KI-Barrierefreiheits-Fix gegen Funktionstests sperren",
+        "detail": "Erlaube Agenten-Pull-Requests für ARIA- oder Layout-Korrekturen nur dann den Merge, wenn alle End-to-End-Funktionstests weiter grün bleiben."
+      }
+    ],
+    "watchOut": "Die Studie testete React-und-Vite-Frontends an drei Projekten mit drei blinden Testpersonen; komplexe Web-Apps mit Login und Backend können stärker abweichen."
+  },
+  "mentalModel": "Vibe-Coding-Websites scheitern durchweg an Barrierefreiheit, und breite Skills beschädigen Funktionen ohne enge Skripte und Regressionstests.",
+  "sources": [
+    {
+      "name": "Huq, S. F., Haider, M. A., Saifullah, A. J., Zimmermann, T., & Malek, S. (2026, November 22). Can vibe coding produce accessible websites: An empirical study on LLM coding agents and skills. arXiv:2611.29822.",
+      "type": "Begutachteter Preprint",
+      "url": "https://arxiv.org/abs/2611.29822"
+    },
+    {
+      "name": "W3C. (2024, December 12). Web Content Accessibility Guidelines (WCAG) 2.2. World Wide Web Consortium.",
+      "type": "Technischer Standard",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "name": "Deque Systems. (2026). axe-core: Accessibility engine for automated Web UI testing. GitHub.",
+      "type": "Open-Source-Prüfwerkzeug",
+      "url": "https://github.com/dequelabs/axe-core"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-110",
+  "translationKey": "huq-2026-vibe-coding-accessibility-skills",
+  "lang": "tr",
+  "slug": "vibe-coding-erisilebilirlik-testi-90-sitenin-sifiri-wcag-gecti",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-22",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "vibe coding (90 site): 90 sitenin 0'ı wcag geçti, genel beceriler özelliği bozdu",
+  "title": "Vibe coding ile kurulan 90 sitenin 0'ı erişilebilirlikten geçti, genel beceri dosyaları çalışan özellikleri 19 puan bozdu",
+  "subtitle": "UC Irvine araştırmacıları Codex, Claude Code ve OpenCode ile 90 web uygulaması üretti: tamamı renk kontrastında kaldı, genel erişilebilirlik becerisi işlevselliği 97,44'ten 78,43'e düşürdü.",
+  "sourcePlatforms": [
+    "arXiv (2611.29822)",
+    "WCAG 2.2 (W3C)",
+    "axe-core / IBM / QualWeb"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Ajanların ürettiği 90 sitede uçtan uca erişilebilirlik denetimi",
+      "detail": "Huq ve ark. (2026), Codex, Claude Code ve OpenCode çıktısı 3 web projesini Playwright akışları ve görme engelli testçilerle inceledi."
+    },
+    "commoditized": {
+      "headline": "Çalışan vibe coding arayüzlerini yayınlamak veya genel audit becerisi eklemek",
+      "detail": "90 siteden 80'i işlev testinden 100 aldı ama 0'ı erişilebilir çıktı; genel beceri işlevselliği 19,01 puan düşürdü."
+    },
+    "newValue": {
+      "headline": "Dar kapsamlı kontrast betikleriyle birlikte çalışan regresyon testleri",
+      "detail": "Kontrasta özel beceri bu ihlalleri %12,53'ten %3,98'e indirirken işlevsellik puanını 94,27'de tuttu."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Huq ve ark. (2026), Codex, Claude Code ve OpenCode ile üç projede 90 web sitesi ürettirip tüm [Playwright kullanım akışlarını](https://arxiv.org/abs/2611.29822) [axe-core](https://github.com/dequelabs/axe-core) (tarayıcıda otomatik erişilebilirlik tarayıcısı), IBM Equal Access ve QualWeb ile test etti.",
+      "İlk denemede 90 sitenin 80'i işlev testinden 100/100 alsa da [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (uluslararası web erişilebilirlik standardı) koşullarını geçen site sayısı sıfırda kaldı; her sitede ortalama 80,43 hatalı arayüz öğesi çıktı ve 90'ı da renk kontrastında takıldı.",
+      "24 eşleşen yapılandırmaya genel erişilebilirlik becerisi eklenince puan 88,06'dan 92,13'e yükseldi ancak yine tek bir hatasız site çıkmadı ve işlevsellik 19,01 puan düştü; dar kapsamlı kontrast becerisi ise işlevselliği korudu."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Tasarım ve ürün ekipleri kodlama ajanlarıyla çalışan bir arayüz çıkardığında işin büyük kısmının bittiğini sanıyor. Huq ve ark. (2026), Codex, Claude Code ve OpenCode ajanlarının dört farklı modelle kurduğu 90 web sitesini [axe-core](https://github.com/dequelabs/axe-core) (HTML ve DOM üstünde otomatik erişilebilirlik denetçisi) ve üç görme engelli testçiyle gerçek kullanıcı akışlarında sınadı.",
+      "Görünürde neredeyse her şey kusursuzdu: 90 sitenin 80'i işlev testlerinden 100 üzerinden 100 aldı. Buna rağmen 90 sitenin sıfırı [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (ABD'deki ADA ve Avrupa Erişilebilirlik Yasası'nın esas aldığı standart) şartlarını karşıladı. Sitelerin tamamı renk kontrastını ihlal etti, ortalama 80,43 öğede 13 ayrı kriter bozuldu ve hiçbir ajan düşünce günlüğünde erişilebilirlikten söz etse bile gerçek bir kontrol çalıştırmadı.",
+      "Model seçimi puanı etkiledi (`sonnet-5` 92,85 alırken `gpt-5.6-sol` 84,77'de kaldı), ancak ajan aracı ve akıl yürütme seviyesi fark yaratmadı. 24 eşleşen senaryoya genel bir erişilebilirlik `SKILL.md` dosyası eklendiğinde erişilebilirlik puanı 88,06'dan 92,13'e çıktı ve token tüketimi %53,4 arttı; buna karşın hiçbir site tam geçmedi ve işlevsellik 19,01 puan (yemek planlayıcıda 30,56 puan) düştü çünkü ajanlar çalışan bileşenleri ve `aria-label` eşleşmelerini bozdu.",
+      "Yalnızca kontrast denetleyen dar bir betik çok daha temiz sonuç verdi: kontrast hatalarını %12,53'ten %3,98'e indirirken işlevselliği 94,27'de tuttu. Ajanlarla arayüz üreten ekiplerin tek tek işlere odaklanan denetim betiklerini CI hattına bağlaması ve her düzeltmeden sonra işlev testlerini yeniden koşması gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Yalnız ana sayfayı değil tüm etkileşim akışlarını tara",
+        "detail": "Tasarım onayı vermeden önce axe-core veya Playwright kontrollerini formlar, modallar, grafikler ve mobil menüler üzerinde çalıştır."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Genel beceri dosyalarını dar kapsamlı betiklerle değiştir",
+        "detail": "Geniş SKILL.md talimatları yerine çalışan bileşen mantığına dokunmayan net kontrast, etiket ve klavye denetim betikleri kullan."
+      },
+      {
+        "timeframe": "Çeyrek Dönem",
+        "title": "Her erişilebilirlik düzeltmesini işlev testine bağla",
+        "detail": "Ajanların yaptığı ARIA veya stil yamaları uçtan uca işlev testlerini ya da ekran okuyucu akışını bozduğunda PR birleştirmeyi durdur."
+      }
+    ],
+    "watchOut": "Araştırma üç React ve Vite ön yüz projesi ile üç görme engelli katılımcı üzerinde yapıldı; kimlik doğrulamalı karmaşık kurumsal uygulamalarda kırılmalar daha ağır olabilir."
+  },
+  "mentalModel": "Vibe coding ile çıkan sitelerin tamamı erişilebilirlikte kalıyor, genel beceriler de dar betik ve regresyon testi olmadan çalışan özellikleri bozuyor.",
+  "sources": [
+    {
+      "name": "Huq, S. F., Haider, M. A., Saifullah, A. J., Zimmermann, T., & Malek, S. (2026, November 22). Can vibe coding produce accessible websites: An empirical study on LLM coding agents and skills. arXiv:2611.29822.",
+      "type": "Hakemli Ön Baskı",
+      "url": "https://arxiv.org/abs/2611.29822"
+    },
+    {
+      "name": "W3C. (2024, December 12). Web Content Accessibility Guidelines (WCAG) 2.2. World Wide Web Consortium.",
+      "type": "Teknik Standart",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "name": "Deque Systems. (2026). axe-core: Accessibility engine for automated Web UI testing. GitHub.",
+      "type": "Açık Kaynak Denetim Aracı",
+      "url": "https://github.com/dequelabs/axe-core"
+    }
+  ],
+  "initialComments": []
+}
