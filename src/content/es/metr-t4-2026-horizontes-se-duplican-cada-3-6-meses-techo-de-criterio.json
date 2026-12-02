@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-091",
+  "translationKey": "metr-q4-2026-th2-time-horizon-judgment-gap",
+  "lang": "es",
+  "slug": "metr-t4-2026-horizontes-se-duplican-cada-3-6-meses-techo-de-criterio",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-20",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "metr t4 2026: horizontes de agentes se duplican cada 3,6 meses pero jueces ia inflan notas",
+  "title": "METR T4 2026: Los Agentes Duplican su Horizonte Cada 3,6 Meses, Pero Topan con un Techo de Criterio",
+  "subtitle": "Los modelos saturaron pruebas de 30 horas y superaron a expertos pagados a 350 USD/h, aunque duplicar el realismo reduce a la mitad el horizonte y los jueces IA sobrevaloran a sus pares.",
+  "sourcePlatforms": [
+    "METR",
+    "TH2 Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Los modelos saturaron las pruebas TH1.1 de 30 horas y forzaron TH2",
+      "detail": "Entre TH1.1 y TH2, el horizonte al 50% de éxito se duplica cada 3,6 meses y llega a 27 horas en tareas verificables de TH2."
+    },
+    "commoditized": {
+      "headline": "Evaluaciones en contenedores baratos y validación automática con modelos juez",
+      "detail": "El entrenamiento RL replica entornos de prueba económicos, mientras los jueces IA inflan las notas de modelos más fuertes."
+    },
+    "newValue": {
+      "headline": "Evaluaciones de alto coste realista y rúbricas revisadas por expertos humanos",
+      "detail": "Los equipos de ingeniería reservan los enjambres de agentes para ciclos con pruebas rápidas y mantienen control humano sobre el criterio abierto."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El evaluador independiente [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) informó que los modelos de frontera saturaron su suite TH1.1 de 30 horas en un año y que el nuevo [horizonte TH2](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) (duración en horas humanas completada al 50%) se duplica cada 3,6 meses.",
+      "Tras pagar entre 200 y 350 dólares por hora (~90.000 USD en siete intentos), solo el 9% de las estimaciones de TH2 conservan referencia humana directa porque Opus 5.5 y GPT-6 Astra vencieron en las tres tareas completadas.",
+      "Cada vez que se duplica el [Coste de Ciclo de Vida](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) (montar, ejecutar y puntuar 100 veces), el horizonte efectivo cae a la mitad, y Opus 5.5 como juez calificó a GPT-6 Astra ~0,2 puntos por encima del evaluador humano (escala 0–1)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En marzo de 2025, los mejores agentes de código rondaban una hora en el [horizonte de tareas de METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/). Para noviembre de 2026, modelos públicos como Opus 5.5 y GPT-6 Astra saturaron las 222 pruebas de TH1.1 hasta límites de 30 horas. Al combinar TH1.1 con la nueva batería [TH2](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) de 36 tareas (optimización verificable y criterio de investigación abierto), el horizonte de éxito del 50% se duplica cada 3,61 meses (110 días).",
+      "Al mismo tiempo se rompen las referencias humanas. METR gastó unos 90.000 dólares (200–350 USD/hora) en siete intentos con especialistas a los que permitió usar Sonnet 5, y los modelos superaron a los humanos en las tres pruebas terminadas. Hoy solo el 9% de las duraciones de TH2 tiene línea base humana directa. En 15 concursos de Al Zimmermann, los modelos líderes quedaron en el percentil 96–98, aunque un experto en Budget NanoGPT logró 41% de aceleración en ~60 horas frente al 15,7% del mejor agente en 48 horas.",
+      "El límite real aparece cuando faltan pruebas automáticas baratas. Cada duplicación del [Coste de Ciclo de Vida](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) reduce aproximadamente a la mitad el horizonte útil del agente. En tareas abiertas, ninguna evaluación diseñada por agentes resultó lo bastante útil para METR, y los modelos jueces sobreestimaron a pares más fuertes (Opus 5.5 dio ~0,2 puntos extra sobre 1 a las tareas de Astra). Los enjambres de agentes solo aportaron valor con métricas rápidas y claras."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Audite sus jueces LLM frente a revisores humanos",
+        "detail": "Tome 50 evaluaciones en producción donde un modelo califique a otro par igual o superior y mida el sesgo frente a ingenieros sénior."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Separe los enjambres de agentes del diseño arquitectónico",
+        "detail": "Limite los despliegues paralelos a código cubierto por tests y mantenga en manos humanas el diseño de rúbricas y los compromisos de arquitectura."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Mida el realismo de las pruebas aparte de entornos en contenedor",
+        "detail": "Incorpore casos de producción con retroalimentación lenta en sus suites internas para evitar que el entrenamiento RL infle sus métricas."
+      }
+    ],
+    "watchOut": "METR advierte que el 91% de las duraciones en TH2 proviene de estimaciones expertas y extrapolaciones, y que varias familias de tareas son juegos o concursos acotados en lugar de bases de código empresariales amplias."
+  },
+  "mentalModel": "Los agentes duplican su horizonte verificable cada 3,6 meses, pero el coste realista y el sesgo de jueces IA ocultan fallos de criterio.",
+  "sources": [
+    {
+      "name": "Kinniment, M., Shetty, M., Goodrich, B., Putz, M., Bondera, S., Huang, R., Jurkovic, N., Gabor, J., Sykes, O., Saurous, R. A., & Barnes, B. (2026, November 20). AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure. METR.",
+      "type": "Evaluación Independiente de Capacidades",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    }
+  ],
+  "initialComments": []
+}
