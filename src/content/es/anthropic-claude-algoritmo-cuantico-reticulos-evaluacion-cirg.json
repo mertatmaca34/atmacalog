@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-069",
+  "translationKey": "anthropic-formal-math-lattice-cirg-assessment",
+  "lang": "es",
+  "slug": "anthropic-claude-algoritmo-cuantico-reticulos-evaluacion-cirg",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "claude halla algoritmo cuantico en reticulos, cirg avala migrar a pqc",
+  "title": "Claude descubrió un algoritmo cuántico sobre retículos, pero los criptógrafos piden seguir migrando a ML-KEM",
+  "subtitle": "Anthropic publicó pruebas en Lean 4 de un atajo cuántico teórico en retículos estructurados, y 21 criptógrafos confirmaron que los estándares del NIST siguen exigiendo más de 2^1000 operaciones.",
+  "sourcePlatforms": [
+    "CIRG",
+    "Anthropic GitHub",
+    "NIST PQC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Claude halló un algoritmo cuántico cuasi-polinomial en retículos",
+      "detail": "Anthropic publicó cuatro artículos y 385 enunciados en Lean 4 en formal-math, motivando una evaluación de 21 criptógrafos del CIRG."
+    },
+    "commoditized": {
+      "headline": "Fijar un único algoritmo poscuántico sin ruta de reemplazo",
+      "detail": "Incrustar primitivas rígidas en firmware o contratos deja a los equipos bloqueados si futuros ataques reducen el coste."
+    },
+    "newValue": {
+      "headline": "Arquitecturas criptoágiles con intercambio de claves híbrido",
+      "detail": "Los equipos deben completar la salida de RSA y ECC usando niveles máximos de ML-KEM, esquemas híbridos y rotación ágil."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un modelo interno de Claude descubrió un algoritmo cuántico cuasi-polinomial contra [retículos modulares](https://www.cirg.org/statements/1/) (la base algebraica de ML-KEM y ML-DSA), publicado con pruebas en [Lean 4](https://github.com/anthropics/formal-math/blob/main/lattices/README.md) (verificación formal automatizada).",
+      "El 30 de noviembre de 2026, los 21 criptógrafos del [CIRG](https://www.cirg.org/statements/1/) (Cryptography Incident Review Group) confirmaron que romper incluso ML-KEM-512 o ML-DSA-44 supera ampliamente las 2^1000 operaciones cuánticas.",
+      "Anthropic no halló mejoras en ataques clásicos ni ganancias cuánticas contra retículos no estructurados, reforzando su base teórica y urgiendo a mantener la transición poscuántica."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La noticia de que un modelo interno de Claude había hallado un nuevo algoritmo cuántico contra retículos estructurados generó alarma inicial tras la divulgación privada del 16 de noviembre. El 30 de noviembre, Anthropic publicó cuatro artículos y 385 enunciados verificados en [Lean 4](https://github.com/anthropics/formal-math/blob/main/lattices/README.md) (asistente de pruebas comprobado con el núcleo independiente nanoda).",
+      "El panel de 21 expertos del [CIRG](https://www.cirg.org/statements/1/) (Cryptography Incident Review Group) usó modelos de IA para optimizar el ataque y calcular su coste real. Incluso en escenarios favorables al atacante, vulnerar los parámetros mínimos de [ML-KEM](https://www.cirg.org/statements/1/)-512 y ML-DSA-44 (los estándares poscuánticos de cifrado y firma del NIST) exige mucho más de 2^1000 operaciones cuánticas.",
+      "Esa brecha galáctica responde a cómo escalan estos estándares. La aceleración asintótica aparece al aumentar el grado n del anillo, pero el NIST eleva la seguridad incrementando el rango k mientras deja n fijo en 256. Además, Anthropic no logró mejoras en ataques clásicos y reforzó las pruebas de seguridad de los retículos no estructurados.",
+      "Frenar la migración poscuántica por este resultado teórico sería contraproducente, ya que RSA y ECC requieren muchos menos recursos cuánticos para romperse. Los equipos de ingeniería deben mantener su hoja de ruta, activar los niveles más altos de ML-KEM y ML-DSA, y diseñar sistemas híbridos criptoágiles fáciles de actualizar."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Mantener el calendario de migración poscuántica",
+        "detail": "Informa a seguridad y cumplimiento que ML-KEM y ML-DSA siguen intactos y rechaza pausas en el retiro de RSA o ECC."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Elegir niveles máximos y esquemas híbridos",
+        "detail": "Configura los nuevos despliegues con los parámetros más altos soportados de ML-KEM y ML-DSA, combinados en intercambio híbrido."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Auditar la agilidad criptográfica de tus API",
+        "detail": "Elimina algoritmos fijos en configuraciones TLS, firmware y firmas para poder rotar primitivas sin romper clientes."
+      }
+    ],
+    "watchOut": "El CIRG prevé que otros criptoanalistas intenten optimizar esta técnica asintótica, por lo que omitir esquemas híbridos o agilidad criptográfica saldrá caro si el coste baja en el futuro."
+  },
+  "mentalModel": "Sigue migrando ahora a ML-KEM y ML-DSA, pero diseña sistemas híbridos y criptoágiles por si futuras mejoras reducen este ataque galáctico.",
+  "sources": [
+    {
+      "name": "Cryptography Incident Review Group. (2026, November 30). Initial assessment of Anthropic's findings on lattice cryptography.",
+      "type": "Evaluación Criptográfica Independiente",
+      "url": "https://www.cirg.org/statements/1/"
+    },
+    {
+      "name": "Anthropic. (2026, November 30). Four papers on lattices: A Lean 4 formalization (formal-math/lattices).",
+      "type": "Pruebas Formales y Artículos",
+      "url": "https://github.com/anthropics/formal-math/blob/main/lattices/README.md"
+    }
+  ],
+  "initialComments": []
+}

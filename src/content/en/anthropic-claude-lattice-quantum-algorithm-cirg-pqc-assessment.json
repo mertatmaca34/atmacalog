@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-069",
+  "translationKey": "anthropic-formal-math-lattice-cirg-assessment",
+  "lang": "en",
+  "slug": "anthropic-claude-lattice-quantum-algorithm-cirg-pqc-assessment",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "claude finds quantum lattice attack, cirg says pqc stays safe",
+  "title": "Claude Found a Quantum Lattice Algorithm, Yet Cryptographers Say Keep Migrating to ML-KEM",
+  "subtitle": "Anthropic released Lean 4 proofs for an AI-discovered quantum speedup on structured lattices, and 21 cryptographers confirmed NIST post-quantum standards still cost far above 2^1000 operations.",
+  "sourcePlatforms": [
+    "CIRG",
+    "Anthropic GitHub",
+    "NIST PQC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Claude discovered a quantum quasi-polynomial lattice algorithm",
+      "detail": "Anthropic published four papers and 385 Lean 4 statements in formal-math, triggering a 21-cryptographer CIRG review."
+    },
+    "commoditized": {
+      "headline": "Hardcoding a single post-quantum algorithm without upgrade paths",
+      "detail": "Baking fixed primitives into firmware or contracts leaves teams stuck if asymptotic lattice attacks ever get optimized."
+    },
+    "newValue": {
+      "headline": "Crypto-agile deployments paired with hybrid key exchange",
+      "detail": "Teams should finish migrating off RSA and ECC using top ML-KEM levels, hybrids, and modular algorithm swaps."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "An internal Claude model discovered a quantum quasi-polynomial algorithm targeting structured [module lattices](https://www.cirg.org/statements/1/) (the algebra behind NIST standards ML-KEM and ML-DSA), released with [Lean 4](https://github.com/anthropics/formal-math/blob/main/lattices/README.md) proofs (machine-checked mathematical verification).",
+      "On November 30, 2026, the 21-member [CIRG](https://www.cirg.org/statements/1/) (Cryptography Incident Review Group) confirmed that breaking even the smallest ML-KEM-512 or ML-DSA-44 parameters still exceeds 2^1000 quantum operations.",
+      "Anthropic found zero classical speedups and zero quantum gains against unstructured lattices, reinforcing unstructured schemes while urging teams not to delay post-quantum migration."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Security teams panicked briefly after Anthropic disclosed on November 16 that an internal Claude model had found a new quantum algorithm against structured lattices. On November 30, Anthropic published four papers and 385 machine-checked statements in [Lean 4](https://github.com/anthropics/formal-math/blob/main/lattices/README.md) (a formal proof assistant verified by the independent nanoda kernel).",
+      "The 21 cryptographers of [CIRG](https://www.cirg.org/statements/1/) (Cryptography Incident Review Group) used AI models themselves to optimize the attack and estimate its cost. Even under assumptions favorable to an attacker, breaking the smallest NIST standards, [ML-KEM](https://www.cirg.org/statements/1/)-512 and ML-DSA-44 (post-quantum key exchange and signatures), still requires far more than 2^1000 quantum operations.",
+      "That galactic gap comes from how the math scales. The asymptotic speedup kicks in when ring degree n grows, whereas NIST standards increase security by raising module rank k while keeping n fixed at 256. Anthropic also found no classical attack improvements and actually strengthened proofs backing unstructured lattices.",
+      "Halting post-quantum upgrades over a theoretical paper would be a mistake, because RSA and ECC remain far easier for future quantum machines to break. Engineering teams should keep migrating, choose the highest supported ML-KEM and ML-DSA levels, and build crypto-agile hybrid stacks so primitives can swap cleanly later."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Keep PQC migration schedules on track",
+        "detail": "Brief security and compliance leads that ML-KEM and ML-DSA remain intact, and reject proposals to pause RSA or ECC deprecation."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Select maximum security levels and hybrids",
+        "detail": "Default new deployments to the highest supported ML-KEM and ML-DSA parameter sets, paired with diverse hybrid key exchange."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Audit protocols for cryptographic agility",
+        "detail": "Remove hardcoded algorithm assumptions from APIs, TLS configs, and signing pipelines so primitives can rotate without breaking clients."
+      }
+    ],
+    "watchOut": "CIRG expects cryptanalysts to refine this asymptotic technique over the coming months, so teams that skip hybrid schemes or crypto-agility risk expensive migrations if costs shrink later."
+  },
+  "mentalModel": "Continue migrating to ML-KEM and ML-DSA now, while designing hybrid, crypto-agile systems in case future optimizations shrink this galactic attack.",
+  "sources": [
+    {
+      "name": "Cryptography Incident Review Group. (2026, November 30). Initial assessment of Anthropic's findings on lattice cryptography.",
+      "type": "Independent Cryptographic Assessment",
+      "url": "https://www.cirg.org/statements/1/"
+    },
+    {
+      "name": "Anthropic. (2026, November 30). Four papers on lattices: A Lean 4 formalization (formal-math/lattices).",
+      "type": "Formal Proofs & Papers",
+      "url": "https://github.com/anthropics/formal-math/blob/main/lattices/README.md"
+    }
+  ],
+  "initialComments": []
+}
