@@ -280,6 +280,10 @@ const t = UI[lang];
             localStorage.setItem(STORAGE_PROF, activeProf);
           } catch (_) {}
         }
+
+        window.dispatchEvent(new CustomEvent('atmacalog:profession-change', {
+          detail: { profession: activeProf, tab: activeTab, unreadOnly: unreadOnly }
+        }));
       }
 
       tabButtons.forEach((btn) => {

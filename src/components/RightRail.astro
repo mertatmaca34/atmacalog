@@ -1,93 +1,531 @@
 ---
-import { AI_EDITORS, RESEARCH_RADAR_SOURCES } from '../data/editors';
-import { getPlatformMeta } from '../data/platforms';
+import { getPreparedRightRailData, RIGHT_RAIL_COPY } from '../data/right-rail';
 import { UI, type Lang } from '../i18n/ui';
+import type { SignalData } from '../lib/signals';
 
 interface Props {
   lang: Lang;
+  signals?: SignalData[];
 }
 
-const { lang } = Astro.props;
+const { lang, signals = [] } = Astro.props;
 const t = UI[lang];
-const radarPlatforms = RESEARCH_RADAR_SOURCES.map((src) => getPlatformMeta(src));
+const copy = RIGHT_RAIL_COPY[lang];
+const {
+  top5Models,
+  sparkW,
+  sparkH,
+  sparkPoints,
+  sparkLinePath,
+  sparkAreaPath,
+  highUnreadDefault,
+  highTotalDefault,
+  totalSignalCount,
+  safeAssistantJson,
+} = getPreparedRightRailData(lang, signals);
 ---
 
 <aside
   id="right-rail-sidebar"
   tabindex="-1"
-  class="al-scroll-pane hidden w-[290px] shrink-0 border-l border-[#E6E6E6] px-6 py-6 focus:outline-none xl:block xl:h-full xl:overflow-y-auto xl:overscroll-y-contain dark:border-[#1E1E1E]"
+  class="al-scroll-pane hidden w-[290px] shrink-0 border-l border-[#E6E6E6] px-5 py-5 focus:outline-none xl:block xl:h-full xl:overflow-y-auto xl:overscroll-y-contain dark:border-[#1E1E1E]"
 >
-  <div class="space-y-7 pb-4">
-    <!-- Clickable Specialist AI Editors -->
-    <section>
-      <h2 class="text-[12.5px] font-medium tracking-tight text-[#666666] dark:text-[#969696]">
-        {t.editorsTitle}
-      </h2>
-      <ul class="mt-3.5 space-y-3.5">
+  <div class="space-y-5 pb-4">
+    <!-- Module 1: Mini Overall AI Model Chart + Top 5 Leaderboard -->
+    <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-3.5 dark:border-[#222222] dark:bg-[#151515]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <p class="font-mono text-[9.5px] font-medium uppercase tracking-[0.09em] text-[var(--al-accent)]">
+            {copy.miniRanking.eyebrow}
+          </p>
+          <h2 class="mt-0.5 text-[13.5px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
+            {copy.miniRanking.title}
+          </h2>
+        </div>
+        <a
+          href={`/${lang}/rankings/`}
+          class="shrink-0 rounded-full border border-[#E2E2E2] px-2 py-0.5 font-mono text-[10px] font-medium text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2B2B2B] dark:text-[#A3A3A3]"
+        >
+          {copy.miniRanking.timelineLink} →
+        </a>
+      </div>
+
+      <!-- Mini #1 Frontier Ceiling Sparkline -->
+      <a
+        href={`/${lang}/rankings/`}
+        aria-label={copy.miniRanking.timelineLink}
+        class="mt-2.5 block rounded-lg border border-[#EFEFEF] bg-[#FAFAFA] px-2 pt-1.5 pb-1 transition-colors hover:border-[var(--al-accent-border)] dark:border-[#222222] dark:bg-[#191919]"
+      >
+        <div class="flex items-center justify-between font-mono text-[9.5px] text-[#787878] dark:text-[#848484]">
+          <span>{copy.miniRanking.ceilingLabel} (AA Index v5)</span>
+          <span class="font-semibold text-[var(--al-accent)]">23.1 → 65</span>
+        </div>
+        <svg viewBox={`0 0 ${sparkW} ${sparkH}`} class="mt-0.5 h-10 w-full overflow-visible" aria-hidden="true">
+          {sparkAreaPath && <path d={sparkAreaPath} fill="var(--al-accent)" fill-opacity="0.1" />}
+          {
+            sparkLinePath && (
+              <path
+                d={sparkLinePath}
+                fill="none"
+                stroke="var(--al-accent)"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            )
+          }
+          {
+            sparkPoints.map((pt, idx) => (
+              <g>
+                <circle
+                  cx={pt.x}
+                  cy={pt.y}
+                  r={idx === sparkPoints.length - 1 ? '3.4' : '2.4'}
+                  fill={pt.color}
+                  stroke="#FFFFFF"
+                  stroke-width="1"
+                />
+                <title>{`${pt.name}: ${pt.score} (${pt.date})`}</title>
+              </g>
+            ))
+          }
+        </svg>
+      </a>
+
+      <!-- Top 5 Horizontal Score Bars -->
+      <ul class="mt-3 space-y-2">
         {
-          AI_EDITORS.map((ed) => (
-            <li class="flex items-start justify-between gap-2.5">
-              <a
-                href={`/${lang}/editor/${ed.id}/`}
-                class="group flex min-w-0 items-start gap-2.5"
-              >
-                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E0E0E0] bg-[#F2F2F2] font-mono text-[10.5px] font-medium text-[#525252] transition-colors group-hover:border-[var(--al-accent-border)] group-hover:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#181818] dark:text-[#9A9A9A]">
-                  {ed.monogram}
-                </span>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="truncate text-[13px] font-medium text-[#262626] transition-colors group-hover:text-[#000000] dark:text-[#C8C8C8] dark:group-hover:text-[#F5F5F5]">
-                      {ed.name}
+          top5Models.map(({ row, href, pct }) => (
+              <li>
+                <a
+                  href={href}
+                  class="group block rounded-md px-1.5 py-1 transition-colors hover:bg-[#F5F5F5] dark:hover:bg-[#1C1C1C]"
+                >
+                  <div class="flex items-center justify-between gap-2 text-[11.5px]">
+                    <span class="flex min-w-0 items-center gap-1.5">
+                      <span class="font-mono text-[10px] font-semibold text-[#7A7A7A] dark:text-[#737373]">
+                        #{row.rank}
+                      </span>
+                      <span
+                        class="h-2 w-2 shrink-0 rounded-full"
+                        style={`background-color: ${row.model.labColor};`}
+                      />
+                      <span class="truncate font-medium text-[#1F1F1F] transition-colors group-hover:text-[var(--al-accent)] dark:text-[#E2E2E2]">
+                        {row.model.shortName}
+                      </span>
                     </span>
-                    <span class="rounded border border-[#E2E2E2] px-1 py-0 font-mono text-[9.5px] uppercase text-[#808080] dark:border-[#282828] dark:text-[#666666]">
-                      AI
+                    <span class="shrink-0 font-mono text-[11px] font-semibold tabular-nums text-[#262626] dark:text-[#EAEAEA]">
+                      {row.model.indexScore}
                     </span>
                   </div>
-                  <p class="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-[#7A7A7A] dark:text-[#6B6B6B]">
-                    {ed.role[lang]}
-                  </p>
-                </div>
-              </a>
-              <button
-                type="button"
-                data-follow-editor={ed.id}
-                data-label-follow={t.follow}
-                data-label-following={t.following}
-                data-active={ed.defaultFollowed ? 'true' : 'false'}
-                class="shrink-0 cursor-pointer rounded-full border border-[#DCDCDC] bg-transparent px-2.5 py-0.5 text-[11px] font-normal text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#2B2B2B] dark:text-[#8A8A8A] dark:hover:border-[#4A4A4A] dark:hover:text-[#D4D4D4]"
-              >
-                {ed.defaultFollowed ? t.following : t.follow}
-              </button>
-            </li>
-          ))
+                  <div class="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#ECECEC] dark:bg-[#232323]">
+                    <div
+                      class="h-full rounded-full transition-all"
+                      style={`width: ${pct}%; background-color: ${row.model.labColor};`}
+                    />
+                  </div>
+                </a>
+              </li>
+            ))
         }
       </ul>
     </section>
 
-    <!-- Research Radar: Clickable Platform Chips with Minimal Brand Logos -->
-    <section class="border-t border-[#EBEBEB] pt-6 dark:border-[#1E1E1E]">
-      <h2 class="text-[12.5px] font-medium tracking-tight text-[#666666] dark:text-[#969696]">
-        {t.radarTitle}
-      </h2>
-      <p class="mt-1 text-[11.5px] text-[#808080] dark:text-[#636363]">{t.radarSubtitle}</p>
-      <div class="mt-3 flex flex-wrap gap-1.5">
-        {
-          radarPlatforms.map((plat) => (
-            <a
-              href={plat.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-full border border-[#E6E6E6] bg-[#F6F6F6] px-2.5 py-1 text-[11px] text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:bg-[var(--al-accent-soft)] hover:text-[#141414] dark:border-[#232323] dark:bg-[#161616] dark:text-[#888888] dark:hover:text-[#F2F2F2]"
-            >
-              <Fragment set:html={plat.iconSvg} />
-              <span>{plat.label}</span>
-            </a>
-          ))
-        }
+    <!-- Module 2: Personal Reading Assistant -->
+    <section
+      id="rr-reading-assistant"
+      class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-3.5 dark:border-[#222222] dark:bg-[#151515]"
+    >
+      <script type="application/json" data-rr-assistant-payload set:html={safeAssistantJson}></script>
+
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <p class="font-mono text-[9.5px] font-medium uppercase tracking-[0.09em] text-[var(--al-accent)]">
+            {copy.assistant.eyebrow}
+          </p>
+          <h2 class="mt-0.5 text-[13.5px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
+            {copy.assistant.title}
+          </h2>
+        </div>
+        <span
+          id="rr-scope-badge"
+          class="shrink-0 rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--al-accent)]"
+        >
+          {t.professions.all}
+        </span>
       </div>
-      <p class="mt-3 text-[10.5px] leading-relaxed text-[#8A8A8A] dark:text-[#5E5E5E]">
-        {t.radarIndependence}
-      </p>
+
+      <!-- Reading Progress Bar + Stat Counters -->
+      <div class="mt-3 rounded-lg border border-[#EFEFEF] bg-[#FAFAFA] p-2.5 dark:border-[#222222] dark:bg-[#191919]">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="text-[#666666] dark:text-[#969696]">{copy.assistant.readProgressLabel}</span>
+          <span
+            id="rr-progress-text"
+            class="font-mono font-semibold tabular-nums text-[#141414] dark:text-[#F0F0F0]"
+          >
+            {`0 / ${totalSignalCount} (0%)`}
+          </span>
+        </div>
+        <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E5E5] dark:bg-[#282828]">
+          <div
+            id="rr-progress-fill"
+            class="h-full w-0 rounded-full bg-[var(--al-accent)] transition-[width] duration-200"
+          ></div>
+        </div>
+
+        <div class="mt-2.5 grid grid-cols-2 gap-1.5">
+          <div class="rounded-md border border-[#EAEAEA] bg-[#FFFFFF] px-2 py-1.5 dark:border-[#242424] dark:bg-[#151515]">
+            <p class="text-[10px] text-[#7A7A7A] dark:text-[#787878]">{copy.assistant.criticalUnreadLabel}</p>
+            <p id="rr-critical-count" class="mt-0.5 font-mono text-[13px] font-semibold tabular-nums text-[#141414] dark:text-[#F2F2F2]">
+              {highTotalDefault}
+            </p>
+          </div>
+          <a
+            href={`/${lang}/?tab=saved`}
+            class="rounded-md border border-[#EAEAEA] bg-[#FFFFFF] px-2 py-1.5 transition-colors hover:border-[var(--al-accent-border)] dark:border-[#242424] dark:bg-[#151515]"
+          >
+            <p class="text-[10px] text-[#7A7A7A] dark:text-[#787878]">{copy.assistant.savedCountLabel}</p>
+            <p data-saved-total class="mt-0.5 font-mono text-[13px] font-semibold tabular-nums text-[#141414] dark:text-[#F2F2F2]">
+              0
+            </p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Must-Read (3/3 High Signal Unread Queue) -->
+      <div class="mt-4 border-t border-[#EFEFEF] pt-3 dark:border-[#222222]">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="rr-priority-heading" class="text-[11.5px] font-semibold text-[#333333] dark:text-[#CCCCCC]">
+            {copy.assistant.priorityQueueTitle}
+          </h3>
+        </div>
+
+        <ul id="rr-priority-list" class="mt-2 space-y-2">
+          {
+            highUnreadDefault.map((item) => (
+              <li class="flex items-start justify-between gap-2 rounded-lg border border-[#EFEFEF] bg-[#FCFCFC] px-2.5 py-2 dark:border-[#222222] dark:bg-[#181818]">
+                <a
+                  href={`/${lang}/${item.slug}/`}
+                  data-read-link={item.translationKey}
+                  class="min-w-0 flex-1 text-[12px] leading-snug font-medium text-[#1F1F1F] transition-colors hover:text-[var(--al-accent)] dark:text-[#E2E2E2]"
+                >
+                  <span class="line-clamp-2">{item.title}</span>
+                  <span class="mt-1 block font-mono text-[10px] font-normal text-[#7A7A7A] dark:text-[#737373]">
+                    {`${item.dateLabel} · ${item.readTimeLabel}`}
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  data-read-toggle={item.translationKey}
+                  data-active="false"
+                  aria-label={copy.assistant.markReadAria}
+                  title={copy.assistant.markReadAria}
+                  class="mt-0.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#EFEFEF] hover:text-[var(--al-accent)] dark:text-[#686868] dark:hover:bg-[#242424]"
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="9 12 11.2 14.2 15.5 9.8" />
+                  </svg>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Saved Reading List -->
+      <div class="mt-4 border-t border-[#EFEFEF] pt-3 dark:border-[#222222]">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-[11.5px] font-semibold text-[#333333] dark:text-[#CCCCCC]">
+            {copy.assistant.savedQueueTitle}
+          </h3>
+          <a
+            id="rr-view-all-saved"
+            href={`/${lang}/?tab=saved`}
+            hidden
+            class="font-mono text-[10.5px] text-[var(--al-accent)] transition-opacity hover:opacity-80"
+          >
+            {copy.assistant.viewAllSaved} →
+          </a>
+        </div>
+
+        <ul id="rr-saved-list" class="mt-2 space-y-1.5" hidden></ul>
+        <p id="rr-saved-empty" class="mt-1.5 text-[11px] leading-relaxed text-[#7E7E7E] dark:text-[#6B6B6B]">
+          {copy.assistant.savedEmptyHint}
+        </p>
+      </div>
     </section>
+
+    <!-- Compact Trust & Methodology Note -->
+    <p class="px-1 text-[10.5px] leading-relaxed text-[#828282] dark:text-[#606060]">
+      {copy.trustNote.summary} ·{' '}
+      <a
+        href={`/${lang}/legal/ai-transparency/`}
+        class="underline decoration-current/40 underline-offset-2 transition-colors hover:text-[#141414] dark:hover:text-[#D4D4D4]"
+      >
+        {copy.trustNote.transparencyLink}
+      </a>
+    </p>
   </div>
 </aside>
+
+<script is:inline>
+  (function () {
+    function initRightRailAssistant() {
+      var root = document.getElementById('rr-reading-assistant');
+      if (!root || root.dataset.rrBound === 'true') return;
+      root.dataset.rrBound = 'true';
+
+      var payloadEl = root.querySelector('[data-rr-assistant-payload]');
+      if (!payloadEl) return;
+
+      var data;
+      try {
+        data = JSON.parse(payloadEl.textContent || '{}');
+      } catch (_) {
+        return;
+      }
+
+      var items = Array.isArray(data.items) ? data.items : [];
+      var lang = data.lang || 'en';
+      var profLabels = data.profLabels || {};
+      var copy = data.copy || {};
+      var readTimeSuffix = data.readTimeSuffix || 'min';
+      var byKey = new Map();
+      items.forEach(function (it) {
+        byKey.set(it.k, it);
+      });
+
+      var scopeBadge = document.getElementById('rr-scope-badge');
+      var progressText = document.getElementById('rr-progress-text');
+      var progressFill = document.getElementById('rr-progress-fill');
+      var criticalCountEl = document.getElementById('rr-critical-count');
+      var priorityHeadingEl = document.getElementById('rr-priority-heading');
+      var priorityListEl = document.getElementById('rr-priority-list');
+      var savedListEl = document.getElementById('rr-saved-list');
+      var savedEmptyEl = document.getElementById('rr-saved-empty');
+      var viewAllSavedEl = document.getElementById('rr-view-all-saved');
+
+      var activeProf = 'all';
+      try {
+        var urlProf = new URLSearchParams(window.location.search).get('profession');
+        var storedProf = localStorage.getItem('atmacalog-profession-v1');
+        if (urlProf && profLabels[urlProf]) activeProf = urlProf;
+        else if (storedProf && profLabels[storedProf]) activeProf = storedProf;
+      } catch (_) {}
+
+      function readStoredSet(key) {
+        try {
+          var raw = localStorage.getItem(key);
+          var arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      function readStoredArray(key) {
+        try {
+          var raw = localStorage.getItem(key);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function matchesScope(it, prof) {
+        if (!prof || prof === 'all') return true;
+        return it.p === prof || (Array.isArray(it.sp) && it.sp.indexOf(prof) !== -1);
+      }
+
+      function createSvgIcon(paths) {
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.9');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('class', 'h-3.5 w-3.5');
+        paths.forEach(function (spec) {
+          var el = document.createElementNS(ns, spec.tag);
+          Object.keys(spec.attrs).forEach(function (k) {
+            el.setAttribute(k, spec.attrs[k]);
+          });
+          svg.appendChild(el);
+        });
+        return svg;
+      }
+
+      function buildQueueRow(it, isSavedRow) {
+        var li = document.createElement('li');
+        li.className =
+          'flex items-start justify-between gap-2 rounded-lg border border-[#EFEFEF] bg-[#FCFCFC] px-2.5 py-2 dark:border-[#222222] dark:bg-[#181818]';
+
+        var link = document.createElement('a');
+        link.href = '/' + lang + '/' + it.s + '/';
+        link.setAttribute('data-read-link', it.k);
+        link.className =
+          'min-w-0 flex-1 text-[12px] leading-snug font-medium text-[#1F1F1F] transition-colors hover:text-[var(--al-accent)] dark:text-[#E2E2E2]';
+
+        var titleSpan = document.createElement('span');
+        titleSpan.className = 'line-clamp-2';
+        titleSpan.textContent = it.t;
+        link.appendChild(titleSpan);
+
+        var metaSpan = document.createElement('span');
+        metaSpan.className = 'mt-1 block font-mono text-[10px] font-normal text-[#7A7A7A] dark:text-[#737373]';
+        metaSpan.textContent = it.d + ' · ' + it.m + ' ' + readTimeSuffix;
+        link.appendChild(metaSpan);
+
+        li.appendChild(link);
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        if (isSavedRow) {
+          btn.setAttribute('data-save-btn', it.k);
+          btn.setAttribute('data-active', 'true');
+          btn.setAttribute('aria-label', copy.removeSavedAria || 'Remove');
+          btn.title = copy.removeSavedAria || 'Remove';
+          btn.className =
+            'mt-0.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--al-accent)] transition-colors hover:bg-[#EFEFEF] dark:hover:bg-[#242424]';
+          btn.appendChild(
+            createSvgIcon([
+              { tag: 'path', attrs: { d: 'M18 6 6 18' } },
+              { tag: 'path', attrs: { d: 'm6 6 12 12' } },
+            ])
+          );
+        } else {
+          btn.setAttribute('data-read-toggle', it.k);
+          btn.setAttribute('data-active', 'false');
+          btn.setAttribute('aria-label', copy.markReadAria || 'Mark as read');
+          btn.title = copy.markReadAria || 'Mark as read';
+          btn.className =
+            'mt-0.5 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#EFEFEF] hover:text-[var(--al-accent)] dark:text-[#686868] dark:hover:bg-[#242424]';
+          btn.appendChild(
+            createSvgIcon([
+              { tag: 'circle', attrs: { cx: '12', cy: '12', r: '9' } },
+              { tag: 'polyline', attrs: { points: '9 12 11.2 14.2 15.5 9.8' } },
+            ])
+          );
+        }
+        li.appendChild(btn);
+        return li;
+      }
+
+      function renderAssistant() {
+        var reads = readStoredSet('atmacalog-read-v1');
+        var savesArr = readStoredArray('atmacalog-saves-v2');
+        var scoped = items.filter(function (it) {
+          return matchesScope(it, activeProf);
+        });
+
+        var totalCount = scoped.length;
+        var readCount = 0;
+        var unreadHigh = [];
+        var unreadOther = [];
+
+        scoped.forEach(function (it) {
+          var isRead = reads.has(it.k);
+          if (isRead) {
+            readCount += 1;
+          } else if (it.sr === 3) {
+            unreadHigh.push(it);
+          } else {
+            unreadOther.push(it);
+          }
+        });
+
+        var pct = totalCount > 0 ? Math.round((readCount / totalCount) * 100) : 0;
+
+        if (scopeBadge) {
+          scopeBadge.textContent = profLabels[activeProf] || profLabels.all || activeProf;
+        }
+        if (progressText) {
+          progressText.textContent = readCount + ' / ' + totalCount + ' (' + pct + '%)';
+        }
+        if (progressFill) {
+          progressFill.style.width = pct + '%';
+        }
+        if (criticalCountEl) {
+          criticalCountEl.textContent = String(unreadHigh.length);
+        }
+
+        if (priorityListEl) {
+          while (priorityListEl.firstChild) priorityListEl.removeChild(priorityListEl.firstChild);
+
+          if (unreadHigh.length > 0) {
+            if (priorityHeadingEl) {
+              priorityHeadingEl.textContent = copy.priorityQueueTitle || 'Must-Read (3/3)';
+            }
+            unreadHigh.slice(0, 3).forEach(function (it) {
+              priorityListEl.appendChild(buildQueueRow(it, false));
+            });
+          } else {
+            var caughtLi = document.createElement('li');
+            caughtLi.className =
+              'rounded-lg border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2.5 py-2 text-[11.5px] font-medium text-[var(--al-accent)]';
+            caughtLi.textContent = '✓ ' + (copy.allCaughtUp || 'All 3/3 caught up');
+            priorityListEl.appendChild(caughtLi);
+
+            if (unreadOther.length > 0) {
+              if (priorityHeadingEl) {
+                priorityHeadingEl.textContent = copy.structuralFallbackTitle || 'Next Unread';
+              }
+              unreadOther.slice(0, 2).forEach(function (it) {
+                priorityListEl.appendChild(buildQueueRow(it, false));
+              });
+            }
+          }
+        }
+
+        if (savedListEl && savedEmptyEl && viewAllSavedEl) {
+          while (savedListEl.firstChild) savedListEl.removeChild(savedListEl.firstChild);
+          var savedItems = [];
+          for (var i = savesArr.length - 1; i >= 0; i--) {
+            var matched = byKey.get(savesArr[i]);
+            if (matched) savedItems.push(matched);
+            if (savedItems.length >= 3) break;
+          }
+
+          if (savedItems.length > 0) {
+            savedItems.forEach(function (it) {
+              savedListEl.appendChild(buildQueueRow(it, true));
+            });
+            savedListEl.removeAttribute('hidden');
+            savedEmptyEl.setAttribute('hidden', '');
+            viewAllSavedEl.removeAttribute('hidden');
+          } else {
+            savedListEl.setAttribute('hidden', '');
+            savedEmptyEl.removeAttribute('hidden');
+            viewAllSavedEl.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      window.addEventListener('atmacalog:state-sync', renderAssistant);
+      window.addEventListener('atmacalog:profession-change', function (ev) {
+        var nextProf = ev && ev.detail && ev.detail.profession;
+        if (nextProf) activeProf = nextProf;
+        renderAssistant();
+      });
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === 'atmacalog-profession-v1') {
+          activeProf = ev.newValue || 'all';
+        }
+        renderAssistant();
+      });
+
+      renderAssistant();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initRightRailAssistant);
+    } else {
+      initRightRailAssistant();
+    }
+  })();
+</script>
