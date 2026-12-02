@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-129",
+  "translationKey": "saad-2026-training-free-multi-agent-delegation",
+  "lang": "es",
+  "slug": "delegacion-sin-entrenamiento-reduce-costo-revision-codigo",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "subagentes sin entrenamiento reducen 45% a 83% el costo de revision de codigo",
+  "title": "La Delegación Sin Entrenamiento a Subagentes Reduce un 44,8%–82,6% el Costo de Revisión de Código Sin Perder Precisión",
+  "subtitle": "En 400 ejecuciones pareadas sobre SWE-Bench Pro y c-CRAB, delegar lecturas de solo lectura a modelos de 30B abarató el gasto al cortar los bucles finales del agente.",
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Dalhousie University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Prueba controlada de delegación sin entrenamiento ni roles fijos en 400 tareas",
+      "detail": "Haiku 4.5 y Kimi 2.6 recibieron una tabla en prompt con tres delegados de <=32B en solo lectura sobre SWE-Bench Pro y c-CRAB."
+    },
+    "commoditized": {
+      "headline": "Flujos rígidos por roles y enrutadores entrenados con trayectorias costosas",
+      "detail": "Los agentes frontera en solitario acumulaban contexto leyendo archivos, repitiendo comandos y atascándose en los pasos de cierre."
+    },
+    "newValue": {
+      "headline": "Delegados efímeros de solo lectura que acortan el historial del orquestador",
+      "detail": "Aislar lecturas y pruebas en contextos descartables recorta los giros tardíos caros, ahorrando 44,8%–82,6% en revisión y 13,0%–13,6% en parches."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio del 1 de diciembre de 2026 (2026, [arXiv:2612.02273v1](https://arxiv.org/abs/2612.02273v1)) evaluó la [delegación sin entrenamiento](https://arxiv.org/html/2612.02273v1) en 400 tareas pareadas de SWE-Bench Pro y c-CRAB.",
+      "Permitir que Haiku 4.5 o Kimi 2.6 derivaran subtareas de solo lectura a modelos económicos de 26B–30B bajó el costo mediano un 44,8%–82,6% en revisión de código y un 13,0%–13,6% en resolución de incidencias, sin pérdida estadística de precisión.",
+      "Las llamadas delegadas sumaron apenas 3,58 dólares frente a un ahorro neto de 121,70 dólares, porque las trayectorias más cortas eliminaron los bucles finales caros."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchos equipos dan por hecho que abaratar sistemas multiagente exige roles rígidos o enrutadores entrenados con miles de trayectorias. Investigadores de la Universidad de Dalhousie probaron lo contrario en un experimento controlado (2026, [arXiv:2612.02273v1](https://arxiv.org/abs/2612.02273v1)): compararon el mismo entorno ReAct en bash frente a añadir una tabla aleatoria con tres delegados económicos de solo lectura (Gemma 4 26B, Qwen3 30B y Nemotron 3 Nano 30B).",
+      "En 100 casos de [SWE-Bench Pro](https://arxiv.org/html/2612.02273v1) y 100 revisiones de [c-CRAB](https://arxiv.org/html/2612.02273v1) por modelo, la precisión apenas varió. Haiku 4.5 resolvió el 31% frente al 30% en incidencias y el 15% frente al 18% en revisión; Kimi 2.6 alcanzó el 41% frente al 43% y el 19% frente al 18%, con una coincidencia del 85% al 93% caso por caso.",
+      "El gasto mediano cayó con fuerza: un 44,8% (de 0,89 a 0,49 dólares) con Haiku 4.5 y un 82,6% (de 0,90 a 0,16 dólares) con Kimi 2.6 en revisión de código, además de un 13,6% y un 13,0% en corrección de errores. En las 400 ejecuciones, la factura bajó de 434,80 a 313,20 dólares, y las 1.299 delegaciones costaron solo 3,58 dólares.",
+      "El ahorro llegó por acortar la trayectoria, no solo por pagar menos por token. Cada delegado corrió en un contexto efímero y devolvió únicamente su respuesta final, reduciendo entre un 9,6% y un 77,3% los comandos del orquestador y bajando los bucles de cierre del 33,3% al 13,0%. Como Kimi 2.6 envió del 74% al 94% de sus encargos a Qwen3 30B, basta mantener uno o dos asistentes rápidos de solo lectura."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Añade un subagente efímero de solo lectura en PRs",
+        "detail": "Entrega al revisor principal una herramienta de delegación con límite de pasos y formato fijo para leer archivos concretos y ejecutar pruebas."
+      },
+      {
+        "timeframe": "14 Días",
+        "title": "Mide pasos totales y bucles de cierre",
+        "detail": "Registra cuántos turnos y comandos repetidos ejecuta el orquestador junto al gasto API, pues el contexto acumulado encarece el tramo final."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Simplifica el grupo de modelos delegados",
+        "detail": "Quédate con uno o dos modelos baratos de unos 30B en lugar de mantener catálogos grandes que el orquestador apenas utiliza."
+      }
+    ],
+    "watchOut": "En tareas con muchas ediciones (SWE-Bench Pro) el ahorro baja al 13,0%–13,6%, un 7%–15% de los casos cambian de resultado y en GPU locales el cambio de modelo añade latencia."
+  },
+  "mentalModel": "Los subagentes efímeros de solo lectura abaratan la factura sobre todo al evitar que el modelo principal caiga en bucles tardíos.",
+  "sources": [
+    {
+      "name": "Saad, M., Rahman, M. M., & Sharma, T. (2026, December 1). Does training-free delegation improve cost efficiency in multi-agent software engineering systems? An empirical study (arXiv:2612.02273v1). arXiv.",
+      "type": "Controlled Empirical Study",
+      "url": "https://arxiv.org/abs/2612.02273v1"
+    },
+    {
+      "name": "Saad, M., Rahman, M. M., & Sharma, T. (2026, December 1). Does training-free delegation improve cost efficiency in multi-agent software engineering systems? [Full HTML paper and benchmark tables]. arXiv.",
+      "type": "Full Text & Tables",
+      "url": "https://arxiv.org/html/2612.02273v1"
+    }
+  ],
+  "initialComments": []
+}

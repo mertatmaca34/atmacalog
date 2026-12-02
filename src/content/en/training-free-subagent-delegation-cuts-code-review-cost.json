@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-129",
+  "translationKey": "saad-2026-training-free-multi-agent-delegation",
+  "lang": "en",
+  "slug": "training-free-subagent-delegation-cuts-code-review-cost",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "training-free subagents cut code-review spend 45% to 83% without accuracy loss",
+  "title": "Training-Free Subagent Delegation Cuts Code Review Costs by 44.8%–82.6% Without Hurting Accuracy",
+  "subtitle": "Across 400 paired runs on SWE-Bench Pro and c-CRAB, letting a frontier agent offload read-only lookups to cheap 30B models cut costs by ending trajectory loops early.",
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Dalhousie University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Controlled test of training-free, role-free subagent routing across 400 runs",
+      "detail": "Haiku 4.5 and Kimi 2.6 gained a prompt table of three <=32B read-only delegates on SWE-Bench Pro and c-CRAB with zero learned routing."
+    },
+    "commoditized": {
+      "headline": "Rigid agent role pipelines and custom trajectory-trained routers",
+      "detail": "Solo frontier loops burned context re-reading files, repeating commands, and looping in closing steps instead of delegating narrow lookups."
+    },
+    "newValue": {
+      "headline": "Ephemeral read-only delegates that keep orchestrator context short",
+      "detail": "Offloading bounded file reads and test runs trims late-turn token bloat, saving 44.8% to 82.6% on review and 13.0% to 13.6% on bug fixes."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 1, 2026 study (2026, [arXiv:2612.02273v1](https://arxiv.org/abs/2612.02273v1)) tested [training-free delegation](https://arxiv.org/html/2612.02273v1) across 400 paired runs on SWE-Bench Pro and the c-CRAB code-review benchmark.",
+      "Letting Haiku 4.5 or Kimi 2.6 offload read-only subtasks to cheap 26B–30B delegates cut median code-review cost by 44.8% to 82.6% and issue-resolution cost by 13.0% to 13.6%, with no significant accuracy loss.",
+      "Delegate calls cost just $3.58 out of $121.70 in net savings because shorter orchestrator trajectories eliminated expensive late-turn loops."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Engineering teams often assume multi-agent cost routing requires either hardcoded team roles or expensive trajectory-trained classifiers. Researchers at Dalhousie University ran a controlled experiment (2026, [arXiv:2612.02273v1](https://arxiv.org/abs/2612.02273v1)) comparing two identical ReAct bash harnesses: a solo frontier model versus the same model given a shuffled prompt table of three small read-only delegates (Gemma 4 26B, Qwen3 30B, and Nemotron 3 Nano 30B).",
+      "Across 100 [SWE-Bench Pro](https://arxiv.org/html/2612.02273v1) tasks and 100 [c-CRAB](https://arxiv.org/html/2612.02273v1) code reviews per model, accuracy barely budged. Haiku 4.5 resolved 31% vs. 30% on SWE-Bench Pro and 15% vs. 18% on c-CRAB; Kimi 2.6 resolved 41% vs. 43% and 19% vs. 18%, with 85% to 93% instance-level agreement.",
+      "Meanwhile, median costs fell sharply: 44.8% ($0.89 to $0.49) for Haiku 4.5 and 82.6% ($0.90 to $0.16) for Kimi 2.6 on code review, plus 13.6% and 13.0% on issue resolution. Total spend across all 400 runs dropped from $434.80 to $313.20, while all 1,299 delegate calls cost just $3.58.",
+      "Those savings came from trajectory length rather than cheap token substitution. Delegates ran in ephemeral contexts and returned only final answers, cutting orchestrator shell commands by 9.6% to 77.3% and dropping closing-step loops from 33.3% to 13.0%. Note that Kimi 2.6 sent 74% to 94% of calls to Qwen3 30B alone, so teams only need one or two fast read-only helpers."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Add an ephemeral read-only subagent to PR review",
+        "detail": "Give your frontier reviewer a read-only subagent tool with a step budget and a structured output schema for localized file reads and test runs."
+      },
+      {
+        "timeframe": "14 Days",
+        "title": "Measure trajectory steps and closing loops",
+        "detail": "Track turn counts and repeated shell commands alongside API spend, since late-context turns account for most frontier billing."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Prune unused models from routing pools",
+        "detail": "Keep one or two low-cost 30B-class delegates rather than maintaining complex multi-vendor pools that orchestrators ignore."
+      }
+    ],
+    "watchOut": "Read-only delegation delivers smaller gains on edit-heavy issue resolution (13.0%–13.6%), flips outcomes on 7%–15% of instances, and can add model-switching latency on local GPUs."
+  },
+  "mentalModel": "Ephemeral read-only subagents cut agent bills mostly by keeping the main model out of late-turn context loops.",
+  "sources": [
+    {
+      "name": "Saad, M., Rahman, M. M., & Sharma, T. (2026, December 1). Does training-free delegation improve cost efficiency in multi-agent software engineering systems? An empirical study (arXiv:2612.02273v1). arXiv.",
+      "type": "Controlled Empirical Study",
+      "url": "https://arxiv.org/abs/2612.02273v1"
+    },
+    {
+      "name": "Saad, M., Rahman, M. M., & Sharma, T. (2026, December 1). Does training-free delegation improve cost efficiency in multi-agent software engineering systems? [Full HTML paper and benchmark tables]. arXiv.",
+      "type": "Full Text & Tables",
+      "url": "https://arxiv.org/html/2612.02273v1"
+    }
+  ],
+  "initialComments": []
+}

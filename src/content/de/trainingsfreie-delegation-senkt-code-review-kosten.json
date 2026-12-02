@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-129",
+  "translationKey": "saad-2026-training-free-multi-agent-delegation",
+  "lang": "de",
+  "slug": "trainingsfreie-delegation-senkt-code-review-kosten",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "trainingsfreie subagenten senken code-review-kosten um 45% bis 83%",
+  "title": "Trainingsfreie Subagenten-Delegation senkt Code-Review-Kosten um 44,8%–82,6% ohne Genauigkeitsverlust",
+  "subtitle": "In 400 gepaarten Läufen auf SWE-Bench Pro und c-CRAB sparten günstige 30B-Lesehelfer Geld, weil der Hauptagent späte Endlosschleifen abbrach.",
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Dalhousie University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Kontrollierte Studie zu rollenfreier Delegation ohne Routing-Training",
+      "detail": "Haiku 4.5 und Kimi 2.6 erhielten per Prompt-Tabelle Zugriff auf drei reine Lese-Modelle bis 32B auf SWE-Bench Pro und c-CRAB."
+    },
+    "commoditized": {
+      "headline": "Starre Agentenrollen und teuer trainierte Routing-Klassifikatoren",
+      "detail": "Einzelne Frontier-Agenten blähten ihren Kontext durch wiederholte Dateilesevorgänge und Endlosschleifen zum Abschluss auf."
+    },
+    "newValue": {
+      "headline": "Ephemere Lese-Subagenten halten den Hauptkontext kurz",
+      "detail": "Ausgelagerte Lookups und Tests verhindern späte Token-Spitzen und sparen 44,8%–82,6% beim Review sowie 13,0%–13,6% bei Bugfixes."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine Studie vom 1. Dezember 2026 (2026, [arXiv:2612.02273v1](https://arxiv.org/abs/2612.02273v1)) prüfte [trainingsfreie Delegation](https://arxiv.org/html/2612.02273v1) in 400 gepaarten Läufen auf SWE-Bench Pro und c-CRAB.",
+      "Wenn Haiku 4.5 oder Kimi 2.6 reine Lese-Teilaufgaben an günstige 26B–30B-Modelle abgaben, sanken die Mediankosten im Code-Review um 44,8% bis 82,6% und bei Fehlerbehebungen um 13,0% bis 13,6% ohne signifikanten Qualitätsverlust.",
+      "Die 1.299 Subagenten-Aufrufe kosteten nur 3,58 Dollar bei 121,70 Dollar Nettoersparnis, weil kürzere Trajektorien teure späte Schleifen vermieden."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Viele Teams glauben, kostensparende Multi-Agenten-Systeme bräuchten feste Rollen oder trainierte Router. Forschende der Dalhousie University testeten das kontrolliert (2026, [arXiv:2612.02273v1](https://arxiv.org/abs/2612.02273v1)): Sie verglichen denselben minimalen ReAct-Bash-Harness allein gegen eine Variante mit gemischter Prompt-Tabelle aus drei kleinen Lese-Delegierten (Gemma 4 26B, Qwen3 30B, Nemotron 3 Nano 30B).",
+      "Auf jeweils 100 Aufgaben aus [SWE-Bench Pro](https://arxiv.org/html/2612.02273v1) und [c-CRAB](https://arxiv.org/html/2612.02273v1) blieb die Trefferquote statistisch stabil. Haiku 4.5 löste 31% statt 30% auf SWE-Bench Pro und 15% statt 18% auf c-CRAB; Kimi 2.6 lag bei 41% statt 43% sowie 19% statt 18%, bei 85% bis 93% Übereinstimmung pro Einzelfall.",
+      "Die Mediankosten fielen deutlich: um 44,8% (0,89 auf 0,49 Dollar) mit Haiku 4.5 und 82,6% (0,90 auf 0,16 Dollar) mit Kimi 2.6 im Code-Review sowie um 13,6% und 13,0% bei Issues. Über alle 400 Läufe sank die Gesamtrechnung von 434,80 auf 313,20 Dollar, während die Delegierten nur 3,58 Dollar ausmachten.",
+      "Der Hauptgrund sind kürzere Abläufe statt bloßer Token-Rabatte. Da Subagenten in ephemeren Kontexten liefen und nur ihr Endergebnis zurückgaben, sanken die Shell-Befehle des Orchestrators um 9,6% bis 77,3% und Abschlussschleifen fielen von 33,3% auf 13,0%. Kimi 2.6 schickte 74% bis 94% der Aufgaben an Qwen3 30B allein; ein bis zwei günstige Helfer reichen also aus."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Ephemere Lese-Subagenten im PR-Review aktivieren",
+        "detail": "Geben Sie dem Hauptmodell ein schreibgeschütztes Delegations-Tool mit Schrittlimit und festem Ausgabeformat für Dateilesungen und Testläufe."
+      },
+      {
+        "timeframe": "14 Tage",
+        "title": "Schrittzahl und späte Schleifen messen",
+        "detail": "Beobachten Sie wiederholte Shell-Befehle und Turn-Zahlen neben den API-Kosten, da späte Kontextschritte die Rechnung dominieren."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Unbenutzte Modelle aus Pools streichen",
+        "detail": "Setzen Sie ein oder zwei schnelle 30B-Delegierte ein, statt große Modellpools zu pflegen, die der Orchestrator ohnehin ignoriert."
+      }
+    ],
+    "watchOut": "Bei schreibintensiver Fehlerbehebung fallen die Einsparungen kleiner aus (13,0%–13,6%), 7%–15% der Einzelfälle kippen zwischen Erfolg und Fehlschlag, und lokale GPUs zahlen Modellwechsel-Latenz."
+  },
+  "mentalModel": "Ephemere Lese-Subagenten senken Agentenkosten vor allem, weil das Hauptmodell seltener in späten Kontextschleifen stecken bleibt.",
+  "sources": [
+    {
+      "name": "Saad, M., Rahman, M. M., & Sharma, T. (2026, December 1). Does training-free delegation improve cost efficiency in multi-agent software engineering systems? An empirical study (arXiv:2612.02273v1). arXiv.",
+      "type": "Controlled Empirical Study",
+      "url": "https://arxiv.org/abs/2612.02273v1"
+    },
+    {
+      "name": "Saad, M., Rahman, M. M., & Sharma, T. (2026, December 1). Does training-free delegation improve cost efficiency in multi-agent software engineering systems? [Full HTML paper and benchmark tables]. arXiv.",
+      "type": "Full Text & Tables",
+      "url": "https://arxiv.org/html/2612.02273v1"
+    }
+  ],
+  "initialComments": []
+}

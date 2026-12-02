@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-129",
+  "translationKey": "saad-2026-training-free-multi-agent-delegation",
+  "lang": "tr",
+  "slug": "egitimsiz-alt-ajan-delegasyonu-kod-inceleme-maliyetini-dusuruyor",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "egitimsiz alt ajanlar kod inceleme maliyetini %45 ila %83 dusuruyor",
+  "title": "Eğitimsiz Alt Ajan Delegasyonu Kod İnceleme Maliyetini Doğruluk Kaybı Olmadan %44,8–%82,6 Düşürüyor",
+  "subtitle": "SWE-Bench Pro ve c-CRAB üzerindeki 400 eşleştirilmiş koşuda salt okunur işleri 30B modellere devretmek ana modelin kapanış döngülerini keserek faturayı düşürdü.",
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Dalhousie University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "400 koşuda eğitimsiz ve sabit rolsüz alt ajan yönlendirme deneyi",
+      "detail": "Haiku 4.5 ve Kimi 2.6, SWE-Bench Pro ile c-CRAB üzerinde üç <=32B salt okunur yardımcı modeli içeren bir istem tablosuyla test edildi."
+    },
+    "commoditized": {
+      "headline": "Katı ajan rol hatları ve pahalı yörünge verisiyle eğitilen yönlendiriciler",
+      "detail": "Tek başına çalışan uç modeller dosya okudukça bağlamı şişirip komut tekrarına ve kapanış adımlarında döngüye giriyordu."
+    },
+    "newValue": {
+      "headline": "Ana bağlamı temiz tutan geçici salt okunur alt ajanlar",
+      "detail": "Dar dosya okumalarını ve test koşularını geçici bağlama aktarmak geç tur maliyetini azaltıp incelemede %44,8–%82,6, hata çözümünde %13,0–%13,6 tasarruf sağlıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "1 Aralık 2026 tarihli bir çalışma (2026, [arXiv:2612.02273v1](https://arxiv.org/abs/2612.02273v1)), SWE-Bench Pro ve c-CRAB kıyaslamalarındaki 400 eşleştirilmiş görevde [eğitimsiz delegasyonu](https://arxiv.org/html/2612.02273v1) ölçtü.",
+      "Haiku 4.5 veya Kimi 2.6'nın salt okunur alt görevleri ucuz 26B–30B modellere devretmesi, kod incelemede medyan maliyeti %44,8–%82,6, hata çözümünde ise %13,0–%13,6 azaltırken doğrulukta anlamlı kayıp yaratmadı.",
+      "Elde edilen 121,70 dolarlık net tasarrufta alt ajan çağrıları yalnızca 3,58 dolar tuttu, çünkü asıl düşüş kısalan yörüngelerin son turlardaki döngüleri kesmesinden geldi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Birçok yazılım ekibi, çoklu ajan maliyetini düşürmek için ya katı roller kurmak ya da pahalı yörünge verisiyle yönlendirici eğitmek gerektiğini düşünür. Dalhousie Üniversitesi araştırmacıları kontrollü bir deneyde (2026, [arXiv:2612.02273v1](https://arxiv.org/abs/2612.02273v1)) aynı yalın ReAct bash düzeneğini ikiye ayırıp karşılaştırdı: tek başına uç model ile karşısında üç küçük salt okunur yardımcı modelin (Gemma 4 26B, Qwen3 30B ve Nemotron 3 Nano 30B) sırası karıştırılmış tablosuna erişebilen aynı model.",
+      "Model başına 100 [SWE-Bench Pro](https://arxiv.org/html/2612.02273v1) görevi ve 100 [c-CRAB](https://arxiv.org/html/2612.02273v1) kod incelemesinde başarı oranı neredeyse hiç oynamadı. Haiku 4.5 hata çözümünde %30'a karşı %31 ve incelemede %18'e karşı %15 çözerken, Kimi 2.6 %43'e karşı %41 ve %18'e karşı %19 aldı; tekil görevlerdeki sonuç uyumu %85 ile %93 arasında kaldı.",
+      "Buna karşılık medyan maliyetler sert düştü: kod incelemede Haiku 4.5 %44,8 (0,89 dolardan 0,49 dolara), Kimi 2.6 ise %82,6 (0,90 dolardan 0,16 dolara) ucuzlarken hata çözümünde düşüş %13,6 ve %13,0 oldu. Toplam 400 koşuda harcama 434,80 dolardan 313,20 dolara indi; 1.299 alt ajan çağrısının toplam bedeli ise sadece 3,58 dolardı.",
+      "Tasarrufu ucuz jeton fiyatından çok kısalan çalışma adımları getirdi. Geçici bağlamda koşup yalnızca son yanıtı döndüren alt ajanlar sayesinde ana modelin kabuk komutları %9,6 ile %77,3 arası azaldı, kapanış döngüleri de %33,3'ten %13,0'a geriledi. Kimi 2.6 işlerin %74 ila %94'ünü tek başına Qwen3 30B'ye gönderdiği için büyük havuzlar yerine bir veya iki hızlı salt okunur yardımcı yeterlidir."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "PR inceleme ajanına geçici salt okunur alt ajan ekleyin",
+        "detail": "Ana inceleme modeline belirli dosyaları okuyup test koşturabileceği, adım bütçesi ve sabit çıktı şeması olan salt okunur bir alt görev aracı verin."
+      },
+      {
+        "timeframe": "14 Gün",
+        "title": "Adım sayısını ve kapanış döngülerini izleyin",
+        "detail": "API faturasının yanında tekrarlanan kabuk komutlarını ve tur sayılarını ölçün, çünkü biriken bağlam en çok son adımları pahalılaştırır."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Kullanılmayan modelleri yönlendirme havuzundan çıkarın",
+        "detail": "Ana modelin seçmediği kalabalık model listeleri tutmak yerine 30B sınıfında bir veya iki hızlı ve ucuz yardımcı modelle ilerleyin."
+      }
+    ],
+    "watchOut": "Dosya düzenlemesi ağır basan hata çözümünde tasarruf %13,0–%13,6 düzeyinde kalıyor, görevlerin %7–%15'inde sonuç tersine dönebiliyor ve yerel GPU kurulumlarında model değiştirme ek gecikme doğurabiliyor."
+  },
+  "mentalModel": "Geçici salt okunur alt ajanlar maliyeti en çok ana modeli son adımlardaki pahalı bağlam döngülerinden kurtararak düşürür.",
+  "sources": [
+    {
+      "name": "Saad, M., Rahman, M. M., & Sharma, T. (2026, December 1). Does training-free delegation improve cost efficiency in multi-agent software engineering systems? An empirical study (arXiv:2612.02273v1). arXiv.",
+      "type": "Controlled Empirical Study",
+      "url": "https://arxiv.org/abs/2612.02273v1"
+    },
+    {
+      "name": "Saad, M., Rahman, M. M., & Sharma, T. (2026, December 1). Does training-free delegation improve cost efficiency in multi-agent software engineering systems? [Full HTML paper and benchmark tables]. arXiv.",
+      "type": "Full Text & Tables",
+      "url": "https://arxiv.org/html/2612.02273v1"
+    }
+  ],
+  "initialComments": []
+}
