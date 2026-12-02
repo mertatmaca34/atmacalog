@@ -1,0 +1,89 @@
+{
+  "id": "SIG-2026-121",
+  "translationKey": "cmu-coding-agents-code-slop-cleanup",
+  "lang": "fr",
+  "slug": "cmu-2268-executions-agents-code-slop-nettoyage",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "gundemTitle": "2 268 tests révèlent la dette cachée derrière le vert des CI",
+  "title": "Sur 2 268 Exécutions, les Tests Réussis Masquent un Écart de 1 à 5 en Code Superflu Que le Nettoyage Final Ne Corrige Pas",
+  "subtitle": "Carnegie Mellon a mesuré volume, complexité et dette sur 42 tâches SWE-EVO. Une passe finale laisse plus de lignes que l'absence de nettoyage, tandis qu'un tri adaptatif coûte 25% moins cher qu'un rythme fixe.",
+  "sourcePlatforms": [
+    "arXiv cs.SE (CMU)",
+    "GitHub (SWE-EVO / SonarQube)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Les scores de tests ignorent des écarts de cinq fois en code inutile",
+      "detail": "Sur 2 268 exécutions SWE-EVO avec trois modèles, l'utilité des tests est restée entre 70,7% et 75,5% alors que le volume de code a varié du simple au quintuple."
+    },
+    "commoditized": {
+      "headline": "Lancer une unique passe de nettoyage tout à la fin de la trajectoire",
+      "detail": "La passe finale unique a laissé -14,3 lignes contre -20,3 sans nettoyage et a fait chuter la résolution stricte des tâches de 13,5% à 9,3%."
+    },
+    "newValue": {
+      "headline": "Nettoyage déclenché par moniteur aux points d'arrêt naturels",
+      "detail": "Nettoyer dès qu'une sous-tâche se stabilise a produit le code le plus sobre (-79,3 lignes, -13,4 de complexité) pour 0,91 $ par tâche, soit 25% sous le cycle fixe."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une [étude de Carnegie Mellon](https://arxiv.org/abs/2612.01914v1) publiée le 1er décembre 2026 a mesuré le [code slop](https://arxiv.org/html/2612.01914v1) (volume superflu, complexité de contrôle et dette de maintenance au-delà du besoin) sur 2 268 exécutions de 42 tâches Python.",
+      "Le taux partiel de tests réussis est resté stable entre 70,7% et 75,5% selon six stratégies, mais les écarts SonarQube ont varié d'un facteur cinq, de -14,3 lignes après passe finale à -79,3 sous suivi adaptatif.",
+      "Déclencher le tri via un [moniteur de trajectoire](https://arxiv.org/html/2612.01914v1) (un contrôle binaire vérifiant qu'une sous-tâche vient d'aboutir) a réduit le plus la dette pour 0,91 $ par tâche, environ 25% sous le cycle toutes les 10 étapes (1,21 $)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes jugent d'abord les agents de code sur un seul signal : les tests passent-ils. Sur de longues tâches faisant évoluer un dépôt entre deux versions, l'agent valide souvent les tests tout en laissant des branches touffues et des doublons à relire.",
+      "Carnegie Mellon a testé Claude Sonnet 4.6, DeepSeek V3.2 et Qwen3-Coder 480B sur 42 tâches [SWE-EVO](https://arxiv.org/html/2612.01914v1) (2 268 exécutions) avec [SonarQube](https://arxiv.org/html/2612.01914v1) pour mesurer lignes hors commentaires, complexité cognitive et minutes de dette. Alors que l'utilité de tests oscillait entre 70,7% et 75,5%, le volume variait de -14,3 à -79,3 lignes.",
+      "Ajouter une passe de nettoyage tout à la fin a échoué. Elle a laissé plus de lignes que l'absence d'intervention (-14,3 contre -20,3), annulé le gain de dette et abaissé la résolution stricte de 13,5% à 9,3%, faisant reculer Claude Sonnet 4.6 de 22,2% à 11,9%.",
+      "Nettoyer toutes les 10 étapes a mieux fonctionné (-55,4 lignes, 16,1% de résolution stricte) mais a doublé la facture de 0,60 $ à 1,21 $ par tâche. Un [moniteur de trajectoire](https://arxiv.org/html/2612.01914v1) intervenant uniquement entre sous-tâches finies a atteint -79,3 lignes et -13,4 de complexité pour 0,91 $. Le gain vient surtout de DeepSeek V3.2 et Qwen3-Coder 480B, Claude Sonnet 4.6 produisant déjà des correctifs sobres."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Suivre complexité et dette dans les évaluations d'agents",
+        "detail": "Enregistrez les deltas SonarQube de volume et de complexité cognitive à côté du taux de tests avant de déployer un modèle ou un harness."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Remplacer le tri final par un nettoyage aux paliers",
+        "detail": "Déclenchez la refactorisation dans la boucle dès qu'une sous-tâche est stable plutôt qu'en fin de course où elle casse des correctifs valides."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Cibler le surcoût de nettoyage selon le modèle",
+        "detail": "Activez le suivi adaptatif en priorité sur les modèles verbeux ou ouverts qui gonflent les diffs, sans alourdir les modèles déjà concis."
+      }
+    ],
+    "watchOut": "L'expérience porte sur des tâches Python en un tour avec de faibles taux de résolution stricte (5,6% à 23,0%), et le moniteur adaptatif cède un léger écart d'utilité partielle (70,7% contre 73,2% de base) pour des diffs plus propres."
+  },
+  "mentalModel": "Les tests au vert masquent le code superflu laissé par un agent, et seul un tri ciblé en cours de tâche réduit cette dette à moindre coût.",
+  "sources": [
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026, December 1). Evaluating code slop in long-horizon coding agents (arXiv:2612.01914v1). arXiv.",
+      "type": "Empirical Benchmark Study",
+      "url": "https://arxiv.org/abs/2612.01914v1"
+    },
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026, December 1). Evaluating code slop in long-horizon coding agents: Full results and methodology. arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.01914v1"
+    },
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026). codeslop-colm-wab-2026: Workshop code and archival results [Software repository]. GitHub.",
+      "type": "Replication Repository",
+      "url": "https://github.com/shubhamrgandhi/codeslop-colm-wab-2026"
+    }
+  ],
+  "initialComments": []
+}

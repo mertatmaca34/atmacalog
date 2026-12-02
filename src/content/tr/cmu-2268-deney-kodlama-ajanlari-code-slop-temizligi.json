@@ -1,0 +1,89 @@
+{
+  "id": "SIG-2026-121",
+  "translationKey": "cmu-coding-agents-code-slop-cleanup",
+  "lang": "tr",
+  "slug": "cmu-2268-deney-kodlama-ajanlari-code-slop-temizligi",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "gundemTitle": "2.268 ajan deneyi yesil testlerin gizledigi kod sisini olctu",
+  "title": "2.268 Kodlama Ajanı Deneyi: Testlerin Geçmesi Sona Eklenen Temizliğin Bile Düzeltmediği 5 Katlık Kod Fazlasını Gizliyor",
+  "subtitle": "Carnegie Mellon araştırmacıları 42 SWE-EVO görevinde kod hacmi, karmaşıklık ve teknik borcu ölçtü. Sonda yapılan tek temizlik hiç temizlik yapmamaktan daha fazla kod bırakırken, ara duraklarda temizlik %25 daha ucuza en iyi sonucu verdi.",
+  "sourcePlatforms": [
+    "arXiv cs.SE (CMU)",
+    "GitHub (SWE-EVO / SonarQube)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Test başarı puanları arkada bırakılan beş katlık kod şişkinliğini kaçırıyor",
+      "detail": "Üç modelle yapılan 2.268 SWE-EVO koşusunda test başarısı %70,7-%75,5 bandında sabit kalırken kod hacmi farkları beş kattan fazla oynadı."
+    },
+    "commoditized": {
+      "headline": "Uzun ajan akışının en sonuna tek bir toparlama turu eklemek",
+      "detail": "İş bitimindeki tek temizlik turu hiç temizliksiz duruma kıyasla daha az kısalma (-14,3'e karşı -20,3 satır) sağladı ve tam çözüm oranını %13,5'ten %9,3'e düşürdü."
+    },
+    "newValue": {
+      "headline": "Alt görevler durulunca çalışan izleyici güdümlü ara temizlik",
+      "detail": "Temizliği yalnızca alt görev tamamlandığında tetiklemek görev başı 0,91 dolara en yalın kodu (-79,3 satır, -13,4 karmaşıklık) verdi ve sabit takvimden %25 ucuz kaldı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Carnegie Mellon Üniversitesi'nin 1 Aralık 2026 tarihli [çalışması](https://arxiv.org/abs/2612.01914v1), 42 çok sürümlü Python görevindeki 2.268 koşuda [code slop](https://arxiv.org/html/2612.01914v1) (görevin gerektirmediği gereksiz kod hacmi, akış karmaşıklığı ve bakım borcu) birikimini ölçtü.",
+      "Altı farklı temizlik politikasında kısmi test başarısı %70,7-%75,5 aralığında kaldı, ancak SonarQube farkları tek son turdaki -14,3 satırdan uyarlanabilir izlemedeki -79,3 satıra kadar beş kattan fazla açıldı.",
+      "Bir alt görevin temiz biçimde tamamlandığını denetleyen [akış izleyicisi](https://arxiv.org/html/2612.01914v1) ile temizlik çalıştırmak, görev başı 0,91 dolar maliyetle 10 adımda bir temizlikten (1,21 dolar) yaklaşık %25 daha ucuza en yüksek sadeleşmeyi sağladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Ekipler kodlama ajanlarını genelde tek bir sonuca bakarak ölçüyor: testler geçti mi. Bir depoyu sürümden sürüme taşıyan uzun görevlerde ajanlar testleri geçirirken arkada karmaşık dallanmalar ve yinelenmiş kod blokları bırakabiliyor.",
+      "Carnegie Mellon ekibi Claude Sonnet 4.6, DeepSeek V3.2 ve Qwen3-Coder 480B modellerini 42 [SWE-EVO](https://arxiv.org/html/2612.01914v1) görevinde (2.268 deney) test etti. [SonarQube](https://arxiv.org/html/2612.01914v1) ile yorum dışı kod satırı, bilişsel karmaşıklık ve bakım borcu dakikaları ölçüldü; kısmi test başarısı %70,7-%75,5 bandında kalırken kod hacmi farkı -14,3 ile -79,3 satır arasında değişti.",
+      "Ajan işini bitirdikten sonra tek bir temizlik turu eklemek işe yaramadı. Hiç temizlik yapmayan tabana göre daha fazla kod bıraktı (-14,3'e karşı -20,3 satır), borç kazanımını sıfırladı ve tam çözüm oranını %13,5'ten %9,3'e (Claude Sonnet 4.6'da %22,2'den %11,9'a) çekti.",
+      "Her 10 adımda bir temizlemek daha iyi çalıştı (-55,4 satır ve %16,1 tam çözüm), fakat maliyeti görev başı 0,60 dolardan 1,21 dolara katladı. Yalnızca alt görevler durulunca devreye giren [akış izleyicisi](https://arxiv.org/html/2612.01914v1) ise 0,91 dolara -79,3 satır ve -13,4 karmaşıklık sağladı. Kazanç özellikle DeepSeek V3.2 ve Qwen3-Coder 480B'de yoğunlaştı; Claude Sonnet 4.6 zaten daha sıkı kod yazıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Ajan değerlendirmelerine karmaşıklık ve borç ölçümü ekleyin",
+        "detail": "Yeni bir kodlama modelini veya ajan çatısını seçerken test geçiş oranının yanında SonarQube satır ve bilişsel karmaşıklık değişimlerini de kaydedin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "İş sonu temizliğini alt görev arası duraklara taşıyın",
+        "detail": "Çalışan yamaları bozabilen son tur düzenlemesi yerine, alt görev tamamlandığı doğrulandığında devreye giren ara temizlik adımı kurun."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Temizlik bütçesini seçilen modele göre ayarlayın",
+        "detail": "Uyarlanabilir ara temizliği önce kod şişirme eğilimi yüksek açık ağırlıklı veya geveze modellerde açın; zaten kompakt yazan modelleri gereksiz yavaşlatmayın."
+      }
+    ],
+    "watchOut": "Deneyler tam çözüm oranlarının düşük olduğu (%5,6-%23,0) tek turlu Python görevleriyle sınırlı ve izleyici güdümlü politika daha temiz kod uğruna kısmi test başarısında küçük bir düşüş (%70,7'ye karşı %73,2 taban) veriyor."
+  },
+  "mentalModel": "Yeşil testler ajanın arkada bıraktığı kod şişkinliğini gizler ve bu borcu ucuza kesmenin yolu yalnızca ara duraklarda temizlik yapmaktır.",
+  "sources": [
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026, December 1). Evaluating code slop in long-horizon coding agents (arXiv:2612.01914v1). arXiv.",
+      "type": "Empirical Benchmark Study",
+      "url": "https://arxiv.org/abs/2612.01914v1"
+    },
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026, December 1). Evaluating code slop in long-horizon coding agents: Full results and methodology. arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.01914v1"
+    },
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026). codeslop-colm-wab-2026: Workshop code and archival results [Software repository]. GitHub.",
+      "type": "Replication Repository",
+      "url": "https://github.com/shubhamrgandhi/codeslop-colm-wab-2026"
+    }
+  ],
+  "initialComments": []
+}

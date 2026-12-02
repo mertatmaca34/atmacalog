@@ -1,0 +1,89 @@
+{
+  "id": "SIG-2026-121",
+  "translationKey": "cmu-coding-agents-code-slop-cleanup",
+  "lang": "en",
+  "slug": "cmu-2268-runs-coding-agents-code-slop-cleanup",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "gundemTitle": "2,268 agent runs expose code slop behind green tests",
+  "title": "2,268 Coding-Agent Runs Show Passing Tests Hide a 5x Spread in Code Slop That Final Cleanup Fails to Fix",
+  "subtitle": "Carnegie Mellon researchers measured code volume, complexity, and debt across 42 SWE-EVO tasks. A final cleanup pass leaves more code behind than no cleanup, while adaptive breakpoint cleanup cuts bloat at 25% lower cost.",
+  "sourcePlatforms": [
+    "arXiv cs.SE (CMU)",
+    "GitHub (SWE-EVO / SonarQube)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Test pass rates miss wide swings in leftover code bloat and debt",
+      "detail": "Across 2,268 SWE-EVO runs on three models, fractional test utility stayed between 70.7% and 75.5% while code-volume deltas swung more than fivefold."
+    },
+    "commoditized": {
+      "headline": "Running a single cleanup pass at the end of a long agent trajectory",
+      "detail": "A one-shot post-task pass left -14.3 lines versus -20.3 with no cleanup and cut strict task resolution from 13.5% down to 9.3%."
+    },
+    "newValue": {
+      "headline": "Monitor-triggered cleanup fired at natural subtask breakpoints",
+      "detail": "Triggering cleanup only when a subtask settles delivered the leanest code (-79.3 lines, -13.4 complexity) at $0.91 per task, 25% below fixed schedules."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 1, 2026 [Carnegie Mellon study](https://arxiv.org/abs/2612.01914v1) tracked [code slop](https://arxiv.org/html/2612.01914v1) (unnecessary code volume, control-flow complexity, and maintainability debt left beyond task requirements) across 2,268 runs on 42 multi-release Python tasks.",
+      "Fractional test utility held steady at 70.7% to 75.5% across six cleanup policies, yet SonarQube deltas varied fivefold from -14.3 lines after a single final pass to -79.3 lines under adaptive monitoring.",
+      "Triggering cleanup via a [trajectory monitor](https://arxiv.org/html/2612.01914v1) (a binary check asking whether a subtask just settled cleanly) cut bloat most across models at $0.91 per task, beating every-10-steps cleanup ($1.21) by roughly 25%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Teams usually judge coding agents by one score: did the tests pass. On long tasks that evolve a codebase across releases, agents often pass tests while leaving tangled branches and duplicate code behind for humans to review.",
+      "Carnegie Mellon researchers tested Claude Sonnet 4.6, DeepSeek V3.2, and Qwen3-Coder 480B across 42 [SWE-EVO](https://arxiv.org/html/2612.01914v1) tasks (2,268 runs) using [SonarQube](https://arxiv.org/html/2612.01914v1) to measure changes in non-comment lines, cognitive complexity, and debt minutes. While test utility stayed flat at 70.7% to 75.5%, code volume moved from -14.3 lines to -79.3.",
+      "Adding one final cleanup pass after the agent finished failed. It left more lines behind than doing nothing (-14.3 versus -20.3), zeroed out debt gains, and dropped strict task resolution from 13.5% to 9.3%, pulling Claude Sonnet 4.6 down from 22.2% to 11.9%.",
+      "Cleaning every 10 steps worked better (-55.4 lines, 16.1% strict resolve) but doubled cost from $0.60 to $1.21 per task. Asking a lightweight [trajectory monitor](https://arxiv.org/html/2612.01914v1) to clean only at settled subtask boundaries hit -79.3 lines and -13.4 complexity for $0.91. Most gains came from DeepSeek V3.2 and Qwen3-Coder 480B, since Claude Sonnet 4.6 already wrote compact diffs."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Track complexity and debt deltas in agent evals",
+        "detail": "Log SonarQube or static-analysis deltas on code volume and cognitive complexity alongside pass rates before promoting a coding model or scaffold."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Replace end-of-run refactors with breakpoint cleanup",
+        "detail": "Move cleanup prompts inside the agent loop at settled subtask boundaries instead of running a single post-hoc pass that risks breaking resolved fixes."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Match cleanup overhead to the underlying model",
+        "detail": "Enable adaptive trajectory cleanup first on verbose or open-weight coding models where bloat concentrates, while keeping compact frontier models lean."
+      }
+    ],
+    "watchOut": "The study measures single-turn Python tasks where strict resolve rates are low (5.6% to 23.0%), and adaptive monitoring traded a slight dip in fractional test utility (70.7% versus 73.2% baseline) for cleaner diffs."
+  },
+  "mentalModel": "Passing tests hides how much messy code an agent leaves behind, and only cleaning up mid-task at settled breakpoints cuts that debt cheaply.",
+  "sources": [
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026, December 1). Evaluating code slop in long-horizon coding agents (arXiv:2612.01914v1). arXiv.",
+      "type": "Empirical Benchmark Study",
+      "url": "https://arxiv.org/abs/2612.01914v1"
+    },
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026, December 1). Evaluating code slop in long-horizon coding agents: Full results and methodology. arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.01914v1"
+    },
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026). codeslop-colm-wab-2026: Workshop code and archival results [Software repository]. GitHub.",
+      "type": "Replication Repository",
+      "url": "https://github.com/shubhamrgandhi/codeslop-colm-wab-2026"
+    }
+  ],
+  "initialComments": []
+}

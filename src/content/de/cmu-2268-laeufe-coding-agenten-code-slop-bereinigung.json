@@ -1,0 +1,89 @@
+{
+  "id": "SIG-2026-121",
+  "translationKey": "cmu-coding-agents-code-slop-cleanup",
+  "lang": "de",
+  "slug": "cmu-2268-laeufe-coding-agenten-code-slop-bereinigung",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "gundemTitle": "2.268 Agentenläufe zeigen Code-Ballast hinter grünen Tests",
+  "title": "2.268 Läufe von Coding-Agenten zeigen: Bestandene Tests verbergen fünffache Unterschiede bei Code-Ballast, die ein End-Durchlauf nicht löst",
+  "subtitle": "Forschende der Carnegie Mellon maßen Codevolumen, Komplexität und technische Schulden über 42 SWE-EVO-Aufgaben. Eine Abschlussbereinigung lässt mehr Ballast zurück als gar keine, während adaptive Zwischenbereinigung 25% günstiger spart.",
+  "sourcePlatforms": [
+    "arXiv cs.SE (CMU)",
+    "GitHub (SWE-EVO / SonarQube)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Testergebnisse übersehen fünffache Ausschläge bei unnötigem Agenten-Code",
+      "detail": "Über 2.268 SWE-EVO-Läufe auf drei Modellen blieb der Testerfolg zwischen 70,7% und 75,5%, während die Codevolumen-Deltas um mehr als das Fünffache schwankten."
+    },
+    "commoditized": {
+      "headline": "Einmaliges Aufräumen erst ganz am Ende einer langen Agenten-Ausführung",
+      "detail": "Ein einzelner Abschlussdurchlauf ließ -14,3 Zeilen gegenüber -20,3 ohne Bereinigung zurück und senkte die strikte Lösungsrate von 13,5% auf 9,3%."
+    },
+    "newValue": {
+      "headline": "Monitor-gesteuerte Bereinigung an natürlichen Teilaufgaben-Grenzen",
+      "detail": "Das Aufräumen erst nach abgeschlossenen Teilschritten lieferte die schlanksten Diffs (-79,3 Zeilen, -13,4 Komplexität) für $0,91 je Aufgabe und lag 25% unter festen Intervallen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine [Studie der Carnegie Mellon University](https://arxiv.org/abs/2612.01914v1) vom 1. Dezember 2026 untersuchte [Code Slop](https://arxiv.org/html/2612.01914v1) (unnötiges Codevolumen, Kontrollfluss-Komplexität und Wartungsschulden über die Aufgabe hinaus) in 2.268 Läufen auf 42 Python-Releases.",
+      "Die partielle Testquote lag bei allen sechs Strategien eng bei 70,7% bis 75,5%, doch SonarQube-Werte spreizten sich um mehr als das Fünffache von -14,3 Zeilen nach Endbereinigung bis -79,3 Zeilen mit adaptivem Monitor.",
+      "Ein [Verlaufs-Monitor](https://arxiv.org/html/2612.01914v1), der prüft, ob ein Teilschritt sauber beendet ist, senkte den Ballast am stärksten für $0,91 je Aufgabe und unterbot den 10-Schritte-Takt ($1,21) um rund 25%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Entwicklungsteams bewerten Coding-Agenten meist anhand einer einzigen Zahl: Bestehen die Tests. Bei längeren Aufgaben über ganze Software-Releases hinweg bestehen Agenten oft Tests, hinterlassen aber verschachtelte Verzweigungen und doppelte Hilfsfunktionen für das Review.",
+      "Forschende der Carnegie Mellon prüften Claude Sonnet 4.6, DeepSeek V3.2 und Qwen3-Coder 480B auf 42 [SWE-EVO](https://arxiv.org/html/2612.01914v1)-Aufgaben (2.268 Läufe) und maßen mit [SonarQube](https://arxiv.org/html/2612.01914v1) Codezeilen ohne Kommentare, kognitive Komplexität und Wartungsminuten. Während die Testquote bei 70,7% bis 75,5% verharrte, schwankte das Codevolumen von -14,3 bis -79,3 Zeilen.",
+      "Ein einzelner Aufräumpass ganz am Schluss scheiterte. Er ließ mehr Code stehen als ganz ohne Bereinigung (-14,3 statt -20,3), tilgte keine Wartungsschulden und drückte die strikte Lösungsrate von 13,5% auf 9,3%, bei Claude Sonnet 4.6 sogar von 22,2% auf 11,9%.",
+      "Regelmäßiges Bereinigen alle 10 Schritte half (-55,4 Zeilen, 16,1% strikt gelöst), verdoppelte aber die Kosten von $0,60 auf $1,21 je Aufgabe. Ein leichtgewichtiger [Verlaufs-Monitor](https://arxiv.org/html/2612.01914v1), der nur an abgeschlossenen Teilaufgaben greift, erreichte -79,3 Zeilen und -13,4 Komplexität für $0,91. Der Haupteffekt stammt von DeepSeek V3.2 und Qwen3-Coder 480B, da Claude Sonnet 4.6 bereits kompakt schreibt."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Komplexitäts- und Schuld-Deltas in Agenten-Benchmarks messen",
+        "detail": "Erfassen Sie SonarQube-Differenzen für Codezeilen und kognitive Komplexität neben der Testquote, bevor Sie ein Coding-Modell oder Harness ausrollen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Schluss-Refactoring durch Zwischenpausen-Bereinigung ersetzen",
+        "detail": "Platzieren Sie Aufräum-Schritte im Agenten-Loop nach stabilen Teilaufgaben statt in einem letzten Durchgang, der laufende Fixes beschädigt."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Bereinigungsbudget gezielt nach Modell steuern",
+        "detail": "Aktivieren Sie adaptives Zwischen-Aufräumen zuerst bei gesprächigen oder offenen Modellen mit viel Code-Ballast, statt kompakte Spitzenmodelle unnötig zu bremsen."
+      }
+    ],
+    "watchOut": "Gemessen wurden nur einrundige Python-Aufgaben mit niedrigen strikten Lösungsraten (5,6% bis 23,0%), und der adaptive Monitor tauschte leicht geringeren partiellen Testerfolg (70,7% statt 73,2% Basis) gegen sauberere Diffs."
+  },
+  "mentalModel": "Grüne Tests verbergen den Code-Ballast eines Agenten, und erst adaptives Aufräumen an ruhigen Zwischenpunkten senkt diese Wartungsschulden günstig.",
+  "sources": [
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026, December 1). Evaluating code slop in long-horizon coding agents (arXiv:2612.01914v1). arXiv.",
+      "type": "Empirical Benchmark Study",
+      "url": "https://arxiv.org/abs/2612.01914v1"
+    },
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026, December 1). Evaluating code slop in long-horizon coding agents: Full results and methodology. arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.01914v1"
+    },
+    {
+      "name": "Gandhi, S., Agarwal, S., Kotalwar, N., & Naik, A. (2026). codeslop-colm-wab-2026: Workshop code and archival results [Software repository]. GitHub.",
+      "type": "Replication Repository",
+      "url": "https://github.com/shubhamrgandhi/codeslop-colm-wab-2026"
+    }
+  ],
+  "initialComments": []
+}
