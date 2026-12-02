@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-124",
+  "translationKey": "jiang-2026-skill-uptake-conversion-audit",
+  "lang": "tr",
+  "slug": "ajan-beceri-denetimi-yalnizca-yuzde-43-skill-md-okuyor",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "ajan beceri denetimi (2.088 koşu): skill.md'yi sadece %43 okudu, okuyanların yarısı yine kaldı",
+  "title": "2.088 Ajan Koşusunda Beceri Denetimi: SKILL.md Dosyasını Sadece %43,4 Okudu, Okuyanların Yarısı Yine Başarısız Oldu",
+  "subtitle": "GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus ve MiniMax M3 ile 87 SkillsBench görevinde yapılan testte beceri klasörü eklemek başarıyı 9,8 puan artırdı, ancak istatistiksel farkı yalnızca Claude yakaladı.",
+  "sourcePlatforms": [
+    "arXiv (2612.01715)",
+    "SkillsBench v1.1 (GitHub)",
+    "OpenHands SDK"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "4 modelle 348 eşleşmiş ajan beceri sonucunun kontrollü denetimi",
+      "detail": "Jiang ve ark. (2026), GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus ve MiniMax M3 ile 87 SkillsBench görevinde 2.088 ana ve 1.044 tanılama koşusu yaptı."
+    },
+    "commoditized": {
+      "headline": "Depoya SKILL.md klasörleri ve yardımcı betikler bırakıp ajanların bulmasını beklemek",
+      "detail": "Eşleşen görevlerin %77,0'ında sonuç değişmedi; modellerin sadece %44,5'i klasöre baktı, %9,2'si içindeki kodu çalıştırdı."
+    },
+    "newValue": {
+      "headline": "Zorunlu okuma tetikleyicisiyle Markdown içinde net çıktı yolu ve doğrulama komutu vermek",
+      "detail": "Açık okuma komutu eklemek başarıyı paketi tek başına koymaya göre 18,4 puan artırdı; okuma sonrası kurtarmaların %84,6'sı betik çalıştırmadan metinle geldi."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "87 [SkillsBench](https://github.com/benchflow-ai/skillsbench) görevinde (ajanlara modüler beceri klasörleri sunan bir değerlendirme paketi) yapılan 2.088 ana koşuda uygun beceri klasörü eklemek geçme oranını %32,2'den %42,0'a çıkarsa da eşleşen çiftlerin %77,0'ında sonucu değiştirmedi.",
+      "Kodlama ajanları için hazırlanan [SKILL.md](https://arxiv.org/abs/2612.01715) kılavuzlarının (yeniden kullanılabilir Markdown talimat paketlerinin) çoğu hiç açılmadı: denemelerin sadece %44,5'i klasörü inceledi, %43,4'ü dosyayı okudu ve %9,2'si içindeki betiği çalıştırdı.",
+      "Dosyayı okuyan 151 hücrenin 75'i (%49,7) yine başarısız oldu ve 12'si önceki doğru çözümü bozdu; bu hataların %90,7'si yanlış çıktı biçiminden ya da eksik dosya yolundan kaynaklandı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Yazılım ekipleri projelere [SKILL.md](https://arxiv.org/abs/2612.01715) klasörleri (kodlama ajanlarına iş akışı öğreten Markdown rehberleri ve yardımcı betikler) koyduğunda ajanların bunları kendiliğinden kullanacağını varsayıyor. Jiang ve ark. (2026), OpenHands ortamında GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus ve MiniMax M3 ile 87 [SkillsBench](https://github.com/benchflow-ai/skillsbench) görevinde 2.088 ana ve 1.044 tanılama koşusu yaparak bu varsayımı sınadı.",
+      "Klasörü ortama koymak tek başına zayıf kaldı. Toplam başarı %32,2'den %42,0'a çıktı (57 kurtarmaya karşı 23 gerileme) ama eşleşmelerin %77,0'ı kıpırdamadı. Klasörü inceleme oranı Qwen3.7-Plus'ta %21,8'den Claude Sonnet 4.6'da %77,0'a uzandı ve ortalamada %44,5'te kaldı. Kontrol testlerinde ne tek başına ipucu (348'de 96) ne de sessizce eklenen paket (348'de 108) taban skoru (348'de 112) geçebildi; buna karşın açıkça dosyayı okumasını istemek başarıya 18,4 puan ekledi.",
+      "Rehberi açmak da işi bitirmedi. `SKILL.md` dosyasını okuyan 151 hücrenin 75'i (%49,7) yine kaldı ve 12 görevde ajan çalışan çözümü bozdu. Altyapı çökmesi sıfırken bu hataların %66,7'si beklenen mantığı tutturamamaktan, %24,0'ı da çıktıyı yanlış yola yazmaktan ya da hiç üretmemekten doğdu. Okuma sonrası 39 başarının 33'ünde ajanlar paketteki betikleri çalıştırmadan yalnız Markdown metnini uyguladı.",
+      "Ek bağlamın maliyeti karşılayıp karşılamadığı modele göre keskin biçimde ayrıştı. İstatistiksel olarak anlamlı artışı (+21,8 puan, p = 0,0009) yalnızca Claude Sonnet 4.6 yakaladı ve başarı başına token harcamasını %39,0 düşürdü. Qwen3.7-Plus ise %44,9 daha fazla token yakıp anlamlı olmayan 3,4 puan alabildi ve başarı başına token maliyetini %29,9 artırdı. Ekiplerin ajan iskeletinde okumayı zorunlu tutması, `SKILL.md` içine de tam çıktı yollarını ve doğrulama komutlarını açıkça yazması gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Ajan iskeletinde beceri okumayı zorunlu kıl",
+        "detail": "Modelin klasör gezmesini beklemek yerine istem içine kısa bir beceri dizini veya ilk adımda okuma komutu ekle."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Çıktı yollarını ve kontrolleri SKILL.md içine yaz",
+        "detail": "Beklenen dosya adını, şemayı ve doğrulama komutunu yardımcı betiklere saklamak yerine doğrudan Markdown metninde belirt."
+      },
+      {
+        "timeframe": "Çeyrek Dönem",
+        "title": "Beceri getirisini model bazında ölç",
+        "detail": "Ortak beceri kütüphanesini ekibe açmadan önce her modelde okuma oranını, gerilemeleri ve başarı başına token tüketimini ayrı izle."
+      }
+    ],
+    "watchOut": "Her görevde ortalama 2,7 adet temiz ve işle eşleşen beceri vardı; çelişkili veya eski belgeler barındıran büyük şirket depolarında gözden kaçırma ve bozma oranı daha da artabilir."
+  },
+  "mentalModel": "Ajan iskeleti dosyayı okutmadıkça ve rehberde kesin çıktı ile kontrol adımı yer almadıkça SKILL.md klasörleri tek başına az işe yarıyor.",
+  "sources": [
+    {
+      "name": "Jiang, P., Li, J., Jiang, J., Sui, Y., & Cheng, X. (2026, December 1). From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents. arXiv:2612.01715.",
+      "type": "Ön Baskı",
+      "url": "https://arxiv.org/abs/2612.01715"
+    },
+    {
+      "name": "BenchFlow AI. (2026). SkillsBench: The first benchmark for evaluating how well AI agents use skills. GitHub.",
+      "type": "Açık Kaynak Kıyaslama",
+      "url": "https://github.com/benchflow-ai/skillsbench"
+    }
+  ],
+  "initialComments": []
+}

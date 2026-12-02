@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-124",
+  "translationKey": "jiang-2026-skill-uptake-conversion-audit",
+  "lang": "pt",
+  "slug": "auditoria-skills-agentes-apenas-43-por-cento-leem-skill-md",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "auditoria de skills (2.088 execuções): só 43% leem skill.md e quase metade falha depois",
+  "title": "Auditoria de skills em 2.088 execuções: apenas 43,4% leem SKILL.md e quase metade falha mesmo após ler",
+  "subtitle": "Testes com GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus e MiniMax M3 em 87 tarefas do SkillsBench mostram alta média de 9,8 pontos com pastas de skills, mas só Claude tem ganho significativo.",
+  "sourcePlatforms": [
+    "arXiv (2612.01715)",
+    "SkillsBench v1.1 (GitHub)",
+    "OpenHands SDK"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Auditoria controlada com 4 modelos em 348 pares com e sem skill",
+      "detail": "Jiang et al. (2026) rodaram 2.088 execuções principais e 1.044 diagnósticos em 87 tarefas do SkillsBench com GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus e MiniMax M3."
+    },
+    "commoditized": {
+      "headline": "Deixar pastas SKILL.md e scripts de apoio passivamente no repositório",
+      "detail": "77,0% dos pares não mudaram de resultado; apenas 44,5% inspecionaram a pasta e só 9,2% rodaram o código fornecido."
+    },
+    "newValue": {
+      "headline": "Gatilhos obrigatórios de leitura com caminhos exatos e checagens em Markdown",
+      "detail": "Instruir a leitura somou 18,4 pontos sobre o pacote isolado, e 84,6% das recuperações após leitura usaram só o texto sem rodar scripts."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em 2.088 execuções principais sobre 87 tarefas do [SkillsBench](https://github.com/benchflow-ai/skillsbench) (um benchmark para pastas modulares de habilidades de agentes), montar pacotes adequados elevou a aprovação de 32,2% para 42,0%, mas manteve 77,0% dos pares inalterados.",
+      "Grande parte dos arquivos [SKILL.md](https://arxiv.org/abs/2612.01715) (guias reutilizáveis em Markdown para agentes de código) nem foi aberta: só 44,5% inspecionaram o diretório, 43,4% leram o guia e 9,2% executaram scripts incluídos.",
+      "Mesmo entre os 151 casos que leram o arquivo, 75 (49,7%) continuaram falhando, incluindo 12 regressões, com 90,7% dos erros ligados à semântica da saída ou caminhos ausentes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Equipes de engenharia vêm adicionando pastas [SKILL.md](https://arxiv.org/abs/2612.01715) (manuais reutilizáveis em Markdown e scripts auxiliares junto ao código) esperando que agentes os usem por conta própria. Jiang et al. (2026) testaram essa premissa em 2.088 execuções principais e 1.044 diagnósticos sobre 87 tarefas do [SkillsBench](https://github.com/benchflow-ai/skillsbench) com GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus e MiniMax M3 no OpenHands.",
+      "A disponibilidade passiva mal alterou o placar. A taxa de sucesso subiu de 32,2% para 42,0% (57 recuperações contra 23 regressões), porém 77,0% dos pares ficaram iguais. Apenas 44,5% abriram o diretório, variando de 21,8% no Qwen3.7-Plus a 77,0% no Claude Sonnet 4.6. Nos controles, nem uma dica (96 de 348) nem a pasta sem aviso (108 de 348) bateram a base (112 de 348), enquanto mandar ler o arquivo somou 18,4 pontos percentuais.",
+      "Abrir o manual também não garantiu entrega correta. Dos 151 casos que leram `SKILL.md`, 75 (49,7%) ainda falharam e 12 regrediram de aprovado para reprovado. Erros semânticos ou de formato (66,7%) e arquivos ausentes ou no lugar errado (24,0%) somaram 90,7% dessas falhas, sem nenhuma queda de infraestrutura. Já 33 das 39 recuperações após leitura seguiram só o texto Markdown sem rodar scripts.",
+      "O modelo definiu se o contexto extra valeu o gasto. Apenas Claude Sonnet 4.6 obteve ganho estatisticamente significativo (+21,8 pontos, p = 0,0009), cortando tokens por acerto em 39,0%. Qwen3.7-Plus gastou 44,9% mais tokens para ganhar 3,4 pontos sem significância e piorou seu custo por sucesso em 29,9%. Times devem forçar a leitura no harness e detalhar caminhos de saída e comandos de verificação no próprio `SKILL.md`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Force a descoberta das skills no harness",
+        "detail": "Exponha um índice curto ou regra obrigatória de leitura inicial no prompt em vez de esperar que o agente explore pastas."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Coloque caminhos e checagens direto no SKILL.md",
+        "detail": "Descreva nomes de arquivo esperados, formatos e comandos de validação no texto Markdown em vez de esconder regras em scripts."
+      },
+      {
+        "timeframe": "Neste Trimestre",
+        "title": "Meça o retorno de cada skill por modelo",
+        "detail": "Acompanhe taxa de leitura, regressões e tokens por tarefa resolvida em cada família de modelo antes de padronizar bibliotecas internas."
+      }
+    ],
+    "watchOut": "Cada tarefa trazia em média 2,7 skills limpas e compatíveis; em catálogos corporativos amplos com guias desatualizados ou conflitantes, falhas de descoberta e regressões tendem a crescer."
+  },
+  "mentalModel": "Colocar pastas SKILL.md no projeto ajuda pouco se o harness não obriga a leitura e a doc não fixa saídas e validações.",
+  "sources": [
+    {
+      "name": "Jiang, P., Li, J., Jiang, J., Sui, Y., & Cheng, X. (2026, December 1). From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents. arXiv:2612.01715.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2612.01715"
+    },
+    {
+      "name": "BenchFlow AI. (2026). SkillsBench: The first benchmark for evaluating how well AI agents use skills. GitHub.",
+      "type": "Benchmark Aberto",
+      "url": "https://github.com/benchflow-ai/skillsbench"
+    }
+  ],
+  "initialComments": []
+}

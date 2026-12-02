@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-124",
+  "translationKey": "jiang-2026-skill-uptake-conversion-audit",
+  "lang": "de",
+  "slug": "audit-agenten-skills-nur-43-prozent-lesen-skill-md",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "agenten-skills (2.088 läufe): nur 43 % lesen skill.md, fast die hälfte scheitert",
+  "title": "Audit von Agenten-Skills über 2.088 Läufe: Nur 43,4 % lesen SKILL.md, und fast die Hälfte scheitert trotzdem",
+  "subtitle": "Forschende testeten GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus und MiniMax M3 auf 87 SkillsBench-Aufgaben: Bereitgestellte Skill-Ordner heben die Erfolgsrate um 9,8 Punkte, doch nur Claude erreicht Signifikanz.",
+  "sourcePlatforms": [
+    "arXiv (2612.01715)",
+    "SkillsBench v1.1 (GitHub)",
+    "OpenHands SDK"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Kontrolliertes 4-Modell-Audit über 348 gepaarte Skill-Ergebnisse",
+      "detail": "Jiang et al. (2026) führten 2.088 Hauptläufe und 1.044 Diagnoseläufe auf 87 SkillsBench-Aufgaben mit GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus und MiniMax M3 durch."
+    },
+    "commoditized": {
+      "headline": "SKILL.md-Ordner und Hilfsskripte passiv im Repository ablegen",
+      "detail": "77,0 % der Paare blieben unverändert; nur 44,5 % prüften das Verzeichnis und lediglich 9,2 % führten mitgelieferten Code aus."
+    },
+    "newValue": {
+      "headline": "Verpflichtende Lese-Trigger mit klaren Dateipfaden und Prüfkommandos",
+      "detail": "Eine explizite Leseanweisung brachte +18,4 Prozentpunkte gegenüber dem Paket allein, und 84,6 % der Erfolge nutzten nur die Doku."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Über 2.088 Hauptläufe auf 87 [SkillsBench](https://github.com/benchflow-ai/skillsbench)-Aufgaben (ein Benchmark für modulare Skill-Ordner) hob das Einbinden passender Skills die Bestehensquote von 32,2 % auf 42,0 %, ließ aber 77,0 % der Paare unverändert.",
+      "Die meisten [SKILL.md](https://arxiv.org/abs/2612.01715)-Dateien (wiederverwendbare Markdown-Anleitungen für Coding-Agenten) blieben ungelesen: Nur 44,5 % prüften den Ordner, 43,4 % öffneten die Anleitung und 9,2 % führten Skripte aus.",
+      "Selbst von den 151 Fällen, die die Datei lasen, scheiterten 75 (49,7 %) inklusive 12 Regressionen; 90,7 % davon gingen auf falsche Ausgabesemantik oder fehlende Dateipfade zurück."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Viele Entwicklungsteams legen [SKILL.md](https://arxiv.org/abs/2612.01715)-Ordner (wiederverwendbare Markdown-Leitfäden samt Hilfsskripten im Repository) in der Annahme ab, Coding-Agenten würden sie selbstständig nutzen. Jiang et al. (2026) prüften das in 2.088 Hauptläufen und 1.044 Diagnoseläufen auf 87 [SkillsBench](https://github.com/benchflow-ai/skillsbench)-Aufgaben mit GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus und MiniMax M3 im OpenHands-Harness.",
+      "Passive Bereitstellung bewegte wenig. Die Erfolgsquote stieg von 32,2 % auf 42,0 % (57 Verbesserungen gegen 23 Rückschritte), doch 77,0 % der Paare blieben gleich. Nur 44,5 % öffneten das Skill-Verzeichnis, von 21,8 % bei Qwen3.7-Plus bis 77,0 % bei Claude Sonnet 4.6. Kontrollen zeigten, dass weder ein Hinweis (96 von 348) noch der Ordner allein (108 von 348) die Basislinie (112 von 348) schlug, während ein expliziter Lesebefehl +18,4 Prozentpunkte brachte.",
+      "Auch das Lesen garantierte noch keinen Erfolg. Von 151 Fällen mit gelesenem `SKILL.md` scheiterten 75 (49,7 %), darunter 12 Regressionen. Semantische Abweichungen (66,7 %) und fehlende oder falsch platzierte Dateien (24,0 %) erklärten 90,7 % dieser Fehler, Infrastrukturausfälle lagen bei null. Zugleich stützten sich 33 von 39 Verbesserungen nach dem Lesen allein auf den Markdown-Text ohne Skriptausführung.",
+      "Ob sich der Aufwand lohnte, hing stark vom Modell ab. Nur Claude Sonnet 4.6 erzielte einen statistisch signifikanten Gewinn (+21,8 Punkte, p = 0,0009) und senkte die Tokens pro Erfolg um 39,0 %. Qwen3.7-Plus verbrauchte 44,9 % mehr Tokens für nicht signifikante +3,4 Punkte und verschlechterte die Tokeneffizienz pro Erfolg um 29,9 %. Teams brauchen daher feste Lese-Trigger im Harness sowie klare Zielpfade und Prüfbefehle direkt in `SKILL.md`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Skill-Erkennung im Harness erzwingen",
+        "detail": "Stelle ein kompaktes Skill-Register oder einen Pflichtbefehl zum Einlesen in den Prompt, statt auf spontanes Suchen zu vertrauen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Zielpfade und Checks direkt in SKILL.md nennen",
+        "detail": "Beschreibe erwartete Dateinamen, Formate und Verifikationskommandos im Markdown-Text statt Regeln in Hilfsskripten zu verstecken."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Skill-Nutzen je Modellfamilie messen",
+        "detail": "Erfasse Lesequote, Regressionen und Tokens pro Erfolg pro Modell getrennt, bevor geteilte Skill-Bibliotheken ausgerollt werden."
+      }
+    ],
+    "watchOut": "Jede Aufgabe enthielt im Schnitt 2,7 passende, saubere Skills; in großen Firmenkatalogen mit widersprüchlichen oder veralteten Paketen dürften Suchfehler und Regressionen noch steigen."
+  },
+  "mentalModel": "Bereitgestellte SKILL.md-Ordner helfen erst, wenn der Harness das Lesen erzwingt und die Doku genaue Ausgaben samt Checks benennt.",
+  "sources": [
+    {
+      "name": "Jiang, P., Li, J., Jiang, J., Sui, Y., & Cheng, X. (2026, December 1). From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents. arXiv:2612.01715.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2612.01715"
+    },
+    {
+      "name": "BenchFlow AI. (2026). SkillsBench: The first benchmark for evaluating how well AI agents use skills. GitHub.",
+      "type": "Open-Source-Benchmark",
+      "url": "https://github.com/benchflow-ai/skillsbench"
+    }
+  ],
+  "initialComments": []
+}

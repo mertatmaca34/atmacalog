@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-124",
+  "translationKey": "jiang-2026-skill-uptake-conversion-audit",
+  "lang": "en",
+  "slug": "agent-skills-audit-only-43-percent-read-skill-md-half-fail-after",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "agent skills audit (2,088 runs): only 43% read skill.md, half fail after",
+  "title": "Agent Skills Audit Across 2,088 Runs: Only 43.4% Read SKILL.md, and Nearly Half Still Fail After",
+  "subtitle": "Researchers tested GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus, and MiniMax M3 across 87 SkillsBench tasks: mounting skill folders lifted pass rates by 9.8 points overall, with only Claude clearing statistical significance.",
+  "sourcePlatforms": [
+    "arXiv (2612.01715)",
+    "SkillsBench v1.1 (GitHub)",
+    "OpenHands SDK"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Controlled 4-model audit of 348 paired agent skill outcomes",
+      "detail": "Jiang et al. (2026) ran 2,088 primary trials and 1,044 diagnostic runs across 87 SkillsBench tasks on GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus, and MiniMax M3."
+    },
+    "commoditized": {
+      "headline": "Dropping SKILL.md folders and helper scripts into repos passively",
+      "detail": "Agents left 77.0% of paired outcomes unchanged, inspected the skills folder in 44.5% of cells, and ran bundled code in just 9.2%."
+    },
+    "newValue": {
+      "headline": "Mandatory read triggers with inline artifact paths and verifier checks",
+      "detail": "Forcing a skill read added 18.4 points over mounting the package alone, and 84.6% of post-read recoveries used docs without running scripts."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Across 2,088 primary runs on 87 [SkillsBench](https://github.com/benchflow-ai/skillsbench) tasks (a benchmark for modular agent skill folders), mounting clean task-matched skills raised pass rates from 32.2% to 42.0%, leaving 77.0% of model-task pairs unchanged.",
+      "Most [SKILL.md](https://arxiv.org/abs/2612.01715) files (reusable Markdown instruction packages for coding agents) were never opened: only 44.5% of with-skill cells inspected the directory, 43.4% read the guide, and 9.2% ran bundled scripts.",
+      "Even among the 151 cells that read the file, 75 (49.7%) still failed, including 12 regressions, with 90.7% of those misses caused by wrong output semantics or missing file paths."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Engineering teams increasingly ship folders of [SKILL.md](https://arxiv.org/abs/2612.01715) instructions (reusable Markdown playbooks and helper scripts stored beside a codebase) expecting coding agents to pick them up automatically. Jiang et al. (2026) tested that assumption across 2,088 primary runs and 1,044 diagnostic runs on 87 [SkillsBench](https://github.com/benchflow-ai/skillsbench) tasks using GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus, and MiniMax M3 inside the OpenHands harness.",
+      "Passive availability barely moved the needle. Overall pass rates rose from 32.2% to 42.0% (57 recoveries against 23 regressions), yet 77.0% of paired outcomes did not budge. Only 44.5% of with-skill cells ever inspected the directory, ranging from 21.8% for Qwen3.7-Plus to 77.0% for Claude Sonnet 4.6. Control runs showed that neither a subtle hint (96 of 348 passed) nor the unprompted folder (108 of 348) beat baseline (112 of 348), while an explicit instruction to read the skill added 18.4 percentage points.",
+      "Opening the file did not settle the job either. Of the 151 cells that read `SKILL.md`, 75 (49.7%) still failed and 12 regressed from pass to fail. Output mismatches (66.7%) and missing or misplaced files (24.0%) drove 90.7% of those failures, while infrastructure crashes accounted for zero. Meanwhile, 33 of 39 post-read recoveries followed the Markdown text directly without executing any bundled script.",
+      "Model choice decided whether extra context paid off. Only Claude Sonnet 4.6 achieved a statistically significant lift (+21.8 points, p = 0.0009), cutting tokens per success by 39.0%. Qwen3.7-Plus burned 44.9% more tokens for a non-significant 3.4-point gain and worsened its per-success token cost by 29.9%. Teams maintaining agent skill libraries need explicit read-first harness triggers, exact output paths, and concrete verification commands inside `SKILL.md`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Enforce explicit skill discovery in your harness",
+        "detail": "Expose a lightweight skill index or mandatory read-first trigger in your agent prompt instead of relying on models to browse folders."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Put exact paths and checks directly in SKILL.md",
+        "detail": "Spell out required output filenames, schemas, and verification commands in Markdown text rather than hiding key rules inside helper scripts."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Benchmark skill ROI by model family",
+        "detail": "Track discovery rate, regressions, and tokens per passing task separately for each model before rolling out shared skills across teams."
+      }
+    ],
+    "watchOut": "Each task package held an average of 2.7 clean, task-matched skills, so large noisy enterprise catalogs with conflicting or outdated guides will face steeper discovery and regression risks."
+  },
+  "mentalModel": "Mounting SKILL.md folders rarely helps unless the harness forces agents to read them and the docs specify exact outputs and checks.",
+  "sources": [
+    {
+      "name": "Jiang, P., Li, J., Jiang, J., Sui, Y., & Cheng, X. (2026, December 1). From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents. arXiv:2612.01715.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2612.01715"
+    },
+    {
+      "name": "BenchFlow AI. (2026). SkillsBench: The first benchmark for evaluating how well AI agents use skills. GitHub.",
+      "type": "Open-Source Benchmark",
+      "url": "https://github.com/benchflow-ai/skillsbench"
+    }
+  ],
+  "initialComments": []
+}

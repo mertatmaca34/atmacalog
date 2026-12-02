@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-124",
+  "translationKey": "jiang-2026-skill-uptake-conversion-audit",
+  "lang": "fr",
+  "slug": "audit-competences-agents-seulement-43-pour-cent-lisent-skill-md",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "audit des skills d'agents (2 088 essais) : seuls 43 % lisent skill.md, la moitié échoue après",
+  "title": "Audit de 2 088 exécutions de skills d'agents : seuls 43,4 % lisent SKILL.md et près de la moitié échoue ensuite",
+  "subtitle": "Testés sur 87 tâches SkillsBench, GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus et MiniMax M3 gagnent 9,8 points en moyenne avec des dossiers de skills, mais seul Claude obtient un gain significatif.",
+  "sourcePlatforms": [
+    "arXiv (2612.01715)",
+    "SkillsBench v1.1 (GitHub)",
+    "OpenHands SDK"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Audit contrôlé sur 4 modèles et 348 paires d'exécution avec ou sans skill",
+      "detail": "Jiang et al. (2026) ont mené 2 088 essais principaux et 1 044 diagnostics sur 87 tâches SkillsBench avec GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus et MiniMax M3."
+    },
+    "commoditized": {
+      "headline": "Déposer passivement des dossiers SKILL.md et des scripts dans le dépôt",
+      "detail": "77,0 % des paires n'ont pas changé de résultat ; 44,5 % ont inspecté le dossier et seulement 9,2 % ont exécuté le code fourni."
+    },
+    "newValue": {
+      "headline": "Déclencheurs de lecture forcée avec chemins exacts et vérifications en Markdown",
+      "detail": "Imposer la lecture a ajouté 18,4 points face au dossier seul, et 84,6 % des réussites après lecture ont suivi le texte sans lancer de script."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sur 2 088 exécutions principales couvrant 87 tâches [SkillsBench](https://github.com/benchflow-ai/skillsbench) (un banc d'essai pour dossiers modulaires de compétences d'agents), monter des paquets adaptés a porté le taux de réussite de 32,2 % à 42,0 %, sans changer 77,0 % des paires.",
+      "La plupart des fichiers [SKILL.md](https://arxiv.org/abs/2612.01715) (guides Markdown réutilisables pour agents de code) sont restés ignorés : seuls 44,5 % ont inspecté le répertoire, 43,4 % ont lu le guide et 9,2 % ont exécuté les scripts fournis.",
+      "Même parmi les 151 cas ayant lu le fichier, 75 (49,7 %) ont échoué, dont 12 régressions, 90,7 % de ces échecs venant d'erreurs sémantiques ou de fichiers absents au bon chemin."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Beaucoup d'équipes placent des dossiers [SKILL.md](https://arxiv.org/abs/2612.01715) (manuels Markdown réutilisables et scripts d'aide stockés dans le dépôt) en supposant que les agents de code les utiliseront d'eux-mêmes. Jiang et al. (2026) ont vérifié cette hypothèse sur 2 088 essais principaux et 1 044 diagnostics couvrant 87 tâches [SkillsBench](https://github.com/benchflow-ai/skillsbench) avec GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus et MiniMax M3 sous OpenHands.",
+      "La mise à disposition passive a peu changé les résultats. La réussite globale est passée de 32,2 % à 42,0 % (57 gains contre 23 régressions), mais 77,0 % des paires sont restées figées. Seuls 44,5 % ont inspecté le dossier, de 21,8 % pour Qwen3.7-Plus à 77,0 % pour Claude Sonnet 4.6. Les témoins montrent qu'un indice (96 sur 348) ou le dossier seul (108 sur 348) ne battent pas la base (112 sur 348), alors qu'une consigne explicite de lecture ajoute 18,4 points.",
+      "Lire le guide n'a pas suffi non plus. Sur les 151 cas ayant ouvert `SKILL.md`, 75 (49,7 %) ont tout de même échoué et 12 ont régressé. Les écarts sémantiques (66,7 %) et les sorties manquantes ou mal placées (24,0 %) expliquent 90,7 % de ces échecs, sans aucune panne d'infrastructure. En parallèle, 33 des 39 succès après lecture ont suivi uniquement le texte Markdown sans exécuter de script.",
+      "Le modèle choisi a décidé de la rentabilité du contexte ajouté. Seul Claude Sonnet 4.6 a obtenu un gain statistiquement significatif (+21,8 points, p = 0,0009), réduisant de 39,0 % les jetons par succès. Qwen3.7-Plus a consommé 44,9 % de jetons en plus pour un gain non significatif de 3,4 points et a dégradé de 29,9 % son coût par succès. Les équipes doivent donc imposer la lecture dans le harnais et inscrire chemins exacts et tests de contrôle dans `SKILL.md`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Imposez l'ouverture des skills dans le harnais",
+        "detail": "Ajoutez un index léger ou une règle de lecture obligatoire dans le prompt au lieu d'espérer que l'agent fouille le dossier."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Précisez chemins et contrôles dans SKILL.md",
+        "detail": "Indiquez noms de fichiers, formats attendus et commandes de vérification en clair dans le Markdown plutôt que dans des scripts annexes."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Mesurez le ROI des skills par famille de modèles",
+        "detail": "Suivez taux de lecture, régressions et jetons par succès modèle par modèle avant de déployer des bibliothèques partagées."
+      }
+    ],
+    "watchOut": "Chaque tâche contenait en moyenne 2,7 skills propres et ciblées ; sur de vastes catalogues internes mêlant guides obsolètes ou contradictoires, les oublis et régressions risquent de s'aggraver."
+  },
+  "mentalModel": "Déposer des dossiers SKILL.md aide rarement si le harnais n'oblige pas à les lire et si la doc omet sorties exactes et vérifications.",
+  "sources": [
+    {
+      "name": "Jiang, P., Li, J., Jiang, J., Sui, Y., & Cheng, X. (2026, December 1). From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents. arXiv:2612.01715.",
+      "type": "Prépublication",
+      "url": "https://arxiv.org/abs/2612.01715"
+    },
+    {
+      "name": "BenchFlow AI. (2026). SkillsBench: The first benchmark for evaluating how well AI agents use skills. GitHub.",
+      "type": "Benchmark Ouvert",
+      "url": "https://github.com/benchflow-ai/skillsbench"
+    }
+  ],
+  "initialComments": []
+}

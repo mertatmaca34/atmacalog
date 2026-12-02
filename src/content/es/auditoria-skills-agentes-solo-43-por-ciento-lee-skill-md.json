@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-124",
+  "translationKey": "jiang-2026-skill-uptake-conversion-audit",
+  "lang": "es",
+  "slug": "auditoria-skills-agentes-solo-43-por-ciento-lee-skill-md",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "auditoría de skills (2.088 ejecuciones): solo el 43% lee skill.md y la mitad falla",
+  "title": "Auditoría de skills en 2.088 ejecuciones: solo el 43,4 % lee SKILL.md y casi la mitad falla después",
+  "subtitle": "Un estudio con GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus y MiniMax M3 en 87 tareas de SkillsBench muestra que montar carpetas de skills sube el éxito 9,8 puntos, pero solo Claude logra una mejora significativa.",
+  "sourcePlatforms": [
+    "arXiv (2612.01715)",
+    "SkillsBench v1.1 (GitHub)",
+    "OpenHands SDK"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Auditoría controlada con 4 modelos sobre 348 pares de tareas",
+      "detail": "Jiang et al. (2026) ejecutaron 2.088 pruebas primarias y 1.044 diagnósticas en 87 tareas de SkillsBench con GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus y MiniMax M3."
+    },
+    "commoditized": {
+      "headline": "Dejar carpetas SKILL.md y scripts auxiliares de forma pasiva en el repo",
+      "detail": "El 77,0 % de los pares no cambió de resultado; solo el 44,5 % inspeccionó la carpeta y apenas el 9,2 % ejecutó código incluido."
+    },
+    "newValue": {
+      "headline": "Disparadores obligatorios de lectura con rutas exactas y validación en Markdown",
+      "detail": "Ordenar leer la guía sumó 18,4 puntos frente al paquete solo, y el 84,6 % de las recuperaciones tras leerla siguió el texto sin ejecutar scripts."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "En 2.088 ejecuciones primarias sobre 87 tareas de [SkillsBench](https://github.com/benchflow-ai/skillsbench) (un banco de pruebas para carpetas modulares de habilidades de agentes), montar paquetes limpios subió la tasa de éxito del 32,2 % al 42,0 % y dejó sin cambios al 77,0 % de los pares.",
+      "La mayoría de los archivos [SKILL.md](https://arxiv.org/abs/2612.01715) (guías reutilizables en Markdown para agentes de código) ni siquiera se abrió: solo el 44,5 % inspeccionó el directorio, el 43,4 % leyó la guía y el 9,2 % usó los scripts adjuntos.",
+      "Incluso entre los 151 casos que leyeron el archivo, 75 (49,7 %) fallaron y 12 retrocedieron; el 90,7 % de esos fallos se debió a errores semánticos o rutas de salida incorrectas."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchos equipos de ingeniería añaden carpetas [SKILL.md](https://arxiv.org/abs/2612.01715) (manuales reutilizables en Markdown y scripts de apoyo junto al repositorio) asumiendo que el agente los aprovechará solo. Jiang et al. (2026) pusieron a prueba esa idea con 2.088 ejecuciones primarias y 1.044 de diagnóstico en 87 tareas de [SkillsBench](https://github.com/benchflow-ai/skillsbench) usando GPT-5.5, Claude Sonnet 4.6, Qwen3.7-Plus y MiniMax M3 bajo OpenHands.",
+      "La disponibilidad pasiva apenas movió la aguja. El aprobado subió del 32,2 % al 42,0 % (57 recuperaciones frente a 23 regresiones), pero el 77,0 % de los pares no cambió. Solo el 44,5 % inspeccionó la carpeta, con un rango que fue del 21,8 % en Qwen3.7-Plus al 77,0 % en Claude Sonnet 4.6. En los controles, ni una pista (96 de 348) ni la carpeta sin aviso (108 de 348) superaron la base (112 de 348), mientras que pedir explícitamente leer la guía sumó 18,4 puntos porcentuales.",
+      "Leer el documento tampoco garantizó el acierto. De las 151 celdas que abrieron `SKILL.md`, 75 (49,7 %) siguieron fallando y 12 pasaron de aprobar a suspender. El 66,7 % falló por errores semánticos o de formato esperado y el 24,0 % por rutas ausentes o erróneas, sin un solo fallo de infraestructura. En cambio, 33 de las 39 recuperaciones tras leer usaron solo el texto sin ejecutar ningún script del paquete.",
+      "El modelo determinó si el contexto extra compensó el coste. Solo Claude Sonnet 4.6 logró un salto estadísticamente significativo (+21,8 puntos, p = 0,0009) y redujo un 39,0 % los tokens por acierto. Qwen3.7-Plus gastó un 44,9 % más de tokens para subir 3,4 puntos no significativos y empeoró un 29,9 % su coste por éxito. Conviene activar lecturas explícitas en el entorno y detallar rutas de salida y comprobaciones dentro de `SKILL.md`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Fuerza el descubrimiento de skills en tu entorno",
+        "detail": "Incluye un índice ligero o una regla obligatoria de lectura inicial en el prompt en lugar de esperar que el agente explore carpetas."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Escribe rutas y validaciones dentro de SKILL.md",
+        "detail": "Detalla nombres de archivo esperados, esquemas y comandos de verificación en el Markdown en vez de esconderlos en scripts auxiliares."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Mide el retorno de cada skill por modelo",
+        "detail": "Registra tasa de lectura, regresiones y tokens por acierto para cada modelo antes de estandarizar paquetes compartidos en todo el equipo."
+      }
+    ],
+    "watchOut": "Cada tarea incluía de media 2,7 skills limpias y pertinentes; en catálogos empresariales grandes con guías contradictorias u obsoletas, el riesgo de omisión y regresión será mayor."
+  },
+  "mentalModel": "Montar carpetas SKILL.md sirve de poco si el entorno no obliga a leerlas y la guía no precisa salidas y verificaciones.",
+  "sources": [
+    {
+      "name": "Jiang, P., Li, J., Jiang, J., Sui, Y., & Cheng, X. (2026, December 1). From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents. arXiv:2612.01715.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2612.01715"
+    },
+    {
+      "name": "BenchFlow AI. (2026). SkillsBench: The first benchmark for evaluating how well AI agents use skills. GitHub.",
+      "type": "Benchmark Abierto",
+      "url": "https://github.com/benchflow-ai/skillsbench"
+    }
+  ],
+  "initialComments": []
+}
