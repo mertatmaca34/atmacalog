@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-130",
+  "translationKey": "burnat-2026-stated-vs-revealed-llm-preference-elicitation",
+  "lang": "en",
+  "slug": "ai-preference-sliders-fail-to-personalize-over-defaults-iui-study",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "acm iui '27 (8,011 chats): ai preference pickers fail to beat a shared default",
+  "title": "ACM IUI '27 Study of 8,011 Live Chats: AI Preference Pickers Add Zero Lift Over a Shared Default",
+  "subtitle": "Released Dec 1, 2026, Warwick Business School research on 1,500 users shows survey priorities barely match live ratings (0.22 correlation) and lose to a single population default.",
+  "sourcePlatforms": [
+    "ACM IUI '27",
+    "arXiv cs.HC",
+    "PRISM Alignment"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "ACM IUI '27 study audits onboarding preference panels against 8,011 live LLM chats",
+      "detail": "Published Dec 1, 2026, the paper tests whether asking 1,330 users what they value predicts conversation scores better than a default."
+    },
+    "commoditized": {
+      "headline": "Shipping onboarding sliders for factuality, creativity, or safety assuming they personalize",
+      "detail": "Stated priority panels added zero predictive gain (delta rho -0.0028) over one ordering learned from other users."
+    },
+    "newValue": {
+      "headline": "Validating defaults first, calibrating score generosity, and surfacing say-do gaps",
+      "detail": "Adjusting for how generously each person scores cuts error by 0.765 points on a 100-point scale while attribute weights lag."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A peer-reviewed [ACM IUI '27 study](https://arxiv.org/abs/2612.01609) published Dec 1, 2026, analyzed 1,500 participants across 75 countries in the [PRISM Alignment dataset](https://arxiv.org/abs/2404.16019) across 8,011 live chats with 21 language models.",
+      "Comparing [stated vs. revealed priorities](https://arxiv.org/html/2612.01609v1) (what users pick in onboarding forms versus what predicts their live conversation ratings), the two aligned weakly at a 0.22 mean rank correlation, with safety dropping furthest from rank 3.4 to 4.0.",
+      "A single shared ordering predicted held-out users at 0.52 correlation versus 0.20 for their own survey answers, and adding those answers added zero predictive gain (-0.0028)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Product teams love adding onboarding questionnaires that ask users whether they care more about factuality, safety, creativity, or helpfulness. Using 8,011 live chats from 1,500 users in the [PRISM Alignment dataset](https://arxiv.org/abs/2404.16019), researcher Florian Burnat tested whether those survey picks actually personalize anything.",
+      "They did not. Across 1,330 participants, [stated vs. revealed priorities](https://arxiv.org/abs/2612.01609) matched at just a 0.22 rank correlation, and 30% of users showed a negative link. People ranked helpfulness (2.8) and factuality (2.8) tied at the top in surveys, yet live ratings rewarded helpfulness far more (1.7) while safety slid from 3.4 to 4.0.",
+      "A single ordering learned from other users predicted a held-out person's ratings at 0.52 correlation, beating that user's own survey answers (0.20). Adding stated priorities changed accuracy by -0.0028, and adding demographics or past slopes fared no better. In contrast, simple [rating generosity calibration](https://arxiv.org/html/2612.01609v1) (tracking whether a user rates strictly or generously overall) cut prediction error from 13.798 to 13.033 points.",
+      "For AI product designers, preference pickers still make sense as explicit rules users want respected, such as a hard safety floor. Yet silently feeding survey sliders into ranking models creates an illusion of tailoring without moving the needle."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Sprint",
+        "title": "A/B test preference onboarding against a strong default",
+        "detail": "Measure whether your AI onboarding sliders actually lift held-out satisfaction over one well-tuned population ranking before keeping the friction."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Calibrate user rating baselines before weighting traits",
+        "detail": "Normalize feedback scores for each user's baseline generosity instead of over-fitting small per-user trait weights after a handful of chats."
+      },
+      {
+        "timeframe": "Next Release",
+        "title": "Show say-do conflicts instead of silently overriding users",
+        "detail": "When someone selects strict factuality yet rewards fast, helpful answers, prompt them to confirm rather than quietly ignoring their toggle."
+      }
+    ],
+    "watchOut": "PRISM captures a median of six conversations per person, so real per-user trait weights might emerge in products with hundreds of sessions, and rating weights differ from forced side-by-side choices."
+  },
+  "mentalModel": "Preference sliders feel personalized, yet a strong shared default plus baseline score calibration outperforms onboarding surveys.",
+  "sources": [
+    {
+      "name": "Burnat, F. A. D. (2026, December 1). Does eliciting preferences personalize? Stated vs. revealed LLM attribute priorities in human-LLM interaction (arXiv:2612.01609; accepted at ACM IUI '27). arXiv.",
+      "type": "Peer-Reviewed Preprint",
+      "url": "https://arxiv.org/abs/2612.01609"
+    },
+    {
+      "name": "Kirk, H. R., Whitefield, A., Röttger, P., Bean, A., Margatina, K., Ciro, J., Mosquera, R., Bartolo, M., Williams, A., He, H., Vidgen, B., & Hale, S. A. (2024). The PRISM Alignment Dataset: What participatory, representative and individualised human feedback reveals about the subjective and multicultural alignment of large language models (arXiv:2404.16019). arXiv.",
+      "type": "Dataset",
+      "url": "https://arxiv.org/abs/2404.16019"
+    }
+  ],
+  "initialComments": []
+}

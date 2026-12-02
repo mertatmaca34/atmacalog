@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-130",
+  "translationKey": "burnat-2026-stated-vs-revealed-llm-preference-elicitation",
+  "lang": "es",
+  "slug": "selectores-preferencias-ia-no-mejoran-valor-por-defecto-iui",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "acm iui '27 (8.011 chats): los selectores de preferencias ia no superan al ajuste por defecto",
+  "title": "Estudio de ACM IUI '27 sobre 8.011 Chats: Los Selectores de Preferencias en IA No Superan a un Ajuste Común",
+  "subtitle": "Publicado el 1 de diciembre de 2026, un análisis con 1.500 usuarios muestra que lo declarado en encuestas apenas coincide con las valoraciones reales (0,22) y rinde igual que el estándar global.",
+  "sourcePlatforms": [
+    "ACM IUI '27",
+    "arXiv cs.HC",
+    "PRISM Alignment"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Un estudio de ACM IUI '27 audita paneles de preferencias en 8.011 chats reales con LLM",
+      "detail": "Publicado el 1 de diciembre de 2026, evalúa en 1.330 personas si preguntar prioridades predice mejor que un ajuste común."
+    },
+    "commoditized": {
+      "headline": "Diseñar pantallas de bienvenida con deslizadores de rigor o creatividad creyendo que personalizan",
+      "detail": "Los paneles de prioridades declaradas aportaron cero mejora predictiva (delta rho -0,0028) frente al orden aprendido de otros usuarios."
+    },
+    "newValue": {
+      "headline": "Validar el ajuste común, calibrar la severidad al puntuar y mostrar desacuerdos",
+      "detail": "Ajustar según cuán generoso es cada usuario al puntuar reduce el error en 0,765 puntos sobre 100, mientras los pesos por rasgo fallan."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio aceptado en [ACM IUI '27](https://arxiv.org/abs/2612.01609) del 1 de diciembre de 2026 analizó a 1.500 participantes de 75 países en el conjunto [PRISM Alignment](https://arxiv.org/abs/2404.16019) a lo largo de 8.011 conversaciones reales con 21 modelos.",
+      "Al comparar las [prioridades declaradas frente a las reveladas](https://arxiv.org/html/2612.01609v1) (lo que el usuario marca en formularios frente a lo que realmente premia en chats), ambas coincidieron apenas con una correlación de 0,22, y la seguridad sufrió la mayor caída del puesto 3,4 al 4,0.",
+      "Un único orden común predijo las valoraciones con una correlación de 0,52 frente a 0,20 de la encuesta propia, y añadir las preferencias declaradas dio ganancia nula (-0,0028)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchos equipos de producto añaden formularios iniciales donde preguntan si el usuario prefiere precisión, seguridad, creatividad o utilidad. Con 8.011 conversaciones reales de 1.500 personas en el conjunto [PRISM Alignment](https://arxiv.org/abs/2404.16019), el investigador Florian Burnat comprobó si esas respuestas personalizan de verdad.",
+      "El resultado fue negativo. Entre 1.330 usuarios, las [prioridades declaradas frente a las reveladas](https://arxiv.org/abs/2612.01609) tuvieron una correlación media de solo 0,22, e incluso un 30% mostró relación negativa. En encuestas empataban arriba utilidad (2,8) y precisión (2,8), pero al puntuar chats mandó la utilidad (1,7) y la seguridad cayó del 3,4 al 4,0.",
+      "Un orden único aprendido de otros usuarios predijo nuevas valoraciones con 0,52 frente al 0,20 de la encuesta individual. Sumar las respuestas del panel cambió la precisión en -0,0028, y ni edad, género ni experiencia con modelos mejoraron el resultado. En cambio, la [calibración de generosidad al puntuar](https://arxiv.org/html/2612.01609v1) (medir si alguien puntúa alto o bajo por costumbre) redujo el error RMSE de 13,798 a 13,033 puntos.",
+      "Para diseñadores de interfaces de IA, preguntar preferencias sigue sirviendo como regla explícita que el usuario quiere hacer cumplir, como un mínimo de seguridad. Pero alimentar algoritmos de ranking con esos deslizadores crea una falsa sensación de ajuste sin mejorar la experiencia real."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Sprint",
+        "title": "Medir el panel inicial frente a un buen ajuste por defecto",
+        "detail": "Comprueba en pruebas A/B si tus selectores de estilo elevan la satisfacción real por encima de un ajuste global bien calibrado."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Calibrar la escala base de cada usuario antes de ponderar rasgos",
+        "detail": "Normaliza si cada persona puntúa de forma estricta o generosa en lugar de ajustar pesos complejos con pocos chats."
+      },
+      {
+        "timeframe": "Próxima Versión",
+        "title": "Mostrar el choque entre lo elegido y lo premiado",
+        "detail": "Si un usuario marca rigor estricto pero premia respuestas ágiles, pregúntale qué priorizar en lugar de ignorar su ajuste en silencio."
+      }
+    ],
+    "watchOut": "PRISM recoge una mediana de seis conversaciones por persona, por lo que pesos individuales pequeños podrían aparecer con cientos de sesiones, y las puntuaciones difieren de elecciones forzadas."
+  },
+  "mentalModel": "Los selectores de preferencias parecen personalizar, pero un buen ajuste común calibrado al nivel de puntuación rinde igual sin fricción.",
+  "sources": [
+    {
+      "name": "Burnat, F. A. D. (2026, December 1). Does eliciting preferences personalize? Stated vs. revealed LLM attribute priorities in human-LLM interaction (arXiv:2612.01609; accepted at ACM IUI '27). arXiv.",
+      "type": "Preprint revisado por pares",
+      "url": "https://arxiv.org/abs/2612.01609"
+    },
+    {
+      "name": "Kirk, H. R., Whitefield, A., Röttger, P., Bean, A., Margatina, K., Ciro, J., Mosquera, R., Bartolo, M., Williams, A., He, H., Vidgen, B., & Hale, S. A. (2024). The PRISM Alignment Dataset: What participatory, representative and individualised human feedback reveals about the subjective and multicultural alignment of large language models (arXiv:2404.16019). arXiv.",
+      "type": "Conjunto de datos",
+      "url": "https://arxiv.org/abs/2404.16019"
+    }
+  ],
+  "initialComments": []
+}

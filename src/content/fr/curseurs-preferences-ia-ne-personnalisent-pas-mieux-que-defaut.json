@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-130",
+  "translationKey": "burnat-2026-stated-vs-revealed-llm-preference-elicitation",
+  "lang": "fr",
+  "slug": "curseurs-preferences-ia-ne-personnalisent-pas-mieux-que-defaut",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "acm iui '27 (8 011 chats) : les sélecteurs de préférences ia ne battent pas le défaut",
+  "title": "Étude ACM IUI '27 sur 8 011 Chats : Les Réglages de Préférences IA N'apportent Aucun Gain Face au Réglage par Défaut",
+  "subtitle": "Publiée le 1er décembre 2026, une étude sur 1 500 utilisateurs révèle un écart majeur entre préférences déclarées et notes réelles (0,22), sans gain prédictif.",
+  "sourcePlatforms": [
+    "ACM IUI '27",
+    "arXiv cs.HC",
+    "PRISM Alignment"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Une étude ACM IUI '27 audite les écrans de préférences sur 8 011 chats LLM réels",
+      "detail": "Parue le 1er décembre 2026, elle vérifie chez 1 330 personnes si demander leurs priorités prédit mieux qu'un réglage commun."
+    },
+    "commoditized": {
+      "headline": "Ajouter des curseurs d'accueil pour la fiabilité ou la créativité en pensant personnaliser",
+      "detail": "Les préférences déclarées ont apporté zéro gain prédictif (delta rho -0,0028) face à un ordre appris sur d'autres utilisateurs."
+    },
+    "newValue": {
+      "headline": "Tester le réglage par défaut, calibrer la sévérité des notes et montrer les écarts",
+      "detail": "Ajuster selon la générosité moyenne de chaque utilisateur réduit l'erreur de 0,765 point sur 100 alors que les poids par critère échouent."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une étude acceptée à [ACM IUI '27](https://arxiv.org/abs/2612.01609) et publiée le 1er décembre 2026 a analysé 1 500 participants de 75 pays issus du jeu [PRISM Alignment](https://arxiv.org/abs/2404.16019) sur 8 011 conversations réelles avec 21 modèles.",
+      "En comparant les [priorités déclarées et révélées](https://arxiv.org/html/2612.01609v1) (ce que les gens cochent face à ce que leurs notes récompensent), la corrélation moyenne atteint seulement 0,22, la sécurité chutant du rang 3,4 à 4,0.",
+      "Un classement commun unique prédit les évaluations à 0,52 contre 0,20 pour le questionnaire individuel, et l'ajout du questionnaire n'apporte aucun gain (-0,0028)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes produit multiplient les questionnaires d'accueil demandant si l'utilisateur privilégie la précision, la sécurité, la créativité ou l'utilité. À partir de 8 011 conversations réelles de 1 500 personnes dans le jeu [PRISM Alignment](https://arxiv.org/abs/2404.16019), le chercheur Florian Burnat a testé si ces choix personnalisent réellement.",
+      "La réponse est non. Chez 1 330 participants, les [priorités déclarées et révélées](https://arxiv.org/abs/2612.01609) ne concordent qu'à 0,22 de corrélation moyenne, et 30% affichent une corrélation négative. Les sondages placent utilité (2,8) et exactitude (2,8) à égalité en tête, mais les notes réelles favorisent nettement l'utilité (1,7) tandis que la sécurité recule de 3,4 à 4,0.",
+      "Un ordre unique appris sur les autres utilisateurs prédit les notes d'une nouvelle personne à 0,52 contre 0,20 pour ses propres réponses. Ajouter le questionnaire modifie la précision de -0,0028, et les données démographiques n'aident pas davantage. En revanche, une [calibration de la générosité des notes](https://arxiv.org/html/2612.01609v1) (savoir si un utilisateur note sévèrement ou largement) abaisse l'erreur de 13,798 à 13,033 points.",
+      "Pour les designers d'interfaces IA, ces réglages gardent un intérêt comme contraintes explicites à respecter, tel un seuil de sécurité. Mais injecter ces curseurs dans les scores crée une illusion de sur-mesure sans améliorer la prédiction."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce Sprint",
+        "title": "Tester les réglages d'accueil face à un défaut solide",
+        "detail": "Vérifie en test A/B si vos curseurs de préférences améliorent réellement la satisfaction par rapport à un réglage commun bien réglé."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Calibrer le niveau de notation avant de pondérer les critères",
+        "detail": "Normalise la sévérité générale de chaque utilisateur au lieu d'ajuster des poids par critère après quelques échanges seulement."
+      },
+      {
+        "timeframe": "Prochaine Version",
+        "title": "Afficher les contradictions au lieu de les masquer",
+        "detail": "Si un utilisateur coche l'exactitude stricte mais récompense des réponses directes, invite-le à clarifier plutôt que d'ignorer son choix."
+      }
+    ],
+    "watchOut": "PRISM compte une médiane de six conversations par personne, ce qui limite la détection de préférences fines sur de longs historiques, et les notes diffèrent d'un choix binaire."
+  },
+  "mentalModel": "Les curseurs de préférences donnent l'illusion du sur-mesure, mais un bon défaut commun calibré sur l'échelle de notation fait aussi bien.",
+  "sources": [
+    {
+      "name": "Burnat, F. A. D. (2026, December 1). Does eliciting preferences personalize? Stated vs. revealed LLM attribute priorities in human-LLM interaction (arXiv:2612.01609; accepted at ACM IUI '27). arXiv.",
+      "type": "Prépublication évaluée par des pairs",
+      "url": "https://arxiv.org/abs/2612.01609"
+    },
+    {
+      "name": "Kirk, H. R., Whitefield, A., Röttger, P., Bean, A., Margatina, K., Ciro, J., Mosquera, R., Bartolo, M., Williams, A., He, H., Vidgen, B., & Hale, S. A. (2024). The PRISM Alignment Dataset: What participatory, representative and individualised human feedback reveals about the subjective and multicultural alignment of large language models (arXiv:2404.16019). arXiv.",
+      "type": "Jeu de données",
+      "url": "https://arxiv.org/abs/2404.16019"
+    }
+  ],
+  "initialComments": []
+}

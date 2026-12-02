@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-130",
+  "translationKey": "burnat-2026-stated-vs-revealed-llm-preference-elicitation",
+  "lang": "pt",
+  "slug": "seletores-preferencia-ia-nao-personalizam-melhor-que-padrao",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "acm iui '27 (8.011 chats): seletores de preferência de ia não vencem o padrão",
+  "title": "Estudo da ACM IUI '27 em 8.011 Chats: Seletores de Preferência em IA Têm Ganho Zero Sobre o Padrão Único",
+  "subtitle": "Publicado em 1º de dezembro de 2026, estudo com 1.500 usuários mostra baixa relação entre pesquisas e notas reais (0,22), perdendo para uma configuração padrão comum.",
+  "sourcePlatforms": [
+    "ACM IUI '27",
+    "arXiv cs.HC",
+    "PRISM Alignment"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Pesquisa da ACM IUI '27 audita painéis de preferência em 8.011 chats reais com LLMs",
+      "detail": "Divulgada em 1º de dezembro de 2026, avalia em 1.330 pessoas se perguntas iniciais preveem melhor que um ajuste único."
+    },
+    "commoditized": {
+      "headline": "Criar telas iniciais com controles de criatividade ou rigor achando que personalizam",
+      "detail": "As prioridades declaradas deram ganho preditivo zero (delta rho -0,0028) sobre uma ordem aprendida com outros usuários."
+    },
+    "newValue": {
+      "headline": "Validar um bom padrão, calibrar a escala de notas e expor contradições",
+      "detail": "Calibrar quão generoso cada usuário é nas notas reduz o erro em 0,765 ponto numa escala de 100, enquanto pesos por atributo falham."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um estudo aceito na [ACM IUI '27](https://arxiv.org/abs/2612.01609) e publicado em 1º de dezembro de 2026 analisou 1.500 participantes de 75 países no conjunto [PRISM Alignment](https://arxiv.org/abs/2404.16019) em 8.011 conversas reais com 21 modelos.",
+      "Ao comparar [prioridades declaradas e reveladas](https://arxiv.org/html/2612.01609v1) (o que o usuário marca na pesquisa contra o que premia nas conversas), a correlação média foi de apenas 0,22, e segurança caiu mais, da posição 3,4 para 4,0.",
+      "Uma ordem comum única previu avaliações com correlação de 0,52 contra 0,20 da própria pesquisa, e somar as respostas do formulário gerou ganho zero (-0,0028)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Equipes de produto costumam colocar questionários de boas-vindas perguntando se o usuário prioriza precisão, segurança, criatividade ou utilidade. Com 8.011 conversas reais de 1.500 pessoas do conjunto [PRISM Alignment](https://arxiv.org/abs/2404.16019), o pesquisador Florian Burnat testou se essas respostas realmente personalizam.",
+      "Não personalizam. Entre 1.330 participantes, as [prioridades declaradas e reveladas](https://arxiv.org/abs/2612.01609) tiveram correlação média de só 0,22, e 30% mostraram correlação negativa. Nas pesquisas, utilidade (2,8) e precisão (2,8) empatavam no topo, mas nas notas reais a utilidade disparou (1,7) enquanto segurança caiu de 3,4 para 4,0.",
+      "Uma única ordem aprendida com outros usuários previu novas notas com 0,52 contra 0,20 do questionário próprio. Somar os pesos declarados mudou a precisão em -0,0028, e dados demográficos não ajudaram. Já a simples [calibração da generosidade de nota](https://arxiv.org/html/2612.01609v1) (saber se alguém dá notas altas ou baixas no geral) reduziu o erro de 13,798 para 13,033 pontos.",
+      "Para designers de interfaces de IA, seletores de preferência ainda fazem sentido como travas explícitas que o usuário quer impor, como um limite mínimo de segurança. Porém, alimentar modelos de ranqueamento com esses controles cria ilusão de ajuste sem melhorar o resultado."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Neste Sprint",
+        "title": "Testar painéis iniciais contra um padrão único forte",
+        "detail": "Verifique em teste A/B se os controles de estilo no onboarding realmente elevam a satisfação acima de um bom ajuste padrão."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Calibrar a linha de base das notas antes de pesar atributos",
+        "detail": "Normalize primeiro se cada pessoa avalia de forma rigorosa ou generosa em vez de ajustar pesos frágeis após poucos chats."
+      },
+      {
+        "timeframe": "Próxima Versão",
+        "title": "Mostrar conflitos entre escolha declarada e prática",
+        "detail": "Quando alguém marca rigor máximo mas premia respostas diretas, peça confirmação em vez de ignorar o ajuste em silêncio."
+      }
+    ],
+    "watchOut": "O PRISM traz mediana de seis conversas por pessoa, então pesos individuais sutis podem surgir após centenas de sessões, e notas em escala diferem de escolhas diretas."
+  },
+  "mentalModel": "Controles de preferência passam sensação de sob medida, mas um padrão forte com calibração de nota supera pesquisas iniciais.",
+  "sources": [
+    {
+      "name": "Burnat, F. A. D. (2026, December 1). Does eliciting preferences personalize? Stated vs. revealed LLM attribute priorities in human-LLM interaction (arXiv:2612.01609; accepted at ACM IUI '27). arXiv.",
+      "type": "Pré-publicação revisada por pares",
+      "url": "https://arxiv.org/abs/2612.01609"
+    },
+    {
+      "name": "Kirk, H. R., Whitefield, A., Röttger, P., Bean, A., Margatina, K., Ciro, J., Mosquera, R., Bartolo, M., Williams, A., He, H., Vidgen, B., & Hale, S. A. (2024). The PRISM Alignment Dataset: What participatory, representative and individualised human feedback reveals about the subjective and multicultural alignment of large language models (arXiv:2404.16019). arXiv.",
+      "type": "Conjunto de dados",
+      "url": "https://arxiv.org/abs/2404.16019"
+    }
+  ],
+  "initialComments": []
+}
