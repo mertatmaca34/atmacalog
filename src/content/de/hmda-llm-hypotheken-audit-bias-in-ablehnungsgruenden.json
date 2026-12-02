@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-171",
+  "translationKey": "agarwal-2026-hmda-llm-mortgage-denial-reasons",
+  "lang": "de",
+  "slug": "hmda-llm-hypotheken-audit-bias-in-ablehnungsgruenden",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-11-26",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "hmda llm hypotheken-audit: bias steckt in ablehnungsgruenden",
+  "title": "Hypotheken-KI-Audit über 8.373 Paare: Gleiche Zusageraten verdecken Verzerrung in Ablehnungsgründen",
+  "subtitle": "Forscher der University of Washington prüften 4 LLMs in 267.936 Läufen. Anti-Bias-Prompts scheiterten und trieben vage 'Sonstige'-Ablehnungen nach oben.",
+  "sourcePlatforms": [
+    "arXiv (2611.35677)",
+    "CFPB HMDA",
+    "CFPB Regulation B"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Kontrafaktisches Audit von 8.373 HMDA-Paaren über vier offene LLMs",
+      "detail": "Der bloße Tausch der Zensusbezirks-Demografie erzeugte bis zu 20,6 Prozentpunkte Ablehnungslücke und verzerrte Begründungen."
+    },
+    "commoditized": {
+      "headline": "Reine Genehmigungsquoten-Checks kombiniert mit Anti-Bias-Prompts",
+      "detail": "Quoten allein übersehen ungleiche Ablehnungsgründe, und Fairness-Prompts verschoben Begründungen in unanfechtbare 'Sonstige'-Codes."
+    },
+    "newValue": {
+      "headline": "Kontrafaktische Prüfung von Ablehnungscodes und deterministische Regeln",
+      "detail": "Rechts- und ML-Teams müssen vor dem Einsatz neben Entscheidungsraten auch die Verteilung der Begründungscodes auditieren."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ein [Fairness-Audit der University of Washington](https://arxiv.org/abs/2611.35677) testete vier offene LLMs an 8.373 gepaarten [HMDA-Hypothekenakten](https://www.consumerfinance.gov/data-research/hmda/) (gesetzliche US-Kreditdaten) mit vertauschtem Wohnviertel.",
+      "Drei Modelle lehnten identische Finanzprofile in mehrheitlich von Minderheiten bewohnten Bezirken bis zu 20,6 Prozentpunkte häufiger ab, während Mistral-7B gleiche Quoten hielt, aber dort mehr Ablehnungsgründe anhäufte.",
+      "Anti-Bias-Prompts vergrößerten teils die Lücken und trieben vage 'Sonstige'-Begründungen hoch, was Haftungsrisiken unter [Regulation B](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/) auslöst."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Viele Compliance-Teams verlassen sich darauf, Ethnie aus Kreditprompts zu streichen und eine Fairness-Anweisung voranzustellen. Ein [neues kontrafaktisches Audit](https://arxiv.org/abs/2611.35677) auf Basis von 8.373 realen [HMDA-Ablehnungen](https://www.consumerfinance.gov/data-research/hmda/) (öffentliche US-Hypothekenmeldungen) in fünf Bundesstaaten zeigt, wie leicht Wohngegend-Proxies beide Schutzmaßnahmen umgehen.",
+      "Über 267.936 Bewertungen mit vier 7B- bis 8B-Modellen lehnten drei LLMs finanziell identische Anträge aus Minderheiten-Zensusbezirken deutlich öfter ab, bis zu 20,6 Prozentpunkte bei hispanischen Bezirken in New York unter Llama-3.1-8B (54,7% gegen 34,0%). Mistral-7B zeigte fast keinen Quotenunterschied, vergab aber mehr Ablehnungscodes (3,47 statt 2,56), und Llama-Open-Finance-8B nannte häufiger Kredithistorie als Grund (52,6% gegen 45,9% in Georgia), obwohl der Prompt gar keine Kreditdaten enthielt.",
+      "Prompt-Tricks verschlechterten die Prüfbarkeit. Die Vorgabe, fair zu urteilen oder Demografie zu ignorieren, vergrößerte den Ablehnungsabstand bei Llama-3.1-8B und Qwen2.5-7B und verschob alle vier Modelle in Richtung Code 9 ('Sonstige'), der von 20 auf 35 signifikante Lücken unter sanften Anti-Bias-Prompts sprang.",
+      "Das kollidiert direkt mit [Regulation B (§ 1002.9)](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/), die konkrete Hauptgründe für jede Kreditablehnung verlangt. Kreditrechtler und ML-Teams müssen daher paarweise Code-Audits einführen, da Modelle bei gleicher Zusagerate einer Gruppe unkonkrete und schwer anfechtbare Ablehnungen liefern können."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "14 Tage",
+        "title": "Ablehnungscodes mit kontrafaktischen Paaren prüfen",
+        "detail": "Identische Profile nur mit wechselnder Postleitzahl oder Zensusbezirk testen und Abweichungen bei Code 9 ('Sonstige') messen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Standort-Proxies vor LLM-Prompts herausfiltern",
+        "detail": "Rohe Gebietsmerkmale und ungeprüfte Freitextfelder aus Prompts entfernen, die Kreditentscheidungen oder Bescheide steuern."
+      },
+      {
+        "timeframe": "60 Tage",
+        "title": "Prompt-Fairness durch regelbasierte Code-Zuordnung ersetzen",
+        "detail": "Ablehnungsgründe strikt an verifizierte numerische Prüfregeln koppeln statt an frei generierte Modelltexte."
+      }
+    ],
+    "watchOut": "Gleiche Zusageraten und Anti-Bias-Prompts können einen Anstieg vager 'Sonstige'-Ablehnungen verdecken und gegen Regulation B verstoßen."
+  },
+  "mentalModel": "Fairness-Audits im Kreditwesen müssen die Ablehnungsgründe prüfen, denn dort versteckt sich oft der Bias.",
+  "sources": [
+    {
+      "name": "Agarwal, N., Wilson, K., Prabakar, S., Balderas, S., & Cheng, C. C. (2026, November 26). Hidden in the reasons: A fairness audit of LLM mortgage underwriting with real HMDA applications. arXiv.",
+      "type": "Empirisches Audit",
+      "url": "https://arxiv.org/abs/2611.35677"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026). 12 CFR Part 1002 (Regulation B), § 1002.9 Notifications.",
+      "type": "US-Bundesverordnung",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026, October 16). Home Mortgage Disclosure Act (HMDA) data.",
+      "type": "Behördendatensatz",
+      "url": "https://www.consumerfinance.gov/data-research/hmda/"
+    }
+  ],
+  "initialComments": []
+}

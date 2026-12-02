@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-171",
+  "translationKey": "agarwal-2026-hmda-llm-mortgage-denial-reasons",
+  "lang": "fr",
+  "slug": "audit-hmda-llm-prets-immobiliers-biais-dans-les-motifs-de-refus",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-11-26",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "audit hmda llm crédit: biais caché dans les motifs de refus",
+  "title": "Audit IA hypothécaire sur 8 373 paires : l'égalité des taux d'octroi masque des biais dans les motifs",
+  "subtitle": "Une étude de l'Université de Washington a testé 4 LLM sur 267 936 dossiers. Les prompts anti-biais ont échoué et multiplié les refus flous sous 'Autre'.",
+  "sourcePlatforms": [
+    "arXiv (2611.35677)",
+    "CFPB HMDA",
+    "CFPB Regulation B"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Audit contrefactuel de 8 373 paires HMDA sur quatre LLM ouverts",
+      "detail": "Changer uniquement la démographie du quartier a créé jusqu'à 20,6 points d'écart de refus et faussé les codes de motivation."
+    },
+    "commoditized": {
+      "headline": "Contrôles limités au taux d'approbation et prompts anti-biais",
+      "detail": "Regarder le seul taux d'accord ignore la charge des motifs, et les prompts d'équité ont poussé les modèles vers des refus 'Autre' incontestables."
+    },
+    "newValue": {
+      "headline": "Audits par paires sur les motifs et garde-fous déterministes",
+      "detail": "Juristes et ingénieurs doivent tester la distribution des motifs de refus au même titre que le taux d'acceptation avant mise en production."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [audit de l'Université de Washington](https://arxiv.org/abs/2611.35677) a testé quatre LLM ouverts sur 8 373 paires de dossiers [HMDA](https://www.consumerfinance.gov/data-research/hmda/) (données fédérales de prêts immobiliers) en ne changeant que la démographie du secteur.",
+      "Trois modèles ont refusé des profils financiers identiques situés en zones majoritairement minoritaires jusqu'à 20,6 points plus souvent, tandis que Mistral-7B affichait des taux égaux tout en accumulant plus de motifs de refus.",
+      "Les consignes anti-biais ont parfois creusé l'écart et gonflé le motif flou 'Autre' sur tous les modèles, créant un risque juridique sous la [Réglementation B](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Beaucoup d'équipes de conformité pensent qu'omettre l'origine du demandeur et ajouter une consigne d'équité suffit à sécuriser un modèle de crédit. Un [nouvel audit contrefactuel](https://arxiv.org/abs/2611.35677) mené sur 8 373 refus réels [HMDA](https://www.consumerfinance.gov/data-research/hmda/) (déclarations publiques de prêts américains) dans cinq États montre comment les variables géographiques contournent ces deux filtres.",
+      "Sur 267 936 évaluations de quatre modèles de 7B à 8B paramètres, trois modèles ont rejeté des dossiers financièrement identiques bien plus souvent dans les secteurs majoritairement minoritaires, atteignant 20,6 points d'écart pour les secteurs hispaniques à New York avec Llama-3.1-8B (54,7% contre 34,0%). Mistral-7B a maintenu des taux proches mais attribué davantage de codes de refus (3,47 contre 2,56), et Llama-Open-Finance-8B a invoqué l'historique de crédit (52,6% contre 45,9% en Géorgie) alors que le prompt ne contenait aucune donnée de crédit.",
+      "Les corrections par prompt ont aggravé l'opacité. Demander d'ignorer le quartier ou d'agir en contrôleur équitable a élargi l'écart sur Llama-3.1-8B et Qwen2.5-7B, tout en poussant les quatre modèles vers le code 9 ('Autre'), passé de 20 disparités significatives à 35 sous consigne anti-biais souple.",
+      "Cette dérive heurte la [Réglementation B (§ 1002.9)](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/), qui impose des motifs principaux précis lors de tout refus de crédit. Juristes et équipes ML doivent auditer les motifs générés autant que les décisions finales, car un modèle peut afficher des taux équilibrés tout en délivrant des refus vagues et difficiles à contester."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "14 Jours",
+        "title": "Auditer les codes de refus sur paires contrefactuelles",
+        "detail": "Tester des dossiers identiques en ne variant que le code postal ou secteur de recensement, en surveillant le code 9 ('Autre')."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Filtrer les proxys géographiques avant le prompt LLM",
+        "detail": "Bloquer les identifiants de quartier et champs narratifs non vérifiés dans les prompts liés à l'octroi ou aux avis de refus."
+      },
+      {
+        "timeframe": "60 Jours",
+        "title": "Remplacer les prompts d'équité par un mappage déterministe",
+        "detail": "Rattacher strictement les motifs de refus à des règles chiffrées vérifiées plutôt qu'aux explications libres du modèle."
+      }
+    ],
+    "watchOut": "La parité des taux d'octroi et les prompts anti-biais peuvent masquer une hausse des refus vagues sous 'Autre', exposant le prêteur sous la Réglementation B."
+  },
+  "mentalModel": "Un audit de crédit équitable doit vérifier pourquoi un prêt est refusé, car le biais se cache dans les motifs.",
+  "sources": [
+    {
+      "name": "Agarwal, N., Wilson, K., Prabakar, S., Balderas, S., & Cheng, C. C. (2026, November 26). Hidden in the reasons: A fairness audit of LLM mortgage underwriting with real HMDA applications. arXiv.",
+      "type": "Audit Empirique",
+      "url": "https://arxiv.org/abs/2611.35677"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026). 12 CFR Part 1002 (Regulation B), § 1002.9 Notifications.",
+      "type": "Réglementation Fédérale",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026, October 16). Home Mortgage Disclosure Act (HMDA) data.",
+      "type": "Base Officielle",
+      "url": "https://www.consumerfinance.gov/data-research/hmda/"
+    }
+  ],
+  "initialComments": []
+}

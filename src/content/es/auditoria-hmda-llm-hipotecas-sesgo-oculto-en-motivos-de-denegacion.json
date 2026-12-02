@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-171",
+  "translationKey": "agarwal-2026-hmda-llm-mortgage-denial-reasons",
+  "lang": "es",
+  "slug": "auditoria-hmda-llm-hipotecas-sesgo-oculto-en-motivos-de-denegacion",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-11-26",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "auditoria hmda en llm: sesgo oculto en motivos de rechazo",
+  "title": "Auditoría de IA hipotecaria en 8.373 pares: la paridad de aprobación oculta sesgos en los motivos de rechazo",
+  "subtitle": "Un estudio de la Universidad de Washington evaluó 4 LLM en 267.936 solicitudes reales. Las instrucciones anti-sesgo fallaron y elevaron los rechazos vagos bajo 'Otros'.",
+  "sourcePlatforms": [
+    "arXiv (2611.35677)",
+    "CFPB HMDA",
+    "CFPB Regulation B"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Auditoría contrafactual de 8.373 pares HMDA en cuatro LLM abiertos",
+      "detail": "Cambiar solo la demografía censal abrió brechas de hasta 20,6 puntos en rechazos, y hasta el modelo equilibrado sesgó las razones."
+    },
+    "commoditized": {
+      "headline": "Revisar solo tasas de aprobación junto a prompts anti-sesgo",
+      "detail": "Mirar la decisión final ignora motivos desiguales, y pedir equidad en el prompt disparó las denegaciones bajo la categoría vaga 'Otros'."
+    },
+    "newValue": {
+      "headline": "Auditorías contrafactuales de códigos de rechazo y reglas deterministas",
+      "detail": "Los equipos legales y técnicos deben auditar la distribución de motivos adversos junto a las tasas de aprobación antes de desplegar."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Una [auditoría de la Universidad de Washington](https://arxiv.org/abs/2611.35677) probó cuatro LLM en 8.373 pares de registros hipotecarios [HMDA](https://www.consumerfinance.gov/data-research/hmda/) (datos federales de préstamos) cambiando solo la demografía del distrito censal.",
+      "Tres modelos rechazaron perfiles financieros idénticos en zonas de mayoría minoritaria hasta 20,6 puntos porcentuales más, mientras Mistral-7B igualó la tasa de aprobación pero acumuló más motivos de rechazo sobre esas solicitudes.",
+      "Los prompts anti-sesgo ampliaron brechas en algunos casos y multiplicaron el código vago 'Otros', elevando el riesgo legal bajo las reglas de notificación de la [Regulación B](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchos equipos de cumplimiento bancario creen que omitir la raza en el prompt y añadir una instrucción de imparcialidad protege al modelo hipotecario. Una [nueva auditoría contrafactual](https://arxiv.org/abs/2611.35677) sobre 8.373 rechazos reales de [HMDA](https://www.consumerfinance.gov/data-research/hmda/) (base pública federal de hipotecas en EE. UU.) demuestra cómo las variables geográficas burlan ambas barreras.",
+      "En 267.936 evaluaciones con cuatro modelos de 7B a 8B parámetros, tres negaron crédito con mucha mayor frecuencia a perfiles idénticos ubicados en distritos censales de mayoría minoritaria. Con Llama-3.1-8B la brecha llegó a 20,6 puntos en distritos hispanos de Nueva York (54,7% frente a 34,0%). Mistral-7B apenas mostró diferencia en la tasa de rechazo, pero asignó más códigos adversos a esas solicitudes (3,47 frente a 2,56), y Llama-Open-Finance-8B atribuyó problemas de historial crediticio (52,6% frente a 45,9% en Georgia) pese a que el prompt incluía cero datos de crédito.",
+      "Pedir equidad en el prompt empeoró la auditabilidad. Enmarcar al modelo como examinador o prohibir sesgos amplió la brecha de rechazo en Llama-3.1-8B y Qwen2.5-7B, y empujó a los cuatro modelos hacia el código 9 ('Otros'), que saltó de 20 disparidades significativas a 35 bajo prompts suaves.",
+      "Ese giro choca de lleno con la [Regulación B (§ 1002.9)](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/), la norma que exige motivos concretos y verificables ante cualquier denegación. Abogados de crédito justo e ingenieros de ML deben auditar las razones generadas caso por caso, porque un modelo puede aprobar en igual proporción mientras entrega rechazos imprecisos y difíciles de impugnar."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "14 Días",
+        "title": "Auditar códigos de rechazo con pares contrafactuales",
+        "detail": "Ejecutar pruebas idénticas variando solo el código postal o distrito censal para detectar sesgos en códigos específicos y en 'Otros'."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Retirar proxis geográficos antes del análisis del LLM",
+        "detail": "Excluir identificadores censales y campos narrativos no verificados de los prompts que asisten decisiones o redactan cartas adversas."
+      },
+      {
+        "timeframe": "60 Días",
+        "title": "Sustituir prompts anti-sesgo por mapeo determinista",
+        "detail": "Vincular los motivos de denegación exclusivamente a reglas numéricas auditadas y nunca a justificaciones libres del modelo."
+      }
+    ],
+    "watchOut": "La paridad en la tasa de aprobación y los prompts anti-sesgo pueden ocultar un repunte de rechazos vagos bajo 'Otros' que vulneran la Regulación B."
+  },
+  "mentalModel": "Las auditorías de crédito justo deben revisar por qué se rechaza un préstamo, porque el sesgo se esconde en los motivos.",
+  "sources": [
+    {
+      "name": "Agarwal, N., Wilson, K., Prabakar, S., Balderas, S., & Cheng, C. C. (2026, November 26). Hidden in the reasons: A fairness audit of LLM mortgage underwriting with real HMDA applications. arXiv.",
+      "type": "Auditoría Empírica",
+      "url": "https://arxiv.org/abs/2611.35677"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026). 12 CFR Part 1002 (Regulation B), § 1002.9 Notifications.",
+      "type": "Regulación Federal",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026, October 16). Home Mortgage Disclosure Act (HMDA) data.",
+      "type": "Conjunto de Datos Oficial",
+      "url": "https://www.consumerfinance.gov/data-research/hmda/"
+    }
+  ],
+  "initialComments": []
+}

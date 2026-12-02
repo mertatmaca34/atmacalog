@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-171",
+  "translationKey": "agarwal-2026-hmda-llm-mortgage-denial-reasons",
+  "lang": "pt",
+  "slug": "auditoria-hmda-llm-hipotecas-vies-oculto-nos-motivos-de-recusa",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-11-26",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "auditoria hmda em llm: vies oculto nos motivos de recusa",
+  "title": "Auditoria de IA hipotecária em 8.373 pares: paridade na aprovação oculta viés nos motivos de recusa",
+  "subtitle": "Pesquisa da Universidade de Washington testou 4 LLMs em 267.936 avaliações. Prompts antiviés falharam e empurraram modelos para recusas vagas em 'Outros'.",
+  "sourcePlatforms": [
+    "arXiv (2611.35677)",
+    "CFPB HMDA",
+    "CFPB Regulation B"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Auditoria contrafactual de 8.373 pares HMDA em quatro LLMs abertos",
+      "detail": "Trocar apenas a demografia do setor censitário abriu até 20,6 pontos de diferença na recusa e distorceu os códigos de justificativa."
+    },
+    "commoditized": {
+      "headline": "Checagens apenas de taxa de aprovação com prompts antiviés",
+      "detail": "Olhar só a decisão final ignora motivos desiguais, e pedir imparcialidade no prompt elevou recusas vagas sob 'Outros'."
+    },
+    "newValue": {
+      "headline": "Auditorias pareadas de códigos de recusa e regras determinísticas",
+      "detail": "Equipes jurídicas e de ML precisam testar a distribuição dos motivos adversos junto às taxas de aprovação antes de liberar modelos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Uma [auditoria da Universidade de Washington](https://arxiv.org/abs/2611.35677) testou quatro LLMs em 8.373 pares de registros hipotecários [HMDA](https://www.consumerfinance.gov/data-research/hmda/) (dados federais de crédito imobiliário) mudando apenas a demografia do bairro.",
+      "Três modelos negaram perfis financeiros idênticos em áreas de maioria minoritária até 20,6 pontos percentuais a mais, enquanto o Mistral-7B manteve taxas iguais mas acumulou mais códigos de recusa nessas propostas.",
+      "Instruções antiviés ampliaram lacunas em alguns casos e elevaram o código vago 'Outros' em todos os modelos, gerando risco sob a [Regulação B](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muitas equipes de compliance acreditam que omitir a raça no prompt e incluir um aviso de imparcialidade mantém o modelo de crédito seguro. Uma [nova auditoria contrafactual](https://arxiv.org/abs/2611.35677) sobre 8.373 recusas reais do [HMDA](https://www.consumerfinance.gov/data-research/hmda/) (base pública federal de hipotecas dos EUA) em cinco estados mostra como proxies de vizinhança burlam ambas as travas.",
+      "Em 267.936 avaliações de quatro modelos de 7B a 8B parâmetros, três negaram crédito muito mais vezes a perfis idênticos em setores censitários de maioria minoritária, chegando a 20,6 pontos de diferença em áreas hispânicas de Nova York no Llama-3.1-8B (54,7% contra 34,0%). Já o Mistral-7B teve taxas quase iguais, mas atribuiu mais motivos de recusa (3,47 contra 2,56), e o Llama-Open-Finance-8B citou histórico de crédito (52,6% contra 45,9% na Geórgia) mesmo sem nenhum dado de crédito no prompt.",
+      "Ajustes por prompt pioraram a auditabilidade. Instruir os modelos a ignorar demografia ou agir como auditores ampliou a lacuna de recusa no Llama-3.1-8B e no Qwen2.5-7B, além de empurrar os quatro modelos para o código 9 ('Outros'), saltando de 20 para 35 disparidades significativas sob prompts antiviés leves.",
+      "Essa mudança esbarra diretamente na [Regulação B (§ 1002.9)](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/), que exige razões principais específicas em toda negativa de crédito. Advogados de crédito justo e engenheiros de ML precisam auditar os códigos de recusa junto às taxas de aprovação, pois um modelo pode parecer neutro na decisão e ainda impor justificativas vagas e difíceis de contestar."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "14 Dias",
+        "title": "Auditar códigos de recusa com pares contrafactuais",
+        "detail": "Rodar propostas idênticas variando só o CEP ou setor censitário e comparar a frequência dos códigos HMDA, sobretudo o código 9 ('Outros')."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Remover proxies geográficos antes do prompt do LLM",
+        "detail": "Bloquear identificadores de vizinhança e campos narrativos não verificados nos prompts que apoiam análises ou notificações adversas."
+      },
+      {
+        "timeframe": "60 Dias",
+        "title": "Trocar prompts antiviés por mapeamento determinístico",
+        "detail": "Vincular os motivos de recusa estritamente a regras numéricas auditadas, em vez de justificativas livres geradas pelo modelo."
+      }
+    ],
+    "watchOut": "Paridade na taxa de aprovação e prompts antiviés podem esconder um salto nas recusas vagas em 'Outros', expondo o credor sob a Regulação B."
+  },
+  "mentalModel": "Auditorias de crédito justo precisam checar por que o empréstimo foi negado, pois o viés se esconde nos motivos.",
+  "sources": [
+    {
+      "name": "Agarwal, N., Wilson, K., Prabakar, S., Balderas, S., & Cheng, C. C. (2026, November 26). Hidden in the reasons: A fairness audit of LLM mortgage underwriting with real HMDA applications. arXiv.",
+      "type": "Auditoria Empírica",
+      "url": "https://arxiv.org/abs/2611.35677"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026). 12 CFR Part 1002 (Regulation B), § 1002.9 Notifications.",
+      "type": "Regulação Federal",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026, October 16). Home Mortgage Disclosure Act (HMDA) data.",
+      "type": "Base Oficial",
+      "url": "https://www.consumerfinance.gov/data-research/hmda/"
+    }
+  ],
+  "initialComments": []
+}

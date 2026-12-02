@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-171",
+  "translationKey": "agarwal-2026-hmda-llm-mortgage-denial-reasons",
+  "lang": "en",
+  "slug": "hmda-llm-mortgage-audit-bias-hidden-in-denial-reasons",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-11-26",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "hmda llm mortgage audit: bias hides in denial reasons",
+  "title": "Mortgage AI Audit Across 8,373 Pairs: Approval Parity Hides Bias Inside Denial Reason Codes",
+  "subtitle": "University of Washington researchers tested 4 LLMs on 267,936 mortgage evaluations. Anti-bias prompts failed to fix disparities and pushed models toward vague 'Other' denials.",
+  "sourcePlatforms": [
+    "arXiv (2611.35677)",
+    "CFPB HMDA",
+    "CFPB Regulation B"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Counterfactual audit of 8,373 HMDA pairs across four open-weight LLMs",
+      "detail": "Swapping only census-tract demographics caused up to a 20.6-point denial gap, while even rate-balanced models skewed adverse-action reasons."
+    },
+    "commoditized": {
+      "headline": "Approve-versus-deny parity checks paired with anti-bias system prompts",
+      "detail": "Checking approval rates alone misses skewed denial codes, and anti-bias prompts pushed models toward uncontestable 'Other' reasons."
+    },
+    "newValue": {
+      "headline": "Reason-code counterfactual audits and structured underwriting guardrails",
+      "detail": "Legal and engineering teams now have to test adverse-action reason distributions alongside approval rates before signing off on lending LLMs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A [University of Washington fairness audit](https://arxiv.org/abs/2611.35677) tested four open-weight LLMs across 8,373 paired [HMDA](https://www.consumerfinance.gov/data-research/hmda/) mortgage records (federal loan-level disclosures) where only neighborhood demographics changed.",
+      "Three models denied identical financial profiles in majority-minority tracts far more often, up to 20.6 percentage points higher, while Mistral-7B matched approval rates yet piled extra denial reasons onto minority-tract files.",
+      "Anti-bias prompts sometimes widened gaps and drove up vague 'Other' denial codes across all models, creating legal exposure under [Regulation B](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/) adverse-action rules."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Many lending compliance teams assume that dropping race from a prompt and adding an anti-bias instruction keeps an underwriting model clean. A [new counterfactual audit](https://arxiv.org/abs/2611.35677) built on 8,373 real [HMDA](https://www.consumerfinance.gov/data-research/hmda/) mortgage denials (public federal loan filings) across five U.S. states shows how easily neighborhood proxies defeat both fixes.",
+      "Across 267,936 evaluations of four 7B to 8B models, three models denied financially identical applicants in majority-minority census tracts at sharply higher rates, peaking at a 20.6 percentage-point gap for Hispanic tracts in New York on Llama-3.1-8B (54.7% versus 34.0%). Even more striking, Mistral-7B showed almost no approval-rate gap yet assigned minority-tract applicants more denial codes (3.47 versus 2.56 in New York Hispanic tracts), and Llama-Open-Finance-8B invented credit-history denials (52.6% versus 45.9% in Georgia Black tracts) when prompts contained zero credit data.",
+      "Standard prompt fixes made auditability worse. Telling models to ignore demographics or act as fair-lending examiners widened denial gaps on Llama-3.1-8B and Qwen2.5-7B, while shifting all four models toward Code 9 ('Other') denials, rising from 20 significant state-group gaps at baseline to 35 under soft anti-bias prompts.",
+      "That shift hits directly under [Regulation B (§ 1002.9)](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/), the federal rule requiring specific principal reasons for any credit denial. Fair-lending lawyers and ML teams now need paired reason-code audits in pre-deployment testing, because a model can pass an approval-rate check while handing one neighborhood vague, harder-to-appeal denials."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "14 Days",
+        "title": "Audit adverse-action reason codes with counterfactual pairs",
+        "detail": "Run matched-pair tests that vary only ZIP code or census tract and compare specific HMDA denial code frequencies, especially Code 9 ('Other')."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Strip neighborhood proxies before LLM text enters underwriting",
+        "detail": "Block raw geographic identifiers and unverified narrative fields from prompts driving credit decisions or adverse-action drafting."
+      },
+      {
+        "timeframe": "60 Days",
+        "title": "Replace prompt-only fairness fixes with deterministic mapping",
+        "detail": "Tie adverse-action reasons strictly to verified numerical underwriting rules rather than free-form LLM rationales."
+      }
+    ],
+    "watchOut": "Approval-rate parity and anti-bias system prompts can mask a surge in vague 'Other' denials that leave lenders exposed under Regulation B."
+  },
+  "mentalModel": "Fair-lending audits must check why a loan was denied, because bias can hide inside the reason codes.",
+  "sources": [
+    {
+      "name": "Agarwal, N., Wilson, K., Prabakar, S., Balderas, S., & Cheng, C. C. (2026, November 26). Hidden in the reasons: A fairness audit of LLM mortgage underwriting with real HMDA applications. arXiv.",
+      "type": "Empirical Fairness Audit",
+      "url": "https://arxiv.org/abs/2611.35677"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026). 12 CFR Part 1002 (Regulation B), § 1002.9 Notifications.",
+      "type": "Federal Regulation",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/"
+    },
+    {
+      "name": "Consumer Financial Protection Bureau. (2026, October 16). Home Mortgage Disclosure Act (HMDA) data.",
+      "type": "Institutional Dataset",
+      "url": "https://www.consumerfinance.gov/data-research/hmda/"
+    }
+  ],
+  "initialComments": []
+}
