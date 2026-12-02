@@ -1,0 +1,92 @@
+{
+  "id": "SIG-2026-087",
+  "translationKey": "openai-cisco-shirudo-ebpf-live-patching",
+  "lang": "pt",
+  "slug": "openai-cisco-shirudo-correcoes-ebpf-em-producao",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "openai e cisco abrem shirudo para proteger linux sem reiniciar",
+  "title": "OpenAI e Cisco lançam Shirudo em código aberto para blindar sistemas Linux sem reiniciar",
+  "subtitle": "Equipes já podem aplicar microcorreções eBPF assinadas em processos ativos de kernel e Java enquanto testam o patch definitivo.",
+  "sourcePlatforms": [
+    "OpenAI",
+    "Cisco",
+    "GitHub",
+    "Shirudo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI e Cisco publicam Shirudo sob licença BSD-2-Clause",
+      "detail": "Em teste controlado, um escudo eBPF gerado pelo Codex barrou um ataque Java4Shell no Elasticsearch ativo sem reinicialização."
+    },
+    "commoditized": {
+      "headline": "Bloqueios amplos de syscalls ou espera arriscada por patches",
+      "detail": "Aguardar dias por atualizações completas deixa sistemas expostos, e bloquear chamadas inteiras derruba usuários legítimos."
+    },
+    "newValue": {
+      "headline": "Microcorreções assinadas com prova de hardware via TPM",
+      "detail": "Engenheiros testam escudos em modo passivo sobre tráfego real, assinam o pacote e validam o estado pelo TPM."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenAI e Cisco lançaram o [Shirudo](https://openai.com/index/introducing-shirudo), uma plataforma aberta em Linux que usa eBPF (programas verificados no kernel) para barrar exploits sem reiniciar.",
+      "Operadores aplicam microcorreções assinadas chamadas [upatches](https://github.com/shirudo-dev/shirudo) em processos ativos; um escudo do Codex bloqueou Java4Shell no Elasticsearch em execução.",
+      "Cada proteção ativa fica registrada em um chip [TPM 2.0](https://shirudo.dev/), gerando evidência auditável fora da máquina."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quando surge uma falha crítica, equipes de infraestrutura costumam ficar entre esperar dias pela validação de um patch completo ou bloquear uma operação do Linux e derrubar tráfego legítimo. Em 23 de novembro de 2026, OpenAI e Cisco abriram o código do [Shirudo](https://openai.com/index/introducing-shirudo) sob licença BSD-2-Clause para cobrir essa janela.",
+      "Após a inicialização, o Shirudo restringe o carregamento de BPF a carregadores assinados e acopla microcorreções chamadas [upatches](https://github.com/shirudo-dev/shirudo) diretamente a serviços em execução. No teste com Java4Shell, o Codex gerou uma checagem de entrada no decodificador Base64 do Java dentro do Elasticsearch ativo e bloqueou o ataque sem reiniciar. Em [shirudo.dev](https://shirudo.dev/), outro upatch conteve um ataque simulado de PHP2Shell no Apache antes que gravasse arquivos ou abrisse conexões externas.",
+      "O fluxo operacional pesa tanto quanto a velocidade. As equipes simulam o escudo sobre tráfego real antes de aplicá-lo, baixam pacotes assinados de registros OCI e enviam métricas via OpenTelemetry. Cada carregamento ou remoção também atualiza um registrador do TPM para auditoria.",
+      "O projeto ainda está em pré-lançamento e exige kernels Linux com patches de carregador assinado além de TPM 2.0. Mesmo assim, unir mitigações criadas por agentes a assinatura criptográfica e verificação no kernel dá aos times de SRE uma resposta prática para falhas de dia zero."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Testar o guia rápido em VM local",
+        "detail": "Assine, carregue e verifique um upatch de exemplo usando o laboratório com TPM por software disponível no GitHub."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Mapear suporte a TPM 2.0 e kernel na frota",
+        "detail": "Verifique em quais servidores Linux x86-64 ou arm64 é viável habilitar TPM 2.0 e os patches necessários."
+      },
+      {
+        "timeframe": "Neste Trimestre",
+        "title": "Criar portões de revisão para escudos agênticos",
+        "detail": "Defina validação em modo observação e assinatura humana obrigatória antes de ativar qualquer upatch gerado por IA."
+      }
+    ],
+    "watchOut": "O Shirudo ainda é pré-lançamento e exige kernel Linux com suporte a carregador assinado e TPM 2.0, portanto distribuições padrão não o executam direto."
+  },
+  "mentalModel": "Microcorreções eBPF assinadas param exploits em produção sem reiniciar enquanto o patch definitivo passa pelos testes.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, November 23). OpenAI and Cisco introduce Shirudo. OpenAI.",
+      "type": "Comunicado Técnico Oficial",
+      "url": "https://openai.com/index/introducing-shirudo"
+    },
+    {
+      "name": "Authors of Shirudo. (2026). shirudo: eBPF-based security platform for Linux [Software]. GitHub.",
+      "type": "Repositório Open Source",
+      "url": "https://github.com/shirudo-dev/shirudo"
+    },
+    {
+      "name": "Authors of Shirudo. (2026). shirudo: Documentation and architecture overview. Shirudo.",
+      "type": "Documentação Técnica",
+      "url": "https://shirudo.dev/"
+    }
+  ],
+  "initialComments": []
+}

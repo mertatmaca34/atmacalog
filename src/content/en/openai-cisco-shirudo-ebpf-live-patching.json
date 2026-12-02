@@ -1,0 +1,92 @@
+{
+  "id": "SIG-2026-087",
+  "translationKey": "openai-cisco-shirudo-ebpf-live-patching",
+  "lang": "en",
+  "slug": "openai-cisco-shirudo-ebpf-live-patching",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "openai and cisco open-source shirudo for live linux shields",
+  "title": "OpenAI and Cisco Open-Source Shirudo to Patch Live Linux Systems Without Restarts",
+  "subtitle": "Teams can now ship cryptographically signed eBPF micropatches into running kernel and Java processes while permanent fixes go through testing.",
+  "sourcePlatforms": [
+    "OpenAI",
+    "Cisco",
+    "GitHub",
+    "Shirudo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI and Cisco open-sourced Shirudo under BSD-2-Clause",
+      "detail": "In a controlled test, a Codex-generated eBPF shield blocked a Java4Shell exploit inside live Elasticsearch without restarting."
+    },
+    "commoditized": {
+      "headline": "Coarse syscall blocks or forced downtime while patches bake",
+      "detail": "Waiting days for full OS rollouts leaves services exposed, while blunt syscall rules knock legitimate traffic offline."
+    },
+    "newValue": {
+      "headline": "Signed, TPM-attested micropatches validated on live workloads",
+      "detail": "Security engineers review agent-drafted shields in dry-run mode, sign them, and verify deployment state offline via TPM."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenAI and Cisco released [Shirudo](https://openai.com/index/introducing-shirudo), an open-source Linux security runtime using eBPF (small kernel-verified programs) to block exploits without restarts.",
+      "Operators deploy signed micropatches called [upatches](https://github.com/shirudo-dev/shirudo) into live kernel and userspace paths; a Codex shield stopped a Java4Shell attack on running Elasticsearch.",
+      "Every loaded protection is measured into a [TPM 2.0](https://shirudo.dev/) chip so teams get hardware-backed proof of which shields are active."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "When a critical vulnerability drops, infrastructure teams usually face two bad choices: wait days or weeks to test and roll out a full patch, or block a shared Linux operation and knock healthy traffic offline. On November 23, 2026, OpenAI and Cisco open-sourced [Shirudo](https://openai.com/index/introducing-shirudo) under a BSD-2-Clause license to bridge that gap.",
+      "Shirudo restricts userspace BPF loading after boot to signed loaders and lets operators attach small, targeted [upatches](https://github.com/shirudo-dev/shirudo) directly to running services. In a controlled test against Java4Shell, a Codex agent generated an eBPF input check inside Java's Base64 decoder on a live Elasticsearch process, blocking the exploit with zero restart. On [shirudo.dev](https://shirudo.dev/), a separate sandbox upatch stopped a simulated PHP2Shell exploit on Apache from writing files or opening outbound connections.",
+      "The operational design matters just as much as the speed. Teams can test a candidate shield against real workloads in dry-run mode before enforcing it, pull signed packages from OCI registries, and stream telemetry over OpenTelemetry. Every loaded or removed upatch also updates a Trusted Platform Module (TPM) register so auditors can verify host state offline.",
+      "Security and platform teams should note that Shirudo is still pre-release and requires a Linux kernel carrying its signed-loader patches alongside TPM 2.0 hardware. Even so, pairing AI-drafted mitigations with cryptographic signing and kernel verification gives SREs a concrete way to contain zero-days before permanent patches land."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Spin up the local Shirudo VM quickstart",
+        "detail": "Test signing, loading, and TPM-verifying a sample upatch using the software TPM lab in the GitHub repository."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Audit kernel and TPM 2.0 readiness on edge hosts",
+        "detail": "Inventory production Linux fleets on x86-64 or arm64 to see where TPM 2.0 and custom kernel patches are feasible."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Define dry-run approval gates for agentic mitigations",
+        "detail": "Establish human sign-off and traffic-replay checks before any AI-generated upatch moves from observation to enforcement."
+      }
+    ],
+    "watchOut": "Shirudo is pre-release and requires Linux kernels with its signed-loader ABI patches plus TPM 2.0, so standard distro hosts cannot run it in production yet."
+  },
+  "mentalModel": "Signed eBPF micropatches let teams stop live exploits without restarts while permanent software fixes finish testing.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, November 23). OpenAI and Cisco introduce Shirudo. OpenAI.",
+      "type": "Official Engineering Release",
+      "url": "https://openai.com/index/introducing-shirudo"
+    },
+    {
+      "name": "Authors of Shirudo. (2026). shirudo: eBPF-based security platform for Linux [Software]. GitHub.",
+      "type": "Open-Source Repository",
+      "url": "https://github.com/shirudo-dev/shirudo"
+    },
+    {
+      "name": "Authors of Shirudo. (2026). shirudo: Documentation and architecture overview. Shirudo.",
+      "type": "Technical Documentation",
+      "url": "https://shirudo.dev/"
+    }
+  ],
+  "initialComments": []
+}

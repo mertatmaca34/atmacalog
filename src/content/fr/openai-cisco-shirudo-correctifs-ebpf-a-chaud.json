@@ -1,0 +1,92 @@
+{
+  "id": "SIG-2026-087",
+  "translationKey": "openai-cisco-shirudo-ebpf-live-patching",
+  "lang": "fr",
+  "slug": "openai-cisco-shirudo-correctifs-ebpf-a-chaud",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "gundemTitle": "openai et cisco ouvrent shirudo pour patcher linux a chaud",
+  "title": "OpenAI et Cisco lancent Shirudo en open source pour bloquer les failles Linux sans redémarrer",
+  "subtitle": "Les équipes peuvent injecter des microcorrectifs eBPF signés dans des processus actifs pendant la validation des correctifs définitifs.",
+  "sourcePlatforms": [
+    "OpenAI",
+    "Cisco",
+    "GitHub",
+    "Shirudo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI et Cisco publient Shirudo sous licence BSD-2-Clause",
+      "detail": "Lors d'un test contrôlé, un bouclier eBPF généré par Codex a bloqué un exploit Java4Shell sur Elasticsearch actif sans redémarrage."
+    },
+    "commoditized": {
+      "headline": "Blocages brutaux d'appels système ou attentes risquées",
+      "detail": "Attendre des jours pour déployer un correctif expose les serveurs, tandis que couper un appel système bloque les utilisateurs légitimes."
+    },
+    "newValue": {
+      "headline": "Microcorrectifs signés et attestés par TPM sur charge réelle",
+      "detail": "Les ingénieurs testent les boucliers en mode observation, les signent et vérifient leur présence hors ligne via TPM."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenAI et Cisco ont publié [Shirudo](https://openai.com/index/introducing-shirudo), un moteur open source sous Linux utilisant eBPF (petits programmes vérifiés par le noyau) pour bloquer des failles sans redémarrer.",
+      "Les opérateurs déploient des microcorrectifs signés appelés [upatches](https://github.com/shirudo-dev/shirudo) sur le noyau ou l'espace utilisateur; un bouclier Codex a stoppé Java4Shell sur Elasticsearch en cours d'exécution.",
+      "Chaque protection chargée est mesurée dans une puce [TPM 2.0](https://shirudo.dev/), offrant une preuve matérielle de l'état de sécurité."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lorsqu'une faille critique éclate, les équipes d'infrastructure hésitent souvent entre attendre plusieurs jours pour tester un correctif complet ou bloquer une fonction Linux partagée au risque de couper le service. Le 23 novembre 2026, OpenAI et Cisco ont publié [Shirudo](https://openai.com/index/introducing-shirudo) sous licence BSD-2-Clause pour combler ce délai.",
+      "Après le démarrage, Shirudo restreint le chargement BPF aux chargeurs signés et attache des microcorrectifs appelés [upatches](https://github.com/shirudo-dev/shirudo) aux processus actifs. Contre Java4Shell, Codex a généré un contrôle d'entrée dans le décodeur Base64 de Java sur un serveur Elasticsearch en production simulée, stoppant l'attaque sans redémarrer. Sur [shirudo.dev](https://shirudo.dev/), un autre upatch a bloqué une attaque PHP2Shell sur Apache avant toute écriture de fichier ou connexion sortante.",
+      "Le flux opérationnel compte autant que la rapidité. Les équipes observent d'abord l'effet d'un bouclier sur le trafic réel avant de l'activer, récupèrent les paquets signés depuis des registres OCI et exportent la télémétrie via OpenTelemetry. Chaque ajout ou retrait met aussi à jour un registre TPM pour les audits hors ligne.",
+      "Shirudo reste toutefois en préversion et exige un noyau Linux doté de ses correctifs de chargement signé ainsi qu'une puce TPM 2.0. Malgré ce prérequis, associer des protections rédigées par agents à une signature cryptographique donne aux équipes SRE une réponse concrète face aux failles zero-day."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Tester le démarrage rapide en machine virtuelle locale",
+        "detail": "Signe, charge et vérifie un exemple d'upatch grâce au TPM logiciel fourni dans le dépôt GitHub."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Vérifier la compatibilité noyau et TPM 2.0 du parc",
+        "detail": "Recense les serveurs Linux x86-64 et arm64 capables d'accueillir TPM 2.0 et les correctifs noyau requis."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Encadrer la validation des boucliers générés par IA",
+        "detail": "Exige un passage en mode observation sur trafic réel et une signature humaine avant toute mise en application."
+      }
+    ],
+    "watchOut": "Shirudo est en préversion et demande un noyau Linux modifié avec son interface de chargement signé plus une puce TPM 2.0, ce qui exclut les distributions standard sans adaptation."
+  },
+  "mentalModel": "Les microcorrectifs eBPF signés bloquent les failles actives sans redémarrage pendant que les équipes valident le correctif final.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, November 23). OpenAI and Cisco introduce Shirudo. OpenAI.",
+      "type": "Annonce Technique Officielle",
+      "url": "https://openai.com/index/introducing-shirudo"
+    },
+    {
+      "name": "Authors of Shirudo. (2026). shirudo: eBPF-based security platform for Linux [Software]. GitHub.",
+      "type": "Dépôt Open Source",
+      "url": "https://github.com/shirudo-dev/shirudo"
+    },
+    {
+      "name": "Authors of Shirudo. (2026). shirudo: Documentation and architecture overview. Shirudo.",
+      "type": "Documentation Technique",
+      "url": "https://shirudo.dev/"
+    }
+  ],
+  "initialComments": []
+}
