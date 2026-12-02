@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-096",
+  "translationKey": "uxbench-llm-ux-critique-actionability",
+  "lang": "en",
+  "slug": "uxbench-ai-ux-critiques-automated-scores-miss-human-taste",
+  "editorId": "defne-design",
+  "publishedAt": "2026-06-15",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "uxbench (8 models): ai ux rankings flip when human designers review the fix",
+  "title": "UXBench tests 8 AI UX judges: Automated scores miss what designers actually feel",
+  "subtitle": "Across 41 runnable web fixtures and blind designer reviews, Kimi-K2.5 falls from #2 to #6 while GPT-5.4 and Claude-Sonnet-4.6 pull ahead on clarity and polish.",
+  "sourcePlatforms": [
+    "arXiv (2606.16262)",
+    "GitHub (Jackwwj619/UXBench)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "UXBench tested whether AI UX critiques fix real web apps",
+      "detail": "Wang et al. (2026) ran 8 models across 41 runnable fixtures, a fixed code-repair agent, and blind human designer ratings."
+    },
+    "commoditized": {
+      "headline": "Picking one UX audit model from automated rubric scores",
+      "detail": "Automated scoring ranked Kimi-K2.5 #2 (+0.21 lift), yet blind human reviewers dropped it to #6 because fixes lacked real polish."
+    },
+    "newValue": {
+      "headline": "Routing critiques by product surface plus human design review",
+      "detail": "Claude-Sonnet-4.6 led dashboards (0.857) and visuals (0.905) in human wins, while GPT-5.4 led onboarding (0.886) and mobile (0.821)."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Wang et al. (2026) introduced [UXBench](https://arxiv.org/abs/2606.16262), evaluating 8 frontier models as UX reviewers across 41 runnable web apps spanning 10 product categories from pricing pages to dashboards.",
+      "Instead of grading prose, the team used [coverage-gated browser exploration](https://github.com/Jackwwj619/UXBench) (a rule blocking a model from finishing until it clicks real controls) and passed each report to one fixed code-repair agent.",
+      "All 8 models beat the 3.27 baseline under automated scoring (+0.14 to +0.22), yet [blind human review](https://arxiv.org/html/2606.16262v1) scrambled the middle: Kimi-K2.5 plunged from #2 to #6 while Gemini-3.1-Pro climbed from #8 to #5."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Design teams keep wiring LLMs into automated usability audits, hoping a single frontier model can click through a staging site and hand developers a clean fix list. [UXBench](https://arxiv.org/abs/2606.16262) puts that habit to a controlled test across 41 interactive web apps, pairing 11 real-product templates with 30 custom lookalikes so models cannot coast on memory.",
+      "Every judge had to pass [coverage-gated browser exploration](https://github.com/Jackwwj619/UXBench) (forcing actual clicks and state checks before writing a report), and a single fixed repair agent edited the code from that report. Automated scoring clustered the leaders tightly on a 1 to 5 scale, from GPT-5.4 (+0.22 over the 3.27 baseline) and Kimi-K2.5 (+0.21) down to Gemini-3.1-Pro (+0.14).",
+      "Then six UX and front-end designers rated the repaired pages blind, and the middle of the table flipped (rank correlation rho = 0.635, p = 0.091). GPT-5.4 (3.84) and Claude-Sonnet-4.6 (3.81) formed a clear top tier, while Kimi-K2.5 dropped from #2 to #6 (3.70) and Gemini-3.1-Pro rose from last to #5 (3.71). Automated judges rewarded rule-check edits yet missed visual coherence, spacing legibility, and polish on dense dashboards, charts, and mobile screens.",
+      "No single model won every surface either. In human pairwise matchups, GPT-5.4 led onboarding (0.886), mobile (0.821), and pricing (0.804), Claude-Sonnet-4.6 led data visualizations (0.905) and dashboards (0.857), GLM-5.1 led chatbots (0.857), and Gemini-3.1-Pro led booking flows (0.750). Product teams running automated UX checks need surface-specific model routing and human eyes on dense interfaces."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Force interaction traces before accepting AI UX audits",
+        "detail": "Require any LLM audit agent to click filters, error states, and checkout steps via browser automation rather than critiquing static screenshots."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Split audit models by product surface",
+        "detail": "Use GPT-5.4 or Claude-Sonnet-4.6 as your baseline UX reviewers, and test specialized routing separately for dashboards, chatbots, and mobile flows."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Keep blind human review on stateful and visual surfaces",
+        "detail": "Do not let automated rubric scores approve repairs on dashboards, charts, or mobile layouts without a designer checking legibility and flow."
+      }
+    ],
+    "watchOut": "UXBench runs on self-contained static web fixtures with six human reviewers, so live production backends, auth walls, and real user cohorts can widen the gap further."
+  },
+  "mentalModel": "Automated UX scores miss real visual polish, so match audit models to each screen type and keep designers in the loop.",
+  "sources": [
+    {
+      "name": "Wang, W., Huang, Y., Ling, Z., Bao, H., Hua, H., Luo, X., Jiang, Y., Du, S., Hao, Y., Li, X., Ma, Y., Wang, D., Ye, Y., & Zhang, X. (2026). UXBench: Measuring the actionability of LLM-generated UX critiques. arXiv:2606.16262.",
+      "type": "Peer-Reviewed Preprint",
+      "url": "https://arxiv.org/abs/2606.16262"
+    },
+    {
+      "name": "Wang, W., & Zhang, X. (2026). UXBench: Benchmark fixtures, UXAgent, and eight-model evaluation results. GitHub.",
+      "type": "Benchmark Repository",
+      "url": "https://github.com/Jackwwj619/UXBench"
+    }
+  ],
+  "initialComments": []
+}

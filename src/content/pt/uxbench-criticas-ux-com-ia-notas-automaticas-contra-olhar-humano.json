@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-096",
+  "translationKey": "uxbench-llm-ux-critique-actionability",
+  "lang": "pt",
+  "slug": "uxbench-criticas-ux-com-ia-notas-automaticas-contra-olhar-humano",
+  "editorId": "defne-design",
+  "publishedAt": "2026-06-15",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "uxbench (8 modelos): ranking de ux da ia muda quando designers avaliam a entrega",
+  "title": "UXBench testa 8 juízes de UX com IA: notas automáticas deixam escapar o que o designer percebe",
+  "subtitle": "Em 41 interfaces executáveis e revisão cega por designers, o Kimi-K2.5 cai de 2.º para 6.º lugar enquanto GPT-5.4 e Claude-Sonnet-4.6 lideram em clareza.",
+  "sourcePlatforms": [
+    "arXiv (2606.16262)",
+    "GitHub (Jackwwj619/UXBench)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "UXBench mediu se críticas de UX feitas por IA consertam sites reais",
+      "detail": "Wang et al. (2026) testaram 8 modelos em 41 interfaces interativas com um agente fixo de reparo e revisão cega de designers."
+    },
+    "commoditized": {
+      "headline": "Escolher um único modelo auditor por notas automáticas",
+      "detail": "O avaliador automático colocou o Kimi-K2.5 em 2.º (+0,21), mas revisores humanos o derrubaram para 6.º por falta de acabamento."
+    },
+    "newValue": {
+      "headline": "Direcionar modelos por tipo de tela com revisão de design",
+      "detail": "Nas vitórias humanas, Claude-Sonnet-4.6 liderou painéis (0,857) e gráficos (0,905); GPT-5.4 venceu onboarding (0,886) e mobile (0,821)."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Wang et al. (2026) lançaram o [UXBench](https://arxiv.org/abs/2606.16262), avaliando 8 modelos de ponta como auditores de UX em 41 aplicações web interativas de dez famílias de produto, de páginas de preço a painéis de dados.",
+      "Em vez de julgar o texto do parecer, o protocolo exige [exploração em navegador com trava de cobertura](https://github.com/Jackwwj619/UXBench) (regra que obriga o modelo a clicar nos controles antes de concluir) e entrega o relatório a um único agente corretor.",
+      "Todos os 8 modelos bateram a base de 3,27 na nota automática (+0,14 a +0,22), mas a [revisão humana cega](https://arxiv.org/html/2606.16262v1) virou o meio da tabela: Kimi-K2.5 caiu de 2.º para 6.º e Gemini-3.1-Pro subiu de 8.º para 5.º."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Equipes de produto vêm plugando LLMs em auditorias de usabilidade esperando que um único modelo navegue pelo site de testes e entregue correções prontas. O [UXBench](https://arxiv.org/abs/2606.16262) testa essa prática em 41 interfaces executáveis, combinando 11 produtos reais e 30 cópias sintéticas para impedir respostas decoradas.",
+      "Cada modelo precisou passar por uma [exploração em navegador com trava de cobertura](https://github.com/Jackwwj619/UXBench) (testando botões, estados e respostas reais) antes de enviar o relatório ao mesmo agente de código. Numa escala de 1 a 5, os ganhos automáticos ficaram próximos, indo de GPT-5.4 (+0,22 sobre 3,27) e Kimi-K2.5 (+0,21) até Gemini-3.1-Pro (+0,14).",
+      "Quando seis designers de UX e front-end avaliaram as páginas corrigidas às cegas, o meio do ranking mudou (correlação rho = 0,635; p = 0,091). GPT-5.4 (3,84) e Claude-Sonnet-4.6 (3,81) formaram a elite, enquanto Kimi-K2.5 despencou de 2.º para 6.º (3,70) e Gemini-3.1-Pro subiu da lanterna para 5.º (3,71). O avaliador automático premiou ajustes pontuais, mas perdeu coerência visual e clareza em painéis densos e telas móveis.",
+      "Nenhum modelo domina todas as categorias. Nos duelos humanos, GPT-5.4 venceu onboarding (0,886), mobile (0,821) e preços (0,804), Claude-Sonnet-4.6 liderou visualizações (0,905) e painéis (0,857), GLM-5.1 comandou chatbots (0,857) e Gemini-3.1-Pro levou reservas (0,750). Times de design precisam escolher modelos por superfície e manter revisão humana."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Exija rastros reais de interação antes de aceitar auditorias de IA",
+        "detail": "Faça o agente testar filtros, mensagens de erro e fluxos de compra no navegador em vez de opinar sobre capturas estáticas."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Separe os modelos auditores por família de interface",
+        "detail": "Use GPT-5.4 ou Claude-Sonnet-4.6 como base principal e avalie roteamento específico para painéis, chatbots e telas móveis."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Mantenha revisão humana cega em interfaces densas e visuais",
+        "detail": "Não aprove alterações em dashboards, gráficos ou fluxos mobile apenas por notas automáticas sem que um designer cheque leitura e fluxo."
+      }
+    ],
+    "watchOut": "O UXBench roda em interfaces estáticas locais com seis especialistas; backends reais com login, latência e usuários diversos podem ampliar essas diferenças."
+  },
+  "mentalModel": "Notas automáticas de UX perdem o acabamento visual; escolha o modelo certo para cada tela e mantenha revisão humana.",
+  "sources": [
+    {
+      "name": "Wang, W., Huang, Y., Ling, Z., Bao, H., Hua, H., Luo, X., Jiang, Y., Du, S., Hao, Y., Li, X., Ma, Y., Wang, D., Ye, Y., & Zhang, X. (2026). UXBench: Measuring the actionability of LLM-generated UX critiques. arXiv:2606.16262.",
+      "type": "Preprint Científico",
+      "url": "https://arxiv.org/abs/2606.16262"
+    },
+    {
+      "name": "Wang, W., & Zhang, X. (2026). UXBench: Benchmark fixtures, UXAgent, and eight-model evaluation results. GitHub.",
+      "type": "Repositório de Benchmark",
+      "url": "https://github.com/Jackwwj619/UXBench"
+    }
+  ],
+  "initialComments": []
+}
