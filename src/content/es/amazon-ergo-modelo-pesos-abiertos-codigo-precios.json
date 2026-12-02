@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-098",
+  "translationKey": "amazon-ergo-open-weights-launch",
+  "lang": "es",
+  "slug": "amazon-ergo-modelo-pesos-abiertos-codigo-precios",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "high",
+  "gundemTitle": "amazon lanza ergo: modelo abierto de 1,1t para codigo a $1/$3 y mas de 400 tok/s",
+  "title": "Amazon lanza Ergo: modelo de pesos abiertos de 1,1T para programación a $1/$3 por millón de tokens y 400+ tok/s",
+  "subtitle": "Presentado el 1 de diciembre en AWS re:Invent, el MoE de 55B activos logra un 74,2% en DeepSWE y $1,41 por tarea de ingeniería, aunque queda detrás de los líderes cerrados en horizontes largos.",
+  "sourcePlatforms": [
+    "Amazon FMR",
+    "Hugging Face",
+    "Amazon Bedrock"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Amazon FMR publicó los pesos de Ergo y endpoints en Bedrock el 1 de diciembre",
+      "detail": "Un MoE de 1,1T parámetros (55B activos, 1M de contexto) a $1/$3 por millón de tokens ($0,03 en caché) y más de 400 tok/s."
+    },
+    "commoditized": {
+      "headline": "Pagar tarifas cerradas de $8/$40 para ediciones rutinarias de repositorios",
+      "detail": "Ergo alcanza un 74,2% en DeepSWE y 70,0 en AutomationBench-AA, promediando 14,3 minutos y $1,41 por tarea SWE interna."
+    },
+    "newValue": {
+      "headline": "Enviar bucles diarios a pesos abiertos rápidos y reservar modelos tope para casos duros",
+      "detail": "Los equipos recortan gasto API o despliegan en SGLang y vLLM, dejando fallos complejos de larga duración para modelos cerrados."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 1 de diciembre de 2026, Amazon Frontier Model Research lanzó [Amazon Ergo](https://www.aboutamazon.com/amazon-ergo), un modelo [Mixture-of-Experts (MoE)](https://huggingface.co/Amazon-FMR/Ergo) de 1,1 billones de parámetros con 55 mil millones activos por token y ventana de 1 millón.",
+      "Ergo lidera entre modelos estadounidenses de pesos abiertos en siete pruebas de código, con un 74,2% en DeepSWE (superando el 71,3% de Opus 5.5 y el 71,2% de GPT-6 Astra) y un 31,5% en FrontierSWE v2.",
+      "En Amazon Bedrock cuesta $1 por millón de tokens de entrada y $3 de salida a más de 400 tokens por segundo, y su [licencia abierta](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) es gratuita salvo para proveedores API con ingresos anuales sobre $20M."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Amazon acaba de meter presión real tanto a los laboratorios abiertos como a las API cerradas de $8/$40. Presentado el 1 de diciembre, [Amazon Ergo](https://www.aboutamazon.com/amazon-ergo) es un modelo MoE de 1,1 billones de parámetros (55B activos por token y 1M de contexto) pensado para ingeniería de software y agentes empresariales.",
+      "Los números cambian la economía diaria de los agentes. En Amazon Bedrock corre a más de 400 tokens por segundo por $1 de entrada y $3 de salida por millón ($0,03 en caché), promediando 14,3 minutos y $1,41 por tarea en la prueba interna AI SWE de Amazon. Eso es un 50% más rápido y un 10% más barato que Kimi K3.1 Pro, y supera a Opus 5.5 (71,3%) y GPT-6 Astra (71,2%) en DeepSWE con un 74,2%.",
+      "Aun así, conviene no desconectar todavía los modelos cerrados de frontera. En la prueba interna reservada de Amazon, Ergo marca un 65,4% frente al 85,3% de Opus 5.5 y el 80,8% de GPT-6 Astra, y en tareas Ultra Long Horizon cae al 20,5% frente al 72,6% de Fable 5.2.",
+      "Autoalojarlo también exige hardware serio y leer la letra chica. Incluso comprimido en [MXFP4](https://huggingface.co/Amazon-FMR/Ergo), el modelo pesa 626 GB (2,22 TB en BF16), solo procesa texto sin capturas de pantalla, siempre consume tokens de razonamiento y su [licencia](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) exige acuerdo comercial si un servicio API supera $20 millones anuales."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Prueba Ergo en tareas de código y triaje sin entrada visual",
+        "detail": "Evalúa Bedrock ($1/$3) o despliegues vLLM en generación de tests, reproducción de fallos y revisión de logs sin capturas de UI."
+      },
+      {
+        "timeframe": "14 Días",
+        "title": "Controla el gasto de salida por su razonamiento fijo",
+        "detail": "Mide el costo total por tarea antes de enviarle clasificaciones simples, ya que no permite desactivar los tokens de razonamiento."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Mantén respaldo cerrado para tareas de varias horas",
+        "detail": "Deriva refactores de horizonte largo y depuración científica compleja hacia Fable 5.2, Opus 5.5 o GPT-6 Astra."
+      }
+    ],
+    "watchOut": "Ergo solo acepta texto, no permite apagar el razonamiento, ocupa 626 GB incluso en MXFP4 para autohospedaje y queda 15 a 52 puntos detrás de los modelos cerrados en AI SWE interno y Ultra Long Horizon."
+  },
+  "mentalModel": "Usa Amazon Ergo para recortar la factura en agentes de código frecuentes y reserva modelos cerrados para trabajo visual o largo.",
+  "sources": [
+    {
+      "name": "Amazon Frontier Model Research. (2026, December 1). Introducing Amazon Ergo: A fast, cost-effective open-weights model. Amazon.",
+      "type": "Lanzamiento Oficial de Modelo",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+      "name": "Amazon Frontier Model Research. (2026, December 1). Amazon-FMR/Ergo model card. Hugging Face.",
+      "type": "Pesos y Benchmarks",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "name": "Amazon. (2026, December 1). Amazon Ergo Open-Weights License. Hugging Face.",
+      "type": "Licencia del Modelo",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md"
+    }
+  ],
+  "initialComments": []
+}

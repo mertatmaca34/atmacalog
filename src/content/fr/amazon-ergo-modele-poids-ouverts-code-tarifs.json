@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-098",
+  "translationKey": "amazon-ergo-open-weights-launch",
+  "lang": "fr",
+  "slug": "amazon-ergo-modele-poids-ouverts-code-tarifs",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "high",
+  "gundemTitle": "amazon lance ergo : modèle ouvert de 1,1t pour le code à 1/3 $ et 400+ tok/s",
+  "title": "Amazon lance Ergo : un modèle de code à poids ouverts de 1,1T à 1 $/3 $ par million de tokens et 400+ tok/s",
+  "subtitle": "Annoncé le 1er décembre à AWS re:Invent, ce MoE à 55B actifs atteint 74,2 % sur DeepSWE et 1,41 $ par tâche d'ingénierie, tout en restant derrière les leaders fermés sur les horizons longs.",
+  "sourcePlatforms": [
+    "Amazon FMR",
+    "Hugging Face",
+    "Amazon Bedrock"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Amazon FMR a publié les poids d'Ergo et l'API Bedrock le 1er décembre",
+      "detail": "Un MoE de 1,1T paramètres (55B actifs, contexte 1M) facturé 1 $/3 $ par million de tokens (0,03 $ en cache) à plus de 400 tok/s."
+    },
+    "commoditized": {
+      "headline": "Payer des API fermées à 8 $/40 $ pour des correctifs courants de dépôt",
+      "detail": "Ergo atteint 74,2 % sur DeepSWE et 70,0 sur AutomationBench-AA, avec une moyenne de 14,3 minutes et 1,41 $ par tâche SWE interne."
+    },
+    "newValue": {
+      "headline": "Router les boucles de code quotidiennes vers un modèle ouvert rapide",
+      "detail": "Les équipes réduisent la facture API ou déploient sur SGLang et vLLM, gardant les modèles fermés pour les tâches longues."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le 1er décembre 2026, Amazon Frontier Model Research a publié [Amazon Ergo](https://www.aboutamazon.com/amazon-ergo), un modèle [Mixture-of-Experts (MoE)](https://huggingface.co/Amazon-FMR/Ergo) de 1,1 billion de paramètres activant 55 milliards de paramètres par token sur une fenêtre d'un million de tokens.",
+      "Ergo domine les modèles américains à poids ouverts sur sept benchmarks de code, atteignant 74,2 % sur DeepSWE (devant Opus 5.5 à 71,3 % et GPT-6 Astra à 71,2 %) et 31,5 % sur FrontierSWE v2.",
+      "Sur Amazon Bedrock, Ergo coûte 1 $ par million de tokens en entrée et 3 $ en sortie à plus de 400 tokens par seconde, avec une [licence ouverte](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) gratuite sauf pour les fournisseurs d'API dépassant 20 M$ de chiffre d'affaires annuel."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Amazon met une pression directe sur les laboratoires ouverts comme sur les API fermées à 8 $/40 $. Lancé le 1er décembre, [Amazon Ergo](https://www.aboutamazon.com/amazon-ergo) est un modèle MoE de 1,1 billion de paramètres (55B actifs, contexte 1M) conçu pour le génie logiciel et les agents autonomes.",
+      "Les chiffres changent aussitôt le routage quotidien des agents. Sur Amazon Bedrock, Ergo tourne à plus de 400 tokens par seconde pour 1 $ en entrée et 3 $ en sortie par million (0,03 $ en cache). Il boucle le jeu AI SWE interne d'Amazon en 14,3 minutes et 1,41 $ par tâche en moyenne. C'est 50 % plus rapide et environ 10 % moins cher que Kimi K3.1 Pro, tout en devançant Opus 5.5 (71,3 %) et GPT-6 Astra (71,2 %) sur DeepSWE à 74,2 %.",
+      "Il reste toutefois risqué de couper complètement les modèles fermés de pointe. Sur le benchmark interne d'Amazon, Ergo obtient 65,4 % contre 85,3 % pour Opus 5.5 et 80,8 % pour GPT-6 Astra, et tombe à 20,5 % sur Ultra Long Horizon contre 72,6 % pour Fable 5.2.",
+      "L'auto-hébergement impose aussi de vraies limites matérielles et juridiques. Même compressés en [MXFP4](https://huggingface.co/Amazon-FMR/Ergo), les poids pèsent 626 Go (2,22 To en BF16), le modèle reste strictement textuel sans captures d'écran, raisonne systématiquement à effort fixe et sa [licence](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) exige un accord dédié au-delà de 20 millions de dollars annuels pour les hébergeurs d'API tiers."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Tester Ergo sur les tâches de code et de triage sans vision",
+        "detail": "Évaluer Bedrock (1 $/3 $) ou vLLM pour la génération de tests, la reproduction de bugs et l'analyse de journaux sans interface graphique."
+      },
+      {
+        "timeframe": "14 Jours",
+        "title": "Surveiller les tokens de sortie liés au raisonnement fixe",
+        "detail": "Mesurer le coût total par tâche avant d'y envoyer des requêtes simples, le raisonnement ne pouvant pas être désactivé."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Garder un modèle fermé en secours pour les tâches longues",
+        "detail": "Diriger les refontes d'architecture sur plusieurs heures et le débogage scientifique vers Fable 5.2, Opus 5.5 ou GPT-6 Astra."
+      }
+    ],
+    "watchOut": "Ergo ne gère que le texte avec un raisonnement non désactivable, pèse 626 Go même en MXFP4 pour l'auto-hébergement et accuse 15 à 52 points de retard sur les modèles fermés en AI SWE interne et Ultra Long Horizon."
+  },
+  "mentalModel": "Adoptez Amazon Ergo pour réduire le coût des agents de code fréquents et gardez les modèles fermés pour le visuel et le long terme.",
+  "sources": [
+    {
+      "name": "Amazon Frontier Model Research. (2026, December 1). Introducing Amazon Ergo: A fast, cost-effective open-weights model. Amazon.",
+      "type": "Lancement Officiel du Modèle",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+      "name": "Amazon Frontier Model Research. (2026, December 1). Amazon-FMR/Ergo model card. Hugging Face.",
+      "type": "Poids et Benchmarks",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "name": "Amazon. (2026, December 1). Amazon Ergo Open-Weights License. Hugging Face.",
+      "type": "Licence du Modèle",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md"
+    }
+  ],
+  "initialComments": []
+}

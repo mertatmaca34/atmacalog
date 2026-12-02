@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-098",
+  "translationKey": "amazon-ergo-open-weights-launch",
+  "lang": "de",
+  "slug": "amazon-ergo-open-weights-coding-modell-preise",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "high",
+  "gundemTitle": "amazon startet ergo: 1,1t-open-weights-coding-modell für 1/3 dollar und 400+ tok/s",
+  "title": "Amazon veröffentlicht Ergo: 1,1T-Open-Weights-Coding-Modell für 1/3 Dollar pro Million Token und 400+ Tok/s",
+  "subtitle": "Das am 1. Dezember auf der AWS re:Invent vorgestellte 55B-aktive MoE erreicht 74,2 % auf DeepSWE und 1,41 Dollar pro Aufgabe, liegt bei Langzeitaufgaben aber klar hinter geschlossenen Modellen.",
+  "sourcePlatforms": [
+    "Amazon FMR",
+    "Hugging Face",
+    "Amazon Bedrock"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Amazon FMR veröffentlichte am 1. Dezember Ergo-Gewichte und Bedrock-Endpunkte",
+      "detail": "Ein 1,1T-MoE-Modell (55B aktiv, 1M Kontext) für 1/3 Dollar pro Million Token (0,03 Dollar Cache) bei über 400 Tok/s."
+    },
+    "commoditized": {
+      "headline": "8/40-Dollar-Tarife geschlossener APIs für tägliche Repo-Änderungen und Triage",
+      "detail": "Ergo erzielt 74,2 % auf DeepSWE und 70,0 auf AutomationBench-AA bei durchschnittlich 14,3 Minuten und 1,41 Dollar pro SWE-Aufgabe."
+    },
+    "newValue": {
+      "headline": "Alltägliche Agenten-Schleifen auf schnelle offene Gewichte verlagern",
+      "detail": "Teams senken API-Kosten oder hosten selbst über SGLang und vLLM und sparen geschlossene Spitzenmodelle für Langzeit-Bugs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Am 1. Dezember 2026 veröffentlichte Amazon Frontier Model Research [Amazon Ergo](https://www.aboutamazon.com/amazon-ergo), ein [Mixture-of-Experts-Modell (MoE)](https://huggingface.co/Amazon-FMR/Ergo) mit 1,1 Billionen Parametern, davon 55 Milliarden aktiv pro Token und 1M-Kontextfenster.",
+      "Ergo führt unter allen US-Modellen mit offenen Gewichten in sieben Coding-Benchmarks, mit 74,2 % auf DeepSWE (vor Opus 5.5 mit 71,3 % und GPT-6 Astra mit 71,2 %) sowie 31,5 % auf FrontierSWE v2.",
+      "Auf Amazon Bedrock kostet Ergo 1 Dollar pro Million Input-Token und 3 Dollar für Output bei über 400 Token pro Sekunde; die [Open-Weights-Lizenz](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) bleibt kostenlos außer für API-Anbieter über 20 Mio. Dollar Jahresumsatz."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Amazon setzt sowohl Open-Weights-Anbieter als auch geschlossene 8/40-Dollar-APIs spürbar unter Druck. Das am 1. Dezember veröffentlichte [Amazon Ergo](https://www.aboutamazon.com/amazon-ergo) ist ein 1,1-Billionen-Parameter-MoE (55B aktiv, 1M Kontext), das gezielt für Softwareentwicklung und autonome Büro-Agenten gebaut wurde.",
+      "Die Wirtschaftlichkeit verändert das tägliche Agenten-Routing sofort. Auf Amazon Bedrock liefert Ergo über 400 Output-Token pro Sekunde für 1 Dollar Input und 3 Dollar Output je Million Token (0,03 Dollar Cache) und braucht im internen AI-SWE-Test im Schnitt 14,3 Minuten sowie 1,41 Dollar pro Aufgabe. Damit ist es 50 % schneller und rund 10 % günstiger als Kimi K3.1 Pro und schlägt auf DeepSWE mit 74,2 % sogar Opus 5.5 (71,3 %) und GPT-6 Astra (71,2 %).",
+      "Geschlossene Spitzenmodelle ersetzt Ergo dennoch noch nicht vollständig. Auf Amazons internem FMR-Bench erreicht Ergo 65,4 % gegenüber 85,3 % bei Opus 5.5 und 80,8 % bei GPT-6 Astra, und auf Ultra Long Horizon fällt es auf 20,5 % gegenüber 72,6 % bei Fable 5.2.",
+      "Auch Self-Hosting bringt reale Hardware- und Lizenzgrenzen mit sich. Selbst im komprimierten [MXFP4](https://huggingface.co/Amazon-FMR/Ergo)-Format sind die Gewichte 626 GB groß (2,22 TB in BF16), das Modell verarbeitet nur Text ohne Screenshots, nutzt stets Reasoning-Token und die [Lizenz](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) verlangt ab 20 Millionen Dollar Jahresumsatz einen Vertrag für gehostete API-Anbieter."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Ergo bei reinen Text-Coding- und CI-Triage-Queues testen",
+        "detail": "Bedrock (1/3 Dollar) oder vLLM-Instanzen für Unit-Tests, Fehlerreproduktion und Log-Analysen ohne Screenshot-Bedarf evaluieren."
+      },
+      {
+        "timeframe": "14 Tage",
+        "title": "Token-Verbrauch durch festes Reasoning im Blick behalten",
+        "detail": "Gesamtkosten pro Aufgabe messen, bevor einfache Klassifikationen an Ergo gehen, da sich Denkschritte nicht abschalten lassen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Geschlossenes Fallback für mehrstündige Aufgaben behalten",
+        "detail": "Lange Architektur-Umbauten und komplexe Wissenschafts-Tasks weiterhin über Fable 5.2, Opus 5.5 oder GPT-6 Astra abwickeln."
+      }
+    ],
+    "watchOut": "Ergo akzeptiert nur Text ohne abschaltbares Reasoning, benötigt selbst in MXFP4 626 GB fürs Self-Hosting und liegt bei internen AI-SWE- und Ultra-Long-Horizon-Tests 15 bis 52 Punkte hinter geschlossenen Spitzenmodellen."
+  },
+  "mentalModel": "Nutze Amazon Ergo für günstige Coding-Agenten im Tagesbetrieb und behalte geschlossene Modelle für visuelles oder mehrstündiges Arbeiten.",
+  "sources": [
+    {
+      "name": "Amazon Frontier Model Research. (2026, December 1). Introducing Amazon Ergo: A fast, cost-effective open-weights model. Amazon.",
+      "type": "Offizielle Modellveröffentlichung",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+      "name": "Amazon Frontier Model Research. (2026, December 1). Amazon-FMR/Ergo model card. Hugging Face.",
+      "type": "Modellgewichte & Benchmarks",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "name": "Amazon. (2026, December 1). Amazon Ergo Open-Weights License. Hugging Face.",
+      "type": "Modelllizenz",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md"
+    }
+  ],
+  "initialComments": []
+}
