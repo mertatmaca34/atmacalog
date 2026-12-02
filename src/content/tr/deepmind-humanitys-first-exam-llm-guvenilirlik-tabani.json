@@ -1,0 +1,92 @@
+{
+  "id": "SIG-2026-078",
+  "translationKey": "deepmind-humanitys-first-exam-reliability-floor",
+  "lang": "tr",
+  "slug": "deepmind-humanitys-first-exam-llm-guvenilirlik-tabani",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-24",
+  "readTimeMinutes": 4,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "deepmind humanity's first exam: %98'lik modeller tutarlilik testinde %18,6'ya kadar iniyor",
+  "title": "DeepMind'ın Humanity's First Exam Testi: Tek Seferde %98 Alan Modeller Her Denemede Geçme Şartında Düşüyor",
+  "subtitle": "Dört varyantlı 136 gruptaki 544 temel görevde ilk beş model, %96–%98 tek atış başarısından %85,8 tutarlılık ortalamasına geriliyor; hataların %73'ü görsel algıdan çıkıyor.",
+  "sourcePlatforms": [
+    "Google DeepMind",
+    "Kaggle"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DeepMind, 18 güncel modeli 544 basit metin ve görsel görevinde ölçtü",
+      "detail": "24 Kasım 2026'da yayımlanan Humanity's First Exam, modellerin dört yakın varyantı arka arkaya dört denemede hatasız geçip geçemediğini sınar."
+    },
+    "commoditized": {
+      "headline": "Tek denemelik pass@1 skorlarını canlı sistem güvencesi sanmak",
+      "detail": "%96–%98'lik vitrin puanları, otomatik iş akışlarını durduran denemeler arası tutarsızlığı ve ufak ifade hassasiyetini gizliyor."
+    },
+    "newValue": {
+      "headline": "Varyant tutarlılık testleri ve kod tabanlı görsel doğrulama",
+      "detail": "Ekipler kritik komutları eşdeğer varyantlarla test ediyor; nesne sayma ve ekran düzeni kontrollerini ham görsel LLM çağrılarından ayırıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "24 Kasım 2026'da [Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/), insanların yaklaşık bir dakikada çözdüğü 544 temel sorudan oluşan [Humanity's First Exam (HFE)](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf) testini [Kaggle](https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard) üzerinde açtı.",
+      "Dört varyantın dördünü de dört tekrar boyunca sıfır hatayla geçmeyi şart koşan [family pass^4](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf) ölçümünde ilk beş model, %96–%98 tek atış başarısından %85,8 ortalamaya düştü (GPT-6.2 Astra %92,4, Gemini 4 Neon %85,8, Gemini 4 Carbon %80,5, Claude Fable 5.2 %73,7, Claude Opus 5.5 %63,0).",
+      "Yanlış cevapların %73'ü nesne sayma veya konum izleme gibi görsel algı hatalarından kaynaklandı; üstelik düşünme bütçesini artırmak görsel hataları neredeyse hiç azaltmadı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Bugünkü yapay zeka testlerinin çoğu bir modelin zor bir doktora sorusunu en az bir kez çözüp çözemediğine bakıyor. 24 Kasım 2026'da [Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/) tam tersini sordu ve [Humanity's First Exam (HFE)](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf) ile 18 güncel modeli 544 basit metin ve görsel görevinde her seferinde tutarlılık sınavına soktu.",
+      "Tek denemede (`pass@1`) ilk beş model %96 ile %98 arasında kalıyor, ilk 12 model aile başına birden fazla hak tanındığında %99,3–%100'e ulaşıyor. İş [family pass^4](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf) ölçümüne, yani dört küçük ifade veya görsel varyantında toplam 16 çağrıyı hatasız geçmeye gelince tablo sertleşiyor: GPT-6.2 Astra %92,4, GPT-6.2 Sol %86,9, Gemini 4 Neon %85,8, Gemini 4 Carbon %80,5, Claude Fable 5.2 %73,7 alıyor; hızlı katman modeller %18,6'ya kadar düşüyor.",
+      "Hataların %73'ü görsel algıdan çıkıyor; bunun %31'ini resimdeki konum ve yön yanılmaları, %23'ünü nesne sayma hataları oluşturuyor. İnsan değerlendiriciler en yüksek puanı görsel sorularda (%84), en düşüğü matematikte (%76) alırken modellerde sıra tam tersine döndü (Spearman korelasyonu -0,64). Gemini 4 Carbon'da ekstra düşünme adımları matematik tutarlılığını 42,4 puan yükseltirken görsel skoru yalnızca 3,1 puan oynattı.",
+      "Yazılım ve ürün ekipleri için en pahalı amiral modelini veya yüksek düşünme modunu açmak, ekran görüntüsü ve arayüz kontrollerinde tek başına güvenlik sağlamıyor. Dengeli Gemini 4 Neon (%85,8) amiral Carbon'u (%80,5) geçti; Claude Opus 5.5 ise zararsız basit soruları reddettiği için 4,4 puan kaybetti. Canlı sistemlerde hem çoklu varyant testi hem de görsel adımın önüne deterministik kod kontrolü koymak gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Temel test setine 4 varyantlı tutarlılık kontrolü ekle",
+        "detail": "Üretimdeki en kritik 20 komut için üçer eşdeğer ifade veya kırpma varyantı hazırla ve tek seferlik doğruluk yerine tüm tekrarlarda sıfır hata oranını ölç."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Nesne sayma ve konum kontrolünü ham görsel modelden ayır",
+        "detail": "Çok modlu modele konum, yön veya üst üste binmiş öğeleri sormadan önce DOM koordinatları, OCR kutuları ya da küçük doğrulama betikleri kullan."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Yüksek düşünme modundan önce dengeli modelleri kıyasla",
+        "detail": "Ekstra düşünme tokenları görsel algı hatalarını düzeltmeden gecikmeyi artırdığı için Gemini 4 Neon gibi dengeli sürümleri amiral modellerle kendi görsellerinde karşılaştır."
+      }
+    ],
+    "watchOut": "HFE'deki başlangıç soruları kalibrasyon modellerinden en az birini hata yapmaya zorlayacak şekilde seçildi; bu nedenle sonuçlar günlük sohbet trafiğinin rastgele bir kesitinden ziyade doğrudan model kör noktalarını gösteriyor."
+  },
+  "mentalModel": "Zor bir görevi tek seferde çözen model, tekrarlı basit görsel kontrollerde canlı sistemi bozabilir.",
+  "sources": [
+    {
+      "name": "Kelly, O., Kementsietsidis, A., Anastasiou, C., Yakubovich, A., Weichsler, B., Ha, N., Burnell, R., Albanie, S., & Firat, O. (2026, November 24). Humanity's First Exam: Measuring the Reliability Floor of LLMs. Google DeepMind.",
+      "type": "Teknik Rapor",
+      "url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+    },
+    {
+      "name": "Kelly, O. (2026, November 24). We're launching Humanity's First Exam and a Kaggle hackathon to test LLM reliability. Google DeepMind.",
+      "type": "Resmi Duyuru",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/"
+    },
+    {
+      "name": "Google DeepMind & Kaggle. (2026, November 24). Humanity's First Exam (HFE) Leaderboard. Kaggle.",
+      "type": "Kıyaslama Lider Tablosu",
+      "url": "https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard"
+    }
+  ],
+  "initialComments": []
+}

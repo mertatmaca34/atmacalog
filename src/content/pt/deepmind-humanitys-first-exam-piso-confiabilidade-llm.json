@@ -1,0 +1,92 @@
+{
+  "id": "SIG-2026-078",
+  "translationKey": "deepmind-humanitys-first-exam-reliability-floor",
+  "lang": "pt",
+  "slug": "deepmind-humanitys-first-exam-piso-confiabilidade-llm",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-24",
+  "readTimeMinutes": 4,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "humanity's first exam da deepmind: modelos de 98% caem ate 18,6% em confiabilidade",
+  "title": "Humanity's First Exam da DeepMind: Modelos com 98% de Acerto Caem Forte Quando Precisam Passar Sempre",
+  "subtitle": "Em 544 tarefas elementares divididas em 136 famílias de quatro variantes, os líderes caem de 96%–98% em tentativa única para média de 85,8% em consistência, com 73% dos erros em visão.",
+  "sourcePlatforms": [
+    "Google DeepMind",
+    "Kaggle"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DeepMind avaliou 18 modelos em 544 tarefas básicas de texto e imagem",
+      "detail": "Publicado em 24 de novembro de 2026, o Humanity's First Exam testa se um modelo acerta quatro variantes próximas em quatro rodadas seguidas sem falhar."
+    },
+    "commoditized": {
+      "headline": "Rankings pass@1 de tentativa única como garantia de uso em produção",
+      "detail": "Notas de 96%–98% escondem oscilações entre chamadas e sensibilidade a pequenas trocas de texto que derrubam fluxos automatizados."
+    },
+    "newValue": {
+      "headline": "Testes de consistência por família e checagem visual determinística",
+      "detail": "Equipes validam prompts em múltiplas variantes e tiram contagem ou geometria de tela de chamadas multimodais puras."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em 24 de novembro de 2026, a [Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/) lançou no [Kaggle](https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard) o benchmark [Humanity's First Exam (HFE)](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf), com 544 questões simples que humanos resolvem em um minuto.",
+      "Na métrica [family pass^4](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf) (16 acertos seguidos em quatro variantes e quatro repetições), os cinco melhores modelos caem de 96%–98% em tiro único para média de 85,8%. O GPT-6.2 Astra lidera com 92,4%, o Gemini 4 Neon marca 85,8%, o Gemini 4 Carbon 80,5%, o Claude Fable 5.2 73,7% e o Claude Opus 5.5 63,0%.",
+      "Cerca de 73% das respostas erradas vêm de falhas de percepção visual, como contar objetos ou seguir caminhos, onde ampliar o tempo de raciocínio quase não ajuda."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quase todo benchmark de IA mede se um modelo consegue resolver um problema difícil pelo menos uma vez. Em 24 de novembro de 2026, a [Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/) testou o oposto no [Humanity's First Exam (HFE)](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf): 18 modelos atuais precisaram acertar 544 tarefas simples de texto e imagem todas as vezes, mesmo com pequenas mudanças no enunciado.",
+      "Em tentativa única (`pass@1`), os cinco primeiros atingem 96% a 98%, e os 12 melhores chegam a 99,3%–100% quando podem tentar várias vezes por família. Sob a régua [family pass^4](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf) (zero erros em 16 execuções nas quatro variantes), o piso desaba. O GPT-6.2 Astra cai para 92,4%, GPT-6.2 Sol para 86,9%, Gemini 4 Neon para 85,8%, Gemini 4 Carbon para 80,5%, Claude Fable 5.2 para 73,7% e modelos rápidos chegam a 18,6%.",
+      "A análise mostra que 73% dos erros ocorrem em percepção visual, liderados por posição ou trajetória (31%) e contagem de objetos (23%). Humanos foram melhores justamente em visão (84%) do que em matemática (76%), invertendo o padrão dos modelos (correlação de Spearman -0,64). Além disso, aumentar o orçamento de raciocínio sobe 42,4 pontos a confiabilidade matemática do Gemini 4 Carbon, mas melhora sua visão em apenas 3,1 pontos.",
+      "Para times de engenharia e produto, pagar pelo modelo principal ou ligar o raciocínio máximo já não protege fluxos com telas e diagramas. O intermediário Gemini 4 Neon (85,8%) superou o topo de linha Carbon (80,5%), e o Claude Opus 5.5 perdeu 4,4 pontos só por recusar tarefas comuns. Pipelines reais pedem avaliação com variantes e código determinístico ao redor de qualquer etapa visual."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Inclua checagens com 4 variantes nos testes de avaliação",
+        "detail": "Pegue os 20 prompts mais usados em produção, crie três variações equivalentes para cada um e meça a taxa de aprovação total sem falhas."
+      },
+      {
+        "timeframe": "Em 30 Dias",
+        "title": "Tire contagem e checagem de layout de chamadas visuais puras",
+        "detail": "Extraia coordenadas do DOM, caixas de OCR ou scripts simples antes de pedir ao modelo multimodal que julgue posições, trajetos ou sobreposições."
+      },
+      {
+        "timeframe": "Neste Trimestre",
+        "title": "Compare modelos intermediários antes de pagar por raciocínio extra",
+        "detail": "Teste opções equilibradas como o Gemini 4 Neon contra modelos principais nas suas imagens reais, pois tokens extras aumentam a latência sem corrigir erros visuais."
+      }
+    ],
+    "watchOut": "As tarefas iniciais do HFE foram filtradas de forma adversarial para fazer ao menos um modelo de calibração errar, medindo pontos cegos e não uma amostra comum do uso diário."
+  },
+  "mentalModel": "Um modelo que acerta tarefas complexas uma vez ainda pode quebrar sua automação em checagens visuais simples e repetidas.",
+  "sources": [
+    {
+      "name": "Kelly, O., Kementsietsidis, A., Anastasiou, C., Yakubovich, A., Weichsler, B., Ha, N., Burnell, R., Albanie, S., & Firat, O. (2026, November 24). Humanity's First Exam: Measuring the Reliability Floor of LLMs. Google DeepMind.",
+      "type": "Artigo Técnico",
+      "url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+    },
+    {
+      "name": "Kelly, O. (2026, November 24). We're launching Humanity's First Exam and a Kaggle hackathon to test LLM reliability. Google DeepMind.",
+      "type": "Anúncio Oficial",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/"
+    },
+    {
+      "name": "Google DeepMind & Kaggle. (2026, November 24). Humanity's First Exam (HFE) Leaderboard. Kaggle.",
+      "type": "Ranking de Benchmark",
+      "url": "https://www.kaggle.com/benchmarks/deepmind/hfe/leaderboard"
+    }
+  ],
+  "initialComments": []
+}
