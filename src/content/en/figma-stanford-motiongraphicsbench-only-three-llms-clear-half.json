@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-075",
+  "translationKey": "figma-stanford-motiongraphicsbench-programmatic-verification",
+  "lang": "en",
+  "slug": "figma-stanford-motiongraphicsbench-only-three-llms-clear-half",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-10",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "motiongraphicsbench (32 models): only 3 llms animate svgs reliably on first try",
+  "title": "Figma and Stanford test 32 AI models on SVG animation: Only 3 pass half the tasks on the first try",
+  "subtitle": "Across 100 real-world Lottie motion tasks, deterministic Python verifiers beat VLM judges (93.3% human agreement) and expose pose, trajectory, and timing failures.",
+  "sourcePlatforms": [
+    "arXiv (2611.10592)",
+    "Hugging Face (figma-ai)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Figma and Stanford benchmarked 32 models across 100 SVG motion tasks",
+      "detail": "Ma et al. (2026) gave models a finished static SVG and a relative motion prompt across 47 settings and 51,200 runs."
+    },
+    "commoditized": {
+      "headline": "Grading motion prototypes with visual AI judges alone",
+      "detail": "Frontier VLM judges agreed with humans 80.6% to 88.9% of the time and often missed subtle pose or timing drift."
+    },
+    "newValue": {
+      "headline": "Deterministic frame-level verification and multi-attempt workflows",
+      "detail": "Python geometry checks matched humans 93.3% of the time and doubled Qwen3.8-27B accuracy from 30.31% to 52.19% via RL."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers from Figma and Stanford introduced [MotionGraphicsBench](https://arxiv.org/abs/2611.10592), testing 32 proprietary and open-weight models across 100 animation tasks derived from real Lottie files using [GSAP](https://gsap.com/) (a standard JavaScript vector animation engine).",
+      "Only three models cleared 50% on a single attempt at max reasoning effort: Fable 5.1 (68.0%), GPT-6 Astra (67.0%), and GPT-5.6 Sol (52.0%). Proprietary models averaged 38.9% versus 21.3% for open-weight models.",
+      "To grade outputs without subjective bias, each task uses deterministic Python verification scripts checking rendered SVG frames. On 180 held-out animations, those scripts hit 93.3% agreement with human reviewers versus 80.6% to 88.9% for VLM judges."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Product teams rarely ask an AI model to draw an icon and animate it from scratch in one shot. Usually a designer hands over a finished vector file and asks for specific motion, which is why Figma and Stanford built [MotionGraphicsBench](https://huggingface.co/blog/figma-ai/motion-graphics-bench) around editing complete static SVGs.",
+      "Across 47 model configurations, single-shot reliability stayed low (mean 30.2% pass@1). Even with 32 independent tries per task, average success climbed from 36.7% to 73.7%, and in 125 model-task pairs every requirement passed in separate runs without a single run getting all checks right together.",
+      "Inspecting the failed outputs pinpointed three recurring breakdowns: wrong reference poses (41.5% failure rate, like scissor blades merging instead of staying distinct), wrong motion trajectories (38.8%), and mistimed event coordination (32.4%). Using those deterministic checks as rewards for [GRPO](https://arxiv.org/abs/2611.10592) (a reinforcement learning method that updates models directly from verifiable pass/fail rules) lifted Qwen3.8-27B from 30.31% to 52.19% on held-out tasks.",
+      "Design teams building automated animation pipelines should stop trusting a single model call or another visual AI to sign off on motion. Pairing candidate generation with scripted frame-geometry checks catches pose and timing errors before a designer spends an hour debugging keyframes."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Isolate static asset prep from AI motion prompts",
+        "detail": "Export clean SVGs with all hidden layers included before prompting an AI tool to animate, rather than asking one prompt to invent both shapes and timing."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Budget retries and automated SVG frame checks",
+        "detail": "Generate multiple candidate animations per asset and run simple coordinate, overlap, and timing assertions instead of relying on VLM visual sign-off."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Build a pose and timing acceptance checklist",
+        "detail": "Have motion designers review generated exports specifically for endpoint poses, mirrored paths, and fade-out overlap before shipping to engineering."
+      }
+    ],
+    "watchOut": "Prompts in the benchmark give full relative motion specs upfront and evaluate GSAP output only. Short conversational prompts, CSS animations, or interactive multi-screen transitions can show different failure rates."
+  },
+  "mentalModel": "AI models draw static SVGs well yet miss motion poses and timing, so verify animations with scripted frame checks.",
+  "sources": [
+    {
+      "name": "Ma, J., Jindal, A. K., Wang, C., & Bhakthavatsalam, S. (2026). MotionGraphicsBench: Evaluating motion graphics generation with programmatic verification. arXiv:2611.10592.",
+      "type": "Peer-Reviewed Preprint",
+      "url": "https://arxiv.org/abs/2611.10592"
+    },
+    {
+      "name": "Ma, J., Jindal, A. K., Wang, C., & Bhakthavatsalam, S. (2026, November 10). MotionGraphicsBench: Evaluating motion graphics generation with programmatic verification. Hugging Face.",
+      "type": "Research Blog",
+      "url": "https://huggingface.co/blog/figma-ai/motion-graphics-bench"
+    }
+  ],
+  "initialComments": []
+}

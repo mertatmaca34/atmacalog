@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-075",
+  "translationKey": "figma-stanford-motiongraphicsbench-programmatic-verification",
+  "lang": "de",
+  "slug": "figma-stanford-motiongraphicsbench-nur-drei-modelle-ueber-50-prozent",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-10",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "motiongraphicsbench (32 modelle): nur 3 über 50% im ersten anlauf",
+  "title": "Figma und Stanford testen 32 Modelle bei SVG-Animationen: Nur 3 schaffen die Hälfte im ersten Versuch",
+  "subtitle": "In 100 realen Lottie-Aufgaben schlagen deterministische Python-Prüfungen visuelle KI-Richter (93,3% Übereinstimmung) und decken Posen- und Timingfehler auf.",
+  "sourcePlatforms": [
+    "arXiv (2611.10592)",
+    "Hugging Face (figma-ai)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Figma und Stanford prüften 32 Modelle an 100 SVG-Bewegungsaufgaben",
+      "detail": "Ma et al. (2026) gaben statische SVGs samt relativer Bewegungsanweisung in 47 Setups und 51.200 Läufen vor."
+    },
+    "commoditized": {
+      "headline": "Animierte Entwürfe allein durch VLM-Richter bewerten lassen",
+      "detail": "VLM-Richter trafen menschliche Urteile nur zu 80,6% bis 88,9% und übersahen feine Posen- oder Zeitabweichungen."
+    },
+    "newValue": {
+      "headline": "Deterministische Frame-Prüfung und Workflows mit Mehrfachläufen",
+      "detail": "Python-Geometrietests erreichten 93,3% Human-Agreement und hoben Qwen3.8-27B per RL von 30,31% auf 52,19%."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende von Figma und Stanford stellten [MotionGraphicsBench](https://arxiv.org/abs/2611.10592) vor und testeten 32 proprietäre und offene Modelle an 100 Lottie-Aufgaben per [GSAP](https://gsap.com/) (etablierte JavaScript-Engine für Vektoranimationen).",
+      "Selbst bei höchster Denktiefe überschritten nur drei Modelle 50% im ersten Anlauf: Fable 5.1 (68,0%), GPT-6 Astra (67,0%) und GPT-5.6 Sol (52,0%). Proprietäre Systeme lagen im Schnitt bei 38,9%, offene bei 21,3%.",
+      "Statt subjektiver Bewertung prüft pro Aufgabe ein deterministisches Python-Programm die gerenderten SVG-Einzelbilder. Auf 180 Testanimationen erzielten diese Programme 93,3% Übereinstimmung mit Menschen gegenüber 80,6% bis 88,9% bei vier VLM-Richtern."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "In Produktteams soll KI selten Grafik und Animation gleichzeitig aus dem Nichts erzeugen. Meist liefert das Designteam eine fertige Vektordatei und beschreibt die gewünschte Bewegung, weshalb Figma und Stanford [MotionGraphicsBench](https://huggingface.co/blog/figma-ai/motion-graphics-bench) rund um statische SVGs aufbauten.",
+      "Über alle 47 Konfigurationen lag die Quote im ersten Versuch im Mittel bei 30,2%. Mit 32 unabhängigen Versuchen stieg der Schnitt von 36,7% auf 73,7%, doch in 125 Modell-Aufgaben-Paaren griff jede Teilregel einzeln, ohne dass ein einzelner Lauf alle Bedingungen zugleich erfüllte.",
+      "Die Fehleranalyse zeigte drei Hauptmuster: verfehlte Referenzposen (41,5%, etwa verschmelzende Scherenklingen), falsche Bewegungsbahnen (38,8%) und asynchrones Timing (32,4%). Als Belohnungssignal für [GRPO](https://arxiv.org/abs/2611.10592) (Bestärkendes Lernen mit verifizierbaren Einzelchecks) steigerte das Framework Qwen3.8-27B auf zurückgehaltenen Aufgaben von 30,31% auf 52,19%.",
+      "Designteams sollten automatisierte Motion-Outputs weder nach einem Einzellauf noch über einen VLM-Check freigeben. Mehrere Varianten zu erzeugen und Koordinaten, Überlappung sowie Zeitabstände per Skript zu prüfen spart mühsame Keyframe-Korrekturen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Statische SVG-Aufbereitung vom Motion-Prompt trennen",
+        "detail": "Exportiere saubere SVGs inklusive zunächst unsichtbarer Ebenen vorab, statt Formgebung und Zeitablauf in denselben Prompt zu packen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Mehrfachläufe und Skript-Checks je Frame einplanen",
+        "detail": "Lass mehrere Kandidaten generieren und prüfe Positionen, Abstände und Timing automatisiert per Regelwerk statt per VLM-Blick."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Abnahmekriterien für Endposen und Synchronität festlegen",
+        "detail": "Verpflichte Motion-Designer vor dem Code-Handoff gezielt zur Kontrolle von Umkehrposen, gespiegelten Pfaden und Ein- oder Ausblendungen."
+      }
+    ],
+    "watchOut": "Die Aufgaben nutzen vorab detaillierte Relativbeschreibungen und testen ausschließlich GSAP-Code. Kurze Dialog-Prompts, CSS-Animationen oder komplexe Szenenwechsel können andere Fehlerraten erzeugen."
+  },
+  "mentalModel": "KI trifft statische SVGs gut, patzt aber bei Posen und Timing; prüfe jede Animation per Frame-Skript.",
+  "sources": [
+    {
+      "name": "Ma, J., Jindal, A. K., Wang, C., & Bhakthavatsalam, S. (2026). MotionGraphicsBench: Evaluating motion graphics generation with programmatic verification. arXiv:2611.10592.",
+      "type": "Wissenschaftliches Preprint",
+      "url": "https://arxiv.org/abs/2611.10592"
+    },
+    {
+      "name": "Ma, J., Jindal, A. K., Wang, C., & Bhakthavatsalam, S. (2026, 10. November). MotionGraphicsBench: Evaluating motion graphics generation with programmatic verification. Hugging Face.",
+      "type": "Forschungsblog",
+      "url": "https://huggingface.co/blog/figma-ai/motion-graphics-bench"
+    }
+  ],
+  "initialComments": []
+}

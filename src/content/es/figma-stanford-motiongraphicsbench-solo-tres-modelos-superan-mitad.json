@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-075",
+  "translationKey": "figma-stanford-motiongraphicsbench-programmatic-verification",
+  "lang": "es",
+  "slug": "figma-stanford-motiongraphicsbench-solo-tres-modelos-superan-mitad",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-10",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "motiongraphicsbench (32 modelos): solo 3 superan 50% al primer intento",
+  "title": "Figma y Stanford evalúan 32 modelos en animación SVG: solo 3 aprueban la mitad al primer intento",
+  "subtitle": "En 100 tareas reales de Lottie, las verificaciones deterministas en Python superan a los jueces VLM (93,3% de acuerdo humano) y revelan fallos de pose y tiempo.",
+  "sourcePlatforms": [
+    "arXiv (2611.10592)",
+    "Hugging Face (figma-ai)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Figma y Stanford midieron 32 modelos en 100 tareas de movimiento SVG",
+      "detail": "Ma et al. (2026) entregaron un SVG estático completo y un prompt relativo en 47 ajustes y 51.200 ejecuciones."
+    },
+    "commoditized": {
+      "headline": "Aprobar animaciones generadas solo con jueces visuales de IA",
+      "detail": "Los jueces VLM coincidieron con humanos entre 80,6% y 88,9% de las veces, omitiendo desvíos de pose y ritmo."
+    },
+    "newValue": {
+      "headline": "Verificación geométrica por fotograma y flujos con múltiples intentos",
+      "detail": "Los scripts en Python igualaron el criterio humano en 93,3% y subieron a Qwen3.8-27B de 30,31% a 52,19% con RL."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de Figma y Stanford presentaron [MotionGraphicsBench](https://arxiv.org/abs/2611.10592), evaluando 32 modelos propietarios y abiertos en 100 tareas de Lottie mediante [GSAP](https://gsap.com/) (motor estándar de animación vectorial en JavaScript).",
+      "Incluso al máximo esfuerzo de razonamiento, solo tres modelos superaron el 50% al primer intento: Fable 5.1 (68,0%), GPT-6 Astra (67,0%) y GPT-5.6 Sol (52,0%). Los modelos propietarios promediaron 38,9% frente a 21,3% de los abiertos.",
+      "Para evitar evaluaciones subjetivas, cada tarea usa programas deterministas en Python que miden fotogramas SVG renderizados. En 180 animaciones de prueba lograron 93,3% de acuerdo humano frente a 80,6%–88,9% de cuatro jueces VLM."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En la práctica diaria, un equipo casi nunca pide a la IA dibujar un icono y animarlo desde cero a la vez. Lo habitual es entregar un archivo vectorial terminado y describir el movimiento; por eso Figma y Stanford diseñaron [MotionGraphicsBench](https://huggingface.co/blog/figma-ai/motion-graphics-bench) sobre edición de SVG completos.",
+      "Entre las 47 configuraciones probadas, la tasa media al primer intento fue de apenas 30,2%. Al permitir 32 intentos independientes por tarea, el promedio subió de 36,7% a 73,7%, aunque en 125 pares modelo-tarea cada regla pasó por separado sin que ningún intento único aprobara todas juntas.",
+      "Los registros mostraron tres fallos dominantes: poses de referencia incorrectas (41,5%, como hojas de tijera que se fusionan al cerrarse), trayectorias desviadas (38,8%) y eventos mal coordinados en el tiempo (32,4%). Usar estas verificaciones como recompensa con [GRPO](https://arxiv.org/abs/2611.10592) (aprendizaje por refuerzo guiado por reglas verificables) elevó a Qwen3.8-27B de 30,31% a 52,19% en tareas reservadas.",
+      "Quienes automaticen microinteracciones no deben aprobar salidas con una sola llamada ni delegar el control a otro modelo visual. Generar varios candidatos y validarlos con reglas geométricas sobre fotogramas evita horas de limpieza manual."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Separar la preparación del SVG del prompt de animación",
+        "detail": "Exporta el SVG limpio con todas sus capas ocultas incluidas antes de pedir movimiento, en vez de mezclar diseño gráfico y tiempo en un solo prompt."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Presupuestar reintentos y pruebas automáticas por fotograma",
+        "detail": "Genera varias variantes por recurso y verifica coordenadas, solapamientos y duraciones por código antes de aceptar una propuesta."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Fijar una lista de revisión de poses finales y sincronía",
+        "detail": "Exige que el equipo de motion valide especialmente poses extremas, trayectorias simétricas y transiciones de opacidad antes de pasar a desarrollo."
+      }
+    ],
+    "watchOut": "El benchmark usa prompts detallados desde el inicio y mide únicamente código GSAP. Solicitudes breves en varias rondas, CSS puro o transiciones complejas entre pantallas pueden arrojar tasas distintas."
+  },
+  "mentalModel": "Los modelos manejan bien el SVG estático pero fallan en poses y tiempos; valida cada animación con reglas sobre fotogramas.",
+  "sources": [
+    {
+      "name": "Ma, J., Jindal, A. K., Wang, C., & Bhakthavatsalam, S. (2026). MotionGraphicsBench: Evaluating motion graphics generation with programmatic verification. arXiv:2611.10592.",
+      "type": "Preprint Científico",
+      "url": "https://arxiv.org/abs/2611.10592"
+    },
+    {
+      "name": "Ma, J., Jindal, A. K., Wang, C., & Bhakthavatsalam, S. (2026, 10 de noviembre). MotionGraphicsBench: Evaluating motion graphics generation with programmatic verification. Hugging Face.",
+      "type": "Blog de Investigación",
+      "url": "https://huggingface.co/blog/figma-ai/motion-graphics-bench"
+    }
+  ],
+  "initialComments": []
+}

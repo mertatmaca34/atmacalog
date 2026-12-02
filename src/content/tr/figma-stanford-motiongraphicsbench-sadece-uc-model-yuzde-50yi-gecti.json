@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-075",
+  "translationKey": "figma-stanford-motiongraphicsbench-programmatic-verification",
+  "lang": "tr",
+  "slug": "figma-stanford-motiongraphicsbench-sadece-uc-model-yuzde-50yi-gecti",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-10",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "motiongraphicsbench (32 model): ilk denemede svg animasyonu hala zayıf",
+  "title": "Figma ve Stanford 32 modeli SVG animasyonda ölçtü: İlk denemede yarısını geçebilen sadece 3 model çıktı",
+  "subtitle": "100 gerçek Lottie görevinde deterministik Python kontrolleri görsel AI hakemlerini (%93,3 insan uyumu) geride bırakıp poz ve zamanlama hatalarını ortaya çıkardı.",
+  "sourcePlatforms": [
+    "arXiv (2611.10592)",
+    "Hugging Face (figma-ai)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Figma ve Stanford 32 modeli 100 SVG hareket görevinde test etti",
+      "detail": "Ma ve ark. (2026), 47 ayar ve 51.200 denemede modellere hazır statik SVG ile göreli hareket istemi verdi."
+    },
+    "commoditized": {
+      "headline": "Hareketli tasarımları sadece görsel AI hakemlerine onaylatmak",
+      "detail": "Öncü VLM hakemleri insan kararlarıyla %80,6 ile %88,9 arası örtüştü; poz ve zaman kaymalarını sıkça kaçırdı."
+    },
+    "newValue": {
+      "headline": "Kare bazlı deterministik doğrulama ve çoklu üretim akışı",
+      "detail": "Python geometri testleri insanlarla %93,3 örtüştü; RL eğitiminde Qwen3.8-27B başarısını %30,31'den %52,19'a çıkardı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Figma ve Stanford araştırmacıları, gerçek Lottie dosyalarından seçilen 100 animasyon görevinde 32 modeli [GSAP](https://gsap.com/) (webde yaygın kullanılan JavaScript vektör animasyon motoru) üzerinden ölçen [MotionGraphicsBench](https://arxiv.org/abs/2611.10592) çalışmasını yayınladı.",
+      "En yüksek akıl yürütme ayarında dahi ilk denemede %50 barajını aşabilen sadece üç model çıktı: Fable 5.1 (%68,0), GPT-6 Astra (%67,0) ve GPT-5.6 Sol (%52,0). Kapalı modeller ortalama %38,9, açık ağırlıklı modeller %21,3 aldı.",
+      "Çıktıları öznel yorum yerine ölçülebilir kılmak için her görevde SVG karelerini tarayan deterministik Python kontrol scriptleri kullanıldı. 180 örnekte bu kontroller insanlarla %93,3 uyum yakalarken VLM hakemleri %80,6 ile %88,9 bandında kaldı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Ürün ekipleri bir modelden sıfırdan hem ikon çizmesini hem de hareketlendirmesini pek istemez. Gerçek iş akışında tasarımcı hazır vektör dosyasını verir ve sadece hareket bekler; Figma ile Stanford da [MotionGraphicsBench](https://huggingface.co/blog/figma-ai/motion-graphics-bench) testini tam olarak bu hazır SVG düzenleme senaryosu üzerine kurdu.",
+      "47 farklı ayar genelinde tek deneme başarısı ortalama %30,2'de kaldı. Görev başına 32 bağımsız deneme verildiğinde ortalama başarı %36,7'den %73,7'ye çıktı; ancak 125 model-görev çiftinde tüm şartlar farklı denemelerde geçse bile hiçbir tekil çıktı tüm kontrolleri aynı anda geçemedi.",
+      "Başarısız denemeler üç temel hatada yoğunlaştı: hedef pozu tutturamama (%41,5 hata, örneğin makas bıçaklarının kapanırken ayrı kalmayıp birleşmesi), hareket yörüngesinden sapma (%38,8) ve olay zamanlamasını kaçırma (%32,4). Aynı Python kontrolleri [GRPO](https://arxiv.org/abs/2611.10592) (modeli doğrudan geçer/kalır kurallarıyla eğiten pekiştirmeli öğrenme yöntemi) ödülü olarak kullanıldığında Qwen3.8-27B ayrılmış testlerde %30,31'den %52,19'a yükseldi.",
+      "Otomatik animasyon akışı kuran tasarım ekipleri tek denemeye veya başka bir görsel modele güvenip onay vermemeli. Birden fazla aday üretip kare koordinatı, çakışma ve süre kontrollerini scriptle doğrulamak tasarımcının saatlerce anahtar kare düzeltmesini önler."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Statik vektör hazırlığını hareket isteminden ayır",
+        "detail": "Hem çizimi hem animasyonu tek isteme yüklemek yerine, gizli katmanları bile içeren temiz SVG'yi önce dışa aktarıp sonra hareket iste."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Çoklu deneme ve otomatik SVG kare kontrolü ekle",
+        "detail": "Onay için görsel AI hakemlerine güvenmek yerine varlık başına birkaç aday üretip koordinat, örtüşme ve zamanlama kurallarını kodla denetle."
+      },
+      {
+        "timeframe": "Çeyrek Dönem",
+        "title": "Bitiş pozu ve zamanlama kabul listesi oluştur",
+        "detail": "Geliştirici devrinden önce hareket tasarımcılarının özellikle uç pozları, simetrik yörüngeleri ve solma geçişlerini kontrol etmesini şart koş."
+      }
+    ],
+    "watchOut": "Kıyaslamadaki istemler tüm göreli hareket tarifini baştan eksiksiz veriyor ve yalnızca GSAP çıktılarını ölçüyor. Kısa sohbet istemleri, CSS animasyonları veya çok ekranlı geçişler farklı hata oranları doğurabilir."
+  },
+  "mentalModel": "Modeller statik SVG'yi iyi işlese de hareket pozu ve zamanlamayı sık kaçırır; çıktıları kodlu kare testleriyle doğrulayın.",
+  "sources": [
+    {
+      "name": "Ma, J., Jindal, A. K., Wang, C., & Bhakthavatsalam, S. (2026). MotionGraphicsBench: Evaluating motion graphics generation with programmatic verification. arXiv:2611.10592.",
+      "type": "Bilimsel Ön Baskı",
+      "url": "https://arxiv.org/abs/2611.10592"
+    },
+    {
+      "name": "Ma, J., Jindal, A. K., Wang, C., & Bhakthavatsalam, S. (2026, 10 Kasım). MotionGraphicsBench: Evaluating motion graphics generation with programmatic verification. Hugging Face.",
+      "type": "Araştırma Blogu",
+      "url": "https://huggingface.co/blog/figma-ai/motion-graphics-bench"
+    }
+  ],
+  "initialComments": []
+}
