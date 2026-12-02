@@ -1,0 +1,95 @@
+{
+  "id": "SIG-2026-097",
+  "translationKey": "deepmind-antigravity-scientific-curation-citation-verification",
+  "lang": "de",
+  "slug": "deepmind-antigravity-wissenschaftliche-datenkuratierung-zitatpruefung",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student",
+    "medicine"
+  ],
+  "signalStrength": "high",
+  "gundemTitle": "deepmind testet datenkuratierung in 1.036 studien: 0,65 f1 für 1,05 $ vs. 0,38 $",
+  "title": "DeepMind prüft agentische Literaturkuratierung über 1.036 Studien: 0,65 F1 für 1,05 $ vs. 0,38 $ mit Neon",
+  "subtitle": "Google DeepMinds Wissenschafts-Update vom 1. Dezember verbindet deterministische PDF-Herkunftsprüfung mit Volltext-Abgleich gegen CrossRef und OpenAlex.",
+  "sourcePlatforms": [
+    "Google DeepMind",
+    "Google Antigravity",
+    "CrossRef / OpenAlex",
+    "ICLR 2026"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DeepMind testete Batch-Extraktion auf 12 Benchmarks ohne LLM-Richter",
+      "detail": "Gemini 4 Carbon erreichte 0,65 F1 bei ~1,05 $ pro Studie über 1.036 Paper, Gemini 4 Neon kam auf 0,63 F1 bei ~0,38 $."
+    },
+    "commoditized": {
+      "headline": "Freies LLM-PDF-Scraping ohne Quellkoordinaten",
+      "detail": "Ad-hoc-Skripte brechen oft nach dem Abstract ab, verschlucken Zeilen bei Seitenumbrüchen und übersehen Excel- oder Kristallanhänge."
+    },
+    "newValue": {
+      "headline": "Deterministische Herkunftsprüfung und zweistufige Zitatkontrolle",
+      "detail": "Jeden Wert an Wortlaut und PDF-Rahmen zu binden erlaubt Teams eine Kontrolle innerhalb von Sekunden statt stundenlanger Suche."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Am 1. Dezember 2026 stellte [Google DeepMind](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) Dataset Curator und Citation Checker für [Antigravity](https://antigravity.google/use-cases/science) samt [Whitepaper](https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf) vor.",
+      "Über 12 kuratierte Benchmarks mit 1.036 Studien erreichte Gemini 4 Carbon programmatisch 0,65 F1 (~1,05 $ pro Studie) und Gemini 4 Neon 0,63 F1 (~0,38 $).",
+      "Bei 969 Literaturangaben aus 17 Arbeiten erkannte Citation Checker fehlerhafte Quellen mit 90,2 % Präzision und prüfte Textbelege mit 86,0 % Genauigkeit."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Wer strukturierte Datensätze aus PDFs aufbaut, scheitert meist an denselben stillen Fehlern. Einfache LLM-Prompts enden oft nach dem Abstract, ignorieren angehängte `.xlsx`-Tabellen oder `.cif`-Dateien (Kristallstrukturdaten) und verlieren Zeilen an Seitenumbrüchen.",
+      "Am 1. Dezember veröffentlichte [Google DeepMind](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) Messwerte aus 12 Fachbenchmarks mit 1.036 Studien. Ohne LLM-Auto-Rater erzielte Gemini 4 Carbon auf Antigravity 0,65 F1 bei rund 1,05 $ pro Studie, während Gemini 4 Neon bei rund 0,38 $ auf 0,63 F1 kam.",
+      "Entscheidend ist die [deterministische Herkunftsprüfung](https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf), die jeden extrahierten Wert per Code gegen Originaltext und PDF-Koordinate abgleicht. So ergänzte das Sainsbury Laboratory 410 pflanzliche Immunrezeptoren in unter einer Woche, nachdem 481 manuelle Einträge ein Jahr gedauert hatten.",
+      "Zusätzlich testete DeepMind einen zweistufigen Citation Checker an 17 Arbeiten mit 969 Quellen. Gemini 4 Argon fand fehlerhafte Einträge via CrossRef und OpenAlex mit 90,2 % Präzision, während Carbon das [inhaltliche Zitat-Entailment](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) im Volltext mit 95,1 % Präzision und 86,0 % Genauigkeit prüfte."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Quellkoordinaten im Extraktionsschema erzwingen",
+        "detail": "Ergänze PDF-Pipelines um Seitenzahl, Tabellenposition und exakten Wortlaut neben jedem normalisierten Messwert."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Massenabgleich zuerst über günstigere Modelle fahren",
+        "detail": "Nutze für den Erstlauf über große Korpora Modelle wie Neon (~0,38 $/Paper) und reserviere Carbon (~1,05 $) für strittige Felder."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Quellenexistenz und Belegprüfung trennen",
+        "detail": "Prüfe Literaturlisten erst gegen CrossRef oder OpenAlex und teste danach am Volltext, ob die Quelle die Aussage wirklich stützt."
+      }
+    ],
+    "watchOut": "Selbst Carbon erreicht bei komplexer Extraktion nur 0,65 F1 und 70,1 % Trefferquote bei fehlerhaften Referenzen; eine menschliche Sichtprüfung markierter Zellen bleibt Pflicht."
+  },
+  "mentalModel": "Traue keiner PDF-Extraktion ohne exakte Seitenkoordinaten und Volltextprüfung der zitierten Aussage.",
+  "sources": [
+    {
+      "name": "Mazumdar, A., Willmore, L., Cemgil, T., & Welbl, J. (2026, December 1). Accurate scientific data curation and citation verification with Google Antigravity. Google DeepMind.",
+      "type": "Primäre Technische Veröffentlichung",
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+    },
+    {
+      "name": "Google DeepMind. (2026, December 1). Accurate scientific dataset curation with Gemini [Whitepaper]. Google DeepMind.",
+      "type": "Technisches Whitepaper",
+      "url": "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf"
+    },
+    {
+      "name": "Google DeepMind. (2026, December 1). Science on Google Antigravity. Google Antigravity.",
+      "type": "Plattform-Dokumentation",
+      "url": "https://antigravity.google/use-cases/science"
+    }
+  ],
+  "initialComments": []
+}
