@@ -108,6 +108,56 @@ const strongVerdict = evaluateSkepticVerdict({
   shareabilityScore: 2.6,
 });
 assert.equal(strongVerdict.passed, true, 'Strong primary-source candidate should pass');
+assert.equal(strongVerdict.signalStrength, 'structural', 'Default strong candidate should be 2-star structural');
+assert.equal(strongVerdict.importanceStars, 2);
+
+const cappedHighVerdict = evaluateSkepticVerdict({
+  hasPrimarySource: true,
+  hasHardEvidence: true,
+  notDuplicateOrSlop: true,
+  worthPublishingNow: true,
+  workflowShiftScore: 2.9,
+  shareabilityScore: 2.8,
+  hasUrgentActionOrMandate: false,
+  broadMultiGroupImpact: true,
+  recommendedStrength: 'high',
+});
+assert.equal(cappedHighVerdict.passed, true);
+assert.equal(cappedHighVerdict.signalStrength, 'structural', 'Must cap 3-star high to 2-star structural without urgent mandate');
+assert.equal(cappedHighVerdict.importanceStars, 2);
+
+const trueHighVerdict = evaluateSkepticVerdict({
+  hasPrimarySource: true,
+  hasHardEvidence: true,
+  notDuplicateOrSlop: true,
+  worthPublishingNow: true,
+  workflowShiftScore: 2.9,
+  shareabilityScore: 2.8,
+  hasUrgentActionOrMandate: true,
+  broadMultiGroupImpact: true,
+  recommendedStrength: 'high',
+  importanceReason: 'Binding EU compliance deadline with turnover penalties across companies.',
+});
+assert.equal(trueHighVerdict.passed, true);
+assert.equal(trueHighVerdict.signalStrength, 'high', 'True urgent + broad high-score candidate should earn 3 stars');
+assert.equal(trueHighVerdict.importanceStars, 3);
+
+const emergingVerdict = evaluateSkepticVerdict({
+  hasPrimarySource: true,
+  hasHardEvidence: true,
+  notDuplicateOrSlop: true,
+  worthPublishingNow: true,
+  workflowShiftScore: 2.3,
+  shareabilityScore: 2.4,
+  hasUrgentActionOrMandate: false,
+  broadMultiGroupImpact: false,
+  recommendedStrength: 'emerging',
+});
+assert.equal(emergingVerdict.passed, true);
+assert.equal(emergingVerdict.signalStrength, 'emerging', 'Early radar candidate should be 1-star emerging');
+assert.equal(emergingVerdict.importanceStars, 1);
+
+assert.ok(Array.isArray(inventory.recentHighTitles) && inventory.recentHighTitles.length <= 6);
 
 // 7. Multi-provider auto-detection
 assert.equal(resolveProviderConfig({ GITHUB_MODELS_TOKEN: 'github_pat_test' }).provider, 'github-models');

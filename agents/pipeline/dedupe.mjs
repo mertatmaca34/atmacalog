@@ -94,6 +94,7 @@ export function isDuplicateCandidate(candidate, inventory, threshold = 0.45) {
 export function loadInventory(contentDir) {
   const existingKeys = new Set();
   const existingTitles = [];
+  const recentHighTitles = [];
   const existingTitleTokens = [];
   const existingUrlsSet = new Set();
   const professionCounts = Object.fromEntries(PROFESSIONS.map((p) => [p, 0]));
@@ -116,6 +117,9 @@ export function loadInventory(contentDir) {
       if (lang === 'en') {
         existingKeys.add(j.translationKey);
         existingTitles.push(`${j.publishedAt} [${j.profession}] ${j.title}`);
+        if (j.signalStrength === 'high') {
+          recentHighTitles.push({ publishedAt: j.publishedAt || '', label: `${j.publishedAt} [${j.profession}] ${j.title}` });
+        }
         existingTitleTokens.push({ title: j.title, tokens: tokenizeTitle(`${j.title} ${j.gundemTitle || ''}`) });
         if (professionCounts[j.profession] !== undefined) professionCounts[j.profession] += 1;
         if (j.publishedAt) publishedDates.push(j.publishedAt);
@@ -136,12 +140,18 @@ export function loadInventory(contentDir) {
   const nextId = `SIG-${currentYear}-${String(maxSeq + 1).padStart(3, '0')}`;
   const underCovered = [...PROFESSIONS].sort((a, b) => professionCounts[a] - professionCounts[b]);
 
+  const topRecentHigh = recentHighTitles
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 6)
+    .map((x) => x.label);
+
   return {
     nextId,
     todayIso,
     publishedTodayCount,
     existingKeys: Array.from(existingKeys),
     existingTitles,
+    recentHighTitles: topRecentHigh,
     existingTitleTokens,
     existingUrls: Array.from(existingUrlsSet),
     existingUrlsSet,

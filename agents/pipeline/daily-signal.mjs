@@ -129,8 +129,9 @@ async function main() {
     return;
   }
 
+  const winnerStars = '★'.repeat(winner.importanceStars || 2) + '☆'.repeat(3 - (winner.importanceStars || 2));
   console.log(
-    `\n[WINNER SELECTED] ${winner.candidate.title} (${winner.combined}/6.0 via ${winner.engine})`
+    `\n[WINNER SELECTED] ${winner.candidate.title} (${winner.combined}/6.0 | ${winnerStars} ${winner.signalStrength || 'structural'} via ${winner.engine})`
   );
 
   const draftEn = await runSynthesizer(llm, winner, inventory, opts);

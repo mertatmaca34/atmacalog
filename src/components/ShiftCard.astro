@@ -3,8 +3,9 @@ import { getEditorById } from '../data/editors';
 import { getPlatformMeta } from '../data/platforms';
 import { formatSignalDate, UI, type Lang } from '../i18n/ui';
 import { parseEditorialParagraph, parseInlineSegments } from '../lib/rich-text';
-import type { SignalData } from '../lib/signals';
+import { STRENGTH_RANK, type SignalData } from '../lib/signals';
 import DeepDiveToggle from './DeepDiveToggle.astro';
+import SignalStars from './SignalStars.astro';
 
 interface Props {
   signal: SignalData;
@@ -50,6 +51,7 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
       data-tkey={signal.translationKey}
       data-editor-id={signal.editorId}
       data-published={signal.publishedAt}
+      data-strength-rank={STRENGTH_RANK[signal.signalStrength]}
       data-profession={signal.profession}
       data-secondary-professions={(signal.secondaryProfessions ?? []).join(',')}
       data-read="false"
@@ -67,6 +69,7 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
         <span>{t.bylineIn(t.professions[signal.profession])}</span>
         <span aria-hidden="true">·</span>
         <time datetime={signal.publishedAt}>{formattedDate}</time>
+        <SignalStars strength={signal.signalStrength} lang={lang} showLabel />
         <span
           data-read-badge
           class="inline-flex items-center gap-1 rounded-full border border-[#E0E0E0] bg-[#F2F2F2] px-1.5 py-0 font-mono text-[10px] font-medium text-[#666666] dark:border-[#2A2A2A] dark:bg-[#191919] dark:text-[#8A8A8A]"
@@ -195,6 +198,7 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
             <time datetime={signal.publishedAt}>{formattedDate}</time>
             <span aria-hidden="true">·</span>
             <span>{t.readTimeLabel(signal.readTimeMinutes)}</span>
+            <SignalStars strength={signal.signalStrength} lang={lang} showLabel />
           </div>
 
           {/* Right Cluster: Compact Legal Disclaimer Icon + Feedback Icon + Editor Pill */}

@@ -4,7 +4,7 @@ import { SUPPORTED_LANGS, type Lang, type ProfessionKey } from '../i18n/ui';
 export type SignalEntry = CollectionEntry<'signals'>;
 export type SignalData = SignalEntry['data'];
 
-const STRENGTH_RANK: Record<SignalData['signalStrength'], number> = {
+export const STRENGTH_RANK: Record<SignalData['signalStrength'], number> = {
   high: 3,
   structural: 2,
   emerging: 1,

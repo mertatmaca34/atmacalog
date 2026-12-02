@@ -208,6 +208,16 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
    - Keep 100% factual accuracy: exact dates, exact sample sizes, exact prices, exact denominators.
    - Reference entries in \`sources[].name\` MUST follow strict APA 7th format with \`(Year)\` or \`(Year, Month Day)\` so every claim stays auditable.
    - Use respectful, bias-free clinical terminology on health and psychology topics without sounding robotic.
+
+5. IMPORTANCE STAR RATING (1-3 STARS -> \`signalStrength\`):
+   - \`emerging\` (1 Star): Early radar / niche / watch-only. Preliminary preprint, small feasibility trial, or narrow niche tool; useful to track, no immediate workflow change required today.
+   - \`structural\` (2 Stars): Concrete workflow / cost / empirical shift. THE STANDARD BAR for most worthy signals; materially changes day-to-day practice, tooling, pricing, or UX without an urgent mandate.
+   - \`high\` (3 Stars): Critical breakthrough / mandatory action. MUST BE RARE (~10-20% of signals max). Requires BOTH broad impact (most of a profession or multiple professions/companies) AND urgent actionability (binding deadline/penalty, clinical guideline/FDA-EMA shift, critical vulnerability, or >=50% capability/cost discontinuity) backed by decisive primary evidence.
+   - Profession-specific 3-star caps:
+     * \`law\` (kerem-law): Draft bills, Advocate General opinions, or non-binding bar commentary are capped at 2 stars (\`structural\`) or 1 star (\`emerging\`).
+     * \`medicine\` (selin-med): Preclinical work or small feasibility/single-center pilots are capped at 1-2 stars; 3 stars requires a practice-changing large trial or FDA/EMA/guideline mandate.
+     * \`software\` (mert-models / kaan-eng): Small benchmark bumps alone cannot get 3 stars; require major API pricing/capability discontinuity, critical security alert, or ecosystem-wide standard change.
+     * \`design\` / \`psychology\` / \`student\` (defne-design / ece-edu): Cap at 2 stars unless backed by large-scale economic/labor data, binding regulation, or major public-safety shift.
 `.trim();
 
 export const CANDIDATES_RESPONSE_SCHEMA = {
@@ -262,6 +272,25 @@ export const SKEPTIC_EVALUATION_SCHEMA = {
           worthPublishingNow: { type: 'boolean' },
           workflowShiftScore: { type: 'number', description: '0 to 3' },
           shareabilityScore: { type: 'number', description: '0 to 3' },
+          hasUrgentActionOrMandate: {
+            type: 'boolean',
+            description:
+              'True ONLY if there is a binding deadline, fine, safety/guideline shift, critical security fix, or >=50% capability/cost discontinuity.',
+          },
+          broadMultiGroupImpact: {
+            type: 'boolean',
+            description:
+              'True ONLY if this materially affects almost an entire profession or multiple professions/companies broadly.',
+          },
+          recommendedStrength: {
+            type: 'string',
+            enum: ['emerging', 'structural', 'high'],
+            description: 'emerging (1 star), structural (2 stars, default bar), high (3 stars, rare critical).',
+          },
+          importanceReason: {
+            type: 'string',
+            description: 'One concise sentence explaining the 1/2/3 star rating.',
+          },
           rejectReason: { type: 'string' },
         },
         required: [
@@ -272,6 +301,10 @@ export const SKEPTIC_EVALUATION_SCHEMA = {
           'worthPublishingNow',
           'workflowShiftScore',
           'shareabilityScore',
+          'hasUrgentActionOrMandate',
+          'broadMultiGroupImpact',
+          'recommendedStrength',
+          'importanceReason',
           'rejectReason',
         ],
       },

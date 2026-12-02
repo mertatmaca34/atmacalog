@@ -243,7 +243,11 @@ const t = UI[lang];
         cards.sort((a, b) => {
           const da = a.getAttribute('data-published') || '';
           const db = b.getAttribute('data-published') || '';
-          return activeSort === 'newest' ? db.localeCompare(da) : da.localeCompare(db);
+          const dateDiff = activeSort === 'newest' ? db.localeCompare(da) : da.localeCompare(db);
+          if (dateDiff !== 0) return dateDiff;
+          const sa = Number(a.getAttribute('data-strength-rank') || 0);
+          const sb = Number(b.getAttribute('data-strength-rank') || 0);
+          return sb - sa;
         });
         cards.forEach((c) => feedList.appendChild(c));
 

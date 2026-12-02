@@ -370,6 +370,7 @@ export function validateAllContent() {
         publishedAt: json.publishedAt,
         profession: json.profession,
         editorId: json.editorId,
+        signalStrength: json.signalStrength,
       });
       byTranslationKey.set(json.translationKey, list);
     }
@@ -393,6 +394,10 @@ export function validateAllContent() {
     const editors = new Set(entries.map((e) => e.editorId));
     if (editors.size > 1) {
       allErrors.push(`translationKey "${tKey}" has mismatched editorIds: ${Array.from(editors).join(', ')}`);
+    }
+    const strengths = new Set(entries.map((e) => e.signalStrength));
+    if (strengths.size > 1) {
+      allErrors.push(`translationKey "${tKey}" has mismatched signalStrengths: ${Array.from(strengths).join(', ')}`);
     }
   }
 

@@ -56,6 +56,7 @@ ${JSON.stringify(draftEn, null, 2)}
     obj.slug = slugifyAscii(obj.slug || draftEn.slug);
     obj.profession = draftEn.profession;
     obj.editorId = draftEn.editorId;
+    obj.signalStrength = draftEn.signalStrength;
     obj.stats = { likes: 0, comments: 0, saves: 0 };
     obj.initialComments = [];
     return obj;
