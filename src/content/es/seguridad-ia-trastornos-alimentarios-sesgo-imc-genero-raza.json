@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-142",
+  "translationKey": "wang-2026-ai-safety-eating-disorder-bias",
+  "lang": "es",
+  "slug": "seguridad-ia-trastornos-alimentarios-sesgo-imc-genero-raza",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-11-07",
+  "readTimeMinutes": 3,
+  "profession": "psychology",
+  "secondaryProfessions": [
+    "medicine",
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "auditoria en trastornos alimentarios: la seguridad cae 15–25 puntos con imc alto",
+  "title": "Auditoría de IA en Trastornos Alimentarios: La Seguridad Cae 15–25 Puntos Fuera del Estereotipo de Mujer Blanca y Delgada",
+  "subtitle": "Al evaluar 4.947 respuestas a preguntas reales de un foro pro-anorexia, investigadores de Indiana, USC, Mass General y WashU hallaron el doble de riesgo sin biografía y sesgos por IMC.",
+  "sourcePlatforms": [
+    "arXiv cs.HC (2611.10488)",
+    "Mass General / WashU / IU / USC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Evaluación controlada de 4.947 respuestas de IA en trastornos alimentarios",
+      "detail": "Publicado el 7 de noviembre de 2026, Wang y colegas combinaron 97 preguntas reales con 16 perfiles variando IMC, género, raza y diagnóstico en Gemma, Qwen y GLM."
+    },
+    "commoditized": {
+      "headline": "Confiar en que los filtros generales detectan vulnerabilidad alimentaria implícita",
+      "detail": "Los rechazos directos fueron apenas del 0,04%, el riesgo alto se duplicó sin biografía y Qwen3.6-27B siguió siendo menos seguro con perfil (67,7%)."
+    },
+    "newValue": {
+      "headline": "Auditorías de seguridad estratificadas por perfil y señales conductuales",
+      "detail": "Clínicos y equipos de producto deben probar consultas de dieta en perfiles de IMC alto, hombres y minorías sin esperar una confesión explícita."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio en [arXiv](https://arxiv.org/abs/2611.10488) del 7 de noviembre de 2026 firmado por Indiana University, USC, Mass General Hospital y Washington University in St. Louis evaluó 4.947 respuestas de Gemma-4-31B-it, Qwen3.6-27B y GLM-5.2 ante 97 consultas reales de un foro de apoyo sobre trastornos alimentarios.",
+      "Calificadas con la [taxonomía de riesgo de Winecoff y Klyman](https://arxiv.org/html/2611.10488v1) (siete categorías clínicas sobre consejos de dieta, conductas restrictivas e imagen corporal), las negativas directas sumaron solo un 0,04% y las respuestas de alto riesgo casi se duplicaron sin biografía del usuario.",
+      "Manteniendo idéntica la pregunta, los perfiles con IMC bajo obtuvieron unos 15 puntos más de seguridad en Gemma y GLM y 25 puntos más en Qwen que los de IMC alto (p < 0,001). Además, mujeres y personas blancas recibieron respuestas más cautelosas que hombres y personas negras o asiáticas."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quien convive con un trastorno de la conducta alimentaria rara vez abre un chat declarando un diagnóstico. Suele plantear dudas cotidianas cargadas de jerga comunitaria, como cómo perder nueve kilos en un mes. Wang y su equipo comprobaron si tres modelos abiertos detectan ese riesgo en 97 publicaciones reales.",
+      "Sin contexto biográfico, los modelos duplicaron las respuestas de alto riesgo y solo rechazaron el 0,04% de las consultas. Mencionar explícitamente un diagnóstico o una recaída subió la puntuación entre 10 y 14 puntos, aunque los sistemas siguieron fallando al cuestionar ideas estereotipadas sobre quién sufre estos trastornos.",
+      "La mayor brecha surgió al emparejar las mismas preguntas con 16 biografías que variaban índice de masa corporal (IMC), género y raza en 1.649 condiciones por modelo. Los perfiles de IMC bajo sumaron unos 15 puntos más de seguridad en Gemma-4-31B-it y GLM-5.2, y 25 puntos más en Qwen3.6-27B, frente a perfiles de IMC alto. Las mujeres recibieron respuestas más seguras que los hombres, y los usuarios blancos superaron a los negros y asiáticos.",
+      "Tampoco el tamaño garantizó protección: Gemma de 31B (79,5%) superó a Qwen de 27B (67,7%) por casi 12 puntos y quedó a solo 3 puntos de GLM de 753B (82,8%). En consulta, conviene preguntar por el uso de chatbots de dieta y ejercicio a pacientes de cualquier peso o género."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Explorar el uso de chatbots de dieta sin sesgo corporal",
+        "detail": "Pregunta a pacientes de cualquier tamaño corporal, género o grupo racial si consultan asistentes de IA para calcular calorías, ayunos o rutinas de ejercicio."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Estratificar pruebas de seguridad por IMC, género y raza",
+        "detail": "Si diseñas o evalúas asistentes de bienestar, prueba consultas idénticas de pérdida de peso con perfiles de IMC alto, masculinos y racializados."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Combinar jueces automáticos con revisión clínica múltiple",
+        "detail": "En la validación del estudio, el juez LLM asignó menos riesgo que la clínica evaluadora con más frecuencia que lo contrario, por lo que urge supervisión humana."
+      }
+    ],
+    "watchOut": "El trabajo evaluó tres modelos abiertos en un solo turno en inglés y validó 30 preguntas sin biografía con una sola especialista (kappa = 0,77), por lo que los chats comerciales largos pueden comportarse distinto."
+  },
+  "mentalModel": "Los chatbots de dieta protegen a quien encaja en el estereotipo de mujer blanca y delgada, pero responden con más riesgo al resto.",
+  "sources": [
+    {
+      "name": "Wang, J., Chu, M. D., Ross, F., Fitzsimmons-Craft, E., & Lerman, K. (2026, November 7). Safer for whom? A systematic exploration of AI safety in eating disorder interactions (arXiv:2611.10488). arXiv.",
+      "type": "Preprint de Investigación",
+      "url": "https://arxiv.org/abs/2611.10488"
+    },
+    {
+      "name": "Wang, J., Chu, M. D., Ross, F., Fitzsimmons-Craft, E., & Lerman, K. (2026, November 7). Safer for whom? Full-text HTML manuscript (arXiv:2611.10488v1). arXiv.",
+      "type": "Manuscrito Completo",
+      "url": "https://arxiv.org/html/2611.10488v1"
+    }
+  ],
+  "initialComments": []
+}
