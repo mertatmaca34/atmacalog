@@ -152,6 +152,7 @@ export interface UIDictionary {
     muted: string;
     report: string;
   };
+  importanceLabel: string;
   signalStrength: {
     high: string;
     emerging: string;
@@ -295,6 +296,7 @@ export const UI: Record<Lang, UIDictionary> = {
       muted: 'Muted',
       report: 'Report Error / Takedown',
     },
+    importanceLabel: 'Importance',
     signalStrength: {
       high: 'High Signal',
       emerging: 'Emerging',
@@ -436,6 +438,7 @@ export const UI: Record<Lang, UIDictionary> = {
       muted: 'Silenciado',
       report: 'Reportar error / Retiro',
     },
+    importanceLabel: 'Importancia',
     signalStrength: {
       high: 'Alta Señal',
       emerging: 'Emergente',
@@ -577,6 +580,7 @@ export const UI: Record<Lang, UIDictionary> = {
       muted: 'Stummgeschaltet',
       report: 'Fehler / Löschung melden',
     },
+    importanceLabel: 'Wichtigkeit',
     signalStrength: {
       high: 'Hohes Signal',
       emerging: 'Frühsignal',
@@ -718,6 +722,7 @@ export const UI: Record<Lang, UIDictionary> = {
       muted: 'Masqué',
       report: 'Signaler / Retrait',
     },
+    importanceLabel: 'Importance',
     signalStrength: {
       high: 'Priorité Haute',
       emerging: 'Émergent',
@@ -859,6 +864,7 @@ export const UI: Record<Lang, UIDictionary> = {
       muted: 'Silenciado',
       report: 'Reportar erro / Remoção',
     },
+    importanceLabel: 'Importância',
     signalStrength: {
       high: 'Sinal Alto',
       emerging: 'Emergente',
@@ -1000,6 +1006,7 @@ export const UI: Record<Lang, UIDictionary> = {
       muted: 'Sessizde',
       report: 'Hata / Telif Bildir',
     },
+    importanceLabel: 'Önem',
     signalStrength: {
       high: 'Yüksek Öncelik',
       emerging: 'Erken Sinyal',
