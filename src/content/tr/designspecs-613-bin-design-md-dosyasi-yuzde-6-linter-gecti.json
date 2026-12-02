@@ -1,0 +1,98 @@
+{
+  "id": "SIG-2026-080",
+  "translationKey": "designspecs-design-md-github-audit-2026",
+  "lang": "tr",
+  "slug": "designspecs-613-bin-design-md-dosyasi-yuzde-6-linter-gecti",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-13",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "designspecs (613 bin dosya): github'daki design.md'lerin yalnızca %6'sı linter'dan geçti",
+  "title": "DesignSpecs 613.207 GitHub DESIGN.md dosyasını taradı: Yalnızca %6'sı Google testini geçiyor, %43'ü kontrastta takılıyor",
+  "subtitle": "Hasso Plattner Enstitüsü araştırmacıları, repolardaki DESIGN.md dosyalarının %94'ünde geçerli token ya da yapı olmadığını, bileşen yazanların da neredeyse yarısının 4,5:1 kontrastı kaçırdığını buldu.",
+  "sourcePlatforms": [
+    "arXiv (2611.17713)",
+    "GitHub (google-labs-code/design.md)",
+    "Hugging Face (DesignSpecs)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DesignSpecs, 196.585 GitHub reposunda 613.207 DESIGN.md dosyasını inceledi",
+      "detail": "Wei ve Maalej (2026), Google'ın @google/design.md 0.4.0 linter aracını çalıştırdı ve hatasız yalnızca 36.906 görsel kural dosyası buldu."
+    },
+    "commoditized": {
+      "headline": "Kodlama ajanları için repoya düz yazı marka notu bırakmak",
+      "detail": "Geçer not alan dosyaların %47,5'i bileşenleri yalnız düz yazıyla anlatıyor ve ajanları düğme durumlarını tahmine bırakıyor."
+    },
+    "newValue": {
+      "headline": "CI'da doğrulanan YAML bileşen tokenları ve 4,5:1 kontrast eşleşmeleri",
+      "detail": "Token referanslarını ve erişilebilirlik oranlarını otomatik test eden tasarım ekipleri ajanlara net sınır çiziyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Wei ve Maalej (2026), 196.585 GitHub reposundaki 613.207 [DESIGN.md](https://github.com/google-labs-code/design.md) dosyasını (Google'ın kodlama ajanları için YAML tasarım tokenlarını Markdown açıklamayla birleştiren açık formatı) inceleyen [DesignSpecs](https://arxiv.org/abs/2611.17713) çalışmasını yayınladı.",
+      "Resmi [@google/design.md](https://github.com/google-labs-code/design.md) linter kontrolünden hatasız geçebilen dosya sayısı 36.906'da (%6,0) kaldı; bunların %53,3'ü birebir kopya olduğu için elde 17.240 özgün dosya vardı.",
+      "Testi geçenlerde bile dosyaların %47,5'i bileşenleri tokensız düz yazıyla geçiştiriyor, bileşen tokenı yazanların ise %43,2'si en az bir metin çiftinde 4,5:1 WCAG kontrast uyarısı alıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Google Labs Nisan 2026'da Stitch aracındaki [DESIGN.md](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/) formatını açık kaynak yaptığından beri ürün ekipleri repolara CLAUDE.md ve SKILL.md yanına görsel kural dosyaları koymaya başladı. Wei ve Maalej (2026), Ekim 2026'da 196.585 açık GitHub reposundan 613.207 `DESIGN.md` dosyası toplayıp [DesignSpecs](https://huggingface.co/datasets/Jl-wei/DesignSpecs) veri setiyle sahadaki tabloyu ölçtü.",
+      "Dosyaların çok büyük kısmı daha ilk ayrıştırmada dökülüyor. Yalnızca 126.345 dosyada YAML başlığı vardı; resmi [@google/design.md](https://github.com/google-labs-code/design.md) 0.4.0 kontrolünde 73.774'ünde isim ya da tanınan token çıkmadı, 12.972'si hata verdi, 2.690'ının başlık sınırı bozuktu. Sadece 36.906 dosya (%6,0) geçti ve %53,3'ü birebir kopya olduğu için 17.240 özgün dosya kaldı.",
+      "Geçen dosyalarda da arayüz üretimi için kritik eksikler var. Renkler %99,5, tipografi %97,9 oranında yer alsa da bileşen tokenı yazanlar %45,3'te (7.817 dosya) kalıyor; %47,5'inde Bileşenler başlığı var ama tek bir token yok. Bileşen tokenı tanımlayan 7.817 dosyanın %88,8'inde hiçbir bileşenin kullanmadığı renkler duruyor, %43,2'si 4,5:1 kontrast uyarısı veriyor ve %46,5'i Material Design 3 rollerini kopyalarken %35,2'sinde Inter fontu seçilmiş.",
+      "Kodlama ajanlarına `DESIGN.md` veren tasarım ekiplerinin bu dosyaları birleştirme öncesi otomatik linter kapısından geçirmesi şart. Düz yazı marka notları ajanlara yetmiyor; bileşen tokenlarını YAML içine alıp 4,5:1 kontrastı doğrulamak gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Repodaki DESIGN.md dosyasını resmi linter ile tara",
+        "detail": "`npx -p @google/design.md designmd lint DESIGN.md` komutunu çalıştırıp bozuk YAML başlıklarını, boş tokenları ve 4,5:1 altı kontrastları düzelt."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Düz yazı bileşen kurallarını YAML tokenlarına taşı",
+        "detail": "Düğme, kart ve form durumlarını serbest Markdown paragraflarından çıkarıp kodlama ajanlarının okuyabileceği yapısal bileşen bloklarına geçir."
+      },
+      {
+        "timeframe": "Çeyrek Dönem",
+        "title": "Ajan beceri klasörlerini hazır şablonlara karşı denetle",
+        "detail": "`.agents/` ve `.claude/` içindeki kopya Material renklerinin veya varsayılan Inter ölçeklerinin kendi ürün kimliğini ezmesini engelle."
+      }
+    ],
+    "watchOut": "GitHub araması özel repoları ve büyük dosyaları kapsamıyor; ayrıca linter canlı uygulamadaki CSS çıktısını değil dosyadaki token çiftlerini ölçüyor."
+  },
+  "mentalModel": "GitHub'daki DESIGN.md dosyalarının çoğu yapı veya kontrastta kalıyor, ajanlara vermeden önce bileşen tokenlarını lint edin.",
+  "sources": [
+    {
+      "name": "Wei, J., & Maalej, W. (2026, November 13). DesignSpecs: A DESIGN.md dataset of visual design specifications for AI agents. arXiv:2611.17713.",
+      "type": "Bilimsel Ön Baskı",
+      "url": "https://arxiv.org/abs/2611.17713"
+    },
+    {
+      "name": "Google Labs. (2026). DESIGN.md: A format specification for describing a visual identity to coding agents (Version 0.4.0). GitHub.",
+      "type": "Resmi Şartname",
+      "url": "https://github.com/google-labs-code/design.md"
+    },
+    {
+      "name": "Xu, C. (2026, April 21). Stitch app's DESIGN.md format is now open-source for designers. Google Labs.",
+      "type": "Resmi Duyuru",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/"
+    },
+    {
+      "name": "Wei, J., & Maalej, W. (2026). DesignSpecs: 36,906 DESIGN.md files from 15,794 GitHub repositories [Dataset]. Hugging Face.",
+      "type": "Açık Veri Seti",
+      "url": "https://huggingface.co/datasets/Jl-wei/DesignSpecs"
+    }
+  ],
+  "initialComments": []
+}

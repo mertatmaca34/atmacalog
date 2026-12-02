@@ -1,0 +1,98 @@
+{
+  "id": "SIG-2026-080",
+  "translationKey": "designspecs-design-md-github-audit-2026",
+  "lang": "fr",
+  "slug": "designspecs-audit-613k-fichiers-design-md-6-pour-cent-valides",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-13",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "designspecs (613k fichiers) : seuls 6% des design.md passent le linter google",
+  "title": "DesignSpecs audite 613 207 fichiers DESIGN.md sur GitHub : seuls 6% passent le linter Google et 43% ratent le contraste",
+  "subtitle": "Des chercheurs de l'Institut Hasso-Plattner montrent que 94% des DESIGN.md manquent de tokens valides ou d'une structure propre, et près de la moitié des specs composants échouent au ratio 4,5:1.",
+  "sourcePlatforms": [
+    "arXiv (2611.17713)",
+    "GitHub (google-labs-code/design.md)",
+    "Hugging Face (DesignSpecs)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DesignSpecs a passé au crible 613 207 fichiers DESIGN.md sur GitHub",
+      "detail": "Wei et Maalej (2026) ont utilisé le linter officiel @google/design.md 0.4.0 et n'ont retenu que 36 906 fichiers sans erreur."
+    },
+    "commoditized": {
+      "headline": "Déposer des notes de marque en texte brut pour les agents de code",
+      "detail": "47,5% des fichiers conformes décrivent les composants uniquement en prose, laissant les agents deviner états et couleurs."
+    },
+    "newValue": {
+      "headline": "Des tokens YAML de composants vérifiés en CI avec contraste 4,5:1",
+      "detail": "Les équipes qui contrôlent références et accessibilité transforment DESIGN.md en contrat fiable pour les agents UI."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Wei et Maalej (2026) ont publié [DesignSpecs](https://arxiv.org/abs/2611.17713), un audit de 613 207 fichiers [DESIGN.md](https://github.com/google-labs-code/design.md) (le format ouvert de Google mêlant tokens YAML et Markdown pour les agents de code) dans 196 585 dépôts GitHub.",
+      "Seuls 36 906 fichiers (6,0%) passent le linter officiel [@google/design.md](https://github.com/google-labs-code/design.md) sans erreur, soit 17 240 spécifications uniques car 53,3% sont des copies identiques.",
+      "Même parmi ces fichiers valides, 47,5% rédigent les composants en prose sans aucun token dédié, et 43,2% des specs dotées de tokens composants échouent sous le seuil WCAG de 4,5:1."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Depuis que Google Labs a ouvert le format [DESIGN.md](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/) issu de Stitch en avril 2026, les équipes produit placent des règles visuelles à côté de CLAUDE.md et SKILL.md dans leurs dépôts. Wei et Maalej (2026) ont mesuré l'écart réel en collectant 613 207 fichiers `DESIGN.md` dans 196 585 dépôts publics en octobre 2026 via le jeu de données [DesignSpecs](https://huggingface.co/datasets/Jl-wei/DesignSpecs).",
+      "L'immense majorité échoue avant même d'aider un agent. Seuls 126 345 comportaient un en-tête YAML, et sous le linter officiel [@google/design.md](https://github.com/google-labs-code/design.md) 0.4.0, 73 774 manquaient de nom ou de tokens reconnus, 12 972 levaient des erreurs et 2 690 cassaient les balises YAML. À la fin, 36 906 fichiers (6,0%) passent le filtre, dont 53,3% de clones exacts, laissant 17 240 contenus uniques.",
+      "Les fichiers valides restent souvent incomplets pour l'interface réelle. Si 99,5% déclarent des couleurs et 97,9% une typographie, seuls 45,3% (7 817 fichiers) définissent des tokens de composants, alors que 47,5% possèdent une section Composants purement textuelle. Parmi ces 7 817 fichiers, 88,8% déclarent des couleurs jamais utilisées par un composant, 43,2% déclenchent une alerte sous 4,5:1 et 46,5% copient Material Design 3 avec Inter dans 35,2% des cas.",
+      "Les équipes design qui confient `DESIGN.md` aux agents de code doivent bloquer les fichiers non validés dès la CI. Il faut sortir les règles de composants du texte libre vers des tokens YAML et vérifier chaque paire au ratio 4,5:1 avant fusion."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Passer le linter officiel sur les DESIGN.md du dépôt",
+        "detail": "Exécutez `npx -p @google/design.md designmd lint DESIGN.md` pour corriger en-têtes cassés, références mortes et contrastes inférieurs à 4,5:1."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Convertir les notes de composants en tokens YAML structurés",
+        "detail": "Sortez boutons, cartes et champs du texte Markdown pour déclarer états et couleurs directement dans le bloc composants."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Nettoyer les dossiers de skills des thèmes génériques copiés",
+        "detail": "Vérifiez `.agents/` et `.claude/` afin que des modèles Material ou la police Inter par défaut n'écrasent pas votre système visuel."
+      }
+    ],
+    "watchOut": "La recherche GitHub exclut les dépôts privés et les très gros fichiers, et le linter teste les paires de tokens déclarées plutôt que le CSS rendu."
+  },
+  "mentalModel": "La quasi-totalité des DESIGN.md sur GitHub échoue au parsing ou au contraste, alors passez vos tokens composants au linter avant tout agent.",
+  "sources": [
+    {
+      "name": "Wei, J., & Maalej, W. (2026, November 13). DesignSpecs: A DESIGN.md dataset of visual design specifications for AI agents. arXiv:2611.17713.",
+      "type": "Prépublication Scientifique",
+      "url": "https://arxiv.org/abs/2611.17713"
+    },
+    {
+      "name": "Google Labs. (2026). DESIGN.md: A format specification for describing a visual identity to coding agents (Version 0.4.0). GitHub.",
+      "type": "Spécification Officielle",
+      "url": "https://github.com/google-labs-code/design.md"
+    },
+    {
+      "name": "Xu, C. (2026, April 21). Stitch app's DESIGN.md format is now open-source for designers. Google Labs.",
+      "type": "Annonce Officielle",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/"
+    },
+    {
+      "name": "Wei, J., & Maalej, W. (2026). DesignSpecs: 36,906 DESIGN.md files from 15,794 GitHub repositories [Dataset]. Hugging Face.",
+      "type": "Jeu de Données Ouvert",
+      "url": "https://huggingface.co/datasets/Jl-wei/DesignSpecs"
+    }
+  ],
+  "initialComments": []
+}
