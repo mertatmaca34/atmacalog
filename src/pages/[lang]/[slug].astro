@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModelRankingChart from '../../components/ModelRankingChart.astro';
 import ShiftCard from '../../components/ShiftCard.astro';
+import { getRankingChartContext } from '../../data/model-rankings';
 import { UI, type Lang } from '../../i18n/ui';
 import { buildSignalJsonLd } from '../../lib/seo';
 import {
@@ -31,6 +33,7 @@ const gundemSignals = getGundemSignals(langSignals);
 const langLinks = buildLanguageSwitchMap(allSignals, signal.translationKey);
 const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog.com';
 const articleJsonLd = buildSignalJsonLd(siteBase, lang, signal);
+const rankingContext = getRankingChartContext(signal.translationKey);
 ---
 
 <BaseLayout
@@ -56,6 +59,19 @@ const articleJsonLd = buildSignalJsonLd(siteBase, lang, signal);
       </a>
     </div>
 
-    <ShiftCard signal={signal} lang={lang} variant="detail" />
+    <ShiftCard signal={signal} lang={lang} variant="detail">
+      {
+        rankingContext.shouldShow && (
+          <div class="mt-7 border-t border-[#E6E6E6] pt-6 dark:border-[#202020]">
+            <ModelRankingChart
+              lang={lang}
+              signals={langSignals}
+              variant="post"
+              focusStep={rankingContext.focusStep}
+            />
+          </div>
+        )
+      }
+    </ShiftCard>
   </main>
 </BaseLayout>

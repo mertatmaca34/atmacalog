@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ModelRankingChart from '../../components/ModelRankingChart.astro';
 import ProfessionBar from '../../components/ProfessionBar.astro';
 import ShiftCard from '../../components/ShiftCard.astro';
 import { SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
@@ -37,10 +36,6 @@ const langLinks = buildLanguageSwitchMap(allSignals);
   <!-- Center Medium-proportioned Main Feed -->
   <main class="mx-auto w-full max-w-[720px] px-4 py-6 sm:px-8 sm:py-7">
     <ProfessionBar lang={lang} counts={counts} />
-
-    <div class="mt-4 mb-2">
-      <ModelRankingChart lang={lang} signals={signals} variant="compact" />
-    </div>
 
     <div id="feed-posts-list" class="mt-2">
       {signals.map((signal) => <ShiftCard signal={signal} lang={lang} variant="feed" />)}

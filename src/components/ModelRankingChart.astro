@@ -2,6 +2,7 @@
 import { formatSignalDate, type Lang } from '../i18n/ui';
 import {
   computeRankingSnapshots,
+  formatFocusedRankingHeadline,
   MODEL_RELEASES,
   RANKING_BENCHMARK_META,
   RANKING_COPY,
@@ -11,48 +12,68 @@ import type { SignalData } from '../lib/signals';
 interface Props {
   lang: Lang;
   signals: SignalData[];
-  variant?: 'compact' | 'full';
+  variant?: 'post' | 'full';
+  focusStep?: number | null;
 }
 
-const { lang, signals, variant = 'compact' } = Astro.props;
+const { lang, signals, variant = 'post', focusStep = null } = Astro.props;
 const copy = RANKING_COPY[lang];
-const isCompact = variant === 'compact';
+const isPost = variant === 'post';
+
+const scopedReleases =
+  focusStep !== null && focusStep >= 0 && focusStep < MODEL_RELEASES.length
+    ? MODEL_RELEASES.slice(0, focusStep + 1)
+    : MODEL_RELEASES;
 
 const slugByTranslationKey = new Map<string, string>(
   signals.filter((s) => s.lang === lang).map((s) => [s.translationKey, s.slug])
 );
 
 const hrefByModelId = new Map<string, string | null>(
-  MODEL_RELEASES.map((m) => {
+  scopedReleases.map((m) => {
     const slug = slugByTranslationKey.get(m.translationKey);
     return [m.id, slug ? `/${lang}/${slug}/` : null];
   })
 );
 
-const snapshots = computeRankingSnapshots(MODEL_RELEASES);
+const snapshots = computeRankingSnapshots(scopedReleases);
 const totalSteps = snapshots.length;
 const lastStep = totalSteps - 1;
 const finalSnapshot = snapshots[lastStep];
 
+const focusedHeadline =
+  focusStep !== null && focusStep >= 0 && focusStep < MODEL_RELEASES.length
+    ? formatFocusedRankingHeadline(
+        lang,
+        finalSnapshot.releasedModel.name,
+        finalSnapshot.releasedRank,
+        finalSnapshot.releasedModel.indexScore,
+        formatSignalDate(finalSnapshot.date, lang),
+        totalSteps
+      )
+    : null;
+const headingTitle = focusedHeadline ? focusedHeadline.title : copy.title;
+const headingSubtitle = focusedHeadline ? focusedHeadline.subtitle : copy.subtitle;
+
 // Geometry constants for SVG Bump Chart & Score Trajectory Chart
-const vbWidth = isCompact ? 680 : 780;
-const vbHeight = isCompact ? 290 : 345;
+const vbWidth = isPost ? 660 : 780;
+const vbHeight = isPost ? Math.max(175, Math.min(295, 100 + totalSteps * 18)) : 345;
 const padLeft = 34;
-const padRight = isCompact ? 118 : 134;
+const padRight = isPost ? 124 : 134;
 const padTop = 20;
 const padBottom = 38;
 const plotW = vbWidth - padLeft - padRight;
 const plotH = vbHeight - padTop - padBottom;
 
 const colX = (stepIdx: number): number => {
-  if (totalSteps <= 1) return padLeft;
+  if (totalSteps <= 1) return Number((padLeft + plotW * 0.42).toFixed(1));
   return Number((padLeft + (stepIdx / (totalSteps - 1)) * plotW).toFixed(1));
 };
 
-const colBandWidth = Number((plotW / Math.max(1, totalSteps - 1)).toFixed(1));
+const colBandWidth = Number((totalSteps <= 1 ? 64 : plotW / (totalSteps - 1)).toFixed(1));
 
 const rankY = (rank: number): number => {
-  if (totalSteps <= 1) return padTop;
+  if (totalSteps <= 1) return Number((padTop + plotH * 0.35).toFixed(1));
   return Number((padTop + ((rank - 1) / (totalSteps - 1)) * plotH).toFixed(1));
 };
 
@@ -91,7 +112,7 @@ interface BumpPoint {
   dateLabel: string;
 }
 
-const modelSeries = MODEL_RELEASES.map((model, launchIdx) => {
+const modelSeries = scopedReleases.map((model, launchIdx) => {
   const points: BumpPoint[] = [];
   for (let s = launchIdx; s < totalSteps; s++) {
     const row = snapshots[s].standings.find((r) => r.model.id === model.id)!;
@@ -132,29 +153,35 @@ const modelSeries = MODEL_RELEASES.map((model, launchIdx) => {
 
 // Build step-function Frontier Ceiling (#1 score envelope) path and area fill
 const envelopeLineParts: string[] = [];
-snapshots.forEach((snap, idx) => {
-  const x = colX(idx);
-  const y = scoreY(snap.leaderScore);
-  if (idx === 0) {
-    envelopeLineParts.push(`M ${x} ${y}`);
-  } else {
-    const prevY = scoreY(snapshots[idx - 1].leaderScore);
-    envelopeLineParts.push(`L ${x} ${prevY} L ${x} ${y}`);
-  }
-});
+if (snapshots.length === 1) {
+  const onlyY = scoreY(snapshots[0].leaderScore);
+  envelopeLineParts.push(`M ${padLeft} ${onlyY} L ${colX(0)} ${onlyY}`);
+} else {
+  snapshots.forEach((snap, idx) => {
+    const x = colX(idx);
+    const y = scoreY(snap.leaderScore);
+    if (idx === 0) {
+      envelopeLineParts.push(`M ${x} ${y}`);
+    } else {
+      const prevY = scoreY(snapshots[idx - 1].leaderScore);
+      envelopeLineParts.push(`L ${x} ${prevY} L ${x} ${y}`);
+    }
+  });
+}
 const envelopeLinePath = envelopeLineParts.join(' ');
 const bottomBaselineY = scoreY(scoreMin);
-const envelopeAreaPath = `${envelopeLinePath} L ${colX(lastStep)} ${bottomBaselineY} L ${colX(0)} ${bottomBaselineY} Z`;
+const envelopeStartX = snapshots.length === 1 ? padLeft : colX(0);
+const envelopeAreaPath = `${envelopeLinePath} L ${colX(lastStep)} ${bottomBaselineY} L ${envelopeStartX} ${bottomBaselineY} Z`;
 
 // Crown handoffs (every step where #1 changed)
 const crownHandoffs = snapshots.filter((s) => s.isNewLeader);
 
-// Initial server-rendered rows for progressive enhancement / SEO
-const initialRows = isCompact ? finalSnapshot.standings.slice(0, 5) : finalSnapshot.standings;
+// Show all active rows up to the selected release so every displaced rank is visible
+const initialRows = finalSnapshot.standings;
 
 // Client-side JSON payload
 const clientPayload = {
-  isCompact,
+  isCompact: false,
   lastStep,
   copy: {
     stepPrefix: copy.stepPrefix,
@@ -212,8 +239,11 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
   data-ranking-chart
   data-mode="bump"
   data-active-step={String(lastStep)}
-  data-compact={isCompact ? 'true' : 'false'}
-  class="al-ranking-card rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-4 sm:p-5 dark:border-[#222222] dark:bg-[#151515]"
+  data-variant={variant}
+  class:list={[
+    'al-ranking-card rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] dark:border-[#222222] dark:bg-[#151515]',
+    isPost ? 'p-4 sm:p-5' : 'p-4 sm:p-5',
+  ]}
 >
   <script type="application/json" data-ranking-payload set:html={safePayloadJson}></script>
 
@@ -235,14 +265,14 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
         </a>
       </div>
       <h2 class="mt-1 text-[16px] font-semibold tracking-tight text-[#141414] sm:text-[17.5px] dark:text-[#F3F3F3]">
-        {copy.title}
+        {headingTitle}
       </h2>
       <p class="mt-0.5 text-[12.5px] leading-snug text-[#666666] dark:text-[#8E8E8E]">
-        {copy.subtitle}
+        {headingSubtitle}
       </p>
     </div>
 
-    <!-- Header Controls: Mode Switch + Full View / Collapse -->
+    <!-- Header Controls: Mode Switch + Full Timeline Link -->
     <div class="flex shrink-0 flex-wrap items-center gap-2">
       <div
         role="group"
@@ -268,7 +298,7 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
       </div>
 
       {
-        isCompact && (
+        isPost && (
           <a
             href={`/${lang}/rankings/`}
             class="inline-flex h-7 items-center gap-1 rounded-full border border-[#E2E2E2] px-2.5 text-[11px] font-medium text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:text-[#B5B5B5]"
@@ -276,31 +306,6 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
             <span>{copy.fullViewLink}</span>
             <span aria-hidden="true">→</span>
           </a>
-        )
-      }
-
-      {
-        isCompact && (
-          <button
-            type="button"
-            data-ranking-collapse-btn
-            aria-expanded="true"
-            aria-label={copy.collapseAria}
-            class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E2E2E2] text-[#666666] transition-colors hover:bg-[#F3F3F3] hover:text-[#111111] dark:border-[#2A2A2A] dark:text-[#9A9A9A] dark:hover:bg-[#222222] dark:hover:text-[#F2F2F2]"
-          >
-            <svg
-              data-collapse-chevron
-              viewBox="0 0 24 24"
-              class="h-3.5 w-3.5 transition-transform"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <polyline points="18 15 12 9 6 15" />
-            </svg>
-          </button>
         )
       }
     </div>
@@ -320,7 +325,7 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
           viewBox={`0 0 ${vbWidth} ${vbHeight}`}
           class="h-auto w-full select-none"
           role="img"
-          aria-label={copy.title}
+          aria-label={headingTitle}
         >
           <!-- Horizontal rank gridlines (#1..#11) -->
           {
@@ -636,64 +641,68 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
     </div>
 
     <!-- Interactive Scrubber & Playback Controls -->
-    <div class="mt-3 flex flex-wrap items-center gap-2.5 rounded-lg border border-[#ECECEC] bg-[#FAFAFA] px-3 py-2 dark:border-[#242424] dark:bg-[#191919]">
-      <div class="flex items-center gap-1">
-        <button
-          type="button"
-          data-step-prev
-          aria-label={copy.prevAria}
-          class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#E0E0E0] bg-[#FFFFFF] text-[#404040] transition-colors hover:border-[#BDBDBD] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#2E2E2E] dark:bg-[#222222] dark:text-[#D4D4D4]"
-        >
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
+    {
+      totalSteps > 1 && (
+        <div class="mt-3 flex flex-wrap items-center gap-2.5 rounded-lg border border-[#ECECEC] bg-[#FAFAFA] px-3 py-2 dark:border-[#242424] dark:bg-[#191919]">
+          <div class="flex items-center gap-1">
+            <button
+              type="button"
+              data-step-prev
+              aria-label={copy.prevAria}
+              class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#E0E0E0] bg-[#FFFFFF] text-[#404040] transition-colors hover:border-[#BDBDBD] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#2E2E2E] dark:bg-[#222222] dark:text-[#D4D4D4]"
+            >
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
 
-        <button
-          type="button"
-          data-step-play
-          data-playing="false"
-          aria-label={copy.playAria}
-          class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] text-[var(--al-accent)] transition-opacity hover:opacity-85"
-        >
-          <svg data-play-icon viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
-            <polygon points="7 5 19 12 7 19 7 5" />
-          </svg>
-          <svg data-pause-icon viewBox="0 0 24 24" class="hidden h-3.5 w-3.5" fill="currentColor">
-            <rect x="6" y="5" width="4" height="14" />
-            <rect x="14" y="5" width="4" height="14" />
-          </svg>
-        </button>
+            <button
+              type="button"
+              data-step-play
+              data-playing="false"
+              aria-label={copy.playAria}
+              class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] text-[var(--al-accent)] transition-opacity hover:opacity-85"
+            >
+              <svg data-play-icon viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
+                <polygon points="7 5 19 12 7 19 7 5" />
+              </svg>
+              <svg data-pause-icon viewBox="0 0 24 24" class="hidden h-3.5 w-3.5" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" />
+                <rect x="14" y="5" width="4" height="14" />
+              </svg>
+            </button>
 
-        <button
-          type="button"
-          data-step-next
-          aria-label={copy.nextAria}
-          class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#E0E0E0] bg-[#FFFFFF] text-[#404040] transition-colors hover:border-[#BDBDBD] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#2E2E2E] dark:bg-[#222222] dark:text-[#D4D4D4]"
-        >
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
-      </div>
+            <button
+              type="button"
+              data-step-next
+              aria-label={copy.nextAria}
+              class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[#E0E0E0] bg-[#FFFFFF] text-[#404040] transition-colors hover:border-[#BDBDBD] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#2E2E2E] dark:bg-[#222222] dark:text-[#D4D4D4]"
+            >
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
 
-      <input
-        type="range"
-        min="0"
-        max={String(lastStep)}
-        value={String(lastStep)}
-        data-step-slider
-        aria-label={copy.stepPrefix}
-        class="h-1.5 min-w-[140px] flex-1 cursor-pointer accent-[var(--al-accent)]"
-      />
+          <input
+            type="range"
+            min="0"
+            max={String(lastStep)}
+            value={String(lastStep)}
+            data-step-slider
+            aria-label={copy.stepPrefix}
+            class="h-1.5 min-w-[140px] flex-1 cursor-pointer accent-[var(--al-accent)]"
+          />
 
-      <span
-        data-step-counter
-        class="shrink-0 font-mono text-[11px] font-medium tabular-nums text-[#525252] dark:text-[#B5B5B5]"
-      >
-        {`${copy.stepPrefix} ${lastStep + 1}/${totalSteps} · ${formatSignalDate(finalSnapshot.date, lang)}`}
-      </span>
-    </div>
+          <span
+            data-step-counter
+            class="shrink-0 font-mono text-[11px] font-medium tabular-nums text-[#525252] dark:text-[#B5B5B5]"
+          >
+            {`${copy.stepPrefix} ${lastStep + 1}/${totalSteps} · ${formatSignalDate(finalSnapshot.date, lang)}`}
+          </span>
+        </div>
+      )
+    }
 
     <!-- Selected Release Callout Banner -->
     <div
@@ -846,26 +855,11 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
           }
         </tbody>
       </table>
-
-      {
-        isCompact && (
-          <div class="mt-2.5 flex justify-center">
-            <button
-              type="button"
-              data-toggle-all-rows
-              data-show-all="false"
-              class="cursor-pointer rounded-full border border-[#E2E2E2] px-3 py-1 font-mono text-[11px] text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2B2B2B] dark:text-[#A3A3A3]"
-            >
-              {`${copy.showAllRows} (${totalSteps})`}
-            </button>
-          </div>
-        )
-      }
     </div>
 
     <!-- #1 Leadership Handoffs Strip (Full Page) -->
     {
-      !isCompact && (
+      !isPost && (
         <div class="mt-5 border-t border-[#ECECEC] pt-4 dark:border-[#222222]">
           <h3 class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#737373] dark:text-[#888888]">
             {copy.crownHistoryTitle}

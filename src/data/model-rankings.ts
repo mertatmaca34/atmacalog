@@ -610,3 +610,66 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
 };
+
+export const GENERAL_LLM_CHART_KEYS = new Set<string>([
+  'november-2026-frontier-pricing-routing',
+]);
+
+export interface RankingChartContext {
+  shouldShow: boolean;
+  focusStep: number | null;
+}
+
+export function getRankingChartContext(translationKey: string): RankingChartContext {
+  const stepIdx = MODEL_RELEASES.findIndex((m) => m.translationKey === translationKey);
+  if (stepIdx >= 0) {
+    return { shouldShow: true, focusStep: stepIdx };
+  }
+  if (GENERAL_LLM_CHART_KEYS.has(translationKey)) {
+    return { shouldShow: true, focusStep: null };
+  }
+  return { shouldShow: false, focusStep: null };
+}
+
+export function formatFocusedRankingHeadline(
+  lang: Lang,
+  modelName: string,
+  rank: number,
+  score: number,
+  dateLabel: string,
+  activeModelCount: number
+): { title: string; subtitle: string } {
+  switch (lang) {
+    case 'tr':
+      return {
+        title: `${modelName} Çıkışıyla Genel Sıralama (#${rank} · ${score} puan)`,
+        subtitle: `${dateLabel} itibarıyla o güne kadar çıkan ${activeModelCount} model arasındaki genel konum ve değişim`,
+      };
+    case 'es':
+      return {
+        title: `Ranking General tras el Lanzamiento de ${modelName} (#${rank} · ${score} pts)`,
+        subtitle: `Posición general y variación entre los ${activeModelCount} modelos lanzados hasta el ${dateLabel}`,
+      };
+    case 'de':
+      return {
+        title: `Gesamtrangliste zum Start von ${modelName} (Platz #${rank} · ${score} Pkt.)`,
+        subtitle: `Positionierung und Verschiebung unter den ${activeModelCount} bis ${dateLabel} gestarteten Modellen`,
+      };
+    case 'fr':
+      return {
+        title: `Classement Général à la Sortie de ${modelName} (#${rank} · ${score} pts)`,
+        subtitle: `Positionnement et évolution parmi les ${activeModelCount} modèles lancés jusqu’au ${dateLabel}`,
+      };
+    case 'pt':
+      return {
+        title: `Ranking Geral no Lançamento do ${modelName} (#${rank} · ${score} pts)`,
+        subtitle: `Posição geral e variação entre os ${activeModelCount} modelos lançados até ${dateLabel}`,
+      };
+    case 'en':
+    default:
+      return {
+        title: `Overall Ranking on ${modelName} Launch (#${rank} · ${score} pts)`,
+        subtitle: `Standing and rank shifts across all ${activeModelCount} tracked models shipped by ${dateLabel}`,
+      };
+  }
+}
