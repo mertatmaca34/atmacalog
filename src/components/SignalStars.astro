@@ -5,18 +5,17 @@ import { STRENGTH_RANK, type SignalData } from '../lib/signals';
 interface Props {
   strength: SignalData['signalStrength'];
   lang: Lang;
-  showLabel?: boolean;
   compact?: boolean;
 }
 
-const { strength, lang, showLabel = false, compact = false } = Astro.props;
+const { strength, lang, compact = false } = Astro.props;
 const t = UI[lang];
 const stars = STRENGTH_RANK[strength] ?? 2;
 const label = t.signalStrength[strength];
 const ariaLabel = `${label} (${stars}/3)`;
 const isHigh = stars === 3;
 const isStructural = stars === 2;
-const starSize = compact ? 'h-2.5 w-2.5' : 'h-3.5 w-3.5';
+const starSize = compact ? 'h-2.5 w-2.5' : 'h-4 w-4';
 ---
 
 <span
@@ -25,38 +24,34 @@ const starSize = compact ? 'h-2.5 w-2.5' : 'h-3.5 w-3.5';
   title={ariaLabel}
   data-signal-stars={stars}
   class:list={[
-    'inline-flex items-center',
-    showLabel
-      ? isHigh
-        ? 'gap-1.5 rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--al-accent)]'
-        : 'gap-1.5 rounded-full border border-[#E2E2E2] bg-[#F5F5F5] px-2 py-0.5 text-[11px] font-medium text-[#525252] dark:border-[#282828] dark:bg-[#191919] dark:text-[#A3A3A3]'
-      : 'gap-0.5 align-middle',
+    'inline-flex shrink-0 items-center align-middle',
+    compact ? 'gap-[1.5px]' : 'gap-1',
   ]}
 >
-  <span class="inline-flex items-center gap-[1.5px]" aria-hidden="true">
-    {
-      [1, 2, 3].map((slot) => {
-        const filled = slot <= stars;
-        return (
-          <svg
-            viewBox="0 0 24 24"
-            class:list={[
-              starSize,
-              'shrink-0',
-              filled
-                ? isHigh
-                  ? 'fill-[var(--al-accent)] text-[var(--al-accent)]'
-                  : isStructural
-                    ? 'fill-[#666666] text-[#666666] dark:fill-[#B0B0B0] dark:text-[#B0B0B0]'
-                    : 'fill-[#8E8E8E] text-[#8E8E8E] dark:fill-[#7A7A7A] dark:text-[#7A7A7A]'
-                : 'fill-[#E2E2E2] text-[#E2E2E2] dark:fill-[#2B2B2B] dark:text-[#2B2B2B]',
-            ]}
-          >
-            <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z" />
-          </svg>
-        );
-      })
-    }
-  </span>
-  {showLabel && <span>{label}</span>}
+  {
+    [1, 2, 3].map((slot) => {
+      const filled = slot <= stars;
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          class:list={[
+            starSize,
+            'shrink-0',
+            filled
+              ? isHigh
+                ? 'fill-[var(--al-accent)] stroke-[var(--al-accent)] text-[var(--al-accent)]'
+                : isStructural
+                  ? 'fill-[#4A4A4A] stroke-[#4A4A4A] text-[#4A4A4A] dark:fill-[#B8B8B8] dark:stroke-[#B8B8B8] dark:text-[#B8B8B8]'
+                  : 'fill-[#9A9A9A] stroke-[#9A9A9A] text-[#9A9A9A] dark:fill-[#707070] dark:stroke-[#707070] dark:text-[#707070]'
+              : 'fill-none stroke-[#C4C4C4] text-[#C4C4C4] dark:stroke-[#4A4A4A] dark:text-[#4A4A4A]',
+          ]}
+          stroke-width={filled ? '1.2' : '1.75'}
+          stroke-linejoin="round"
+        >
+          <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z" />
+        </svg>
+      );
+    })
+  }
 </span>
