@@ -1,0 +1,92 @@
+{
+  "id": "SIG-2026-119",
+  "translationKey": "github-microsoft-agent-host-protocol-multi-client",
+  "lang": "tr",
+  "slug": "github-microsoft-agent-host-protocol-coklu-cihaz-oturumlari",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-17",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "github ve microsoft, coklu cihaz ajan oturumlari icin agent host protocolu acti",
+  "title": "GitHub ve Microsoft, Kodlama Ajanlarını Tek Bir IDE Penceresinden Kurtaran Agent Host Protocol'ü Açık Kaynak Yaptı",
+  "subtitle": "Copilot Chat'in 400 bin satırlık yapısını TypeScript ve Rust sunucularına taşıyan açık standart, masaüstünde başlayan ajan işini mobilden yönetmeyi sağlıyor.",
+  "sourcePlatforms": [
+    "GitHub Engineering",
+    "Microsoft Open Source"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "400 bin satırlık Copilot eklentisi VS Code penceresinden dışarı taşındı",
+      "detail": "GitHub ve Microsoft, MIT lisanslı Agent Host Protocol (v1.1.0) standardını iki ayrı sunucu (TypeScript ve Rust) ve beş istemciyle devreye aldı."
+    },
+    "commoditized": {
+      "headline": "Tek editöre bağlı ajan eklentileri ve her ekran için ayrı bağdaştırıcılar",
+      "detail": "Ajan ömrünü IDE sürecine bağlamak pencere kapanınca işi kesiyor ve ekipleri her istemci için N:M entegrasyon yüküne sokuyor."
+    },
+    "newValue": {
+      "headline": "Sunucu merkezli durum yönetimi ve kesinti sonrası eşitleme",
+      "detail": "Ekipler bağımsız bir ajan sunucusu kurup editör, terminal, web paneli ve mobil uygulamaları aynı canlı oturuma bağlıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "17 Kasım 2026'da GitHub mühendisleri, uzun süreli kodlama ajanlarını tek bir editör penceresinden ayıran MIT lisanslı [Agent Host Protocol (AHP)](https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/) standardını paylaştı.",
+      "Her istemciyi saf durum azaltıcılar ve [URI tabanlı kanallar](https://microsoft.github.io/agent-host-protocol/) (paylaşımlı oturum, sohbet ve terminal akışları) üstünden eşitleyen yapı, ağ kopsa bile masaüstü, web ve mobil ekranları aynı noktada tutuyor.",
+      "Açık kaynak [microsoft/agent-host-protocol](https://github.com/microsoft/agent-host-protocol) deposu TypeScript, Rust, Kotlin, Swift, Go ve .NET paketleri sunarken topluluk sunucuları Claude Code, Codex ve pi oturumlarını da AHP üstünden açıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Kodlama ajanları artık saatlerce kendi başına çalışabiliyor, ancak ajan motoru editör penceresinin içinde kaldığında bu akış kolayca bozuluyor. GitHub'ın Copilot Chat eklentisi VS Code'un eklenti ömrüne bağlı 400.000 satırı aşan bir TypeScript yığınına dönmüştü: pencereyi kapatmak, editörü güncellemek veya SSH bağlantısını düşürmek işi durduruyor, iOS, Android ve masaüstü uygulamaları ise birbirinden ayrı bulut köprüleri kurmak zorunda kalıyordu.",
+      "Microsoft ve GitHub bu N:M karmaşasını bitirmek için oturum katmanını MIT lisanslı [Agent Host Protocol (AHP)](https://microsoft.github.io/agent-host-protocol/) standardına (sürüm v1.1.0) ayırdı. Modelin nasıl düşündüğüne karışmak yerine `root`, `session` ve `chat` (isteğe bağlı olarak terminal, otomasyon, MCP ve OpenTelemetry) kanallarını tanımlayan AHP, tüm ekran değişikliklerini sıralı eylemler ve saf durum azaltıcılar üzerinden taşıyor.",
+      "Sunucu tek karar verici olarak [yazma öncesi uzlaştırma](https://github.com/microsoft/agent-host-protocol) (çevrimdışı istemcinin biriktirdiği onayları bağlantı gelince sunucu kaydıyla doğrulama) uyguladığı için telefondan başlattığınız bir derlemeyi trende sinyal gitse bile sonradan dizüstünden onaylayabiliyorsunuz. VS Code kendi referans sunucusunu yerelde, SSH veya konteynerlerde TypeScript ile çalıştırırken GitHub bulut tarafını beş istemciye hizmet veren Rust sunucusuyla yürütüyor.",
+      "İç geliştirici portalları kuran yazılım ekipleri için asıl kazanç taşınabilirlik. Altı resmi istemci kütüphanesi (Rust, Swift, Go ve .NET paketlerinde çoklu sunucu desteğiyle) ile `AgentConnect` gibi topluluk geçitleri, ekipleri sıfırdan ajan altyapısı yazmadan özel onay ekranları veya terminal arayüzleri bağlayabilir hale getiriyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "VS Code'un bağımsız ajan sunucusunu yerelde deneyin",
+        "detail": "Terminalde `code agent host` veya `code agent endpoints` komutunu çalıştırıp aktif kanalları ve pencereden bağımsız oturum akışını inceleyin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "İç onay panelleri için AHP paketlerini değerlendirin",
+        "detail": "Özel WebSocket şeması kurmak yerine `microsoft/agent-host-protocol` içindeki TypeScript, Go veya Rust istemci paketiyle küçük bir prototip çıkarın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Çoklu ajan geçitlerini tek istemci arayüzünde toplayın",
+        "detail": "Ekip içinde Copilot, Claude Code ve Codex aynı anda kullanılıyorsa `ahpd` veya `AgentConnect` sunucularını terminal, Slack ve web bağlantıları için test edin."
+      }
+    ],
+    "watchOut": "AHP yalnızca oturum ve arayüz durumunu eşitler; ajan mantığı, yalıtım ve araç izinleri sunucuya bırakılmıştır. PTY dışındaki kabuk çıktıları veya proje panosu bağlantıları halen özel `_meta` alanlarına dayanıyor."
+  },
+  "mentalModel": "Ajan oturum durumunu editör penceresinden ayırmak, saatler süren kodlama işlerini cihazlar arası kesintisiz akışa çevirir.",
+  "sources": [
+    {
+      "name": "Peet, C., & Lourens, R. (2026, November 17). Building the Agent Host Protocol for sessions that continue across devices. The GitHub Blog.",
+      "type": "Engineering Release",
+      "url": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/"
+    },
+    {
+      "name": "Microsoft. (2026). agent-host-protocol: Synchronized multi-client state for AI agent sessions [Software]. GitHub.",
+      "type": "Open-Source Repository",
+      "url": "https://github.com/microsoft/agent-host-protocol"
+    },
+    {
+      "name": "Microsoft. (2026). Agent Host Protocol specification (v1.1.0). GitHub Pages.",
+      "type": "Technical Specification",
+      "url": "https://microsoft.github.io/agent-host-protocol/"
+    }
+  ],
+  "initialComments": []
+}

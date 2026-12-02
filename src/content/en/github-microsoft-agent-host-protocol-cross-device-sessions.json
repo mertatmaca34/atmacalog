@@ -1,0 +1,92 @@
+{
+  "id": "SIG-2026-119",
+  "translationKey": "github-microsoft-agent-host-protocol-multi-client",
+  "lang": "en",
+  "slug": "github-microsoft-agent-host-protocol-cross-device-sessions",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-17",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "github & microsoft open-source agent host protocol for cross-device sessions",
+  "title": "GitHub and Microsoft Open-Source Agent Host Protocol to Unbind Coding Agents From One IDE Window",
+  "subtitle": "Extracting 400,000 lines of Copilot Chat into TypeScript and Rust hosts lets developers start a multi-hour agent run on desktop and approve or steer it from mobile.",
+  "sourcePlatforms": [
+    "GitHub Engineering",
+    "Microsoft Open Source"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Copilot's 400k-line extension harness moved out of VS Code windows",
+      "detail": "GitHub and Microsoft published the MIT-licensed Agent Host Protocol (v1.1.0) across two independent hosts (TypeScript and Rust) and five shipping clients."
+    },
+    "commoditized": {
+      "headline": "Bespoke editor-bound agent extensions and per-app wrappers",
+      "detail": "Tying an agent's lifetime to a single IDE process kills sessions on window closes or restarts and forces teams into N:M client integrations."
+    },
+    "newValue": {
+      "headline": "Server-authoritative reducer state with offline replay across screens",
+      "detail": "Teams build one standalone host and connect editors, terminals, web dashboards, or mobile apps with synchronized tool approvals and terminal streams."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "On November 17, 2026, GitHub engineers detailed the [Agent Host Protocol (AHP)](https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/), an MIT-licensed open standard that decouples long-running coding agents from any single editor window.",
+      "Using [URI-identified channels](https://microsoft.github.io/agent-host-protocol/) (shared session, chat, and terminal streams) driven by pure reducer functions, clients stay synced across desktop, web, and mobile even after network drops.",
+      "The [microsoft/agent-host-protocol](https://github.com/microsoft/agent-host-protocol) repository ships client SDKs in TypeScript, Rust, Kotlin, Swift, Go, and .NET, while community servers already expose Claude Code, Codex, and pi sessions over AHP."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Long-running coding agents now work for hours on their own, which breaks down when the harness lives inside an editor window. GitHub's Copilot Chat extension had grown past 400,000 lines of TypeScript tied to the VS Code extension lifecycle, so closing a window, updating the editor, or losing SSH dropped active agent runs while iOS, Android, and desktop apps each maintained separate integrations.",
+      "To fix that N:M integration sprawl, Microsoft and GitHub extracted the harness into the [Agent Host Protocol (AHP)](https://microsoft.github.io/agent-host-protocol/), an MIT-licensed state-synchronization standard now at Specification v1.1.0. Instead of standardizing how models reason, AHP defines URI-addressed channels (`root`, `session`, and `chat`, plus optional terminals, automations, MCP, and OpenTelemetry) where every state change flows as ordered actions through pure reducers.",
+      "The host server acts as the single arbiter using [write-ahead reconciliation](https://github.com/microsoft/agent-host-protocol), matching optimistic local client actions against the server log on reconnect. That lets you kick off a build from your phone, lose signal on a train, and approve tests later on your laptop. VS Code runs its reference host in TypeScript locally or over SSH and containers, while GitHub runs its cloud host in Rust across five production clients.",
+      "For engineering teams building internal developer portals or agent workflows, the payoff is portability. Six official client libraries (with `MultiHostClient` support in Rust, Swift, Go, and .NET) and third-party gateways like AgentConnect let teams plug custom approvals, Kanban boards, or terminals into any compliant host without rewriting the harness."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Test VS Code's standalone agent host locally",
+        "detail": "Run `code agent host` or `code agent endpoints` in VS Code to inspect active session channels and see how local state detaches from editor windows."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Evaluate AHP SDKs for internal agent dashboards",
+        "detail": "Prototype a lightweight approval or monitoring client using the TypeScript, Go, or Rust package in `microsoft/agent-host-protocol` instead of building a custom WebSocket schema."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Standardize multi-agent gateways behind one client interface",
+        "detail": "Test community hosts such as `ahpd` or `AgentConnect` if your team mixes Copilot, Claude Code, and Codex runs across terminals, Slack, and web UIs."
+      }
+    ],
+    "watchOut": "AHP standardizes session and UI state synchronization rather than agent reasoning, sandboxing, or tool safety; host-specific features like non-PTY shell output or project-board links still depend on custom `_meta` extensions."
+  },
+  "mentalModel": "Decoupling agent session state from editor windows turns multi-hour coding runs into portable, multi-device workflows.",
+  "sources": [
+    {
+      "name": "Peet, C., & Lourens, R. (2026, November 17). Building the Agent Host Protocol for sessions that continue across devices. The GitHub Blog.",
+      "type": "Engineering Release",
+      "url": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/"
+    },
+    {
+      "name": "Microsoft. (2026). agent-host-protocol: Synchronized multi-client state for AI agent sessions [Software]. GitHub.",
+      "type": "Open-Source Repository",
+      "url": "https://github.com/microsoft/agent-host-protocol"
+    },
+    {
+      "name": "Microsoft. (2026). Agent Host Protocol specification (v1.1.0). GitHub Pages.",
+      "type": "Technical Specification",
+      "url": "https://microsoft.github.io/agent-host-protocol/"
+    }
+  ],
+  "initialComments": []
+}
