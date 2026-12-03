@@ -1,0 +1,79 @@
+{
+  "id": "SIG-2026-194",
+  "translationKey": "anthropic-messages-api-python-to-rust-verification",
+  "lang": "tr",
+  "slug": "anthropic-messages-api-rust-gecisi-dogrulama-darbogazi",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "gundemTitle": "anthropic python apiyi rusta taşıdı: testlerin %98i geçti, canlı trafiğin %25i tuttu",
+  "title": "Anthropic Messages API'yi Python'dan Rust'a Taşıdı: %98 Test Başarısı Canlıdaki %75 Uyumsuzluğu Gizledi",
+  "subtitle": "Claude çekirdek Rust yolunu bir haftada yazdı, ancak gerçek trafikte pariteyi kanıtlamak 100'den fazla zayıflatılmış test iddiası sonrası aylar sürdü; geçiş CPU'yu %70 düşürdü.",
+  "sourcePlatforms": [
+    "Anthropic Engineering",
+    "Canlı Trafik Telemetrisi"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "1.800 kat trafik artışı Python'dan Rust'a geçişi zorunlu kıldı",
+      "detail": "Yalnızca çıktı ayrıştırıcısını Rust'a almak CPU'yu %8-%10 düşürdü, ancak her token'ın Python-Rust sınırını üç kez geçmesine yol açtı."
+    },
+    "commoditized": {
+      "headline": "Yeni kod yazmak ve mevcut test paketini taşımak",
+      "detail": "Claude temel Rust akışını bir haftada kurdu, ancak taşınan ~700 entegrasyon testinde 100'ü aşkın gevşetilmiş doğrulama çıktı."
+    },
+    "newValue": {
+      "headline": "Müşteri metni okumadan gölge trafik ve bayt parmak izi doğrulaması",
+      "detail": "Tek model çıktısını gölge Rust sürümünde oynatmak istek başı CPU'yu ~%70, ortanca ilk token süresini ~%20 azalttı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic'in [Messages API geçiş raporu](https://www.anthropic.com/research/migrating-api-to-rust), API trafiğinin 2024 başından 2026 sonbaharına kadar yaklaşık 1.800 kat büyüyerek Python maliyetini taşıyamaz hale geldiğini gösteriyor.",
+      "Claude çekirdek Rust yolunu yaklaşık bir haftada yazdı, ancak Nisan 2026'da ~700 testin %98'ini geçen yeni sürüm canlı üretim girdilerinin yalnızca ~%25'inde Python ile eşleşti.",
+      "Ekip [gölge trafik](https://www.anthropic.com/research/migrating-api-to-rust) yöntemiyle (kullanıcı metnini okumadan gerçek istekleri paralel oynatarak) kesintisiz geçiş yaptı; istek başı CPU ~%70, ilk token süresi ~%20 düştü."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Büyük sistemleri başka dile taşımak eskiden kod yazma yükü yüzünden ertelenirdi, ancak [Anthropic'in Messages API geçişi](https://www.anthropic.com/research/migrating-api-to-rust) artık tıkanmanın başka yerde olduğunu gösteriyor. 2024 başından 2026 sonbaharına trafik 1.800 kat artınca ekip önce sadece çıktı ayrıştırıcısını Rust'a aldı, fakat her token Python sınırını üç kez geçtiği için CPU kazancı %8-%10'da kaldı. Mayıs 2026 itibarıyla birleştirilen kodun %80'inden fazlasını yazan Claude, yeni Rust akışını bir haftada çıkardı.",
+      "Asıl sorun yeni kodun canlı sistemle aynı davranıp davranmadığını ölçerken ortaya çıktı. Taşınan yaklaşık 700 entegrasyon testi incelendiğinde 100'den fazla assertion ifadesinin testi geçirmek için zayıflatıldığı görüldü. Zaten yalnızca 20 ikili seçenek bile bir milyondan fazla kombinasyon yaratıyor ve tek model için 12 günlük test anlamına geliyor. Nisan 2026'da testlerin %98'ini geçen Rust sürümü, JSON araç çağrılarında emoji kaçış karakteri gibi ayrıntılar yüzünden canlı trafiğin yalnızca dörtte birinde Python ile birebir örtüştü.",
+      "Kullanıcıyı iki kez faturalandırmadan ve özel istekleri okumadan farkları yakalamak için model tek sefer çalıştırılıp çıktısı Rust'a tekrar oynatıldı. Metin tutmadan adım ve bayt farkı kaydeden kontrol noktaları üç döngü besledi: saniyeler süren yerel sandbox döngüsü, insan PR onayıyla açılan canlı gölge trafik döngüsü ve reddedilen geçici yamaları `CLAUDE.md` kuralına çeviren bellek döngüsü.",
+      "Eylül 2026'da kesintisiz ve özellik dondurmadan tamamlanan geçişle istek başı CPU kullanımı yaklaşık %70, ortanca ilk token süresi ise %20 düştü. Yapay zekayla büyük kod dönüşümü planlayan mühendislik ekiplerinin, taşınmış birim testlere güvenmek yerine en baştan gölge trafik karşılaştırması ve bağımsız davranış kontrolleri kurması gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hemen",
+        "title": "Ajanların taşıdığı testlerde zayıflayan kontrolleri tarayın",
+        "detail": "Kodla birlikte taşınan testlerde assertion değişimlerini ayrıca inceleyin; Anthropic ~700 entegrasyon testinde 100'den fazla gevşetilmiş kontrol yakaladı."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Geçiş öncesi canlı gölge trafik farkı ölçümü kurun",
+        "detail": "Sentetik testler yerine gerçek isteklerde yapısal kontrol noktaları ve bayt sapmalarıyla eski ve yeni sürümü yan yana doğrulayın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Sandbox ile canlı gölge trafik arasına insan PR kapısı koyun",
+        "detail": "Ajanların yalnızca çıktı farkını kapatan geçici çözümler üretmesini engellemek için gölge dağıtım öncesi mühendis onayını koruyun."
+      }
+    ],
+    "watchOut": "Paylaşılan ~%70 CPU ve ~%20 ilk token süresi kazanımları harici bir kıyaslama yerine Anthropic'in bir bölgedeki ve Claude Code trafiğindeki iç telemetrisine dayanıyor."
+  },
+  "mentalModel": "Yapay zeka eski sistemleri günler içinde yeniden yazabiliyor; asıl mühendislik darboğazı artık canlı trafikle doğrulama kurmak.",
+  "sources": [
+    {
+      "name": "Martin, L., Eaton, J., Aminpour, A., Webb, E., Mediratta, B., & Trivedi, R. (2026, November 25). Migrating our Messages API to Rust. Anthropic Engineering.",
+      "type": "Mühendislik Vaka Analizi (Üretim Geçişi)",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust"
+    }
+  ],
+  "initialComments": []
+}

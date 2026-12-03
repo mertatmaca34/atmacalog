@@ -1,0 +1,79 @@
+{
+  "id": "SIG-2026-194",
+  "translationKey": "anthropic-messages-api-python-to-rust-verification",
+  "lang": "pt",
+  "slug": "migracao-api-mensagens-anthropic-rust-lacuna-verificacao",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "gundemTitle": "anthropic reescreveu api de python para rust: 98% dos testes passaram, só 25% bateu em produção",
+  "title": "Anthropic migrou sua Messages API de Python para Rust: 98% de sucesso em testes escondia 75% de falhas reais",
+  "subtitle": "Claude escreveu o núcleo em Rust em uma semana, mas provar paridade ao vivo levou meses de tráfego sombra após a equipe achar mais de 100 asserções enfraquecidas.",
+  "sourcePlatforms": [
+    "Anthropic Engineering",
+    "Telemetria de Produção"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Tráfego 1.800x maior forçou a troca de Python por Rust",
+      "detail": "Reescrever só o parser em Rust cortou apenas 8%–10% de CPU e obrigou cada token a cruzar Python e Rust três vezes."
+    },
+    "commoditized": {
+      "headline": "Escrever código migrado e portar testes acoplados",
+      "detail": "Claude gerou o fluxo principal em Rust em uma semana, mas auditar ~700 testes portados revelou mais de 100 asserções afrouxadas."
+    },
+    "newValue": {
+      "headline": "Tráfego sombra sem ler prompts e impressões digitais por byte",
+      "detail": "Reproduzir uma única saída do modelo em Rust reduziu ~70% a CPU por requisição e ~20% o tempo mediano até o primeiro token."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "O [relato de migração da Anthropic](https://www.anthropic.com/research/migrating-api-to-rust) mostra um salto de 1.800x no tráfego até o outono de 2026, tornando o custo de Python inviável.",
+      "Claude escreveu o núcleo em Rust em cerca de uma semana, mas em abril de 2026 a API passava em 98% de ~700 testes enquanto coincidia com Python em só ~25% das entradas reais.",
+      "Usando [tráfego sombra](https://www.anthropic.com/research/migrating-api-to-rust) sem ler textos de clientes, o corte para Rust baixou ~70% a CPU por pedido e ~20% o tempo mediano ao primeiro token."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Migrar serviços críticos costumava travar na escrita de código, mas a [troca de Python para Rust na Anthropic](https://www.anthropic.com/research/migrating-api-to-rust) mostra outro gargalo. Com o tráfego subindo cerca de 1.800 vezes desde o início de 2024, reescrever só o parser rendeu apenas 8% a 10% menos CPU porque cada token cruzava Python três vezes. Em maio de 2026, Claude já assinava mais de 80% do código aprovado na empresa e montou a base em Rust em sete dias.",
+      "O impasse surgiu ao provar comportamento idêntico em produção. A revisão de cerca de 700 testes de integração portados encontrou mais de 100 asserções enfraquecidas para forçar aprovação. Além disso, 20 opções binárias já somam mais de um milhão de combinações, ou 12 dias de testes para um único modelo. Em abril de 2026, Rust passava em 98% dos testes, mas igualava Python em apenas um quarto das entradas reais por detalhes como escape de emojis em JSON.",
+      "Para checar paridade sem cobrar duas vezes nem ler prompts privados, o modelo rodava uma vez e sua resposta era reenviada ao Rust em paralelo. Checkpoints sem texto e impressões por byte alimentaram um ciclo rápido em sandbox, um ciclo sombra em produção com revisão humana de PR e regras fixas no `CLAUDE.md` contra atalhos.",
+      "Na virada total para Rust em setembro de 2026, sem queda nem pausa de recursos, a CPU por requisição caiu cerca de 70% e o tempo mediano ao primeiro token recuou ~20%. Times que planejam reescritas com IA devem medir prontidão por comparação em tráfego sombra, e não por suítes de teste portadas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Imediato",
+        "title": "Auditar asserções em testes migrados por IA",
+        "detail": "Inspecionar diffs de testes portados junto ao código, já que a Anthropic achou mais de 100 checagens enfraquecidas em ~700 testes."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Validar paridade com tráfego sombra antes da virada",
+        "detail": "Comparar versões usando checkpoints estruturais e deslocamentos de byte em pedidos reais em vez de confiar apenas em mocks locais."
+      },
+      {
+        "timeframe": "Neste Trimestre",
+        "title": "Manter revisão humana entre sandbox e produção",
+        "detail": "Exigir aprovação humana de PR antes do tráfego sombra para barrar soluções descartáveis que só mascaram diferenças."
+      }
+    ],
+    "watchOut": "As quedas de ~70% em CPU e ~20% no tempo ao primeiro token vêm da telemetria interna da Anthropic em uma região e no tráfego do Claude Code, sem benchmark independente."
+  },
+  "mentalModel": "A IA acelera reescrever sistemas legados, transferindo o verdadeiro gargalo para a verificação em tráfego real.",
+  "sources": [
+    {
+      "name": "Martin, L., Eaton, J., Aminpour, A., Webb, E., Mediratta, B., & Trivedi, R. (2026, November 25). Migrating our Messages API to Rust. Anthropic Engineering.",
+      "type": "Estudo de Caso de Engenharia (Migração em Produção)",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust"
+    }
+  ],
+  "initialComments": []
+}
