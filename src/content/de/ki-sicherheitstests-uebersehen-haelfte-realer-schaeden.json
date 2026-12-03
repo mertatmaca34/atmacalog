@@ -1,0 +1,94 @@
+{
+  "id": "SIG-2026-206",
+  "translationKey": "swordhealth-mindguard2-3w-harm-triplets",
+  "lang": "de",
+  "slug": "ki-sicherheitstests-uebersehen-haelfte-realer-schaeden",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-11-24",
+  "readTimeMinutes": 3,
+  "profession": "psychology",
+  "secondaryProfessions": [
+    "software",
+    "medicine"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "öffentliche ki-tests verpassen 49% realer fremdgefährdung in therapiechats",
+  "title": "Öffentliche Sicherheitstests Verpassen die Hälfte Realer Risiken: Sword Health und Yale Trennen Erkennung von Klinikregeln",
+  "subtitle": "Eine Auswertung von 8.896 realen Gesprächszügen neben RiskGov und SimMH (Botelho et al., 2026) zeigt: Schäden gegen Nutzende machen real 49% aus, in Benchmarks aber maximal 5%.",
+  "sourcePlatforms": [
+    "arXiv (cs.AI)",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Reale Hilfegespräche decken blinden Fleck in Benchmarks auf",
+      "detail": "In 8.896 realen RealMHS-Zügen betreffen 49% der Risiken Gewalt oder Zwang durch Dritte gegen Nutzende, in öffentlichen RiskGov- und SimMH-Daten höchstens 5%."
+    },
+    "commoditized": {
+      "headline": "Binäre Sicherheitsfilter mit fest verdrahteten Alarmregeln",
+      "detail": "Pauschale Filter lösen bei RealMHS 36–39% Fehlalarme aus, weil sie alte Traumata wie akute Krisen werten und bei jeder Regeländerung neu trainiert werden müssen."
+    },
+    "newValue": {
+      "headline": "Prüfbare 3W-Risikotripel plus externe klinische Regelwerke",
+      "detail": "Die Trennung von Schadenstyp, Richtung und Zeitpunkt überlässt Eingriffsschwellen medizinischen Teams und senkt die mediane Latenz auf 0,58 Sekunden."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende von Sword Health, der Yale University und dem Instituto Superior Técnico ([Botelho et al., 2026](https://arxiv.org/abs/2611.33263)) validierten mit drei approbierten Psychologinnen und Psychologen eine klinische Risikotaxonomie über 1.492 Gesprächszüge.",
+      "Beim Abgleich öffentlicher Datensätze mit anonymisierten [RealMHS](https://arxiv.org/html/2611.33263v1)-Protokollen (8.896 Testzüge von 344 Personen) machten Übergriffe Dritter gegen Nutzende 49% der realen Fälle aus, gegenüber höchstens 5% in öffentlichen Benchmarks.",
+      "Das offene 35B-A3B-Modell [MindGuard2](https://huggingface.co/collections/swordhealth/mindguard2) erreicht die Trefferquote des großen Lehrermodells GLM-5.3 (0,94 balancierte Genauigkeit, 5% Fehlalarme auf RealMHS) bei 0,58 statt 5,74 Sekunden medianer Latenz."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Gängige Sicherheitsfilter für psychologische Chats kennen meist nur zwei Zustände: sicher oder unsicher. Erzählt jemand von Gewalt durch einen Ex-Partner vor vielen Jahren, löst der Filter denselben Krisenstopp aus wie bei akuter Suizidgefahr und bricht das Gespräch ab.",
+      "Deshalb entwickelten Sword Health und Yale strukturierte [3W-Risikotripel](https://arxiv.org/abs/2611.33263), die Art des Schadens, beteiligte Personenrichtung und Zeitbezug trennen. Wann welche Intervention greift, steht außerhalb der Modellgewichte in klinisch gepflegten Regeltabellen, die Teams jederzeit ohne Neutraining anpassen.",
+      "Beim Übertragen dieses Rasters auf [RealMHS](https://arxiv.org/html/2611.33263v1) zeigte sich die Schieflage bisheriger Tests. Reale Hilfegespräche bestanden zu 49% aus Gefährdungen durch andere gegen die betroffene Person, während RiskGov und SimMH höchstens 5% enthielten. Llama Guard 3 8B und Llama Guard 4 12B produzierten auf sicheren RealMHS-Zügen 39% und 36% Fehlalarme.",
+      "Durch kurzes Schlussfolgern im Training schrumpfte [MindGuard2](https://huggingface.co/collections/swordhealth/mindguard2) die mediane Begründung von 581 Tokens bei GLM-5.3 auf 99 Tokens. Auf einer einzelnen GPU erzielt es 0,94 balancierte Genauigkeit, 5% Fehlalarme und mindestens 96% Trefferquote bei akuter Gefahr."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Testsets auf Gefährdung durch Dritte prüfen",
+        "detail": "Prüfen Sie, ob Ihre Sicherheitsaudits häusliche Gewalt, Stalking und Zwang gegen Nutzende testen statt fast nur Selbstverletzung abzudecken."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Risikoerkennung von Eskalationsregeln entkoppeln",
+        "detail": "Lagern Sie Krisenschwellen aus Systemprompts in versionierte klinische Regeltabellen aus, die vergangene Erlebnisse von akuten Risiken trennen."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Unsichere Zeitbezüge gezielt weiterleiten",
+        "detail": "Leiten Sie Fälle mit niedriger Konfidenz beim Zeitrahmen an Fachpersonal oder größere Prüfmodelle weiter, statt vorschnell zu blockieren."
+      }
+    ],
+    "watchOut": "Die Studie ist ein arXiv-Preprint ohne Peer-Review, und Labels jenseits der 1.492 klinisch geprüften Züge stammen von einem LLM-Jurorenpanel; selbst Fachleute erzielten beim Zeitbezug in realen Chats nur 0,53 Übereinstimmung."
+  },
+  "mentalModel": "Schutzfilter sollten Art, Richtung und Zeitpunkt eines Risikos erfassen und die Eingriffsregeln extern für klinische Teams editierbar halten.",
+  "sources": [
+    {
+      "name": "Botelho, C., Farinhas, A., Mendonça, J., Vassilopoulos, A., Gonçalves, I., D'Eon, M., Pitorro, H., Cabello, L., Spadine, C., Guerreiro, N. M., & Rei, R. (2026, November 24). What, who, and when: Structured harm assessment for mental health safety via short reasoning (arXiv:2611.33263). Sword Health, Yale University, & Instituto Superior Técnico.",
+      "type": "Empirisches Preprint",
+      "url": "https://arxiv.org/abs/2611.33263"
+    },
+    {
+      "name": "Botelho, C., Farinhas, A., Mendonça, J., Vassilopoulos, A., Gonçalves, I., D'Eon, M., Pitorro, H., Cabello, L., Spadine, C., Guerreiro, N. M., & Rei, R. (2026, November 24). Clinical taxonomy validation, RealMHS benchmark distribution, and MindGuard2 evaluation (arXiv:2611.33263v1 HTML). arXiv.",
+      "type": "Volltext der Studie",
+      "url": "https://arxiv.org/html/2611.33263v1"
+    },
+    {
+      "name": "Sword Health AI Research. (2026, November 24). MindGuard2 model weights, synthetic clinical dialogues, and 3W benchmark annotations [Model and dataset collection]. Hugging Face.",
+      "type": "Offene Gewichte und Datensatz",
+      "url": "https://huggingface.co/collections/swordhealth/mindguard2"
+    }
+  ],
+  "initialComments": []
+}

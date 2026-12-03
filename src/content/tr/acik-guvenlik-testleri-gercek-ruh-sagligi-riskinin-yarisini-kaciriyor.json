@@ -1,0 +1,94 @@
+{
+  "id": "SIG-2026-206",
+  "translationKey": "swordhealth-mindguard2-3w-harm-triplets",
+  "lang": "tr",
+  "slug": "acik-guvenlik-testleri-gercek-ruh-sagligi-riskinin-yarisini-kaciriyor",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-11-24",
+  "readTimeMinutes": 3,
+  "profession": "psychology",
+  "secondaryProfessions": [
+    "software",
+    "medicine"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "açık güvenlik testleri gerçek ruh sağlığı riskinin %49'unu atlıyor",
+  "title": "Açık Güvenlik Testleri Gerçek Ruh Sağlığı Riskinin Yarısını Kaçırıyor: Sword Health ve Yale Müdahaleyi Modelden Ayırdı",
+  "subtitle": "Gerçek destek görüşmelerinden 8.896 turu RiskGov ve SimMH ile kıyaslayan çalışma (Botelho ve ark., 2026), kullanıcıya yönelen zararın gerçekte %49, açık testlerde ise en fazla %5 olduğunu gösteriyor.",
+  "sourcePlatforms": [
+    "arXiv (cs.AI)",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Gerçek destek kayıtları test setlerindeki kör noktayı açığa çıkardı",
+      "detail": "RealMHS içindeki 8.896 gerçek turda başkalarının kullanıcıya yönelttiği zarar oranı %49 çıkarken, açık RiskGov ve SimMH testlerinde bu oran en fazla %5 kaldı."
+    },
+    "commoditized": {
+      "headline": "Müdahale kararını tek etikete gömen ikili filtreler",
+      "detail": "Düz güvenli/güvensiz modelleri geçmiş travmayı güncel krizle karıştırıp RealMHS'de %36-39 yanlış alarm veriyor ve her kural değişiminde yeniden eğitim istiyor."
+    },
+    "newValue": {
+      "headline": "Klinisyen tablolarına bağlı denetlenebilir 3W risk üçlüleri",
+      "detail": "Zararın türünü, yönünü ve zamanını model dışında yazılan klinik kurallara bağlamak, yeniden eğitim gerektirmeden medyan yanıt süresini 0,58 saniyeye düşürüyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sword Health, Yale Üniversitesi ve Instituto Superior Técnico araştırmacıları ([Botelho ve ark., 2026](https://arxiv.org/abs/2611.33263)), ABD, Kanada ve Portekiz'den üç lisanslı psikologla 1.492 tur üzerinde klinik bir zarar sınıflaması doğruladı.",
+      "Açık test setleri anonimleştirilmiş [RealMHS](https://arxiv.org/html/2611.33263v1) ruh sağlığı destek kayıtlarıyla (344 kullanıcıdan 8.896 test turu) birlikte yeniden etiketlenince, kullanıcıya yönelik başkası kaynaklı zararın gerçekte %49, açık testlerde ise %5 ve altında kaldığı görüldü.",
+      "Açık ağırlıklı 35B-A3B modeli [MindGuard2](https://huggingface.co/collections/swordhealth/mindguard2), çok daha büyük GLM-5.3 öğretmeniyle aynı 0,94 dengeli doğruluğu ve RealMHS'de %5 yanlış alarm oranını yakalarken medyan gecikmeyi 5,74 saniyeden 0,58 saniyeye indirdi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Ruh sağlığı sohbet botlarındaki güvenlik filtrelerinin çoğu yalnızca güvenli ya da güvensiz diye tek bir bayrak kaldırır. Bir danışan yıllar önce eski partnerinden şiddet gördüğünü anlattığında sistem aynı acil kriz uyarısını tetikleyip sohbeti keser, kullanıcı da destekten soğur.",
+      "Sword Health ve Yale ekibi bu karışıklığı çözmek için zararı ne olduğu, kimden kime yöneldiği ve ne zaman yaşandığı üzerinden etiketleyen [3W risk üçlülerini](https://arxiv.org/abs/2611.33263) kurdu. Ne zaman müdahale edileceği model ağırlıklarının dışında, klinisyenlerin yazdığı tablolarda duruyor; böylece protokol değiştiğinde modeli baştan eğitmek gerekmiyor.",
+      "Bu çerçeve [RealMHS](https://arxiv.org/html/2611.33263v1) kayıtlarına uygulanınca açık testlerdeki büyük boşluk ortaya çıktı. Gerçek görüşmelerde partner veya aile kaynaklı zararın payı %49 iken RiskGov ve SimMH setlerinde %5'i geçmiyordu. Standart filtrelerden Llama Guard 3 8B güvenli gerçek turların %39'una, Llama Guard 4 12B ise %36'sına yanlış alarm verdi.",
+      "Kısa akıl yürütme izleriyle eğitilen [MindGuard2](https://huggingface.co/collections/swordhealth/mindguard2), GLM-5.3'ün 581 tokenlık medyan düşünme uzunluğunu 99 tokena çekti. Tek GPU üzerinde RealMHS'de 0,94 dengeli doğruluk, %5 yanlış alarm ve acil tehlikede en az %96 yakalama oranına ulaştı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Test setlerinizde üçüncü kişi şiddetini kontrol edin",
+        "detail": "Klinik güvenlik değerlendirmelerinizin yalnız kendine zarar senaryolarını mı yoksa partner ve aile kaynaklı taciz ile zorlamayı da mı ölçtüğünü gözden geçirin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Risk tespitini müdahale eşiğinden ayırın",
+        "detail": "Kriz yönlendirme kurallarını sistem komutlarından çıkarıp geçmiş travma ile güncel tehlikeyi ayıran sürüm takipli klinik kural tablolarına taşıyın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Zaman belirsizliğinde ikincil inceleme ekleyin",
+        "detail": "Model riskin zamanlamasından düşük güven duyduğunda sohbeti doğrudan kesmek yerine vakayı daha güçlü bir modele veya insan triyajına aktarın."
+      }
+    ],
+    "watchOut": "Çalışma henüz hakemli dergi onayı almamış bir arXiv ön baskısı; 1.492 klinik tur dışındaki test etiketleri bir LLM hakem paneliyle üretildi ve lisanslı psikologlar bile gerçek sohbetlerde zamanlama boyutunda yalnızca 0,53 uzlaşıya ulaştı."
+  },
+  "mentalModel": "Ruh sağlığı koruma katmanı riskin ne olduğunu, kimler arasında ve ne zaman geçtiğini etiketlemeli, müdahale kuralını ise model dışında klinisyenler yönetmelidir.",
+  "sources": [
+    {
+      "name": "Botelho, C., Farinhas, A., Mendonça, J., Vassilopoulos, A., Gonçalves, I., D'Eon, M., Pitorro, H., Cabello, L., Spadine, C., Guerreiro, N. M., & Rei, R. (2026, November 24). What, who, and when: Structured harm assessment for mental health safety via short reasoning (arXiv:2611.33263). Sword Health, Yale University, & Instituto Superior Técnico.",
+      "type": "Ampirik Değerlendirme Ön Baskısı",
+      "url": "https://arxiv.org/abs/2611.33263"
+    },
+    {
+      "name": "Botelho, C., Farinhas, A., Mendonça, J., Vassilopoulos, A., Gonçalves, I., D'Eon, M., Pitorro, H., Cabello, L., Spadine, C., Guerreiro, N. M., & Rei, R. (2026, November 24). Clinical taxonomy validation, RealMHS benchmark distribution, and MindGuard2 evaluation (arXiv:2611.33263v1 HTML). arXiv.",
+      "type": "Çalışma Tam Metni",
+      "url": "https://arxiv.org/html/2611.33263v1"
+    },
+    {
+      "name": "Sword Health AI Research. (2026, November 24). MindGuard2 model weights, synthetic clinical dialogues, and 3W benchmark annotations [Model and dataset collection]. Hugging Face.",
+      "type": "Açık Ağırlıklar ve Veri Seti",
+      "url": "https://huggingface.co/collections/swordhealth/mindguard2"
+    }
+  ],
+  "initialComments": []
+}
