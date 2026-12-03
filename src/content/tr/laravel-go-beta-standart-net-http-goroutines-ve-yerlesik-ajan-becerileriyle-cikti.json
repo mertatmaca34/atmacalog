@@ -1,0 +1,89 @@
+{
+  "id": "SIG-2026-229",
+  "translationKey": "laravel-go-2026-net-http-goroutines-agent-skills",
+  "lang": "tr",
+  "slug": "laravel-go-beta-standart-net-http-goroutines-ve-yerlesik-ajan-becerileriyle-cikti",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "laravel go betayi cikardi: standart net/http, goroutines ve yerlesik ajan becerileri",
+  "title": "Laravel, Standart net/http ve Goroutine Üzerine Kurulan Go Betasını Yerleşik Yapay Zeka Ajan Becerileriyle Yayınladı",
+  "subtitle": "Laravel Rust’tan bir gün sonra 2 Aralık’ta MIT lisansıyla çıkan Laravel Go, makro ve yavaş derleme yerine hızlı Go derlemesini, pointer doğrulama yapılarını, gizli N+1 sorgusuz modelleri ve yerleşik OpenTelemetry izlemeyi getiriyor.",
+  "sourcePlatforms": [
+    "Laravel Blog",
+    "GitHub (laravel/go)",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Laravel tam yığın web kurallarını Go ekosistemine taşıdı",
+      "detail": "2 Aralık 2026’da MIT lisanslı laravel/go deposuyla doğrudan net/http, goroutine ve kodlama ajanı becerileriyle yayımlandı."
+    },
+    "commoditized": {
+      "headline": "Her Go servisinde yönlendirici, ORM, kuyruk ve ajan kuralını elle toplamak",
+      "detail": "Go ekipleri genelde dağınık paketler birleştirdiği için kodlama ajanları her repoda başka mimari tahmin etmek zorunda kalıyor."
+    },
+    "newValue": {
+      "headline": "Derleyici kontrollü Go düzeni ve ajanlar için hızlı test döngüsü",
+      "detail": "Pointer tabanlı doğrulama, açık With() yüklemesi ve context.Context bağlantıları hataları canlıya çıkmadan yakalıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Taylor Otwell 2 Aralık 2026’da [Laravel Go](https://laravel.com/blog/introducing-laravel-for-go) betasını MIT lisanslı [laravel/go deposuyla](https://github.com/laravel/go) duyurdu; proje GitHub’da 1.136 yıldıza ve Hacker News’te 270 puana ulaştı.",
+      "Üçüncü parti yönlendirici olmadan doğrudan Go `net/http` ve goroutine yapısına oturan çerçeve, kodlama ajanı becerileri, derlenen veritabanı göçleri, [Go Reverb WebSockets](https://laravel.com/blog/introducing-laravel-for-go) ve otomatik OpenTelemetry izleriyle geliyor.",
+      "Doğrulama kuralları struct pointer (`&f.Title`) kullandığı için yanlış yazılan alan adları derlenmiyor; modeller de `With` yazılmadıkça gizli alt sorgu çalıştırmıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Go ağ geçitleri ve bulut servislerinde çok yaygın olsa da Rails ya da Laravel PHP ayarında bütüncül bir tam yığın çerçevesine sahip değildi. Taylor Otwell 2 Aralık 2026’da [Laravel Go](https://laravel.com/blog/introducing-laravel-for-go) betasını, kodun büyük kısmını yapay zeka ajanlarına yazdıran ekipler için Laravel Rust’a hızlı derlenen bir seçenek olarak çıkardı.",
+      "Dışarıdan bir web kütüphanesi sarmak yerine [laravel/go](https://github.com/laravel/go) doğrudan standart `net/http` ve goroutine mekanizmasını kullanıyor. Uygulama standart bir `http.Handler` olarak çalışıyor, bağımlılıklar `services/services.go` içinde `context.Context` ile açıkça bağlanıyor ve `r.Validate[StorePost]()` alanları Go pointer (`&f.Title`) ile kontrol ederek yazım hatalarını derleme anında durduruyor.",
+      "Çalışma zamanı da klasik ajan hatalarını engelliyor. İlişkili bir alanı okumak arkada gizli veritabanı sorgusu başlatmıyor; gerekli veriyi `With` ile baştan istemek gerekiyor, böylece N+1 sorgu hatası tasarım gereği önleniyor. `task.Run` hata anında kardeş goroutine’leri iptal edip panikleri yakalıyor, uzun iş akışları ise kuyrukta beklerken bellek tutmuyor.",
+      "Laravel Rust ile kıyaslandığında Laravel Go, makrolardan ve tepe hızın küçük bir kısmından vazgeçip çok hızlı yerel derleme, küçük disk boyutu ve okunaklı Go sözdizimi sunuyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "laravel/go içindeki ajan becerilerini ve doğrulamayı deneyin",
+        "detail": "MIT depoyu indirip kodlama ajanınızın `services/services.go`, `validation.Sometimes[T]` ve `With` sorgularını ne kadar hatasız yazdığını test edin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Go ve Rust derleme döngülerini bir serviste ölçün",
+        "detail": "Örnek bir API üzerinde yerel yeniden derleme süresini, ikili dosya boyutunu ve `tests.New(t)` testlerindeki ajan hata oranını karşılaştırın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Ajan PR’ları artmadan tek bir Go tam yığın standardı seçin",
+        "detail": "Go arkasında React veya Vue çalıştırıyorsanız özel yapıştırıcı kod yazmak yerine Inertia ve yerleşik OpenTelemetry kurulumunu değerlendirin."
+      }
+    ],
+    "watchOut": "Laravel Go henüz beta aşamasında ve bağımsız performans kıyaslaması yayımlanmadı; ayrıca yanlış yazılan sorgu sütun adları derlemede değil test çalışırken hata veriyor."
+  },
+  "mentalModel": "Laravel Go, Go standart kütüphanesini ve hızlı derleyicisini ajanlar için tek bir öngörülebilir tam yığın düzenine çeviriyor.",
+  "sources": [
+    {
+      "name": "Otwell, T. (2026, December 2). Introducing Laravel Go. Laravel Blog.",
+      "type": "Resmi Framework Duyurusu",
+      "url": "https://laravel.com/blog/introducing-laravel-for-go"
+    },
+    {
+      "name": "Laravel. (2026, December 2). laravel/go: Full-stack web framework for Go (MIT License). GitHub.",
+      "type": "Açık Kaynak Kod Deposu",
+      "url": "https://github.com/laravel/go"
+    }
+  ],
+  "initialComments": []
+}

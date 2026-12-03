@@ -1,0 +1,89 @@
+{
+  "id": "SIG-2026-229",
+  "translationKey": "laravel-go-2026-net-http-goroutines-agent-skills",
+  "lang": "es",
+  "slug": "laravel-go-beta-estandar-net-http-goroutines-habilidades-agentes-ia",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "laravel lanza beta en go sobre net/http y goroutines con habilidades para agentes ia",
+  "title": "Laravel Lanza Su Beta en Go Sobre net/http y Goroutines Con Habilidades Integradas Para Agentes de IA",
+  "subtitle": "Un día después de Laravel Rust, Taylor Otwell publicó el 2 de diciembre Laravel Go bajo licencia MIT, cambiando macros y compilaciones lentas por compilación rápida en Go, validación con punteros tipados y cero consultas N+1 ocultas.",
+  "sourcePlatforms": [
+    "Laravel Blog",
+    "GitHub (laravel/go)",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Laravel lleva convenciones full-stack completas al ecosistema Go",
+      "detail": "Publicado el 2 de diciembre de 2026 en GitHub (laravel/go, MIT) directamente sobre net/http y goroutines con guías para agentes."
+    },
+    "commoditized": {
+      "headline": "Unir routers, ORMs, colas y reglas para agentes en cada servicio Go",
+      "detail": "Los equipos en Go suelen combinar librerías dispares, obligando a los agentes de código a adivinar convenciones en cada proyecto."
+    },
+    "newValue": {
+      "headline": "Convenciones Go verificadas por compilador y pruebas rápidas",
+      "detail": "Validación por punteros de struct, carga explícita con With() y cableado en context.Context frenan errores antes de producción."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 2 de diciembre de 2026, Taylor Otwell lanzó [Laravel Go](https://laravel.com/blog/introducing-laravel-for-go) en beta junto al repositorio MIT [laravel/go](https://github.com/laravel/go), alcanzando 1.136 estrellas en GitHub y 270 puntos en Hacker News.",
+      "Construido directo sobre `net/http` y goroutines sin frameworks intermedios, cada proyecto trae habilidades para agentes, migraciones compiladas, WebSockets con [Reverb en Go](https://laravel.com/blog/introducing-laravel-for-go) y trazas automáticas en OpenTelemetry.",
+      "La validación referencia campos mediante punteros (`&f.Title`) para que errores de escritura fallen al compilar, y los modelos impiden consultas ocultas salvo carga explícita con `With`."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Go domina pasarelas backend y microservicios, pero carecía de un framework full-stack unificado como Rails o Laravel PHP. El 2 de diciembre de 2026, Taylor Otwell lanzó [Laravel Go](https://laravel.com/blog/introducing-laravel-for-go) en beta como alternativa ágil a Laravel Rust pensada para equipos donde los agentes escriben gran parte del código.",
+      "En lugar de envolver un router externo, [laravel/go](https://github.com/laravel/go) se apoya directo en `net/http` y goroutines. La aplicación expone un `http.Handler` estándar, las dependencias se conectan explícitamente en `services/services.go` vía `context.Context` y `r.Validate[StorePost]()` usa punteros (`&f.Title`) para cortar errores tipográficos al compilar.",
+      "El diseño también cierra fallos típicos del código generado por IA. Leer una relación nunca dispara consultas ocultas a la base de datos; hay que precargar con `With`, evitando consultas N+1 accidentales. Además, `task.Run` cancela goroutines hermanas ante fallos y recupera pánicos sin tumbar el proceso, mientras los flujos durables duermen en cola sin gastar memoria.",
+      "Frente a Laravel Rust, Laravel Go cede macros y una fracción menor de velocidad máxima a cambio de compilaciones locales casi instantáneas, menor peso en disco y sintaxis Go directa."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Probar las habilidades para agentes y validación en laravel/go",
+        "detail": "Clone el repo MIT y observe cómo su asistente de código trabaja con `services/services.go`, `validation.Sometimes[T]` y consultas `With`."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Comparar tiempos de compilación entre Go y Rust en un servicio real",
+        "detail": "Mida recompilación local, tamaño del binario y fallos del agente en una API piloto usando pruebas en memoria con `tests.New(t)`."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Unificar una convención full-stack en Go antes de escalar PRs con IA",
+        "detail": "Si usa Go con React o Vue, evalúe Inertia más OpenTelemetry integrado en vez de mantener código pegamento propio."
+      }
+    ],
+    "watchOut": "Laravel Go sigue en fase beta sin benchmarks independientes publicados, y los errores de nombre en columnas de consulta producen pánico en pruebas y no en compilación."
+  },
+  "mentalModel": "Laravel Go convierte la librería estándar de Go y su compilador rápido en una convención única lista para agentes.",
+  "sources": [
+    {
+      "name": "Otwell, T. (2026, December 2). Introducing Laravel Go. Laravel Blog.",
+      "type": "Lanzamiento Oficial de Framework",
+      "url": "https://laravel.com/blog/introducing-laravel-for-go"
+    },
+    {
+      "name": "Laravel. (2026, December 2). laravel/go: Full-stack web framework for Go (MIT License). GitHub.",
+      "type": "Repositorio de Código Abierto",
+      "url": "https://github.com/laravel/go"
+    }
+  ],
+  "initialComments": []
+}

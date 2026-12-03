@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-230",
+  "translationKey": "taylor-2026-truss-agent-language-formal-contracts",
+  "lang": "tr",
+  "slug": "bret-taylor-truss-programlama-dili-prototipi-yapay-zeka-ajanlari-icin-resmi-sozlesmeler",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "gundemTitle": "bret taylor truss dilini acti: yapay zeka ajanlari icin resmi sozlesmeli ve kanitli prototip",
+  "title": "Bret Taylor Truss’ı Açtı: Yapay Zeka Kodlama Ajanları İçin Resmi Sözleşmeli ve Kanıt Tekrarlı Prototip Dil",
+  "subtitle": "Apache-2.0 ile GitHub’da 698 yıldıza ulaşan Truss, insan yazım kolaylığı yerine requires/ensures/effects sözleşmelerini, package.proof kanıt dosyalarını ve Rust ile Lean tarafından denetlenen kendi kendini derleyen derleyiciyi öne koyuyor.",
+  "sourcePlatforms": [
+    "GitHub (finiteloop/truss)",
+    "Hacker News",
+    "Truss Compiler Docs"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Ajanların yazıp insanların doğrulaması için tasarlanan prototip dil",
+      "detail": "Bret Taylor GitHub’da finiteloop/truss projesini yayımlayarak resmi davranış sözleşmelerini hızlı kanıt doğrulamayla birleştirdi."
+    },
+    "commoditized": {
+      "headline": "Sadece insanın klavyede az tuşa basmasını önceleyen dil sözdizimi",
+      "detail": "Yazım sırasındaki token maliyetini ajanlar üstlendiğinde kısa sözdiziminden çok bellek ve durum değişmezlerini kanıtlamak önem kazanıyor."
+    },
+    "newValue": {
+      "headline": "Ayrı derlemede taşınabilen ve hızlı tekrarlanan package.proof kanıtları",
+      "detail": "Paket yazarı kanıtı bir kez üretmek için token harcıyor, bağımlı projeler ise aynı kanıtı sıfırdan kurmadan doğruluyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Bret Taylor, GitHub’da Apache-2.0 lisansıyla 698 yıldıza ve Hacker News’te 125 puana ulaşan [Truss](https://github.com/finiteloop/truss) dilini insanlar için yazım rahatlığı yerine yapay zeka ajanları için doğrulama odaklı bir prototip olarak açtı.",
+      "Paketler resmi `contract` bloklarını (`requires`, `ensures`, `terminates`, bellek `effects`) uygulamalardan ayırıyor ve yanında taşınan `package.proof` dosyası sayesinde istemciler kanıtı baştan aramak yerine hızlıca doğruluyor.",
+      "[Derleyici mimarisi](https://github.com/finiteloop/truss/blob/main/docs/compiler/README.md), Rust tabanlı başlangıç derleyicisi (`C0`) ile bayt bayt sabit noktaya (`C2 == C3`) ulaşan öz-barındırmalı Truss derleyicisini, Lean kontrollerini ve SHA-256, HTTP ile JSON için kanıtlı standart modülleri birleştiriyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Geleneksel programlama dilleri insan geliştiricinin klavyede hızlı ve rahat kod yazmasını kolaylaştırmak için tasarlandı. [finiteloop/truss](https://github.com/finiteloop/truss) projesinde Bret Taylor şu soruyu soruyor: kodu ağırlıkla yapay zeka ajanları yazıp mühendisler sadece doğrulayacaksa dil nasıl değişir? Ajan yazım anında fazladan token harcayabildiği için Truss yazım pratikliği yerine kanıtlanabilir doğruluğu seçiyor.",
+      "Her Truss paketi dönüş değerlerini, bellek okuma ve yazma sınırlarını (`effects`), sonlanmayı ve ön koşulları (`requires`/`ensures`) tanımlayan bir `contract` etrafında dönüyor. Sağlayıcı kod `truss proof update` komutuyla yanına bir `package.proof` kanıt dosyası üretiyor; bu paketi kullanan uygulamalar da kanıtı yeniden hesaplamadan yalnızca geçerliliğini hızla kontrol ediyor.",
+      "Denetim kaynak kod tiplerinde durmuyor, makine koduna kadar iniyor. [Derleyici belgelerine](https://github.com/finiteloop/truss/blob/main/docs/compiler/README.md) göre Rust ile yazılan `C0` derleyicisi kendini Truss ile üç aşamada derleyip `C2` ile `C3` çıktılarının bayt bayt eşleştiğini doğruluyor; ek olarak Lean kural denetimleri ve `truss verify --image` ikili dosya doğrulaması çalışıyor.",
+      "Standart kütüphane şimdiden sıralama, SHA-256, HTTP başlık ayrıştırma, ZIP açma, JSON dizgeleri, soket hazırlığı, CRC-32 ve bellek tamponları için sözleşmeli modüller içeriyor. Taylor projenin tartışma başlatan bir prototip olduğunu vurgulasa da sözleşme artı kanıt tekrarı modeli ajan ekosistemleri için somut bir yön çiziyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Truss standart kütüphanesindeki resmi sözleşmeleri inceleyin",
+        "detail": "`library/` altındaki HTTP ayrıştırma ve JSON örneklerine bakarak sınır koşullarının sözleşme diline nasıl döküldüğünü görün."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Mevcut dilinizde önce şartname yazdıran ajan iş akışı deneyin",
+        "detail": "Kritik fonksiyonlarda ajandan önce uygulama kodu yerine makine kontrollü değişmezler veya özellik tabanlı testler üretmesini isteyin."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Ayrıştırıcı ve kripto modülleri için kanıt taşıyan araçları izleyin",
+        "detail": "Sözleşme öncelikli derleyicilerin yüksek riskli veri çözücüleri, yetki kontrollerini veya faturalama mantığını izole edecek olgunluğa gelip gelmediğini takip edin."
+      }
+    ],
+    "watchOut": "Bret Taylor Truss’ın üretim dili olmayıp tartışma başlatan deneysel bir prototip olduğunu açıkça belirtiyor; ayrıca ev sahibi işletim sistemi ve kapsanmayan alt derleme adımları doğrulama dışında kalıyor."
+  },
+  "mentalModel": "Truss dil tasarımını kolay insan yazımından çıkarıp ajanın bir kez kanıtladığı ve herkesin ucuza doğruladığı sözleşmelere taşıyor.",
+  "sources": [
+    {
+      "name": "Taylor, B. (2026, December 2). finiteloop/truss: A programming language designed for agent-written software (Apache-2.0). GitHub.",
+      "type": "Açık Kaynak Dil Prototipi",
+      "url": "https://github.com/finiteloop/truss"
+    },
+    {
+      "name": "Taylor, B. (2026, December 2). Truss compiler design: Self-hosting fixed point and proof verification. GitHub.",
+      "type": "Resmi Derleyici Dokümantasyonu",
+      "url": "https://github.com/finiteloop/truss/blob/main/docs/compiler/README.md"
+    }
+  ],
+  "initialComments": []
+}
