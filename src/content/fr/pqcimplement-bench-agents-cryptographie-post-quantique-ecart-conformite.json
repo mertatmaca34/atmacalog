@@ -1,0 +1,91 @@
+{
+  "id": "SIG-2026-189",
+  "translationKey": "pqcimplement-bench-nist-post-quantum-agents",
+  "lang": "fr",
+  "slug": "pqcimplement-bench-agents-cryptographie-post-quantique-ecart-conformite",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "un benchmark post-quantique révèle le besoin de specs et les pièges d'une ci verte",
+  "title": "Un benchmark post-quantique montre que les agents échouent sans spécification d'interface et que les tests locaux masquent la non-conformité",
+  "subtitle": "Sur 15 tâches réelles dans neuf bibliothèques cryptographiques et 15 351 vecteurs du NIST, GPT-6.1-Sol chute de 100% à 29,0% sans contrat d'interface, tandis que des tests locaux verts cachent 46,5% d'échecs normatifs.",
+  "sourcePlatforms": [
+    "arXiv cs.CR / cs.SE",
+    "NIST FIPS 203–205",
+    "NIST ACVP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Un benchmark à double oracle teste les agents sur la cryptographie post-quantique",
+      "detail": "PQCImplement-Bench évalue 15 tâches sur neuf bibliothèques et sept langages via les tests du dépôt et 15 351 vecteurs NIST ACVP."
+    },
+    "commoditized": {
+      "headline": "Confier un ticket brut à un agent et se fier à une CI locale verte",
+      "detail": "Sans contrat d'interface, GPT-6.1-Sol tombe de 100% à 29,0%, et Kimi K3.1 Pro réussit 4 908 tests liboqs tout en ratant 46,5% des vecteurs NIST."
+    },
+    "newValue": {
+      "headline": "Contrats d'interface relus associés à une validation ACVP indépendante",
+      "detail": "Figer les signatures en amont évite les erreurs de compilation, et les pilotes ACVP repèrent les écarts d'encodage ignorés par les tests unitaires."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs ont conçu [PQCImplement-Bench](https://arxiv.org/abs/2612.03088v1) à partir de 14 pull requests réelles dans neuf bibliothèques cryptographiques et sept langages pour tester l'implémentation des normes post-quantiques du NIST ([FIPS 203–205](https://csrc.nist.gov/pubs/fips/203/final)) par des agents.",
+      "Avec des spécifications d'interface relues, GPT-6.1-Sol réussit les 15 351 vecteurs de validation [ACVP](https://pages.nist.gov/ACVP/) (100%) et 93,7% des tests du dépôt, contre 55,8% pour Kimi K3.1 Pro et 6,7% pour GLM-5.3-FlashX.",
+      "Sans ces contrats d'interface, GPT-6.1-Sol retombe à 29,0% sur les vecteurs et 18,9% sur les tests locaux, et le correctif `liboqs` de Kimi passe les 4 908 tests du projet mais échoue sur 46,5% des vecteurs NIST."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes qui migrent leurs bibliothèques TLS ou de signature vers les standards post-quantiques du NIST ([FIPS 203–205](https://csrc.nist.gov/pubs/fips/203/final), couvrant ML-KEM, ML-DSA et SLH-DSA) supposent souvent qu'un correctif d'agent validé par la CI locale est prêt. [PQCImplement-Bench](https://arxiv.org/abs/2612.03088v1) met cette hypothèse à l'épreuve sur 15 tâches issues de neuf dépôts en production, dont OpenSSL et `liboqs`, dans sept langages.",
+      "Le premier constat touche à la fragilité des agents face à un ticket nu. Avec des exigences relues et des signatures exactes, GPT-6.1-Sol réussit les 15 351 vecteurs [ACVP](https://pages.nist.gov/ACVP/) du NIST (des jeux d'entrée officiels vérifiant la conformité au bit près) et 93,7% des tests locaux pour 1,54 dollar par tentative. Sans contrat d'interface, son score tombe à 29,0%, avec 20 échecs sur 24 dus à des erreurs de compilation.",
+      "Même lorsque le code compile, les tests du projet et les vecteurs officiels repèrent des défauts distincts. Kimi K3.1 Pro obtient 55,8% en moyenne sur ACVP, et son correctif `liboqs-2175` valide les 4 908 tests du dépôt tout en échouant sur 580 des 1 248 vecteurs NIST (53,5% de réussite). À l'inverse, son correctif `OpenSSL-26715-b` passe tous les vecteurs NIST mais rate les sept tests d'intégration du dépôt.",
+      "Les modèles plus légers décrochent vite : GLM-5.3-FlashX atteint la limite de 150 étapes sur les 30 essais avec 0,0% sur les tests locaux. Kimi a aussi invalidé un test `Pascal-115` de 1 335 vecteurs à cause de deux instructions de débogage laissées dans la signature. Les équipes doivent donc figer les interfaces en amont, exiger des pilotes ACVP en CI et vérifier le temps constant à part."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Figez les signatures d'interface avant de déléguer une tâche crypto",
+        "detail": "Précisez les types de clés, en-têtes et contrats d'erreur dans le prompt pour empêcher l'agent d'inventer des API incompatibles."
+      },
+      {
+        "timeframe": "14 Jours",
+        "title": "Ajoutez des pilotes ACVP du NIST à côté des tests unitaires",
+        "detail": "Exécutez les vecteurs officiels FIPS 203–205 en CI au lieu de compter uniquement sur des tests de PR limités aux cas nominaux."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Imposez un audit en temps constant sur les PR générées par agents",
+        "detail": "Complétez les tests de conformité par une analyse statique ou dynamique des canaux auxiliaires, car ni la suite locale ni ACVP ne repèrent les fuites temporelles."
+      }
+    ],
+    "watchOut": "Même 100% de vecteurs ACVP validés et une CI verte ne contrôlent que les entrées-sorties fixes et n'écartent pas les fuites temporelles comme KyberSlash."
+  },
+  "mentalModel": "Des tests de dépôt verts ne prouvent pas la conformité post-quantique, et les agents échouent sans contrat d'interface explicite.",
+  "sources": [
+    {
+      "name": "Dip, S. S., Fakorede, M. A., Siddique, A. B., & Farooq, U. (2026, December 2). PQCImplement-Bench: Evaluating LLMs on implementing NIST post-quantum standards in production cryptographic libraries (arXiv:2612.03088). arXiv.",
+      "type": "Benchmark Empirique",
+      "url": "https://arxiv.org/abs/2612.03088v1"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2024, August 13). Module-lattice-based key-encapsulation mechanism standard (FIPS 203). U.S. Department of Commerce.",
+      "type": "Norme Technique",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2026). Automated Cryptographic Validation Protocol (ACVP) algorithm specifications. NIST Computer Security Resource Center.",
+      "type": "Norme de Validation",
+      "url": "https://pages.nist.gov/ACVP/"
+    }
+  ],
+  "initialComments": []
+}

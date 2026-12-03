@@ -1,0 +1,91 @@
+{
+  "id": "SIG-2026-189",
+  "translationKey": "pqcimplement-bench-nist-post-quantum-agents",
+  "lang": "de",
+  "slug": "pqcimplement-bench-post-quanten-kryptografie-coding-agenten-konformitaetsluecke",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "post-quanten-benchmark entlarvt spezifikationslücken und grüne ci-fallen bei agenten",
+  "title": "Post-Quanten-Benchmark zeigt: Coding-Agenten scheitern ohne Schnittstellen-Specs und grüne Repo-Tests verdecken Normfehler",
+  "subtitle": "Über 15 reale Migrationsaufgaben in neun Krypto-Bibliotheken und 15.351 NIST-Prüfvektoren fällt GPT-6.1-Sol ohne Schnittstellenvertrag von 100% auf 29,0%, während grüne Repo-Tests 46,5% Standardfehler übersehen.",
+  "sourcePlatforms": [
+    "arXiv cs.CR / cs.SE",
+    "NIST FIPS 203–205",
+    "NIST ACVP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Doppel-Orakel-Benchmark prüft Agenten bei NIST-Post-Quanten-Kryptografie",
+      "detail": "PQCImplement-Bench bewertet 15 Aufgaben in neun Bibliotheken und sieben Sprachen mit Repo-Tests und 15.351 NIST-ACVP-Vektoren."
+    },
+    "commoditized": {
+      "headline": "Agenten bloß Issue-Texte geben und auf grüne Repo-CI vertrauen",
+      "detail": "Ohne Schnittstellen-Spec fällt GPT-6.1-Sol von 100% auf 29,0%, und Kimi K3.1 Pro besteht 4.908 liboqs-Tests bei 46,5% Vektor-Fehlern."
+    },
+    "newValue": {
+      "headline": "Geprüfte Schnittstellenverträge plus unabhängige ACVP-Vektor-Gates",
+      "detail": "Feste Funktionssignaturen verhindern Build-Abbrüche, und NIST-Prüfvektoren finden Kodierungsfehler jenseits eigener Unit-Tests."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Mit [PQCImplement-Bench](https://arxiv.org/abs/2612.03088v1) prüften Forschende 14 echte Pull Requests aus neun Krypto-Bibliotheken in sieben Sprachen darauf, ob Coding-Agenten die Post-Quanten-Standards des NIST ([FIPS 203–205](https://csrc.nist.gov/pubs/fips/203/final)) korrekt einbauen.",
+      "Mit geprüften Schnittstellen-Specs löst GPT-6.1-Sol alle 15.351 [ACVP](https://pages.nist.gov/ACVP/)-Vektoren (100%) und 93,7% der Repo-Tests, während Kimi K3.1 Pro 55,8% und GLM-5.3-FlashX 6,7% erreichen.",
+      "Fehlen die Schnittstellenverträge, stürzt GPT-6.1-Sol auf 29,0% Vektor- und 18,9% Repo-Quote ab; Kimis `liboqs`-Patch besteht alle 4.908 Projekt-Tests, scheitert aber an 46,5% der NIST-Vektoren."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Wer TLS- oder Signaturbibliotheken auf die Post-Quanten-Standards des NIST ([FIPS 203–205](https://csrc.nist.gov/pubs/fips/203/final) für ML-KEM, ML-DSA und SLH-DSA) umstellt, verlässt sich oft auf grüne Projekt-CI. [PQCImplement-Bench](https://arxiv.org/abs/2612.03088v1) prüft diese Praxis an 15 Aufgaben aus neun Produktivbibliotheken wie OpenSSL und `liboqs` in sieben Programmiersprachen.",
+      "Auffällig ist zuerst, wie stark Agenten von klaren Schnittstellen abhängen. Liegen geprüfte Anforderungen und exakte Funktionssignaturen vor, besteht GPT-6.1-Sol alle 15.351 NIST-[ACVP](https://pages.nist.gov/ACVP/)-Testvektoren (automatisierte Prüfdaten für bytegenaue Standardkonformität) sowie 93,7% der Repo-Tests für 1,54 Dollar pro Versuch. Ohne Schnittstellenvertrag sinkt die Quote auf 29,0%, weil 20 von 24 Fehlversuchen gar nicht erst kompilieren.",
+      "Selbst wenn ein Patch baut, decken eigene Tests und Standardvektoren völlig unterschiedliche Fehler auf. Kimi K3.1 Pro erreicht insgesamt 55,8% ACVP-Konformität, doch sein Patch für `liboqs-2175` besteht sämtliche 4.908 Repo-Tests und fällt bei 580 von 1.248 NIST-Vektoren durch (53,5% Quote). Umgekehrt besteht Kimis `OpenSSL-26715-b`-Patch alle NIST-Vektoren, scheitert jedoch an allen sieben Integrationstests des Repos.",
+      "Kleinere Modelle brechen noch früher ein: GLM-5.3-FlashX läuft in allen 30 Versuchen ins 150-Schritte-Limit bei 0,0% Repo-Tests, und Kimi zerstörte einen `Pascal-115`-Lauf über 1.335 Vektoren durch zwei vergessene Debug-Ausgaben. Entwicklungsteams brauchen daher vorab fixierte Schnittstellenverträge, getrennte ACVP-Prüfläufe in der CI und separate Timing-Audits."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Schnittstellen vor dem Agenten-Ticket festzurren",
+        "detail": "Gib Schlüsseltypen, Header-Signaturen und Fehlerverträge explizit im Prompt vor, damit Agenten keine inkompatiblen APIs erfinden."
+      },
+      {
+        "timeframe": "14 Tage",
+        "title": "NIST-ACVP-Treiber neben Unit-Tests in der CI verankern",
+        "detail": "Prüfe Krypto-PRs gegen offizielle FIPS-203–205-Testvektoren statt nur gegen interne Bibliothekstests für Standardfälle."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Konstantzeit-Prüfungen für Agenten-Patches vorschalten",
+        "detail": "Ergänze Konformitätstests um statische oder dynamische Seitenkanal-Checks, da weder Repo-Tests noch ACVP Timing-Lecks aufspüren."
+      }
+    ],
+    "watchOut": "Selbst 100% bestandene ACVP-Vektoren und grüne Repo-Tests prüfen nur Ein- und Ausgabewerte und entdecken keine Timing-Seitenkanäle wie KyberSlash."
+  },
+  "mentalModel": "Grüne Repo-Tests beweisen keine Post-Quanten-Konformität, und ohne feste Schnittstellenverträge scheitern Coding-Agenten schon am Build.",
+  "sources": [
+    {
+      "name": "Dip, S. S., Fakorede, M. A., Siddique, A. B., & Farooq, U. (2026, December 2). PQCImplement-Bench: Evaluating LLMs on implementing NIST post-quantum standards in production cryptographic libraries (arXiv:2612.03088). arXiv.",
+      "type": "Empirischer Benchmark",
+      "url": "https://arxiv.org/abs/2612.03088v1"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2024, August 13). Module-lattice-based key-encapsulation mechanism standard (FIPS 203). U.S. Department of Commerce.",
+      "type": "Technischer Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2026). Automated Cryptographic Validation Protocol (ACVP) algorithm specifications. NIST Computer Security Resource Center.",
+      "type": "Validierungsstandard",
+      "url": "https://pages.nist.gov/ACVP/"
+    }
+  ],
+  "initialComments": []
+}

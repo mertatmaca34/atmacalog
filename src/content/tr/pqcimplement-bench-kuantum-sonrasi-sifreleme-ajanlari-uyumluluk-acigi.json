@@ -1,0 +1,91 @@
+{
+  "id": "SIG-2026-189",
+  "translationKey": "pqcimplement-bench-nist-post-quantum-agents",
+  "lang": "tr",
+  "slug": "pqcimplement-bench-kuantum-sonrasi-sifreleme-ajanlari-uyumluluk-acigi",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "kuantum sonrasi sifreleme kiyaslamasi ajanlarda arayuz sozlesmesi ve yesil ci tuzagini gosterdi",
+  "title": "Kuantum Sonrası Şifreleme Testi: Kodlama Ajanları Arayüz Sözleşmesi Olmadan Çöküyor, Yeşil Repo Testleri Standart Hatalarını Gizliyor",
+  "subtitle": "Dokuz şifreleme kütüphanesindeki 15 gerçek görev ve 15.351 NIST doğrulama vektöründe GPT-6.1-Sol, arayüz sözleşmesi kaldırılınca %100'den %29,0'a düşüyor; yeşil depo testleri ise %46,5 oranında standart hatasını saklıyor.",
+  "sourcePlatforms": [
+    "arXiv cs.CR / cs.SE",
+    "NIST FIPS 203–205",
+    "NIST ACVP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Çift kahinli kıyaslama ajanları NIST kuantum sonrası şifrelemeyle sınıyor",
+      "detail": "PQCImplement-Bench, dokuz kütüphane ve yedi dildeki 15 görevi hem dondurulmuş depo testleriyle hem 15.351 NIST ACVP vektörüyle ölçüyor."
+    },
+    "commoditized": {
+      "headline": "Ajana ham görev metni verip yeşil kalan repo testine güvenmek",
+      "detail": "Arayüz sözleşmesi olmadan GPT-6.1-Sol %100'den %29,0'a geriliyor; Kimi K3.1 Pro 4.908 liboqs testini geçerken NIST vektörlerinin %46,5'inde kalıyor."
+    },
+    "newValue": {
+      "headline": "Önceden sabitlenen arayüz sözleşmeleri ve bağımsız ACVP vektör kapıları",
+      "detail": "Fonksiyon imzalarını baştan kilitlemek derleme kopmalarını önlüyor, NIST sürücüleri ise birim testlerin kaçırdığı kodlama hatalarını yakalıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Araştırmacılar, kodlama ajanlarının NIST kuantum sonrası şifreleme standartlarını ([FIPS 203–205](https://csrc.nist.gov/pubs/fips/203/final)) doğru uygulayıp uygulayamadığını ölçmek için yedi dilde dokuz kütüphaneden 14 gerçek pull request ile [PQCImplement-Bench](https://arxiv.org/abs/2612.03088v1) testini kurdu.",
+      "Gözden geçirilmiş arayüz sözleşmeleri verildiğinde GPT-6.1-Sol 15.351 [ACVP](https://pages.nist.gov/ACVP/) doğrulama vektörünün tamamını (%100) ve depo testlerinin %93,7'sini geçti; Kimi K3.1 Pro %55,8'de, GLM-5.3-FlashX ise %6,7'de kaldı.",
+      "Arayüz sözleşmesi çıkarıldığında GPT-6.1-Sol vektörlerde %29,0'a ve depo testlerinde %18,9'a düştü; Kimi'nin `liboqs` yaması 4.908 proje testinin tamamını geçmesine rağmen NIST vektörlerinin %46,5'ini kaçırdı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "TLS ve imza kütüphanelerini NIST'in kuantum sonrası standartlarına ([FIPS 203–205](https://csrc.nist.gov/pubs/fips/203/final): ML-KEM, ML-DSA ve SLH-DSA) geçiren ekipler, ajanın yazdığı kod CI'da yeşil yanınca işi bitmiş sayabiliyor. [PQCImplement-Bench](https://arxiv.org/abs/2612.03088v1), bu varsayımı yedi programlama dilinde OpenSSL ve `liboqs` dahil dokuz canlı kütüphaneden seçilen 15 gerçek görevde test ediyor.",
+      "İlk şaşırtıcı bulgu, ajanların yalnızca problem tanımı verildiğinde ne kadar çabuk dağıldığı. İncelenmiş gereksinimler ve net fonksiyon imzaları eklendiğinde GPT-6.1-Sol, deneme başına ortalama 1,54 dolara 15.351 NIST [ACVP](https://pages.nist.gov/ACVP/) test vektörünü (bayt düzeyinde standart uyumunu denetleyen resmi doğrulama girdilerini) %100 oranında ve depo testlerini %93,7 oranında geçiyor. Arayüz sözleşmesi çıkarıldığında ise puanı %29,0'a düşüyor, çünkü 24 başarısız sonucun 20'si daha derleme aşamasında kopuyor.",
+      "Kod derlendiğinde bile depo testleri ile resmi standart vektörleri bambaşka hatalar yakalıyor. Kimi K3.1 Pro genel ACVP uyumluluğunda %55,8 alırken, `liboqs-2175` yaması kütüphanenin 4.908 testinin tamamını geçip 1.248 NIST vektörünün 580'inde (%53,5 başarı) kalıyor. Tersine, `OpenSSL-26715-b` yaması tüm NIST vektörlerini geçerken projenin yedi entegrasyon testinin hiçbirini geçemiyor.",
+      "Küçük modellerde tablo daha ağır: GLM-5.3-FlashX 30 denemenin tamamında 150 adım sınırına takılıp depo testlerinde %0,0 çekti, Kimi ise imza kodunda unuttuğu iki hata ayıklama çıktısı yüzünden 1.335 vektörlük `Pascal-115` testini tamamen yaktı. Güvenlik ekipleri şifreleme görevlerinde arayüzleri önceden kilitlemeli, CI'ya ayrı ACVP doğrulama adımı koymalı ve zamanlama denetimini ayrıca yapmalı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Kripto görevlerini ajana vermeden önce arayüz imzalarını sabitle",
+        "detail": "Ajana vereceğin görev metninde anahtar tiplerini, başlık dosyalarını ve hata sözleşmelerini açıkça yaz ki model uyumsuz API üretmesin."
+      },
+      {
+        "timeframe": "14 Gün",
+        "title": "Birim testlerin yanına NIST ACVP vektör sürücüsü ekle",
+        "detail": "Yalnızca kütüphanenin alışıldık senaryolarını ölçen PR testleriyle yetinmeyip CI hattında resmi FIPS 203–205 doğrulama vektörlerini çalıştır."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Ajanların açtığı kripto PR'larına sabit zaman denetimi bağla",
+        "detail": "Uyumluluk testlerinin yanına statik veya dinamik yan kanal analizi ekle; çünkü ne depo testleri ne de ACVP vektörleri zamanlama sızıntılarını yakalar."
+      }
+    ],
+    "watchOut": "Yüzde 100 ACVP vektör uyumu ve yeşil depo testleri bile yalnızca sabit girdi-çıktı doğruluğunu ölçer, KyberSlash gibi zamanlama yan kanallarını tespit etmez."
+  },
+  "mentalModel": "Yeşil kalan depo testleri kuantum sonrası standart uyumunu kanıtlamaz, ajanlar ise net arayüz sözleşmesi olmadan daha derlemede kırılır.",
+  "sources": [
+    {
+      "name": "Dip, S. S., Fakorede, M. A., Siddique, A. B., & Farooq, U. (2026, December 2). PQCImplement-Bench: Evaluating LLMs on implementing NIST post-quantum standards in production cryptographic libraries (arXiv:2612.03088). arXiv.",
+      "type": "Ampirik Kıyaslama",
+      "url": "https://arxiv.org/abs/2612.03088v1"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2024, August 13). Module-lattice-based key-encapsulation mechanism standard (FIPS 203). U.S. Department of Commerce.",
+      "type": "Teknik Standart",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2026). Automated Cryptographic Validation Protocol (ACVP) algorithm specifications. NIST Computer Security Resource Center.",
+      "type": "Doğrulama Standardı",
+      "url": "https://pages.nist.gov/ACVP/"
+    }
+  ],
+  "initialComments": []
+}
