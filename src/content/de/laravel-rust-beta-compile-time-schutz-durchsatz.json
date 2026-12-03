@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-213",
+  "translationKey": "laravel-rust-beta-ai-guardrails",
+  "lang": "de",
+  "slug": "laravel-rust-beta-compile-time-schutz-durchsatz",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "laravel startet rust beta mit compiler schutz fuer ki agenten und 18x durchsatz",
+  "title": "Laravel Startet Rust-Beta Für KI-Coding-Agenten Mit 18-Fachem Durchsatz Gegenüber PHP",
+  "subtitle": "Taylor Otwell baut Laravel auf Axum und Tokio neu auf, erzwingt Autorisierung beim Kompilieren und liefert Agent-Skills mit, bei 3 Minuten Cloud-Build für 1.774 RPS.",
+  "sourcePlatforms": [
+    "Laravel Blog",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Laravel bringt eigene Rust-Beta für KI-gestützte Teams",
+      "detail": "Am 1. Dezember 2026 auf Basis von Axum und Tokio gestartet, inklusive Agent-Skills, Queues, Workflows und Inertia."
+    },
+    "commoditized": {
+      "headline": "Manuelle Nachkontrolle von KI-generiertem Backend-Code",
+      "detail": "Fehlende Zugriffsregeln bei Eingabe-Structs oder defekte Routen-Strings verhindern direkt den Compiler-Durchlauf."
+    },
+    "newValue": {
+      "headline": "Compiler-Schutzplanken bei 18-fachem Durchsatz",
+      "detail": "Interne Laravel-Cloud-Tests erreichten 1.774 RPS bei 179 MiB RAM statt 97 RPS und 481 MiB unter Laravel PHP."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Taylor Otwell hat [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust) als Beta samt MIT-lizenziertem [GitHub-Repository](https://github.com/laravel/rust-framework) mit 2.386 Commits veröffentlicht.",
+      "Jedes neue Projekt enthält eingebaute Skills für Coding-Agenten sowie [Compile-Time-Regeln](https://laravel.com/blog/introducing-laravel-for-rust), die Builds ohne explizite Autorisierung blockieren.",
+      "In einem Vergleich über sechs Frameworks in der [Laravel Cloud](https://laravel.com/blog/laravel-rust-benchmark) schaffte Laravel Rust 1.774 Anfragen pro Sekunde bei 4% bis 5% CPU unter 50 RPS statt 97 RPS und 52% unter PHP."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Das Laravel-Team richtet sein neues Framework offen auf den KI-Alltag aus: Wenn Coding-Agenten immer mehr Code schreiben, prüfen Menschen kaum noch jede Zeile von Hand. Am 1. Dezember 2026 startete Taylor Otwell [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust) als Beta auf Basis von Axum und Tokio und packt direkte Agent-Skills in jedes Projekt.",
+      "Statt Sicherheitslücken mit langen Prompts abzufangen, verlagert das Framework die Prüfung in den Rust-Compiler. Jedes `#[laravel::input]`-Struct muss zwingend festlegen, wer es absenden darf (`anyone`, `authenticated` oder eigene Funktion), sonst scheitert der Build. Makros wie `db::query!` wandeln Variablen beim Kompilieren in gebundene SQL-Parameter um und schließen SQL-Injection sowie Mass-Assignment früh aus.",
+      "Die Messwerte zeigen den Nutzen dieses Ansatzes. Im [offiziellen Benchmark](https://laravel.com/blog/laravel-rust-benchmark) erreichte Laravel Rust 1.774 erfolgreiche Requests pro Sekunde bei 65 ms Median-Latenz und 179 MiB Speicher gegenüber 97 RPS und 481 MiB unter PHP. Der Preis liegt in der Bauzeit: Kalte Cloud-Builds dauerten im Median 3 Minuten und 1 Sekunde statt 27 Sekunden bei PHP, lokale Inkremental-Builds lagen bei 1,1 Sekunden.",
+      "Bestehende PHP-Apps müssen nicht sofort weichen, da Laravel Cloud parallele PHP- und Rust-Dienste an derselben Datenbank erlaubt."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Agent-Skills an einem kritischen Endpunkt testen",
+        "detail": "Teste das MIT-Repository in einem kleinen Prototyp und prüfe, wie dein Coding-Agent mit `#[laravel::input]`-Regeln umgeht."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Build-Zeiten gegen Serverkosten abwägen",
+        "detail": "Vergleiche 3-minütige kalte CI-Builds mit den möglichen CPU- und RAM-Einsparungen auf stark belasteten PHP-Endpunkten."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Lastspitzen schrittweise in Rust auslagern",
+        "detail": "Belasse Standard-CRUD in PHP und verlagere Webhooks, Queues oder lange KI-API-Aufrufe auf Rust-Worker an derselben Datenbank."
+      }
+    ],
+    "watchOut": "Der Faktor 18 stammt aus Laravels internem Zwei-Endpunkt-MySQL-Test auf Laravel Cloud; zudem dauerten kalte Cloud-Builds im Schnitt über drei Minuten statt 27 Sekunden."
+  },
+  "mentalModel": "Wenn KI-Agenten das Backend schreiben, werden strenge Compiler-Prüfungen zur verlässlichsten Sicherheitskontrolle.",
+  "sources": [
+    {
+      "name": "Otwell, T. (2026, December 1). Introducing Laravel Rust. Laravel Blog.",
+      "type": "Offizielle Framework-Veröffentlichung",
+      "url": "https://laravel.com/blog/introducing-laravel-for-rust"
+    },
+    {
+      "name": "Rose, S. (2026, December 1). Laravel Rust: 18x the throughput of Laravel PHP. Laravel Blog.",
+      "type": "Technischer Benchmark-Bericht",
+      "url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "name": "Laravel. (2026, December 1). laravel/rust-framework: Full-stack Laravel implementation in Rust. GitHub.",
+      "type": "Open-Source-Repository",
+      "url": "https://github.com/laravel/rust-framework"
+    }
+  ],
+  "initialComments": []
+}

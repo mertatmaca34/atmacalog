@@ -31,6 +31,7 @@ export const PRIMARY_RADAR_BY_PROFESSION = {
   software: [
     'OpenAI, Anthropic, and Google DeepMind official releases & API pricing changes',
     'GitHub Engineering, DORA research, METR evaluations, arXiv cs.SE / cs.AI controlled studies',
+    'Major language, runtime, and full-stack framework launches designed for AI coding agents and compile-time guardrails (Laravel, Rust, Go, Next.js, Node.js, TypeScript)',
     'Production post-mortems and verifiable enterprise engineering datasets',
   ],
   medicine: [
@@ -80,6 +81,48 @@ export const PRIMARY_FEED_SOURCES = [
     professionHint: 'software',
     type: 'rss',
     url: 'https://github.blog/feed/',
+  },
+  {
+    id: 'laravel-blog',
+    name: 'Laravel Official Blog',
+    professionHint: 'software',
+    type: 'rss',
+    url: 'https://laravel.com/blog/feed',
+  },
+  {
+    id: 'rust-blog',
+    name: 'Rust Official Blog',
+    professionHint: 'software',
+    type: 'atom',
+    url: 'https://blog.rust-lang.org/feed.xml',
+  },
+  {
+    id: 'nextjs-blog',
+    name: 'Next.js Official Blog',
+    professionHint: 'software',
+    type: 'rss',
+    url: 'https://nextjs.org/feed.xml',
+  },
+  {
+    id: 'go-blog',
+    name: 'The Go Blog',
+    professionHint: 'software',
+    type: 'atom',
+    url: 'https://go.dev/blog/feed.atom',
+  },
+  {
+    id: 'nodejs-blog',
+    name: 'Node.js Official Blog',
+    professionHint: 'software',
+    type: 'rss',
+    url: 'https://nodejs.org/en/feed/blog.xml',
+  },
+  {
+    id: 'typescript-blog',
+    name: 'Microsoft TypeScript Blog',
+    professionHint: 'software',
+    type: 'rss',
+    url: 'https://devblogs.microsoft.com/typescript/feed/',
   },
   {
     id: 'arxiv-cs-se-ai',
@@ -161,6 +204,16 @@ export const TRUSTED_PRIMARY_DOMAINS = [
   'metr.org',
   'figma.com',
   'thomsonreuters.com',
+  'laravel.com',
+  'rust-lang.org',
+  'blog.rust-lang.org',
+  'nextjs.org',
+  'vercel.com',
+  'go.dev',
+  'nodejs.org',
+  'python.org',
+  'devblogs.microsoft.com',
+  'typescriptlang.org',
 ];
 
 export const GOLD_STANDARD_TR_EXAMPLE = `

@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-213",
+  "translationKey": "laravel-rust-beta-ai-guardrails",
+  "lang": "en",
+  "slug": "laravel-rust-beta-compile-time-guardrails-18x-throughput",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "laravel ships rust beta with compile-time ai guardrails and 18x throughput",
+  "title": "Laravel Launches Rust Beta Built for AI Coding Agents, Showing 18x Throughput Over Laravel PHP",
+  "subtitle": "Taylor Otwell's team rebuilt Laravel on Axum and Tokio with mandatory compile-time auth checks and built-in agent skills, trading 3-minute cloud builds for 1,774 RPS.",
+  "sourcePlatforms": [
+    "Laravel Blog",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Laravel ships idiomatic Rust beta for AI-heavy teams",
+      "detail": "Released December 1, 2026 on Axum and Tokio with built-in agent skills, routing, queues, durable workflows, and Inertia."
+    },
+    "commoditized": {
+      "headline": "Runtime validation checks and manual agent boilerplate",
+      "detail": "Missing authorization rules on input structs or broken route strings fail compilation before code ever ships."
+    },
+    "newValue": {
+      "headline": "Compiler-enforced guardrails with 18x higher throughput",
+      "detail": "Internal Laravel Cloud benchmarks hit 1,774 RPS at 179 MiB RAM versus 97 RPS and 481 MiB for Laravel PHP."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Taylor Otwell launched [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust) in beta alongside an MIT-licensed [GitHub repository](https://github.com/laravel/rust-framework) containing 2,386 commits.",
+      "Every new app ships with built-in coding agent skills and [compile-time guardrails](https://laravel.com/blog/introducing-laravel-for-rust) that block builds if an input struct lacks an explicit authorization policy.",
+      "In a six-framework [Laravel Cloud benchmark](https://laravel.com/blog/laravel-rust-benchmark), Laravel Rust served 1,774 requests per second at 4% to 5% CPU at 50 RPS, compared with 97 RPS and 52% CPU on Laravel PHP."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Laravel's team bet directly on how software is changing: when AI coding agents write most application code, humans review far less of it line by line. On December 1, 2026, Taylor Otwell released [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust) in beta on top of Axum and Tokio, paired with built-in agent skills so coding assistants follow idiomatic patterns from day one.",
+      "Instead of hoping prompts catch security slips, the framework pushes mistakes onto the Rust compiler. Every `#[laravel::input]` struct must declare an explicit authorization rule (`anyone`, `authenticated`, or a custom function) or the project will not compile. Macros like `db::query!` turn interpolated variables into bound SQL parameters at compile time, preventing mass-assignment and SQL injection bugs before tests even run.",
+      "Runtime numbers show why teams would accept Rust's strictness. In Laravel's [six-framework benchmark](https://laravel.com/blog/laravel-rust-benchmark), Laravel Rust reached 1,774 successful requests per second with a 65 ms median latency and 179 MiB RAM, versus 97 RPS and 481 MiB on Laravel PHP. The catch is build speed: median cold builds on Laravel Cloud took 3 minutes 1 second compared with 27 seconds for PHP, though local incremental rebuilds averaged 1.1 seconds.",
+      "Teams do not have to rewrite existing PHP codebases overnight, because Laravel Cloud lets PHP and Rust apps share one database and migrate hot endpoints gradually."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Test built-in agent skills on a hot endpoint",
+        "detail": "Spin up a prototype using the MIT-licensed repository and evaluate how your coding agent handles `#[laravel::input]` authorization rules."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Benchmark compile times against compute savings",
+        "detail": "Weigh 3-minute cold CI builds against lower RAM and CPU bills if you run high-traffic Laravel PHP endpoints."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Isolate slow bottlenecks before full rewrites",
+        "detail": "Keep CRUD logic in PHP and offload high-concurrency webhooks, queues, or AI API orchestrators to Rust workers sharing the same database."
+      }
+    ],
+    "watchOut": "The 18x throughput figure comes from Laravel's internal two-endpoint MySQL test on Laravel Cloud, and cloud cold builds averaged 3 minutes 1 second versus 27 seconds for PHP."
+  },
+  "mentalModel": "As AI agents write more backend code, strict compiler guardrails become the cheapest security review.",
+  "sources": [
+    {
+      "name": "Otwell, T. (2026, December 1). Introducing Laravel Rust. Laravel Blog.",
+      "type": "Official Framework Release",
+      "url": "https://laravel.com/blog/introducing-laravel-for-rust"
+    },
+    {
+      "name": "Rose, S. (2026, December 1). Laravel Rust: 18x the throughput of Laravel PHP. Laravel Blog.",
+      "type": "Engineering Benchmark Report",
+      "url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "name": "Laravel. (2026, December 1). laravel/rust-framework: Full-stack Laravel implementation in Rust. GitHub.",
+      "type": "Open-Source Repository",
+      "url": "https://github.com/laravel/rust-framework"
+    }
+  ],
+  "initialComments": []
+}

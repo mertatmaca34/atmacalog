@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-213",
+  "translationKey": "laravel-rust-beta-ai-guardrails",
+  "lang": "tr",
+  "slug": "laravel-rust-beta-derleme-korumasi-18-kat-hiz",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "laravel yapay zeka ajanlari icin rust betayi cikardi: phpden 18 kat hizli",
+  "title": "Laravel Yapay Zeka Ajanları İçin Rust Betasını Yayınladı: Laravel PHP'ye Göre 18 Kat Daha Yüksek Kapasite",
+  "subtitle": "Taylor Otwell'in ekibi Laravel'i Axum ve Tokio üzerinde sıfırdan kurdu; yetki kontrolünü derleme anına taşıyan sistem 3 dakikalık bulut derlemesi karşılığında 1.774 RPS sunuyor.",
+  "sourcePlatforms": [
+    "Laravel Blog",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Laravel yapay zeka çağına özel Rust betasını açtı",
+      "detail": "1 Aralık 2026'da Axum ve Tokio üzerine kurulu yönlendirme, kuyruk, kalıcı iş akışı, Inertia ve yerleşik ajan becerileriyle çıktı."
+    },
+    "commoditized": {
+      "headline": "Ajanların ürettiği backend kodunda satır satır yetki ve SQL avı",
+      "detail": "Girdi yapısında yetki kuralı eksikse veya bir route adresi hatalıysa kod daha canlıya çıkmadan derlenmiyor."
+    },
+    "newValue": {
+      "headline": "Derleyici kalkanıyla gelen güvenlik ve 18 kat yüksek trafik kapasitesi",
+      "detail": "Laravel Cloud testlerinde 179 MiB bellekle 1.774 RPS'e ulaşırken Laravel PHP 481 MiB ile 97 RPS'te kaldı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Taylor Otwell, 1 Aralık'ta [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust) betasını ve 2.386 commit içeren MIT lisanslı [GitHub deposunu](https://github.com/laravel/rust-framework) yayınladı.",
+      "Yeni oluşturulan her proje, kodlama ajanlarına doğru kalıpları öğreten yerleşik beceriler ve yetkisiz formu derlemeyen [derleme zamanı korumaları](https://laravel.com/blog/introducing-laravel-for-rust) ile geliyor.",
+      "Altı çatıyı kıyaslayan [Laravel Cloud testinde](https://laravel.com/blog/laravel-rust-benchmark) Laravel Rust 1.774 RPS gördü; 50 RPS yükte CPU kullanımı PHP'deki %52'ye karşılık %4-%5 seviyesinde kaldı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Laravel ekibi doğrudan yazılım dünyasındaki yeni düzene göre pozisyon aldı: yapay zeka ajanları kodu büyüttükçe insanlar her satırı tek tek okuyamıyor. Taylor Otwell, 1 Aralık 2026'da Axum ve Tokio tabanlı [Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust) betasını duyurdu ve her yeni projeye kodlama ajanlarını yönlendiren yerleşik beceri dosyaları koydu.",
+      "Güvenliği uzun promptlara bırakmak yerine hatayı doğrudan Rust derleyicisine devrediyorlar. Her `#[laravel::input]` yapısında isteği kimin atabileceği (`anyone`, `authenticated` veya özel fonksiyon) yazılmazsa proje hiç derlenmiyor. `db::query!` makrosu ise sorgu içindeki değişkenleri derleme anında bağlı parametreye çevirerek SQL enjeksiyonunu ve toplu atama açıklarını testten önce kapatıyor.",
+      "Performans tarafındaki fark da dikkat çekici. Paylaşılan [resmi kıyaslamaya](https://laravel.com/blog/laravel-rust-benchmark) göre Laravel Rust hatasız 1.774 RPS, 65 ms ortanca gecikme ve 179 MiB bellek tüketirken Laravel PHP 97 RPS ve 481 MiB'da kaldı. Bedeli ise derleme süresi: bulutta sıfırdan derleme ortanca 3 dakika 1 saniye (PHP'de 27 saniye) sürüyor, ancak yerelde küçük değişikliklerin yeniden derlenmesi 1,1 saniyeye iniyor.",
+      "Mevcut PHP projelerini bir gecede taşımak da gerekmiyor, çünkü Laravel Cloud üzerinden PHP ve Rust servisleri aynı veritabanını paylaşarak kademeli geçiş yapabiliyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Yerleşik ajan becerilerini tek bir uç noktada deneyin",
+        "detail": "MIT lisanslı depodan örnek bir proje açıp kullandığınız kodlama ajanının `#[laravel::input]` yetki kurallarına uyumunu test edin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Derleme süresini sunucu tasarrufuyla tartın",
+        "detail": "Yüksek trafikli Laravel PHP uçlarınız varsa 3 dakikalık bulut CI derlemesinin CPU ve RAM faturasını ne kadar düşüreceğini hesaplayın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Tam geçiş yerine yoğun kuyrukları ayırın",
+        "detail": "Standart yönetim ekranlarını PHP'de tutup webhook, kuyruk veya uzun süren yapay zeka API çağrılarını aynı veritabanına bağlı Rust işçilerine alın."
+      }
+    ],
+    "watchOut": "18 kat hız verisi Laravel Cloud'daki iki uç noktalı iç MySQL testinden geliyor; ayrıca bulutta sıfırdan derleme süresi PHP'deki 27 saniyeye karşılık 3 dakika 1 saniye sürdü."
+  },
+  "mentalModel": "Backend kodunu yapay zeka ajanları yazarken en ucuz güvenlik denetimini sıkı derleyici kuralları yapıyor.",
+  "sources": [
+    {
+      "name": "Otwell, T. (2026, December 1). Introducing Laravel Rust. Laravel Blog.",
+      "type": "Resmi Framework Duyurusu",
+      "url": "https://laravel.com/blog/introducing-laravel-for-rust"
+    },
+    {
+      "name": "Rose, S. (2026, December 1). Laravel Rust: 18x the throughput of Laravel PHP. Laravel Blog.",
+      "type": "Mühendislik Performans Raporu",
+      "url": "https://laravel.com/blog/laravel-rust-benchmark"
+    },
+    {
+      "name": "Laravel. (2026, December 1). laravel/rust-framework: Full-stack Laravel implementation in Rust. GitHub.",
+      "type": "Açık Kaynak Deposu",
+      "url": "https://github.com/laravel/rust-framework"
+    }
+  ],
+  "initialComments": []
+}
