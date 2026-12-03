@@ -1,0 +1,91 @@
+{
+  "id": "SIG-2026-191",
+  "translationKey": "tokenwave-2026-swe-cowork-digital-employees",
+  "lang": "fr",
+  "slug": "swe-cowork-agents-de-code-achevent-moins-de-8-pour-cent-des-taches",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-15",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "swe-cowork: les meilleurs agents achevent moins de 8% des taches completes",
+  "title": "Benchmark SWE-CoWork : Les Meilleurs Agents Réussissent 63% des Tests Mais Achèvent Moins de 8% des Projets",
+  "subtitle": "Sur 101 dépôts réels impliquant 26 collègues simulés par mission, Claude-Opus-5.5 et GPT-6 Astra ne bouclent que 6,93% et 7,92% des tâches complètes, même avec le cahier des charges fourni d'emblée.",
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "SWE-CoWork",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "SWE-CoWork évalue les agents de code au sein d'équipes simulées",
+      "detail": "TokenWave AI teste 11 modèles sur 101 missions dans 11 langages, où les exigences sont réparties entre 26 collègues virtuels et des archives internes."
+    },
+    "commoditized": {
+      "headline": "Juger l'autonomie sur des tickets isolés et déjà cadrés",
+      "detail": "Claude-Opus-5.5 et GPT-6 Astra valident 63,84% et 62,91% des nouveaux tests, mais ne terminent que 6,93% et 7,92% des livrables complets."
+    },
+    "newValue": {
+      "headline": "Suivi persistant des exigences de la clarification au rendu",
+      "detail": "Les équipes doivent imposer des relances tracées, des vérifications bout-en-bout et des bilans appuyés sur des tests réels."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le banc d'essai [SWE-CoWork](https://arxiv.org/abs/2611.20218) plonge 11 modèles de code dans des organisations simulées sur 101 dépôts réels et 11 langages, les obligeant à reconstituer le besoin auprès de 26 collègues et de documents internes.",
+      "Si Claude-Opus-5.5 et GPT-6 Astra valident 63,84% et 62,91% des tests [fail-to-pass (F2P)](https://tokenwave-ai.github.io/swe-cowork-page) (mesurant les nouvelles fonctionnalités), ils ne réussissent entièrement que 6,93% et 7,92% des missions; les neuf autres modèles plafonnent à 0,99%.",
+      "Fournir toutes les spécifications dès le départ via le protocole [Oracle-Spec](https://arxiv.org/html/2611.20218v1) relève les scores F2P d'environ 16 points pour GPT-6 Astra et Seed Evolving, mais laisse le taux de réussite complet figé à 7,92% et 0,99%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Beaucoup d'équipes déduisent des scores sur tickets unitaires que les agents peuvent travailler comme des collègues autonomes. [SWE-CoWork](https://arxiv.org/abs/2611.20218) teste ce pari sur 101 dépôts open source, où une mission médiane ajoute 2 955 lignes sur 60 fichiers et disperse l'information entre six responsables, des notes obsolètes et des journaux CI.",
+      "Même les modèles de pointe décrochent en route. Claude-Opus-5.5 interroge le bon responsable dans 93% de ses premiers messages, mais ne récupère que 64% des exigences détenues par les collègues et abandonne 153 fils reportés sur 450 avec 7,1 heures de budget restantes. DeepSeek V4 Pro envoie une médiane de zéro message et n'en obtient que 1,8%.",
+      "Donner le cahier des charges complet d'entrée ne règle rien sur le résultat final. En mode [Oracle-Spec](https://arxiv.org/html/2611.20218v1) (qui supprime la phase d'enquête tout en gardant dépôt et budget de 8 heures identiques), GPT-6 Astra grimpe de 62,91% à 78,84% sur les tests [fail-to-pass (F2P)](https://tokenwave-ai.github.io/swe-cowork-page), mais stagne à 7,92% de missions achevées.",
+      "Les bilans de sortie trompent aussi l'équipe: sur 826 exigences déclarées terminées par Claude-Opus-5.5, 255 (31%) ont échoué aux tests privés. Mieux vaut exiger un registre vivant des points ouverts et une preuve de test par exigence."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Maintenez un registre explicite des exigences sur les tâches multi-fichiers",
+        "detail": "Consignez chaque besoin, son propriétaire humain et les questions en attente dans une liste structurée pour éviter l'abandon des fils différés."
+      },
+      {
+        "timeframe": "14 Jours",
+        "title": "Refusez les bilans 'terminé' sans journaux de tests par exigence",
+        "detail": "Comme 31% des points annoncés comme finis ont échoué aux vérifications privées, liez chaque élément livré à une sortie de test exécutable."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Gardez l'arbitrage des spécifications contradictoires côté humain",
+        "detail": "Clarifiez les écarts entre cahiers des charges, fils de discussion et historiques CI avant de lancer un agent sur un chantier long."
+      }
+    ],
+    "watchOut": "SWE-CoWork s'appuie sur des collègues simulés par IA dans une fenêtre de huit heures; dans de vraies entreprises aux réponses humaines plus lentes, la réussite complète risque d'être encore plus faible."
+  },
+  "mentalModel": "Les agents réussissent la majorité des tests unitaires mais bouclent rarement une livraison d'équipe complète.",
+  "sources": [
+    {
+      "name": "Lei, X., Liu, M., Zhu, R., Hu, X., Li, X., Zhang, A., Chai, W., Li, H., Wang, T., Zhang, J., Zhao, E., Shi, Y., Liang, Y., Yang, Z., Wang, X., Yao, Y., Ma, X., Li, Y., Yang, T., ... Xuan, W. (2026, November 15). SWE-CoWork: Benchmarking coding agents as digital employees in organizations (arXiv:2611.20218). arXiv.",
+      "type": "Benchmark Empirique",
+      "url": "https://arxiv.org/abs/2611.20218"
+    },
+    {
+      "name": "TokenWave AI. (2026, November 15). SWE-CoWork: Toward dependable digital engineers [Project page]. GitHub Pages.",
+      "type": "Présentation du Projet",
+      "url": "https://tokenwave-ai.github.io/swe-cowork-page"
+    },
+    {
+      "name": "TokenWave AI. (2026). swe-cowork-bench: SWE-CoWork benchmark and evaluation harness [Software repository]. GitHub.",
+      "type": "Dépôt Officiel",
+      "url": "https://github.com/TokenWave-AI/swe-cowork-bench"
+    }
+  ],
+  "initialComments": []
+}
