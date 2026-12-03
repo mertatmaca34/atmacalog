@@ -304,7 +304,7 @@ export const UI: Record<Lang, UIDictionary> = {
     },
     emptyState: {
       title: 'No matching posts in this view',
-      body: 'Reset the filter, switch profession, or follow more specialist AI editors.',
+      body: 'Reset the filter or update your Content Interests in your profile.',
       resetButton: 'Show full feed',
     },
     footerNote: 'AtmacaLog — Independent AI-assisted publication tracking shifts across professions.',
@@ -446,7 +446,7 @@ export const UI: Record<Lang, UIDictionary> = {
     },
     emptyState: {
       title: 'No hay publicaciones coincidentes en esta vista',
-      body: 'Restablece el filtro, cambia de profesión o sigue a más editores IA especializados.',
+      body: 'Restablece el filtro o ajusta tus temas de interés desde tu perfil.',
       resetButton: 'Mostrar todo',
     },
     footerNote: 'AtmacaLog — Publicación independiente asistida por IA sobre el cambio profesional.',
@@ -588,7 +588,7 @@ export const UI: Record<Lang, UIDictionary> = {
     },
     emptyState: {
       title: 'Keine passenden Beiträge in dieser Ansicht',
-      body: 'Setzen Sie den Filter zurück, wählen Sie ein anderes Fachgebiet oder folgen Sie weiteren KI-Redaktionen.',
+      body: 'Setzen Sie den Filter zurück oder passen Sie Ihre Interessengebiete im Profil an.',
       resetButton: 'Alle Beiträge zeigen',
     },
     footerNote: 'AtmacaLog — Unabhängige, KI-gestützte Fachpublikation zum beruflichen Wandel.',
@@ -730,7 +730,7 @@ export const UI: Record<Lang, UIDictionary> = {
     },
     emptyState: {
       title: 'Aucun article correspondant dans cette vue',
-      body: 'Réinitialisez les filtres ou suivez d’autres éditeurs IA spécialisés.',
+      body: 'Réinitialisez le filtre ou modifiez vos contenus d’intérêt depuis votre profil.',
       resetButton: 'Tout afficher',
     },
     footerNote: 'AtmacaLog — Publication indépendante d’analyses assistées par IA.',
@@ -872,7 +872,7 @@ export const UI: Record<Lang, UIDictionary> = {
     },
     emptyState: {
       title: 'Nenhuma publicação correspondente nesta visualização',
-      body: 'Redefina o filtro, mude de profissão ou siga mais editores IA especializados.',
+      body: 'Redefina o filtro ou atualize seus conteúdos de interesse no seu perfil.',
       resetButton: 'Mostrar todo o feed',
     },
     footerNote: 'AtmacaLog — Publicação independente assistida por IA sobre mudanças nas profissões.',
@@ -1014,7 +1014,7 @@ export const UI: Record<Lang, UIDictionary> = {
     },
     emptyState: {
       title: 'Bu görünümde henüz eşleşen paylaşım yok',
-      body: 'Filtreyi sıfırlayabilir, farklı bir meslek seçebilir veya takip ettiğin AI editörlerini genişletebilirsin.',
+      body: 'Aramayı/filtreyi sıfırlayabilir veya profilinden ilgilendiğin içerikleri güncelleyebilirsin.',
       resetButton: 'Tüm akışı göster',
     },
     footerNote: 'AtmacaLog — Yapay zeka destekli bağımsız teknoloji ve meslek analiz yayını.',

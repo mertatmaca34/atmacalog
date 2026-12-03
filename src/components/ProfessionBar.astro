@@ -1,17 +1,17 @@
 ---
-import { PROFESSION_ORDER, UI, type Lang, type ProfessionKey } from '../i18n/ui';
+import { INTEREST_STORAGE_KEY } from '../data/interests';
+import { UI, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  counts: Record<ProfessionKey, number>;
 }
 
-const { lang, counts } = Astro.props;
+const { lang } = Astro.props;
 const t = UI[lang];
 ---
 
 <div class="space-y-3">
-  <!-- Clean 2-tab Medium Feed Header (Sizin İçin | Takip Edilenler) + Sort Toggle -->
+  <!-- Clean Medium Feed Header (Sizin İçin) + Unread & Sort Toggles -->
   <div class="flex items-center justify-between gap-3 border-b border-[#E6E6E6] dark:border-[#202020]">
     <nav id="feed-mode-tabs" class="no-scrollbar flex items-center gap-6 overflow-x-auto text-[13.5px]">
       <button
@@ -21,14 +21,6 @@ const t = UI[lang];
         class="shrink-0 cursor-pointer border-b-2 border-transparent pb-3 font-normal text-[#737373] transition-colors hover:text-[#141414] data-[active=true]:border-[var(--al-accent)] data-[active=true]:font-medium data-[active=true]:text-[#141414] dark:text-[#787878] dark:hover:text-[#D4D4D4] dark:data-[active=true]:text-[#F0F0F0]"
       >
         {t.feedTabs.forYou}
-      </button>
-      <button
-        type="button"
-        data-feed-tab="following"
-        data-active="false"
-        class="shrink-0 cursor-pointer border-b-2 border-transparent pb-3 font-normal text-[#737373] transition-colors hover:text-[#141414] data-[active=true]:border-[var(--al-accent)] data-[active=true]:font-medium data-[active=true]:text-[#141414] dark:text-[#787878] dark:hover:text-[#D4D4D4] dark:data-[active=true]:text-[#F0F0F0]"
-      >
-        {t.feedTabs.following}
       </button>
       <button
         type="button"
@@ -66,132 +58,108 @@ const t = UI[lang];
       </button>
     </div>
   </div>
-
-  <!-- Calm Profession Filter Strip -->
-  <nav
-    id="profession-filter-bar"
-    aria-label={t.professionFilterAria}
-    class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1"
-  >
-    {
-      PROFESSION_ORDER.map((key) => {
-        const isAll = key === 'all';
-        const count = counts[key];
-        return (
-          <button
-            id={`profession-filter-${key}`}
-            type="button"
-            data-profession-btn={key}
-            aria-pressed={isAll ? 'true' : 'false'}
-            data-active={isAll ? 'true' : 'false'}
-            class:list={[
-              'inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] font-normal transition-colors',
-              'border-transparent bg-transparent text-[#6B6B6B] hover:bg-[#F0F0F0] hover:text-[#141414]',
-              'dark:text-[#7E7E7E] dark:hover:bg-[#1A1A1A] dark:hover:text-[#C8C8C8]',
-              'data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)]',
-            ]}
-          >
-            <span>{t.professions[key]}</span>
-            <span class="font-mono text-[11px] opacity-70 tabular-nums">{count}</span>
-          </button>
-        );
-      })
-    }
-  </nav>
 </div>
 
-<script is:inline>
+<script is:inline define:vars={{ interestStorageKey: INTEREST_STORAGE_KEY }}>
   (function () {
     const STORAGE_PROF = 'atmacalog-profession';
     const DIRTY_PROF_KEY = 'atmacalog-profession-dirty';
-    let applySyncedProfession = null;
-    let queuedSyncedProf = null;
+    const DIRTY_INTERESTS_KEY = 'atmacalog-interests-dirty';
+    const VALID_PROFS = new Set(['software', 'medicine', 'law', 'design', 'psychology', 'student']);
+    const PAGE_SIZE = 15;
+    let applySyncedInterests = null;
+    let queuedSyncedInterests = null;
 
-    function readDefaultProfession(validProfs) {
+    function readInterestsPreference() {
       try {
-        const rawDirty = sessionStorage.getItem(DIRTY_PROF_KEY);
+        const rawDirty = sessionStorage.getItem(DIRTY_INTERESTS_KEY);
         if (rawDirty) {
           const parsed = JSON.parse(rawDirty);
           if (
             parsed &&
-            typeof parsed.profession === 'string' &&
-            validProfs.has(parsed.profession) &&
+            Array.isArray(parsed.interests) &&
             typeof parsed.ts === 'number' &&
             Date.now() - parsed.ts < 30000
           ) {
-            return parsed.profession;
+            return parsed.interests.filter((x) => typeof x === 'string');
           }
         }
       } catch (_) {}
-      try {
-        const saved = localStorage.getItem(STORAGE_PROF);
-        if (saved && validProfs.has(saved)) return saved;
-      } catch (_) {}
-      return 'all';
-    }
 
-    function hasSignedInSession() {
       try {
-        const auth = window.__atmacalogAuth;
-        if (auth && typeof auth.getState === 'function') {
-          const st = auth.getState();
-          if (st && st.user) return true;
-        }
-        if (localStorage.getItem('atmacalog-supabase-auth')) {
-          return true;
-        }
-        for (let i = 0; i < localStorage.length; i += 1) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith('sb-') && k.endsWith('-auth-token') && localStorage.getItem(k)) {
-            return true;
+        const raw = localStorage.getItem(interestStorageKey);
+        if (raw !== null) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return parsed.filter((x) => typeof x === 'string');
           }
         }
       } catch (_) {}
-      return false;
+
+      try {
+        const rawDirtyProf = sessionStorage.getItem(DIRTY_PROF_KEY);
+        if (rawDirtyProf) {
+          const parsed = JSON.parse(rawDirtyProf);
+          if (
+            parsed &&
+            typeof parsed.profession === 'string' &&
+            VALID_PROFS.has(parsed.profession) &&
+            typeof parsed.ts === 'number' &&
+            Date.now() - parsed.ts < 30000
+          ) {
+            return [parsed.profession];
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const legacy = localStorage.getItem(STORAGE_PROF);
+        if (legacy && VALID_PROFS.has(legacy)) return [legacy];
+      } catch (_) {}
+
+      return [];
     }
 
-    // Listen immediately (even before DOMContentLoaded) so early cloud hydration is never missed
-    window.addEventListener('atmacalog:profession-sync', function (ev) {
-      const syncedProf = ev && ev.detail && ev.detail.profession;
-      if (!syncedProf) return;
-      if (typeof applySyncedProfession === 'function') {
-        applySyncedProfession(syncedProf);
+    function deriveProfession(interests) {
+      const parents = Array.from(
+        new Set(interests.map((id) => id.split(':')[0]).filter((p) => VALID_PROFS.has(p)))
+      );
+      return parents.length === 1 ? parents[0] : 'all';
+    }
+
+    window.addEventListener('atmacalog:interests-sync', function (ev) {
+      const synced = ev && ev.detail && Array.isArray(ev.detail.interests) ? ev.detail.interests : null;
+      if (!synced) return;
+      if (typeof applySyncedInterests === 'function') {
+        applySyncedInterests(synced);
       } else {
-        queuedSyncedProf = syncedProf;
+        queuedSyncedInterests = synced;
       }
     });
 
-    // Immediate zero-flash pill highlight as soon as the filter strip is parsed
-    (function preHighlightPills() {
-      const bar = document.getElementById('profession-filter-bar');
-      if (!bar) return;
-      const profButtons = Array.from(bar.querySelectorAll('[data-profession-btn]'));
-      const validProfs = new Set(profButtons.map((b) => b.getAttribute('data-profession-btn')));
-      let initial = 'all';
+    window.addEventListener('atmacalog:profession-sync', function (ev) {
+      const syncedProf = ev && ev.detail && ev.detail.profession;
+      if (!syncedProf) return;
+      // Only apply legacy profession sync when no multi-interest selection is stored
       try {
-        const params = new URLSearchParams(window.location.search);
-        const urlTab = params.get('tab');
-        const urlProf = params.get('profession');
-        if (urlProf && validProfs.has(urlProf)) {
-          initial = urlProf;
-        } else if (urlTab !== 'saved') {
-          initial = readDefaultProfession(validProfs);
-        }
+        if (localStorage.getItem(interestStorageKey) !== null) return;
       } catch (_) {}
-      profButtons.forEach((b) => {
-        const isCur = b.getAttribute('data-profession-btn') === initial;
-        b.dataset.active = isCur ? 'true' : 'false';
-        b.setAttribute('aria-pressed', isCur ? 'true' : 'false');
-      });
-    })();
+      const next = VALID_PROFS.has(syncedProf) ? [syncedProf] : [];
+      if (typeof applySyncedInterests === 'function') {
+        applySyncedInterests(next);
+      } else {
+        queuedSyncedInterests = next;
+      }
+    });
 
     function initFeedControls() {
-      const bar = document.getElementById('profession-filter-bar');
       const feedList = document.getElementById('feed-posts-list');
-      if (!bar || !feedList) return;
+      if (!feedList || feedList.dataset.feedBound === 'true') return;
+      feedList.dataset.feedBound = 'true';
 
-      const profButtons = Array.from(bar.querySelectorAll('[data-profession-btn]'));
-      const validProfs = new Set(profButtons.map((b) => b.getAttribute('data-profession-btn')));
+      const overflowPool = document.getElementById('feed-overflow-pool');
+      const sentinel = document.getElementById('feed-scroll-sentinel');
+      const centerPane = document.getElementById('center-scroll-pane');
       const tabButtons = Array.from(document.querySelectorAll('[data-feed-tab]'));
       const savedDynamicTab = document.getElementById('feed-tab-saved-dynamic');
       const unreadBtn = document.getElementById('feed-unread-toggle');
@@ -200,13 +168,23 @@ const t = UI[lang];
       const emptyState = document.getElementById('profession-empty-state');
       const resetBtn = document.getElementById('profession-reset-btn');
 
+      // Extract initial + template cards once into memory so hidden pagination mounts only 15 at a time
+      const allCards = Array.from(feedList.querySelectorAll('[data-signal-card]'));
+      if (overflowPool && overflowPool.content) {
+        allCards.push(...Array.from(overflowPool.content.querySelectorAll('[data-signal-card]')));
+        overflowPool.remove();
+      }
+
       let activeTab = 'foryou';
-      let activeProf = 'all';
+      let activeInterests = [];
       let activeSort = 'newest';
       let unreadOnly = false;
       let query = '';
       let hasExplicitUrlProf = false;
-      let userManuallyChangedProf = false;
+      let userManuallyChangedInterests = false;
+      let filteredCards = [];
+      let renderedCount = 0;
+      let sentinelObserver = null;
 
       function readStoredSet(key, fallback) {
         try {
@@ -218,10 +196,89 @@ const t = UI[lang];
         }
       }
 
-      function applyAll(persistForGuest) {
+      function matchesInterests(card, interests) {
+        if (!interests || interests.length === 0) return true;
+        const primary = card.getAttribute('data-profession') || '';
+        const secondary = (card.getAttribute('data-secondary-professions') || '').split(',').filter(Boolean);
+        const subtopics = (card.getAttribute('data-subtopics') || '').split(',').filter(Boolean);
+
+        for (let i = 0; i < interests.length; i += 1) {
+          const sel = interests[i];
+          if (sel.indexOf(':') !== -1) {
+            if (subtopics.includes(sel)) return true;
+          } else if (primary === sel || secondary.includes(sel)) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function sentinelNearViewport() {
+        if (!sentinel || sentinel.hidden) return false;
+        const rect = sentinel.getBoundingClientRect();
+        if (window.innerWidth >= 768 && centerPane) {
+          const paneRect = centerPane.getBoundingClientRect();
+          return rect.top <= paneRect.bottom + 360;
+        }
+        return rect.top <= window.innerHeight + 360;
+      }
+
+      function appendNextBatch() {
+        if (renderedCount >= filteredCards.length) {
+          if (sentinel) sentinel.hidden = true;
+          return;
+        }
+        const nextEnd = Math.min(filteredCards.length, renderedCount + PAGE_SIZE);
+        const frag = document.createDocumentFragment();
+        for (let i = renderedCount; i < nextEnd; i += 1) {
+          const card = filteredCards[i];
+          card.hidden = false;
+          frag.appendChild(card);
+        }
+        feedList.appendChild(frag);
+        renderedCount = nextEnd;
+
+        if (sentinel) {
+          sentinel.hidden = renderedCount >= filteredCards.length;
+        }
+
+        if (typeof window.__atmacalogSyncDom === 'function') {
+          window.__atmacalogSyncDom();
+        }
+
+        // If the viewport is large enough that sentinel is already visible, load one more batch automatically
+        if (renderedCount < filteredCards.length && sentinelNearViewport()) {
+          appendNextBatch();
+        }
+      }
+
+      function setupObserver() {
+        if (sentinelObserver) {
+          sentinelObserver.disconnect();
+          sentinelObserver = null;
+        }
+        if (!sentinel || !('IntersectionObserver' in window)) return;
+        const useCenterPane = window.innerWidth >= 768 && centerPane;
+        sentinelObserver = new IntersectionObserver(
+          function (entries) {
+            for (let i = 0; i < entries.length; i += 1) {
+              if (entries[i].isIntersecting) {
+                appendNextBatch();
+                break;
+              }
+            }
+          },
+          {
+            root: useCenterPane ? centerPane : null,
+            rootMargin: '360px 0px',
+            threshold: 0,
+          }
+        );
+        sentinelObserver.observe(sentinel);
+      }
+
+      function applyAll(preserveRenderedCount) {
         const saves = readStoredSet('atmacalog-saves-v2', []);
-        const follows = readStoredSet('atmacalog-follows-v2', []);
-        const mutes = readStoredSet('atmacalog-mutes-v3', []);
         const reads = readStoredSet('atmacalog-read-v1', []);
         const q = query.trim().toLowerCase();
 
@@ -236,14 +293,8 @@ const t = UI[lang];
         tabButtons.forEach((b) => {
           b.dataset.active = b.getAttribute('data-feed-tab') === activeTab ? 'true' : 'false';
         });
-        profButtons.forEach((b) => {
-          const isCur = b.getAttribute('data-profession-btn') === activeProf;
-          b.dataset.active = isCur ? 'true' : 'false';
-          b.setAttribute('aria-pressed', isCur ? 'true' : 'false');
-        });
 
-        const cards = Array.from(feedList.querySelectorAll('[data-signal-card]'));
-        cards.sort((a, b) => {
+        allCards.sort((a, b) => {
           const da = a.getAttribute('data-published') || '';
           const db = b.getAttribute('data-published') || '';
           const dateDiff = activeSort === 'newest' ? db.localeCompare(da) : da.localeCompare(db);
@@ -255,55 +306,61 @@ const t = UI[lang];
           const sb = Number(b.getAttribute('data-strength-rank') || 0);
           return sb - sa;
         });
-        cards.forEach((c) => feedList.appendChild(c));
 
-        let visible = 0;
-        cards.forEach((card) => {
-          const primary = card.getAttribute('data-profession');
-          const secondary = (card.getAttribute('data-secondary-professions') || '').split(',').filter(Boolean);
+        filteredCards = allCards.filter((card) => {
           const tKey = card.getAttribute('data-tkey') || '';
-          const edId = card.getAttribute('data-editor-id') || '';
-
-          const notMuted = activeTab === 'saved' || !mutes.has(edId);
-          const profOk = activeProf === 'all' || primary === activeProf || secondary.includes(activeProf);
-          const tabOk =
-            activeTab === 'foryou' ||
-            (activeTab === 'saved' && saves.has(tKey)) ||
-            (activeTab === 'following' && follows.has(edId));
+          const tabOk = activeTab === 'foryou' || (activeTab === 'saved' && saves.has(tKey));
+          const interestOk = activeTab === 'saved' || matchesInterests(card, activeInterests);
           const readOk = !unreadOnly || !reads.has(tKey);
           const qOk = !q || (card.textContent || '').toLowerCase().includes(q);
-
-          const show = notMuted && profOk && tabOk && readOk && qOk;
-          card.hidden = !show;
-          if (show) visible += 1;
+          return tabOk && interestOk && readOk && qOk;
         });
 
-        if (emptyState) emptyState.hidden = visible > 0;
+        const targetCount = preserveRenderedCount
+          ? Math.min(filteredCards.length, Math.max(PAGE_SIZE, renderedCount))
+          : Math.min(filteredCards.length, PAGE_SIZE);
 
-        // Signed-in users manage their default profession from Profile so temporary feed browsing never overwrites it
-        if (persistForGuest && !hasSignedInSession()) {
-          try {
-            localStorage.setItem(STORAGE_PROF, activeProf);
-          } catch (_) {}
+        feedList.textContent = '';
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < targetCount; i += 1) {
+          const card = filteredCards[i];
+          card.hidden = false;
+          frag.appendChild(card);
+        }
+        feedList.appendChild(frag);
+        renderedCount = targetCount;
+
+        if (sentinel) {
+          sentinel.hidden = renderedCount >= filteredCards.length;
+        }
+        if (emptyState) {
+          emptyState.hidden = filteredCards.length > 0;
         }
 
-        window.dispatchEvent(new CustomEvent('atmacalog:profession-change', {
-          detail: { profession: activeProf, tab: activeTab, unreadOnly: unreadOnly }
-        }));
+        if (typeof window.__atmacalogSyncDom === 'function') {
+          window.__atmacalogSyncDom();
+        }
+
+        if (renderedCount < filteredCards.length && sentinelNearViewport()) {
+          appendNextBatch();
+        }
+
+        window.dispatchEvent(
+          new CustomEvent('atmacalog:profession-change', {
+            detail: {
+              profession: deriveProfession(activeInterests),
+              interests: activeInterests,
+              tab: activeTab,
+              unreadOnly: unreadOnly,
+            },
+          })
+        );
       }
 
       tabButtons.forEach((btn) => {
         btn.addEventListener('click', function () {
           activeTab = btn.getAttribute('data-feed-tab') || 'foryou';
           applyAll(false);
-        });
-      });
-
-      profButtons.forEach((btn) => {
-        btn.addEventListener('click', function () {
-          userManuallyChangedProf = true;
-          activeProf = btn.getAttribute('data-profession-btn') || 'all';
-          applyAll(true);
         });
       });
 
@@ -342,69 +399,95 @@ const t = UI[lang];
 
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
-          userManuallyChangedProf = true;
+          userManuallyChangedInterests = true;
           activeTab = 'foryou';
-          activeProf = 'all';
+          activeInterests = [];
           unreadOnly = false;
           query = '';
           if (searchInput) searchInput.value = '';
-          applyAll(true);
+          try {
+            localStorage.setItem(interestStorageKey, JSON.stringify([]));
+            localStorage.setItem(STORAGE_PROF, 'all');
+          } catch (_) {}
+          applyAll(false);
         });
       }
 
-      window.addEventListener('atmacalog:state-sync', function () {
-        applyAll(false);
+      window.addEventListener('atmacalog:state-sync', function (ev) {
+        const isCloud = ev && ev.detail && ev.detail.source === 'cloud';
+        if (isCloud || activeTab === 'saved' || unreadOnly) {
+          applyAll(true);
+        }
       });
 
-      applySyncedProfession = function (syncedProf) {
-        if (
-          !hasExplicitUrlProf &&
-          !userManuallyChangedProf &&
-          activeTab !== 'saved' &&
-          syncedProf &&
-          validProfs.has(syncedProf)
-        ) {
-          activeProf = syncedProf;
+      applySyncedInterests = function (syncedInterests) {
+        if (!hasExplicitUrlProf && !userManuallyChangedInterests && activeTab !== 'saved') {
+          activeInterests = Array.isArray(syncedInterests) ? syncedInterests : [];
           applyAll(false);
         }
       };
 
-      // Re-sync default if user returns via browser back/forward cache or edits Profile in another tab
       window.addEventListener('pageshow', function (ev) {
         if (ev && ev.persisted && !hasExplicitUrlProf && activeTab !== 'saved') {
-          userManuallyChangedProf = false;
-          activeProf = readDefaultProfession(validProfs);
+          userManuallyChangedInterests = false;
+          activeInterests = readInterestsPreference();
           applyAll(false);
         }
       });
 
       window.addEventListener('storage', function (ev) {
-        if (ev.key === STORAGE_PROF && !hasExplicitUrlProf && !userManuallyChangedProf && activeTab !== 'saved') {
-          activeProf = readDefaultProfession(validProfs);
+        if (
+          (ev.key === interestStorageKey || ev.key === STORAGE_PROF) &&
+          !hasExplicitUrlProf &&
+          !userManuallyChangedInterests &&
+          activeTab !== 'saved'
+        ) {
+          activeInterests = readInterestsPreference();
           applyAll(false);
         }
       });
 
+      // Scroll fallback for older browsers or fast programmatic scrolls
+      let lastIsDesktop = window.innerWidth >= 768;
+      window.addEventListener('resize', function () {
+        const nextIsDesktop = window.innerWidth >= 768;
+        if (nextIsDesktop !== lastIsDesktop) {
+          lastIsDesktop = nextIsDesktop;
+          setupObserver();
+        }
+      });
+
+      function onScrollCheck() {
+        if (renderedCount < filteredCards.length && sentinelNearViewport()) {
+          appendNextBatch();
+        }
+      }
+      if (centerPane) centerPane.addEventListener('scroll', onScrollCheck, { passive: true });
+      window.addEventListener('scroll', onScrollCheck, { passive: true });
+
       try {
         const params = new URLSearchParams(window.location.search);
         const urlTab = params.get('tab');
-        if (urlTab && ['foryou', 'following', 'saved'].includes(urlTab)) activeTab = urlTab;
+        if (urlTab && ['foryou', 'saved'].includes(urlTab)) activeTab = urlTab;
         const urlProf = params.get('profession');
-        if (urlProf && validProfs.has(urlProf)) {
+        if (urlProf && VALID_PROFS.has(urlProf)) {
           hasExplicitUrlProf = true;
-          activeProf = urlProf;
+          activeInterests = [urlProf];
         } else if (activeTab === 'saved') {
-          activeProf = 'all';
-        } else if (queuedSyncedProf && validProfs.has(queuedSyncedProf)) {
-          activeProf = queuedSyncedProf;
+          activeInterests = [];
+        } else if (Array.isArray(queuedSyncedInterests)) {
+          activeInterests = queuedSyncedInterests;
         } else {
-          activeProf = readDefaultProfession(validProfs);
+          activeInterests = readInterestsPreference();
         }
       } catch (_) {}
 
-      queuedSyncedProf = null;
+      queuedSyncedInterests = null;
+      setupObserver();
       applyAll(false);
     }
+
+    window.__initAtmacalogFeed = initFeedControls;
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFeedControls);
     else initFeedControls();

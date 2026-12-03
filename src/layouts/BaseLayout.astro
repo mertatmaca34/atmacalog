@@ -167,13 +167,11 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
       {showRightRail && <RightRail lang={lang} signals={gundemSignals} />}
     </div>
 
-    <!-- Lightweight vanilla JS for strictly local functional preferences: Saves, Follows, Mutes, Share, Theme, Language, Reading Tabs -->
+    <!-- Lightweight vanilla JS for strictly local functional preferences: Saves, Share, Theme, Language, Reading Tabs -->
     <script is:inline>
       (function () {
         const KEYS = {
           saves: 'atmacalog-saves-v2',
-          follows: 'atmacalog-follows-v2',
-          mutes: 'atmacalog-mutes-v3',
           reads: 'atmacalog-read-v1',
           notifsRead: 'atmacalog-notifs-read-v2',
           theme: 'atmacalog-theme',
@@ -181,7 +179,6 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           lang: 'atmacalog-lang',
         };
 
-        const DEFAULT_FOLLOWS = [];
         const MAX_READ_HISTORY = 500;
 
         function readJson(key, fallback) {
@@ -201,15 +198,6 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
 
         function getSaves() {
           return new Set(readJson(KEYS.saves, []));
-        }
-
-        function getFollows() {
-          const stored = readJson(KEYS.follows, null);
-          return new Set(Array.isArray(stored) ? stored : DEFAULT_FOLLOWS);
-        }
-
-        function getMutes() {
-          return new Set(readJson(KEYS.mutes, []));
         }
 
         function getReads() {
@@ -241,8 +229,6 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
 
         function syncAllState() {
           const saves = getSaves();
-          const follows = getFollows();
-          const mutes = getMutes();
           const reads = getReads();
 
           // Update Save buttons
@@ -276,42 +262,9 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             el.dataset.read = reads.has(tKey) ? 'true' : 'false';
           });
 
-          // Update Follow AI Editor buttons (both text pills and hover quick-follow +/✓ badges)
-          document.querySelectorAll('[data-follow-editor]').forEach(function (btn) {
-            const edId = btn.getAttribute('data-follow-editor');
-            const active = follows.has(edId);
-            btn.dataset.active = active ? 'true' : 'false';
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            const labelFollow = btn.getAttribute('data-label-follow') || 'Takip Et';
-            const labelFollowing = btn.getAttribute('data-label-following') || 'Takipte';
-            if (btn.getAttribute('data-quick-follow') === 'true') {
-              btn.title = active ? labelFollowing : labelFollow;
-              btn.setAttribute('aria-label', active ? labelFollowing : labelFollow);
-              const plus = btn.querySelector('[data-qf-plus]');
-              const chk = btn.querySelector('[data-qf-check]');
-              if (plus) plus.classList.toggle('hidden', active);
-              if (chk) chk.classList.toggle('hidden', !active);
-            } else {
-              btn.textContent = active ? labelFollowing : labelFollow;
-            }
-          });
-
-          // Update Mute editor menu items
-          document.querySelectorAll('[data-mute-editor]').forEach(function (btn) {
-            const edId = btn.getAttribute('data-mute-editor');
-            const active = mutes.has(edId);
-            btn.dataset.active = active ? 'true' : 'false';
-            btn.textContent = active
-              ? (btn.getAttribute('data-label-muted') || 'Sessizde')
-              : (btn.getAttribute('data-label-mute') || 'Sessize al');
-          });
-
-          // Update Saved & Following badges in sidebar & preferences dropdown
+          // Update Saved badges in sidebar & preferences dropdown
           document.querySelectorAll('[data-saved-total]').forEach(function (el) {
             el.textContent = String(saves.size);
-          });
-          document.querySelectorAll('[data-followed-total]').forEach(function (el) {
-            el.textContent = String(follows.size);
           });
 
           // Update latest-published unread dot
@@ -321,7 +274,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           });
 
           window.dispatchEvent(new CustomEvent('atmacalog:state-sync', {
-            detail: { saves, follows, mutes, reads }
+            detail: { saves, reads }
           }));
         }
 
@@ -547,30 +500,6 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             return;
           }
 
-          const followBtn = e.target.closest('[data-follow-editor]');
-          if (followBtn) {
-            e.stopPropagation();
-            const edId = followBtn.getAttribute('data-follow-editor');
-            const set = getFollows();
-            if (set.has(edId)) set.delete(edId);
-            else set.add(edId);
-            writeJson(KEYS.follows, Array.from(set));
-            syncAllState();
-            return;
-          }
-
-          const muteBtn = e.target.closest('[data-mute-editor]');
-          if (muteBtn) {
-            e.stopPropagation();
-            const edId = muteBtn.getAttribute('data-mute-editor');
-            const set = getMutes();
-            if (set.has(edId)) set.delete(edId);
-            else set.add(edId);
-            writeJson(KEYS.mutes, Array.from(set));
-            syncAllState();
-            return;
-          }
-
           if (e.target.closest('[data-mark-notifs-read]')) {
             writeJson(KEYS.notifsRead, true);
             syncAllState();
@@ -665,7 +594,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
 
         window.addEventListener('pageshow', syncAllState);
         window.addEventListener('storage', function (ev) {
-          if (ev.key === KEYS.reads || ev.key === KEYS.saves || ev.key === KEYS.follows || ev.key === KEYS.mutes) {
+          if (ev.key === KEYS.reads || ev.key === KEYS.saves) {
             syncAllState();
           }
         });

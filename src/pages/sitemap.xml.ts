@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { AI_EDITORS } from '../data/editors';
 import { LEGAL_PAGE_KEYS, SITE_LEGAL_META } from '../data/legal';
 import { SUPPORTED_LANGS, type Lang } from '../i18n/ui';
 import { buildLanguageSwitchMap, buildStaticLangLinks, getAllSignals } from '../lib/signals';
@@ -84,21 +83,7 @@ export const GET: APIRoute = async ({ site }) => {
     });
   }
 
-  // 3. Specialist AI editor profiles
-  for (const editor of AI_EDITORS) {
-    const alternates = buildStaticLangLinks(`editor/${editor.id}`);
-    for (const lang of SUPPORTED_LANGS) {
-      entries.push({
-        loc: alternates[lang],
-        lastmod: latestDate,
-        changefreq: 'daily',
-        priority: '0.7',
-        alternates,
-      });
-    }
-  }
-
-  // 4. Legal & transparency center pages
+  // 3. Legal & transparency center pages
   for (const page of LEGAL_PAGE_KEYS) {
     const alternates = buildStaticLangLinks(`legal/${page}`);
     for (const lang of SUPPORTED_LANGS) {

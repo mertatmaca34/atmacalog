@@ -1,9 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { AUTH_UI } from '../../data/auth-ui';
-import { AI_EDITORS } from '../../data/editors';
-import { formatSignalDate, PROFESSION_ORDER, SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
-import { buildStaticLangLinks, getAllSignals, getGundemSignals, type SignalData } from '../../lib/signals';
+import { INTEREST_CATEGORIES, INTEREST_STORAGE_KEY } from '../../data/interests';
+import { formatSignalDate, SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
+import {
+  buildStaticLangLinks,
+  countSignalsByInterest,
+  getAllSignals,
+  getGundemSignals,
+  getSubtopicsByTranslationKey,
+  type SignalData,
+} from '../../lib/signals';
 
 export async function getStaticPaths() {
   const allSignals = await getAllSignals();
@@ -23,6 +30,8 @@ const t = UI[lang];
 const a = AUTH_UI[lang];
 const langSignals = allSignals.filter((s) => s.lang === lang);
 const gundemSignals = getGundemSignals(langSignals);
+const subtopicsMap = getSubtopicsByTranslationKey(allSignals);
+const interestCounts = countSignalsByInterest(langSignals, subtopicsMap);
 
 const langLinks = buildStaticLangLinks('profile');
 
@@ -72,14 +81,10 @@ const signalIndex = langSignals.map((s) => ({
         {a.profilePage.guestBody}
       </p>
 
-      <div class="mt-5 grid grid-cols-2 gap-3 sm:max-w-sm">
+      <div class="mt-5 sm:max-w-[200px]">
         <div class="rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] px-3.5 py-3 dark:border-[#242424] dark:bg-[#121212]">
           <p data-saved-total class="font-mono text-lg font-semibold text-[#141414] dark:text-[#F2F2F2]">0</p>
           <p class="mt-0.5 text-[11.5px] text-[#737373]">{a.profilePage.guestStatsSaved}</p>
-        </div>
-        <div class="rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] px-3.5 py-3 dark:border-[#242424] dark:bg-[#121212]">
-          <p data-followed-total class="font-mono text-lg font-semibold text-[#141414] dark:text-[#F2F2F2]">0</p>
-          <p class="mt-0.5 text-[11.5px] text-[#737373]">{a.profilePage.guestStatsFollowed}</p>
         </div>
       </div>
 
@@ -166,38 +171,111 @@ const signalIndex = langSignals.map((s) => ({
           </span>
         </form>
       </section>
+    </div>
 
-      <!-- 2. Default Profession Filter -->
-      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
-            {a.profilePage.professionTitle}
-          </h2>
-          <span
-            id="profile-profession-status"
-            aria-live="polite"
-            hidden
-            class="font-mono text-xs text-[var(--al-accent)]"
-          ></span>
-        </div>
-        <p class="mt-1 text-[13px] text-[#737373]">{a.profilePage.professionHint}</p>
+    <!-- Content Interests (Multi-select + Sub-breakdowns, available for both Guest & Signed-In) -->
+    <section
+      id="interests"
+      class="mt-6 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
+          {a.profilePage.professionTitle}
+        </h2>
+        <span
+          id="profile-profession-status"
+          aria-live="polite"
+          hidden
+          class="font-mono text-xs text-[var(--al-accent)]"
+        ></span>
+      </div>
+      <p class="mt-1 text-[13px] text-[#737373]">{a.profilePage.professionHint}</p>
 
-        <div id="profile-profession-pills" class="mt-4 flex flex-wrap gap-1.5">
-          {
-            PROFESSION_ORDER.map((key) => (
-              <button
-                type="button"
-                data-profile-prof={key}
-                data-active="false"
-                class="cursor-pointer rounded-full border border-[#E2E2E2] bg-transparent px-3.5 py-1 text-[12.5px] text-[#5C5C5C] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:text-[#969696] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
+      <div id="profile-interest-categories" class="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          data-interest-all
+          data-active="true"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E2E2] bg-transparent px-3.5 py-1.5 text-[12.5px] text-[#5C5C5C] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:text-[#969696] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
+        >
+          <span>{a.profilePage.interestsAllLabel}</span>
+          <span class="font-mono text-[11px] opacity-70 tabular-nums">{langSignals.length}</span>
+        </button>
+
+        {
+          INTEREST_CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              data-interest-cat={cat.id}
+              data-active="false"
+              aria-pressed="false"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E2E2] bg-transparent px-3.5 py-1.5 text-[12.5px] text-[#5C5C5C] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:text-[#969696] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
+            >
+              <span>{cat.labels[lang]}</span>
+              <span class="font-mono text-[11px] opacity-70 tabular-nums">{interestCounts[cat.id]}</span>
+              <svg
+                viewBox="0 0 24 24"
+                data-cat-chevron
+                class="h-3 w-3 opacity-60 transition-transform duration-150"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                {t.professions[key]}
-              </button>
-            ))
-          }
-        </div>
-      </section>
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          ))
+        }
+      </div>
 
+      <!-- Expandable Sub-Interest Breakdowns for Selected Categories -->
+      <div id="profile-subinterests-wrap" hidden class="mt-4 space-y-3 border-t border-[#EAEAEA] pt-4 dark:border-[#222222]">
+        {
+          INTEREST_CATEGORIES.map((cat) => (
+            <div
+              data-sub-group={cat.id}
+              hidden
+              class="rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] p-3.5 dark:border-[#242424] dark:bg-[#121212]"
+            >
+              <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#666666] dark:text-[#969696]">
+                {cat.labels[lang]} · {a.profilePage.interestsSubSuffix}
+              </p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  data-sub-all={cat.id}
+                  data-active="true"
+                  class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DCDCDC] bg-white px-3 py-1 text-[12px] text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2C2C2C] dark:bg-[#181818] dark:text-[#9A9A9A] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
+                >
+                  <span>{a.profilePage.interestsSubAllLabel}</span>
+                  <span class="font-mono text-[10.5px] opacity-70 tabular-nums">{interestCounts[cat.id]}</span>
+                </button>
+                {
+                  cat.subInterests.map((sub) => (
+                    <button
+                      type="button"
+                      data-interest-sub={sub.id}
+                      data-parent-cat={cat.id}
+                      data-active="false"
+                      aria-pressed="false"
+                      class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DCDCDC] bg-white px-3 py-1 text-[12px] text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2C2C2C] dark:bg-[#181818] dark:text-[#9A9A9A] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
+                    >
+                      <span>{sub.labels[lang]}</span>
+                      <span class="font-mono text-[10.5px] opacity-70 tabular-nums">{interestCounts[sub.id]}</span>
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <div data-auth-user hidden class="mt-6 space-y-6">
       <!-- 3. Synced Saved Reading List -->
       <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
         <div class="flex items-center justify-between gap-2">
@@ -213,56 +291,7 @@ const signalIndex = langSignals.map((s) => ({
         </p>
       </section>
 
-      <!-- 4. Synced Followed & Muted AI Editors -->
-      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-        <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
-          {a.profilePage.editorsTitle}
-        </h2>
-        <p class="mt-1 text-[13px] text-[#737373]">{a.profilePage.editorsHint}</p>
-
-        <ul class="mt-4 divide-y divide-[#EFEFEF] dark:divide-[#202020]">
-          {
-            AI_EDITORS.map((ed) => (
-              <li class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
-                <a href={`/${lang}/editor/${ed.id}/`} class="group flex min-w-0 items-center gap-3">
-                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E0E0E0] bg-[#F2F2F2] font-mono text-[11px] font-medium text-[#525252] group-hover:border-[var(--al-accent-border)] group-hover:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#181818] dark:text-[#9A9A9A]">
-                    {ed.monogram}
-                  </span>
-                  <div class="min-w-0">
-                    <p class="truncate text-[13.5px] font-medium text-[#141414] dark:text-[#EAEAEA]">
-                      {ed.name}
-                    </p>
-                    <p class="truncate text-[12px] text-[#737373]">{ed.role[lang]}</p>
-                  </div>
-                </a>
-
-                <div class="flex shrink-0 items-center gap-2">
-                  <button
-                    type="button"
-                    data-profile-unmute={ed.id}
-                    hidden
-                    class="cursor-pointer rounded-full border border-[#DCDCDC] px-2.5 py-0.5 font-mono text-[11px] text-[#737373] hover:text-[#141414] dark:border-[#2E2E2E] dark:hover:text-[#F0F0F0]"
-                  >
-                    {a.profilePage.mutedBadge} · {a.profilePage.unmuteButton}
-                  </button>
-                  <button
-                    type="button"
-                    data-follow-editor={ed.id}
-                    data-label-follow={t.follow}
-                    data-label-following={t.following}
-                    data-active={ed.defaultFollowed ? 'true' : 'false'}
-                    class="cursor-pointer rounded-full border border-[#DCDCDC] px-3 py-1 text-[11.5px] text-[#525252] transition-colors data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#2E2E2E] dark:text-[#9A9A9A]"
-                  >
-                    {ed.defaultFollowed ? t.following : t.follow}
-                  </button>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <!-- 5. KVKK / GDPR Data Export & Account Deletion -->
+      <!-- 4. KVKK / GDPR Data Export & Account Deletion -->
       <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
         <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
           {a.profilePage.accountTitle}
@@ -321,6 +350,7 @@ const signalIndex = langSignals.map((s) => ({
     define:vars={{
       signalIndex,
       lang,
+      interestKey: INTEREST_STORAGE_KEY,
       removeLabel: a.profilePage.savedRemove,
       syncingLabel: a.syncingBadge,
       savedLabel: a.profilePage.nameSavedToast,
@@ -339,22 +369,75 @@ const signalIndex = langSignals.map((s) => ({
         }
       }
 
+      function readInterests() {
+        try {
+          const raw = localStorage.getItem(interestKey);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed.filter(function (x) { return typeof x === 'string'; });
+          }
+          const legacyProf = localStorage.getItem('atmacalog-profession');
+          if (legacyProf && legacyProf !== 'all') return [legacyProf];
+        } catch (_) {}
+        return [];
+      }
+
+      function deriveProf(interests) {
+        const parents = Array.from(new Set(interests.map(function (id) { return id.split(':')[0]; }).filter(Boolean)));
+        return parents.length === 1 ? parents[0] : 'all';
+      }
+
       function renderProfileLists() {
         const saves = readJson('atmacalog-saves-v2', []);
-        const mutes = new Set(readJson('atmacalog-mutes-v3', []));
-        const prof = (function () {
-          try { return localStorage.getItem('atmacalog-profession') || 'all'; } catch (_) { return 'all'; }
-        })();
+        const interests = readInterests();
+        const selectedSet = new Set(interests);
+        const activeParents = new Set(interests.map(function (id) { return id.split(':')[0]; }));
+        const hasAny = selectedSet.size > 0;
 
-        // Profession pills
-        document.querySelectorAll('[data-profile-prof]').forEach(function (btn) {
-          btn.dataset.active = btn.getAttribute('data-profile-prof') === prof ? 'true' : 'false';
+        // "All" pill
+        const allBtn = document.querySelector('[data-interest-all]');
+        if (allBtn) {
+          allBtn.dataset.active = hasAny ? 'false' : 'true';
+        }
+
+        // Top-level category pills + chevron rotation
+        document.querySelectorAll('[data-interest-cat]').forEach(function (btn) {
+          const catId = btn.getAttribute('data-interest-cat') || '';
+          const active = activeParents.has(catId);
+          btn.dataset.active = active ? 'true' : 'false';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          const chev = btn.querySelector('[data-cat-chevron]');
+          if (chev) chev.classList.toggle('rotate-180', active);
         });
 
-        // Unmute buttons
-        document.querySelectorAll('[data-profile-unmute]').forEach(function (btn) {
-          const edId = btn.getAttribute('data-profile-unmute');
-          btn.hidden = !mutes.has(edId);
+        // Sub-interest panels
+        const subWrap = document.getElementById('profile-subinterests-wrap');
+        if (subWrap) {
+          subWrap.hidden = activeParents.size === 0;
+        }
+
+        document.querySelectorAll('[data-sub-group]').forEach(function (group) {
+          const catId = group.getAttribute('data-sub-group') || '';
+          const isOpen = activeParents.has(catId);
+          group.hidden = !isOpen;
+          if (!isOpen) return;
+
+          const subBtns = Array.from(group.querySelectorAll('[data-interest-sub]'));
+          const anySubSelected = subBtns.some(function (b) {
+            return selectedSet.has(b.getAttribute('data-interest-sub'));
+          });
+
+          const subAllBtn = group.querySelector('[data-sub-all]');
+          if (subAllBtn) {
+            subAllBtn.dataset.active = anySubSelected ? 'false' : 'true';
+          }
+
+          subBtns.forEach(function (b) {
+            const subId = b.getAttribute('data-interest-sub');
+            const active = selectedSet.has(subId);
+            b.dataset.active = active ? 'true' : 'false';
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
         });
 
         // Saved list
@@ -427,44 +510,86 @@ const signalIndex = langSignals.map((s) => ({
         }
       }
 
-      document.querySelectorAll('[data-profile-prof]').forEach(function (btn) {
-        btn.addEventListener('click', async function () {
-          const val = btn.getAttribute('data-profile-prof') || 'all';
-          const seq = ++profClickSeq;
+      async function commitInterests(nextInterests) {
+        const clean = Array.from(new Set(nextInterests));
+        const derivedProf = deriveProf(clean);
+        const seq = ++profClickSeq;
 
-          try {
-            localStorage.setItem('atmacalog-profession', val);
-            sessionStorage.setItem('atmacalog-profession-dirty', JSON.stringify({ profession: val, ts: Date.now() }));
-          } catch (_) {}
-          renderProfileLists();
+        try {
+          localStorage.setItem(interestKey, JSON.stringify(clean));
+          localStorage.setItem('atmacalog-profession', derivedProf);
+          sessionStorage.setItem('atmacalog-interests-dirty', JSON.stringify({ interests: clean, ts: Date.now() }));
+          sessionStorage.setItem('atmacalog-profession-dirty', JSON.stringify({ profession: derivedProf, ts: Date.now() }));
+        } catch (_) {}
+        renderProfileLists();
 
-          const auth = window.__atmacalogAuth;
-          if (auth && auth.setProfessionPreference) {
-            if (auth.isConfigured) {
-              showProfessionStatus(syncingLabel, false, 0);
-            }
-            const ok = await auth.setProfessionPreference(val);
-            if (seq !== profClickSeq) return;
-            if (!auth.isConfigured || ok) {
-              showProfessionStatus(savedLabel, false, 2000);
-            } else {
-              showProfessionStatus(syncErrorLabel, true, 3500);
-            }
-          } else {
-            showProfessionStatus(savedLabel, false, 2000);
+        const auth = window.__atmacalogAuth;
+        if (auth && auth.setInterestsPreference) {
+          if (auth.isConfigured && auth.getState && auth.getState().user) {
+            showProfessionStatus(syncingLabel, false, 0);
           }
+          const ok = await auth.setInterestsPreference(clean);
+          if (seq !== profClickSeq) return;
+          if (!auth.isConfigured || !auth.getState || !auth.getState().user || ok) {
+            showProfessionStatus(savedLabel, false, 2000);
+          } else {
+            showProfessionStatus(syncErrorLabel, true, 3500);
+          }
+        } else {
+          window.dispatchEvent(new CustomEvent('atmacalog:interests-sync', { detail: { interests: clean } }));
+          window.dispatchEvent(new CustomEvent('atmacalog:profession-sync', { detail: { profession: derivedProf } }));
+          showProfessionStatus(savedLabel, false, 2000);
+        }
+      }
+
+      const allInterestsBtn = document.querySelector('[data-interest-all]');
+      if (allInterestsBtn) {
+        allInterestsBtn.addEventListener('click', function () {
+          void commitInterests([]);
+        });
+      }
+
+      document.querySelectorAll('[data-interest-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const catId = btn.getAttribute('data-interest-cat') || '';
+          if (!catId) return;
+          const current = readInterests();
+          const hasCat = current.some(function (id) { return id === catId || id.startsWith(catId + ':'); });
+          const next = hasCat
+            ? current.filter(function (id) { return id !== catId && !id.startsWith(catId + ':'); })
+            : current.concat([catId]);
+          void commitInterests(next);
         });
       });
 
-      // Unmute clicks
-      document.querySelectorAll('[data-profile-unmute]').forEach(function (btn) {
+      document.querySelectorAll('[data-sub-all]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const edId = btn.getAttribute('data-profile-unmute');
-          const mutes = new Set(readJson('atmacalog-mutes-v3', []));
-          mutes.delete(edId);
-          try { localStorage.setItem('atmacalog-mutes-v3', JSON.stringify(Array.from(mutes))); } catch (_) {}
-          if (window.__atmacalogSyncDom) window.__atmacalogSyncDom();
-          renderProfileLists();
+          const catId = btn.getAttribute('data-sub-all') || '';
+          if (!catId) return;
+          const current = readInterests().filter(function (id) {
+            return id !== catId && !id.startsWith(catId + ':');
+          });
+          current.push(catId);
+          void commitInterests(current);
+        });
+      });
+
+      document.querySelectorAll('[data-interest-sub]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const subId = btn.getAttribute('data-interest-sub') || '';
+          const catId = btn.getAttribute('data-parent-cat') || '';
+          if (!subId || !catId) return;
+          const current = readInterests();
+          let next;
+          if (current.includes(subId)) {
+            next = current.filter(function (id) { return id !== subId; });
+            const stillHasSub = next.some(function (id) { return id.startsWith(catId + ':'); });
+            if (!stillHasSub) next.push(catId);
+          } else {
+            next = current.filter(function (id) { return id !== catId; });
+            next.push(subId);
+          }
+          void commitInterests(next);
         });
       });
 
@@ -549,6 +674,7 @@ const signalIndex = langSignals.map((s) => ({
 
       window.addEventListener('atmacalog:state-sync', renderProfileLists);
       window.addEventListener('atmacalog:profession-sync', renderProfileLists);
+      window.addEventListener('atmacalog:interests-sync', renderProfileLists);
       window.addEventListener('atmacalog:auth-change', function (e) {
         renderAuthDetails(e.detail);
         renderProfileLists();

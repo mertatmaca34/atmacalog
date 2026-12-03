@@ -1,4 +1,3 @@
-import { getEditorById } from '../data/editors';
 import { SITE_LEGAL_META } from '../data/legal';
 import { UI, type Lang } from '../i18n/ui';
 import type { SignalData } from './signals';
@@ -48,9 +47,7 @@ export function buildSignalJsonLd(
   signal: SignalData
 ): Record<string, unknown> {
   const t = UI[lang];
-  const editor = getEditorById(signal.editorId);
   const articleUrl = `${siteBase}/${lang}/${signal.slug}/`;
-  const editorUrl = `${siteBase}/${lang}/editor/${editor.id}/`;
 
   return {
     '@context': 'https://schema.org',
@@ -76,8 +73,8 @@ export function buildSignalJsonLd(
         isAccessibleForFree: true,
         author: {
           '@type': 'Organization',
-          name: `${editor.name} (${t.aiEditorBadge})`,
-          url: editorUrl,
+          name: `${SITE_LEGAL_META.siteName} (${t.aiEditorBadge})`,
+          url: `${siteBase}/${lang}/legal/ai-transparency/`,
         },
         publisher: {
           '@type': 'Organization',

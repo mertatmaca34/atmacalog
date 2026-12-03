@@ -1,5 +1,5 @@
 ---
-import { getEditorById } from '../data/editors';
+import { classifySignalSubInterests, type SubInterestId } from '../data/interests';
 import { getPlatformMeta } from '../data/platforms';
 import { formatSignalDate, UI, type Lang } from '../i18n/ui';
 import { parseEditorialParagraph, parseInlineSegments } from '../lib/rich-text';
@@ -11,17 +11,17 @@ interface Props {
   signal: SignalData;
   lang: Lang;
   variant?: 'feed' | 'detail';
+  subtopics?: SubInterestId[];
 }
 
-const { signal, lang, variant = 'feed' } = Astro.props;
+const { signal, lang, variant = 'feed', subtopics } = Astro.props;
+const resolvedSubtopics = subtopics ?? classifySignalSubInterests(signal);
 const t = UI[lang];
-const editor = getEditorById(signal.editorId);
 const isDetail = variant === 'detail';
 const groupId = `${variant}-${signal.slug}`;
 const defaultMode: 'pulse' | 'deep' = 'pulse';
 const detailHref = `/${lang}/${signal.slug}/`;
-const editorHref = `/${lang}/editor/${editor.id}/`;
-const reportHref = `/${lang}/legal/contact/?topic=report&article=${encodeURIComponent(signal.slug)}&editor=${encodeURIComponent(editor.id)}`;
+const reportHref = `/${lang}/legal/contact/?topic=report&article=${encodeURIComponent(signal.slug)}`;
 const formattedDate = formatSignalDate(signal.publishedAt, lang);
 
 const REGULATED_PROFESSIONS = new Set(['medicine', 'law', 'psychology']);
@@ -49,12 +49,12 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
       id={`signal-card-${signal.slug}`}
       data-signal-card=""
       data-tkey={signal.translationKey}
-      data-editor-id={signal.editorId}
       data-published={signal.publishedAt}
       data-importance-score={signal.importanceScore}
       data-strength-rank={STRENGTH_RANK[signal.signalStrength]}
       data-profession={signal.profession}
       data-secondary-professions={(signal.secondaryProfessions ?? []).join(',')}
+      data-subtopics={resolvedSubtopics.join(',')}
       data-read="false"
       class="border-b border-[#E6E6E6] py-5 transition-opacity duration-150 first:pt-4 dark:border-[#1E1E1E]"
     >
@@ -185,7 +185,7 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
         <div id="article-read-progress-fill" class="h-full w-0 bg-[var(--al-accent)] transition-[width] duration-75"></div>
       </div>
 
-      {/* 1. Compact Header: Category · AI Editor Badge · Date · Read Time (Left) & Editor Menu (Right) */}
+      {/* 1. Compact Header: Category · AI Editor Badge · Date · Read Time (Left) & Actions (Right) */}
       <header class="border-b border-[#E6E6E6] pb-4 dark:border-[#1F1F1F]">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[#787878] dark:text-[#848484]">
           <div class="flex flex-wrap items-center gap-2">
@@ -203,7 +203,7 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
             <span>{t.readTimeLabel(signal.readTimeMinutes)}</span>
           </div>
 
-          {/* Right Cluster: 0-100 Importance Score + Compact Legal Disclaimer Icon + Feedback Icon + Editor Pill */}
+          {/* Right Cluster: 0-100 Importance Score + Compact Legal Disclaimer Icon + Feedback Icon + Save & Share Icons */}
           <div class="flex items-center gap-2">
             <SignalScore score={signal.importanceScore} strength={signal.signalStrength} lang={lang} />
             {
@@ -321,91 +321,40 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
               </div>
             </div>
 
-            {/* Editor Button with Hover Quick-Follow (+/✓) & Click Action Popover (Follow / Mute / Real Report Link / Profile) */}
-            <div class="group/ed relative inline-flex" data-editor-menu-wrap>
+            {/* Save & Share Icon Buttons */}
             <button
               type="button"
-              data-editor-menu-toggle
-              aria-haspopup="menu"
-              aria-expanded="false"
-              class="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E2E2] bg-[#F6F6F6] pr-2.5 pl-1 text-[12px] text-[#404040] transition-colors hover:border-[var(--al-accent-border)] hover:text-[#111111] dark:border-[#262626] dark:bg-[#171717] dark:text-[#BDBDBD] dark:hover:text-[#F5F5F5]"
+              data-save-btn={signal.translationKey}
+              data-active="false"
+              aria-label={t.actions.save}
+              title={t.actions.save}
+              class="group inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E2E2E2] bg-[#F6F6F6] text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#171717] dark:text-[#8E8E8E] dark:hover:text-[var(--al-accent)]"
             >
-              <span class="flex h-5 w-5 items-center justify-center rounded-full border border-[#DCDCDC] bg-[#FFFFFF] font-mono text-[9.5px] font-semibold text-[#404040] dark:border-[#2F2F2F] dark:bg-[#1F1F1F] dark:text-[#D4D4D4]">
-                {editor.monogram}
-              </span>
-              <span class="font-medium">{editor.name}</span>
+              <svg class="h-3.5 w-3.5 group-data-[active=true]:fill-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
             </button>
 
-            {/* Floating Quick-Follow icon at top-right corner on hover */}
-            <button
-              type="button"
-              data-follow-editor={editor.id}
-              data-quick-follow="true"
-              data-label-follow={t.follow}
-              data-label-following={t.following}
-              data-active={editor.defaultFollowed ? 'true' : 'false'}
-              title={editor.defaultFollowed ? t.following : t.follow}
-              aria-label={editor.defaultFollowed ? t.following : t.follow}
-              class="pointer-events-none absolute -top-2 -right-2 z-20 flex h-[19px] w-[19px] scale-90 cursor-pointer items-center justify-center rounded-full border border-[#CCCCCC] bg-[#FFFFFF] text-[#404040] opacity-0 shadow-md transition-all duration-150 group-hover/ed:pointer-events-auto group-hover/ed:scale-100 group-hover/ed:opacity-100 focus:pointer-events-auto focus:scale-100 focus:opacity-100 data-[active=true]:border-[var(--al-accent)] data-[active=true]:bg-[var(--al-accent)] data-[active=true]:text-[#FFFFFF] dark:border-[#3A3A3A] dark:bg-[#222222] dark:text-[#D4D4D4] dark:data-[active=true]:text-[#111111]"
-            >
-              <svg data-qf-plus class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-              <svg data-qf-check class="hidden h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-            </button>
-
-            {/* Click Dropdown Menu: Follow, Mute, Real Report Link, View Profile */}
-            <div
-              data-editor-menu-popover
-              hidden
-              role="menu"
-              class="absolute top-full right-0 z-40 mt-2 w-52 overflow-hidden rounded-lg border border-[#E2E2E2] bg-[#FFFFFF] py-1 text-[12.5px] shadow-xl dark:border-[#2C2C2C] dark:bg-[#191919]"
-            >
-              <div class="border-b border-[#EFEFEF] px-3 py-2 dark:border-[#242424]">
-                <p class="font-medium text-[#141414] dark:text-[#F0F0F0]">{editor.name}</p>
-                <p class="truncate text-[11px] text-[#787878]">{editor.role[lang]}</p>
-              </div>
-
+            <div class="relative inline-flex flex-col items-center">
               <button
                 type="button"
-                role="menuitem"
-                data-follow-editor={editor.id}
-                data-label-follow={t.follow}
-                data-label-following={t.following}
-                data-active={editor.defaultFollowed ? 'true' : 'false'}
-                class="flex w-full cursor-pointer items-center justify-between px-3 py-2 text-left text-[#333333] transition-colors hover:bg-[#F4F4F4] data-[active=true]:text-[var(--al-accent)] dark:text-[#C8C8C8] dark:hover:bg-[#222222]"
+                data-share-url={detailHref}
+                data-share-title={signal.title}
+                data-copied-label={t.actions.copied}
+                aria-label={t.actions.share}
+                title={t.actions.share}
+                class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E2E2E2] bg-[#F6F6F6] text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] data-[copied=true]:border-[var(--al-accent-border)] data-[copied=true]:bg-[var(--al-accent-soft)] data-[copied=true]:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#171717] dark:text-[#8E8E8E] dark:hover:text-[var(--al-accent)]"
               >
-                {editor.defaultFollowed ? t.following : t.follow}
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
+                  <polyline points="16 6 12 2 8 6" />
+                  <line x1="12" y1="2" x2="12" y2="15" />
+                </svg>
+                <span
+                  data-share-feedback
+                  class="pointer-events-none absolute top-full z-40 mt-1 hidden whitespace-nowrap rounded border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--al-accent)]"
+                ></span>
               </button>
-
-              <button
-                type="button"
-                role="menuitem"
-                data-mute-editor={editor.id}
-                data-label-mute={t.actions.mute}
-                data-label-muted={t.actions.muted}
-                data-active="false"
-                class="flex w-full cursor-pointer items-center justify-between px-3 py-2 text-left text-[#333333] transition-colors hover:bg-[#F4F4F4] data-[active=true]:text-[var(--al-accent)] dark:text-[#C8C8C8] dark:hover:bg-[#222222]"
-              >
-                {t.actions.mute}
-              </button>
-
-              <a
-                href={reportHref}
-                role="menuitem"
-                class="block w-full px-3 py-2 text-left text-[#333333] transition-colors hover:bg-[#F4F4F4] hover:text-[var(--al-accent)] dark:text-[#C8C8C8] dark:hover:bg-[#222222]"
-              >
-                {t.actions.report}
-              </a>
-
-              <div class="mt-1 border-t border-[#EFEFEF] pt-1 dark:border-[#242424]">
-                <a
-                  href={editorHref}
-                  role="menuitem"
-                  class="block w-full px-3 py-2 text-left text-[#666666] transition-colors hover:bg-[#F4F4F4] hover:text-[#141414] dark:text-[#8E8E8E] dark:hover:bg-[#222222] dark:hover:text-[#F0F0F0]"
-                >
-                  {t.profileMenu.viewProfile} →
-                </a>
-              </div>
-            </div>
             </div>
           </div>
         </div>
@@ -415,46 +364,8 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
           {signal.title}
         </h1>
 
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="mt-4">
           <DeepDiveToggle lang={lang} groupId={groupId} defaultMode={defaultMode} compact />
-
-          {/* Functional Local Save & Share Buttons */}
-          <div class="flex items-center gap-1.5">
-            <button
-              type="button"
-              data-save-btn={signal.translationKey}
-              data-active="false"
-              aria-label={t.actions.save}
-              title={t.actions.save}
-              class="group inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E4E4E4] text-[#787878] transition-colors hover:border-[#BDBDBD] hover:bg-[#F2F2F2] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#262626] dark:text-[#737373] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E5E5E5]"
-            >
-              <svg class="h-4 w-4 group-data-[active=true]:fill-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-              </svg>
-            </button>
-
-            <div class="relative flex flex-col items-center">
-              <button
-                type="button"
-                data-share-url={detailHref}
-                data-share-title={signal.title}
-                data-copied-label={t.actions.copied}
-                aria-label={t.actions.share}
-                title={t.actions.share}
-                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E4E4E4] text-[#787878] transition-colors hover:border-[#BDBDBD] hover:bg-[#F2F2F2] hover:text-[#141414] data-[copied=true]:border-[var(--al-accent-border)] data-[copied=true]:text-[var(--al-accent)] dark:border-[#262626] dark:text-[#737373] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E5E5E5]"
-              >
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
-                  <polyline points="16 6 12 2 8 6" />
-                  <line x1="12" y1="2" x2="12" y2="15" />
-                </svg>
-                <span
-                  data-share-feedback
-                  class="pointer-events-none absolute top-full mt-1 hidden whitespace-nowrap rounded border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--al-accent)]"
-                ></span>
-              </button>
-            </div>
-          </div>
         </div>
       </header>
 

@@ -8,6 +8,7 @@ create table if not exists public.user_preferences (
   avatar_url text,
   profession text not null default 'all'
     check (profession in ('all', 'software', 'medicine', 'law', 'design', 'psychology', 'student')),
+  interests text[] not null default '{}',
   saved_keys text[] not null default '{}',
   followed_editors text[] not null default '{}',
   muted_editors text[] not null default '{}',

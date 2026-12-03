@@ -1,4 +1,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import {
+  classifySignalSubInterests,
+  INTEREST_CATEGORIES,
+  type InterestSelectionId,
+  type SubInterestId,
+} from '../data/interests';
 import { SUPPORTED_LANGS, type Lang, type ProfessionKey } from '../i18n/ui';
 
 export type SignalEntry = CollectionEntry<'signals'>;
@@ -9,6 +15,53 @@ export const STRENGTH_RANK: Record<SignalData['signalStrength'], number> = {
   structural: 2,
   emerging: 1,
 };
+
+let cachedSubtopicsMap: Map<string, SubInterestId[]> | null = null;
+
+export function getSubtopicsByTranslationKey(allSignals: SignalData[]): Map<string, SubInterestId[]> {
+  if (cachedSubtopicsMap && cachedSubtopicsMap.size > 0) return cachedSubtopicsMap;
+  const enByKey = new Map<string, SignalData>();
+  const fallbackByKey = new Map<string, SignalData>();
+  for (const s of allSignals) {
+    if (!fallbackByKey.has(s.translationKey)) fallbackByKey.set(s.translationKey, s);
+    if (s.lang === 'en') enByKey.set(s.translationKey, s);
+  }
+  const map = new Map<string, SubInterestId[]>();
+  for (const [key, fallback] of fallbackByKey.entries()) {
+    const source = enByKey.get(key) ?? fallback;
+    map.set(key, classifySignalSubInterests(source));
+  }
+  cachedSubtopicsMap = map;
+  return map;
+}
+
+export function getSubtopicsForSignal(signal: SignalData): SubInterestId[] {
+  return cachedSubtopicsMap?.get(signal.translationKey) ?? classifySignalSubInterests(signal);
+}
+
+export function countSignalsByInterest(
+  signals: SignalData[],
+  subtopicsMap: Map<string, SubInterestId[]>
+): Record<InterestSelectionId, number> {
+  const counts = {} as Record<InterestSelectionId, number>;
+  for (const cat of INTEREST_CATEGORIES) {
+    counts[cat.id] = 0;
+    for (const sub of cat.subInterests) {
+      counts[sub.id] = 0;
+    }
+  }
+  for (const s of signals) {
+    const profs = new Set([s.profession, ...(s.secondaryProfessions ?? [])]);
+    for (const p of profs) {
+      if (p in counts) counts[p] += 1;
+    }
+    const subs = subtopicsMap.get(s.translationKey) ?? classifySignalSubInterests(s);
+    for (const sub of subs) {
+      counts[sub] = (counts[sub] ?? 0) + 1;
+    }
+  }
+  return counts;
+}
 
 export async function getAllSignals(): Promise<SignalData[]> {
   const entries = await getCollection('signals');

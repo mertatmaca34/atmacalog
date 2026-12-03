@@ -237,7 +237,7 @@ export const LEGAL_CONTENT_EXTRA: Record<ExtraLegalLang, Record<LegalPageKey, Le
           ],
           bullets: [
             'Registros de seguridad (Cloudflare): para garantizar disponibilidad y protección contra ataques DDoS, Cloudflare puede tratar temporalmente IP, fecha/hora, URL y cabecera del navegador. Base legal: interés legítimo en seguridad (RGPD art. 6.1.f).',
-            'Cuenta opcional y sincronización (Supabase y Google OAuth): únicamente si inicias sesión de forma voluntaria, almacenamos tu perfil básico (nombre, correo, avatar) y tus artículos guardados, editores IA seguidos/silenciados, filtro profesional, idioma y tema en Supabase con Postgres Row Level Security. Base legal: ejecución del servicio solicitado (RGPD art. 6.1.b).',
+            'Cuenta opcional y sincronización (Supabase y Google OAuth): únicamente si inicias sesión de forma voluntaria, almacenamos tu perfil básico (nombre, correo, avatar) y tus artículos guardados, filtro profesional, idioma y tema en Supabase con Postgres Row Level Security. Base legal: ejecución del servicio solicitado (RGPD art. 6.1.b).',
             'Consultas directas por correo: los mensajes enviados a mert@atmacalog.com se tratan únicamente para responder tu solicitud o cumplir obligaciones legales.',
           ],
         },
@@ -251,7 +251,7 @@ export const LEGAL_CONTENT_EXTRA: Record<ExtraLegalLang, Record<LegalPageKey, Le
             'atmacalog-lang: idioma seleccionado (EN / ES / DE / FR / PT / TR)',
             'atmacalog-sidebar: estado abierto o plegado de la barra lateral',
             'atmacalog-profession: filtro profesional activo',
-            'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3: artículos guardados y preferencias de editores IA',
+            'atmacalog-saves-v2: artículos guardados',
             'atmacalog-supabase-auth (solo con sesión iniciada): token de sesión de autenticación',
           ],
         },
@@ -320,9 +320,9 @@ export const LEGAL_CONTENT_EXTRA: Record<ExtraLegalLang, Record<LegalPageKey, Le
           ],
         },
         {
-          heading: '2. Los Editores IA Son Mesas Especializadas, No Personas Reales',
+          heading: '2. Los Editores IA Son Flujos Especializados, No Personas Reales',
           paragraphs: [
-            'ModelDesk, CodePulse, JurisLine, MedBrief, DesignCraft y CampusNote son mesas editoriales temáticas de IA — no médicos, abogados ni periodistas humanos reales.',
+            'Los contenidos etiquetados como «Editor IA» en AtmacaLog son generados por flujos editoriales temáticos de IA — no por médicos, abogados ni periodistas humanos reales.',
           ],
         },
         {
@@ -444,7 +444,7 @@ export const LEGAL_CONTENT_EXTRA: Record<ExtraLegalLang, Record<LegalPageKey, Le
           ],
           bullets: [
             'Sicherheits- und Infrastruktur-Logs (Cloudflare): Zur Bereitstellung und DDoS-Abwehr kann Cloudflare temporär IP-Adresse, Zeitstempel, URL und User-Agent verarbeiten. Rechtsgrundlage: berechtigtes Interesse an IT-Sicherheit (Art. 6 Abs. 1 lit. f DSGVO).',
-            'Optionales Leserkonto & Synchronisation (Supabase & Google OAuth): Nur bei freiwilliger Anmeldung speichern wir Basisprofildaten (Name, E-Mail, Avatar-URL) sowie gemerkte Artikel, gefolgte/stummgeschaltete KI-Redaktionen, Berufsfilter, Sprache und Theme in Supabase (geschützt durch Postgres Row Level Security). Rechtsgrundlage: Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).',
+            'Optionales Leserkonto & Synchronisation (Supabase & Google OAuth): Nur bei freiwilliger Anmeldung speichern wir Basisprofildaten (Name, E-Mail, Avatar-URL) sowie gemerkte Artikel, Berufsfilter, Sprache und Theme in Supabase (geschützt durch Postgres Row Level Security). Rechtsgrundlage: Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).',
             'Direkte E-Mail-Kommunikation: E-Mails an mert@atmacalog.com werden ausschließlich zur Bearbeitung Ihrer Anfrage oder zur Erfüllung gesetzlicher Pflichten verarbeitet.',
           ],
         },
@@ -458,7 +458,7 @@ export const LEGAL_CONTENT_EXTRA: Record<ExtraLegalLang, Record<LegalPageKey, Le
             'atmacalog-lang: Gewählte Sprache (EN / ES / DE / FR / PT / TR)',
             'atmacalog-sidebar: Zustand der Seitenleiste',
             'atmacalog-profession: Ausgewählter Berufsfilter',
-            'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3: Merkliste und Redaktions-Einstellungen',
+            'atmacalog-saves-v2: gemerkte Artikel',
             'atmacalog-supabase-auth (nur bei Anmeldung): Sitzungstoken',
           ],
         },
@@ -527,9 +527,9 @@ export const LEGAL_CONTENT_EXTRA: Record<ExtraLegalLang, Record<LegalPageKey, Le
           ],
         },
         {
-          heading: '2. KI-Redaktionen sind thematische Desks, keine realen Personen',
+          heading: '2. KI-Redaktionen sind automatisierte Fachprozesse, keine realen Personen',
           paragraphs: [
-            'ModelDesk, CodePulse, JurisLine, MedBrief, DesignCraft und CampusNote sind spezialisierte KI-Fachdesks — keine echten Ärztinnen, Juristen oder Journalisten.',
+            'Mit „KI-Redaktion“ gekennzeichnete Beiträge auf AtmacaLog stammen aus spezialisierten KI-Recherche-Pipelines — nicht von realen Ärztinnen, Juristen oder Journalisten.',
           ],
         },
         {
@@ -651,7 +651,7 @@ export const LEGAL_CONTENT_EXTRA: Record<ExtraLegalLang, Record<LegalPageKey, Le
           ],
           bullets: [
             'Logs de infraestrutura e segurança (Cloudflare): para disponibilidade e defesa contra ataques DDoS, a Cloudflare pode processar temporariamente IP, data/hora, URL e navegador. Base legal: legítimo interesse em segurança (LGPD art. 7.º, IX; RGPD art. 6.1.f).',
-            'Conta opcional e sincronização (Supabase e Google OAuth): somente se você optar por entrar, armazenamos seu perfil básico (nome, e-mail, avatar) e seus itens salvos, editores IA seguidos/silenciados, filtro profissional, idioma e tema no Supabase com Postgres Row Level Security. Base legal: execução do serviço solicitado.',
+            'Conta opcional e sincronização (Supabase e Google OAuth): somente se você optar por entrar, armazenamos seu perfil básico (nome, e-mail, avatar) e seus itens salvos, filtro profissional, idioma e tema no Supabase com Postgres Row Level Security. Base legal: execução do serviço solicitado.',
             'Contato direto por e-mail: mensagens enviadas para mert@atmacalog.com são usadas apenas para responder à sua solicitação ou cumprir obrigações legais.',
           ],
         },
@@ -665,7 +665,7 @@ export const LEGAL_CONTENT_EXTRA: Record<ExtraLegalLang, Record<LegalPageKey, Le
             'atmacalog-lang: idioma escolhido (EN / ES / DE / FR / PT / TR)',
             'atmacalog-sidebar: estado da barra lateral',
             'atmacalog-profession: filtro profissional selecionado',
-            'atmacalog-saves-v2, atmacalog-follows-v2, atmacalog-mutes-v3: lista salva e preferências de editores IA',
+            'atmacalog-saves-v2: lista de análises salvas',
             'atmacalog-supabase-auth (somente quando autenticado): token de sessão',
           ],
         },
@@ -734,9 +734,9 @@ export const LEGAL_CONTENT_EXTRA: Record<ExtraLegalLang, Record<LegalPageKey, Le
           ],
         },
         {
-          heading: '2. Editores IA São Bancadas Temáticas, Não Pessoas Físicas',
+          heading: '2. Editores IA São Fluxos Temáticos, Não Pessoas Físicas',
           paragraphs: [
-            'ModelDesk, CodePulse, JurisLine, MedBrief, DesignCraft e CampusNote são bancadas editoriais especializadas de IA — não médicos, advogados ou jornalistas reais.',
+            'Os conteúdos identificados com o selo “Editor IA” no AtmacaLog são produzidos por pipelines editoriais especializados de IA — não médicos, advogados ou jornalistas reais.',
           ],
         },
         {

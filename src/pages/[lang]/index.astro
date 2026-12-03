@@ -5,9 +5,9 @@ import ShiftCard from '../../components/ShiftCard.astro';
 import { SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
 import {
   buildLanguageSwitchMap,
-  countSignalsByProfession,
   getAllSignals,
   getGundemSignals,
+  getSubtopicsByTranslationKey,
 } from '../../lib/signals';
 
 export function getStaticPaths() {
@@ -22,8 +22,11 @@ const t = UI[lang];
 const allSignals = await getAllSignals();
 const signals = allSignals.filter((signal) => signal.lang === lang);
 const gundemSignals = getGundemSignals(signals);
-const counts = countSignalsByProfession(signals);
+const subtopicsMap = getSubtopicsByTranslationKey(allSignals);
 const langLinks = buildLanguageSwitchMap(allSignals);
+const INITIAL_FEED_SIZE = 15;
+const initialSignals = signals.slice(0, INITIAL_FEED_SIZE);
+const overflowSignals = signals.slice(INITIAL_FEED_SIZE);
 ---
 
 <BaseLayout
@@ -35,11 +38,43 @@ const langLinks = buildLanguageSwitchMap(allSignals);
 >
   <!-- Center Medium-proportioned Main Feed -->
   <main class="mx-auto w-full max-w-[720px] px-4 py-6 sm:px-8 sm:py-7">
-    <ProfessionBar lang={lang} counts={counts} />
+    <ProfessionBar lang={lang} />
 
     <div id="feed-posts-list" class="mt-2">
-      {signals.map((signal) => <ShiftCard signal={signal} lang={lang} variant="feed" />)}
+      {
+        initialSignals.map((signal) => (
+          <ShiftCard
+            signal={signal}
+            lang={lang}
+            variant="feed"
+            subtopics={subtopicsMap.get(signal.translationKey)}
+          />
+        ))
+      }
     </div>
+
+    {
+      overflowSignals.length > 0 && (
+        <template id="feed-overflow-pool">
+          {
+            overflowSignals.map((signal) => (
+              <ShiftCard
+                signal={signal}
+                lang={lang}
+                variant="feed"
+                subtopics={subtopicsMap.get(signal.translationKey)}
+              />
+            ))
+          }
+        </template>
+      )
+    }
+
+    <div id="feed-scroll-sentinel" class="h-4 w-full" aria-hidden="true"></div>
+
+    <script is:inline>
+      if (window.__initAtmacalogFeed) window.__initAtmacalogFeed();
+    </script>
 
     <!-- Clean Empty State -->
     <div

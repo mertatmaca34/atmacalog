@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { getEditorById } from '../../data/editors';
 import { SITE_LEGAL_META } from '../../data/legal';
 import { LANG_META, SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
 import { getSignalsByLang, type SignalData } from '../../lib/signals';
@@ -32,7 +31,6 @@ export function renderRssXml(siteBase: string, lang: Lang, signals: SignalData[]
 
   const items = signals.map((signal) => {
     const link = `${siteBase}/${lang}/${signal.slug}/`;
-    const editor = getEditorById(signal.editorId);
     const categories = [
       t.professions[signal.profession],
       ...signal.sourcePlatforms,
@@ -55,7 +53,7 @@ export function renderRssXml(siteBase: string, lang: Lang, signals: SignalData[]
       `      <link>${escapeXml(link)}</link>`,
       `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
       `      <pubDate>${toRfc2822(signal.publishedAt)}</pubDate>`,
-      `      <author>${escapeXml(`${SITE_LEGAL_META.contactEmail} (${editor.name} · ${t.aiEditorBadge})`)}</author>`,
+      `      <author>${escapeXml(`${SITE_LEGAL_META.contactEmail} (${SITE_LEGAL_META.siteName} · ${t.aiEditorBadge})`)}</author>`,
       categories,
       `      <description>${escapeXml(summaryLines)}</description>`,
       '    </item>',

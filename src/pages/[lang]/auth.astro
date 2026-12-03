@@ -243,16 +243,23 @@ const langLinks = buildStaticLangLinks('auth');
         checkSignedIn(window.__atmacalogAuth.getState());
       }
 
-      // Live Guest-Merge Callout: only show when the visitor actually has local saves or custom profession
+      // Live Guest-Merge Callout: only show when the visitor actually has local saves or custom interests
       try {
         const rawSaves = localStorage.getItem('atmacalog-saves-v2');
         const saves = rawSaves ? JSON.parse(rawSaves) : [];
+        const rawInterests = localStorage.getItem('atmacalog-interests-v1');
+        const interests = rawInterests ? JSON.parse(rawInterests) : [];
         const prof = localStorage.getItem('atmacalog-profession') || 'all';
         const parts = [];
         if (Array.isArray(saves) && saves.length > 0) {
           parts.push(saves.length + ' ' + copy.mergeSavedUnit);
         }
-        if (prof && prof !== 'all' && profLabels[prof]) {
+        if (Array.isArray(interests) && interests.length > 0) {
+          const parents = Array.from(new Set(interests.map((x) => String(x).split(':')[0]))).filter((p) => profLabels[p]);
+          if (parents.length > 0) {
+            parts.push(copy.mergeProfPrefix + ' ' + parents.map((p) => profLabels[p]).join(', '));
+          }
+        } else if (prof && prof !== 'all' && profLabels[prof]) {
           parts.push(copy.mergeProfPrefix + ' ' + profLabels[prof]);
         }
         if (parts.length > 0) {

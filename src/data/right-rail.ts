@@ -1,6 +1,6 @@
 import { computeRankingSnapshots, MODEL_RELEASES, type RankedModelRow } from './model-rankings';
 import { formatSignalDate, UI, type Lang, type ProfessionKey } from '../i18n/ui';
-import { STRENGTH_RANK, type SignalData } from '../lib/signals';
+import { getSubtopicsForSignal, STRENGTH_RANK, type SignalData } from '../lib/signals';
 
 export interface RightRailCopy {
   miniRanking: {
@@ -267,6 +267,7 @@ export function getPreparedRightRailData(
       m: s.readTimeMinutes,
       p: s.profession,
       sp: s.secondaryProfessions ?? [],
+      st: getSubtopicsForSignal(s),
       sr: STRENGTH_RANK[s.signalStrength] ?? 1,
       sc: s.importanceScore,
     })),

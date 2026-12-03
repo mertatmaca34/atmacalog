@@ -202,13 +202,22 @@ const {
       var scopeBadge = document.getElementById('rr-scope-badge');
       var priorityListEl = document.getElementById('rr-priority-list');
 
-      var activeProf = 'all';
-      try {
-        var urlProf = new URLSearchParams(window.location.search).get('profession');
-        var storedProf = localStorage.getItem('atmacalog-profession');
-        if (urlProf && profLabels[urlProf]) activeProf = urlProf;
-        else if (storedProf && profLabels[storedProf]) activeProf = storedProf;
-      } catch (_) {}
+      var activeInterests = [];
+      function readInterests() {
+        try {
+          var urlProf = new URLSearchParams(window.location.search).get('profession');
+          if (urlProf && profLabels[urlProf] && urlProf !== 'all') return [urlProf];
+          var rawInt = localStorage.getItem('atmacalog-interests-v1');
+          if (rawInt !== null) {
+            var parsed = JSON.parse(rawInt);
+            if (Array.isArray(parsed)) return parsed.filter(function (x) { return typeof x === 'string'; });
+          }
+          var storedProf = localStorage.getItem('atmacalog-profession');
+          if (storedProf && profLabels[storedProf] && storedProf !== 'all') return [storedProf];
+        } catch (_) {}
+        return [];
+      }
+      activeInterests = readInterests();
 
       function readStoredSet(key) {
         try {
@@ -220,9 +229,25 @@ const {
         }
       }
 
-      function matchesScope(it, prof) {
-        if (!prof || prof === 'all') return true;
-        return it.p === prof || (Array.isArray(it.sp) && it.sp.indexOf(prof) !== -1);
+      function matchesScope(it, interests) {
+        if (!interests || interests.length === 0) return true;
+        for (var i = 0; i < interests.length; i += 1) {
+          var sel = interests[i];
+          if (sel.indexOf(':') !== -1) {
+            if (Array.isArray(it.st) && it.st.indexOf(sel) !== -1) return true;
+          } else if (it.p === sel || (Array.isArray(it.sp) && it.sp.indexOf(sel) !== -1)) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function formatScopeLabel(interests) {
+        if (!interests || interests.length === 0) return profLabels.all || 'All';
+        var parents = Array.from(new Set(interests.map(function (id) { return id.split(':')[0]; }).filter(Boolean)));
+        if (parents.length === 0) return profLabels.all || 'All';
+        var names = parents.slice(0, 2).map(function (p) { return profLabels[p] || p; });
+        return names.join(' · ') + (parents.length > 2 ? ' +' + (parents.length - 2) : '');
       }
 
       function createCheckIcon() {
@@ -289,7 +314,7 @@ const {
       function renderAssistant() {
         var reads = readStoredSet('atmacalog-read-v1');
         var scoped = items.filter(function (it) {
-          return matchesScope(it, activeProf);
+          return matchesScope(it, activeInterests);
         });
 
         var unreadHigh = [];
@@ -305,7 +330,7 @@ const {
         });
 
         if (scopeBadge) {
-          scopeBadge.textContent = profLabels[activeProf] || profLabels.all || activeProf;
+          scopeBadge.textContent = formatScopeLabel(activeInterests);
         }
 
         if (priorityListEl) {
@@ -333,20 +358,32 @@ const {
 
       window.addEventListener('atmacalog:state-sync', renderAssistant);
       window.addEventListener('atmacalog:profession-change', function (ev) {
-        var nextProf = ev && ev.detail && ev.detail.profession;
-        if (nextProf) activeProf = nextProf;
+        if (ev && ev.detail && Array.isArray(ev.detail.interests)) {
+          activeInterests = ev.detail.interests;
+        } else if (ev && ev.detail && ev.detail.profession) {
+          activeInterests = ev.detail.profession !== 'all' ? [ev.detail.profession] : [];
+        }
         renderAssistant();
+      });
+      window.addEventListener('atmacalog:interests-sync', function (ev) {
+        if (ev && ev.detail && Array.isArray(ev.detail.interests)) {
+          activeInterests = ev.detail.interests;
+          renderAssistant();
+        }
       });
       window.addEventListener('atmacalog:profession-sync', function (ev) {
         var nextProf = ev && ev.detail && ev.detail.profession;
+        try {
+          if (localStorage.getItem('atmacalog-interests-v1') !== null) return;
+        } catch (_) {}
         if (nextProf && profLabels[nextProf]) {
-          activeProf = nextProf;
+          activeInterests = nextProf !== 'all' ? [nextProf] : [];
           renderAssistant();
         }
       });
       window.addEventListener('storage', function (ev) {
-        if (ev.key === 'atmacalog-profession') {
-          activeProf = ev.newValue || 'all';
+        if (ev.key === 'atmacalog-interests-v1' || ev.key === 'atmacalog-profession') {
+          activeInterests = readInterests();
         }
         renderAssistant();
       });

@@ -9,6 +9,7 @@ import {
   type OAuthProvider,
   type User,
 } from './supabase';
+import { INTEREST_STORAGE_KEY, VALID_INTEREST_IDS } from '../data/interests';
 
 export const STORAGE_KEYS = {
   saves: 'atmacalog-saves-v2',
@@ -16,12 +17,14 @@ export const STORAGE_KEYS = {
   mutes: 'atmacalog-mutes-v3',
   reads: 'atmacalog-read-v1',
   profession: 'atmacalog-profession',
+  interests: INTEREST_STORAGE_KEY,
   theme: 'atmacalog-theme',
   lang: 'atmacalog-lang',
 } as const;
 
 export const DEFAULT_FOLLOWS: string[] = [];
 const DIRTY_PROF_KEY = 'atmacalog-profession-dirty';
+const DIRTY_INTERESTS_KEY = 'atmacalog-interests-dirty';
 const DIRTY_LANG_KEY = 'atmacalog-lang-dirty';
 const DIRTY_PROF_TTL_MS = 30_000;
 const VALID_PROFESSIONS = new Set(['all', 'software', 'medicine', 'law', 'design', 'psychology', 'student']);
@@ -85,11 +88,55 @@ function clearPendingProfession(expected?: string) {
   } catch (_) {}
 }
 
+function sanitizeInterests(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  return Array.from(
+    new Set(raw.filter((x): x is string => typeof x === 'string' && VALID_INTEREST_IDS.has(x)))
+  );
+}
+
+export function deriveProfessionFromInterests(interests: string[]): string {
+  const parents = Array.from(
+    new Set(interests.map((id) => id.split(':')[0]).filter((p) => p !== 'all' && VALID_PROFESSIONS.has(p)))
+  );
+  return parents.length === 1 ? parents[0] : 'all';
+}
+
+function readPendingInterests(): string[] | null {
+  try {
+    const raw = sessionStorage.getItem(DIRTY_INTERESTS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { interests?: unknown; ts?: unknown };
+    if (
+      Array.isArray(parsed?.interests) &&
+      typeof parsed?.ts === 'number' &&
+      Date.now() - parsed.ts < DIRTY_PROF_TTL_MS
+    ) {
+      return sanitizeInterests(parsed.interests);
+    }
+    sessionStorage.removeItem(DIRTY_INTERESTS_KEY);
+  } catch (_) {}
+  return null;
+}
+
+function writePendingInterests(interests: string[]) {
+  try {
+    sessionStorage.setItem(DIRTY_INTERESTS_KEY, JSON.stringify({ interests, ts: Date.now() }));
+  } catch (_) {}
+}
+
+function clearPendingInterests() {
+  try {
+    sessionStorage.removeItem(DIRTY_INTERESTS_KEY);
+  } catch (_) {}
+}
+
 export interface CloudPreferencesRow {
   user_id: string;
   display_name: string | null;
   avatar_url: string | null;
   profession: string;
+  interests?: string[];
   saved_keys: string[];
   followed_editors: string[];
   muted_editors: string[];
@@ -123,6 +170,8 @@ let hydratedUserId: string | null = null;
 let hydratingUserId: string | null = null;
 let hydratingPromise: Promise<void> | null = null;
 let localProfSeq = 0;
+let localInterestsSeq = 0;
+let supportsCloudInterests: boolean | null = null;
 let pushQueue: Promise<boolean> = Promise.resolve(true);
 let initialized = false;
 
@@ -159,6 +208,13 @@ export function readLocalPreferences() {
       return 'all';
     }
   })();
+  const storedInterests = (() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.interests);
+      if (raw !== null) return sanitizeInterests(JSON.parse(raw));
+    } catch (_) {}
+    return storedProf !== 'all' && VALID_PROFESSIONS.has(storedProf) ? [storedProf] : [];
+  })();
   const storedTheme = (() => {
     try {
       return localStorage.getItem(STORAGE_KEYS.theme) || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
@@ -172,6 +228,7 @@ export function readLocalPreferences() {
     follows: readJsonArray(STORAGE_KEYS.follows, DEFAULT_FOLLOWS),
     mutes: readJsonArray(STORAGE_KEYS.mutes, []),
     profession: VALID_PROFESSIONS.has(storedProf) ? storedProf : 'all',
+    interests: storedInterests,
     preferred_lang: VALID_LANGS.has(storedLang) ? storedLang : 'tr',
     theme: storedTheme === 'light' ? 'light' : 'dark',
   };
@@ -272,7 +329,7 @@ export function updateGlobalAuthUI(state: ReaderProfileState) {
   });
 }
 
-function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[]) {
+function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[], resolvedInterests: string[]) {
   isApplyingCloud = true;
   try {
     writeJsonArray(STORAGE_KEYS.saves, mergedSaves);
@@ -287,6 +344,10 @@ function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[]) {
 
     if (row.profession && VALID_PROFESSIONS.has(row.profession)) {
       localStorage.setItem(STORAGE_KEYS.profession, row.profession);
+    }
+
+    if (supportsCloudInterests || resolvedInterests.length > 0) {
+      writeJsonArray(STORAGE_KEYS.interests, resolvedInterests);
     }
 
     if (row.theme === 'dark' || row.theme === 'light') {
@@ -310,6 +371,7 @@ function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[]) {
             follows: new Set(row.followed_editors ?? DEFAULT_FOLLOWS),
             mutes: new Set(row.muted_editors ?? []),
             profession: row.profession,
+            interests: resolvedInterests,
           },
         })
       );
@@ -318,6 +380,11 @@ function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[]) {
     window.dispatchEvent(
       new CustomEvent('atmacalog:profession-sync', {
         detail: { profession: row.profession || 'all' },
+      })
+    );
+    window.dispatchEvent(
+      new CustomEvent('atmacalog:interests-sync', {
+        detail: { interests: resolvedInterests },
       })
     );
   } catch (_) {
@@ -346,6 +413,7 @@ async function executePushPreferencesToCloud(overrides?: { displayName?: string 
     display_name: nextDisplayName,
     avatar_url: activeProfileMeta.avatarUrl || null,
     profession: local.profession,
+    ...(supportsCloudInterests === true ? { interests: local.interests } : {}),
     saved_keys: local.saves,
     followed_editors: local.follows,
     muted_editors: local.mutes,
@@ -365,6 +433,7 @@ async function executePushPreferencesToCloud(overrides?: { displayName?: string 
   }
 
   clearPendingProfession(payload.profession);
+  clearPendingInterests();
   setSyncStatus('synced', data?.updated_at ?? new Date().toISOString());
   return true;
 }
@@ -401,6 +470,7 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
     setSyncStatus('syncing');
 
     const seqAtStart = localProfSeq;
+    const interestsSeqAtStart = localInterestsSeq;
     const localBefore = readLocalPreferences();
 
     const { data, error } = await supabase
@@ -416,8 +486,10 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
 
     // Re-read pending overrides after the async fetch so selections made during hydration are never clobbered
     const pendingProf = readPendingProfession();
+    const pendingInterests = readPendingInterests();
     const pendingLang = readPendingLang();
     const latestLocalProf = localProfSeq !== seqAtStart ? readLocalPreferences().profession : null;
+    const latestLocalInterests = localInterestsSeq !== interestsSeqAtStart ? readLocalPreferences().interests : null;
 
     if (!data) {
       // First time row missing: create from current local guest preferences
@@ -427,12 +499,28 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
       return;
     }
 
+    supportsCloudInterests = 'interests' in data;
     activeProfileMeta = deriveUserMeta(user, data);
 
     // Merge guest saves with cloud saves so nothing saved pre-login is lost
     const cloudSaves = Array.isArray(data.saved_keys) ? data.saved_keys : [];
     const mergedSaves = Array.from(new Set([...cloudSaves, ...localBefore.saves]));
     const hasNewLocalSaves = mergedSaves.length > cloudSaves.length;
+
+    const cloudInterests = supportsCloudInterests
+      ? sanitizeInterests(data.interests)
+      : data.profession && data.profession !== 'all'
+        ? [data.profession]
+        : [];
+    const effectivePendingInterests = latestLocalInterests || pendingInterests;
+    const hasPendingInterestsOverride =
+      !!effectivePendingInterests &&
+      JSON.stringify(effectivePendingInterests) !== JSON.stringify(cloudInterests);
+    const resolvedInterests = hasPendingInterestsOverride
+      ? effectivePendingInterests
+      : cloudInterests.length > 0
+        ? cloudInterests
+        : localBefore.interests;
 
     // Preserve a just-selected profile default or manual language switch across navigation
     const effectivePendingProf = latestLocalProf || pendingProf;
@@ -444,14 +532,21 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
       ...(hasPendingLangOverride ? { preferred_lang: pendingLang } : {}),
     };
 
-    applyCloudToLocal(effectiveRow, mergedSaves);
+    applyCloudToLocal(effectiveRow, mergedSaves, resolvedInterests);
     hydratedUserId = user.id;
 
-    if (hasNewLocalSaves || hasPendingProfOverride || hasPendingLangOverride) {
+    if (
+      hasNewLocalSaves ||
+      hasPendingProfOverride ||
+      hasPendingInterestsOverride ||
+      hasPendingLangOverride ||
+      (!supportsCloudInterests && localBefore.interests.length > 0)
+    ) {
       await pushPreferencesToCloud();
       clearPendingLang();
     } else {
       clearPendingProfession();
+      clearPendingInterests();
       clearPendingLang();
       setSyncStatus('synced', data.updated_at ?? new Date().toISOString());
     }
@@ -466,6 +561,46 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
       hydratingUserId = null;
     }
   }
+}
+
+export async function setInterestsPreference(interests: string[]): Promise<boolean> {
+  const clean = sanitizeInterests(interests);
+  const derivedProf = deriveProfessionFromInterests(clean);
+  localInterestsSeq += 1;
+  localProfSeq += 1;
+  writeJsonArray(STORAGE_KEYS.interests, clean);
+  try {
+    localStorage.setItem(STORAGE_KEYS.profession, derivedProf);
+  } catch (_) {}
+  writePendingInterests(clean);
+  writePendingProfession(derivedProf);
+  window.dispatchEvent(new CustomEvent('atmacalog:interests-sync', { detail: { interests: clean } }));
+  window.dispatchEvent(new CustomEvent('atmacalog:profession-sync', { detail: { profession: derivedProf } }));
+  if (pushTimer) {
+    clearTimeout(pushTimer);
+    pushTimer = null;
+  }
+  if (!supabase) return false;
+
+  if (hydratingPromise) {
+    await hydratingPromise;
+  }
+
+  if (!activeUser) {
+    const { data } = await supabase.auth.getSession();
+    if (data.session?.user) {
+      if (hydratingPromise) {
+        await hydratingPromise;
+      } else if (hydratedUserId !== data.session.user.id) {
+        await hydrateUserFromCloud(data.session.user);
+      } else {
+        activeUser = data.session.user;
+      }
+    }
+  }
+
+  if (!activeUser) return false;
+  return pushPreferencesToCloud();
 }
 
 export async function setProfessionPreference(profession: string): Promise<boolean> {
@@ -534,6 +669,7 @@ export function initReaderAuthSync() {
           localStorage.removeItem(STORAGE_KEYS.follows);
           localStorage.removeItem(STORAGE_KEYS.mutes);
           localStorage.removeItem(STORAGE_KEYS.profession);
+          localStorage.removeItem(STORAGE_KEYS.interests);
         } catch (_) {}
         setSyncStatus('idle', null);
       }
@@ -542,6 +678,7 @@ export function initReaderAuthSync() {
     pushPreferences: pushPreferencesToCloud,
     scheduleCloudPush,
     setProfessionPreference,
+    setInterestsPreference,
     hydrateCurrentSession: async () => {
       if (!supabase) return null;
       const { data } = await supabase.auth.getSession();
