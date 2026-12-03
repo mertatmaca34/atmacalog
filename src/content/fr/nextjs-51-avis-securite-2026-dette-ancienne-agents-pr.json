@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-239",
+  "translationKey": "nextjs-51-advisories-2026-adversarial-pr-security",
+  "lang": "fr",
+  "slug": "nextjs-51-avis-securite-2026-dette-ancienne-agents-pr",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-17",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "les avis next.js grimpent a 51 en 2026 avec les audits ia sur le code ancien",
+  "title": "Les avis Next.js passent de 6 à 51 en 2026 alors que l’IA débusque de vieux bugs",
+  "subtitle": "Next.js a recensé 51 avis en 2026, dont 70 % dans du code vieux de plus d’un an, entraînant correctifs mensuels, bots adverses sur les PR et mises à jour par agent.",
+  "sourcePlatforms": [
+    "Next.js Blog",
+    "Vercel"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Next.js compte 51 avis en 2026 et place un bot attaquant sur chaque PR",
+      "detail": "Les avis ont grimpé de 6 en 2024 à 14 en 2025 puis 51 en 2026 à mesure que les LLM rendent peu coûteuse la chasse aux bugs dormants."
+    },
+    "commoditized": {
+      "headline": "Correctifs ponctuels et confiance aveugle dans une CI verte",
+      "detail": "Le bot adverse a stoppé des failles sur des PR déjà validées par humains et CI, tandis que 43 % des bugs de 2026 dataient de trois ans ou plus."
+    },
+    "newValue": {
+      "headline": "Calendrier mensuel, Adapters stricts et upgrade --agent",
+      "detail": "Next.js verrouille les coutures proxy/CDN via Adapters, migre vers des codecs sûrs en mémoire et alerte dès next dev ou next build."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le 17 novembre 2026, l’[équipe Next.js](https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure) a révélé que ses avis annuels sont passés de 6 en 2024 et 14 en 2025 à 51 depuis début 2026.",
+      "Exactement 70 % des 51 failles de 2026 se trouvaient dans du code âgé d’au moins un an (43 % de trois ans ou plus), en plus de bibliothèques d’images tierces.",
+      "Face à ce volume, Next.js passe aux sorties mensuelles, lance un [bot de revue adverse](https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure) sur chaque PR et ajoute `npx next@canary upgrade --agent`."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "On pensait qu’un framework mûr voyait ses failles critiques se raréfier. Le 17 novembre 2026, l’[équipe Next.js](https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure) a montré l’inverse : les avis sont montés de 6 en 2024 à 14 en 2025 puis 51 en 2026 parce que les LLM explorent à bas coût des cas limites jadis ignorés.",
+      "La répartition par âge confirme un rattrapage de dette ancienne : 30 % des 51 failles de 2026 avaient moins d’un an, 27 % entre un et trois ans et 43 % trois ans ou plus. Plusieurs défauts majeurs venaient aussi de bibliothèques tierces d’optimisation d’image.",
+      "Next.js a donc renforcé toute sa chaîne : tri automatisé par un bot conçu avec Eve, audit manuel par Trail of Bits et agent adverse de Vercel exécuté à chaque push GitHub. Cet agent a intercepté une injection HTML réfléchie sur une PR pourtant relue et verte en CI.",
+      "Côté architecture, [Adapters](https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure) formalise le contrat entre le framework, les proxies et les CDN, et des codecs sûrs en mémoire remplacent d’anciennes bibliothèques C. Dès Next.js 16.4, `next dev` et `next build` signalent les versions exposées et `npx next@canary upgrade --agent` confie la montée de patch à un agent."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Vérifier les alertes de vulnérabilité dans Next.js 16.4+",
+        "detail": "Lance `next build` ou consulte Vulnerability Insight dans les DevTools Next.js pour repérer les versions touchées par les derniers avis."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Planifier une fenêtre mensuelle de correctifs Next.js",
+        "detail": "Cale tes outils de mise à jour sur le rythme mensuel pré-annoncé et teste `upgrade --agent` sur une branche isolée."
+      },
+      {
+        "timeframe": "Ce trimestre",
+        "title": "Ajouter une revue sécurité adverse en CI",
+        "detail": "Complète les tests classiques par une analyse orientée attaquant sur toute PR touchant en-têtes, proxies, auth ou parseurs."
+      }
+    ],
+    "watchOut": "Le bilan de 51 avis s’arrête au 17 novembre 2026, et les montées de version pilotées par agent exigent toujours une validation bout en bout avant mise en production."
+  },
+  "mentalModel": "L’audit par IA transforme des années de dette latente en un cycle mensuel régulier de correctifs web.",
+  "sources": [
+    {
+      "name": "Next.js Team. (2026, November 17). How we're using AI to make Next.js more secure. Next.js Blog.",
+      "type": "Rapport d’ingénierie officiel",
+      "url": "https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure"
+    }
+  ],
+  "initialComments": []
+}

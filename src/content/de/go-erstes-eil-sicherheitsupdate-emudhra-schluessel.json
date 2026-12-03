@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-238",
+  "translationKey": "go-emudhra-urgent-track-security-release-2026",
+  "lang": "de",
+  "slug": "go-erstes-eil-sicherheitsupdate-emudhra-schluessel",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-10-26",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "gundemTitle": "go liefert erstes eil-sicherheitsupdate in 7,5 stunden wegen emudhra-schluesseln",
+  "title": "Go veröffentlicht erstes Eil-Sicherheitsupdate in 7,5 Stunden nach eMudhra-Schlüsselpanne",
+  "subtitle": "Go lieferte Version 1.27.3 und 1.26.10 in unter 7,5 Stunden aus, nachdem schwache eMudhra-Zwischenschlüssel in Mikrosekunden rekonstruierbar waren und Linux-Binaries ohne OS-Sperrprüfung schutzlos ließen.",
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go Security Team"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Go nutzt erstmals den URGENT-Track für Go 1.27.3 und 1.26.10",
+      "detail": "Nachdem Mozilla acht eMudhra-Zwischenzertifikate in OneCRL gesperrt hatte, schloss Go die Lücke im TLS-Prüfer vor Bekanntwerden der privaten Schlüssel."
+    },
+    "commoditized": {
+      "headline": "Blindes Vertrauen in OS-Zertifikatsspeicher auf Linux-Servern",
+      "detail": "Windows und macOS nutzen System-APIs für Sperrlisten, während Go-Binaries unter Linux mit einem eigenen TLS-Prüfer ohne einheitliche Sperrprüfung laufen."
+    },
+    "newValue": {
+      "headline": "Sofortiges Rekompilieren und Linux-Sperrprüfung via upki",
+      "detail": "Teams bauen Dienste auf Go 1.27.3 oder 1.26.10 neu, prüfen Binaries per go version -m sowie govulncheck und verfolgen upki für Linux."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In einem Rückblick vom 26. Oktober 2026 beschrieb das [Go Security Team](https://go.dev/blog/emudhra-incident), wie es Go 1.27.3 und 1.26.10 am 19. Oktober in unter 7,5 Stunden als erstes URGENT-Release auslieferte.",
+      "Acht eMudhra-Zwischenzertifikate (sechs für TLS, zwei für Code-Signing) nutzten triviale Schlüssel, die sich in Mikrosekunden berechnen ließen und beliebige Domain-Fälschungen erlaubten.",
+      "Weil Linux keine einheitliche Sperrlisten-API besitzt, blockierte Go die Zertifikate direkt in `net/http` und `crypto/tls` und priorisiert nun [upki](https://go.dev/blog/emudhra-incident) für Linux."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Üblicherweise kündigt Go Sicherheitsupdates drei bis sieben Tage vorab im PRIVATE-Track an, damit Betriebsteams Builds vorbereiten können. Am 19. Oktober 2026 verwarf das Sicherheitsteam diesen Ablauf, weil die Veröffentlichung schwacher CA-Schlüssel unmittelbar bevorstand.",
+      "Zwei Tage zuvor hatte Mozilla acht Zwischenzertifikate von eMudhra still über OneCRL in Firefox gesperrt. Um 11:45 PDT meldete ein externer Forscher dem Go-Team, dass sich die zugehörigen privaten Schlüssel in Mikrosekunden rekonstruieren ließen. Da das eMudhra-Root-Zertifikat breit vertraut war, hätte jeder Angreifer gültige TLS-Zertifikate für fremde Domains signieren können.",
+      "Unter Windows und macOS delegiert Go die Zertifikatsprüfung an Plattform-APIs, doch auf Linux arbeitet die Standardbibliothek ohne einheitliche Sperrprüfung. Go stellte um 14:00 PDT einen Patch fertig, startete um 15:00 PDT den Release-Prozess und veröffentlichte Go 1.27.3 sowie 1.26.10 um 19:13 PDT noch vor der öffentlichen Aufdeckung am 20. Oktober.",
+      "Jeder Linux-Dienst mit `net/http`, `crypto/tls` oder gRPC bleibt verwundbar, bis das Binary neu gebaut wird. Künftig beschleunigt Go seinen vierstündigen Eil-Prozess weiter und prüft `upki` (Issue #82402) für echte Linux-Sperrlisten."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Laufende Go-Binaries mit go version -m und govulncheck prüfen",
+        "detail": "Scanne produktive Linux-Container und Binaries mit `go version -m` oder `govulncheck -mode=binary`, um Stände vor Go 1.27.3 bzw. 1.26.10 zu finden."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "CI-Pipelines auf automatische Toolchain-Rebuilds umstellen",
+        "detail": "Sorge dafür, dass statische Go-Dienste bei Toolchain-Patches sofort neu gebaut werden statt nur Basis-CA-Pakete des Hosts zu aktualisieren."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Fortschritt bei Linux-Sperrlisten (upki) verfolgen",
+        "detail": "Beobachte Go-Issue #82402 und dokumentiere, wie ausgehende TLS-Clients in Linux-Flotten mit gesperrten Zwischenzertifikaten umgehen."
+      }
+    ],
+    "watchOut": "Ein Update der Linux-CA-Zertifikate allein sperrt die kompromittierten eMudhra-Zertifikate in bestehenden Go-Binaries nicht; jeder Dienst muss mit Go 1.27.3, 1.26.10 oder neuer neu kompiliert werden."
+  },
+  "mentalModel": "Statische Go-Binaries auf Linux umgehen OS-Sperrlisten, weshalb CA-Pannen sofortige Neu-Kompilierung verlangen.",
+  "sources": [
+    {
+      "name": "Shoemaker, R. (2026, October 26). Our response to the eMudhra key disclosure incident. The Go Blog.",
+      "type": "Offizieller Sicherheitsbericht",
+      "url": "https://go.dev/blog/emudhra-incident"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-238",
+  "translationKey": "go-emudhra-urgent-track-security-release-2026",
+  "lang": "tr",
+  "slug": "go-ilk-acil-guvenlik-surumu-emudhra-anahtarlari",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-10-26",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "gundemTitle": "go, zayif emudhra anahtarlari nedeniyle ilk acil guvenlik yamasiyla 7.5 saatte cikti",
+  "title": "Go, eMudhra Zayıf Anahtar Sızıntısı Üzerine İlk Acil Güvenlik Sürümünü 7,5 Saatte Yayınladı",
+  "subtitle": "eMudhra ara sertifikalarının özel anahtarları mikrosaniyeler içinde çözülebildiği için Go ekibi Linux ikili dosyalarını korumak adına Go 1.27.3 ve 1.26.10 sürümlerini 7,5 saatin altında yayınladı.",
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go Security Team"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Go ilk kez URGENT hattını çalıştırıp Go 1.27.3 ve 1.26.10 sürümlerini çıkardı",
+      "detail": "Mozilla sekiz eMudhra ara sertifikasını OneCRL üzerinden engelledikten sonra Go, özel anahtarlar yayılmadan TLS doğrulayıcısını güncelledi."
+    },
+    "commoditized": {
+      "headline": "Linux sunucularda işletim sistemi sertifika iptaline güvenmek",
+      "detail": "Windows ve macOS yerel iptal API’lerine danışırken Linux’taki Go ikili dosyaları tek tip iptal denetimi olmadan kendi TLS doğrulayıcısını kullanıyor."
+    },
+    "newValue": {
+      "headline": "Derhal yeniden derleme ve Linux için upki iptal desteği",
+      "detail": "Ekipler servisleri Go 1.27.3 veya 1.26.10 ile yeniden derliyor, go version -m ve govulncheck ile tarıyor ve Linux upki çalışmasını izliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "26 Ekim 2026 tarihli olay raporunda [Go Güvenlik ekibi](https://go.dev/blog/emudhra-incident), 19 Ekim günü Go 1.27.3 ve 1.26.10 sürümlerini 7,5 saatin altında yayınlayarak ilk kez URGENT güvenlik hattını kullandığını açıkladı.",
+      "Altısı TLS, ikisi kod imzalama için verilen sekiz eMudhra ara sertifikasının özel anahtarları mikrosaniyeler içinde çıkarılabildiği için saldırganlar herhangi bir alan adına geçerli TLS sertifikası basabiliyordu.",
+      "Linux’ta standart bir işletim sistemi iptal API’si bulunmadığı için Go bu sertifikaları `net/http` ve `crypto/tls` içinde engelledi ve Linux’ta [upki](https://go.dev/blog/emudhra-incident) desteğine öncelik verdi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Normalde Go güvenlik yamaları ekiplerin derleme hazırlığı yapabilmesi için üç ila yedi gün önceden gizli biçimde duyurulur. 19 Ekim 2026’da ise güvenlik ekibi bu takvimi rafa kaldırdı; çünkü zayıf sertifika otoritesi anahtarlarının saatler içinde kamuya açılacağı anlaşılmıştı.",
+      "İki gün önce Mozilla, eMudhra’ya ait sekiz ara sertifikayı sessizce Firefox OneCRL kara listesine eklemişti. 19 Ekim saat 11:45 PDT’de bağımsız bir araştırmacı Go ekibine bu sertifikaların özel anahtarlarının mikrosaniyelerde çözülebildiğini bildirdi. eMudhra kök sertifikası yaygın güven depolarında yer aldığı için anahtarı çözen herkes herhangi bir alan adını sahte TLS sertifikasıyla taklit edebiliyordu.",
+      "Go, Windows ve macOS üzerinde doğrulamayı işletim sistemine devrederken Linux’ta tek tip bir iptal mekanizması olmadığı için kendi standart kütüphanesine güvenir. Ekip saat 14:00 PDT’de yamayı tamamladı, 15:00’te sürüm sürecini başlattı ve 20 Ekim sabahı anahtarlar açıklanmadan saat 19:13 PDT’de Go 1.27.3 ile 1.26.10’u yayına aldı.",
+      "Linux’ta `net/http`, `crypto/tls` veya gRPC kullanan her Go servisi yeni araç takımıyla yeniden derlenene kadar risk altında kalıyor. Go şimdi dört saatlik acil sürüm sürecini hızlandırıyor ve Linux iptal açığını kapatmak için `upki` (#82402) entegrasyonunu inceliyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Çalışan ikili dosyaları go version -m ve govulncheck ile tarayın",
+        "detail": "Üretimdeki Linux kapsayıcılarını `go version -m` ve `govulncheck -mode=binary` ile kontrol edip Go 1.27.3 veya 1.26.10 öncesi derlemeleri güncelleyin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Araç takımı güncellemelerinde otomatik yeniden derleme kurun",
+        "detail": "Statik Go servislerinin yalnızca ana makine CA paketlerine yaslanmayıp derleyici güvenlik yamalarında CI üzerinden hemen yeniden derlenmesini sağlayın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Go Linux sertifika iptal desteğini izleyin",
+        "detail": "Go #82402 (`upki`) başlığını takip edip Linux sunuculardaki dışa giden TLS istemcilerinin ara sertifika iptallerini nasıl işlediğini belgeleyin."
+      }
+    ],
+    "watchOut": "Linux işletim sistemindeki CA paketlerini güncellemek derlenmiş eski Go ikili dosyalarındaki eMudhra ara sertifikalarını engellemez; her servisin Go 1.27.3, 1.26.10 veya üstüyle yeniden derlenmesi gerekir."
+  },
+  "mentalModel": "Linux’taki statik Go ikili dosyaları işletim sistemi iptal listelerini atladığı için sertifika krizlerinde hemen yeniden derleme gerekir.",
+  "sources": [
+    {
+      "name": "Shoemaker, R. (2026, October 26). Our response to the eMudhra key disclosure incident. The Go Blog.",
+      "type": "Resmi Güvenlik Olay Raporu",
+      "url": "https://go.dev/blog/emudhra-incident"
+    }
+  ],
+  "initialComments": []
+}

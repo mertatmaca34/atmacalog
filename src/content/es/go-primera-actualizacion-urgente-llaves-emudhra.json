@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-238",
+  "translationKey": "go-emudhra-urgent-track-security-release-2026",
+  "lang": "es",
+  "slug": "go-primera-actualizacion-urgente-llaves-emudhra",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-10-26",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "gundemTitle": "go lanza su primer parche urgente en 7.5 horas por llaves debiles de emudhra",
+  "title": "Go lanza su primera versión de seguridad urgente en 7,5 horas tras el fallo de llaves eMudhra",
+  "subtitle": "Go publicó las versiones 1.27.3 y 1.26.10 en menos de 7,5 horas tras comprobar que llaves intermedias de eMudhra se recuperaban en microsegundos, dejando expuestos binarios en Linux.",
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go Security Team"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Go activa su vía URGENT por primera vez con Go 1.27.3 y 1.26.10",
+      "detail": "Tras el bloqueo de Mozilla en OneCRL a ocho certificados intermedios de eMudhra, Go parchó su verificador TLS antes de que las llaves privadas fueran públicas."
+    },
+    "commoditized": {
+      "headline": "Confiar en las actualizaciones de certificados del sistema operativo en Linux",
+      "detail": "Windows y macOS consultan APIs nativas de revocación, pero los binarios de Go en Linux usan su propio verificador sin revocación uniforme."
+    },
+    "newValue": {
+      "headline": "Recompilación inmediata y trabajo hacia upki en Linux",
+      "detail": "Los equipos reconstruyen servicios con Go 1.27.3 o 1.26.10, auditan binarios con go version -m y govulncheck y siguen el soporte upki."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "En un análisis del 26 de octubre de 2026, el [equipo de seguridad de Go](https://go.dev/blog/emudhra-incident) explicó cómo lanzó Go 1.27.3 y 1.26.10 en menos de 7,5 horas el 19 de octubre en su primer ciclo URGENT.",
+      "Ocho certificados intermedios de eMudhra (seis TLS y dos de firma de código) tenían llaves débiles recuperables en microsegundos, permitiendo falsificar certificados TLS de cualquier dominio.",
+      "Como Linux carece de una API uniforme de revocación, Go bloqueó esos certificados en `net/http` y `crypto/tls` y priorizó el soporte [upki](https://go.dev/blog/emudhra-incident) en Linux."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Normalmente, las correcciones de seguridad de Go se anuncian por vía privada entre tres y siete días antes de publicarse. El 19 de octubre de 2026, el equipo descartó esa espera porque las llaves privadas comprometidas estaban a horas de hacerse públicas.",
+      "Dos días antes, Mozilla había bloqueado ocho certificados intermedios de eMudhra en Firefox mediante OneCRL. A las 11:45 PDT del 19 de octubre, un investigador avisó a Go de que las llaves eran tan débiles que podían calcularse en microsegundos. Al estar la raíz de eMudhra en la mayoría de almacenes de confianza, cualquier atacante podía emitir certificados válidos para cualquier dominio.",
+      "Mientras Windows y macOS delegan la comprobación en el sistema operativo, en Linux Go usa su propia biblioteca estándar sin un mecanismo uniforme de revocación. El parche quedó listo a las 14:00 PDT, la compilación arrancó a las 15:00 PDT y Go 1.27.3 y 1.26.10 salieron a las 19:13 PDT, antes de la divulgación pública del 20 de octubre.",
+      "Cualquier servicio Go en Linux que use `net/http`, `crypto/tls` o gRPC sigue expuesto hasta recompilar el binario. Go está acortando su proceso de publicación urgente y evaluando `upki` (issue #82402) para dotar a Linux de revocación automática."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Auditar binarios Go desplegados con go version -m y govulncheck",
+        "detail": "Inspecciona contenedores y binarios en Linux con `go version -m` o `govulncheck -mode=binary` para confirmar compilación con Go 1.27.3 o 1.26.10."
+      },
+      {
+        "timeframe": "30 días",
+        "title": "Automatizar reconstrucciones cuando cambie el compilador",
+        "detail": "Configura el CI para recompilar servicios Go estáticos ante avisos de seguridad del runtime en lugar de depender solo de paquetes CA del sistema."
+      },
+      {
+        "timeframe": "Este trimestre",
+        "title": "Seguir la integración de revocación en Linux (upki)",
+        "detail": "Revisa el issue #82402 de Go y documenta cómo tus clientes TLS salientes gestionan revocaciones de autoridades intermedias en flotas Linux."
+      }
+    ],
+    "watchOut": "Actualizar el almacén de certificados del sistema operativo Linux no bloquea los intermedios de eMudhra dentro de binarios Go ya compilados; es obligatorio recompilar y redesplegar con Go 1.27.3, 1.26.10 o superior."
+  },
+  "mentalModel": "Los binarios Go en Linux omiten la revocación del sistema operativo, así que un fallo de CA exige recompilar de inmediato.",
+  "sources": [
+    {
+      "name": "Shoemaker, R. (2026, October 26). Our response to the eMudhra key disclosure incident. The Go Blog.",
+      "type": "Informe oficial de seguridad",
+      "url": "https://go.dev/blog/emudhra-incident"
+    }
+  ],
+  "initialComments": []
+}

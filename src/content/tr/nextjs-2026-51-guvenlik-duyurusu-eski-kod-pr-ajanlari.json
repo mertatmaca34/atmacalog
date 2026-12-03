@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-239",
+  "translationKey": "nextjs-51-advisories-2026-adversarial-pr-security",
+  "lang": "tr",
+  "slug": "nextjs-2026-51-guvenlik-duyurusu-eski-kod-pr-ajanlari",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-17",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "next.js guvenlik uyarilari 2026 da 6 dan 51 e firladi, yapay zeka eski hatalari buluyor",
+  "title": "Next.js Güvenlik Uyarıları 2026’da 6’dan 51’e Çıktı: Yapay Zeka Yıllanmış Kod Hatalarını Buluyor",
+  "subtitle": "2026 uyarılarının yüzde 70’inin bir yıldan eski kodlarda çıkması üzerine Next.js ekibi aylık güvenlik sürümlerine, her PR’da çalışan saldırgan inceleme botlarına ve ajan destekli güncellemeye geçti.",
+  "sourcePlatforms": [
+    "Next.js Blog",
+    "Vercel"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Next.js 2026’da 51 güvenlik duyurusu yayımlayıp her PR’a saldırgan bot koydu",
+      "detail": "Büyük dil modelleri eski koddaki kenar hataları ucuza yakalayınca yıllık uyarı sayısı 2024’teki 6’dan 2025’te 14’e, 2026’da ise 51’e tırmandı."
+    },
+    "commoditized": {
+      "headline": "Düzensiz yama takibi ve yalnızca yeşil CI ile insan onayına güvenmek",
+      "detail": "Saldırgan inceleme botu, insan onayı ve yeşil CI almış PR’larda bile açık yakalarken 2026 açıklarının yüzde 43’ü üç yıldan eski kodlardan çıktı."
+    },
+    "newValue": {
+      "headline": "Aylık güvenlik takvimi, Adapters sınırları ve upgrade --agent",
+      "detail": "Next.js sunucu sınırlarını Adapters ile netleştiriyor, C tabanlı görsel kütüphanelerini bellek güvenli çözümlerle değiştiriyor ve geliştirme ekranında uyarı gösteriyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "17 Kasım 2026 tarihinde [Next.js ekibi](https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure), yıllık güvenlik uyarısı sayısının 2024’te 6 ve 2025’te 14 iken 2026’da şimdiden 51’e ulaştığını paylaştı.",
+      "2026’da bulunan 51 açığın tam yüzde 70’i en az bir yıllık kodlarda yer alırken (yüzde 43’ü üç yıl ve üzeri), önemli bir kısım da üçüncü parti görsel işleme kütüphanelerinden geldi.",
+      "Ekip buna karşılık aylık planlı güvenlik sürümlerine geçti, her GitHub gönderimine [saldırgan bir PR inceleme botu](https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure) bağladı ve `npx next@canary upgrade --agent` komutunu sundu."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Yazılım ekipleri yıllardır olgunlaşan çatılarda güvenlik açıklarının zamanla azalacağını varsayıyordu. 17 Kasım 2026’da [Next.js ekibinin](https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure) paylaştığı veriler tersini gösteriyor: yapay zeka destekli taramalar köşe hataları ucuza bulmaya başlayınca yıllık duyurular 2024’te 6’dan 2025’te 14’e, 2026’da ise 51’e fırladı.",
+      "Kod yaşı dökümü bu artışın eski borçtan beslendiğini kanıtlıyor. 2026’daki 51 açığın yüzde 30’u bir yıldan yeni, yüzde 27’si bir ile üç yıl arası, yüzde 43’ü ise üç yıldan eski kodlarda gizleniyordu. Üstelik ciddi açıkların birçoğu görsel optimizasyonu için eklenen üçüncü parti bağımlılıklardan çıktı.",
+      "Next.js savunma hattını buna göre yeniledi: Eve ile geliştirilen iç bot gelen bildirimleri ayıklıyor, Trail of Bits elle denetim yapıyor ve Vercel Agent’ın saldırgan inceleme botu her GitHub push olayında PR’ı sömürmeye çalışıyor. Bu bot, insan onayından ve yeşil CI testlerinden geçmiş PR’larda bile yansıtmalı HTML enjeksiyonu yakalamış durumda.",
+      "Mimari tarafta [Adapters](https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure) arayüzü CDN ile vekil sunucu sınırlarını sabitliyor ve C tabanlı görsel kütüphaneleri bellek güvenli alternatiflerle değişiyor. Next.js 16.4 ile `next dev` ve `next build` açık uyarısı veriyor, `npx next@canary upgrade --agent` ise güvenli yamayı doğrudan kodlama ajanına devrediyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Next.js 16.4+ geliştirme ve derleme uyarılarını kontrol edin",
+        "detail": "Projede `next build` çalıştırın veya Next.js DevTools içindeki Vulnerability Insight panelinden mevcut sürümünüzde bilinen açık olup olmadığını görün."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Aylık Next.js yama penceresi tanımlayın",
+        "detail": "Bağımlılık güncelleme akışınızı Next.js’in önceden duyurulan aylık güvenlik takvimine bağlayın ve ayrı bir dalda `upgrade --agent` komutunu deneyin."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "PR hattına saldırgan gözlü güvenlik incelemesi ekleyin",
+        "detail": "Kimlik doğrulama, başlık işleme, vekil yönlendirme ve dosya ayrıştırma kodlarına dokunan PR’larda birim testlerin yanına saldırı odaklı otomatik inceleme koyun."
+      }
+    ],
+    "watchOut": "51 uyarılık veri 17 Kasım 2026 itibarıyla güncel durumu yansıtıyor; ajanla yapılan otomatik sürüm yükseltmeleri bile canlı ortama çıkmadan önce tam uçtan uca test gerektiriyor."
+  },
+  "mentalModel": "Yapay zeka destekli güvenlik taramaları yıllardır uyuyan kod borcunu web ekipleri için düzenli aylık yama takvimine çeviriyor.",
+  "sources": [
+    {
+      "name": "Next.js Team. (2026, November 17). How we're using AI to make Next.js more secure. Next.js Blog.",
+      "type": "Resmi Mühendislik Raporu",
+      "url": "https://nextjs.org/blog/how-were-using-ai-to-make-nextjs-more-secure"
+    }
+  ],
+  "initialComments": []
+}
