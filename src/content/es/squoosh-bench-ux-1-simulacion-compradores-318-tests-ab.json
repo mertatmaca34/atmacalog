@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-236",
+  "translationKey": "squoosh-bench-ux-1-shopper-simulation-ab-tests",
+  "lang": "es",
+  "slug": "squoosh-bench-ux-1-simulacion-compradores-318-tests-ab",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-18",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "gundemTitle": "squoosh bench (318 tests a/b): simulador entrenado acierta 84% frente a 61,6% llm",
+  "title": "Squoosh Bench: modelo entrenado en navegación acierta el 84,0% en 318 tests A/B reales",
+  "subtitle": "Frente al 61,6% de LLMs generales, Squoosh UX-1 simuló 1.000 compradores por variante en 318 tests ciegos de más de 21 días, aunque descartar el resto habría perdido 19 ganadores reales.",
+  "sourcePlatforms": [
+    "arXiv (2611.25200)",
+    "Squoosh Bench",
+    "Historical A/B Tests"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Agentes entrenados en navegación superaron a LLMs generales en 318 tests A/B",
+      "detail": "Pasula et al. (2026) evaluaron UX-1 a ciegas en 318 experimentos (>21 días), logrando 84,0% frente al 61,6% de Qwen3 Next 80B."
+    },
+    "commoditized": {
+      "headline": "Pedir a un LLM genérico que adivine qué variante UI convertirá mejor",
+      "detail": "Qwen3 Next 80B acertó el 61,6% (196/318) frente a una línea base fija del 43,1% en siete industrias."
+    },
+    "newValue": {
+      "headline": "Priorizar colas de experimentos sin sustituir las pruebas con tráfico real",
+      "detail": "De 126 variantes preferidas por UX-1 ganaron 118 en vivo (93,7%), pero otras 19 ganadoras quedaron fuera de su selección."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "En [Squoosh Bench](https://arxiv.org/abs/2611.25200), los autores filtraron 412 experimentos históricos de siete sectores y probaron a ciegas cuatro sistemas en 318 tests A/B de más de 21 días (113 originales, 137 variantes y 68 empates).",
+      "Entrenado en trazas reales de navegación, [UX-1](https://arxiv.org/abs/2611.25200) simuló 1.000 compradores por rama y acertó 267 de 318 resultados (84,0%, IC Wilson 95% 79,5%–87,6%), frente a 61,6% en Qwen3 Next 80B y 43,1% eligiendo siempre la variante.",
+      "De las 126 variantes elegidas por UX-1, 118 ganaron en vivo (93,7%), cuatro perdieron y cuatro empataron, pero 19 ganadores reales estaban en los 192 tests restantes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Estudios recientes mostraron que los chatbots genéricos inflan notas de usabilidad y fallan al imitar usuarios reales. Pasula et al. (2026) probaron si un modelo ajustado específicamente sobre datos de navegación humana puede filtrar tests A/B antes de gastar tráfico real.",
+      "En [Squoosh Bench](https://arxiv.org/abs/2611.25200) ocultaron los roles de página y resultados en 318 tests históricos (>21 días) de comercio (94), viajes (47), fintech (41) y SaaS (38). Simulando 1.000 sesiones por versión sobre capturas y DOM congelados, [UX-1](https://arxiv.org/abs/2611.25200) clasificó bien 267 de 318 casos (84,0%), superando el 61,6% de Qwen3 Next 80B y el 43,1% de elegir siempre variante.",
+      "Aun así, el simulador sirve para ordenar la fila y no como oráculo. Cuando UX-1 apostó por la variante (126 casos), 118 vencieron en producción (93,7%), cuatro perdieron y cuatro empataron, pero descartar las otras 192 pruebas habría borrado 19 ganadores reales.",
+      "Los equipos de UX y crecimiento pueden seguir esta línea para priorizar backlogs saturados, manteniendo pruebas reales y recordando que Squoosh AI evaluó aquí su propio modelo."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Separar el triaje de ideas de la decisión de publicar",
+        "detail": "Si pruebas simuladores UI, úsalos solo para ordenar qué hipótesis testear primero, nunca para lanzar cambios sin tráfico real."
+      },
+      {
+        "timeframe": "30 días",
+        "title": "Validar cualquier simulador con tus propios tests A/B cerrados",
+        "detail": "Corre pruebas ciegas con victorias del original, victorias de variante y empates de más de 21 días antes de confiar en cifras externas."
+      },
+      {
+        "timeframe": "Este trimestre",
+        "title": "Reservar tráfico para hipótesis que el simulador descarte",
+        "detail": "Mantén cupo de prueba en vivo para rediseños arriesgados, ya que incluso con 84% de acierto se escaparon 19 de 137 ganadores."
+      }
+    ],
+    "watchOut": "Squoosh AI desarrolló UX-1 y dirigió esta evaluación retrospectiva sin aislar el ajuste fino del presupuesto de cómputo ni prompts."
+  },
+  "mentalModel": "Un simulador entrenado en navegación real superó a LLMs genéricos en 318 tests A/B, pero dejó escapar 19 ganadores reales.",
+  "sources": [
+    {
+      "name": "Pasula, R., Dramiga, J., Shah, V., Halim, S., & Dooskin, T. (2026, November 18). Squoosh Bench: Evaluating UX-1 on 318 historical website A/B tests. arXiv:2611.25200.",
+      "type": "Preprint empírico de referencia del proveedor",
+      "url": "https://arxiv.org/abs/2611.25200"
+    }
+  ],
+  "initialComments": []
+}

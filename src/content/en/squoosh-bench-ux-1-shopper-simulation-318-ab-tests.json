@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-236",
+  "translationKey": "squoosh-bench-ux-1-shopper-simulation-ab-tests",
+  "lang": "en",
+  "slug": "squoosh-bench-ux-1-shopper-simulation-318-ab-tests",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-18",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "gundemTitle": "squoosh bench (318 a/b tests): domain-trained shopper ai hits 84% vs 61.6% llm",
+  "title": "Squoosh Bench: Fine-Tuned Shopper Model Hits 84.0% Accuracy Across 318 Real Website A/B Tests",
+  "subtitle": "Unlike generic chatbots at 61.6%, Squoosh UX-1 simulated 1,000 browsing sessions per arm on blinded >21-day A/B tests and hit 84.0% accuracy, though dropping unfavored ideas would miss 19 live winners.",
+  "sourcePlatforms": [
+    "arXiv (2611.25200)",
+    "Squoosh Bench",
+    "Historical A/B Tests"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Fine-tuned browsing agents outperformed general LLMs across 318 live A/B tests",
+      "detail": "Pasula et al. (2026) tested UX-1 on 318 blinded historical A/B experiments (>21 days), scoring 84.0% vs. 61.6% for Qwen3 Next 80B."
+    },
+    "commoditized": {
+      "headline": "Using off-the-shelf LLMs to guess which UI variant will lift conversion",
+      "detail": "General-purpose Qwen3 Next 80B scored 61.6% (196/318) against a 43.1% always-variant baseline across seven industries."
+    },
+    "newValue": {
+      "headline": "Pre-test shortlist triage while still validating winners on live traffic",
+      "detail": "Of 126 variants UX-1 favored, 118 (93.7%) won live, yet 19 winning variants stayed in the remaining 192 unfavored tests."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In [Squoosh Bench](https://arxiv.org/abs/2611.25200), researchers screened 412 historical experiments across seven industries and blindly evaluated four models on 318 A/B tests running longer than 21 days (113 original wins, 137 variant wins, 68 inconclusive).",
+      "Fine-tuned on real human browsing traces, [UX-1](https://arxiv.org/abs/2611.25200) simulated 1,000 shoppers per arm and classified 267 of 318 outcomes right (84.0%, 95% Wilson CI 79.5%–87.6%), beating Qwen3 Next 80B at 61.6% (196/318) and always-variant at 43.1%.",
+      "Among the 126 variants UX-1 backed, 118 won live (93.7%), four lost, and four were inconclusive, while 19 real winners hid inside the remaining 192 experiments."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Recent studies on synthetic UX users showed generic chatbots inflating usability scores and failing to predict user choices. Pasula et al. (2026) tested whether a model fine-tuned specifically on real browsing behavior can triage website A/B experiments before spending live traffic.",
+      "On [Squoosh Bench](https://arxiv.org/abs/2611.25200), the team masked page roles and past outcomes across 318 historical A/B tests (>21 days) spanning e-commerce (94), travel (47), fintech (41), and SaaS (38). Simulating 1,000 shoppers per page with frozen DOM snapshots and screenshots, [UX-1](https://arxiv.org/abs/2611.25200) classified 267 of 318 outcomes right (84.0%), ahead of Qwen3 Next 80B at 61.6% (196/318) and a constant-variant guess at 43.1%.",
+      "Even there, simulation stayed a triage filter rather than an oracle. When UX-1 picked a variant (126 times), 118 won in real traffic (93.7%), four lost, and four tied, yet discarding the other 192 candidates outright would have thrown away 19 genuine winners.",
+      "Growth and UX experimentation teams can watch domain-trained browsing simulators for ranking crowded A/B queues, while keeping live traffic experiments and remembering Squoosh AI evaluated its own model here."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Separate prioritization triage from live A/B ship decisions",
+        "detail": "If testing any UI simulator, use it only to order crowded experiment backlogs rather than shipping variants without real-user traffic."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Benchmark simulators against your own closed >21-day A/B tests",
+        "detail": "Run blinded historical evaluations on past original wins, variant wins, and ties before trusting external accuracy claims."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Keep a sample budget for ideas that simulated scores pass over",
+        "detail": "Reserve live test slots for bold layout or pricing experiments since even 84% accuracy missed 19 of 137 real winners."
+      }
+    ],
+    "watchOut": "Squoosh AI built UX-1 and ran this retrospective benchmark itself without isolating the effect of fine-tuning from compute and prompt budgets."
+  },
+  "mentalModel": "A simulator trained on real browsing data beat generic LLMs across 318 A/B tests, yet still missed 19 live winners.",
+  "sources": [
+    {
+      "name": "Pasula, R., Dramiga, J., Shah, V., Halim, S., & Dooskin, T. (2026, November 18). Squoosh Bench: Evaluating UX-1 on 318 historical website A/B tests. arXiv:2611.25200.",
+      "type": "Vendor Empirical Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2611.25200"
+    }
+  ],
+  "initialComments": []
+}

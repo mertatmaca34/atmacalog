@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-235",
+  "translationKey": "clarke-2026-cookie-notices-privacy-screen-reader-audit",
+  "lang": "fr",
+  "slug": "audit-2061-domaines-bandeaux-cookies-vie-privee-lecteur-ecran",
+  "editorId": "defne-design",
+  "publishedAt": "2026-10-31",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "law",
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "audit sur 2 061 sites : la moitie des bandeaux cookies casse droit et lecteur d ecran",
+  "title": "Audit de 2 061 domaines : la moitié des bandeaux cookies enfreint le droit et nuit aux lecteurs d’écran",
+  "subtitle": "Des tests NVDA, Lighthouse et WAVE sur 2 061 sites montrent que 50 % des bandeaux violent le RGPD/PECR britannique, seuls 42 % libellent bien les boutons et l’acceptation casse 1 site sur 5.",
+  "sourcePlatforms": [
+    "arXiv (2611.01211)",
+    "NVDA Screen Reader",
+    "Lighthouse & WAVE"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Un audit de 2 061 sites relie dark patterns de cookies et pannes d’accessibilité",
+      "detail": "Clarke & Mehrnezhad (2026) ont testé 1 058 bandeaux via Playwright, NVDA, Lighthouse et WAVE selon chaque choix de consentement."
+    },
+    "commoditized": {
+      "headline": "Tester l’accessibilité au chargement sans cliquer sur le bandeau",
+      "detail": "Seuls 39 % s’annoncent d’emblée, 37 % ont un titre clair et accepter dégrade les repères de page sur un site sur cinq."
+    },
+    "newValue": {
+      "headline": "Contrôles WCAG 2.2 différentiels avant et après le clic de consentement",
+      "detail": "Design et frontend doivent vérifier libellés, annonces ARIA et repères post-acceptation en même temps que la symétrie légale."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sur [2 061 domaines](https://arxiv.org/abs/2611.01211), 51 % (1 058 sites) affichaient un bandeau cookies dont 50 % enfreignaient [UK GDPR/PECR](https://arxiv.org/abs/2611.01211) (33 % sans refus direct et 17 % le minimisant visuellement).",
+      "Même si un module [NVDA](https://arxiv.org/abs/2611.01211) (lecteur d’écran libre) lisait 95 % des bandeaux, seuls 37 % portaient un titre clair, 39 % s’annonçaient au chargement et 42 % avaient des boutons explicites.",
+      "Accepter multipliait par cinq les traceurs en moyenne et dégradait les repères [WCAG 2.2](https://arxiv.org/abs/2611.01211) sur un site sur cinq, les bandeaux illégaux étant les moins accessibles."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes d’accessibilité lancent souvent un audit automatique au premier chargement puis passent à autre chose. Clarke et Mehrnezhad (2026) ont testé 2 061 domaines avant interaction, après acceptation et après refus avec Playwright, un greffon NVDA, Lighthouse et WAVE.",
+      "Sur les 1 058 sites dotés d’un bandeau (51 %), la moitié violait les règles de confidentialité britanniques : 33 % n’offraient aucun refus direct et 17 % l’estompaient visuellement. Or les bandeaux non conformes étaient systématiquement les plus mauvais pour les personnes aveugles ou malvoyantes.",
+      "Sur le papier, 95 % laissaient du texte lisible par [NVDA](https://arxiv.org/abs/2611.01211), mais l’usage réel coinçait vite : seuls 37 % avaient un titre parlant, 39 % s’annonçaient dès l’ouverture et 42 % nommaient clairement les boutons. Cliquer sur accepter quintuplait aussi les traceurs et abîmait les repères [WCAG 2.2](https://arxiv.org/abs/2611.01211) sur un site sur cinq.",
+      "Designers et développeurs frontend doivent cesser de traiter ces bandeaux comme des rustines juridiques externes : il faut auditer lecteur d’écran et repères avant et après clic, avec des boutons équivalents."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Tester le bandeau cookies au lecteur d’écran à chaque étape",
+        "detail": "Vérifier sous NVDA ou VoiceOver que la fenêtre s’annonce au chargement, porte un titre clair et nomme nettement refuser et accepter."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Comparer les repères WCAG après avoir cliqué sur accepter",
+        "detail": "Contrôler que les gestionnaires de balises injectés après consentement ne cassent ni les titres ni la structure des landmarks."
+      },
+      {
+        "timeframe": "Ce trimestre",
+        "title": "Imposer un refus symétrique dans le design system",
+        "detail": "Déployer un composant de consentement accessible donnant le même poids visuel aux choix et bloquant les traceurs avant action."
+      }
+    ],
+    "watchOut": "L’audit a mesuré DOM, traceurs et restitution NVDA de manière automatisée sur 2 061 domaines sans panel d’utilisateurs aveugles."
+  },
+  "mentalModel": "Les sites qui dissimulent le bouton refuser cassent aussi les repères des lecteurs d’écran, pénalisant doublement les usagers.",
+  "sources": [
+    {
+      "name": "Clarke, J. M., & Mehrnezhad, M. (2026, October 31). A large-scale evaluation of cookie notice privacy and accessibility for blind and low vision users. arXiv:2611.01211.",
+      "type": "Audit empirique d’accessibilité à grande échelle",
+      "url": "https://arxiv.org/abs/2611.01211"
+    }
+  ],
+  "initialComments": []
+}

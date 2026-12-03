@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-234",
+  "translationKey": "typescript-7-1-beta-modular-compiler-api",
+  "lang": "en",
+  "slug": "typescript-7-1-beta-modular-compiler-api-import-attributes",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-10-20",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "typescript 7.1 beta ships modular sync/async compiler api and es2026 types",
+  "title": "TypeScript 7.1 Beta Restores Modular Compiler API on the Native Go Port",
+  "subtitle": "TypeScript 7.1 Beta splits programmatic type-checking and AST access into six entry points, adds ambient import-attribute typing, and ships stable es2026 library targets.",
+  "sourcePlatforms": [
+    "Microsoft TypeScript Blog",
+    "npm (typescript@beta)",
+    "ECMAScript 2026"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "TypeScript 7.1 Beta exposes six modular API entry points on the Go compiler",
+      "detail": "Rosenwasser (2026) added typescript/sync, typescript/async, typescript/fs, and AST modules alongside ambient import attributes."
+    },
+    "commoditized": {
+      "headline": "Pinning legacy tsc6 alongside TypeScript 7 just to run AST linters",
+      "detail": "TypeScript 7.0 lacked a programmatic compiler API, forcing teams to dual-install TypeScript 6 for linters and custom tooling."
+    },
+    "newValue": {
+      "headline": "Direct sync/async AST tooling and typed import attributes in one compiler",
+      "detail": "Tool authors can target typescript/sync or typescript/async while app teams enforce explicit import attributes and es2026 APIs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft’s [TypeScript 7.1 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) (`npm install -D typescript@beta`) closes the biggest adoption gap left by TypeScript 7.0’s native Go rewrite: programmatic API access.",
+      "Instead of a single monolith, the new API splits into six focused entry points: `typescript/sync`, `typescript/async`, `typescript/fs`, `typescript/ast`, `typescript/ast/is`, and `typescript/ast/factory`.",
+      "The release also lets `declare module \"*\" with { type: \"css\" | \"text\" | \"bytes\" }` enforce [import attributes](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) in ambient modules, adds WebAssembly `import source`, and stabilizes `--target es2026`."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "When TypeScript 7.0 shipped its fast Go-based compiler in July, AST-driven linters and framework plugins hit a wall because the programmatic compiler API was still missing. Teams had to keep `@typescript/typescript6` installed on the side just to run static checks.",
+      "[TypeScript 7.1 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) fills that hole with six dedicated entry points: `typescript/sync`, `typescript/async`, `typescript/fs` (layered request-scoped filesystems), `typescript/ast`, `typescript/ast/is`, and `typescript/ast/factory`. Tool maintainers can call the native Go type-checker and immutable AST factories directly from JavaScript without loading an entire monolithic runtime.",
+      "Application teams get sharper guardrails too. Ambient declarations now accept `with { type: \"css\" | \"text\" | \"bytes\" }` so forgetting a runtime attribute triggers a compile error instead of a silent bundler mismatch, `import source` types pre-instantiated [WebAssembly.Module](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) values, and `--target es2026` stabilizes `Math.sumPrecise`, `Map.prototype.getOrInsert`, and `Uint8Array` base64/hex helpers.",
+      "Plugin maintainers and platform teams should start testing custom codemods and lint rules against `typescript@beta` now so they can drop dual `tsc6` workarounds once 7.1 goes stable."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Test custom AST scripts against typescript/sync and typescript/ast",
+        "detail": "Install typescript@beta in a branch and verify whether internal codegen or lint utilities can migrate off legacy TypeScript 6 compiler APIs."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Replace wildcard asset declarations with import-attribute rules",
+        "detail": "Update global .d.ts asset declarations to require explicit with { type: \"css\" | \"text\" | \"bytes\" } attributes across bundler and browser targets."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Plan removal of side-by-side tsc6 aliases once ecosystem plugins ship",
+        "detail": "Track typescript-eslint and framework plugin adoption of typescript/async so CI pipelines run solely on native TypeScript 7.1."
+      }
+    ],
+    "watchOut": "Ambient import-attribute declarations are omitted from built-in lib files and are not checked against disk paths, so bundlers still report missing files."
+  },
+  "mentalModel": "TypeScript 7.1 Beta brings programmatic AST and type-checker APIs to the Go compiler, letting tooling move past tsc6.",
+  "sources": [
+    {
+      "name": "Rosenwasser, D. (2026, October 20). Announcing TypeScript 7.1 Beta. Microsoft TypeScript DevBlog.",
+      "type": "Official Language Beta Release",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/"
+    }
+  ],
+  "initialComments": []
+}

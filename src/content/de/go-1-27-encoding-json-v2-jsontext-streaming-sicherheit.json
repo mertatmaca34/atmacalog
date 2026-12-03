@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-233",
+  "translationKey": "go-1-27-encoding-json-v2-jsontext-streaming",
+  "lang": "de",
+  "slug": "go-1-27-encoding-json-v2-jsontext-streaming-sicherheit",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-04",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "gundemTitle": "go 1.27 encoding/json/v2: schluss mit doppelten keys und speicherlawinen",
+  "title": "Go 1.27 liefert encoding/json/v2 und jsontext gegen Parser-Lücken und Allokations-Overhead",
+  "subtitle": "Da das Go-1-Kompatibilitätsversprechen Fehler in encoding/json v1 einfror, macht Go 1.27 json/v2 und allokationsfreies jsontext-Streaming allgemein verfügbar.",
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go 1.27 Standard Library"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Go 1.27 stabilisiert encoding/json/v2 und encoding/json/jsontext",
+      "detail": "Pratt et al. (2026) führen einen sauberen v2-Namensraum ein, um RFC-8259-Lücken und Pufferengpässe ohne v1-Bruch zu beheben."
+    },
+    "commoditized": {
+      "headline": "Doppelte JSON-Keys, ungültiges UTF-8 und Groß-/Kleinschreibungs-Toleranz",
+      "detail": "Altes encoding/json konnte weder CVE-relevante Parser-Unterschiede noch quadratische MarshalJSON-Allokationen abstellen."
+    },
+    "newValue": {
+      "headline": "Allokationsfreies Syntax-Streaming getrennt von der Typ-Semantik",
+      "detail": "jsontext verarbeitet Tokens ohne Reflection, während json/v2 Optionen durchreicht und MarshalJSONTo für echtes Streaming bietet."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Mit [Go 1.27](https://go.dev/blog/jsonv2) sind `encoding/json/v2` und `encoding/json/jsontext` nach über 15 Jahren v1-Altlasten stabil verfügbar.",
+      "Das alte `encoding/json` akzeptierte ungültiges UTF-8 sowie doppelte Objekt-Keys (ein [CVE-2017-12635](https://go.dev/blog/jsonv2)-Risikomuster), ordnete Struct-Felder ohne Groß-/Kleinschreibung zu, gab `nil`-Slices als `null` aus und erzeugte quadratische Allokationen.",
+      "Die neue Architektur trennt Syntax ([jsontext](https://go.dev/blog/jsonv2), Token-Streaming ohne Reflection) von Semantik (`json/v2` samt `MarshalJSONTo`/`UnmarshalJSONFrom`)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Jahrelang mussten Go-Teams Eigenheiten von `encoding/json` umschiffen, etwa `nil`-Slices als `null` oder `json.NewDecoder(r).Decode(v)`, das Datenmüll am Stream-Ende übersah. Pratt et al. (2026) betonen, dass sich solche Fehler innerhalb von v1 ohne Bruch der Go-1-Garantie nicht beheben ließen.",
+      "Deshalb stabilisiert [Go 1.27](https://go.dev/blog/jsonv2) `encoding/json/v2` und `encoding/json/jsontext` im eigenen Paketpfad. Standardmäßig lehnt v2 ungültiges UTF-8 sowie doppelte Keys ab (was [CVE-2017-12635](https://go.dev/blog/jsonv2)-ähnliche Parser-Abweichungen schließt), prüft Feldnamen exakt und serialisiert `nil`-Slices und -Maps als leere Listen oder Objekte.",
+      "Tempo gewinnt die Trennung von Grammatik und Typen. [jsontext](https://go.dev/blog/jsonv2) liest und schreibt `Value`- und `Token`-Ströme ohne Reflection und Token-Allokationen, während `v2` mit `MarshalJSONTo` und `UnmarshalJSONFrom` direkt über einen gemeinsamen `Encoder` oder `Decoder` streamt.",
+      "Backend-Teams sollten zuerst Auth-, Webhook- und Lastpfade auf `encoding/json/v2` umstellen und dabei Groß-/Kleinschreibung sowie `nil`-Verhalten per Vertragstest absichern."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Sicherheitskritische JSON-Parser auf doppelte Keys prüfen",
+        "detail": "Gateways, Auth-Endpunkte und Webhooks auf v1-Risiken durch doppelte Objekt-Keys oder fehlende Case-Sensitivität testen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Heiße MarshalJSON-Pfade auf MarshalJSONTo umstellen",
+        "detail": "encoding/json/v2 und jsontext in durchsatzstarken Diensten einführen, um Doppel-Parsing und quadratische Allokationen abzubauen."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "API-Verträge für nil-Slices und Feldnamen vor Migration testen",
+        "detail": "Vor dem Import-Wechsel auf v2 prüfen, ob Clients bisher null statt []/{} oder tolerante Feldnamen erwartet haben."
+      }
+    ],
+    "watchOut": "Der Wechsel von v1 auf v2 ändert Standardregeln für nil-Slices/Maps, exakte Feldnamen und Restbytes im Reader."
+  },
+  "mentalModel": "Go 1.27 trennt JSON-Syntax von Typen in einem sauberen v2-Paket, damit Parser doppelte Keys ablehnen und ohne Speicherlawinen streamen.",
+  "sources": [
+    {
+      "name": "Pratt, M., Tsai, J., Martí, D., Brandhorst-Satzkorn, J., Peppe, R., Hines, C., & Neil, D. (2026, November 4). A new Go API for JSON. The Go Blog.",
+      "type": "Offizielle Standardbibliothek-Veröffentlichung",
+      "url": "https://go.dev/blog/jsonv2"
+    }
+  ],
+  "initialComments": []
+}

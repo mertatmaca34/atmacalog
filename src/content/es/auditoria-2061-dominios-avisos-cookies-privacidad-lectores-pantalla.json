@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-235",
+  "translationKey": "clarke-2026-cookie-notices-privacy-screen-reader-audit",
+  "lang": "es",
+  "slug": "auditoria-2061-dominios-avisos-cookies-privacidad-lectores-pantalla",
+  "editorId": "defne-design",
+  "publishedAt": "2026-10-31",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "law",
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "auditoria de 2,061 sitios: la mitad de los banners de cookies falla en ley y lectura",
+  "title": "Auditoría de 2.061 dominios: la mitad de avisos de cookies viola la ley y daña la accesibilidad",
+  "subtitle": "Pruebas con NVDA, Lighthouse y WAVE en 2.061 sitios muestran que 50% de los avisos infringe reglas de privacidad, solo 42% etiqueta bien botones y aceptar rompe hitos en 1 de cada 5 webs.",
+  "sourcePlatforms": [
+    "arXiv (2611.01211)",
+    "NVDA Screen Reader",
+    "Lighthouse & WAVE"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Auditoría de 2.061 webs vinculó patrones oscuros de cookies con fallos para ciegos",
+      "detail": "Clarke y Mehrnezhad (2026) evaluaron 1.058 avisos con Playwright, NVDA, Lighthouse y WAVE antes y después de aceptar o rechazar."
+    },
+    "commoditized": {
+      "headline": "Auditar accesibilidad solo al cargar sin probar los clics del banner",
+      "detail": "Solo 39% se anuncia al cargar, 37% tiene título claro y aceptar degrada los landmarks de la página en 1 de cada 5 sitios."
+    },
+    "newValue": {
+      "headline": "Chequeos diferenciales WCAG 2.2 antes y después de consentir cookies",
+      "detail": "Diseño y frontend deben validar etiquetas, anuncios ARIA inmediatos y hitos tras aceptar junto con la paridad legal del rechazo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "En [2.061 dominios](https://arxiv.org/abs/2611.01211), 51% (1.058 sitios) mostró aviso de cookies y 50% incumplió reglas de [UK GDPR/PECR](https://arxiv.org/abs/2611.01211) (33% sin botón directo de rechazo y 17% ocultándolo visualmente).",
+      "Aunque un módulo de [NVDA](https://arxiv.org/abs/2611.01211) (lector de pantalla abierto) leyó el 95% de los avisos, solo 37% tenía título útil, 39% se anunciaba al instante y 42% describía bien sus botones.",
+      "Aceptar multiplicó por cinco los rastreadores y degradó la estructura de hitos [WCAG 2.2](https://arxiv.org/abs/2611.01211) en uno de cada cinco sitios, concentrándose la peor accesibilidad en los banners ilegales."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los equipos de accesibilidad suelen correr una revisión automática al cargar la página y darla por cerrada. Clarke y Mehrnezhad (2026) auditaron 2.061 dominios reales antes de interactuar, tras aceptar y tras rechazar con Playwright, un complemento de NVDA, Lighthouse y WAVE.",
+      "De los 1.058 sitios con aviso de cookies (51%), la mitad violó las normas británicas de privacidad: 33% no ofrecía rechazo directo y 17% lo rebajaba visualmente. Esa trampa golpeó más duro a usuarios ciegos o con baja visión, porque los banners que fallaban en privacidad fueron los peores en lectura.",
+      "Aunque el 95% exponía texto a [NVDA](https://arxiv.org/abs/2611.01211), navegarlos fallaba en lo básico: solo 37% llevaba título claro, 39% se anunciaba al cargar y 42% tenía botones descriptivos. Además, pulsar aceptar multiplicó por cinco los rastreadores y dañó los hitos [WCAG 2.2](https://arxiv.org/abs/2611.01211) en uno de cada cinco sitios.",
+      "Diseño y frontend no pueden tratar estos banners como parches legales externos. Hay que auditar lector de pantalla y landmarks antes y después de aceptar, con botones simétricos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Probar banners de cookies con lector de pantalla en todos sus estados",
+        "detail": "Verificar con NVDA o VoiceOver que el diálogo se anuncia al cargar, tiene título claro y etiqueta bien rechazar y aceptar."
+      },
+      {
+        "timeframe": "30 días",
+        "title": "Comparar hitos WCAG antes y después de pulsar aceptar",
+        "detail": "Comprobar que gestores de etiquetas o widgets inyectados tras el consentimiento no rompan encabezados ni landmarks de la página."
+      },
+      {
+        "timeframe": "Este trimestre",
+        "title": "Fijar rechazo simétrico dentro del sistema de diseño",
+        "detail": "Usar un modal accesible único con igual peso visual para aceptar/rechazar y bloqueo estricto de rastreadores previos."
+      }
+    ],
+    "watchOut": "La auditoría midió estructura DOM, rastreadores y lectura de NVDA en 2.061 dominios, sin pruebas presenciales con usuarios ciegos."
+  },
+  "mentalModel": "Las webs que esconden el rechazo de cookies también rompen los lectores de pantalla, sumando opacidad legal y barreras de uso.",
+  "sources": [
+    {
+      "name": "Clarke, J. M., & Mehrnezhad, M. (2026, October 31). A large-scale evaluation of cookie notice privacy and accessibility for blind and low vision users. arXiv:2611.01211.",
+      "type": "Auditoría empírica de accesibilidad a gran escala",
+      "url": "https://arxiv.org/abs/2611.01211"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-234",
+  "translationKey": "typescript-7-1-beta-modular-compiler-api",
+  "lang": "tr",
+  "slug": "typescript-7-1-beta-moduler-derleyici-api-go",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-10-20",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "typescript 7.1 beta go derleyicisine moduler sync/async api ve es2026 getirdi",
+  "title": "TypeScript 7.1 Beta, Go Tabanlı Derleyiciye Modüler Programlama API’sini Getirdi",
+  "subtitle": "TypeScript 7.1 Beta tip denetimi ile AST erişimini altı modüler giriş noktasına bölüyor, ortam modüllerine import niteliği denetimi ve --target es2026 ekliyor.",
+  "sourcePlatforms": [
+    "Microsoft TypeScript Blog",
+    "npm (typescript@beta)",
+    "ECMAScript 2026"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "TypeScript 7.1 Beta Go derleyicisinde altı modüler API paketi açtı",
+      "detail": "Rosenwasser (2026), typescript/sync, typescript/async, typescript/fs ve AST modülleriyle ortam import niteliklerini yayınladı."
+    },
+    "commoditized": {
+      "headline": "AST linter’ları çalışsın diye TypeScript 7 yanında tsc6 tutmak",
+      "detail": "TypeScript 7.0’da programatik derleyici API’si olmadığı için ekipler eklentiler uğruna TypeScript 6’yı yan kurulumda tutuyordu."
+    },
+    "newValue": {
+      "headline": "Tek derleyicide yerel sync/async AST araçları ve katı import denetimi",
+      "detail": "Araç geliştiricileri typescript/sync veya typescript/async kullanırken ekipler import niteliklerini ve es2026 hedeflerini zorlayabiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft’un [TypeScript 7.1 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) sürümü (`npm install -D typescript@beta`), TypeScript 7.0’ın Go portundaki en büyük eksiği olan programatik API erişimini getiriyor.",
+      "Tek parça yapı yerine API altı modüle ayrıldı: `typescript/sync`, `typescript/async`, `typescript/fs`, `typescript/ast`, `typescript/ast/is` ve `typescript/ast/factory`.",
+      "Sürüm ayrıca `declare module \"*\" with { type: \"css\" | \"text\" | \"bytes\" }` ile [import niteliklerini](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) denetliyor, WebAssembly `import source` desteğini ve kararlı `--target es2026` seçeneğini ekliyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Temmuz ayında TypeScript 7.0 hızlı Go derleyicisiyle çıktığında AST tabanlı linter ve framework eklentileri programatik API olmadığı için duvara çarptı. Ekipler statik denetimleri bozmamak adına yanına `@typescript/typescript6` kurmak zorunda kaldı.",
+      "[TypeScript 7.1 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) bu engeli altı odaklı giriş noktasıyla aşıyor: `typescript/sync`, `typescript/async`, `typescript/fs` (istek kapsamlı dosya sistemi), `typescript/ast`, `typescript/ast/is` ve `typescript/ast/factory`. Araç geliştiricileri artık Go tip denetleyicisini doğrudan çağırabiliyor.",
+      "Uygulama ekiplerine de net korumalar geliyor. Ortam bildirimleri artık `with { type: \"css\" | \"text\" | \"bytes\" }` sözdizimini tanıyıp eksik niteliği derleme anında yakalıyor; `import source` örneklenmemiş [WebAssembly.Module](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) nesnelerini tipliyor ve `--target es2026` hedefi `Math.sumPrecise` ile `Map.prototype.getOrInsert` gibi standartları kararlı kılıyor.",
+      "Platform ve eklenti ekipleri kararlı sürüm çıkınca `tsc6` yan kurulumlarını kaldırmak için kendi kod üretim ve linter betiklerini `typescript@beta` üzerinde şimdiden denemeli."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Dahili AST betiklerini typescript/sync üzerinde test edin",
+        "detail": "Bir dalda typescript@beta kurup dahili kod üretimi ve özel linter araçlarının TypeScript 6 API’sinden geçip geçemediğini ölçün."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Genel dosya bildirimlerini import niteliği kurallarına çevirin",
+        "detail": "Global .d.ts dosyalarını with { type: \"css\" | \"text\" | \"bytes\" } kurallarıyla güncelleyip bundler uyumsuzluklarını erken yakalayın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Eklentiler güncellenince tsc6 takma adlarını kaldırmayı planlayın",
+        "detail": "typescript-eslint ve framework araçlarının typescript/async geçişini izleyerek CI hattını tamamen yerel TypeScript 7.1’e taşıyın."
+      }
+    ],
+    "watchOut": "Ortam import niteliği bildirimleri yerleşik lib dosyalarıyla gelmez ve diskteki dosya yolunu kontrol etmez; eksik dosyayı yine bundler yakalar."
+  },
+  "mentalModel": "TypeScript 7.1 Beta, Go derleyicisine modüler AST ve tip API’lerini ekleyerek yan tsc6 bağımlılığını bitiriyor.",
+  "sources": [
+    {
+      "name": "Rosenwasser, D. (2026, October 20). Announcing TypeScript 7.1 Beta. Microsoft TypeScript DevBlog.",
+      "type": "Resmi Dil Beta Sürümü",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/"
+    }
+  ],
+  "initialComments": []
+}

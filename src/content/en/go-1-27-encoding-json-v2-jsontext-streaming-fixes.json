@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-233",
+  "translationKey": "go-1-27-encoding-json-v2-jsontext-streaming",
+  "lang": "en",
+  "slug": "go-1-27-encoding-json-v2-jsontext-streaming-fixes",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-04",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "gundemTitle": "go 1.27 encoding/json/v2: drops duplicate keys, invalid utf-8, and allocations",
+  "title": "Go 1.27 Ships encoding/json/v2 and jsontext to Fix Duplicate-Key Bugs and Streaming Allocations",
+  "subtitle": "Because Go 1 compatibility locked legacy encoding/json into accepting invalid UTF-8, duplicate object keys, and quadratic custom marshaling, Go 1.27 makes json/v2 and zero-alloc jsontext generally available.",
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go 1.27 Standard Library"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Go 1.27 stabilizes encoding/json/v2 and encoding/json/jsontext",
+      "detail": "Pratt et al. (2026) shipped a separate v2 namespace to fix RFC 8259 security flaws and buffered streaming bottlenecks without breaking v1."
+    },
+    "commoditized": {
+      "headline": "Accepting duplicate JSON keys, invalid UTF-8, and case-insensitive struct matches",
+      "detail": "Legacy encoding/json could not fix CVE-class duplicate-key parsing or quadratic MarshalJSON overhead under Go 1 compatibility rules."
+    },
+    "newValue": {
+      "headline": "Streaming zero-allocation syntax parsing separated from struct semantics",
+      "detail": "jsontext handles RFC 8259 tokens without reflection while json/v2 plumbs options and MarshalJSONTo interfaces across nested calls."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In [Go 1.27](https://go.dev/blog/jsonv2), `encoding/json/v2` and `encoding/json/jsontext` are now stable and generally available after 15+ years of `encoding/json` v1 limitations.",
+      "Legacy `encoding/json` accepted invalid UTF-8, allowed duplicate object member names (a [CVE-2017-12635](https://go.dev/blog/jsonv2) class parser-differential bug), matched fields case-insensitively, leaked `nil` slices as `null`, and suffered quadratic nested allocations.",
+      "The new stack splits syntax ([jsontext](https://go.dev/blog/jsonv2), streaming tokens without reflection or allocation) from semantics (`json/v2` with `MarshalJSONTo`/`UnmarshalJSONFrom` and option propagation)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Go teams spent years working around quirks in `encoding/json`, from `nil` slices turning into `null` to `json.NewDecoder(r).Decode(v)` silently ignoring trailing bytes. Pratt et al. (2026) note those flaws could not be fixed inside v1 without breaking Go 1 compatibility.",
+      "So [Go 1.27](https://go.dev/blog/jsonv2) makes `encoding/json/v2` and `encoding/json/jsontext` stable in a clean namespace. By default, v2 rejects invalid UTF-8 and duplicate object keys (closing [CVE-2017-12635](https://go.dev/blog/jsonv2) style discrepancies between Go backends and stricter validators), stops silent case-insensitive field matching, and marshals `nil` slices and maps as empty arrays and objects.",
+      "Performance changes come from splitting grammar from types. The [jsontext](https://go.dev/blog/jsonv2) layer reads and writes `Value` and `Token` streams without reflection or per-token heap allocations, while `v2` adds `MarshalJSONTo` and `UnmarshalJSONFrom` so custom types stream straight through one shared `Encoder` or `Decoder` instead of double-parsing and validating every nested return.",
+      "Backend and security teams should move auth, webhook, and high-throughput JSON parsers onto `encoding/json/v2` first, checking struct case sensitivity and `nil`-slice expectations before flipping imports."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit security-critical JSON parsers for duplicate keys",
+        "detail": "Check gateways, auth handlers, and webhook validators on encoding/json v1 where duplicate keys or case-insensitive matching create parser mismatches."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Migrate custom MarshalJSON hot paths to MarshalJSONTo",
+        "detail": "Adopt encoding/json/v2 and jsontext streaming interfaces on high-throughput services to eliminate double validation and quadratic buffer allocations."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Verify nil slice and case-matching defaults before switching",
+        "detail": "Run contract tests on APIs migrating from v1 to v2 since v2 defaults to empty arrays/objects for nil slices/maps and case-sensitive field names."
+      }
+    ],
+    "watchOut": "Moving directly from encoding/json v1 to v2 changes defaults on nil slices/maps, case-sensitive field matching, and trailing reader bytes, so run API contract tests first."
+  },
+  "mentalModel": "Go 1.27 moves JSON to a clean v2 namespace so security-critical parsers reject duplicate keys and stream tokens without quadratic allocations.",
+  "sources": [
+    {
+      "name": "Pratt, M., Tsai, J., Martí, D., Brandhorst-Satzkorn, J., Peppe, R., Hines, C., & Neil, D. (2026, November 4). A new Go API for JSON. The Go Blog.",
+      "type": "Official Standard Library Release",
+      "url": "https://go.dev/blog/jsonv2"
+    }
+  ],
+  "initialComments": []
+}

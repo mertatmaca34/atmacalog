@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-233",
+  "translationKey": "go-1-27-encoding-json-v2-jsontext-streaming",
+  "lang": "fr",
+  "slug": "go-1-27-encoding-json-v2-jsontext-streaming-securite",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-04",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "gundemTitle": "go 1.27 encoding/json/v2 : fin des cles doubles, utf-8 casse et copies",
+  "title": "Go 1.27 lance encoding/json/v2 et jsontext contre les clés dupliquées et le coût quadratique",
+  "subtitle": "La promesse Go 1 bloquant les corrections dans encoding/json v1, Go 1.27 généralise json/v2 et jsontext avec streaming sans allocation et rejet strict des clés répétées.",
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go 1.27 Standard Library"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Go 1.27 stabilise encoding/json/v2 et encoding/json/jsontext",
+      "detail": "Pratt et al. (2026) ouvrent un espace v2 distinct pour corriger les failles RFC 8259 et la mise en mémoire tampon sans casser la v1."
+    },
+    "commoditized": {
+      "headline": "Tolérer clés JSON dupliquées, UTF-8 invalide et champs insensibles à la casse",
+      "detail": "L’ancien encoding/json ne pouvait corriger ni les écarts de parsing de type CVE ni le coût quadratique de MarshalJSON."
+    },
+    "newValue": {
+      "headline": "Streaming syntaxique sans allocation séparé de la sémantique Go",
+      "detail": "jsontext traite les jetons sans réflexion, tandis que json/v2 transmet les options et introduit MarshalJSONTo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Dans [Go 1.27](https://go.dev/blog/jsonv2), `encoding/json/v2` et `encoding/json/jsontext` deviennent stables après plus de 15 ans de limites sur `encoding/json` v1.",
+      "La v1 acceptait l’UTF-8 invalide et les clés d’objet répétées (un défaut de type [CVE-2017-12635](https://go.dev/blog/jsonv2)), associait les champs sans respecter la casse, fuyait les slices `nil` en `null` et subissait des allocations quadratiques.",
+      "La nouvelle pile sépare syntaxe ([jsontext](https://go.dev/blog/jsonv2), jetons en flux sans réflexion) et sémantique (`json/v2` avec `MarshalJSONTo`/`UnmarshalJSONFrom`)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes Go ont longtemps contourné les pièges d’`encoding/json`, des slices `nil` changés en `null` à `json.NewDecoder(r).Decode(v)` qui ignorait des octets en fin de flux. Pratt et al. (2026) rappellent que corriger la v1 aurait rompu la compatibilité Go 1.",
+      "[Go 1.27](https://go.dev/blog/jsonv2) stabilise donc `encoding/json/v2` et `encoding/json/jsontext` à part. Par défaut, la v2 rejette l’UTF-8 invalide et les clés dupliquées (fermant des divergences de type [CVE-2017-12635](https://go.dev/blog/jsonv2)), impose la casse exacte et écrit les slices et maps `nil` en tableaux ou objets vides.",
+      "Le gain de vitesse vient de la séparation entre grammaire et types. La couche [jsontext](https://go.dev/blog/jsonv2) lit et écrit valeurs et jetons sans réflexion ni allocation, et la `v2` offre `MarshalJSONTo` et `UnmarshalJSONFrom` pour streamer sur un seul `Encoder` ou `Decoder` sans double analyse.",
+      "Les équipes backend ont intérêt à migrer d’abord les passerelles d’authentification, webhooks et services chargés vers `encoding/json/v2`, en testant casse et `nil` au préalable."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Auditer les parseurs JSON sensibles aux clés dupliquées",
+        "detail": "Vérifier passerelles, auth et webhooks sous v1 où clés répétées et tolérance de casse créent des écarts entre services."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Passer les types MarshalJSON critiques sur MarshalJSONTo",
+        "detail": "Adopter encoding/json/v2 et jsontext sur les flux soutenus pour supprimer la double validation et les allocations quadratiques."
+      },
+      {
+        "timeframe": "Ce trimestre",
+        "title": "Valider les contrats sur nil et la casse avant bascule",
+        "detail": "Lancer des tests d’API avant de quitter la v1, la v2 produisant []/{} par défaut et exigeant une casse stricte."
+      }
+    ],
+    "watchOut": "Passer directement de v1 à v2 modifie le rendu des slices/maps nil, la casse des champs et le rejet des octets superflus."
+  },
+  "mentalModel": "Go 1.27 isole un JSON v2 qui rejette les clés dupliquées et streame les jetons sans coût mémoire quadratique.",
+  "sources": [
+    {
+      "name": "Pratt, M., Tsai, J., Martí, D., Brandhorst-Satzkorn, J., Peppe, R., Hines, C., & Neil, D. (2026, November 4). A new Go API for JSON. The Go Blog.",
+      "type": "Publication officielle de bibliothèque standard",
+      "url": "https://go.dev/blog/jsonv2"
+    }
+  ],
+  "initialComments": []
+}

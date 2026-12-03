@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-233",
+  "translationKey": "go-1-27-encoding-json-v2-jsontext-streaming",
+  "lang": "es",
+  "slug": "go-1-27-encoding-json-v2-jsontext-streaming-seguridad",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-04",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "gundemTitle": "go 1.27 lanza encoding/json/v2: adios claves duplicadas, utf-8 roto y copias",
+  "title": "Go 1.27 estabiliza encoding/json/v2 y jsontext contra claves duplicadas y copias cuadráticas",
+  "subtitle": "Como la compatibilidad de Go 1 impedía corregir encoding/json v1, Go 1.27 lanza json/v2 y jsontext con streaming sin asignaciones extra y rechazo estricto de UTF-8 inválido o claves repetidas.",
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go 1.27 Standard Library"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Go 1.27 estabiliza encoding/json/v2 y encoding/json/jsontext",
+      "detail": "Pratt et al. (2026) lanzan un espacio v2 separado para corregir fallos RFC 8259 y cuellos de streaming sin romper Go 1."
+    },
+    "commoditized": {
+      "headline": "Aceptar claves duplicadas, UTF-8 inválido y campos sin distinguir mayúsculas",
+      "detail": "La API v1 no podía corregir divergencias tipo CVE ni el costo cuadrático de MarshalJSON bajo la promesa de compatibilidad."
+    },
+    "newValue": {
+      "headline": "Separar tokens sintácticos en streaming de la semántica de tipos",
+      "detail": "jsontext procesa JSON sin reflexión ni asignaciones por token, mientras json/v2 propaga opciones y ofrece MarshalJSONTo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "En [Go 1.27](https://go.dev/blog/jsonv2), `encoding/json/v2` y `encoding/json/jsontext` pasan a ser estables y generales tras más de 15 años de límites en `encoding/json` v1.",
+      "La versión v1 aceptaba UTF-8 inválido, permitía claves duplicadas (riesgo tipo [CVE-2017-12635](https://go.dev/blog/jsonv2)), emparejaba campos sin distinguir mayúsculas, filtraba slices `nil` como `null` y sufría costo cuadrático en métodos anidados.",
+      "El nuevo diseño separa sintaxis ([jsontext](https://go.dev/blog/jsonv2), tokens en streaming sin reflexión) de semántica (`json/v2` con `MarshalJSONTo`/`UnmarshalJSONFrom` y opciones propagables)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Durante años los equipos de Go convivieron con rarezas de `encoding/json`, desde slices `nil` convertidos en `null` hasta `json.NewDecoder(r).Decode(v)` ignorando basura al final. Pratt et al. (2026) explican que arreglar eso en v1 rompería la promesa de compatibilidad de Go 1.",
+      "Por eso [Go 1.27](https://go.dev/blog/jsonv2) estabiliza `encoding/json/v2` y `encoding/json/jsontext` en paquetes propios. Por defecto, v2 rechaza UTF-8 inválido y claves repetidas (cerrando fallos tipo [CVE-2017-12635](https://go.dev/blog/jsonv2) entre servicios), elimina la coincidencia laxa de mayúsculas y serializa slices o mapas `nil` como arreglos y objetos vacíos.",
+      "El salto de rendimiento separa gramática y tipos. La capa [jsontext](https://go.dev/blog/jsonv2) lee y escribe valores y tokens sin reflexión ni reservas de memoria por token, mientras `v2` suma `MarshalJSONTo` y `UnmarshalJSONFrom` para que cada tipo transmita directo sobre un mismo `Encoder` o `Decoder` sin revalidar cada nivel.",
+      "Los equipos backend deben migrar primero pasarelas, autenticación y rutas de alto tráfico hacia `encoding/json/v2`, validando sus contratos de mayúsculas y `nil` antes del cambio."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Revisar validadores JSON críticos ante claves duplicadas",
+        "detail": "Auditar puertas de enlace, auth y webhooks en encoding/json v1 donde claves repetidas o campos insensibles a mayúsculas generan brechas."
+      },
+      {
+        "timeframe": "30 días",
+        "title": "Pasar rutas críticas de MarshalJSON a MarshalJSONTo",
+        "detail": "Adoptar encoding/json/v2 y jsontext en servicios de alto caudal para evitar doble parseo y copias cuadráticas en memoria."
+      },
+      {
+        "timeframe": "Este trimestre",
+        "title": "Probar contratos de slices nil y sensibilidad a mayúsculas",
+        "detail": "Ejecutar pruebas de contrato antes de cambiar de v1 a v2, ya que v2 emite []/{} por defecto y exige nombres exactos."
+      }
+    ],
+    "watchOut": "Migrar directo de v1 a v2 cambia los valores por defecto de slices/mapas nil, mayúsculas en campos y bytes sobrantes al leer."
+  },
+  "mentalModel": "Go 1.27 abre un espacio json/v2 para rechazar claves duplicadas y transmitir tokens sin asignaciones cuadráticas.",
+  "sources": [
+    {
+      "name": "Pratt, M., Tsai, J., Martí, D., Brandhorst-Satzkorn, J., Peppe, R., Hines, C., & Neil, D. (2026, November 4). A new Go API for JSON. The Go Blog.",
+      "type": "Lanzamiento oficial de biblioteca estándar",
+      "url": "https://go.dev/blog/jsonv2"
+    }
+  ],
+  "initialComments": []
+}

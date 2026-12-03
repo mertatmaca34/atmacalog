@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-233",
+  "translationKey": "go-1-27-encoding-json-v2-jsontext-streaming",
+  "lang": "tr",
+  "slug": "go-1-27-encoding-json-v2-jsontext-streaming-guvenlik",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-04",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "gundemTitle": "go 1.27 encoding/json/v2: cift anahtar, bozuk utf-8 ve bellek yuku bitti",
+  "title": "Go 1.27, Çift Anahtar Açıklarını ve Bellek Sıçramasını Çözen encoding/json/v2 Paketini Yayınladı",
+  "subtitle": "Go 1 uyumluluk sözü yüzünden eski encoding/json düzeltilemeyince Go 1.27; bozuk UTF-8 ile çift anahtarı reddeden json/v2 ve sıfır ayırmalı jsontext akışını kararlı sürüme aldı.",
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go 1.27 Standard Library"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Go 1.27 ile encoding/json/v2 ve encoding/json/jsontext kararlı hale geldi",
+      "detail": "Pratt ve arkadaşları (2026), RFC 8259 açıklarını ve tampon darboğazlarını eski kodu kırmadan çözmek için ayrı v2 paketi açtı."
+    },
+    "commoditized": {
+      "headline": "Çift JSON anahtarını, bozuk UTF-8’i ve büyük/küçük harf duyarsızlığını yutmak",
+      "detail": "Eski encoding/json, Go 1 uyumluluğu nedeniyle CVE türü ayrıştırıcı farklarını ve iç içe karesel bellek maliyetini düzeltemiyordu."
+    },
+    "newValue": {
+      "headline": "Sözdizimi akışını struct eşlemesinden ayıran sıfır ayırmalı tasarım",
+      "detail": "jsontext reflection kullanmadan akış token’ları işlerken json/v2 ayarları alt çağrılara taşıyıp MarshalJSONTo arayüzünü sunuyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Go 1.27](https://go.dev/blog/jsonv2) ile `encoding/json/v2` ve `encoding/json/jsontext` paketleri, eski `encoding/json` kısıtlarının ardından kararlı ve genel kullanıma açıldı.",
+      "Eski v1 paketi bozuk UTF-8 ve çift nesne anahtarlarını kabul ediyor ([CVE-2017-12635](https://go.dev/blog/jsonv2) sınıfı açık), alan adlarında harf büyüklüğünü yoksayıyor, `nil` dilimleri `null` basıyor ve iç içe çağrılarda karesel bellek ayırıyordu.",
+      "Yeni mimari sözdizimini ([jsontext](https://go.dev/blog/jsonv2), reflection ve ekstra bellek ayırmadan token akışı) anlam katmanından (`json/v2` ve `MarshalJSONTo`/`UnmarshalJSONFrom`) ayırıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Go ekipleri yıllarca `encoding/json` tuhaflıklarıyla boğuştu: `nil` dilimler sessizce `null` çıkıyor, `json.NewDecoder(r).Decode(v)` ise akış sonundaki artık veriyi görmezden geliyordu. Pratt ve arkadaşları (2026), Go 1 uyumluluk sözü bozulmadan bunların v1 içinde düzeltilemediğini vurguluyor.",
+      "Bu yüzden [Go 1.27](https://go.dev/blog/jsonv2), `encoding/json/v2` ve `encoding/json/jsontext` paketlerini ayrı isim alanında kararlı sürüme aldı. Varsayılan olarak v2 bozuk UTF-8 ile çift anahtarları reddedip [CVE-2017-12635](https://go.dev/blog/jsonv2) benzeri ayrıştırıcı farklarını kapatıyor, alan adlarında tam harf eşleşmesi arıyor ve `nil` dilimlerle map’leri boş dizi veya nesne basıyor.",
+      "Hız artışı dilbilgisiyle tip katmanını ayırmaktan geliyor. [jsontext](https://go.dev/blog/jsonv2) reflection olmadan akış token’larını ek bellek ayırmadan okuyup yazarken `v2`, `MarshalJSONTo` ve `UnmarshalJSONFrom` arayüzleriyle tüm ağacı tek bir `Encoder` veya `Decoder` üzerinden geçirip çift doğrulamayı bitiriyor.",
+      "Backend ve güvenlik ekipleri önce kimlik doğrulama, webhook ve yüksek trafikli JSON uçlarını `encoding/json/v2` üzerine geçirmeli; öncesinde `nil` dilim ve büyük/küçük harf sözleşme testlerini çalıştırmalı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Kritik JSON ayrıştırıcıları çift anahtar riskine karşı tarayın",
+        "detail": "Ağ geçitleri, kimlik doğrulama ve webhook uçlarında encoding/json v1 kaynaklı çift anahtar veya harf duyarsızlığı uyumsuzluklarını kontrol edin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Yoğun MarshalJSON yollarını MarshalJSONTo arayüzüne taşıyın",
+        "detail": "Yüksek trafikli servislerde çift ayrıştırmayı ve karesel bellek kopyalarını bitirmek için encoding/json/v2 ile jsontext akışına geçin."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Geçiş öncesi nil dilim ve tam alan adı sözleşmelerini test edin",
+        "detail": "v2 varsayılan olarak boş []/{} döndürdüğü ve büyük/küçük harfe duyarlı olduğu için geçişten önce API kontrat testlerini koşturun."
+      }
+    ],
+    "watchOut": "Doğrudan v1’den v2’ye geçmek nil dilim/map çıktısını, büyük/küçük harf eşleşmesini ve akış sonu artık bayt kontrolünü değiştirir."
+  },
+  "mentalModel": "Go 1.27, çift anahtarları reddedip karesel bellek maliyeti olmadan akan temiz bir json/v2 paketi sunuyor.",
+  "sources": [
+    {
+      "name": "Pratt, M., Tsai, J., Martí, D., Brandhorst-Satzkorn, J., Peppe, R., Hines, C., & Neil, D. (2026, November 4). A new Go API for JSON. The Go Blog.",
+      "type": "Resmi Standart Kütüphane Sürümü",
+      "url": "https://go.dev/blog/jsonv2"
+    }
+  ],
+  "initialComments": []
+}
