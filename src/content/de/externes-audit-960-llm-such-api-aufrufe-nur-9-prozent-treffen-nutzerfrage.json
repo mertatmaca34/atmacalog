@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-216",
+  "translationKey": "terra-cortiz-2026-llm-web-search-query-fanout-audit",
+  "lang": "de",
+  "slug": "externes-audit-960-llm-such-api-aufrufe-nur-9-prozent-treffen-nutzerfrage",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "gundemTitle": "960 such-llm-api-calls: nur 9% wörtliche anfragen, 13% reproduzierbar",
+  "title": "Externes Audit von 960 Websuch-LLM-API-Aufrufen: Nur 9 % entsprechen der Nutzerfrage, Anbieter bevorzugen eigene Quellen",
+  "subtitle": "Tests von GPT-5.6 Luna, Claude Sonnet 5.5, Gemini 3.6 Flash und DeepSeek V4 Flash zeigen 13 % Wiederholgenauigkeit, 11 % YouTube-Quellen bei Google und 11 % chinesische Domains bei DeepSeek.",
+  "sourcePlatforms": [
+    "arXiv (2612.03698)",
+    "OpenAI / Anthropic / Google / DeepSeek APIs"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Gepaartes 960-Call-Audit misst Query-Fan-Out in vier Such-APIs",
+      "detail": "Terra & Cortiz (2026) testeten 12 Themen auf Portugiesisch und Englisch in fünf identischen Läufen je Setup für 22,61 Dollar."
+    },
+    "commoditized": {
+      "headline": "Glauben, eine Websuch-API suche exakt nach dem eingegebenen Prompt",
+      "detail": "Nur 9 % von 2.015 abgeleiteten Suchanfragen glichen der Eingabe (0 % bei OpenAI); ob gesucht wurde, kippte in 18 von 192 Fällen."
+    },
+    "newValue": {
+      "headline": "Externe Suchprotokolle und eigene Retrieval-Indizes bei Compliance-Bedarf",
+      "detail": "APIs legen nur 3 bis 9 von 13 Beobachtungsdimensionen offen und verschweigen die Quellenauswahl, was eigene Suchtools nötig macht."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Terra & Cortiz (2026) prüften das [Query-Fan-Out](https://arxiv.org/abs/2612.03698v1) (wie Modelle Prompts in Hintergrundsuchen umschreiben und Quellen wählen) in 960 API-Aufrufen bei GPT-5.6 Luna, Claude Sonnet 5.5, Gemini 3.6 Flash und DeepSeek V4 Flash.",
+      "Nur 9 % von 2.015 erzeugten Suchanfragen entsprachen dem Nutzerprompt (0 % bei OpenAI), nur 13 % wiederholten sich wörtlich und die Suchauslösung kippte in 18 von 192 Kombinationen.",
+      "Google zog 11 % der Belege von YouTube, DeepSeek 11 % von chinesischen Domains meist staatlicher Medien, während APIs nur 3 bis 9 von 13 [Beobachtungsfeldern](https://arxiv.org/abs/2612.03698v1) liefern."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Wer Websuche per LLM-API einbindet, sieht selten, welche Begriffe tatsächlich an den Suchindex gehen. Terra & Cortiz (2026) führten für 22,61 Dollar ein externes [Query-Fan-Out-Audit](https://arxiv.org/abs/2612.03698v1) mit 960 gepaarten Aufrufen bei GPT-5.6 Luna, Claude Sonnet 5.5, Gemini 3.6 Flash und DeepSeek V4 Flash durch.",
+      "Über 12 Suchthemen in brasilianischem Portugiesisch und Englisch mit je fünf identischen Läufen stimmten nur 9 % von 2.015 abgeleiteten Queries wörtlich mit dem Prompt überein, bei OpenAI keine einzige. Identische Aufrufe erzeugten nur in 13 % dieselbe Suchanfrage, und ob überhaupt gesucht wurde, wechselte in 18 von 192 Kombinationen.",
+      "Auch die Quellenauswahl zeigte deutliche Plattformmuster: Google entnahm 11 % der Zitate YouTube, DeepSeek 11 % chinesischen Domains überwiegend staatlicher Medien, und die Prompts-Sprache verschob Ergebnisse stärker als der simulierte Standort. Alle vier APIs bieten nur 3 bis 9 von 13 [Audit-Dimensionen](https://arxiv.org/abs/2612.03698v1) ohne dokumentiertes Ranking.",
+      "Für regulierte Recherche- oder Compliance-Assistenten reicht die eingebaute Anbietersuche als Nachweis nicht aus. Wo Nachvollziehbarkeit zählt, brauchen Teams eigene deterministische Suchwerkzeuge und Mehrfachprotokolle."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Abgeleitete Suchanfragen in API-Traces mitschreiben",
+        "detail": "Zurückgemeldete Suchqueries und Zitate über Wiederholungsläufe protokollieren, statt eine 1:1-Übersetzung des Prompts anzunehmen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Quellenschieflage je Sprache und Anbieter vermessen",
+        "detail": "Wichtige Produktprompts in allen Zielsprachen prüfen, um Bevorzugung eigener Videoplattformen oder Staatsmedien früh zu erkennen."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Prüfpflichtige Suche auf eigene Retrieval-Tools umstellen",
+        "detail": "Eingebaute Blackbox-Websuche durch eine kontrollierte Such-API ersetzen, wenn Reproduzierbarkeit und Quellenaudits vorgeschrieben sind."
+      }
+    ],
+    "watchOut": "Der Test zum simulierten Nutzerstandort blieb ohne klares Ergebnis, weil auch die Negativkontrolle reagierte."
+  },
+  "mentalModel": "Websuch-LLM-APIs formulieren 91 % der Anfragen um, wiederholen identisch nur 13 % und bevorzugen plattformnahe Quellen.",
+  "sources": [
+    {
+      "name": "Terra, K., & Cortiz, D. (2026, December 2). An approach to the external auditing of query fan-out: Derived queries, sources, and observability in web-search-enabled LLM APIs. arXiv:2612.03698.",
+      "type": "Empirisches API-Audit-Preprint",
+      "url": "https://arxiv.org/abs/2612.03698v1"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-214",
+  "translationKey": "ding-2026-musmith-agentic-llm-serving-engines",
+  "lang": "tr",
+  "slug": "musmith-ajanlarin-derledigi-ozel-llm-sunum-motorlari-vllm-ve-sglangi-16x-gecti",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "gundemTitle": "μsmith: ajanların yazdığı özel motorlar gb300 üzerinde vllm’i 16 kat geçti",
+  "title": "Ajanların Sıfırdan Derlediği Özel LLM Sunum Motorları NVIDIA GB300’de vLLM ve SGLang’ı 16 Kata Kadar Geçti",
+  "subtitle": "NVIDIA GB300’de altı modelde μSmith ajanları GPU başına 16,0x verim ve 1,70x tek kullanıcı hızı yakaladı; eski A100’de üç günde yazılan motor H100’deki vLLM’i 1,72x geçti.",
+  "sourcePlatforms": [
+    "arXiv (2612.02898)",
+    "NVIDIA GB300 / A100",
+    "vLLM & SGLang"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "μSmith model ve donanıma özel derlenen sunum motorları üretiyor",
+      "detail": "Ding ve ark. (2026), genel amaçlı modüler sunucu katmanlarını ajanların kaynaktan derlediği açık çekirdek grafikleriyle değiştiriyor."
+    },
+    "commoditized": {
+      "headline": "vLLM ve SGLang gibi genel motorları nihai hız sınırı saymak",
+      "detail": "Çoklu model destekleyen soyutlama katmanları, sabit üretim modellerinde 16,0 kata varan Pareto verim potansiyelini masada bırakıyor."
+    },
+    "newValue": {
+      "headline": "Eski A100 kümelerinin ömrünü uzatan kişiye özel ajan motorları",
+      "detail": "Yoğun trafikli sabit modellerde çalışan ekipler birkaç günde H100 üzerindeki standart vLLM’i geçen A100 motorları derleyebiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ding ve ark. (2026), kodlama ajanlarının sıfırdan derlenmiş açık çekirdek grafikleriyle modele özel LLM sunum motoru kurduğu [μSmith](https://arxiv.org/abs/2612.02898v1) fabrikasını yayımladı.",
+      "NVIDIA GB300 üzerinde altı modelde ajan yapımı motorlar, vLLM, SGLang ve TensorRT-LLM sonuçlarını tüm Pareto sınırında GPU başına 16,0x verime ve 1,70x tekil hıza kadar geçti.",
+      "Eski NVIDIA A100’de DeepSeek-V4.1-Flash için ajanlar üç günde öyle bir motor yazdı ki, daha yeni H100’deki en iyi vLLM sonucunu 1,72x aştı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "vLLM, SGLang ve TensorRT-LLM gibi genel amaçlı sunucular, az sayıda mühendisle onlarca modeli ve GPU’yu aynı kod tabanından yönetmek için katmanlı kurulur. Bu modülerlik üretimde ciddi hız kaybına yol açar.",
+      "Ding ve ark. (2026) bu kısıtı aşmak için [μSmith](https://arxiv.org/abs/2612.02898v1) yapısını kurdu; ajanlar tek bir model, GPU ve iş yüküne göre sıfırdan motor yazıyor. Her sunum adımı [çekirdek birleştirme](https://arxiv.org/abs/2612.02898v1) (bellek gidiş gelişini azaltmak için ayrı GPU işlemlerini tek adımda toplama) ve işlem çakıştırma grafiğine dönüşüyor.",
+      "NVIDIA GB300’deki altı model testinde özel motorlar vLLM, SGLang ve TensorRT-LLM’in en iyi yayınlanmış eğrilerini geride bırakıp GPU başına 16,0x verim ve 1,70x tek kullanıcı hızı yakaladı. Eski A100’de ise ajanların üç günde yazdığı DeepSeek-V4.1-Flash motoru, yeni H100 üzerindeki vLLM verimini 1,72 katına çıkardı.",
+      "Yüksek hacimli sabit modeller çalıştıran altyapı ekipleri artık yalnızca genel motorlara veya yeni H100 kiralamaya mahkum kalmıyor. Ajanla derlenen özel motorlar, düşük seviye çekirdek optimizasyonunu tekrarlanabilir bir derleme adımına çeviriyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "En maliyetli üretim modellerinde çekirdek darboğazını ölçün",
+        "detail": "vLLM veya SGLang üzerinde en çok GPU tüketen modellerde çekirdek başlatma ve bellek bant genişliği beklemelerini profilleyin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Yeni H100 öncesi mevcut A100 kümesinde özel derleme deneyin",
+        "detail": "Yeni donanım sözleşmesi imzalamadan önce eldeki A100 kartlarda ajan tabanlı çekirdek birleştirme performansını ölçün."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Özel motorlara sıkı sayısal denklik kapısı ekleyin",
+        "detail": "Üretilen her özel motoru otomatik logit farkı ve uzun bağlam doğruluk testlerinden geçirerek sessiz kalite düşüşünü önleyin."
+      }
+    ],
+    "watchOut": "Sıfıra yakın katmanla derlenen motorlar tek bir model mimarisine ve GPU tipine bağlanır; model güncellendiğinde motoru yeniden üretip doğrulamak gerekir."
+  },
+  "mentalModel": "Kodlama ajanları modele özel sunum motorları derleyerek vLLM’i 16 kata kadar geçiyor ve A100’ü H100’ün önüne taşıyor.",
+  "sources": [
+    {
+      "name": "Ding, Y., et al. (2026, December 1). μSmith: An agentic factory for the fastest specialized LLM serving engines. arXiv:2612.02898.",
+      "type": "Sistem Mühendisliği Ön Baskısı",
+      "url": "https://arxiv.org/abs/2612.02898v1"
+    }
+  ],
+  "initialComments": []
+}

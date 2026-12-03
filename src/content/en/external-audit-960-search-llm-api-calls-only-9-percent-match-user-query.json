@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-216",
+  "translationKey": "terra-cortiz-2026-llm-web-search-query-fanout-audit",
+  "lang": "en",
+  "slug": "external-audit-960-search-llm-api-calls-only-9-percent-match-user-query",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "gundemTitle": "960 search llm api calls: only 9% match prompt queries, 13% repeat",
+  "title": "External Audit of 960 Search-Enabled LLM API Calls Shows Only 9% Match User Queries and Platforms Favor Own Sources",
+  "subtitle": "Testing GPT-5.6 Luna, Claude Sonnet 5.5, Gemini 3.6 Flash, and DeepSeek V4 Flash found 13% verbatim repeatability across identical runs, 11% YouTube citations on Google, and 11% Chinese domains on DeepSeek.",
+  "sourcePlatforms": [
+    "arXiv (2612.03698)",
+    "OpenAI / Anthropic / Google / DeepSeek APIs"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Paired 960-call audit measures query fan-out across four search LLM APIs",
+      "detail": "Terra & Cortiz (2026) ran 12 topics in Portuguese and English across five identical runs per setup for $22.61 total."
+    },
+    "commoditized": {
+      "headline": "Assuming web-search LLM APIs look up what your prompt actually asked",
+      "detail": "Only 9% of 2,015 derived queries matched the literal prompt (0% on OpenAI), and search activation flipped in 18 of 192 combos."
+    },
+    "newValue": {
+      "headline": "Logging derived queries and provider source bias outside vendor APIs",
+      "detail": "APIs expose only 3 to 9 of 13 observability dimensions and never document source ranking, pushing teams to run external audits."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Terra & Cortiz (2026) audited [query fan-out](https://arxiv.org/abs/2612.03698v1) (how web-enabled models rewrite prompts into background searches and pick citations) across 960 API calls to GPT-5.6 Luna, Claude Sonnet 5.5, Gemini 3.6 Flash, and DeepSeek V4 Flash.",
+      "Only 9% of 2,015 derived search queries matched the user’s literal prompt (0% in OpenAI), just 13% repeated verbatim across identical calls, and search triggering flipped in 18 of 192 combinations.",
+      "Google drew 11% of cited sources from YouTube and DeepSeek drew 11% from Chinese domains, mostly state media, while APIs exposed only 3 to 9 of 13 [observability dimensions](https://arxiv.org/abs/2612.03698v1)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Developers wiring web search into LLM APIs rarely inspect what the model actually sends to the search index. Terra & Cortiz (2026) ran an external [query fan-out audit](https://arxiv.org/abs/2612.03698v1) costing $22.61 across 960 paired API calls to GPT-5.6 Luna, Claude Sonnet 5.5, Gemini 3.6 Flash, and DeepSeek V4 Flash.",
+      "Across 12 search topics in Brazilian Portuguese and English with five identical repetitions each, only 9% of 2,015 generated queries matched the literal user prompt, and zero matched in OpenAI’s responses. Identical API calls reproduced the exact same search query just 13% of the time, while whether web search ran at all flipped in 18 of 192 combinations.",
+      "Source selection showed clear provider fingerprints. Google pulled 11% of its cited sources from YouTube, DeepSeek pulled 11% from Chinese domains dominated by state media, and prompt language shifted citations far more than simulated user location. Across all four vendors, APIs exposed only 3 to 9 of 13 [audit observability fields](https://arxiv.org/abs/2612.03698v1) with zero documentation on ranking.",
+      "Product teams building regulated search or compliance assistants on vendor search APIs cannot verify provenance from response payloads alone. When source selection matters, teams need independent retrieval indexes or logged multi-run audits."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Log raw derived search queries in production API traces",
+        "detail": "Capture every returned search-query and citation field across repeat runs instead of assuming prompts map 1:1 to web lookups."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Benchmark citation domain skew across prompt languages",
+        "detail": "Test high-stakes user prompts in each supported language to measure whether vendor search favors owned video or state domains."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Move compliance-critical retrieval to a controlled search tool",
+        "detail": "Replace opaque built-in vendor web search with your own deterministic search API when reproducibility and source audits are mandatory."
+      }
+    ],
+    "watchOut": "The origin-location test remained inconclusive because the study’s negative control also shifted, so location effects require cautious interpretation."
+  },
+  "mentalModel": "Web-search LLM APIs rewrite 91% of queries, repeat verbatim only 13% of the time, and skew toward platform-linked sources.",
+  "sources": [
+    {
+      "name": "Terra, K., & Cortiz, D. (2026, December 2). An approach to the external auditing of query fan-out: Derived queries, sources, and observability in web-search-enabled LLM APIs. arXiv:2612.03698.",
+      "type": "Empirical API Audit Preprint",
+      "url": "https://arxiv.org/abs/2612.03698v1"
+    }
+  ],
+  "initialComments": []
+}

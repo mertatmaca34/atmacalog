@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-214",
+  "translationKey": "ding-2026-musmith-agentic-llm-serving-engines",
+  "lang": "de",
+  "slug": "musmith-agenten-kompilierte-llm-inference-engines-schlagen-vllm-16x-gb300",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "gundemTitle": "μsmith: agenten-engines schlagen vllm bis zu 16-fach auf gb300",
+  "title": "Von Coding-Agenten gebaute Spezial-Inferenz-Engines schlagen vLLM und SGLang auf NVIDIA GB300 um bis zu das 16-Fache",
+  "subtitle": "Über sechs Modelle auf NVIDIA GB300 erreichten μSmith-Engines bis zu 16,0x GPU-Durchsatz und 1,70x Einzeltempo; auf A100 schlug ein in drei Tagen gebautes Engine H100-vLLM um 1,72x.",
+  "sourcePlatforms": [
+    "arXiv (2612.02898)",
+    "NVIDIA GB300 / A100",
+    "vLLM & SGLang"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "μSmith erzeugt maßgeschneiderte LLM-Engines je Modell und GPU",
+      "detail": "Ding et al. (2026) ersetzen modulare Allzweck-Server durch explizite, von Agenten kompilierte Kernel-Graphen."
+    },
+    "commoditized": {
+      "headline": "Standard-Stacks wie vLLM als physikalisches Leistungslimit ansehen",
+      "detail": "Abstraktionsschichten in vLLM, SGLang und TensorRT-LLM verschenken bei festen Produktivmodellen bis zu 16,0x Pareto-Durchsatz."
+    },
+    "newValue": {
+      "headline": "Maßgefertigte Agenten-Engines verlängern ältere A100-Cluster",
+      "detail": "Teams mit hohem Dauerdurchsatz kompilieren in Tagen eigene A100-Engines, die Standard-vLLM auf H100 übertreffen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ding et al. (2026) stellen mit [μSmith](https://arxiv.org/abs/2612.02898v1) eine Agenten-Fabrik vor, die spezialisierte LLM-Serving-Engines von Grund auf als kompilierte Kernel-Graphen erzeugt.",
+      "Bei sechs Modellen auf NVIDIA GB300 übertrafen die Agenten-Engines veröffentlichte Werte von vLLM, SGLang und TensorRT-LLM um bis zu 16,0x Durchsatz je GPU und 1,70x Einzelgeschwindigkeit.",
+      "Für DeepSeek-V4.1-Flash auf älteren NVIDIA A100 entstand in drei Tagen eine Engine mit 1,72x höherem GPU-Durchsatz als vLLM auf neueren H100."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Universelle Inferenz-Server wie vLLM, SGLang und TensorRT-LLM trennen Aufgaben in modulare Schichten, damit knappe Entwicklerzeit viele Modelle und GPUs zugleich abdeckt. Diese Abstraktion kostet im Dauerbetrieb enorm viel Rechenleistung.",
+      "Ding et al. (2026) kehren das Prinzip mit [μSmith](https://arxiv.org/abs/2612.02898v1) um: Coding-Agenten kompilieren für genau ein Modell, eine GPU und ein Einsatzprofil einen eigenen Engine-Code. Jeder Schritt bildet einen expliziten Graphen mit [Kernel-Fusion](https://arxiv.org/abs/2612.02898v1) (Verschmelzen von GPU-Rechenschritten gegen Speicherengpässe) und Überlappung.",
+      "Über sechs Modelle auf NVIDIA GB300 schlugen die generierten Engines vLLM, SGLang und TensorRT-LLM entlang der gesamten Pareto-Kurve: bis zu 16,0x mehr GPU-Durchsatz bei gleichem User-Tempo und 1,70x geringere Einzellatenz. Auf einer A100 erreichte eine in drei Tagen gebaute Engine für DeepSeek-V4.1-Flash 1,72x des H100-Durchsatzes von vLLM.",
+      "Infrastrukturteams mit stabilen Hauptmodellen müssen weder auf Standard-Server noch allein auf H100-Upgrades setzen. Agenten machen hochspezialisierte Kernel-Optimierung zu einem planbaren Build-Schritt."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Kernel- und Speicherengpässe der Hauptmodelle messen",
+        "detail": "Bei den kostenintensivsten Modellen unter vLLM oder SGLang den Anteil von Kernel-Startzeiten und Speicherwartezeiten erfassen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Spezialisierte Kernel-Graphen auf A100-Bestand testen",
+        "detail": "Vor neuen H100- oder GB300-Mietverträgen agentisch erzeugte Kernel-Fusionen auf vorhandener A100-Hardware benchmarken."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Numerische Prüfgates für maßgefertigte Engines erzwingen",
+        "detail": "Eigene Kernel-Builds automatisch gegen Logit-Abweichungen und Langkontext-Qualität testen, um stille Fehler auszuschließen."
+      }
+    ],
+    "watchOut": "Spezialisierte Engines hängen fest an einem Modell- und GPU-Typ; jeder Modellwechsel erfordert einen neuen Generierungs- und Prüfzyklus."
+  },
+  "mentalModel": "Coding-Agenten kompilieren maßgeschneiderte Inferenz-Engines, die vLLM um bis zu 16x schlagen und ältere A100 vor H100 bringen.",
+  "sources": [
+    {
+      "name": "Ding, Y., et al. (2026, December 1). μSmith: An agentic factory for the fastest specialized LLM serving engines. arXiv:2612.02898.",
+      "type": "Systemtechnik-Preprint",
+      "url": "https://arxiv.org/abs/2612.02898v1"
+    }
+  ],
+  "initialComments": []
+}

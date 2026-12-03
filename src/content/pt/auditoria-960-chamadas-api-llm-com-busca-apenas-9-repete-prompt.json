@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-216",
+  "translationKey": "terra-cortiz-2026-llm-web-search-query-fanout-audit",
+  "lang": "pt",
+  "slug": "auditoria-960-chamadas-api-llm-com-busca-apenas-9-repete-prompt",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "gundemTitle": "960 chamadas api com busca: só 9% repetem o prompt, 13% estáveis",
+  "title": "Auditoria de 960 chamadas a APIs LLM com busca web mostra que só 9% mantêm a consulta literal e plataformas favorecem fontes próprias",
+  "subtitle": "Testes em GPT-5.6 Luna, Claude Sonnet 5.5, Gemini 3.6 Flash e DeepSeek V4 Flash apontam 13% de repetição exata, 11% de citações do YouTube no Google e 11% de domínios chineses no DeepSeek.",
+  "sourcePlatforms": [
+    "arXiv (2612.03698)",
+    "APIs OpenAI / Anthropic / Google / DeepSeek"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Auditoria pareada de 960 chamadas mede expansão de busca em quatro APIs",
+      "detail": "Terra e Cortiz (2026) testaram 12 temas em português e inglês com cinco execuções idênticas por combinação ao custo de US$ 22,61."
+    },
+    "commoditized": {
+      "headline": "Presumir que a API busca na web exatamente o texto do prompt",
+      "detail": "Apenas 9% de 2.015 consultas derivadas repetiram o prompt literal (0% na OpenAI) e o acionamento da busca mudou em 18 de 192 casos."
+    },
+    "newValue": {
+      "headline": "Registro externo de consultas e busca própria em apps regulados",
+      "detail": "As APIs expõem só de 3 a 9 de 13 dimensões observáveis e não documentam o ranqueamento, exigindo conectores auditáveis."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Terra e Cortiz (2026) auditaram o [query fan-out](https://arxiv.org/abs/2612.03698v1) (como modelos reescrevem prompts em buscas e escolhem fontes) em 960 chamadas ao GPT-5.6 Luna, Claude Sonnet 5.5, Gemini 3.6 Flash e DeepSeek V4 Flash.",
+      "Apenas 9% de 2.015 buscas derivadas corresponderam ao prompt literal (0% na OpenAI), só 13% se repetiram iguais entre chamadas idênticas e a decisão de buscar inverteu em 18 de 192 combinações.",
+      "O Google tirou 11% das fontes do YouTube e o DeepSeek tirou 11% de domínios chineses, sobretudo mídia estatal, enquanto as APIs expuseram de 3 a 9 de 13 [dimensões de observabilidade](https://arxiv.org/abs/2612.03698v1)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quem integra busca na web via API de LLM raramente vê o que o modelo envia de fato ao buscador. Terra e Cortiz (2026) conduziram uma [auditoria externa](https://arxiv.org/abs/2612.03698v1) de US$ 22,61 com 960 chamadas pareadas para GPT-5.6 Luna, Claude Sonnet 5.5, Gemini 3.6 Flash e DeepSeek V4 Flash.",
+      "Em 12 temas em português brasileiro e inglês com cinco rodadas idênticas cada, só 9% de 2.015 consultas geradas repetiram o texto exato do usuário e nenhuma na OpenAI. Chamadas idênticas reproduziram a mesma busca em apenas 13% das vezes, e a própria ativação da busca variou em 18 de 192 cenários.",
+      "A seleção de fontes revelou viés de plataforma: o Google extraiu 11% das citações do YouTube, o DeepSeek trouxe 11% de domínios chineses ligados em maioria a mídia estatal e o idioma pesou bem mais que a origem simulada. Nenhuma empresa documenta como escolhe fontes, liberando só de 3 a 9 de 13 [campos de auditoria](https://arxiv.org/abs/2612.03698v1).",
+      "Equipes que constroem assistentes regulados ou jurídicos não conseguem comprovar procedência só pela resposta da API nativa. Quando a auditoria de fontes importa, o caminho é ligar um buscador próprio e determinístico."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Gravar consultas derivadas nos logs de produção",
+        "detail": "Salvar cada query de busca retornada e cada URL citada em execuções repetidas em vez de assumir correspondência direta com o prompt."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Medir viés de domínios por idioma em cada provedor",
+        "detail": "Rodar prompts críticos nos idiomas atendidos para verificar peso de vídeos próprios ou domínios estatais nas citações."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Migrar buscas de conformidade para ferramenta própria",
+        "detail": "Substituir a busca embutida opaca por uma API de busca controlada sempre que reprodutibilidade e rastreio forem obrigatórios."
+      }
+    ],
+    "watchOut": "O teste de localização simulada ficou inconclusivo porque o controle negativo também reagiu, exigindo cautela sobre efeitos geográficos."
+  },
+  "mentalModel": "APIs LLM com busca reescrevem 91% das consultas, repetem igual só 13% das vezes e puxam fontes ligadas à própria plataforma.",
+  "sources": [
+    {
+      "name": "Terra, K., & Cortiz, D. (2026, December 2). An approach to the external auditing of query fan-out: Derived queries, sources, and observability in web-search-enabled LLM APIs. arXiv:2612.03698.",
+      "type": "Preprint de Auditoria Empírica de APIs",
+      "url": "https://arxiv.org/abs/2612.03698v1"
+    }
+  ],
+  "initialComments": []
+}
