@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-204",
+  "translationKey": "ibm-agmentor-trace-comparison-backbone-migration",
+  "lang": "es",
+  "slug": "ibm-agmentor-comparacion-trazas-recupera-agentes-baratos",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "ibm agmentor compara trazas y recupera el 39% al migrar a modelos baratos",
+  "title": "AgMentor de IBM compara trazas de forma determinista y recupera el 39% del rendimiento perdido en modelos más baratos",
+  "subtitle": "Un estudio de IBM Research aceptado en IAAI 2027 empareja ejecuciones exitosas de modelos frontera con fallos de modelos económicos para localizar la primera divergencia sin gastar tokens de juez en cada traza.",
+  "sourcePlatforms": [
+    "arXiv cs.SE (IAAI 2027)",
+    "IBM Software Innovation Lab"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Cambiar modelos frontera por otros económicos desploma el éxito de los agentes",
+      "detail": "Sustituir Claude Opus 4.5 por GPT-OSS-120B en el agente CUGA redujo el éxito en AppWorld del 60,2% al 35,9%, y ReAct cayó del 92,9% al 45,0% en Test-Normal."
+    },
+    "commoditized": {
+      "headline": "Pagar jueces LLM para revisar trazas largas de ejecución una por una",
+      "detail": "Los jueces sobre trazas extensas son caros e inestables, y las tasas simples de acierto dejan al equipo adivinando qué prompt, parser o regla de enrutamiento falló."
+    },
+    "newValue": {
+      "headline": "Comparación determinista de pares de trazas sobre la primera divergencia",
+      "detail": "Una ronda de ajustes guiados por trazas elevó CUGA del 35,9% al 45,3% (recuperando el 39% de la caída) y subió la consistencia en GAIA Nivel 3 del 47,0% al 81,2%."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio del 2 de diciembre de 2026 aceptado en IAAI 2027 por Zeltyn et al. (2026, [arXiv:2612.04118v1](https://arxiv.org/abs/2612.04118v1)) analiza qué ocurre cuando un equipo prototipa un agente con un modelo frontera y pasa a un modelo económico en producción.",
+      "Integrado en [AgMentor](https://arxiv.org/html/2612.04118v1) de IBM, el sistema genera reglas de comparación una vez a partir de los prompts, y luego alinea ejecuciones exitosas y fallidas sin llamadas a LLM para aislar la [primera divergencia](https://arxiv.org/html/2612.04118v1) (el primer paso donde cambia el comportamiento).",
+      "Una ronda de cambios recuperó el 39% de la caída de CUGA en AppWorld (del 35,9% al 45,3%) y transfirió mejoras de 43 tareas fáciles a 585 más difíciles en ReAct. En GAIA Nivel 3, elevó la consistencia de Claude Sonnet 4.6 del 47,0% al 81,2%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Casi todos los equipos de agentes chocan con el mismo muro en producción. Construyes un flujo estable sobre un modelo frontera, cambias a uno más pequeño o local para bajar costes y latencia, y la tasa de éxito se hunde. En las pruebas de IBM sobre [AppWorld](https://arxiv.org/abs/2612.04118v1), pasar el agente CUGA de Claude Opus 4.5 a GPT-OSS-120B redujo la resolución de tareas del 60,2% al 35,9%.",
+      "En lugar de pedirle a un LLM juez que lea miles de líneas de registro, la [analítica comparativa de AgMentor](https://arxiv.org/html/2612.04118v1) deduce reglas de esquema al registrar el agente y compara trazas de forma determinista. Al localizar la [primera divergencia](https://arxiv.org/html/2612.04118v1) (el paso exacto donde se desvía la selección de herramientas, el enrutamiento o el formato) y agrupar fallos repetidos, propuso medidas concretas como imponer aislamiento de herramientas en el parser y recortar documentación excesiva que distraía al modelo menor.",
+      "Una ronda de cambios revisados por ingenieros subió CUGA al 45,3% global (46,1% con un informe único), impulsado por las tareas de dificultad media que pasaron del 27,5% al 45,0%, casi igualando el 47,5% de Opus 4.5. En un agente ReAct en LangGraph que migró de GPT-5.4 a GPT-OSS-120B, las reglas extraídas de solo 43 tareas fáciles mejoraron las series no vistas Test-Normal (del 45,0% al 55,4%) y Test-Challenge (del 26,0% al 34,0%). Al comparar ejecuciones repetidas de Claude Sonnet 4.6 en GAIA Nivel 3, la consistencia subió del 47,0% al 81,2%.",
+      "El contraste de 19 hallazgos distintos frente al registro interno de incidencias de CUGA mostró tanto el valor como el límite del método. AgMentor coincidió con 13 incidencias reales y detectó dos errores nuevos que los desarrolladores habían pasado por alto incluso depurando trazas con Claude Code y Codex, pero cuatro diagnósticos erraron la lógica real de CUGA. Las tareas difíciles apenas subieron (del 17,8% al 20,0%), confirmando que comparar trazas repara el andamiaje frágil, pero no suple la falta de capacidad."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Empareja fallos del modelo barato con trazas válidas del frontera",
+        "detail": "Registra entradas y salidas estructuradas por componente en tu suite de pruebas y compara ejecuciones exitosas y fallidas de la misma tarea para detectar la primera desviación de esquema o enrutamiento."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Traslada reglas frágiles del prompt a validaciones en código",
+        "detail": "Cuando un modelo menor ignore instrucciones del prompt o mezcle texto libre en campos de control, impón el aislamiento de herramientas y los esquemas directamente en el parser."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Valida cada ajuste automático contra regresiones completas",
+        "detail": "Trata las ediciones sugeridas por LLM como hipótesis verificables y vuelve a ejecutar el benchmark completo, ya que cerca de uno de cada cinco diagnósticos en la auditoría de IBM no acertó el mecanismo."
+      }
+    ],
+    "watchOut": "La comparación de trazas se estanca cuando al modelo pequeño le falta capacidad de fondo (las tareas difíciles de CUGA solo subieron del 17,8% al 20,0%) y 4 de 19 diagnósticos fueron dudosos, por lo que toda edición exige pruebas de regresión."
+  },
+  "mentalModel": "Comparar trazas válidas del modelo frontera contra fallos del modelo económico aísla el componente roto, siempre que el modelo menor ya domine la tarea.",
+  "sources": [
+    {
+      "name": "Zeltyn, S., Shoham, I., Moshkovich, D., Levy, I., Skarbovsky, I., Abitbol, R., & Shlomov, S. (2026, December 2). Trace comparison for actionable diagnostics and improvement of agentic systems (arXiv:2612.04118v1). arXiv.",
+      "type": "Peer-Reviewed Paper (IAAI 2027 Accepted)",
+      "url": "https://arxiv.org/abs/2612.04118v1"
+    },
+    {
+      "name": "Zeltyn, S., Shoham, I., Moshkovich, D., Levy, I., Skarbovsky, I., Abitbol, R., & Shlomov, S. (2026, December 2). Trace comparison for actionable diagnostics and improvement of agentic systems: Full text and evaluation results. arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.04118v1"
+    }
+  ],
+  "initialComments": []
+}

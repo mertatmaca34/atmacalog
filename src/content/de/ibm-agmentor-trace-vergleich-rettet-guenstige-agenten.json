@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-204",
+  "translationKey": "ibm-agmentor-trace-comparison-backbone-migration",
+  "lang": "de",
+  "slug": "ibm-agmentor-trace-vergleich-rettet-guenstige-agenten",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "ibm agmentor vergleicht traces und holt 39% bei guenstigeren modellen zurueck",
+  "title": "IBMs AgMentor vergleicht Agenten-Traces deterministisch und holt 39% der Leistung günstigerer Modelle zurück",
+  "subtitle": "Eine für die IAAI 2027 angenommene Studie von IBM Research stellt erfolgreiche Frontier-Läufe gescheiterten Billigmodell-Läufen gegenüber und findet die erste Abweichung ohne LLM-Judge pro Trace.",
+  "sourcePlatforms": [
+    "arXiv cs.SE (IAAI 2027)",
+    "IBM Software Innovation Lab"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Der Wechsel von Frontier- auf Billigmodelle lässt die Agentenquote einbrechen",
+      "detail": "Der Tausch von Claude Opus 4.5 gegen GPT-OSS-120B senkte den AppWorld-Erfolg von CUGA von 60,2% auf 35,9%, während ReAct auf Test-Normal von 92,9% auf 45,0% fiel."
+    },
+    "commoditized": {
+      "headline": "Teure LLM-Judges für jedes einzelne lange Ausführungsprotokoll bezahlen",
+      "detail": "Judge-Modelle sind bei langen Traces teuer und schwankend, und reine Bestanden-Quoten verraten nicht, welcher Prompt, Parser oder Routing-Schritt versagt."
+    },
+    "newValue": {
+      "headline": "Deterministischer Trace-Paar-Vergleich bis zur ersten Verhaltensabweichung",
+      "detail": "Eine Runde trace-geführter Korrekturen hob CUGA von 35,9% auf 45,3% (39% Aufholung) und steigerte die GAIA-Level-3-Konsistenz von 47,0% auf 81,2%."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ein am 2. Dezember 2026 veröffentlichtes und für die IAAI 2027 angenommenes Papier von Zeltyn et al. (2026, [arXiv:2612.04118v1](https://arxiv.org/abs/2612.04118v1)) untersucht, warum Agenten beim Umstieg von teuren Frontier- auf kleinere Produktivmodelle einbrechen.",
+      "Die in IBM [AgMentor](https://arxiv.org/html/2612.04118v1) eingesetzte Vergleichsanalytik leitet einmalig Schema-Regeln aus den Agenten-Prompts ab und richtet Erfolgs- und Fehlerläufe deterministisch ohne LLM-Aufruf aus, um die [erste Divergenz](https://arxiv.org/html/2612.04118v1) (den frühesten Verhaltensbruch) zu lokalisieren.",
+      "Eine Korrekturrunde holte 39% von CUGAs AppWorld-Verlust zurück (35,9% auf 45,3%), übertrug Verbesserungen von 43 leichten auf 585 schwerere ReAct-Aufgaben und hob die GAIA-Level-3-Konsistenz von Claude Sonnet 4.6 von 47,0% auf 81,2%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Fast jedes Agenten-Team läuft in der Produktion gegen dieselbe Wand. Der Prototyp arbeitet auf einem Frontier-Modell zuverlässig, doch sobald für niedrigere Kosten und Latenz ein kleineres oder lokal betriebenes Modell eingesetzt wird, bricht die Erfolgsquote weg. In IBMs [AppWorld](https://arxiv.org/abs/2612.04118v1)-Tests sank die Quote des CUGA-Agenten beim Wechsel von Claude Opus 4.5 auf GPT-OSS-120B von 60,2% auf 35,9%.",
+      "Statt einen LLM-Judge durch tausende Logzeilen zu schicken, erzeugt [AgMentors Vergleichsanalytik](https://arxiv.org/html/2612.04118v1) beim Onboarding feste Vergleichsregeln und gleicht erfolgreiche mit gescheiterten Traces deterministisch ab. Indem sie die [erste Divergenz](https://arxiv.org/html/2612.04118v1) (den ersten Schritt mit abweichender Tool-Wahl, Verzweigung oder Ausgabe) über viele Aufgaben bündelt, deckte sie konkrete Strukturfehler auf, etwa fehlende Tool-Isolation im Parser oder überladene Tool-Dokumentation, die das kleinere Modell ablenkte.",
+      "Eine Runde von Entwicklern geprüfter Änderungen hob CUGA auf 45,3% (46,1% mit einem Gesamtbericht); mittlere Aufgaben sprangen von 27,5% auf 45,0% und kamen Opus 4.5 (47,5%) nahe. Bei einem LangGraph-ReAct-Agenten (GPT-5.4 auf GPT-OSS-120B) verbesserten Korrekturen aus nur 43 leichten Aufgaben auch die ungesehenen Sätze Test-Normal (45,0% auf 55,4%) und Test-Challenge (26,0% auf 34,0%). Derselbe Abgleich über Wiederholungsläufe von Claude Sonnet 4.6 auf GAIA Level 3 hob die Konsistenz von 47,0% auf 81,2%.",
+      "Ein Abgleich von 19 Einzelbefunden mit IBMs internem CUGA-Issue-Tracker zeigte Chancen und Grenzen. 13 Befunde deckten sich mit bekannten Tickets und zwei fanden brandneue Fehler, die Entwickler selbst bei Log-Analysen mit Claude Code und Codex übersehen hatten, doch vier Diagnosen deuteten den Ablauf falsch. Schwere Aufgaben stagnierten (17,8% auf 20,0%): Trace-Diffs reparieren brüchige Orchestrierung, ersetzen aber keine fehlende Modellfähigkeit."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Fehlgeschlagene Billigmodell-Läufe mit Frontier-Erfolgen paaren",
+        "detail": "Protokolliert Ein- und Ausgaben je Agentenkomponente im Benchmark und vergleicht bestandene und gescheiterte Läufe derselben Aufgabe auf die früheste Schema- oder Routing-Abweichung."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Anfällige Prompt-Regeln in deterministische Parser verlagern",
+        "detail": "Wenn kleinere Modelle Prompt-Hinweise ignorieren oder Freitext in Steuerfelder mischen, erzwingt Tool-Isolation und Ausgabeformate direkt im Code statt durch längere Prompts."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Automatische Fix-Vorschläge strikt gegen Regressionen testen",
+        "detail": "Behandelt LLM-generierte Änderungsvorschläge als Hypothesen und lasst volle Kontroll-Benchmarks laufen, da rund jede fünfte Diagnose in IBMs Prüfung den Mechanismus verfehlte."
+      }
+    ],
+    "watchOut": "Der Trace-Vergleich greift kaum, wenn dem Zielmodell die Grundfähigkeit fehlt (CUGA-Hard stieg nur von 17,8% auf 20,0%), und 4 von 19 Diagnosen waren zweifelhaft, sodass jede Änderung eine erneute Regressionstest-Runde braucht."
+  },
+  "mentalModel": "Der Abgleich erfolgreicher Frontier-Traces mit gescheiterten Billigmodell-Läufen legt die defekte Komponente frei, sofern das Zielmodell die Aufgabe grundsätzlich beherrscht.",
+  "sources": [
+    {
+      "name": "Zeltyn, S., Shoham, I., Moshkovich, D., Levy, I., Skarbovsky, I., Abitbol, R., & Shlomov, S. (2026, December 2). Trace comparison for actionable diagnostics and improvement of agentic systems (arXiv:2612.04118v1). arXiv.",
+      "type": "Peer-Reviewed Paper (IAAI 2027 Accepted)",
+      "url": "https://arxiv.org/abs/2612.04118v1"
+    },
+    {
+      "name": "Zeltyn, S., Shoham, I., Moshkovich, D., Levy, I., Skarbovsky, I., Abitbol, R., & Shlomov, S. (2026, December 2). Trace comparison for actionable diagnostics and improvement of agentic systems: Full text and evaluation results. arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.04118v1"
+    }
+  ],
+  "initialComments": []
+}

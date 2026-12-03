@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-204",
+  "translationKey": "ibm-agmentor-trace-comparison-backbone-migration",
+  "lang": "tr",
+  "slug": "ibm-agmentor-iz-karsilastirmasi-ucuz-ajan-modellerini-toparliyor",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "ibm agmentor ucuz modele geciste dusen ajan basarisinin %39'unu geri aldi",
+  "title": "IBM'in AgMentor Aracı Ajan İzlerini Deterministik Kıyaslayarak Ucuz Modellerdeki Performans Kaybının %39'unu Geri Kazandırdı",
+  "subtitle": "IBM Research'ün IAAI 2027'ye kabul edilen çalışması, büyük modeldeki başarılı çalıştırmalarla ucuz modeldeki hatalı izleri eşleyip her izde hakem LLM yakmadan ilk davranışsal sapmayı buluyor.",
+  "sourcePlatforms": [
+    "arXiv cs.SE (IAAI 2027)",
+    "IBM Software Innovation Lab"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Ajanı büyük modelden ucuz modele taşımak görev başarısını sert düşürüyor",
+      "detail": "IBM'in CUGA ajanında Claude Opus 4.5 yerine GPT-OSS-120B kullanmak AppWorld başarısını %60,2'den %35,9'a indirdi, ReAct ise Test-Normal'de %92,9'dan %45,0'a düştü."
+    },
+    "commoditized": {
+      "headline": "Her uzun yürütme günlüğünü tek tek LLM hakemine okutmak",
+      "detail": "Uzun izlerde hakem modeller hem pahalı hem tutarsız kalıyor, düz başarı skorları ise hangi promptun, ayrıştırıcının veya yönlendirmenin bozulduğunu göstermiyor."
+    },
+    "newValue": {
+      "headline": "İlk davranışsal sapma üzerinden deterministik iz çifti kıyaslaması",
+      "detail": "İz odaklı tek bir düzeltme turu CUGA'yı %35,9'dan %45,3'e çıkardı (kaybın %39'unu geri aldı) ve GAIA Seviye 3 tutarlılığını %47,0'dan %81,2'ye yükseltti."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "IBM Research'ün 2 Aralık 2026'da yayımlanan ve IAAI 2027'ye kabul edilen çalışması (Zeltyn ve ark., 2026, [arXiv:2612.04118v1](https://arxiv.org/abs/2612.04118v1)), ekiplerin pahalı öncü modelde kurduğu ajanı üretimde daha ucuz bir modele geçirince başarının neden çöktüğünü inceliyor.",
+      "IBM [AgMentor](https://arxiv.org/html/2612.04118v1) içinde çalışan yöntem, her ajanın promptundan bir kez şema kuralı çıkarıyor, ardından LLM çağırmadan başarılı ve başarısız izleri adım adım eşleyip [ilk sapmayı](https://arxiv.org/html/2612.04118v1) (davranışın ilk koptuğu adımı) yakalıyor.",
+      "Tek bir düzeltme turu CUGA'nın AppWorld kaybının %39'unu geri aldı (%35,9'dan %45,3'e), ReAct ajanında 43 kolay görevden çıkarılan kuralları 585 zor göreve taşıdı ve GAIA Seviye 3'te Claude Sonnet 4.6 tutarlılığını %47,0'dan %81,2'ye çıkardı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Üretime geçen neredeyse her ajan ekibi aynı duvara çarpıyor. Sistemi güçlü bir öncü modelde ayağa kaldırıp fatura ile gecikmeyi düşürmek için daha küçük veya şirket içi bir modele geçince başarı oranı bir gecede çöküyor. IBM'in [AppWorld](https://arxiv.org/abs/2612.04118v1) testlerinde CUGA ajanını Claude Opus 4.5'ten GPT-OSS-120B'ye almak görev başarısını %60,2'den %35,9'a düşürdü.",
+      "Binlerce satır günlüğü bir LLM hakeme okutmak yerine [AgMentor kıyaslama analitiği](https://arxiv.org/html/2612.04118v1) kurulumda şema kurallarını bir kez çıkarıp başarılı ve başarısız izleri deterministik olarak karşılaştırıyor. Araç seçimi, yönlendirme veya çıktı biçiminin koptuğu [ilk sapmayı](https://arxiv.org/html/2612.04118v1) yakalayıp tekrarlayan örüntüleri topladığında, ayrıştırıcıya araç yalıtımı eklemek ve küçük modelin dikkatini dağıtan uzun araç belgelerini budamak gibi somut düzeltmeler üretti.",
+      "Mühendis onaylı tek bir değişiklik turu CUGA'yı genel toplamda %45,3'e (tek toplu raporda %46,1'e) taşıdı; orta zorlukta görevler %27,5'ten %45,0'a sıçrayıp Opus 4.5'in %47,5 düzeyine yaklaştı. GPT-5.4'ten GPT-OSS-120B'ye geçen LangGraph ReAct ajanında yalnızca 43 kolay görevden çıkarılan iyileştirmeler görülmemiş Test-Normal (%45,0'dan %55,4'e) ve Test-Challenge (%26,0'dan %34,0'a) setlerini de yükseltti. Aynı yöntem Claude Sonnet 4.6'nın GAIA Seviye 3 tekrarlarında tutarlılığı %47,0'dan %81,2'ye çıkardı.",
+      "Ortaya çıkan 19 farklı bulgunun IBM'in iç CUGA hata kaydıyla karşılaştırılması hem gücü hem sınırı gösterdi. AgMentor 13 gerçek kayıtla örtüştü ve ekibin Claude Code ile Codex kullanarak incelediği günlüklerde bile kaçırdığı iki yeni hatayı yakaladı; buna karşın dört öneri sistemin gerçek akışını yanlış yorumladı. Zor görevler neredeyse yerinde saydı (%17,8'den %20,0'a); yani iz kıyaslaması kırılgan iskeleyi onarıyor ama modeldeki temel yetenek eksiğini kapatmıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Ucuz model hatalarını öncü modelin geçtiği izlerle eşleyin",
+        "detail": "Değerlendirme setinizde her bileşenin girdi ve çıktısını yapılandırılmış biçimde kaydedin, ardından aynı görevdeki başarılı ve başarısız koşuları kıyaslayıp ilk şema veya yönlendirme kaymasını bulun."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Kırılgan prompt kurallarını kod içi ayrıştırıcı kontrollerine alın",
+        "detail": "Küçük modeller prompt talimatını atlıyor veya yönlendirme alanlarına serbest metin sızdırıyorsa promptu uzatmak yerine araç yalıtımını ve çıktı şemasını doğrudan ayrıştırıcıda zorunlu kılın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Otomatik iz düzeltmelerini tam regresyon testine bağlayın",
+        "detail": "LLM destekli düzeltme önerilerini doğrulanacak hipotez olarak görün ve tam kıyaslama setini yeniden çalıştırın; IBM'in denetiminde her beş teşhisten biri mekanizmayı yanlış okudu."
+      }
+    ],
+    "watchOut": "Küçük model temel akıl yürütme yeteneğinden yoksunsa iz kıyaslaması tıkanıyor (CUGA zor görevleri yalnızca %17,8'den %20,0'a çıktı) ve 19 teşhisin 4'ü kuşkulu çıktığı için her değişiklik mutlaka regresyon testinden geçmeli."
+  },
+  "mentalModel": "Güçlü modelin geçtiği izle ucuz modelin kaldığı izi kıyaslamak, hedef model görevi yapabiliyorsa bozulan bileşeni doğrudan gösterir.",
+  "sources": [
+    {
+      "name": "Zeltyn, S., Shoham, I., Moshkovich, D., Levy, I., Skarbovsky, I., Abitbol, R., & Shlomov, S. (2026, December 2). Trace comparison for actionable diagnostics and improvement of agentic systems (arXiv:2612.04118v1). arXiv.",
+      "type": "Peer-Reviewed Paper (IAAI 2027 Accepted)",
+      "url": "https://arxiv.org/abs/2612.04118v1"
+    },
+    {
+      "name": "Zeltyn, S., Shoham, I., Moshkovich, D., Levy, I., Skarbovsky, I., Abitbol, R., & Shlomov, S. (2026, December 2). Trace comparison for actionable diagnostics and improvement of agentic systems: Full text and evaluation results. arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.04118v1"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-204",
+  "translationKey": "ibm-agmentor-trace-comparison-backbone-migration",
+  "lang": "en",
+  "slug": "ibm-agmentor-trace-comparison-recovers-cheaper-agent-backbones",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "ibm agmentor diffs agent traces to recover 39% of cheaper-model drops",
+  "title": "IBM's AgMentor Diffs Agent Traces Deterministically to Recover 39% of Performance Lost on Cheaper Models",
+  "subtitle": "An IAAI 2027 study from IBM Research pairs successful frontier runs with failed cheaper-model runs, pinning down the first behavioral divergence without burning judge tokens on every trace.",
+  "sourcePlatforms": [
+    "arXiv cs.SE (IAAI 2027)",
+    "IBM Software Innovation Lab"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Swapping frontier agent backbones for cheaper models craters task success",
+      "detail": "Replacing Claude Opus 4.5 with GPT-OSS-120B in IBM's CUGA agent cut AppWorld success from 60.2% to 35.9%, while ReAct dropped from 92.9% to 45.0% on Test-Normal."
+    },
+    "commoditized": {
+      "headline": "Paying LLM judges to read full multi-step execution logs one by one",
+      "detail": "Long-trace judges are costly and erratic, and raw pass-or-fail benchmark scores leave engineers guessing which prompt, parser, or routing rule broke."
+    },
+    "newValue": {
+      "headline": "Deterministic trace-pair diffing on the first behavioral divergence",
+      "detail": "One round of trace-guided prompt and routing fixes lifted CUGA from 35.9% to 45.3% (recovering 39% of the drop) and boosted GAIA Level 3 consistency from 47.0% to 81.2%."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 2, 2026 paper accepted at IAAI 2027 by Zeltyn et al. (2026, [arXiv:2612.04118v1](https://arxiv.org/abs/2612.04118v1)) tackles what happens when teams prototype an agent on an expensive frontier model and swap in a cheaper production model.",
+      "Deployed in IBM [AgMentor](https://arxiv.org/html/2612.04118v1), the tool builds field-level comparison rules once from each agent's prompt, then aligns passing and failing runs deterministically without LLM calls to isolate the [first divergence](https://arxiv.org/html/2612.04118v1) (the earliest step where behavior drifts).",
+      "One round of trace-guided changes recovered 39% of CUGA's AppWorld drop (35.9% to 45.3%), transferred from 43 easy tasks to 585 harder tasks on a ReAct agent, and raised Claude Sonnet 4.6 consistency on GAIA Level 3 from 47.0% to 81.2%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Most agent teams hit the same wall in production. You build a working workflow on a frontier model, swap in a smaller or self-hosted model to cut token bills and latency, and success rates collapse overnight. In IBM's [AppWorld](https://arxiv.org/abs/2612.04118v1) tests, moving the CUGA agent from Claude Opus 4.5 to GPT-OSS-120B dropped task completion from 60.2% to 35.9%.",
+      "Instead of letting an LLM judge scan thousands of raw log lines, [AgMentor comparison analytics](https://arxiv.org/html/2612.04118v1) generates schema comparison rules once at onboarding, then diffs successful and failed traces deterministically. By isolating the [first divergence](https://arxiv.org/html/2612.04118v1) (the exact earliest step where tool selection, routing, or output formatting breaks) and pooling patterns across tasks, it surfaced concrete fixes like enforcing tool isolation in parsers and trimming bloated tool docs that distracted the smaller model.",
+      "One round of engineer-reviewed changes lifted CUGA to 45.3% overall (46.1% with a single pooled report), driven by medium-difficulty tasks jumping from 27.5% to 45.0%, nearly matching Opus 4.5's 47.5%. On a separate LangGraph ReAct agent switching from GPT-5.4 to GPT-OSS-120B, fixes learned from just 43 easy tasks improved unseen Test-Normal runs (45.0% to 55.4%) and Test-Challenge runs (26.0% to 34.0%). Running the same diff across repeated runs of Claude Sonnet 4.6 on GAIA Level 3 lifted run-to-run consistency from 47.0% to 81.2%.",
+      "Cross-checking 19 distinct findings against IBM's internal CUGA bug tracker exposed both the upside and the catch. AgMentor matched 13 real issues and uncovered two brand-new bugs developers had missed even while debugging logs with Claude Code and Codex, yet four findings were wrong about how CUGA routes steps. Hard tasks barely budged (17.8% to 20.0%), proving trace diffs fix fragile scaffolding rather than missing reasoning power."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Pair failing cheap-model runs with passing frontier traces",
+        "detail": "Log structured component inputs and outputs on your benchmark suite, then compare passing and failing runs of the same task to spot the earliest schema or routing drift."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Move fragile prompt rules into deterministic code checks",
+        "detail": "When smaller backbones ignore prompt instructions or leak verbose text into routing fields, enforce tool isolation and output schemas in parsers rather than longer prompts."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Gate automated trace-fix proposals behind regression suites",
+        "detail": "Treat LLM-suggested prompt or workflow edits as testable hypotheses and re-run full held-out benchmarks, since roughly one in five automated diagnoses in IBM's audit missed the true mechanism."
+      }
+    ],
+    "watchOut": "Trace comparison stalls when the smaller model lacks core capability (CUGA Hard tasks moved only 17.8% to 20.0%), and 4 of 19 CUGA diagnoses were doubtful, so teams still must validate every proposed edit against a regression suite."
+  },
+  "mentalModel": "Diffing passing frontier traces against failing cheaper runs isolates the exact broken component, provided the target model already has the underlying skill.",
+  "sources": [
+    {
+      "name": "Zeltyn, S., Shoham, I., Moshkovich, D., Levy, I., Skarbovsky, I., Abitbol, R., & Shlomov, S. (2026, December 2). Trace comparison for actionable diagnostics and improvement of agentic systems (arXiv:2612.04118v1). arXiv.",
+      "type": "Peer-Reviewed Paper (IAAI 2027 Accepted)",
+      "url": "https://arxiv.org/abs/2612.04118v1"
+    },
+    {
+      "name": "Zeltyn, S., Shoham, I., Moshkovich, D., Levy, I., Skarbovsky, I., Abitbol, R., & Shlomov, S. (2026, December 2). Trace comparison for actionable diagnostics and improvement of agentic systems: Full text and evaluation results. arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.04118v1"
+    }
+  ],
+  "initialComments": []
+}
