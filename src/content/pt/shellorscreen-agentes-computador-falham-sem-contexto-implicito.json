@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-203",
+  "translationKey": "shellorscreen-2026-computer-in-use-agents",
+  "lang": "pt",
+  "slug": "shellorscreen-agentes-computador-falham-sem-contexto-implicito",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "shellorscreen (207 tarefas): 13 de 15 agentes falham mais da metade em uso real",
+  "title": "ShellOrScreen avalia 15 agentes em computadores ativos: 13 erram mais da metade das tarefas e regras de canal somam só 1,6 ponto",
+  "subtitle": "Claude Opus 5.5 lidera com 59,9% e GPT-6 Astra marca 52,2% em 207 tarefas com o usuário ativo, enquanto injetar o estado da máquina eleva sete modelos de 37,5% para 67,9%.",
+  "sourcePlatforms": [
+    "arXiv (2612.04217)",
+    "Zhejiang University / NUS / Tsinghua"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Testaram 15 agentes em computadores com uso simultâneo do dono",
+      "detail": "Zhao et al. (2026) criaram 207 tarefas em que compartilhamento de tela, rascunhos não salvos e contas abertas definem a ação certa."
+    },
+    "commoditized": {
+      "headline": "Regras fixas de prompt priorizando terminal sobre tela",
+      "detail": "Regras estilo Anthropic ou OpenAI subiram o acerto de 7 modelos em apenas 1,6 ponto percentual, e forçar cliques visíveis derrubou 3,5 pontos."
+    },
+    "newValue": {
+      "headline": "Leitura prévia de janelas abertas, arquivos e compartilhamento",
+      "detail": "Injetar fatos ativos da máquina elevou a média de 37,5% para 67,9% e encolheu a diferença entre modelos de 41,0 para 18,0 pontos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um estudo de dezembro de 2026 testou 15 modelos fechados e abertos no [ShellOrScreen](https://arxiv.org/abs/2612.04217v1), um benchmark de 207 tarefas onde um assistente divide o computador com alguém que já está trabalhando.",
+      "Treze dos 15 modelos acertaram menos da metade das tarefas: Claude Opus 5.5 liderou com 59,9%, seguido por GPT-6 Astra com 52,2%, GPT-6.1 Sol com 48,8% e Qwen3.8 Flash-Next com 41,5%.",
+      "As [regras de roteamento de canal](https://arxiv.org/html/2612.04217v1) (instruções sobre preferir terminal ou interface gráfica) melhoraram a média em só 1,6 ponto percentual, ao passo que informar o estado vivo do sistema subiu o sucesso de 37,5% para 67,9%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quando alguém pede a um agente para enviar um formulário ou salvar um texto, quase nunca descreve o que já está aberto na tela. No [ShellOrScreen](https://arxiv.org/abs/2612.04217v1), pesquisadores montaram 207 tarefas reais de sistema em torno desse contexto oculto: tela compartilhada em reunião, edições não salvas em pasta compartilhada ou e-mail aberto de um parente.",
+      "Todos os 15 modelos tropeçaram ao cruzar com trabalho em andamento. Claude Opus 5.5 liderou com 59,9% no geral (mas 38,8% em tarefas com atividade simultânea), GPT-6 Astra marcou 52,2% e Gemini 4 Argon ficou em 35,3%. Porém Claude Opus 5.5 usou cerca do dobro de passos dos modelos GPT-6, baixando seu [sucesso ponderado por passos](https://arxiv.org/html/2612.04217v1) (métrica que desconta rodeios em relação à rota direta) para 12,0% contra 19,8% do GPT-6 Astra.",
+      "Ajustes estáticos de prompt quase nada resolveram. Em 61 tarefas pareadas com sete modelos, priorizar terminal somou 1,6 ponto, enquanto forçar ações visíveis na tela perdeu 3,5 pontos e expôs janelas em gravações.",
+      "Entregar os fatos da sessão trouxe o verdadeiro ganho. Lembrar o modelo de checar o ambiente subiu de 37,5% para 44,0%, fornecer os fatos saltou para 67,9% e explicitar a intenção chegou a 82,2%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Injetar o estado ativo da área de trabalho antes do plano",
+        "detail": "Envie títulos de janelas abertas, buffers sem salvar, status de compartilhamento de tela e conta logada já no contexto inicial do agente."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Trocar regras fixas de shell/tela por travas de contexto",
+        "detail": "Bloqueie gravações em segundo plano em arquivos com edição aberta e mude cliques visíveis para ações silenciosas durante chamadas ou gravações."
+      },
+      {
+        "timeframe": "Neste Trimestre",
+        "title": "Avaliar preservação de arquivos e avisos de espera",
+        "detail": "Cobre nos testes que arquivos vizinhos sigam intactos e que o agente avise quando um relatório ainda está em processamento em vez de travar no timeout."
+      }
+    ],
+    "watchOut": "Os testes rodam em desktops locais simulados com limite de 100 chamadas por tarefa e sem interação real de esclarecimento com o usuário."
+  },
+  "mentalModel": "Agentes de desktop falham menos por escolher a ferramenta errada do que por ignorar o que já está aberto, compartilhado ou sem salvar.",
+  "sources": [
+    {
+      "name": "Zhao, K., Li, C., Qu, X., Chow, W., Shen, H., Xia, Y., Li, J., Kong, L., Liu, S., Zhao, T., Zhi, C., & Yin, J. (2026). Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use. arXiv:2612.04217.",
+      "type": "Preprint Empírico",
+      "url": "https://arxiv.org/abs/2612.04217v1"
+    },
+    {
+      "name": "Zhao, K., Li, C., Qu, X., Chow, W., Shen, H., Xia, Y., Li, J., Kong, L., Liu, S., Zhao, T., Zhi, C., & Yin, J. (2026). Experimental results, model table, and channel-rule ablations in Shell or Screen? (v1). arXiv HTML.",
+      "type": "Texto Completo do Estudo",
+      "url": "https://arxiv.org/html/2612.04217v1"
+    }
+  ],
+  "initialComments": []
+}

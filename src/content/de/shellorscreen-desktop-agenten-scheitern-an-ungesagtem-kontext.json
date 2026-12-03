@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-203",
+  "translationKey": "shellorscreen-2026-computer-in-use-agents",
+  "lang": "de",
+  "slug": "shellorscreen-desktop-agenten-scheitern-an-ungesagtem-kontext",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "shellorscreen (207 aufgaben): 13 von 15 desktop-agenten scheitern über 50 %",
+  "title": "ShellOrScreen prüft 15 Desktop-Agenten am laufenden Rechner: 13 verfehlen die 50-Prozent-Marke, Kanalregeln bringen nur 1,6 Punkte",
+  "subtitle": "Claude Opus 5.5 erreicht 59,9 % und GPT-6 Astra 52,2 % über 207 Aufgaben mit aktiver Nutzung, während eingespielter Systemzustand sieben Modelle von 37,5 % auf 67,9 % hebt.",
+  "sourcePlatforms": [
+    "arXiv (2612.04217)",
+    "Zhejiang University / NUS / Tsinghua"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "15 Agenten auf Rechnern mit aktiver Parallelnutzung getestet",
+      "detail": "Zhao et al. (2026) prüften 207 Aufgaben, bei denen Bildschirmfreigaben, ungesicherte Entwürfe und offene Konten den Auftrag prägen."
+    },
+    "commoditized": {
+      "headline": "Statische Systemprompt-Regeln wie Shell vor Bildschirm",
+      "detail": "Routing-Regeln nach Anthropic- oder OpenAI-Muster hoben sieben Modelle nur um 1,6 Prozentpunkte; sichtbare UI-Pflicht senkte die Quote um 3,5 Punkte."
+    },
+    "newValue": {
+      "headline": "Vorab übermittelter Zustand von Fenstern, Freigaben und Dateien",
+      "detail": "Aktuelle Rechnerfakten steigerten den Schnitt über sieben Modelle von 37,5 % auf 67,9 % und halbierten die Modellspanne von 41,0 auf 18,0 Punkte."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine Studie vom Dezember 2026 testete 15 geschlossene und offene Modelle in [ShellOrScreen](https://arxiv.org/abs/2612.04217v1), einem Benchmark mit 207 Aufgaben am selben Rechner, an dem gerade gearbeitet wird.",
+      "Dreizehn der 15 Modelle lösten weniger als die Hälfte der Aufgaben: Claude Opus 5.5 führte mit 59,9 %, gefolgt von GPT-6 Astra mit 52,2 %, GPT-6.1 Sol mit 48,8 % und Qwen3.8 Flash-Next mit 41,5 %.",
+      "Feste [Kanal-Routing-Regeln](https://arxiv.org/html/2612.04217v1) (Vorgaben, ob Terminal oder GUI Vorrang hat) brachten nur +1,6 Prozentpunkte, während konkrete Fakten zur laufenden Sitzung die Erfolgsrate von 37,5 % auf 67,9 % anhoben."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Wer einem Desktop-Agenten aufträgt, ein Formular zu mailen oder Notizen zu sichern, beschreibt selten das offene Fenster davor. Für [ShellOrScreen](https://arxiv.org/abs/2612.04217v1) entwarfen Forschende 207 echte OS-Aufgaben genau um solche stillen Nebenbedingungen: eine laufende Bildschirmfreigabe im Call, ungespeicherte Entwürfe in einem geteilten Ordner oder das Postfach eines Angehörigen.",
+      "Sobald die Arbeit mit aktiven Nutzerprozessen kollidierte, fielen alle 15 Modelle ab. Claude Opus 5.5 lag gesamt bei 59,9 % (bei laufenden Aktivitäten nur 38,8 %), GPT-6 Astra bei 52,2 % und Gemini 4 Argon bei 35,3 %. Weil Claude Opus 5.5 jedoch rund doppelt so viele Schritte brauchte wie GPT-6-Modelle, fiel sein [schrittgewichteter Erfolg](https://arxiv.org/html/2612.04217v1) (eine Kennzahl, die Umwege gegenüber der Referenzroute abwertet) auf 12,0 % gegenüber 19,8 % bei GPT-6 Astra.",
+      "Gängige Prompt-Regeln verpufften weitgehend. Über 61 gepaarte Aufgaben bei sieben Modellen brachte eine Shell-First-Regel plus 1,6 Prozentpunkte, während erzwungene GUI-Klicks 3,5 Punkte kosteten und laufende Aufnahmen störten.",
+      "Den größten Sprung lieferte expliziter Systemkontext. Ein bloßer Prüfhinweis hob den Schnitt von 37,5 % auf 44,0 %, reale Sitzungsfakten steigerten ihn auf 67,9 % und ausformulierte Nutzerabsicht erreichte 82,2 %."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Aktiven Desktop-Zustand vorab in den Kontext laden",
+        "detail": "Übergib offene Fenstertitel, ungespeicherte Editor-Puffer, aktive Bildschirmfreigaben und angemeldete Konten vor dem ersten Planungsschritt."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Feste Shell-vor-UI-Regeln durch Zustandsprüfungen ersetzen",
+        "detail": "Sperre Hintergrund-Schreibzugriffe auf offene Dateien mit ungesicherten Änderungen und verlagere Aktionen bei aktiven Calls in den Hintergrund."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Erhaltungs- und Warte-Checks in Agenten-Evals einbauen",
+        "detail": "Prüfe, ob Nachbardateien unangetastet bleiben und der Agent bei laufenden Exporten aktiv meldet, statt still bis zum Timeout zu warten."
+      }
+    ],
+    "watchOut": "Die Aufgaben laufen in simulierten lokalen Desktop-Umgebungen mit maximal 100 Modellaufrufen und lassen keine laufenden Rückfragen an echte Nutzer zu."
+  },
+  "mentalModel": "Desktop-Agenten scheitern seltener am falschen Werkzeug als daran, dass sie offene, ungespeicherte oder geteilte Bildschirme übersehen.",
+  "sources": [
+    {
+      "name": "Zhao, K., Li, C., Qu, X., Chow, W., Shen, H., Xia, Y., Li, J., Kong, L., Liu, S., Zhao, T., Zhi, C., & Yin, J. (2026). Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use. arXiv:2612.04217.",
+      "type": "Empirisches Preprint",
+      "url": "https://arxiv.org/abs/2612.04217v1"
+    },
+    {
+      "name": "Zhao, K., Li, C., Qu, X., Chow, W., Shen, H., Xia, Y., Li, J., Kong, L., Liu, S., Zhao, T., Zhi, C., & Yin, J. (2026). Experimental results, model table, and channel-rule ablations in Shell or Screen? (v1). arXiv HTML.",
+      "type": "Volltext der Studie",
+      "url": "https://arxiv.org/html/2612.04217v1"
+    }
+  ],
+  "initialComments": []
+}

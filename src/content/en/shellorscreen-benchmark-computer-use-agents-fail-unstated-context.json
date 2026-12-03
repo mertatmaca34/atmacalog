@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-203",
+  "translationKey": "shellorscreen-2026-computer-in-use-agents",
+  "lang": "en",
+  "slug": "shellorscreen-benchmark-computer-use-agents-fail-unstated-context",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "shellorscreen (207 tasks): 13 of 15 desktop agents fail half of live-computer jobs",
+  "title": "ShellOrScreen Benchmarks 15 Desktop Agents on Live Computers: 13 Fail Over Half of Tasks, While Shell-First Rules Add 1.6 Points",
+  "subtitle": "Claude Opus 5.5 leads at 59.9% and GPT-6 Astra hits 52.2% across 207 tasks with ongoing user activity, whereas injecting live computer state lifts seven models from 37.5% to 67.9%.",
+  "sourcePlatforms": [
+    "arXiv (2612.04217)",
+    "Zhejiang University / NUS / Tsinghua"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Researchers tested 15 agents on computers with active users",
+      "detail": "Zhao et al. (2026) ran 207 desktop tasks where screen shares, unsaved edits, and open accounts shape what a user actually meant."
+    },
+    "commoditized": {
+      "headline": "Static shell-before-screen system prompt rules",
+      "detail": "Adding Anthropic or OpenAI style routing rules lifted 7-model accuracy by just 1.6 percentage points, while forcing screen actions dropped it by 3.5 points."
+    },
+    "newValue": {
+      "headline": "Pre-action snapshots of live window, share, and file state",
+      "detail": "Supplying live desktop facts raised 7-model success from 37.5% to 67.9% and cut the spread across models from 41.0 to 18.0 percentage points."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 2026 study tested 15 frontier and open-weight models on [ShellOrScreen](https://arxiv.org/abs/2612.04217v1), a 207-task benchmark where a personal assistant shares a computer with someone already working on it.",
+      "Thirteen of the 15 models solved fewer than half the tasks: Claude Opus 5.5 topped the table at 59.9%, followed by GPT-6 Astra at 52.2%, GPT-6.1 Sol at 48.8%, and Qwen3.8 Flash-Next at 41.5%.",
+      "Standard [channel routing rules](https://arxiv.org/html/2612.04217v1) (instructions telling agents when to prefer CLI commands versus GUI clicks) moved accuracy by only +1.6 percentage points, whereas passing live situational facts jumped average success from 37.5% to 67.9%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "When someone asks a desktop agent to email a form or save a draft, they rarely spell out what is already on their screen. In [ShellOrScreen](https://arxiv.org/abs/2612.04217v1), researchers built 207 real-OS tasks around those unstated facts: active Zoom screen shares, unsaved documents in shared folders, or a relative's open inbox.",
+      "All 15 models struggled whenever a task collided with ongoing user work. Claude Opus 5.5 led overall at 59.9% (just 38.8% on ongoing-activity tasks), GPT-6 Astra hit 52.2%, and Gemini 4 Argon scored 35.3%. Yet Claude Opus 5.5 also took roughly twice as many steps as GPT-6 models, lowering its [step-weighted success](https://arxiv.org/html/2612.04217v1) (a score that penalizes extra operations beyond a clean reference path) to 12.0% versus 19.8% for GPT-6 Astra.",
+      "Common prompt fixes barely helped. Across 61 matched tasks on seven models, adding a shell-first preference lifted success by 1.6 points, while forcing visible screen actions cut it by 3.5 points and disrupted live recordings.",
+      "Giving the agent live state worked far better than tweaking routing rules. Reminding models to inspect the workspace lifted success from 37.5% to 44.0%, injecting the relevant computer facts jumped it to 67.9%, and spelling out user intent reached 82.2%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Inject active desktop state before agent planning",
+        "detail": "Pass open window titles, dirty editor buffers, active screen-share status, and signed-in account metadata into the prompt instead of expecting agents to probe first."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Replace static CLI-vs-GUI rules with context checks",
+        "detail": "Gate background shell writes on dirty-file locks and switch visible GUI clicks to headless paths whenever screen sharing or recording is active."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Add preservation and stall-reporting assertions to evals",
+        "detail": "Grade agents on untouched files and require them to notify users on in-progress jobs rather than silently polling until timeout."
+      }
+    ],
+    "watchOut": "Tasks run on simulated local desktops with up to 100 model calls and fixed grader rubrics, and models may behave differently when allowed real back-and-forth clarification with users."
+  },
+  "mentalModel": "Desktop agents fail less from picking the wrong tool than from missing what is already open, unsaved, or shared on screen.",
+  "sources": [
+    {
+      "name": "Zhao, K., Li, C., Qu, X., Chow, W., Shen, H., Xia, Y., Li, J., Kong, L., Liu, S., Zhao, T., Zhi, C., & Yin, J. (2026). Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use. arXiv:2612.04217.",
+      "type": "Empirical Preprint",
+      "url": "https://arxiv.org/abs/2612.04217v1"
+    },
+    {
+      "name": "Zhao, K., Li, C., Qu, X., Chow, W., Shen, H., Xia, Y., Li, J., Kong, L., Liu, S., Zhao, T., Zhi, C., & Yin, J. (2026). Experimental results, model table, and channel-rule ablations in Shell or Screen? (v1). arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.04217v1"
+    }
+  ],
+  "initialComments": []
+}

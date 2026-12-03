@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-203",
+  "translationKey": "shellorscreen-2026-computer-in-use-agents",
+  "lang": "fr",
+  "slug": "shellorscreen-agents-bureau-echouent-sans-contexte-implicite",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "shellorscreen (207 tâches) : 13 agents sur 15 échouent plus d'une fois sur deux",
+  "title": "ShellOrScreen teste 15 agents sur poste actif : 13 échouent sur plus de la moitié des tâches, les règles de canal n'ajoutent que 1,6 point",
+  "subtitle": "Claude Opus 5.5 mène à 59,9 % et GPT-6 Astra atteint 52,2 % sur 207 tâches en cours d'usage, tandis que fournir l'état du poste fait passer sept modèles de 37,5 % à 67,9 %.",
+  "sourcePlatforms": [
+    "arXiv (2612.04217)",
+    "Zhejiang University / NUS / Tsinghua"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "15 agents évalués sur des ordinateurs en cours d'utilisation",
+      "detail": "Zhao et al. (2026) ont testé 207 tâches où partage d'écran, brouillons non enregistrés et comptes ouverts changent la bonne action."
+    },
+    "commoditized": {
+      "headline": "Règles système figées privilégiant le terminal sur l'écran",
+      "detail": "Ajouter des règles de routage façon Anthropic ou OpenAI n'a gagné que 1,6 point sur sept modèles, et imposer l'écran a coûté 3,5 points."
+    },
+    "newValue": {
+      "headline": "Capture préalable de l'état des fenêtres, partages et fichiers",
+      "detail": "Injecter les faits de la session a fait grimper le taux moyen de 37,5 % à 67,9 % et réduit l'écart entre modèles de 41,0 à 18,0 points."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une étude de décembre 2026 a testé 15 modèles propriétaires et ouverts sur [ShellOrScreen](https://arxiv.org/abs/2612.04217v1), un banc de 207 tâches où un assistant partage le poste d'une personne active.",
+      "Treize des 15 modèles ont réussi moins d'une tâche sur deux : Claude Opus 5.5 domine à 59,9 %, devant GPT-6 Astra à 52,2 %, GPT-6.1 Sol à 48,8 % et Qwen3.8 Flash-Next à 41,5 %.",
+      "Les [règles de routage de canal](https://arxiv.org/html/2612.04217v1) (consignes indiquant quand préférer la ligne de commande à l'interface graphique) n'apportent que +1,6 point, contre un bond de 37,5 % à 67,9 % quand l'agent reçoit l'état réel de la machine."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quand on demande à un assistant d'envoyer un formulaire ou d'archiver un document, on ne décrit presque jamais ce qui est ouvert à l'écran. Dans [ShellOrScreen](https://arxiv.org/abs/2612.04217v1), les chercheurs ont bâti 207 tâches système autour de ces non-dits : appel vidéo avec partage d'écran, notes non sauvegardées dans un dossier partagé ou boîte mail d'un proche restée ouverte.",
+      "Les 15 modèles ont peiné dès qu'une activité était en cours. Claude Opus 5.5 atteint 59,9 % au total (mais 38,8 % sur les tâches en direct), GPT-6 Astra 52,2 % et Gemini 4 Argon 35,3 %. Comme Claude Opus 5.5 exécute environ deux fois plus d'opérations que les modèles GPT-6, son [succès pondéré par les étapes](https://arxiv.org/html/2612.04217v1) (score qui pénalise les détours par rapport au chemin direct) tombe à 12,0 % contre 19,8 % pour GPT-6 Astra.",
+      "Les consignes statiques ont peu d'effet. Sur 61 tâches appariées et sept modèles, une règle favorisant le shell n'ajoute que 1,6 point, tandis qu'une préférence pour les clics visibles retire 3,5 points et gêne les enregistrements.",
+      "Transmettre les faits de la session change la donne. Rappeler de vérifier l'état monte à 44,0 %, injecter les faits actifs grimpe à 67,9 %, et préciser l'intention atteint 82,2 %."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Injecter l'état actif du poste avant la planification",
+        "detail": "Fournissez fenêtres ouvertes, tampons non enregistrés, partage d'écran actif et session connectée dès le départ au lieu d'attendre que l'agent sonde le bureau."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Remplacer les règles shell/écran fixes par des garde-fous",
+        "detail": "Bloquez les écritures en arrière-plan sur les fichiers modifiés non sauvés et basculez vers des actions silencieuses pendant un partage ou une capture."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Évaluer la préservation d'état et les alertes d'attente",
+        "detail": "Vérifiez dans vos tests que les autres fichiers restent intacts et que l'agent prévient l'utilisateur lorsqu'un traitement est encore en cours."
+      }
+    ],
+    "watchOut": "Les tests tournent sur des environnements locaux simulés limités à 100 appels par tâche, sans possibilité réelle de demander confirmation à l'utilisateur."
+  },
+  "mentalModel": "Les agents de bureau échouent moins par mauvais choix d'outil que parce qu'ils ignorent ce qui est déjà ouvert, partagé ou non sauvegardé.",
+  "sources": [
+    {
+      "name": "Zhao, K., Li, C., Qu, X., Chow, W., Shen, H., Xia, Y., Li, J., Kong, L., Liu, S., Zhao, T., Zhi, C., & Yin, J. (2026). Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use. arXiv:2612.04217.",
+      "type": "Prépublication Empirique",
+      "url": "https://arxiv.org/abs/2612.04217v1"
+    },
+    {
+      "name": "Zhao, K., Li, C., Qu, X., Chow, W., Shen, H., Xia, Y., Li, J., Kong, L., Liu, S., Zhao, T., Zhi, C., & Yin, J. (2026). Experimental results, model table, and channel-rule ablations in Shell or Screen? (v1). arXiv HTML.",
+      "type": "Texte Complet de l'Étude",
+      "url": "https://arxiv.org/html/2612.04217v1"
+    }
+  ],
+  "initialComments": []
+}
