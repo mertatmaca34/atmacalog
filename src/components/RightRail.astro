@@ -129,7 +129,7 @@ const {
         </span>
       </div>
 
-      <!-- Recommended (3/3 High Signal Unread Queue) -->
+      <!-- Recommended (90+ High Signal Unread Queue) -->
       <ul id="rr-priority-list" class="mt-3 space-y-2">
           {
             highUnreadDefault.map((item) => (
@@ -297,7 +297,7 @@ const {
 
         scoped.forEach(function (it) {
           if (reads.has(it.k)) return;
-          if (it.sr === 3) {
+          if ((typeof it.sc === 'number' && it.sc >= 90) || it.sr === 3) {
             unreadHigh.push(it);
           } else {
             unreadOther.push(it);
@@ -319,7 +319,7 @@ const {
             var caughtLi = document.createElement('li');
             caughtLi.className =
               'rounded-lg border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2.5 py-2 text-[11.5px] font-medium text-[var(--al-accent)]';
-            caughtLi.textContent = '✓ ' + (copy.allCaughtUp || 'All 3/3 caught up');
+            caughtLi.textContent = '✓ ' + (copy.allCaughtUp || 'All 90+ signals caught up');
             priorityListEl.appendChild(caughtLi);
 
             if (unreadOther.length > 0) {

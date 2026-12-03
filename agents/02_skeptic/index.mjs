@@ -1,80 +1,129 @@
 /**
- * Stage 02 — Skeptic (Strict Anti-Slop Worth-Publishing Gate)
+ * Stage 02 — Skeptic (Strict Anti-Slop Worth-Publishing Gate, 0-100 Rubric)
  * Default answer is REJECT. Exits cleanly with null if no candidate
- * clears the high bar so hourly runs publish nothing on quiet hours.
+ * clears the 75/100 bar so quiet hours publish nothing.
  */
 
 import { EDITORIAL_CHARTER, SKEPTIC_EVALUATION_SCHEMA } from '../pipeline/editorial-rules.mjs';
-import { isDuplicateCandidate } from '../pipeline/dedupe.mjs';
+import { isDuplicateCandidate, jaccardSimilarity, normalizeUrl, tokenizeTitle } from '../pipeline/dedupe.mjs';
 
 export const SKEPTIC_THRESHOLDS = {
-  minShiftScore: 2.2,
-  minShareScore: 2.2,
-  minCombinedScore: 4.6,
-  minHighCombinedScore: 5.5,
+  minTechScore: 34,        // out of 50 (50% weight)
+  minReliabilityScore: 17, // out of 25 (25% weight)
+  minSectorScore: 16,      // out of 25 (25% weight)
+  minPublishScore: 75,     // out of 100
+  minStructuralScore: 82,  // 82-89 => structural
+  minHighScore: 90,        // 90-100 => high (rare critical)
 };
 
-export const STRENGTH_TO_STARS = {
-  emerging: 1,
-  structural: 2,
-  high: 3,
-};
+function clamp(val, min, max) {
+  return Math.min(max, Math.max(min, Number.isFinite(val) ? val : 0));
+}
 
-export function resolveSignalStrength(ev, combined) {
+export function resolveScoreAndStrength(ev, rawScore, thresholds = SKEPTIC_THRESHOLDS) {
   const rec = ev?.recommendedStrength;
   const hasMandate = Boolean(ev?.hasUrgentActionOrMandate);
   const broadImpact = Boolean(ev?.broadMultiGroupImpact);
 
-  if (rec === 'emerging') {
-    return 'emerging';
+  let importanceScore = clamp(Math.round(rawScore), 0, 100);
+
+  if (rec === 'emerging' && importanceScore >= thresholds.minStructuralScore) {
+    importanceScore = thresholds.minStructuralScore - 1;
   }
-  if (
+
+  const qualifiesForHigh =
+    importanceScore >= thresholds.minHighScore &&
     (rec === 'high' || rec === undefined) &&
-    combined >= SKEPTIC_THRESHOLDS.minHighCombinedScore &&
     hasMandate &&
-    broadImpact
-  ) {
-    return 'high';
+    broadImpact;
+
+  if (importanceScore >= thresholds.minHighScore && !qualifiesForHigh) {
+    importanceScore = thresholds.minHighScore - 1;
   }
-  if (!rec && combined < 4.9) {
-    return 'emerging';
-  }
-  return 'structural';
+
+  const signalStrength =
+    importanceScore >= thresholds.minHighScore
+      ? 'high'
+      : importanceScore >= thresholds.minStructuralScore
+        ? 'structural'
+        : 'emerging';
+
+  return { importanceScore, signalStrength };
 }
 
 export function evaluateSkepticVerdict(ev, thresholds = SKEPTIC_THRESHOLDS) {
-  const shiftScore = Number(ev?.workflowShiftScore || 0);
-  const shareScore = Number(ev?.shareabilityScore || 0);
-  const combined = +(shiftScore + shareScore).toFixed(2);
+  const techScore = clamp(Number(ev?.techImportanceScore || 0), 0, 50);
+  const reliabilityScore = clamp(Number(ev?.sourceReliabilityScore || 0), 0, 25);
+  const sectorScore = clamp(Number(ev?.sectorImpactScore || 0), 0, 25);
+  const rawScore = Math.round(techScore + reliabilityScore + sectorScore);
+
+  const { importanceScore, signalStrength } = resolveScoreAndStrength(ev, rawScore, thresholds);
+
   const passed =
     Boolean(ev?.hasPrimarySource) &&
     Boolean(ev?.hasHardEvidence) &&
     Boolean(ev?.notDuplicateOrSlop) &&
     Boolean(ev?.worthPublishingNow) &&
-    shiftScore >= thresholds.minShiftScore &&
-    shareScore >= thresholds.minShareScore &&
-    combined >= thresholds.minCombinedScore;
-
-  const signalStrength = resolveSignalStrength(ev, combined);
-  const importanceStars = STRENGTH_TO_STARS[signalStrength];
+    techScore >= thresholds.minTechScore &&
+    reliabilityScore >= thresholds.minReliabilityScore &&
+    sectorScore >= thresholds.minSectorScore &&
+    importanceScore >= thresholds.minPublishScore;
 
   return {
     passed,
-    combined,
-    shiftScore: +shiftScore.toFixed(2),
-    shareScore: +shareScore.toFixed(2),
+    importanceScore,
+    rawScore,
+    techScore: +techScore.toFixed(1),
+    reliabilityScore: +reliabilityScore.toFixed(1),
+    sectorScore: +sectorScore.toFixed(1),
     signalStrength,
-    importanceStars,
     importanceReason: String(ev?.importanceReason || '').trim(),
     rejectReason: passed
       ? ''
       : ev?.rejectReason ||
-        `Below threshold (shift=${shiftScore.toFixed(2)}, share=${shareScore.toFixed(2)}, combined=${combined.toFixed(2)}/6.0)`,
+        `Below ${thresholds.minPublishScore}/100 threshold (${importanceScore}/100 | tech=${techScore.toFixed(1)}/50, reliability=${reliabilityScore.toFixed(1)}/25, sector=${sectorScore.toFixed(1)}/25)`,
   };
 }
 
-export async function runSkepticGate(llm, candidates, inventory) {
-  console.log('\n[02 SKEPTIC] Evaluating candidates through strict worth-publishing gate...');
+export function selectPassingWinners(scored, { maxWinners = 6, titleThreshold = 0.45 } = {}) {
+  const sortedPassing = (scored || [])
+    .filter((s) => s?.passed)
+    .sort((a, b) => b.importanceScore - a.importanceScore);
+
+  const selected = [];
+  const selectedUrls = new Set();
+  const selectedTokens = [];
+
+  for (const item of sortedPassing) {
+    if (selected.length >= maxWinners) break;
+    const urls = Array.isArray(item.candidate?.primaryUrls)
+      ? item.candidate.primaryUrls
+      : item.candidate?.url
+        ? [item.candidate.url]
+        : [];
+    const hasOverlapUrl = urls.some((u) => {
+      const norm = normalizeUrl(u);
+      return norm && selectedUrls.has(norm);
+    });
+    if (hasOverlapUrl) continue;
+
+    const candTokens = tokenizeTitle(item.candidate?.title || '');
+    const hasOverlapTitle = selectedTokens.some((toks) => jaccardSimilarity(candTokens, toks) >= titleThreshold);
+    if (hasOverlapTitle) continue;
+
+    selected.push(item);
+    for (const u of urls) {
+      const norm = normalizeUrl(u);
+      if (norm) selectedUrls.add(norm);
+    }
+    selectedTokens.push(candTokens);
+  }
+
+  return selected;
+}
+
+export async function runSkepticBatch(llm, candidates, inventory, { maxWinners = 6 } = {}) {
+  console.log('\n[02 SKEPTIC] Evaluating candidates on 0-100 rubric (50% tech / 25% reliability / 25% sector)...');
 
   const preFiltered = [];
   for (const c of candidates) {
@@ -87,33 +136,41 @@ export async function runSkepticGate(llm, candidates, inventory) {
   }
 
   if (!preFiltered.length) {
-    return null;
+    return [];
   }
 
   const recentHighBlock = (inventory.recentHighTitles || []).length
     ? inventory.recentHighTitles.map((t) => `- ${t}`).join('\n')
-    : '- (None yet — apply strict 3-star criteria)';
+    : '- (None yet — apply strict 90+ criteria)';
 
   const prompt = `
-You are AtmacaLog's ruthless Skeptic editor running every 10 minutes with up to a 6-month lookback window.
+You are AtmacaLog's ruthless Skeptic editor running every hour with up to a 6-month lookback window.
 Your default decision is REJECT ("paylaşmaya değer içerik yoksa paylaşma").
-It is FAR better to publish ZERO posts in this 10-minute cycle than to publish a mediocre update, rumor, incremental feature tweak, or duplicate angle.
+It is FAR better to publish ZERO posts in this hourly cycle than to publish a mediocre update, rumor, incremental feature tweak, or duplicate angle.
+Multiple candidates MAY pass in the same hourly cycle if—and ONLY if—each one independently clears the 75/100 bar and all component floors. If none clear the bar, reject all.
 However, high-engagement OR genuinely important developments from the past 6 months that we have NOT covered yet ARE welcome when backed by primary evidence and dated to their original publication date.
 
-Score each candidate strictly:
+Evaluate each candidate strictly on a 100-POINT RUBRIC:
 - hasPrimarySource: backed by peer-reviewed paper, official statute/ruling, official lab launch with concrete specs/pricing, or institutional dataset.
 - hasHardEvidence: concrete verifiable metrics, sample sizes, fines, prices, or compliance deadlines (NOT vague marketing claims).
 - notDuplicateOrSlop: genuinely distinct from every existing published article below and free of AI hype/listicle slop.
 - worthPublishingNow: is this a high-engagement or genuinely important milestone (from today or the past 6 months) that professionals in its field should read?
-- workflowShiftScore (0 to 3): 0=noise, 1=interesting tech news only, 2=clear operational/economic/legal shift, 3=major structural shift.
-- shareabilityScore (0 to 3): 0=filler, 1=routine, 2=bookmark-worthy / strong community engagement, 3=must-read breakthrough.
 
-IMPORTANCE STAR RATING (1-3 STARS -> recommendedStrength):
-- "emerging" (1 Star): Early radar / niche / watch-only (small feasibility study, preliminary preprint, narrow tool/topic; no urgent action today).
-- "structural" (2 Stars): Concrete workflow / cost / UX / legal shift (DEFAULT bar for most worthy signals).
-- "high" (3 Stars): RARE (~10-20% max). Set BOTH hasUrgentActionOrMandate=true AND broadMultiGroupImpact=true ONLY if it meets the profession-specific 3-star cap in the Editorial Charter AND matches the severity of these recent 3-star benchmarks:
+100-POINT WEIGHTED SCORING (Total = techImportanceScore + sourceReliabilityScore + sectorImpactScore):
+1. techImportanceScore (0 to 50 — 50% weight, "Çıkan teknolojinin önemi"):
+   0-20=noise/trivial tweak, 21-33=interesting but incremental, 34-41=clear technical/regulatory/clinical milestone, 42-50=major breakthrough or >=50% cost/capability discontinuity.
+2. sourceReliabilityScore (0 to 25 — 25% weight, "Doğruluk ve Kaynak Güvenilirliği"):
+   0-10=unverified/weak, 11-16=thin evidence or small sample, 17-21=solid primary source with verifiable numbers, 22-25=gold-standard peer-reviewed RCT, enacted statute/ruling, or canonical official specs.
+3. sectorImpactScore (0 to 25 — 25% weight, "Sektöre etkisi"):
+   0-10=negligible impact, 11-15=niche curiosity, 16-20=clear shift in daily professional workflows/billing/UX, 21-25=broad multi-group or mandatory industry-wide shift.
+
+SCORE TIERS & PUBLISHING BAR (75/100 minimum to pass):
+- < 75: REJECT.
+- 75–81 ("emerging"): Early radar / niche / watch-only (preliminary preprint, small feasibility study, narrow tool; no urgent action today).
+- 82–89 ("structural"): Concrete workflow / cost / UX / legal shift (DEFAULT bar for most worthy signals).
+- 90–100 ("high"): RARE (~10-20% max). Set BOTH hasUrgentActionOrMandate=true AND broadMultiGroupImpact=true ONLY if it meets the profession-specific 90+ cap in the Editorial Charter AND matches the severity of these recent 90+ benchmarks:
 ${recentHighBlock}
-- importanceReason: 1 concise sentence explaining why it warrants 1, 2, or 3 stars.
+- importanceReason: 1 concise sentence explaining the 0-100 score and tier.
 
 EXISTING PUBLISHED SIGNALS (DO NOT DUPLICATE):
 ${inventory.existingTitles.map((t) => `- ${t}`).join('\n')}
@@ -140,18 +197,21 @@ ${JSON.stringify(preFiltered.map((c, idx) => ({ candidateIndex: idx, ...c })), n
 
   for (const item of scored) {
     const tag = item.passed ? 'PASS' : 'REJECT';
-    const stars = '★'.repeat(item.importanceStars) + '☆'.repeat(3 - item.importanceStars);
     console.log(
-      `  [${tag}] (${item.combined}/6.0 | ${stars} ${item.signalStrength} | shift=${item.shiftScore} share=${item.shareScore}) [${item.candidate.profession}] ${item.candidate.title}`
+      `  [${tag}] (${item.importanceScore}/100 | ${item.signalStrength} | tech=${item.techScore}/50 rel=${item.reliabilityScore}/25 sec=${item.sectorScore}/25) [${item.candidate.profession}] ${item.candidate.title}`
     );
     if (item.passed && item.importanceReason) {
-      console.log(`           ★ ${item.importanceReason}`);
+      console.log(`           -> ${item.importanceReason}`);
     }
     if (!item.passed && item.rejectReason) {
       console.log(`           -> ${item.rejectReason}`);
     }
   }
 
-  const passing = scored.filter((s) => s.passed).sort((a, b) => b.combined - a.combined);
-  return passing[0] || null;
+  return selectPassingWinners(scored, { maxWinners });
+}
+
+export async function runSkepticGate(llm, candidates, inventory) {
+  const winners = await runSkepticBatch(llm, candidates, inventory, { maxWinners: 1 });
+  return winners[0] || null;
 }

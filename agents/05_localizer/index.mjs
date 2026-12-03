@@ -37,6 +37,7 @@ function lockLocalizedMetadata(localized, canonicalEn, lang) {
   localized.profession = canonicalEn.profession;
   localized.secondaryProfessions = canonicalEn.secondaryProfessions || [];
   localized.signalStrength = canonicalEn.signalStrength;
+  localized.importanceScore = canonicalEn.importanceScore;
   localized.stats = { likes: 0, comments: 0, saves: 0 };
   localized.initialComments = [];
   return localized;

@@ -2,7 +2,7 @@
 import { RANKING_COPY } from '../data/model-rankings';
 import { formatSignalDate, UI, type Lang } from '../i18n/ui';
 import type { SignalData } from '../lib/signals';
-import SignalStars from './SignalStars.astro';
+import SignalScore from './SignalScore.astro';
 
 interface Props {
   lang: Lang;
@@ -95,7 +95,7 @@ const weekLabel = t.sidebarNav.allWindow;
                       {shortDate}
                     </time>
                   </span>
-                  <SignalStars strength={item.signalStrength} lang={lang} compact />
+                  <SignalScore score={item.importanceScore} strength={item.signalStrength} lang={lang} compact />
                 </span>
               </a>
             </li>

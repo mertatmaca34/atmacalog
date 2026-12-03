@@ -10,7 +10,7 @@
  *  05_localizer   -> 6-language cultural adaptation (en, es, de, fr, pt, tr) + atomic write & validation
  *
  * Usage:
- *   node agents/pipeline/daily-signal.mjs [--dry-run] [--profession=law] [--topic="..."] [--force] [--max-per-day=2] [--cooldown-hours=4]
+ *   node agents/pipeline/daily-signal.mjs [--dry-run] [--profession=law] [--topic="..."] [--force] [--max-per-day=24] [--max-per-run=6] [--cooldown-hours=0]
  */
 
 import fs from 'node:fs';
@@ -18,10 +18,10 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { LANGS, PROFESSIONS } from './editorial-rules.mjs';
-import { checkCadenceGate, loadInventory } from './dedupe.mjs';
+import { checkCadenceGate, isDuplicateCandidate, loadInventory, recordSignalInInventory } from './dedupe.mjs';
 import { LlmClient, resolveProviderConfig } from './llm-client.mjs';
 import { runScout } from '../01_scout/index.mjs';
-import { runSkepticGate } from '../02_skeptic/index.mjs';
+import { runSkepticBatch, SKEPTIC_THRESHOLDS } from '../02_skeptic/index.mjs';
 import { runSynthesizer } from '../03_synthesizer/index.mjs';
 import { runHumanizer } from '../04_humanizer/index.mjs';
 import { runLocalizer, writeBundleAtomically } from '../05_localizer/index.mjs';
@@ -38,6 +38,9 @@ function parseArgs(argv) {
     topic: null,
     lookbackDays: Number(process.env.ATMACALOG_LOOKBACK_DAYS || 180),
     maxPerDay: Number(process.env.ATMACALOG_MAX_SIGNALS_PER_DAY || 24),
+    maxPerRun: Number(process.env.ATMACALOG_MAX_POSTS_PER_RUN || 6),
+    maxCandidates: Number(process.env.ATMACALOG_MAX_CANDIDATES || 12),
+    maxFeedItems: Number(process.env.ATMACALOG_SCOUT_FEED_LIMIT || 90),
     cooldownHours: Number(process.env.ATMACALOG_COOLDOWN_HOURS ?? 0),
   };
 
@@ -55,6 +58,15 @@ function parseArgs(argv) {
     } else if (arg.startsWith('--max-per-day=')) {
       const n = Number(arg.slice('--max-per-day='.length));
       if (Number.isFinite(n) && n >= 1) opts.maxPerDay = n;
+    } else if (arg.startsWith('--max-per-run=')) {
+      const n = Number(arg.slice('--max-per-run='.length));
+      if (Number.isFinite(n) && n >= 1) opts.maxPerRun = n;
+    } else if (arg.startsWith('--max-candidates=')) {
+      const n = Number(arg.slice('--max-candidates='.length));
+      if (Number.isFinite(n) && n >= 1) opts.maxCandidates = n;
+    } else if (arg.startsWith('--max-feed-items=')) {
+      const n = Number(arg.slice('--max-feed-items='.length));
+      if (Number.isFinite(n) && n >= 1) opts.maxFeedItems = n;
     } else if (arg.startsWith('--cooldown-hours=')) {
       const n = Number(arg.slice('--cooldown-hours='.length));
       if (Number.isFinite(n) && n >= 0) opts.cooldownHours = n;
@@ -96,11 +108,12 @@ async function main() {
   const llm = new LlmClient(providerCfg);
   llm.ensureConfigured();
 
-  const inventory = loadInventory(CONTENT_DIR);
+  let inventory = loadInventory(CONTENT_DIR);
   const lastPublishedIso = getLastContentCommitIso();
+  const effectiveMaxPerRun = opts.topic ? 1 : opts.maxPerRun;
 
   console.log(
-    `AtmacaLog 5-Stage Pipeline | Provider: ${providerCfg.provider} (${providerCfg.model}) | Date: ${inventory.todayIso} | Lookback: ${opts.lookbackDays}d | Next ID: ${inventory.nextId} | Dry-Run: ${opts.dryRun}`
+    `AtmacaLog 5-Stage Pipeline | Provider: ${providerCfg.provider} (${providerCfg.model}) | Date: ${inventory.todayIso} | Lookback: ${opts.lookbackDays}d | Next ID: ${inventory.nextId} | MaxPerRun: ${effectiveMaxPerRun} | Dry-Run: ${opts.dryRun}`
   );
   console.log('Current profession inventory (EN):', inventory.professionCounts);
 
@@ -123,32 +136,70 @@ async function main() {
     return;
   }
 
-  const winner = await runSkepticGate(llm, candidates, inventory);
-  if (!winner) {
+  const winners = await runSkepticBatch(llm, candidates, inventory, { maxWinners: effectiveMaxPerRun });
+  if (!winners.length) {
     console.log('\nNO_WORTHY_SIGNAL_NOW: Zero candidates cleared the Skeptic worth-publishing bar. Publishing nothing.');
     return;
   }
 
-  const winnerStars = '★'.repeat(winner.importanceStars || 2) + '☆'.repeat(3 - (winner.importanceStars || 2));
   console.log(
-    `\n[WINNER SELECTED] ${winner.candidate.title} (${winner.combined}/6.0 | ${winnerStars} ${winner.signalStrength || 'structural'} via ${winner.engine})`
+    `\n[SKEPTIC PASSED] ${winners.length} candidate(s) cleared the ${SKEPTIC_THRESHOLDS.minPublishScore}/100 publishing bar (max per run: ${effectiveMaxPerRun}).`
   );
 
-  const draftEn = await runSynthesizer(llm, winner, inventory, opts);
-  const polishedEn = await runHumanizer(llm, draftEn);
-  const bundle = await runLocalizer(llm, polishedEn);
+  let publishedCount = 0;
+  let errorCount = 0;
 
-  if (opts.dryRun) {
-    console.log('\n[DRY RUN] Generated validated 6-language bundle (not written to disk):');
-    for (const lang of LANGS) {
-      console.log(`  - src/content/${lang}/${bundle[lang].slug}.json :: ${bundle[lang].title}`);
+  for (const [idx, winner] of winners.entries()) {
+    if (!opts.force && !opts.dryRun && !opts.topic && inventory.publishedTodayCount >= opts.maxPerDay) {
+      console.log(
+        `\n[DAILY CAP REACHED] ${inventory.publishedTodayCount}/${opts.maxPerDay} signals published on ${inventory.todayIso}. Stopping batch.`
+      );
+      break;
     }
-    return;
+
+    const dupCheck = isDuplicateCandidate(winner.candidate, inventory);
+    if (dupCheck.duplicate) {
+      console.log(`\n[SKIP-IN-BATCH-DEDUPE] ${winner.candidate.title} -> ${dupCheck.reason}`);
+      continue;
+    }
+
+    console.log(
+      `\n[WINNER ${idx + 1}/${winners.length}] ${winner.candidate.title} (${winner.importanceScore}/100 | ${winner.signalStrength || 'structural'} via ${winner.engine})`
+    );
+
+    try {
+      const draftEn = await runSynthesizer(llm, winner, inventory, opts);
+      const polishedEn = await runHumanizer(llm, draftEn);
+      const bundle = await runLocalizer(llm, polishedEn);
+
+      if (opts.dryRun) {
+        console.log(`\n[DRY RUN] Generated validated 6-language bundle (${bundle.en.id}, not written to disk):`);
+        for (const lang of LANGS) {
+          console.log(`  - src/content/${lang}/${bundle[lang].slug}.json :: ${bundle[lang].title}`);
+        }
+        recordSignalInInventory(inventory, bundle.en, winner.candidate.primaryUrls);
+        publishedCount += 1;
+        continue;
+      }
+
+      const { globalCheck } = writeBundleAtomically(bundle, CONTENT_DIR);
+      publishedCount += 1;
+      console.log(
+        `\n[PUBLISHED ${publishedCount}] ${bundle.en.id} (${bundle.en.title}) across ${LANGS.join('/').toUpperCase()}. Total signals: ${globalCheck.signalCount} (${globalCheck.fileCount} files).`
+      );
+      inventory = loadInventory(CONTENT_DIR);
+    } catch (err) {
+      errorCount += 1;
+      console.error(`\n[WARN] Failed to publish "${winner.candidate.title}": ${err?.message || err}`);
+    }
   }
 
-  const { globalCheck } = writeBundleAtomically(bundle, CONTENT_DIR);
+  if (publishedCount === 0 && errorCount > 0) {
+    throw new Error(`All ${errorCount} passing candidate(s) failed during synthesis/humanization/localization.`);
+  }
+
   console.log(
-    `\nSUCCESS: Published ${inventory.nextId} (${bundle.en.title}) across ${LANGS.join('/').toUpperCase()}. Total signals: ${globalCheck.signalCount} (${globalCheck.fileCount} files).`
+    `\n${opts.dryRun ? '[DRY RUN COMPLETE]' : 'SUCCESS:'} Processed ${publishedCount} signal(s) in this hourly cycle.`
   );
 }
 

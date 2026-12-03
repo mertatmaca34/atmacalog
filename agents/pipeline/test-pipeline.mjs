@@ -13,12 +13,14 @@ import {
   jaccardSimilarity,
   loadInventory,
   normalizeUrl,
+  recordSignalInInventory,
   resolveSignalPublishedDate,
   slugifyAscii,
   tokenizeTitle,
 } from './dedupe.mjs';
 import { resolveProviderConfig } from './llm-client.mjs';
-import { evaluateSkepticVerdict } from '../02_skeptic/index.mjs';
+import { interleaveSourceItems } from '../01_scout/index.mjs';
+import { evaluateSkepticVerdict, selectPassingWinners } from '../02_skeptic/index.mjs';
 import { validateAllContent, validateSignalObject } from './validate-content.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -88,74 +90,91 @@ const allowedForce = checkCadenceGate({
 });
 assert.equal(allowedForce.allowed, true, 'Force flag should bypass cadence gate');
 
-// 6. Skeptic strict worth-publishing gate
+// 6. Skeptic strict worth-publishing gate (0-100 rubric: 50% tech, 25% reliability, 25% sector)
 const weakVerdict = evaluateSkepticVerdict({
   hasPrimarySource: true,
   hasHardEvidence: true,
   notDuplicateOrSlop: true,
   worthPublishingNow: true,
-  workflowShiftScore: 1.8,
-  shareabilityScore: 2.0,
+  techImportanceScore: 30,
+  sourceReliabilityScore: 20,
+  sectorImpactScore: 18,
 });
-assert.equal(weakVerdict.passed, false, 'Weak candidate must be rejected');
+assert.equal(weakVerdict.passed, false, 'Weak candidate below 75/100 must be rejected');
+assert.equal(weakVerdict.importanceScore, 68);
+
+const floorFailVerdict = evaluateSkepticVerdict({
+  hasPrimarySource: true,
+  hasHardEvidence: true,
+  notDuplicateOrSlop: true,
+  worthPublishingNow: true,
+  techImportanceScore: 48,
+  sourceReliabilityScore: 14,
+  sectorImpactScore: 18,
+});
+assert.equal(floorFailVerdict.passed, false, 'Candidate failing source reliability floor must be rejected even at 80/100');
 
 const strongVerdict = evaluateSkepticVerdict({
   hasPrimarySource: true,
   hasHardEvidence: true,
   notDuplicateOrSlop: true,
   worthPublishingNow: true,
-  workflowShiftScore: 2.5,
-  shareabilityScore: 2.6,
+  techImportanceScore: 43,
+  sourceReliabilityScore: 22,
+  sectorImpactScore: 21,
 });
-assert.equal(strongVerdict.passed, true, 'Strong primary-source candidate should pass');
-assert.equal(strongVerdict.signalStrength, 'structural', 'Default strong candidate should be 2-star structural');
-assert.equal(strongVerdict.importanceStars, 2);
+assert.equal(strongVerdict.passed, true, 'Strong primary-source candidate (>=75) should pass');
+assert.equal(strongVerdict.importanceScore, 86);
+assert.equal(strongVerdict.signalStrength, 'structural', '82-89 candidate should be structural');
 
 const cappedHighVerdict = evaluateSkepticVerdict({
   hasPrimarySource: true,
   hasHardEvidence: true,
   notDuplicateOrSlop: true,
   worthPublishingNow: true,
-  workflowShiftScore: 2.9,
-  shareabilityScore: 2.8,
+  techImportanceScore: 47,
+  sourceReliabilityScore: 23,
+  sectorImpactScore: 23,
   hasUrgentActionOrMandate: false,
   broadMultiGroupImpact: true,
   recommendedStrength: 'high',
 });
 assert.equal(cappedHighVerdict.passed, true);
-assert.equal(cappedHighVerdict.signalStrength, 'structural', 'Must cap 3-star high to 2-star structural without urgent mandate');
-assert.equal(cappedHighVerdict.importanceStars, 2);
+assert.equal(cappedHighVerdict.importanceScore, 89, 'Must cap >=90 score to 89 without urgent mandate');
+assert.equal(cappedHighVerdict.signalStrength, 'structural', 'Must cap 90+ high to structural without urgent mandate');
 
 const trueHighVerdict = evaluateSkepticVerdict({
   hasPrimarySource: true,
   hasHardEvidence: true,
   notDuplicateOrSlop: true,
   worthPublishingNow: true,
-  workflowShiftScore: 2.9,
-  shareabilityScore: 2.8,
+  techImportanceScore: 47,
+  sourceReliabilityScore: 24,
+  sectorImpactScore: 23,
   hasUrgentActionOrMandate: true,
   broadMultiGroupImpact: true,
   recommendedStrength: 'high',
   importanceReason: 'Binding EU compliance deadline with turnover penalties across companies.',
 });
 assert.equal(trueHighVerdict.passed, true);
-assert.equal(trueHighVerdict.signalStrength, 'high', 'True urgent + broad high-score candidate should earn 3 stars');
-assert.equal(trueHighVerdict.importanceStars, 3);
+assert.equal(trueHighVerdict.importanceScore, 94);
+assert.equal(trueHighVerdict.signalStrength, 'high', 'True urgent + broad >=90 candidate should earn high priority');
 
 const emergingVerdict = evaluateSkepticVerdict({
   hasPrimarySource: true,
   hasHardEvidence: true,
   notDuplicateOrSlop: true,
   worthPublishingNow: true,
-  workflowShiftScore: 2.3,
-  shareabilityScore: 2.4,
+  techImportanceScore: 38,
+  sourceReliabilityScore: 20,
+  sectorImpactScore: 20,
   hasUrgentActionOrMandate: false,
   broadMultiGroupImpact: false,
   recommendedStrength: 'emerging',
 });
 assert.equal(emergingVerdict.passed, true);
-assert.equal(emergingVerdict.signalStrength, 'emerging', 'Early radar candidate should be 1-star emerging');
-assert.equal(emergingVerdict.importanceStars, 1);
+assert.equal(emergingVerdict.importanceScore, 78);
+assert.equal(emergingVerdict.signalStrength, 'emerging', '75-81 early radar candidate should be emerging');
 
 assert.ok(Array.isArray(inventory.recentHighTitles) && inventory.recentHighTitles.length <= 6);
 
@@ -179,6 +198,7 @@ const sloppyDraft = {
   profession: 'law',
   secondaryProfessions: [],
   signalStrength: 'high',
+  importanceScore: 93,
   gundemTitle: 'test gundem basligi',
   title: 'Test başlığı yeterince uzun',
   subtitle: 'Kritik bir yanılgı oluştu ve uzun raporlar pratik koruma üretmiyor.',
@@ -219,11 +239,72 @@ assert.equal(resolveSignalPublishedDate('2026-12-25', '2026-12-01', 180), '2026-
 assert.equal(resolveSignalPublishedDate('2025-01-10', '2026-12-01', 180), '2026-12-01', 'Should fall back when older than lookback window');
 assert.equal(resolveSignalPublishedDate('', '2026-12-01', 180), '2026-12-01', 'Should fall back on missing date');
 
-// 10. Full 6-language content validation parity
+// 10. Hourly batch helpers: round-robin feed interleaving, Skeptic batch gate, and sequential inventory update
+const interleaved = interleaveSourceItems([
+  ['a1', 'a2', 'a3'],
+  ['b1'],
+  ['c1', 'c2'],
+]);
+assert.deepEqual(interleaved, ['a1', 'b1', 'c1', 'a2', 'c2', 'a3'], 'Scout should interleave items across feeds');
+
+const nonePassed = selectPassingWinners([
+  { ...weakVerdict, candidate: { title: 'Weak 1', primaryUrls: ['https://example.org/w1'] } },
+  { ...floorFailVerdict, candidate: { title: 'Weak 2', primaryUrls: ['https://example.org/w2'] } },
+]);
+assert.equal(nonePassed.length, 0, 'Hourly batch must publish 0 posts when nothing clears the importance bar');
+
+const multiPassed = selectPassingWinners(
+  [
+    { ...emergingVerdict, candidate: { title: 'Emerging OECD Audit', primaryUrls: ['https://oecd.org/a1'] } },
+    { ...trueHighVerdict, candidate: { title: 'EU AI Act Binding Deadline', primaryUrls: ['https://eur-lex.europa.eu/a2'] } },
+    { ...strongVerdict, candidate: { title: 'EU AI Act Binding Deadline Followup', primaryUrls: ['https://eur-lex.europa.eu/a2?ref=dup'] } },
+    { ...strongVerdict, candidate: { title: 'PubMed Randomized AI Clinical Trial', primaryUrls: ['https://pubmed.ncbi.nlm.nih.gov/999/'] } },
+    { ...weakVerdict, candidate: { title: 'Weak Rumor Blog Post', primaryUrls: ['https://example.org/rumor'] } },
+  ],
+  { maxWinners: 6 }
+);
+assert.equal(multiPassed.length, 3, 'Should keep all non-overlapping signals passing >=75/100 and drop failing/duplicate ones');
+assert.equal(multiPassed[0].importanceScore, 94, 'Should sort batch winners descending by importanceScore');
+assert.equal(multiPassed[1].importanceScore, 86);
+assert.equal(multiPassed[2].importanceScore, 78);
+
+const cappedBatch = selectPassingWinners(multiPassed, { maxWinners: 2 });
+assert.equal(cappedBatch.length, 2, 'Should respect maxWinners per hourly run');
+
+const clonedInv = {
+  nextId: 'SIG-2026-500',
+  todayIso: '2026-12-03',
+  publishedTodayCount: 1,
+  existingKeys: ['existing-key'],
+  existingTitles: [],
+  existingTitleTokens: [],
+  existingUrls: [],
+  existingUrlsSet: new Set(),
+  professionCounts: { software: 1, medicine: 0, law: 0, design: 0, psychology: 0, student: 0 },
+  priorityProfessions: ['medicine', 'law', 'design'],
+};
+recordSignalInInventory(clonedInv, {
+  id: 'SIG-2026-500',
+  translationKey: 'new-key',
+  title: 'PubMed Randomized AI Clinical Trial',
+  gundemTitle: 'pubmed clinical trial',
+  profession: 'medicine',
+  publishedAt: '2026-12-03',
+  sources: [{ url: 'https://pubmed.ncbi.nlm.nih.gov/999/' }],
+});
+assert.equal(clonedInv.nextId, 'SIG-2026-501', 'Should increment sequential ID in-batch');
+assert.equal(clonedInv.publishedTodayCount, 2, 'Should increment daily count when publishedAt matches todayIso');
+assert.equal(
+  isDuplicateCandidate({ title: 'Different Title', primaryUrls: ['https://pubmed.ncbi.nlm.nih.gov/999/?utm_source=x'] }, clonedInv).duplicate,
+  true,
+  'Should catch duplicate URL within the same hourly batch'
+);
+
+// 11. Full 6-language content validation parity
 const validation = validateAllContent();
 assert.equal(validation.ok, true, `Content validation failed: ${validation.errors.join('; ')}`);
 assert.equal(validation.fileCount, validation.signalCount * 6, 'Every signal must exist in all 6 languages');
 
 console.log(
-  `[PIPELINE TESTS PASSED] Deduplication, cadence gate, 6-month original dating, Skeptic thresholds, anti-slop negative constraints, provider auto-detection, and 6-lang parity (${validation.fileCount} files) verified.`
+  `[PIPELINE TESTS PASSED] Deduplication, cadence gate, 6-month original dating, Skeptic batch & thresholds, anti-slop negative constraints, provider auto-detection, and 6-lang parity (${validation.fileCount} files) verified.`
 );

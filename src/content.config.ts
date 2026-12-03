@@ -73,6 +73,7 @@ const signalSchema = z.object({
   profession: z.enum(PROFESSIONS),
   secondaryProfessions: z.array(z.enum(PROFESSIONS)).optional().default([]),
   signalStrength: z.enum(['high', 'emerging', 'structural']),
+  importanceScore: z.number().int().min(0).max(100),
   gundemTitle: z.string().trim().min(6).max(95),
   title: z.string().trim().min(10).max(165),
   subtitle: z.string().trim().min(15).max(320),

@@ -17,6 +17,7 @@ export async function getAllSignals(): Promise<SignalData[]> {
     .sort(
       (a, b) =>
         b.publishedAt.localeCompare(a.publishedAt) ||
+        b.importanceScore - a.importanceScore ||
         STRENGTH_RANK[b.signalStrength] - STRENGTH_RANK[a.signalStrength] ||
         a.id.localeCompare(b.id)
     );
@@ -31,6 +32,7 @@ export function getGundemSignals(signals: SignalData[]): SignalData[] {
   return [...signals].sort(
     (a, b) =>
       b.publishedAt.localeCompare(a.publishedAt) ||
+      b.importanceScore - a.importanceScore ||
       STRENGTH_RANK[b.signalStrength] - STRENGTH_RANK[a.signalStrength] ||
       a.id.localeCompare(b.id)
   );

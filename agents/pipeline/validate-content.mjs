@@ -154,6 +154,9 @@ export function validateSignalObject(signal, fileLabel) {
   if (!STRENGTHS.has(signal.signalStrength)) {
     errors.push(`${fileLabel}: invalid signalStrength "${signal.signalStrength}".`);
   }
+  if (!Number.isInteger(signal.importanceScore) || signal.importanceScore < 0 || signal.importanceScore > 100) {
+    errors.push(`${fileLabel}: importanceScore must be an integer between 0 and 100 (got "${signal.importanceScore}").`);
+  }
 
   reqStr(signal.gundemTitle, 'gundemTitle', 6, 95);
   reqStr(signal.title, 'title', 10, 165);
@@ -371,6 +374,7 @@ export function validateAllContent() {
         profession: json.profession,
         editorId: json.editorId,
         signalStrength: json.signalStrength,
+        importanceScore: json.importanceScore,
       });
       byTranslationKey.set(json.translationKey, list);
     }
@@ -398,6 +402,10 @@ export function validateAllContent() {
     const strengths = new Set(entries.map((e) => e.signalStrength));
     if (strengths.size > 1) {
       allErrors.push(`translationKey "${tKey}" has mismatched signalStrengths: ${Array.from(strengths).join(', ')}`);
+    }
+    const scores = new Set(entries.map((e) => e.importanceScore));
+    if (scores.size > 1) {
+      allErrors.push(`translationKey "${tKey}" has mismatched importanceScores: ${Array.from(scores).join(', ')}`);
     }
   }
 

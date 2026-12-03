@@ -5,7 +5,7 @@ import { formatSignalDate, UI, type Lang } from '../i18n/ui';
 import { parseEditorialParagraph, parseInlineSegments } from '../lib/rich-text';
 import { STRENGTH_RANK, type SignalData } from '../lib/signals';
 import DeepDiveToggle from './DeepDiveToggle.astro';
-import SignalStars from './SignalStars.astro';
+import SignalScore from './SignalScore.astro';
 
 interface Props {
   signal: SignalData;
@@ -51,13 +51,14 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
       data-tkey={signal.translationKey}
       data-editor-id={signal.editorId}
       data-published={signal.publishedAt}
+      data-importance-score={signal.importanceScore}
       data-strength-rank={STRENGTH_RANK[signal.signalStrength]}
       data-profession={signal.profession}
       data-secondary-professions={(signal.secondaryProfessions ?? []).join(',')}
       data-read="false"
       class="border-b border-[#E6E6E6] py-5 transition-opacity duration-150 first:pt-4 dark:border-[#1E1E1E]"
     >
-      {/* 1. Feed Byline: AI EDİTÖR badge + profession + date + read badge (left) & Stars (far right) */}
+      {/* 1. Feed Byline: AI EDİTÖR badge + profession + date + read badge (left) & 0-100 Score (far right) */}
       <div class="mb-2 flex items-center justify-between gap-2 text-[12.5px] text-[#7A7A7A] dark:text-[#787878]">
         <div class="flex min-w-0 flex-wrap items-center gap-1.5">
           <a
@@ -80,7 +81,7 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
             <span>{t.readState.readBadge}</span>
           </span>
         </div>
-        <SignalStars strength={signal.signalStrength} lang={lang} />
+        <SignalScore score={signal.importanceScore} strength={signal.signalStrength} lang={lang} />
       </div>
 
       {/* 2. Hero Headline */}
@@ -202,9 +203,9 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
             <span>{t.readTimeLabel(signal.readTimeMinutes)}</span>
           </div>
 
-          {/* Right Cluster: Importance Stars + Compact Legal Disclaimer Icon + Feedback Icon + Editor Pill */}
+          {/* Right Cluster: 0-100 Importance Score + Compact Legal Disclaimer Icon + Feedback Icon + Editor Pill */}
           <div class="flex items-center gap-2">
-            <SignalStars strength={signal.signalStrength} lang={lang} />
+            <SignalScore score={signal.importanceScore} strength={signal.signalStrength} lang={lang} />
             {
               isRegulatedTopic && (
                 <div class="relative inline-flex" data-editor-menu-wrap>

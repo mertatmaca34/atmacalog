@@ -80,7 +80,8 @@ FIXED METADATA:
 - id: "${inventory.nextId}"
 - lang: "en"
 - publishedAt: "${resolvedPublishedAt}" (MUST reflect the story's original primary-source date when covering an older item within the last 6 months!)
-- signalStrength: "${winner.signalStrength || 'structural'}" (LOCKED from AI Editor Stage 02 importance verdict: emerging=1 star, structural=2 stars, high=3 stars)
+- signalStrength: "${winner.signalStrength || 'structural'}" (LOCKED from AI Editor Stage 02: emerging=75-81, structural=82-89, high=90-100)
+- importanceScore: ${Number.isInteger(winner.importanceScore) ? winner.importanceScore : 85} (LOCKED 0-100 Stage 02 rubric score)
 - Choose the matching editorId:
   * software (models/pricing/benchmarks) -> "mert-models"
   * software (engineering/agents/dev tools) -> "kaan-eng"
@@ -127,6 +128,9 @@ ${JSON.stringify(excerpts, null, 2)}
   draft.publishedAt = resolvedPublishedAt;
   if (winner.signalStrength) {
     draft.signalStrength = winner.signalStrength;
+  }
+  if (Number.isInteger(winner.importanceScore)) {
+    draft.importanceScore = winner.importanceScore;
   }
   draft.slug = slugifyAscii(draft.slug || draft.title);
   draft.translationKey = slugifyAscii(draft.translationKey || draft.slug);

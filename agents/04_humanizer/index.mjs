@@ -35,7 +35,7 @@ STRICT HUMANIZER AUDIT:
 6. TRANSLATE jargon: whenever a technical/legal term appears, keep its verified [Term](https://...) link on first mention and explain what it actually does in everyday words.
 7. BREAK METRONOME RHYTHM: vary sentence length naturally — pair a fuller plain explanation with a short, direct punch.
 8. Keep sources[].name strictly in APA 7th format WITH "(Year)".
-9. Preserve id, translationKey, lang ("en"), slug, editorId, publishedAt, profession, secondaryProfessions, signalStrength, stats, and initialComments.
+9. Preserve id, translationKey, lang ("en"), slug, editorId, publishedAt, profession, secondaryProfessions, signalStrength, importanceScore, stats, and initialComments.
 
 DRAFT JSON:
 ${JSON.stringify(draftEn, null, 2)}
@@ -57,6 +57,7 @@ ${JSON.stringify(draftEn, null, 2)}
     obj.profession = draftEn.profession;
     obj.editorId = draftEn.editorId;
     obj.signalStrength = draftEn.signalStrength;
+    obj.importanceScore = draftEn.importanceScore;
     obj.stats = { likes: 0, comments: 0, saves: 0 };
     obj.initialComments = [];
     return obj;

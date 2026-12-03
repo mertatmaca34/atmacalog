@@ -32,7 +32,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     },
     assistant: {
       title: 'Recommended',
-      allCaughtUp: 'All 3/3 signals caught up in this scope.',
+      allCaughtUp: 'All 90+ priority signals caught up in this scope.',
       markReadAria: 'Mark as read',
     },
     trustNote: {
@@ -50,7 +50,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     },
     assistant: {
       title: 'Recomendados',
-      allCaughtUp: 'Todo al día en las señales 3/3 de este filtro.',
+      allCaughtUp: 'Todo al día en las señales 90+ de este filtro.',
       markReadAria: 'Marcar como leído',
     },
     trustNote: {
@@ -68,7 +68,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     },
     assistant: {
       title: 'Empfohlen',
-      allCaughtUp: 'Alle 3/3-Signale in diesem Bereich gelesen.',
+      allCaughtUp: 'Alle 90+-Signale in diesem Bereich gelesen.',
       markReadAria: 'Als gelesen markieren',
     },
     trustNote: {
@@ -86,7 +86,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     },
     assistant: {
       title: 'Recommandés',
-      allCaughtUp: 'Tous les signaux 3/3 de ce filtre ont été lus.',
+      allCaughtUp: 'Tous les signaux 90+ de ce filtre ont été lus.',
       markReadAria: 'Marquer comme lu',
     },
     trustNote: {
@@ -104,7 +104,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     },
     assistant: {
       title: 'Recomendados',
-      allCaughtUp: 'Todos os sinais 3/3 deste filtro foram lidos.',
+      allCaughtUp: 'Todos os sinais 90+ deste filtro foram lidos.',
       markReadAria: 'Marcar como lido',
     },
     trustNote: {
@@ -122,7 +122,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     },
     assistant: {
       title: 'Tavsiye Edilenler',
-      allCaughtUp: 'Bu alandaki tüm 3/3 kritik sinyalleri okudun.',
+      allCaughtUp: 'Bu alandaki tüm 90+ kritik sinyalleri okudun.',
       markReadAria: 'Okundu işaretle',
     },
     trustNote: {
@@ -242,7 +242,7 @@ export function getPreparedRightRailData(
   const formattedDates = signals.map((s) => formatSignalDate(s.publishedAt, lang));
   const highSignals = signals
     .map((s, idx) => ({ s, dateLabel: formattedDates[idx] }))
-    .filter(({ s }) => s.signalStrength === 'high');
+    .filter(({ s }) => s.importanceScore >= 90 || s.signalStrength === 'high');
 
   const highUnreadDefault: RightRailPriorityPreview[] = highSignals
     .slice(0, 3)
@@ -268,6 +268,7 @@ export function getPreparedRightRailData(
       p: s.profession,
       sp: s.secondaryProfessions ?? [],
       sr: STRENGTH_RANK[s.signalStrength] ?? 1,
+      sc: s.importanceScore,
     })),
   };
 

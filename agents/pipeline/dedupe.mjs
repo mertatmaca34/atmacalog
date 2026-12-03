@@ -185,6 +185,52 @@ export function checkCadenceGate({ inventory, maxPerDay = 24, cooldownHours = 0,
 }
 
 /**
+ * Updates an in-memory inventory object after publishing (or dry-running) a signal
+ * so subsequent signals in the same hourly batch receive sequential IDs and dedupe state.
+ */
+export function recordSignalInInventory(inventory, signal, extraUrls = []) {
+  const yearMatch = String(signal?.id || inventory.nextId || '').match(/^SIG-(\d{4})-(\d+)$/);
+  const currentYear = yearMatch ? Number(yearMatch[1]) : new Date().getUTCFullYear();
+  const currentSeq = yearMatch ? Number(yearMatch[2]) : 0;
+  inventory.nextId = `SIG-${currentYear}-${String(currentSeq + 1).padStart(3, '0')}`;
+
+  if (signal?.translationKey && !inventory.existingKeys.includes(signal.translationKey)) {
+    inventory.existingKeys.push(signal.translationKey);
+  }
+  if (signal?.title) {
+    inventory.existingTitles.push(`${signal.publishedAt || inventory.todayIso} [${signal.profession}] ${signal.title}`);
+    inventory.existingTitleTokens.push({
+      title: signal.title,
+      tokens: tokenizeTitle(`${signal.title} ${signal.gundemTitle || ''}`),
+    });
+  }
+
+  const urls = [
+    ...(signal?.sources || []).map((s) => s?.url),
+    ...(Array.isArray(extraUrls) ? extraUrls : []),
+  ];
+  for (const rawUrl of urls) {
+    const norm = normalizeUrl(rawUrl);
+    if (norm && !inventory.existingUrlsSet.has(norm)) {
+      inventory.existingUrlsSet.add(norm);
+      inventory.existingUrls.push(norm);
+    }
+  }
+
+  if (signal?.profession && inventory.professionCounts[signal.profession] !== undefined) {
+    inventory.professionCounts[signal.profession] += 1;
+    inventory.priorityProfessions = [...PROFESSIONS]
+      .sort((a, b) => inventory.professionCounts[a] - inventory.professionCounts[b])
+      .slice(0, 3);
+  }
+  if (signal?.publishedAt === inventory.todayIso) {
+    inventory.publishedTodayCount += 1;
+  }
+
+  return inventory;
+}
+
+/**
  * Resolves the accurate publishedAt date (YYYY-MM-DD) for a signal.
  * If the primary source is from an earlier date within the lookback window (default 180 days / 6 months),
  * preserves the story's original publication date so historical/backfill items appear at their real date.

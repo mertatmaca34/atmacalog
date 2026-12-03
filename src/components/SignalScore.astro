@@ -1,0 +1,69 @@
+---
+import { UI, type Lang } from '../i18n/ui';
+import type { SignalData } from '../lib/signals';
+
+interface Props {
+  score: number;
+  strength: SignalData['signalStrength'];
+  lang: Lang;
+  compact?: boolean;
+}
+
+const { score, strength, lang, compact = false } = Astro.props;
+const t = UI[lang];
+const clampedScore = Math.min(100, Math.max(0, Math.round(score)));
+const label = t.signalStrength[strength];
+const ariaLabel = `${t.importanceLabel}: ${clampedScore}/100 · ${label}`;
+const isHigh = clampedScore >= 90 || strength === 'high';
+const isStructural = !isHigh && (clampedScore >= 82 || strength === 'structural');
+---
+
+<span
+  role="img"
+  aria-label={ariaLabel}
+  title={ariaLabel}
+  data-signal-score={clampedScore}
+  data-signal-strength={strength}
+  class:list={[
+    'inline-flex shrink-0 items-center align-middle whitespace-nowrap leading-none',
+    compact ? 'gap-1.5' : 'gap-1.5 text-[11px]',
+  ]}
+>
+  {
+    !compact && (
+      <span class="font-medium text-[#7A7A7A] dark:text-[#787878]">{t.importanceLabel}:</span>
+    )
+  }
+  <span
+    aria-hidden="true"
+    class:list={[
+      'relative overflow-hidden rounded-full bg-[#E5E5E5] dark:bg-[#262626]',
+      compact ? 'h-[3px] w-7' : 'h-[4px] w-11',
+    ]}
+  >
+    <span
+      class:list={[
+        'block h-full rounded-full',
+        isHigh
+          ? 'bg-[var(--al-accent)]'
+          : isStructural
+            ? 'bg-[#4A4A4A] dark:bg-[#B8B8B8]'
+            : 'bg-[#9A9A9A] dark:bg-[#707070]',
+      ]}
+      style={`width: ${clampedScore}%;`}
+    />
+  </span>
+  <span
+    class:list={[
+      'font-mono tabular-nums',
+      compact ? 'text-[10px]' : 'text-[10.5px]',
+      isHigh
+        ? 'font-semibold text-[var(--al-accent)]'
+        : isStructural
+          ? 'font-medium text-[#525252] dark:text-[#B0B0B0]'
+          : 'text-[#8A8A8A] dark:text-[#707070]',
+    ]}
+  >
+    {clampedScore}/100
+  </span>
+</span>

@@ -1,9 +1,9 @@
-name: Autonomous 10-Min High-Signal Publish
+name: Autonomous Hourly High-Signal Publish
 
 on:
   schedule:
-    # Runs every 10 minutes (UTC). Scans up to 6 months back; publishes ONLY if a primary-source signal clears the Skeptic gate.
-    - cron: '*/10 * * * *'
+    # Runs every hour (UTC). Scans up to 6 months back; researches deeper and publishes all candidates clearing the Skeptic gate.
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       profession:
@@ -46,7 +46,7 @@ concurrency:
 jobs:
   publish-signal:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -81,6 +81,9 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           ATMACALOG_LOOKBACK_DAYS: ${{ vars.ATMACALOG_LOOKBACK_DAYS || '180' }}
           ATMACALOG_MAX_SIGNALS_PER_DAY: ${{ vars.ATMACALOG_MAX_SIGNALS_PER_DAY || '24' }}
+          ATMACALOG_MAX_POSTS_PER_RUN: ${{ vars.ATMACALOG_MAX_POSTS_PER_RUN || '6' }}
+          ATMACALOG_MAX_CANDIDATES: ${{ vars.ATMACALOG_MAX_CANDIDATES || '12' }}
+          ATMACALOG_SCOUT_FEED_LIMIT: ${{ vars.ATMACALOG_SCOUT_FEED_LIMIT || '90' }}
           ATMACALOG_COOLDOWN_HOURS: ${{ vars.ATMACALOG_COOLDOWN_HOURS || '0' }}
           INPUT_PROFESSION: ${{ inputs.profession }}
           INPUT_TOPIC: ${{ inputs.topic }}
@@ -112,7 +115,7 @@ jobs:
             echo "$CHANGED"
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
-            echo "No worthy signal to publish in this 10-minute cycle (dry-run or Skeptic gate rejected all candidates)."
+            echo "No worthy signal to publish in this hourly cycle (dry-run or Skeptic gate rejected all candidates)."
           fi
 
       - name: Quality Gate 1 — Strict 6-language schema, sentence-length, and APA 7th validator
@@ -133,7 +136,7 @@ jobs:
           git config user.name "AtmacaLog AI Desk"
           git config user.email "bot@atmacalog.com"
           git add src/content/en src/content/es src/content/de src/content/fr src/content/pt src/content/tr
-          NEW_TITLE="$(node -e "const fs=require('fs'),cp=require('child_process'); const f=cp.execSync('git diff --cached --name-only src/content/en').toString().trim().split('\n')[0]; if(f){ const j=JSON.parse(fs.readFileSync(f,'utf8')); console.log(j.id + ': ' + j.title.slice(0,72)); } else { console.log('verified 6-language signal'); }")"
+          NEW_TITLE="$(node -e "const fs=require('fs'),cp=require('child_process'); const files=cp.execSync('git diff --cached --name-only src/content/en').toString().trim().split(/\r?\n/).filter(Boolean); if(files.length===1){ const j=JSON.parse(fs.readFileSync(files[0],'utf8')); console.log(j.id + ': ' + j.title.slice(0,72)); } else if(files.length>1){ const ids=files.map(f=>JSON.parse(fs.readFileSync(f,'utf8')).id); console.log(ids.length + ' signals (' + ids[0] + '..' + ids[ids.length-1] + ')'); } else { console.log('verified 6-language signal'); }")"
           git commit -m "content: publish ${NEW_TITLE}"
           git pull --rebase origin main
           git push origin main

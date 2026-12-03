@@ -86,14 +86,14 @@ export const PRIMARY_FEED_SOURCES = [
     name: 'arXiv cs.SE & cs.CY',
     professionHint: 'software',
     type: 'atom',
-    url: 'https://export.arxiv.org/api/query?search_query=(cat:cs.SE+OR+cat:cs.CY+OR+cat:cs.HC)+AND+(ti:AI+OR+ti:LLM+OR+ti:agent+OR+ti:clinical+OR+ti:legal+OR+ti:design)&sortBy=submittedDate&sortOrder=descending&max_results=20',
+    url: 'https://export.arxiv.org/api/query?search_query=(cat:cs.SE+OR+cat:cs.CY+OR+cat:cs.HC)+AND+(ti:AI+OR+ti:LLM+OR+ti:agent+OR+ti:clinical+OR+ti:legal+OR+ti:design)&sortBy=submittedDate&sortOrder=descending&max_results=35',
   },
   {
     id: 'pubmed-clinical-ai',
     name: 'PubMed Clinical AI Trials',
     professionHint: 'medicine',
     type: 'pubmed',
-    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=(%22artificial+intelligence%22%5BTitle%5D+OR+%22large+language+model%22%5BTitle%5D)+AND+(randomized%5BTitle/Abstract%5D+OR+trial%5BTitle/Abstract%5D+OR+cohort%5BTitle/Abstract%5D)&retmax=15&sort=pub+date&retmode=json',
+    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=(%22artificial+intelligence%22%5BTitle%5D+OR+%22large+language+model%22%5BTitle%5D)+AND+(randomized%5BTitle/Abstract%5D+OR+trial%5BTitle/Abstract%5D+OR+cohort%5BTitle/Abstract%5D)&retmax=25&sort=pub+date&retmode=json',
   },
   {
     id: 'ec-digital-strategy',
@@ -114,14 +114,14 @@ export const PRIMARY_FEED_SOURCES = [
     name: 'Hacker News Recent (Primary Domains Only)',
     professionHint: 'software',
     type: 'hn-algolia',
-    url: 'https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points>80&hitsPerPage=40',
+    url: 'https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points>80&hitsPerPage=60',
   },
   {
     id: 'hn-primary-6m-top',
     name: 'Hacker News 6-Month High-Engagement (Primary Domains Only)',
     professionHint: 'software',
     type: 'hn-algolia-6m',
-    url: 'https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=50',
+    url: 'https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=80',
   },
 ];
 
@@ -209,15 +209,21 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
    - Reference entries in \`sources[].name\` MUST follow strict APA 7th format with \`(Year)\` or \`(Year, Month Day)\` so every claim stays auditable.
    - Use respectful, bias-free clinical terminology on health and psychology topics without sounding robotic.
 
-5. IMPORTANCE STAR RATING (1-3 STARS -> \`signalStrength\`):
-   - \`emerging\` (1 Star): Early radar / niche / watch-only. Preliminary preprint, small feasibility trial, or narrow niche tool; useful to track, no immediate workflow change required today.
-   - \`structural\` (2 Stars): Concrete workflow / cost / empirical shift. THE STANDARD BAR for most worthy signals; materially changes day-to-day practice, tooling, pricing, or UX without an urgent mandate.
-   - \`high\` (3 Stars): Critical breakthrough / mandatory action. MUST BE RARE (~10-20% of signals max). Requires BOTH broad impact (most of a profession or multiple professions/companies) AND urgent actionability (binding deadline/penalty, clinical guideline/FDA-EMA shift, critical vulnerability, or >=50% capability/cost discontinuity) backed by decisive primary evidence.
-   - Profession-specific 3-star caps:
-     * \`law\` (kerem-law): Draft bills, Advocate General opinions, or non-binding bar commentary are capped at 2 stars (\`structural\`) or 1 star (\`emerging\`).
-     * \`medicine\` (selin-med): Preclinical work or small feasibility/single-center pilots are capped at 1-2 stars; 3 stars requires a practice-changing large trial or FDA/EMA/guideline mandate.
-     * \`software\` (mert-models / kaan-eng): Small benchmark bumps alone cannot get 3 stars; require major API pricing/capability discontinuity, critical security alert, or ecosystem-wide standard change.
-     * \`design\` / \`psychology\` / \`student\` (defne-design / ece-edu): Cap at 2 stars unless backed by large-scale economic/labor data, binding regulation, or major public-safety shift.
+5. 100-POINT SIGNAL SCORING RUBRIC (\`importanceScore\` 0-100 -> \`signalStrength\`):
+   - Weighted criteria (total = 100):
+     1. Technology / Development Importance (\`techImportanceScore\`, 0-50, 50% weight): Technical significance, capability/cost discontinuity, architectural/clinical novelty, or regulatory milestone.
+     2. Accuracy & Source Reliability (\`sourceReliabilityScore\`, 0-25, 25% weight): Primary-source authority, reproducible metrics, sample size, enacted ruling/statute rigor, and verifiable citations.
+     3. Sector Impact (\`sectorImpactScore\`, 0-25, 25% weight): Concrete day-to-day shift in how professionals work, bill, comply, build, or get hired.
+   - Score tiers & publishing bar:
+     * < 75/100: REJECT (does not meet the publishing bar).
+     * 75-81/100 -> \`emerging\`: Early radar / niche / watch-only. Preliminary preprint, small feasibility trial, or narrow niche tool; useful to track, no immediate workflow change required today.
+     * 82-89/100 -> \`structural\`: Concrete workflow / cost / empirical shift. THE STANDARD BAR for most worthy signals; materially changes day-to-day practice, tooling, pricing, or UX without an urgent mandate.
+     * 90-100/100 -> \`high\`: Critical breakthrough / mandatory action. MUST BE RARE (~10-20% of signals max). Requires BOTH broad impact (most of a profession or multiple professions/companies) AND urgent actionability (binding deadline/penalty, clinical guideline/FDA-EMA shift, critical vulnerability, or >=50% capability/cost discontinuity) backed by decisive primary evidence.
+   - Profession-specific 90+ (\`high\`) caps:
+     * \`law\` (kerem-law): Draft bills, Advocate General opinions, or non-binding bar commentary are capped below 90 (\`structural\` or \`emerging\`).
+     * \`medicine\` (selin-med): Preclinical work or small feasibility/single-center pilots are capped below 90; 90+ requires a practice-changing large trial or FDA/EMA/guideline mandate.
+     * \`software\` (mert-models / kaan-eng): Small benchmark bumps alone cannot reach 90+; require major API pricing/capability discontinuity, critical security alert, or ecosystem-wide standard change.
+     * \`design\` / \`psychology\` / \`student\` (defne-design / ece-edu): Cap below 90 unless backed by large-scale economic/labor data, binding regulation, or major public-safety shift.
 `.trim();
 
 export const CANDIDATES_RESPONSE_SCHEMA = {
@@ -225,7 +231,7 @@ export const CANDIDATES_RESPONSE_SCHEMA = {
   properties: {
     candidates: {
       type: 'array',
-      description: '0 to 5 candidate field signals strictly grounded in provided primary items.',
+      description: '0 to 12 candidate field signals strictly grounded in provided primary items.',
       items: {
         type: 'object',
         properties: {
@@ -270,8 +276,18 @@ export const SKEPTIC_EVALUATION_SCHEMA = {
           hasHardEvidence: { type: 'boolean' },
           notDuplicateOrSlop: { type: 'boolean' },
           worthPublishingNow: { type: 'boolean' },
-          workflowShiftScore: { type: 'number', description: '0 to 3' },
-          shareabilityScore: { type: 'number', description: '0 to 3' },
+          techImportanceScore: {
+            type: 'number',
+            description: '0 to 50 (50% weight: importance and novelty of the technology or milestone)',
+          },
+          sourceReliabilityScore: {
+            type: 'number',
+            description: '0 to 25 (25% weight: factual accuracy, sample rigor, and primary-source reliability)',
+          },
+          sectorImpactScore: {
+            type: 'number',
+            description: '0 to 25 (25% weight: concrete impact on professional workflows and the sector)',
+          },
           hasUrgentActionOrMandate: {
             type: 'boolean',
             description:
@@ -285,11 +301,11 @@ export const SKEPTIC_EVALUATION_SCHEMA = {
           recommendedStrength: {
             type: 'string',
             enum: ['emerging', 'structural', 'high'],
-            description: 'emerging (1 star), structural (2 stars, default bar), high (3 stars, rare critical).',
+            description: 'emerging (75-81), structural (82-89, default bar), high (90-100, rare critical).',
           },
           importanceReason: {
             type: 'string',
-            description: 'One concise sentence explaining the 1/2/3 star rating.',
+            description: 'One concise sentence explaining the 0-100 score and tier.',
           },
           rejectReason: { type: 'string' },
         },
@@ -299,8 +315,9 @@ export const SKEPTIC_EVALUATION_SCHEMA = {
           'hasHardEvidence',
           'notDuplicateOrSlop',
           'worthPublishingNow',
-          'workflowShiftScore',
-          'shareabilityScore',
+          'techImportanceScore',
+          'sourceReliabilityScore',
+          'sectorImpactScore',
           'hasUrgentActionOrMandate',
           'broadMultiGroupImpact',
           'recommendedStrength',

@@ -84,7 +84,7 @@ async function fetchText(url, timeoutMs = 12_000) {
 function parseRssItems(xml, source) {
   const items = [];
   const matches = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
-  for (const block of matches.slice(0, 25)) {
+  for (const block of matches.slice(0, 40)) {
     const title = extractTag(block, 'title');
     const url = extractTag(block, 'link');
     const publishedDate = toIsoDate(extractTag(block, 'pubDate') || extractTag(block, 'dc:date'));
@@ -107,7 +107,7 @@ function parseRssItems(xml, source) {
 function parseAtomEntries(xml, source) {
   const items = [];
   const matches = xml.match(/<entry\b[\s\S]*?<\/entry>/gi) || [];
-  for (const block of matches.slice(0, 25)) {
+  for (const block of matches.slice(0, 40)) {
     const title = extractTag(block, 'title');
     const url = extractAtomLink(block);
     const publishedDate = toIsoDate(extractTag(block, 'published') || extractTag(block, 'updated'));
@@ -184,6 +184,21 @@ async function fetchHnPrimaryItems(source, maxAgeDays = 180) {
   return items;
 }
 
+/**
+ * Interleave items round-robin across feed buckets so no single prolific feed
+ * starves downstream professions when slicing the Scout context window.
+ */
+export function interleaveSourceItems(buckets) {
+  const interleaved = [];
+  const maxLen = buckets.reduce((max, b) => Math.max(max, b.length), 0);
+  for (let idx = 0; idx < maxLen; idx += 1) {
+    for (const bucket of buckets) {
+      if (idx < bucket.length) interleaved.push(bucket[idx]);
+    }
+  }
+  return interleaved;
+}
+
 export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {}) {
   const results = await Promise.allSettled(
     PRIMARY_FEED_SOURCES.map(async (source) => {
@@ -202,10 +217,11 @@ export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {})
   );
 
   const seenUrls = new Set();
-  const freshItems = [];
+  const sourceBuckets = [];
 
   for (const r of results) {
     if (r.status !== 'fulfilled') continue;
+    const bucket = [];
     for (const item of r.value) {
       const norm = normalizeUrl(item.url);
       if (!norm || seenUrls.has(norm)) continue;
@@ -215,16 +231,19 @@ export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {})
       if (dup.duplicate) continue;
 
       seenUrls.add(norm);
-      freshItems.push(item);
+      bucket.push(item);
     }
+    if (bucket.length) sourceBuckets.push(bucket);
   }
 
-  return freshItems;
+  return interleaveSourceItems(sourceBuckets);
 }
 
 export async function runScout(llm, inventory, opts = {}) {
   const maxAgeDays = Number(opts.lookbackDays || process.env.ATMACALOG_LOOKBACK_DAYS || 180);
-  console.log(`\n[01 SCOUT] Polling primary sources (lookback: ${maxAgeDays} days / ~6 months)...`);
+  const maxFeedItems = Number(opts.maxFeedItems || process.env.ATMACALOG_SCOUT_FEED_LIMIT || 90);
+  const maxCandidates = Number(opts.maxCandidates || process.env.ATMACALOG_MAX_CANDIDATES || 12);
+  console.log(`\n[01 SCOUT] Polling primary sources (hourly sweep | lookback: ${maxAgeDays}d | maxFeedItems: ${maxFeedItems} | maxCandidates: ${maxCandidates})...`);
 
   const rawItems = await fetchAllPrimaryFeeds(inventory, { maxAgeDays });
   console.log(`[01 SCOUT] Collected ${rawItems.length} deduplicated primary feed item(s) within ${maxAgeDays} days.`);
@@ -239,14 +258,15 @@ export async function runScout(llm, inventory, opts = {}) {
     ? `Manual topic override requested: "${opts.topic}". Prefer matching primary items from the feed list below if relevant.`
     : opts.profession
       ? `Focus primarily on profession "${opts.profession}" (${PRIMARY_RADAR_BY_PROFESSION[opts.profession].join('; ')}).`
-      : `Under-covered priority professions: ${inventory.priorityProfessions.join(', ')}. Still select any high-engagement or genuinely important primary breakthrough across ALL professions: ${PROFESSIONS.join(', ')}.`;
+      : `Under-covered priority professions: ${inventory.priorityProfessions.join(', ')}. Cover multiple professions when strong evidence exists across ALL professions: ${PROFESSIONS.join(', ')}.`;
 
   const prompt = `
-Today is ${inventory.todayIso}. You may cover genuinely important or high-engagement developments from the past ${maxAgeDays} days (~6 months).
-Review the REAL fetched primary-source feed items below and select AT MOST 4 genuinely high-signal candidates that materially impact professional work (software, medicine, law, design, psychology, student).
+Today is ${inventory.todayIso}. You run on an HOURLY research cadence with up to a ${maxAgeDays}-day (~6-month) lookback window.
+Review the REAL fetched primary-source feed items below and select AT MOST ${maxCandidates} genuinely high-signal candidates that materially impact professional work (software, medicine, law, design, psychology, student).
 
 CRITICAL RULES:
 - If NONE of the items below represent a substantial, data-backed, or high-engagement professional shift, return {"candidates": []}. Do NOT force weak items.
+- Only include items with genuine milestone value, concrete metrics, or major regulatory/clinical/pricing impact — Stage 02 Skeptic will reject anything below 75/100.
 - EVERY candidate's "primaryUrls" MUST come verbatim from the fetched feed items below. NEVER invent or guess URLs.
 - Preserve each item's REAL original publication date in "publishedDate" (YYYY-MM-DD) — if the news is older (within the last 6 months), keep its real original date!
 - Classify each candidate into its most accurate profession (software, medicine, law, design, psychology, student).
@@ -258,7 +278,7 @@ ALREADY PUBLISHED IN ATMACALOG (MUST NOT DUPLICATE):
 ${inventory.existingTitles.map((t) => `- ${t}`).join('\n')}
 
 FETCHED PRIMARY-SOURCE ITEMS:
-${JSON.stringify(rawItems.slice(0, 40), null, 2)}
+${JSON.stringify(rawItems.slice(0, maxFeedItems), null, 2)}
 `.trim();
 
   const parsed = await llm.generateJson({

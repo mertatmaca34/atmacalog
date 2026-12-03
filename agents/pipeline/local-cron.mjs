@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * AtmacaLog Local 10-Minute Autonomous Cron Runner
+ * AtmacaLog Local Hourly Autonomous Cron Runner
  *
  * Runs the 5-stage autonomous signal pipeline (01_scout -> 05_localizer) every N minutes
- * (default: 10 min, 180-day / 6-month lookback), validates all 4 quality gates
+ * (default: 60 min, 180-day / 6-month lookback), validates all 4 quality gates
  * (content:validate, pipeline:test, astro check, astro build), and pushes newly generated
  * 6-language signals directly to origin/main.
  *
  * Publishes NOTHING if Skeptic rejects all candidates. Reverts cleanly on any gate failure.
  *
  * Usage:
- *   node agents/pipeline/local-cron.mjs [--interval-minutes=10] [--lookback-days=180] [--once] [--dry-run]
+ *   node agents/pipeline/local-cron.mjs [--interval-minutes=60] [--lookback-days=180] [--max-per-run=6] [--once] [--dry-run]
  */
 
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -23,8 +23,9 @@ const ROOT = path.resolve(__dirname, '../..');
 
 function parseArgs(argv) {
   const opts = {
-    intervalMinutes: Number(process.env.ATMACALOG_CRON_INTERVAL_MIN || 10),
+    intervalMinutes: Number(process.env.ATMACALOG_CRON_INTERVAL_MIN || 60),
     lookbackDays: Number(process.env.ATMACALOG_LOOKBACK_DAYS || 180),
+    maxPerRun: Number(process.env.ATMACALOG_MAX_POSTS_PER_RUN || 6),
     once: false,
     dryRun: false,
   };
@@ -37,6 +38,9 @@ function parseArgs(argv) {
     } else if (arg.startsWith('--lookback-days=')) {
       const n = Number(arg.slice('--lookback-days='.length));
       if (Number.isFinite(n) && n >= 1) opts.lookbackDays = n;
+    } else if (arg.startsWith('--max-per-run=')) {
+      const n = Number(arg.slice('--max-per-run='.length));
+      if (Number.isFinite(n) && n >= 1) opts.maxPerRun = n;
     }
   }
   return opts;
@@ -91,7 +95,7 @@ function rollbackContent(files) {
 
 function runCycle(opts) {
   console.log(`\n============================================================`);
-  console.log(`[CRON ${nowStamp()}] Starting 10-min autonomous cycle (lookback=${opts.lookbackDays}d, dryRun=${opts.dryRun})`);
+  console.log(`[CRON ${nowStamp()}] Starting hourly autonomous cycle (interval=${opts.intervalMinutes}m, lookback=${opts.lookbackDays}d, maxPerRun=${opts.maxPerRun}, dryRun=${opts.dryRun})`);
   console.log(`============================================================`);
 
   // 1. Ensure we are clean and up to date with origin/main
@@ -111,7 +115,11 @@ function runCycle(opts) {
   }
 
   // 2. Run 5-stage autonomous signal pipeline
-  const pipelineArgs = ['agents/pipeline/daily-signal.mjs', `--lookback-days=${opts.lookbackDays}`];
+  const pipelineArgs = [
+    'agents/pipeline/daily-signal.mjs',
+    `--lookback-days=${opts.lookbackDays}`,
+    `--max-per-run=${opts.maxPerRun}`,
+  ];
   if (opts.dryRun) pipelineArgs.push('--dry-run');
 
   const okPipeline = runCmd('node', pipelineArgs, { allowFail: true });
@@ -148,11 +156,14 @@ function runCycle(opts) {
 
   // 4. Commit and push directly to origin/main
   try {
-    const enFile = changedFiles.find((f) => f.startsWith('src/content/en/'));
+    const enFiles = changedFiles.filter((f) => f.startsWith('src/content/en/'));
     let commitSummary = 'publish new 6-language signal';
-    if (enFile) {
-      const meta = JSON.parse(fs.readFileSync(path.join(ROOT, enFile), 'utf8'));
+    if (enFiles.length === 1) {
+      const meta = JSON.parse(fs.readFileSync(path.join(ROOT, enFiles[0]), 'utf8'));
       commitSummary = `publish ${meta.id} (${meta.publishedAt}) across 6 languages`;
+    } else if (enFiles.length > 1) {
+      const ids = enFiles.map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).id);
+      commitSummary = `publish ${enFiles.length} signals (${ids[0]}..${ids[ids.length - 1]}) across 6 languages`;
     }
     runCmd('git', ['add', 'src/content']);
     runCmd('git', ['commit', '-m', `content(autonomous): ${commitSummary}`]);
