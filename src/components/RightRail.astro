@@ -232,7 +232,7 @@ const {
       var activeProf = 'all';
       try {
         var urlProf = new URLSearchParams(window.location.search).get('profession');
-        var storedProf = localStorage.getItem('atmacalog-profession-v1');
+        var storedProf = localStorage.getItem('atmacalog-profession');
         if (urlProf && profLabels[urlProf]) activeProf = urlProf;
         else if (storedProf && profLabels[storedProf]) activeProf = storedProf;
       } catch (_) {}
@@ -385,8 +385,15 @@ const {
         if (nextProf) activeProf = nextProf;
         renderAssistant();
       });
+      window.addEventListener('atmacalog:profession-sync', function (ev) {
+        var nextProf = ev && ev.detail && ev.detail.profession;
+        if (nextProf && profLabels[nextProf]) {
+          activeProf = nextProf;
+          renderAssistant();
+        }
+      });
       window.addEventListener('storage', function (ev) {
-        if (ev.key === 'atmacalog-profession-v1') {
+        if (ev.key === 'atmacalog-profession') {
           activeProf = ev.newValue || 'all';
         }
         renderAssistant();

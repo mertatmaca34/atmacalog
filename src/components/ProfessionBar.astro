@@ -137,6 +137,9 @@ const t = UI[lang];
           const st = auth.getState();
           if (st && st.user) return true;
         }
+        if (localStorage.getItem('atmacalog-supabase-auth')) {
+          return true;
+        }
         for (let i = 0; i < localStorage.length; i += 1) {
           const k = localStorage.key(i);
           if (k && k.startsWith('sb-') && k.endsWith('-auth-token') && localStorage.getItem(k)) {

@@ -120,6 +120,10 @@ let lastSyncedAt: string | null = null;
 let isApplyingCloud = false;
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
 let hydratedUserId: string | null = null;
+let hydratingUserId: string | null = null;
+let hydratingPromise: Promise<void> | null = null;
+let localProfSeq = 0;
+let pushQueue: Promise<boolean> = Promise.resolve(true);
 let initialized = false;
 
 function readJsonArray(key: string, fallback: string[]): string[] {
@@ -318,13 +322,11 @@ function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[]) {
     );
   } catch (_) {
   } finally {
-    setTimeout(() => {
-      isApplyingCloud = false;
-    }, 50);
+    isApplyingCloud = false;
   }
 }
 
-export async function pushPreferencesToCloud(overrides?: { displayName?: string }): Promise<boolean> {
+async function executePushPreferencesToCloud(overrides?: { displayName?: string }): Promise<boolean> {
   if (!supabase || !activeUser || isApplyingCloud) return false;
 
   const local = readLocalPreferences();
@@ -367,6 +369,16 @@ export async function pushPreferencesToCloud(overrides?: { displayName?: string 
   return true;
 }
 
+export function pushPreferencesToCloud(overrides?: { displayName?: string }): Promise<boolean> {
+  if (!supabase || !activeUser || isApplyingCloud) return Promise.resolve(false);
+  const next = pushQueue.then(
+    () => executePushPreferencesToCloud(overrides),
+    () => executePushPreferencesToCloud(overrides)
+  );
+  pushQueue = next;
+  return next;
+}
+
 export function scheduleCloudPush() {
   if (!supabase || !activeUser || isApplyingCloud) return;
   if (pushTimer) clearTimeout(pushTimer);
@@ -378,65 +390,87 @@ export function scheduleCloudPush() {
 
 export async function hydrateUserFromCloud(user: User): Promise<void> {
   if (!supabase) return;
-
-  activeUser = user;
-  activeProfileMeta = deriveUserMeta(user);
-  setSyncStatus('syncing');
-
-  const localBefore = readLocalPreferences();
-  const pendingProf = readPendingProfession();
-  const pendingLang = readPendingLang();
-
-  const { data, error } = await supabase
-    .from('user_preferences')
-    .select('*')
-    .eq('user_id', user.id)
-    .maybeSingle<CloudPreferencesRow>();
-
-  if (error) {
-    setSyncStatus('error');
-    return;
+  if (hydratingPromise && hydratingUserId === user.id) {
+    return hydratingPromise;
   }
 
-  if (!data) {
-    // First time row missing: create from current local guest preferences
-    await pushPreferencesToCloud();
-    clearPendingLang();
+  hydratingUserId = user.id;
+  const run = (async () => {
+    activeUser = user;
+    activeProfileMeta = deriveUserMeta(user);
+    setSyncStatus('syncing');
+
+    const seqAtStart = localProfSeq;
+    const localBefore = readLocalPreferences();
+
+    const { data, error } = await supabase
+      .from('user_preferences')
+      .select('*')
+      .eq('user_id', user.id)
+      .maybeSingle<CloudPreferencesRow>();
+
+    if (error) {
+      setSyncStatus('error');
+      return;
+    }
+
+    // Re-read pending overrides after the async fetch so selections made during hydration are never clobbered
+    const pendingProf = readPendingProfession();
+    const pendingLang = readPendingLang();
+    const latestLocalProf = localProfSeq !== seqAtStart ? readLocalPreferences().profession : null;
+
+    if (!data) {
+      // First time row missing: create from current local guest preferences
+      await pushPreferencesToCloud();
+      clearPendingLang();
+      hydratedUserId = user.id;
+      return;
+    }
+
+    activeProfileMeta = deriveUserMeta(user, data);
+
+    // Merge guest saves with cloud saves so nothing saved pre-login is lost
+    const cloudSaves = Array.isArray(data.saved_keys) ? data.saved_keys : [];
+    const mergedSaves = Array.from(new Set([...cloudSaves, ...localBefore.saves]));
+    const hasNewLocalSaves = mergedSaves.length > cloudSaves.length;
+
+    // Preserve a just-selected profile default or manual language switch across navigation
+    const effectivePendingProf = latestLocalProf || pendingProf;
+    const hasPendingProfOverride = !!effectivePendingProf && effectivePendingProf !== data.profession;
+    const hasPendingLangOverride = !!pendingLang && pendingLang !== data.preferred_lang;
+    const effectiveRow: CloudPreferencesRow = {
+      ...data,
+      ...(hasPendingProfOverride ? { profession: effectivePendingProf } : {}),
+      ...(hasPendingLangOverride ? { preferred_lang: pendingLang } : {}),
+    };
+
+    applyCloudToLocal(effectiveRow, mergedSaves);
     hydratedUserId = user.id;
-    return;
-  }
 
-  activeProfileMeta = deriveUserMeta(user, data);
+    if (hasNewLocalSaves || hasPendingProfOverride || hasPendingLangOverride) {
+      await pushPreferencesToCloud();
+      clearPendingLang();
+    } else {
+      clearPendingProfession();
+      clearPendingLang();
+      setSyncStatus('synced', data.updated_at ?? new Date().toISOString());
+    }
+  })();
 
-  // Merge guest saves with cloud saves so nothing saved pre-login is lost
-  const cloudSaves = Array.isArray(data.saved_keys) ? data.saved_keys : [];
-  const mergedSaves = Array.from(new Set([...cloudSaves, ...localBefore.saves]));
-  const hasNewLocalSaves = mergedSaves.length > cloudSaves.length;
-
-  // Preserve a just-selected profile default or manual language switch across navigation
-  const hasPendingProfOverride = !!pendingProf && pendingProf !== data.profession;
-  const hasPendingLangOverride = !!pendingLang && pendingLang !== data.preferred_lang;
-  const effectiveRow: CloudPreferencesRow = {
-    ...data,
-    ...(hasPendingProfOverride ? { profession: pendingProf } : {}),
-    ...(hasPendingLangOverride ? { preferred_lang: pendingLang } : {}),
-  };
-
-  applyCloudToLocal(effectiveRow, mergedSaves);
-  hydratedUserId = user.id;
-
-  if (hasNewLocalSaves || hasPendingProfOverride || hasPendingLangOverride) {
-    await pushPreferencesToCloud();
-    clearPendingLang();
-  } else {
-    clearPendingProfession();
-    clearPendingLang();
-    setSyncStatus('synced', data.updated_at ?? new Date().toISOString());
+  hydratingPromise = run;
+  try {
+    await run;
+  } finally {
+    if (hydratingPromise === run) {
+      hydratingPromise = null;
+      hydratingUserId = null;
+    }
   }
 }
 
-export function setProfessionPreference(profession: string): Promise<boolean> {
-  if (!VALID_PROFESSIONS.has(profession)) return Promise.resolve(false);
+export async function setProfessionPreference(profession: string): Promise<boolean> {
+  if (!VALID_PROFESSIONS.has(profession)) return false;
+  localProfSeq += 1;
   try {
     localStorage.setItem(STORAGE_KEYS.profession, profession);
   } catch (_) {}
@@ -446,17 +480,27 @@ export function setProfessionPreference(profession: string): Promise<boolean> {
     clearTimeout(pushTimer);
     pushTimer = null;
   }
-  if (supabase && activeUser) {
-    if (isApplyingCloud) {
-      return new Promise((resolve) => {
-        setTimeout(() => {
-          void pushPreferencesToCloud().then(resolve);
-        }, 80);
-      });
-    }
-    return pushPreferencesToCloud();
+  if (!supabase) return false;
+
+  if (hydratingPromise) {
+    await hydratingPromise;
   }
-  return Promise.resolve(false);
+
+  if (!activeUser) {
+    const { data } = await supabase.auth.getSession();
+    if (data.session?.user) {
+      if (hydratingPromise) {
+        await hydratingPromise;
+      } else if (hydratedUserId !== data.session.user.id) {
+        await hydrateUserFromCloud(data.session.user);
+      } else {
+        activeUser = data.session.user;
+      }
+    }
+  }
+
+  if (!activeUser) return false;
+  return pushPreferencesToCloud();
 }
 
 export function initReaderAuthSync() {

@@ -169,9 +169,17 @@ const signalIndex = langSignals.map((s) => ({
 
       <!-- 2. Default Profession Filter -->
       <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-        <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
-          {a.profilePage.professionTitle}
-        </h2>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
+            {a.profilePage.professionTitle}
+          </h2>
+          <span
+            id="profile-profession-status"
+            aria-live="polite"
+            hidden
+            class="font-mono text-xs text-[var(--al-accent)]"
+          ></span>
+        </div>
         <p class="mt-1 text-[13px] text-[#737373]">{a.profilePage.professionHint}</p>
 
         <div id="profile-profession-pills" class="mt-4 flex flex-wrap gap-1.5">
@@ -314,6 +322,9 @@ const signalIndex = langSignals.map((s) => ({
       signalIndex,
       lang,
       removeLabel: a.profilePage.savedRemove,
+      syncingLabel: a.syncingBadge,
+      savedLabel: a.profilePage.nameSavedToast,
+      syncErrorLabel: a.syncErrorBadge,
     }}
   >
     (function () {
@@ -393,19 +404,55 @@ const signalIndex = langSignals.map((s) => ({
         }
       }
 
-      // Profession pill clicks
+      // Profession pill clicks (auto-save immediately without needing Display Name Save button)
+      const profStatusEl = document.getElementById('profile-profession-status');
+      let profStatusTimer = null;
+      let profClickSeq = 0;
+
+      function showProfessionStatus(text, isError, autoHideMs) {
+        if (!profStatusEl) return;
+        if (profStatusTimer) {
+          clearTimeout(profStatusTimer);
+          profStatusTimer = null;
+        }
+        profStatusEl.textContent = text;
+        profStatusEl.classList.toggle('text-red-600', !!isError);
+        profStatusEl.classList.toggle('dark:text-red-400', !!isError);
+        profStatusEl.classList.toggle('text-[var(--al-accent)]', !isError);
+        profStatusEl.hidden = false;
+        if (autoHideMs) {
+          profStatusTimer = setTimeout(function () {
+            profStatusEl.hidden = true;
+          }, autoHideMs);
+        }
+      }
+
       document.querySelectorAll('[data-profile-prof]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', async function () {
           const val = btn.getAttribute('data-profile-prof') || 'all';
-          if (window.__atmacalogAuth && window.__atmacalogAuth.setProfessionPreference) {
-            void window.__atmacalogAuth.setProfessionPreference(val);
-          } else {
-            try {
-              localStorage.setItem('atmacalog-profession', val);
-              sessionStorage.setItem('atmacalog-profession-dirty', JSON.stringify({ profession: val, ts: Date.now() }));
-            } catch (_) {}
-          }
+          const seq = ++profClickSeq;
+
+          try {
+            localStorage.setItem('atmacalog-profession', val);
+            sessionStorage.setItem('atmacalog-profession-dirty', JSON.stringify({ profession: val, ts: Date.now() }));
+          } catch (_) {}
           renderProfileLists();
+
+          const auth = window.__atmacalogAuth;
+          if (auth && auth.setProfessionPreference) {
+            if (auth.isConfigured) {
+              showProfessionStatus(syncingLabel, false, 0);
+            }
+            const ok = await auth.setProfessionPreference(val);
+            if (seq !== profClickSeq) return;
+            if (!auth.isConfigured || ok) {
+              showProfessionStatus(savedLabel, false, 2000);
+            } else {
+              showProfessionStatus(syncErrorLabel, true, 3500);
+            }
+          } else {
+            showProfessionStatus(savedLabel, false, 2000);
+          }
         });
       });
 
