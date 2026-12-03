@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-177",
+  "translationKey": "anthropic-30-day-cvd-policy-ai-vulnerability-discovery",
+  "lang": "fr",
+  "slug": "anthropic-reduit-divulgation-vulnerabilites-30-jours",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "anthropic ramene de 90 a 30 jours la divulgation des failles",
+  "title": "Anthropic réduit la divulgation des failles de 90 à 30 jours dès le 1er janvier",
+  "subtitle": "Les failles critiques et élevées signalées dès le 1er janvier 2027 passent à un délai de 30 jours car l'IA permet désormais de redécouvrir vite les mêmes bugs.",
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "Anthropic Red"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Le délai de divulgation passe de 90 à 30 jours le 1er janvier 2027",
+      "detail": "Anthropic ramène le délai à 30 jours pour les failles critiques ou élevées, à 45 jours pour les autres et à 15 jours l'escalade sans réponse."
+    },
+    "commoditized": {
+      "headline": "Compter sur trois mois de confidentialité avant le correctif",
+      "detail": "Attendre des cycles humains lents échoue quand d'autres modèles d'IA retrouvent la même faille cachée en quelques semaines."
+    },
+    "newValue": {
+      "headline": "Tri assisté par l'IA et analyse continue en amont",
+      "detail": "Les équipes associent correctifs vérifiés, audits automatisés sur inscription et circuits de réponse réactifs sous 15 jours."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic réduit sa fenêtre de [divulgation coordonnée des vulnérabilités (CVD)](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) (le délai privé accordé avant publication) de 90 à 30 jours pour les failles critiques et élevées dès le 1er janvier 2027.",
+      "Les autres failles passent à 45 jours, l'escalade faute de réponse tombe de 30 à 15 jours et la publication des détails techniques suit le correctif après 30 jours au lieu de 45.",
+      "Deux semaines plus tard, Anthropic et Google ont trouvé chacun de leur côté la même faille vieille de 18 ans dans un [firmware serveur (CVE-2026-97631)](https://www.anthropic.com/research/server-firmware-vulnerability), confirmant la fin de l'hypothèse des 90 jours."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Pendant plus de dix ans, l'embargo privé de 90 jours tenait car la recherche manuelle avançait lentement et deux équipes trouvaient rarement le même bug au même moment. Le 16 novembre 2026, Anthropic a rompu avec cette norme via sa nouvelle [politique de divulgation coordonnée](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) (les délais encadrant la publication des rapports).",
+      "À compter du 1er janvier 2027, éditeurs et mainteneurs auront 30 jours pour corriger les failles critiques ou élevées, 45 jours pour les autres et 15 jours avant escalade vers un coordinateur externe en cas de silence. Les anciens dossiers critiques de plus de 90 jours obtiennent un dernier délai de 30 jours au 1er janvier, tandis que les failles exploitées restent à sept jours.",
+      "Le cas publié le 30 novembre autour de [CVE-2026-97631](https://www.anthropic.com/research/server-firmware-vulnerability) (une faille pré-démarrage notée CVSS 9,5 présente dans EDK II depuis avril 2008) illustre ce basculement. Anthropic et Google ont découvert le même défaut séparément avec leurs modèles, et Anthropic avait déjà examiné plus de 6 000 signalements open source en octobre.",
+      "Les alertes brutes du service volontaire [OSS Scanner](https://red.anthropic.com/oss-scanner/) échappent au compte à rebours de 30 jours, et les firmwares complexes gardent des calendriers négociés. Les équipes doivent tout de même vérifier leur contact SECURITY.md chaque jour et traiter les correctifs en moins de deux semaines."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Aujourd'hui",
+        "title": "Vérifier SECURITY.md et la file de tri",
+        "detail": "Assurez-vous que votre adresse de sécurité pointe vers une astreinte active afin d'éviter l'escalade automatique à 15 jours."
+      },
+      {
+        "timeframe": "Avant 1er janv.",
+        "title": "Solder les avis ouverts depuis plus de 90 jours",
+        "detail": "Traitez les anciens signalements critiques ou élevés avant le 1er janvier, date d'entrée dans leur ultime fenêtre de 30 jours."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Évaluer l'audit automatisé sur inscription",
+        "detail": "Les projets open source critiques peuvent s'inscrire à OSS Scanner pour recevoir des analyses continues sans délai de divulgation forcé."
+      }
+    ],
+    "watchOut": "Les dépendances abandonnées et les chaînes firmware comme UEFI mettent encore des mois à atteindre les serveurs en production, d'où l'importance d'isoler les réseaux de provisionnement."
+  },
+  "mentalModel": "Les équipes logicielles doivent prévoir des cycles de correctifs de 30 jours car l'IA banalise la redécouverte des mêmes failles.",
+  "sources": [
+    {
+      "name": "Anthropic Frontier Red Team. (2026, November 16). Updating our coordinated vulnerability disclosure policy timelines. Anthropic.",
+      "type": "Mise à jour officielle de politique",
+      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines"
+    },
+    {
+      "name": "Matrosov, A. (2026, November 30). Finding and fixing an 18-year-old vulnerability in server firmware. Anthropic.",
+      "type": "Étude de cas technique",
+      "url": "https://www.anthropic.com/research/server-firmware-vulnerability"
+    },
+    {
+      "name": "Anthropic. (2026). OSS Scanner: Overview and disclosure policy. Anthropic Red.",
+      "type": "Documentation du programme",
+      "url": "https://red.anthropic.com/oss-scanner/"
+    }
+  ],
+  "initialComments": []
+}

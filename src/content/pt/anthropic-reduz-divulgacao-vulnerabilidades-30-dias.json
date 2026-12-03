@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-177",
+  "translationKey": "anthropic-30-day-cvd-policy-ai-vulnerability-discovery",
+  "lang": "pt",
+  "slug": "anthropic-reduz-divulgacao-vulnerabilidades-30-dias",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "anthropic corta de 90 para 30 dias o prazo de divulgacao de falhas",
+  "title": "Anthropic reduz divulgação de falhas de 90 para 30 dias a partir de 1º de janeiro",
+  "subtitle": "Falhas altas e críticas reportadas a partir de 1º de janeiro de 2027 terão prazo de 30 dias porque modelos de IA já redescobrem os mesmos bugs em paralelo.",
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "Anthropic Red"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Relógio de divulgação cai de 90 para 30 dias em 1º de janeiro de 2027",
+      "detail": "A Anthropic reduz para 30 dias falhas altas e críticas, para 45 dias as demais e para 15 dias a escalação por falta de resposta."
+    },
+    "commoditized": {
+      "headline": "Presumir que uma falha sem correção fique privada por três meses",
+      "detail": "Confiar em triagem humana lenta falha quando modelos rivais de IA encontram o mesmo bug oculto em poucas semanas."
+    },
+    "newValue": {
+      "headline": "Triagem apoiada por IA e varredura contínua antes do lançamento",
+      "detail": "Equipes combinam correções validadas com varreduras opcionais e fluxos capazes de responder e validar reportes em até 15 dias."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Anthropic vai reduzir sua janela de [divulgação coordenada de vulnerabilidades (CVD)](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) (o prazo privado antes da publicação) de 90 para 30 dias em falhas altas e críticas a partir de 1º de janeiro de 2027.",
+      "Demais falhas caem para 45 dias, a escalação sem resposta cai de 30 para 15 dias e os detalhes técnicos após o patch aguardam 30 dias em vez de 45.",
+      "Duas semanas depois, equipes da Anthropic e do Google acharam separadamente o mesmo bug de 18 anos em [firmware de servidor (CVE-2026-97631)](https://www.anthropic.com/research/server-firmware-vulnerability), reforçando por que o prazo de 90 dias perdeu sentido."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Por mais de uma década, o embargo privado de 90 dias funcionou porque a busca humana por falhas era lenta e dois times raramente achavam o mesmo defeito ao mesmo tempo. Em 16 de novembro de 2026, a Anthropic rompeu esse padrão ao atualizar sua [política de divulgação coordenada](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) (o cronograma que define quando um relatório se torna público).",
+      "A partir de 1º de janeiro de 2027, fornecedores e mantenedores terão 30 dias para corrigir falhas altas e críticas, 45 dias para outros níveis e 15 dias antes que um aviso sem resposta suba para um coordenador externo. Relatórios críticos antigos com mais de 90 dias ganham um prazo final de 30 dias em janeiro, enquanto falhas sob ataque ativo seguem em sete dias.",
+      "O caso divulgado em 30 de novembro sobre a [CVE-2026-97631](https://www.anthropic.com/research/server-firmware-vulnerability) (uma falha CVSS 9,5 anterior ao boot escondida no EDK II desde abril de 2008) mostrou a mudança na prática. Anthropic e Google acharam o mesmo defeito de forma independente com seus modelos, após a Anthropic já ter revisado mais de 6.000 alertas abertos até outubro.",
+      "Achados sem revisão humana do serviço opcional [OSS Scanner](https://red.anthropic.com/oss-scanner/) continuam fora do prazo de 30 dias, e firmwares ou padrões mantêm cronogramas negociados. Ainda assim, times de engenharia precisam checar o contato em SECURITY.md diariamente e fazer triagem em menos de duas semanas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Revisar o SECURITY.md e a fila de triagem",
+        "detail": "Garanta que o contato de segurança chegue a uma escala ativa para não disparar a escalação externa após 15 dias."
+      },
+      {
+        "timeframe": "Antes de 1º jan",
+        "title": "Fechar avisos abertos há mais de 90 dias",
+        "detail": "Verifique relatórios antigos sem correção, pois falhas altas e críticas entram em contagem final de 30 dias em 1º de janeiro."
+      },
+      {
+        "timeframe": "Este mês",
+        "title": "Avaliar a varredura automática opcional",
+        "detail": "Projetos críticos de código aberto podem aderir ao OSS Scanner para receber alertas contínuos sem acionar o prazo de 30 dias."
+      }
+    ],
+    "watchOut": "Dependências sem mantenedor e camadas de firmware como UEFI ainda levam meses para chegar ao hardware final, mantendo o isolamento de rede essencial até o patch."
+  },
+  "mentalModel": "Equipes de software precisam planejar correções em 30 dias porque a IA torna comum redescobrir a mesma falha em paralelo.",
+  "sources": [
+    {
+      "name": "Anthropic Frontier Red Team. (2026, November 16). Updating our coordinated vulnerability disclosure policy timelines. Anthropic.",
+      "type": "Atualização Oficial de Política",
+      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines"
+    },
+    {
+      "name": "Matrosov, A. (2026, November 30). Finding and fixing an 18-year-old vulnerability in server firmware. Anthropic.",
+      "type": "Estudo Técnico de Caso",
+      "url": "https://www.anthropic.com/research/server-firmware-vulnerability"
+    },
+    {
+      "name": "Anthropic. (2026). OSS Scanner: Overview and disclosure policy. Anthropic Red.",
+      "type": "Documentação do Programa",
+      "url": "https://red.anthropic.com/oss-scanner/"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-177",
+  "translationKey": "anthropic-30-day-cvd-policy-ai-vulnerability-discovery",
+  "lang": "de",
+  "slug": "anthropic-kuerzt-schwachstellen-offenlegung-auf-30-tage",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "anthropic kuerzt offenlegungsfrist fuer schwachstellen von 90 auf 30 tage",
+  "title": "Anthropic kürzt Schwachstellen-Offenlegung ab 1. Januar von 90 auf 30 Tage",
+  "subtitle": "Für hohe und kritische Lücken gilt ab dem 1. Januar 2027 eine 30-Tage-Frist, weil KI-Modelle dieselben Fehler nun unabhängig voneinander neu entdecken.",
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "Anthropic Red"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Offenlegungsfrist sinkt am 1. Januar 2027 von 90 auf 30 Tage",
+      "detail": "Anthropic verkürzt Fristen bei hohen und kritischen Fehlern auf 30 Tage, bei übrigen auf 45 Tage und die Eskalation bei Funkstille auf 15 Tage."
+    },
+    "commoditized": {
+      "headline": "Darauf bauen, dass ein ungepatchter Fehler drei Monate geheim bleibt",
+      "detail": "Langsame manuelle Triage greift zu kurz, wenn konkurrierende KI-Modelle denselben versteckten Bug binnen Wochen ebenfalls aufspüren."
+    },
+    "newValue": {
+      "headline": "KI-gestützte Patch-Triage und laufende Scans vor der Veröffentlichung",
+      "detail": "Teams koppeln geprüfte Patches mit freiwilligen Dauer-Scans und Reaktionswegen, die Meldungen innerhalb von 15 Tagen annehmen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic verkürzt seine Frist zur [koordinierten Schwachstellen-Offenlegung (CVD)](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) (die vertrauliche Schonfrist für Hersteller vor der Veröffentlichung) ab 1. Januar 2027 für hohe und kritische Fehler von 90 auf 30 Tage.",
+      "Geringere Schweregrade sinken auf 45 Tage, die Eskalation bei ausbleibender Antwort sinkt von 30 auf 15 Tage und technische Details folgen nach einem Patch nach 30 statt 45 Tagen.",
+      "Zwei Wochen später fanden Teams von Anthropic und Google per KI unabhängig denselben 18 Jahre alten [Server-Firmware-Fehler (CVE-2026-97631)](https://www.anthropic.com/research/server-firmware-vulnerability) und belegten damit das Ende der 90-Tage-Annahme."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Über ein Jahrzehnt lang galt eine 90-tägige Sperrfrist als sicher, weil menschliche Code-Audits langsam liefen und zwei Forscher selten gleichzeitig denselben versteckten Fehler fanden. Am 16. November 2026 verabschiedete sich Anthropic von dieser Norm mit aktualisierten [CVD-Richtlinien](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) (den Fristen zwischen vertraulicher Meldung und öffentlicher Warnung).",
+      "Ab dem 1. Januar 2027 bleiben Herstellern und Maintainern 30 Tage für hohe und kritische Lücken, 45 Tage für alle übrigen Fehler und 15 Tage, bevor unbeantwortete Meldungen an einen externen Koordinator gehen. Ältere kritische Berichte über 90 Tagen erhalten ab Januar noch einmal 30 Tage Galgenfrist, während aktiv ausgenutzte Lücken bei sieben Tagen bleiben.",
+      "Die Veröffentlichung zu [CVE-2026-97631](https://www.anthropic.com/research/server-firmware-vulnerability) vom 30. November (ein CVSS-9,5-Pre-Boot-Fehler im EDK-II-Code seit April 2008) zeigte die neue Dynamik. Anthropic und Google stießen mit ihren Modellen zeitgleich auf denselben Fehler, nachdem Anthropic bis Oktober bereits über 6.000 Open-Source-Meldungen geprüft hatte.",
+      "Ungeprüfte Hinweise des freiwilligen [OSS Scanner](https://red.anthropic.com/oss-scanner/) lösen weiter keine 30-Tage-Frist aus, und bei komplexer Firmware oder Spezifikationen gelten weiter vereinbarte Zeitpläne. Dennoch müssen Entwicklungsteams ihre Kontakte in SECURITY.md täglich prüfen und Patches unter zwei Wochen triagieren."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Heute",
+        "title": "SECURITY.md und Triage-Postfach prüfen",
+        "detail": "Stelle sicher, dass Sicherheitsmeldungen sofort bei einer aktiven Bereitschaft landen und die 15-Tage-Eskalation nicht greift."
+      },
+      {
+        "timeframe": "Vor 1. Jan.",
+        "title": "Offene Berichte über 90 Tagen schließen",
+        "detail": "Prüfe ältere ungelöste Meldungen, da hohe und kritische Altfälle ab 1. Januar in einen letzten 30-Tage-Countdown gehen."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Freiwilligen OSS-Scan prüfen",
+        "detail": "Kritische Open-Source-Projekte können OSS Scanner für laufende Modell-Audits nutzen, ohne auf ungeprüfte Funde Fristen zu erhalten."
+      }
+    ],
+    "watchOut": "Ungepflegte Abhängigkeiten und mehrschichtige Firmware wie UEFI erreichen Endgeräte oft erst nach Monaten, weshalb Netzsegmentierung bis zum Rollout unverzichtbar bleibt."
+  },
+  "mentalModel": "Software- und Sicherheitsteams müssen 30-Tage-Patchzyklen einplanen, weil KI parallele Fehlerfunde zum Normalfall macht.",
+  "sources": [
+    {
+      "name": "Anthropic Frontier Red Team. (2026, November 16). Updating our coordinated vulnerability disclosure policy timelines. Anthropic.",
+      "type": "Offizielle Richtlinien-Aktualisierung",
+      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines"
+    },
+    {
+      "name": "Matrosov, A. (2026, November 30). Finding and fixing an 18-year-old vulnerability in server firmware. Anthropic.",
+      "type": "Technischer Fallbericht",
+      "url": "https://www.anthropic.com/research/server-firmware-vulnerability"
+    },
+    {
+      "name": "Anthropic. (2026). OSS Scanner: Overview and disclosure policy. Anthropic Red.",
+      "type": "Programmdokumentation",
+      "url": "https://red.anthropic.com/oss-scanner/"
+    }
+  ],
+  "initialComments": []
+}

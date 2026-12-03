@@ -1,0 +1,90 @@
+{
+  "id": "SIG-2026-177",
+  "translationKey": "anthropic-30-day-cvd-policy-ai-vulnerability-discovery",
+  "lang": "es",
+  "slug": "anthropic-reduce-divulgacion-vulnerabilidades-30-dias",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "anthropic recorta de 90 a 30 dias el plazo para divulgar vulnerabilidades",
+  "title": "Anthropic reduce de 90 a 30 días la divulgación de vulnerabilidades desde el 1 de enero",
+  "subtitle": "Los fallos altos y críticos reportados desde el 1 de enero de 2027 tendrán un plazo de 30 días porque los modelos de IA ya redescubren las mismas brechas por separado.",
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "Anthropic Red"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "El reloj de divulgación pasa de 90 a 30 días el 1 de enero de 2027",
+      "detail": "Anthropic recorta a 30 días los reportes altos y críticos, a 45 días el resto y a 15 días la escalación cuando un equipo no responde."
+    },
+    "commoditized": {
+      "headline": "Confiar en que un fallo sin parche siga oculto tres meses",
+      "detail": "Depender de tiempos humanos lentos falla cuando otros modelos de IA encuentran el mismo error oculto en cuestión de semanas."
+    },
+    "newValue": {
+      "headline": "Triaje asistido por IA y escaneo continuo previo al lanzamiento",
+      "detail": "Los equipos combinan parches verificados con escaneos automáticos voluntarios y canales de respuesta que actúan en menos de 15 días."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic recortará su ventana de [divulgación coordinada de vulnerabilidades (CVD)](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) (el margen privado para corregir un fallo antes de hacerlo público) de 90 a 30 días para errores altos y críticos desde el 1 de enero de 2027.",
+      "Los fallos de menor gravedad bajan a 45 días, la escalación por falta de respuesta pasa de 30 a 15 días y los detalles técnicos tras el parche esperan 30 días en lugar de 45.",
+      "Dos semanas después, equipos de Anthropic y Google hallaron por separado el mismo fallo de 18 años en [firmware de servidores (CVE-2026-97631)](https://www.anthropic.com/research/server-firmware-vulnerability), confirmando por qué el margen de 90 días ya no funciona."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Durante más de una década, los equipos de seguridad dieron por seguro el embargo privado de 90 días porque buscar errores a mano era lento y rara vez dos grupos topaban a la vez con el mismo fallo. El 16 de noviembre de 2026, Anthropic rompió con esa regla al actualizar su [política de divulgación coordinada](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) (el calendario que fija cuándo se publica un aviso tras reportarlo).",
+      "Desde el 1 de enero de 2027, proveedores y mantenedores tendrán 30 días para corregir fallos altos y críticos, 45 días para los demás y solo 15 días antes de que un reporte sin respuesta escale a un coordinador externo. Los fallos críticos antiguos que ya superaron los 90 días recibirán una prórroga final de 30 días el 1 de enero, mientras los explotados activamente mantienen siete días.",
+      "El caso publicado el 30 de noviembre sobre [CVE-2026-97631](https://www.anthropic.com/research/server-firmware-vulnerability) (un fallo CVSS 9.5 previo al arranque oculto en código EDK II desde abril de 2008) demostró el cambio de ritmo. Tanto Anthropic como Google detectaron el mismo error con sus modelos casi al mismo tiempo, y Anthropic ya había revisado más de 6.000 reportes abiertos hasta octubre.",
+      "Los avisos sin revisión humana de su servicio voluntario [OSS Scanner](https://red.anthropic.com/oss-scanner/) siguen sin reloj de 30 días, y el firmware o los cambios de especificación conservan plazos negociados. Aun así, los equipos de ingeniería deben revisar a diario su contacto en SECURITY.md y acelerar el triaje por debajo de dos semanas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Revisar SECURITY.md y la ruta de triaje",
+        "detail": "Confirma que el correo de seguridad llega a un canal de guardia activo para evitar la escalación automática a los 15 días."
+      },
+      {
+        "timeframe": "Antes del 1 ene",
+        "title": "Cerrar avisos pendientes de más de 90 días",
+        "detail": "Revisa reportes abiertos que superaron los 90 días, ya que los casos altos y críticos entrarán en un conteo final de 30 días."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Evaluar el escaneo automático voluntario",
+        "detail": "Los proyectos críticos de código abierto pueden solicitar OSS Scanner para recibir análisis continuos sin activar el reloj de 30 días."
+      }
+    ],
+    "watchOut": "Las dependencias sin mantenedor y las capas de firmware como UEFI tardan meses en llegar al hardware final, por lo que aislar redes sigue siendo clave mientras llegan los parches."
+  },
+  "mentalModel": "Los equipos de software deben prepararse para ciclos de parcheo de 30 días porque la IA vuelve común redescubrir el mismo fallo.",
+  "sources": [
+    {
+      "name": "Anthropic Frontier Red Team. (2026, November 16). Updating our coordinated vulnerability disclosure policy timelines. Anthropic.",
+      "type": "Actualización Oficial de Política",
+      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines"
+    },
+    {
+      "name": "Matrosov, A. (2026, November 30). Finding and fixing an 18-year-old vulnerability in server firmware. Anthropic.",
+      "type": "Estudio Técnico de Caso",
+      "url": "https://www.anthropic.com/research/server-firmware-vulnerability"
+    },
+    {
+      "name": "Anthropic. (2026). OSS Scanner: Overview and disclosure policy. Anthropic Red.",
+      "type": "Documentación del Programa",
+      "url": "https://red.anthropic.com/oss-scanner/"
+    }
+  ],
+  "initialComments": []
+}
