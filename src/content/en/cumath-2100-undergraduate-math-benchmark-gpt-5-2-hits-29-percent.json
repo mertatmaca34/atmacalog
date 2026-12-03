@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-208",
+  "translationKey": "tran-2026-cumath-undergraduate-math-reasoning",
+  "lang": "en",
+  "slug": "cumath-2100-undergraduate-math-benchmark-gpt-5-2-hits-29-percent",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "student",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "cumath (2,100 college math problems): gpt-5.2 tops out at 29.3% and steps misfire",
+  "title": "CUMath Benchmark of 2,100 Undergraduate Math Problems Shows GPT-5.2 Hits 29.3% as Steps Fail",
+  "subtitle": "Researchers tested 15 LLMs across seven university math subjects with expert step-by-step solutions, finding final-answer accuracy poorly tracks whether intermediate derivations are actually valid.",
+  "sourcePlatforms": [
+    "arXiv (2612.02761)",
+    "AIM Open Textbooks",
+    "University Course Exams"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "2,100-problem college math benchmark scoring intermediate steps",
+      "detail": "Tran et al. (2026) tested 15 LLMs across 7 undergraduate subjects using manual step-by-step solutions and human raters."
+    },
+    "commoditized": {
+      "headline": "Trusting AI math tutors based on final-answer benchmark scores",
+      "detail": "Accuracy showed no significant correlation with Stepwise Reasoning Score (r = 0.46, p = 0.086), masking flawed symbolic shortcuts."
+    },
+    "newValue": {
+      "headline": "Auditing every algebraic and calculus derivation step before grading",
+      "detail": "Instructors and students need step-verified rubrics because Tree-of-Thoughts and Self-Consistency lowered reasoning validity."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Tran et al. (2026) built [CUMath](https://arxiv.org/abs/2612.02761v1), a 2,100-problem benchmark drawn from university exams and open textbooks across seven undergraduate math subjects (300 problems each, ~75% free-response).",
+      "Across 15 tested models, top-scoring GPT-5.2 reached only 29.3% final accuracy (0.293), 0.330 Semantic F1, 0.330 [Stepwise Reasoning Score](https://arxiv.org/html/2612.02761v1) (SRS, a metric checking logical step order), and -0.121 Validity-Redundancy (VR).",
+      "Final-answer accuracy had a weak, non-significant correlation with valid intermediate steps (r = 0.46, p = 0.086), and Tree-of-Thoughts or Self-Consistency prompts reduced reasoning alignment."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Students and instructors often treat high competition-math scores as proof that frontier models handle college coursework reliably. Tran et al. (2026) tested that belief on [CUMath](https://arxiv.org/abs/2612.02761v1), a dataset of 2,100 university quizzes, exams, and textbook problems split evenly across seven subjects from trigonometry to differential equations.",
+      "Even the strongest model, GPT-5.2, solved just 29.3% of problems accurately and scored 0.330 on [Stepwise Reasoning Score](https://arxiv.org/html/2612.02761v1) (SRS, validated against human math graders at Krippendorff's alpha = 0.829). Performance dropped sharply on sophomore and junior topics like differential equations, linear algebra, and multivariable calculus.",
+      "The bigger trap for students is hidden inside correct-looking outputs. Final accuracy showed no significant correlation with SRS (r = 0.46, p = 0.086) or Validity-Redundancy (r = 0.28, p = 0.306). On a paired integral problem, models solved the indefinite form correctly, yet GPT-4.1 falsely declared the definite integral an odd function to output zero, while OpenAI o3 and Mistral 7B claimed no closed form existed and guessed numerically.",
+      "Longer prompting tricks like Tree-of-Thoughts and Self-Consistency hurt step alignment further. University STEM courses need assessments and study habits that check intermediate derivations explicitly rather than rewarding plausible numbers."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Verify AI-generated derivations line by line",
+        "detail": "When studying calculus, linear algebra, or differential equations with an LLM, check substitutions, domain assumptions, and boundary steps manually."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Weight grading rubrics toward step justification",
+        "detail": "Instructors can require students to annotate why each symbolic step holds, exposing AI shortcuts that jump to an approximate answer."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Pair tutoring bots with symbolic verification engines",
+        "detail": "Route university math help workflows through computer algebra systems so intermediate steps are checked deterministically before reaching students."
+      }
+    ],
+    "watchOut": "Each model output was capped at 2,048 tokens and the LLM-as-a-grader comparison excluded GPT-5.2, though the core 29.3% accuracy ceiling still reflects full grading across the 2,100 problems."
+  },
+  "mentalModel": "Even top LLMs fail over 70% of real college math problems and often reach close answers through broken intermediate steps.",
+  "sources": [
+    {
+      "name": "Tran, Q., Tran, H., Charoenphon, S., & Howard, B. T. (2026, December 1). CUMath: A benchmark for evaluating LLM step-by-step reasoning in undergraduate mathematics. arXiv:2612.02761.",
+      "type": "Peer-Reviewed Preprint",
+      "url": "https://arxiv.org/abs/2612.02761v1"
+    }
+  ],
+  "initialComments": []
+}

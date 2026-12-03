@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-208",
+  "translationKey": "tran-2026-cumath-undergraduate-math-reasoning",
+  "lang": "fr",
+  "slug": "cumath-2100-exercices-maths-universitaires-gpt-5-2-plafonne-a-29-pour-cent",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "student",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "cumath (2 100 exercices de licence) : gpt-5.2 plafonne à 29,3 % avec des étapes fausses",
+  "title": "Le benchmark CUMath sur 2 100 exercices universitaires montre GPT-5.2 à 29,3 % et des étapes fragiles",
+  "subtitle": "Les chercheurs ont testé 15 LLM sur sept matières de licence avec corrigés détaillés : un bon résultat final masque souvent des dérivations symboliques invalides.",
+  "sourcePlatforms": [
+    "arXiv (2612.02761)",
+    "Manuels ouverts AIM",
+    "Examens universitaires"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Benchmark de 2 100 exercices de licence évaluant chaque étape",
+      "detail": "Tran et al. (2026) ont testé 15 LLM sur 7 matières universitaires avec des corrigés rédigés pas à pas et des correcteurs humains."
+    },
+    "commoditized": {
+      "headline": "Juger les tuteurs IA uniquement sur la justesse de la réponse finale",
+      "detail": "La précision finale n'avait aucune corrélation significative avec la validité des étapes intermédiaires (r = 0,46, p = 0,086)."
+    },
+    "newValue": {
+      "headline": "Vérifier chaque transformation symbolique avant de noter ou réviser",
+      "detail": "Étudiants et enseignants doivent contrôler les étapes, car Tree-of-Thoughts et Self-Consistency ont réduit l'alignement logique."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Tran et al. (2026) ont bâti [CUMath](https://arxiv.org/abs/2612.02761v1), un corpus de 2 100 exercices issus de cours et examens universitaires dans sept disciplines (300 par matière, ~75 % à réponse libre).",
+      "Sur 15 modèles testés, GPT-5.2 arrive en tête avec seulement 29,3 % de justesse finale (0,293), 0,330 en F1 sémantique, 0,330 au [Stepwise Reasoning Score](https://arxiv.org/html/2612.02761v1) (SRS, mesure de cohérence étape par étape) et -0,121 en Validité-Redondance (VR).",
+      "L'exactitude finale reste faiblement liée au raisonnement valide (r = 0,46, p = 0,086), et les méthodes Tree-of-Thoughts ou Self-Consistency ont dégradé la rigueur."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Étudiants et enseignants prennent souvent les scores en maths de compétition pour une garantie de fiabilité à l'université. Tran et al. (2026) ont vérifié cette hypothèse avec [CUMath](https://arxiv.org/abs/2612.02761v1), un jeu de 2 100 exercices répartis à égalité sur sept matières, de la trigonométrie aux équations différentielles.",
+      "Même le meilleur modèle, GPT-5.2, n'atteint que 29,3 % de bonnes réponses et 0,330 au [Stepwise Reasoning Score](https://arxiv.org/html/2612.02761v1) (SRS, calibré avec des annotateurs humains à un alpha de Krippendorff de 0,829). Les scores chutent nettement dès la deuxième année en algèbre linéaire, calcul multivariable et équations différentielles.",
+      "Le piège le plus discret se cache derrière des réponses crédibles. La justesse finale ne corrèle pas significativement avec le SRS (r = 0,46, p = 0,086) ni avec le VR (r = 0,28, p = 0,306). Sur deux intégrales liées, les modèles trouvaient la primitive, mais GPT-4.1 a prétendu à tort que la fonction était impaire pour répondre zéro, tandis qu'OpenAI o3 et Mistral 7B ont nié l'existence d'une forme fermée et utilisé une approximation numérique.",
+      "Allonger les requêtes avec Tree-of-Thoughts ou Self-Consistency dégrade encore la cohérence des étapes. Les cursus scientifiques doivent contrôler le raisonnement intermédiaire plutôt que la seule valeur finale."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Relire ligne par ligne les démonstrations de l'IA",
+        "detail": "En révisant l'analyse ou l'algèbre linéaire avec un LLM, vérifie à la main chaque changement de variable, domaine et borne."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Noter la justification de chaque étape dans les barèmes",
+        "detail": "Les enseignants peuvent demander d'expliquer pourquoi chaque passage symbolique tient afin de repérer les raccourcis trompeurs."
+      },
+      {
+        "timeframe": "Ce trimestre",
+        "title": "Relier les tuteurs IA à des moteurs de calcul formel",
+        "detail": "Branche les assistants pédagogiques sur des outils de calcul symbolique pour vérifier chaque étape avant de l'afficher aux étudiants."
+      }
+    ],
+    "watchOut": "Les sorties étaient plafonnées à 2 048 tokens et le juge LLM n'a pas évalué GPT-5.2, mais le plafond de 29,3 % couvre bien les 2 100 problèmes."
+  },
+  "mentalModel": "Même les meilleurs LLM échouent sur plus de 70 % des exercices de maths universitaires et trouvent souvent des chiffres proches par des étapes fausses.",
+  "sources": [
+    {
+      "name": "Tran, Q., Tran, H., Charoenphon, S., & Howard, B. T. (2026, 1er décembre). CUMath: A benchmark for evaluating LLM step-by-step reasoning in undergraduate mathematics. arXiv:2612.02761.",
+      "type": "Prépublication évaluée par les pairs",
+      "url": "https://arxiv.org/abs/2612.02761v1"
+    }
+  ],
+  "initialComments": []
+}

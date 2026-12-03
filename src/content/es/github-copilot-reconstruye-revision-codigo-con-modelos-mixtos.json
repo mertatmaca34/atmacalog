@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-211",
+  "translationKey": "github-2026-copilot-multi-model-code-review",
+  "lang": "es",
+  "slug": "github-copilot-reconstruye-revision-codigo-con-modelos-mixtos",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "gundemTitle": "github copilot (reviewbench): mezclar modelos detecta 4,9% más fallos críticos a $3/pr",
+  "title": "GitHub Copilot reconstruye su revisión de código con ensambles multimodelo tras mejorar en ReviewBench",
+  "subtitle": "GitHub comprobó que combinar GPT-6.1 Sol y Claude Opus 5.5 detecta el 66,2% de errores críticos por $3 por PR frente al 61,3% de un solo modelo, estrenando niveles Lite, Balanced y Max.",
+  "sourcePlatforms": [
+    "GitHub Engineering",
+    "ReviewBench",
+    "GitHub Copilot"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Revisión multimodelo en Copilot respaldada por datos de ReviewBench",
+      "detail": "Carderera de Diego y Defoin (2026) midieron ensambles heterogéneos y lanzaron los modos Lite, Balanced y Max."
+    },
+    "commoditized": {
+      "headline": "Reejecutar un mismo modelo puntero varias veces sobre pull requests críticos",
+      "detail": "Repetir el mismo modelo cae en rendimientos decrecientes tras tres pasadas porque cada familia arrastra puntos ciegos propios."
+    },
+    "newValue": {
+      "headline": "Combinar familias de modelos complementarias con agregación agéntica",
+      "detail": "Mezclar proveedores subió la detección crítica en 4,9 puntos por $3 por PR manteniendo entre 1,1 y 2 comentarios útiles."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de GitHub (2026) rediseñaron [Copilot code review](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) con revisores independientes tras demostrar que repetir un mismo modelo se estanca después de tres intentos.",
+      "En [ReviewBench](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (benchmark de fallos críticos en PR) a $3 por pull request, combinar GPT-6.1 Sol y Claude Opus 5.5 detectó el 66,2% frente al 61,3% de un solo modelo.",
+      "Los niveles Lite, Balanced y Max multiplican por 6 el coste objetivo en cada salto, pasando de ~4 minutos (~1,1–1,2 hallazgos) a 12 minutos de mediana en Max (~2 hallazgos)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Con agentes escribiendo más código cada semana, revisar pull requests se volvió un equilibrio difícil. Si un revisor de IA deja pasar errores graves, nadie confía en su visto bueno; si llena el diff de falsas alarmas, el equipo deja de leerlo.",
+      "Alejandro Carderera de Diego y Timothée Defoin (2026) probaron si varios revisores paralelos superan a un solo modelo grande al mismo precio. En [ReviewBench](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (la evaluación interna de GitHub sobre errores críticos en PR), repetir un mismo modelo perdió eficacia tras tres pasadas por sus sesgos de entrenamiento. Combinar GPT-6.1 Sol y Claude Opus 5.5 por $3 por PR subió la captura crítica 4,9 puntos, del 61,3% al 66,2%.",
+      "Como lanzar varios revisores suele duplicar avisos, GitHub unifica las salidas mediante [votación y agregación agéntica](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (paso que fusiona hallazgos repetidos y filtra ruido de baja confianza). El producto ofrece ahora Lite y Balanced (~4 minutos, ~1,1 a 1,2 notas) más un nivel Max para fusiones críticas.",
+      "Max cuesta unas seis veces más que Balanced, deja cerca de dos comentarios por PR y tarda 12 minutos de mediana (20 en el percentil 90). Conviene reservar Max para cambios de seguridad o esquema antes de fusionar y usar Lite al iterar."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Separar la profundidad de revisión según el riesgo del PR",
+        "detail": "Usa Lite durante entregas rápidas en rama y reserva Max o revisiones multimodelo para el paso previo a fusionar cambios críticos."
+      },
+      {
+        "timeframe": "30 días",
+        "title": "Cambiar reintentos monomodelo en CI por mezclas de proveedores",
+        "detail": "Si mantienes bots propios de revisión, combina dos familias distintas de modelos con un agregador que elimine duplicados."
+      },
+      {
+        "timeframe": "Este trimestre",
+        "title": "Documentar excepciones y fallos recurrentes en el contexto del repo",
+        "detail": "Guarda las convenciones del equipo y errores frecuentes en la configuración del repositorio para enfocar a los agentes revisores."
+      }
+    ],
+    "watchOut": "El nivel Max tarda 12 minutos de mediana (hasta 20 en p90) y deja casi el doble de comentarios, por lo que aplicarlo a cada commit frena el flujo."
+  },
+  "mentalModel": "Con el mismo presupuesto por PR, combinar modelos de distintas familias detecta más fallos críticos que repetir el modelo más fuerte.",
+  "sources": [
+    {
+      "name": "Carderera de Diego, A., & Defoin, T. (2026, 30 de noviembre). More agents, fewer blind spots: Inside GitHub Copilot code review. The GitHub Blog.",
+      "type": "Informe oficial de ingeniería",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+    }
+  ],
+  "initialComments": []
+}

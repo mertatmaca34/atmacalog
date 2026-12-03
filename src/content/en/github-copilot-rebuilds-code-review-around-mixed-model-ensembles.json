@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-211",
+  "translationKey": "github-2026-copilot-multi-model-code-review",
+  "lang": "en",
+  "slug": "github-copilot-rebuilds-code-review-around-mixed-model-ensembles",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "gundemTitle": "github copilot (reviewbench): mixing models catches 4.9% more critical bugs at $3/pr",
+  "title": "GitHub Copilot Rebuilds Code Review Around Mixed-Model Ensembles After ReviewBench Lift",
+  "subtitle": "GitHub found that combining GPT-6.1 Sol and Claude Opus 5.5 catches 66.2% of critical PR bugs at $3 per review versus 61.3% for single-model repeats, prompting new Lite, Balanced, and Max tiers.",
+  "sourcePlatforms": [
+    "GitHub Engineering",
+    "ReviewBench",
+    "GitHub Copilot"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Multi-model Copilot code review rollout backed by ReviewBench data",
+      "detail": "Carderera de Diego and Defoin (2026) measured mixed-model PR ensembles and launched tiered Lite, Balanced, and Max review modes."
+    },
+    "commoditized": {
+      "headline": "Running one frontier reviewer repeatedly on high-stakes pull requests",
+      "detail": "Same-model passes hit diminishing returns after three runs because each model family keeps systematic training blind spots."
+    },
+    "newValue": {
+      "headline": "Pairing complementary model families with voting or agentic deduplication",
+      "detail": "Mixing models raised critical bug detection by 4.9 percentage points at $3 per PR while keeping comment noise around 1.1 to 2 findings."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub researchers (2026) rebuilt [Copilot code review](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) around independent reviewer ensembles after showing single-model retries stall past three passes.",
+      "On [ReviewBench](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (GitHub's bug-detection benchmark for pull requests) at $3 per PR, combining GPT-6.1 Sol and Claude Opus 5.5 caught 66.2% of critical bugs versus 61.3% for either model alone.",
+      "New Lite, Balanced, and Max tiers scale roughly 6x in cost per step, shifting from ~4-minute checks (~1.1–1.2 findings) to 12-minute median Max passes (~2 findings)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "As coding agents open far more pull requests, engineering teams face a hard trade-off in automated code review. If an AI reviewer misses real bugs, developers ignore its approval; if it floods diffs with false alarms, nobody reads its comments.",
+      "GitHub researchers Alejandro Carderera de Diego and Timothée Defoin (2026) tested whether several smaller independent passes beat one big model at the same budget. On [ReviewBench](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (GitHub's internal PR bug benchmark), repeating the same model hit diminishing returns after three runs because each family carries fixed training blind spots. Mixing GPT-6.1 Sol and Claude Opus 5.5 at $3 per PR lifted critical bug detection by 4.9 percentage points, from 61.3% to 66.2%.",
+      "Running multiple reviewers normally creates duplicate spam, so GitHub pairs parallel passes with [voting and agentic aggregation](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (a reconciliation step that merges overlapping bug reports and drops low-confidence noise). Copilot now splits into Lite and Balanced tiers (~4 minutes, ~1.1 to 1.2 comments) plus a new Max tier for risky merges.",
+      "The Max tier costs roughly 6x Balanced, leaves around two comments per PR, and takes 12 minutes at the median (20 minutes at the 90th percentile). Engineering leads should reserve Max for pre-merge security and data-model changes while keeping Lite for fast branch iteration."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Split PR review depth by branch risk",
+        "detail": "Use fast Lite reviews during active feature commits and run Max or multi-model passes only before merging high-impact pull requests."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Replace single-model retry scripts with cross-provider checks",
+        "detail": "If your team runs custom CI review bots, pair two distinct model families with a deduplicating aggregator instead of re-prompting one model."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Feed recurring team mistakes into repository review instructions",
+        "detail": "Document allowed exceptions and repeated human review catches in repository context so multi-agent passes target real project invariants."
+      }
+    ],
+    "watchOut": "Max reviews take 12 minutes at the median (up to 20 minutes at p90) and surface roughly twice as many comments, so running them on every commit slows iteration."
+  },
+  "mentalModel": "At the same review budget, combining complementary model families catches more critical bugs than repeating your strongest single model.",
+  "sources": [
+    {
+      "name": "Carderera de Diego, A., & Defoin, T. (2026, November 30). More agents, fewer blind spots: Inside GitHub Copilot code review. The GitHub Blog.",
+      "type": "Official Engineering Report",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+    }
+  ],
+  "initialComments": []
+}

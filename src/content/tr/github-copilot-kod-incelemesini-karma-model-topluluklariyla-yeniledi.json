@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-211",
+  "translationKey": "github-2026-copilot-multi-model-code-review",
+  "lang": "tr",
+  "slug": "github-copilot-kod-incelemesini-karma-model-topluluklariyla-yeniledi",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "gundemTitle": "github copilot (reviewbench): karma modeller 3$'da %4,9 daha fazla kritik hata buldu",
+  "title": "GitHub Copilot, ReviewBench Artışının Ardından Kod İncelemesini Karma Model Topluluklarıyla Yeniledi",
+  "subtitle": "GitHub, GPT-6.1 Sol ve Claude Opus 5.5'i birleştirmenin 3 dolarlık PR incelemesinde kritik hataların %66,2'sini yakaladığını (tek modelde %61,3) ölçerek Lite, Balanced ve Max kademelerini açtı.",
+  "sourcePlatforms": [
+    "GitHub Engineering",
+    "ReviewBench",
+    "GitHub Copilot"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "ReviewBench verisine dayalı çok modelli Copilot kod inceleme mimarisi",
+      "detail": "Carderera de Diego ve Defoin (2026), karma PR inceleme topluluklarını ölçerek Lite, Balanced ve Max kademelerini devreye aldı."
+    },
+    "commoditized": {
+      "headline": "Kritik pull request'lerde aynı büyük modeli art arda çalıştırmak",
+      "detail": "Her model ailesinin eğitimden gelen sabit kör noktaları olduğu için aynı modeli üç kereden fazla koşturmak hızla verim kaybediyor."
+    },
+    "newValue": {
+      "headline": "Tamamlayıcı model ailelerini oylama veya ajan birleştirmeyle eşleştirmek",
+      "detail": "Modelleri karıştırmak 3 dolarlık bütçede kritik hata yakalamayı 4,9 puan artırırken yorum sayısını 1,1 ile 2 arasında tuttu."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub araştırmacıları (2026), aynı modeli tekrar koşturmanın üç denemeden sonra tıkandığını görünce [Copilot kod incelemesini](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) bağımsız model topluluklarına geçirdi.",
+      "PR başına 3 dolarlık [ReviewBench](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (GitHub'ın pull request kritik hata kıyaslaması) testinde GPT-6.1 Sol ile Claude Opus 5.5 karışımı %66,2 yakalama oranıyla tek modelin %61,3 tavanını 4,9 puan geçti.",
+      "Yeni Lite, Balanced ve Max kademeleri maliyet adımında yaklaşık 6 kat artarak ~4 dakikalık (~1,1-1,2 bulgu) kontrolden 12 dakika medyan süreli Max (~2 bulgu) incelemeye çıkıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Kodlama ajanları her gün daha fazla pull request açtıkça ekipler otomatik incelemede ince bir çizgiyle karşılaşıyor. Yapay zeka gerçek hatayı kaçırırsa onayına kimse güvenmiyor; yanlış alarmla satırları doldurursa kimse yorumları okumuyor.",
+      "GitHub'dan Alejandro Carderera de Diego ve Timothée Defoin (2026), aynı bütçeyle birden fazla küçük ve bağımsız inceleyicinin tek büyük modeli geçip geçmediğini test etti. [ReviewBench](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (GitHub'ın PR hata testi) üzerinde aynı modeli üçten fazla çalıştırmak kendi eğitim kör noktaları yüzünden hızla tıkandı. Buna karşılık PR başına 3 dolarda GPT-6.1 Sol ile Claude Opus 5.5'i birleştirmek kritik hata yakalamayı %61,3'ten %66,2'ye (+4,9 puan) taşıdı.",
+      "Birden fazla inceleyici aynı hatayı tekrar yazmasın diye GitHub çıktıları [oylama ve ajan birleştirme](https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (çakışan bulguları tekilleştirip zayıf sinyalleri eleyen katman) üzerinden süzüyor. Copilot artık Lite ve Balanced (~4 dakika, ~1,1-1,2 yorum) yanında yüksek riskli birleştirmeler için Max kademesi sunuyor.",
+      "Max kademesi Balanced'ın yaklaşık 6 katı maliyetle PR başına ortalama iki yorum bırakıyor ve medyan 12 dakika (yüzde 90'lık dilimde 20 dakika) sürüyor. Mühendislik liderleri geliştirme sırasında Lite'ta kalıp Max'ı yalnızca kritik merge öncesine ayırmalı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "PR inceleme derinliğini dal riskine göre ayırın",
+        "detail": "Aktif geliştirme sırasında hızlı Lite incelemeyi kullanın, Max veya çok modelli taramayı ise ana dala kritik merge öncesine saklayın."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "CI inceleme botlarında tek model tekrarı yerine farklı aileler eşleyin",
+        "detail": "Kendi kod inceleme botunuzu çalıştırıyorsanız tek modeli tekrar çağırmak yerine iki farklı sağlayıcı modelini tekilleştiriciyle birleştirin."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Tekrarlayan ekip kurallarını depo bağlamına işleyin",
+        "detail": "İzin verilen istisnaları ve insan incelemecilerin sık yakaladığı hataları depo talimatlarına ekleyerek ajanların gerçek kurallara odaklanmasını sağlayın."
+      }
+    ],
+    "watchOut": "Max kademesi medyan 12 dakika (p90'da 20 dakika) sürüyor ve yaklaşık iki kat fazla yorum bırakıyor; her commit'te çalıştırmak teslim hızını yavaşlatır."
+  },
+  "mentalModel": "Aynı PR bütçesinde farklı model ailelerini birleştirmek, en güçlü tek modeli tekrar koşturmaktan daha çok kritik hata yakalıyor.",
+  "sources": [
+    {
+      "name": "Carderera de Diego, A., & Defoin, T. (2026, November 30). More agents, fewer blind spots: Inside GitHub Copilot code review. The GitHub Blog.",
+      "type": "Resmi Mühendislik Raporu",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+    }
+  ],
+  "initialComments": []
+}
