@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-220",
+  "translationKey": "vercel-2026-nextjs-16-5-native-languages-route-go",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Next.js Official Blog",
+    "Vercel Deployment Telemetry",
+    "Next.js 16.5"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "nextjs-16-5-agrega-route-go-experimental-con-agentes-en-60-por-ciento-deploys",
+  "gundemTitle": "next.js 16.5 suma route.go mientras agentes alcanzan 60% de los deploys",
+  "title": "Next.js 16.5 Rompe la Regla de un Solo Runtime con route.go Experimental",
+  "subtitle": "Sumar rutas en Go y reescribir next start en Go recorta el tiempo de CPU en 81% y multiplica por 4,3x el rendimiento, aunque exige Turbopack y no admite ISR ni exportaciones estáticas.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js 16.5 añade route.go experimental y un servidor next start en Go",
+      "detail": "Neutkens et al. (2026) redujeron el CPU en 200 peticiones en 81% (23,412 s a 4,546 s) y subieron el flujo directo 4,3x a 25.818 req/s."
+    },
+    "commoditized": {
+      "headline": "Separar rutas exigentes en microservicios aparte para esquivar Node.js",
+      "detail": "Vercel indica que los despliegues de agentes subieron del 3% al 60% en 2026, bajando el coste de mezclar Go en repos TypeScript."
+    },
+    "newValue": {
+      "headline": "Controladores Go compilados por ruta dentro de un único build standalone",
+      "detail": "Los equipos mantienen React y Server Actions en Node.js y mueven webhooks o proxies pesados a rutas Go en un solo binario."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 2 de diciembre de 2026, el equipo de Next.js presentó [Native Languages in Next.js 16.5](https://nextjs.org/blog/native-languages-in-nextjs), permitiendo escribir controladores Go (`route.go`) dentro de `app/` junto a TypeScript.",
+      "En una prueba de 200 peticiones, `route.go` recortó un 81% el tiempo activo de CPU (23,412 s a 4,546 s), y el servidor `next start` en Go elevó el rendimiento 4,3x (5.956 a 25.818 req/s) bajando la latencia p99 un 59%.",
+      "Vercel señala que los deploys iniciados por agentes pasaron del 3% al 60% en 2026, aunque [experimental.goRoutes](https://nextjs.org/blog/native-languages-in-nextjs) exige Turbopack y deja fuera ISR, `generateStaticParams` y exportación estática."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Durante diez años, Next.js sostuvo una regla clara: interfaz, rutas API y servidor vivían en JavaScript sobre Node.js. El 2 de diciembre de 2026, Next.js 16.5 abrió esa puerta con [route.go](https://nextjs.org/blog/native-languages-in-nextjs) experimental y una primera fase de `next start` reescrita en Go, con Rust previsto después.",
+      "Vercel vincula el cambio a los agentes de código. Según su telemetría, los despliegues guiados por agentes saltaron del 3% a inicios de 2026 al 60% en noviembre, sumando 1.500 millones de despliegues en diez meses tras tardar diez años en lograr los primeros 1.000 millones.",
+      "El ahorro en rutas críticas es directo. En 200 peticiones de producción, `route.go` redujo el CPU activo de 23,412 s a 4,546 s (81% menos). Al invocar Go desde el servidor `--experimental-new-server`, el rendimiento subió de 5.956 a 25.818 peticiones por segundo (4,3x), con 59% menos latencia p99 y 37% menos CPU por solicitud.",
+      "React y Server Actions siguen en Node.js mientras [Turbopack](https://nextjs.org/blog/native-languages-in-nextjs) (el empaquetador en Rust de Next.js) compila las rutas Go en un ejecutable único. Quien lo pruebe ahora debe asumir límites claros: no admite Webpack, CGO, ISR, `generateStaticParams` ni `output: 'export'`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Auditar rutas API con alto uso de CPU en Node.js",
+        "detail": "Localiza receptores de webhooks, proxies de streaming o procesos pesados que hoy saturan el event loop."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Probar experimental.goRoutes con Turbopack en entorno previo",
+        "detail": "Activa experimental.goRoutes en next.config.ts con Go 1.24+ y mide next start --experimental-new-server bajo carga real."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Evitar microservicios separados para rutas puntuales",
+        "detail": "Espera al contrato estable de la Adapters API antes de llevar tráfico productivo, manteniendo listo el despliegue standalone."
+      }
+    ],
+    "watchOut": "Las rutas en Go son experimentales, exigen Turbopack, compilan sin CGO y no soportan ISR, generateStaticParams ni exportación estática."
+  },
+  "mentalModel": "Los agentes redujeron la fricción entre lenguajes y permiten a Next.js correr rutas Go compiladas dentro de una sola app.",
+  "sources": [
+    {
+      "name": "Neutkens, T., Mohammad, J., Uryga, J., & Kassens, J. (2026, December 2). Native Languages in Next.js. Next.js Official Blog.",
+      "type": "Lanzamiento Oficial de Framework",
+      "url": "https://nextjs.org/blog/native-languages-in-nextjs"
+    }
+  ]
+}

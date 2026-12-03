@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-219",
+  "translationKey": "microsoft-2026-typescript-7-0-native-go-compiler",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-07-08",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 89,
+  "sourcePlatforms": [
+    "Microsoft TypeScript Blog",
+    "npm (typescript 7.0)",
+    "VS Code & Slack Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "typescript-7-0-go-derleyicisi-buyuk-projeleri-8-12-kat-hizlandirdi",
+  "gundemTitle": "typescript 7.0 go portu cikti: derleme sureleri 8 ile 12 kat hizlandi",
+  "title": "Microsoft Go ile Yazılan TypeScript 7.0 Sürümünü Yayınladı: Büyük Derlemeler 8-12 Kat Hızlandı",
+  "subtitle": "Native Go portu VS Code derlemesini 125,7 saniyeden 10,6 saniyeye, Slack CI kontrolünü 7,5 dakikadan 1,25 dakikaya indirdi; ancak ESLint eklentileri 7.1 çıkana kadar tsc6 gerektiriyor.",
+  "shift": {
+    "trigger": {
+      "headline": "TypeScript 7.0, Node tabanlı derleyiciyi native Go ikili dosyasıyla değiştirdi",
+      "detail": "Rosenwasser (2026) çok iş parçacıklı Go portunu npm install -D typescript üzerinden yayınlayarak VS Code (11,9x) ve Sentry (8,9x) derlemelerini hızlandırdı."
+    },
+    "commoditized": {
+      "headline": "CI tip kontrollerinde dakikalarca beklemek ve editörde geç gelen hata uyarıları",
+      "detail": "İlk hatayı görme süresi VS Code’da 17,5 saniyeden 1,3 saniyeye, Canva’da 58 saniyeden 4,8 saniyeye düştü; LSP çökmeleri %60 azaldı."
+    },
+    "newValue": {
+      "headline": "Kodlama ajanları için anlık tip denetimi ve paralel tsc6/tsc7 kurulumu",
+      "detail": "Ekipler hızlı doğrulama için 7.0 sürümünü çalıştırırken, 7.1 API çıkana kadar @typescript/typescript6 paketini alias ile tutabiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft, haftalık 8,5 milyon önizleme indirmesinin ardından 8 Temmuz 2026’da derleyiciyi ve dil sunucusunu Go diline taşıyan [TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) sürümünü yayınladı.",
+      "Tam derlemeler %6 ile %26 daha az bellekle 8 ila 12 kat hızlanıyor: VS Code 125,7 saniyeden 10,6 saniyeye, Sentry 139,8 saniyeden 15,7 saniyeye, Slack CI kontrolü 7,5 dakikadan 1,25 dakikaya indi.",
+      "[typescript-eslint](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) kullanan ekipler için tek pürüz var: 7.0 programatik API olmadan geldiği için 7.1 sürümüne dek `@typescript/typescript6` paralel tutuluyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Büyük monorepo ekipleri yıllardır `tsc` aracının Node.js üzerinde yavaş çalışmasını normal kabul ediyordu. Microsoft 8 Temmuz 2026’da [TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) sürümünü çıkararak paylaşımlı bellekli Go derleyicisine geçti ve tam derleme sürelerini 8 ile 12 kat kısalttı.",
+      "Açık kaynak ve şirket ölçümleri farkı net gösteriyor. VS Code 125,7 saniye yerine 10,6 saniyede ve %18 daha az bellekle (4,2 GB vs. 5,2 GB) derleniyor, Bluesky ise 24,3 saniyeden 2,8 saniyeye düşüyor. Slack birleştirme kuyruğunu %40 kısaltıp CI süresini 7,5 dakikadan 1,25 dakikaya çekti; Microsoft News Services ekibi ayda 400 saat CI süresi kazandı.",
+      "Editör deneyimi de keskinleşti. Yeni [Language Server Protocol](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) (LSP, editörlerle dil denetimi arasındaki standart protokol) sunucusu hatalı komutları %80’in, çökmeleri %60’ın üzerinde azalttı ve Canva’da ilk hata süresini 58 saniyeden 4,8 saniyeye indirdi. Bu hız, `tsc --watch` komutunu kodlama ajanları için anlık bir güvenlik ağına çeviriyor.",
+      "Yine de AST tabanlı araç kullanan ekiplerin hemen tek sürüme geçmemesi gerekiyor. TypeScript 7.0 programatik derleyici API’sini 7.1 sürümüne bıraktığı için `typescript-eslint` gibi araçlar npm alias üzerinden `@typescript/typescript6` (`tsc6`) ile yan yana çalıştırılmalı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "En büyük monorepo üzerinde TypeScript 7.0 hızını ölçün",
+        "detail": "npx tsc komutunu 7.0 ile çalıştırın ve --checkers bayrağıyla paralel tip denetimi işçi sayısını ayarlayın."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "AST linter araçları için tsc6 alias kurulumu yapın",
+        "detail": "7.1 çıkana dek ESLint eklentilerinin bozulmaması için typescript paketini @typescript/typescript6, @typescript/native adını ise 7.0 olarak bağlayın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Kodlama ajanı kontrollerini native tsc üzerine alın",
+        "detail": "Yerel ve CI ajan doğrulama kancalarını TypeScript 7.0 ikili dosyasına yönlendirerek üretilen her farkı saniyeler içinde denetleyin."
+      }
+    ],
+    "watchOut": "TypeScript 7.0 programatik derleyici API’si olmadan yayınlandı; typescript-eslint gibi araçlar 7.1 çıkana dek doğrudan 7.0’ı çağıramıyor."
+  },
+  "mentalModel": "TypeScript 7.0 Go portunda derlemeyi 10 kat hızlandırıp ajanları anlık denetlerken linter API boşluğunu tsc6 kapatıyor.",
+  "sources": [
+    {
+      "name": "Rosenwasser, D. (2026, July 8). Announcing TypeScript 7.0. Microsoft TypeScript DevBlog.",
+      "type": "Resmi Dil Sürümü",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-219",
+  "translationKey": "microsoft-2026-typescript-7-0-native-go-compiler",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-07-08",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 89,
+  "sourcePlatforms": [
+    "Microsoft TypeScript Blog",
+    "npm (typescript 7.0)",
+    "VS Code & Slack Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "typescript-7-0-compilateur-natif-go-accelere-builds-8x-12x",
+  "gundemTitle": "typescript 7.0 sort en go natif : les builds vont 8x à 12x plus vite",
+  "title": "Microsoft Publie TypeScript 7.0 en Go Natif et Accélère les Builds de 8x à 12x",
+  "subtitle": "Le portage en Go réduit la compilation de VS Code de 125,7 s à 10,6 s et le CI de Slack de 7,5 à 1,25 minute, mais les plugins ESLint exigent encore tsc6 en parallèle jusqu’à la 7.1.",
+  "shift": {
+    "trigger": {
+      "headline": "TypeScript 7.0 remplace le compilateur Node par un binaire natif en Go",
+      "detail": "Rosenwasser (2026) livre ce portage multithread via npm install -D typescript, accélérant VS Code (11,9x) et Sentry (8,9x)."
+    },
+    "commoditized": {
+      "headline": "Attendre plusieurs minutes en CI et subir la lenteur des diagnostics IDE",
+      "detail": "La première erreur dans VS Code tombe de 17,5 s à 1,3 s et chez Canva de 58 s à 4,8 s, avec plus de 60% de crashs LSP en moins."
+    },
+    "newValue": {
+      "headline": "Vérification de types instantanée pour les agents et cohabitation tsc6/tsc7",
+      "detail": "Les équipes lancent npx tsc en 7.0 pour valider vite et gardent @typescript/typescript6 par alias npm pour les outils AST."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft a publié [TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) le 8 juillet 2026 avec un portage natif en Go du compilateur et du serveur LSP, après 8,5 millions de téléchargements hebdomadaires en aperçu.",
+      "Les builds complets gagnent un facteur 8x à 12x avec 6% à 26% de mémoire en moins : VS Code passe de 125,7 s à 10,6 s, Sentry de 139,8 s à 15,7 s et le typage CI de Slack de 7,5 à 1,25 minute.",
+      "Point d’attention pour [typescript-eslint](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) : la 7.0 arrive sans API programmatique avant la 7.1, imposant l’alias `@typescript/typescript6` côte à côte."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Pendant dix ans, les grands monorepos ont subi la lenteur de `tsc` exécuté sur Node.js. Le 8 juillet 2026, Microsoft a livré [TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), un portage multithread en Go à mémoire partagée qui conserve la sémantique 6.0 tout en accélérant les builds de 8x à 12x.",
+      "Les mesures réelles confirment l’écart. VS Code compile en 10,6 s contre 125,7 s avec 18% de RAM en moins (4,2 Go contre 5,2 Go), et Bluesky passe de 24,3 s à 2,8 s. Slack a réduit sa file de fusion de 40% en ramenant son contrôle CI de 7,5 à 1,25 minute, tandis que Microsoft News Services économise 400 heures de CI par mois.",
+      "Le nouveau serveur fondé sur le [Language Server Protocol](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) (LSP, le standard reliant les éditeurs aux diagnostics de code) réduit les commandes en échec de plus de 80% et les plantages de plus de 60%. Chez Canva, le premier diagnostic passe de 58 s à 4,8 s, offrant aux agents de code un garde-fou quasi instantané.",
+      "Les équipes doivent toutefois vérifier leurs outils AST avant de basculer. Sans API programmatique avant la 7.1, des linters comme `typescript-eslint` demandent d’installer `@typescript/typescript6` (`tsc6`) en parallèle via des alias npm."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mesurer le CI et les boucles d’agents sous TypeScript 7.0",
+        "detail": "Lance npx tsc de TypeScript 7.0 sur ton plus gros monorepo et ajuste --checkers pour paralléliser le contrôle de types."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Configurer des alias tsc6 parallèles pour les linters AST",
+        "detail": "Lie typescript à @typescript/typescript6 et @typescript/native à typescript@^7.0.2 afin de préserver ESLint avant la 7.1."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Basculer les hooks d’agents de code sur tsc natif",
+        "detail": "Branche les vérifications locales et CI des agents sur TypeScript 7.0 pour valider chaque diff généré en quelques secondes."
+      }
+    ],
+    "watchOut": "TypeScript 7.0 est livré sans API programmatique du compilateur ; des outils comme typescript-eslint restent dépendants de TypeScript 6.0 jusqu’à la 7.1."
+  },
+  "mentalModel": "TypeScript 7.0 divise par dix le temps de build en Go pour valider les agents en direct tout en gardant tsc6 pour les linters.",
+  "sources": [
+    {
+      "name": "Rosenwasser, D. (2026, July 8). Announcing TypeScript 7.0. Microsoft TypeScript DevBlog.",
+      "type": "Sortie Officielle de Langage",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+    }
+  ]
+}
