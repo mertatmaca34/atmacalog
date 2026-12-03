@@ -1,0 +1,95 @@
+{
+  "id": "SIG-2026-175",
+  "translationKey": "github-actions-pull-request-target-default-block",
+  "lang": "pt",
+  "slug": "github-actions-bloqueia-pull-request-target-repos-publicos",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "github actions bloqueia pull_request_target por padrao em repositorios publicos",
+  "title": "GitHub Actions bloqueia pull_request_target por padrão em repositórios públicos",
+  "subtitle": "A regra entrou em vigor em 2 de dezembro de 2026 no GitHub Free, Team e Enterprise Cloud para impedir vazamento de segredos via pwn requests em forks.",
+  "sourcePlatforms": [
+    "GitHub Changelog",
+    "GitHub Docs"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Bloqueio padrão de pull_request_target começou em 2 de dezembro",
+      "detail": "Repositórios públicos no GitHub Free, Team e Enterprise Cloud agora bloqueiam pull_request_target sem política explícita de eventos."
+    },
+    "commoditized": {
+      "headline": "Rodar código de forks em workflows privilegiados com segredos",
+      "detail": "Gatilhos convenientes que misturam commits externos com segredos e tokens de escrita passaram a falhar por padrão."
+    },
+    "newValue": {
+      "headline": "Políticas de eventos por arquivo e gatilhos pull_request sem privilégios",
+      "detail": "Times separam builds externos da automação de rótulos ou liberam apenas caminhos específicos nas políticas do Actions."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em 2 de dezembro de 2026, o GitHub Actions passou a bloquear [pull_request_target](https://docs.github.com/actions/reference/security/securely-using-pull_request_target) (um gatilho de PR que roda na branch principal com segredos do repositório) por padrão em repositórios públicos.",
+      "Depois de adiar a data de 2 de novembro e fazer dois testes de interrupção em 9 e 16 de novembro, a regra agora bloqueia execuções no GitHub Free, Team e Enterprise Cloud.",
+      "Repositórios privados, internos e o GitHub Enterprise Server não mudam, mas mantenedores públicos precisam trocar o gatilho ou criar uma [política de eventos do Actions](https://docs.github.com/actions/how-tos/administer/control-workflow-execution)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Se um projeto público de código aberto usa o GitHub Actions para rotular pull requests de forks, comentar prévias ou rodar bots de triagem, parte desses fluxos pode ter parado em 2 de dezembro de 2026. O [aviso de aplicação](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) tirou a regra do modo de avaliação e ativou o bloqueio real.",
+      "O gatilho alvo, [pull_request_target](https://docs.github.com/actions/reference/security/securely-using-pull_request_target), executa o workflow a partir da branch padrão do repositório base com acesso a segredos e token de leitura e escrita. Muitas equipes o usam em PRs de forks e depois fazem checkout do commit externo para rodar testes. Isso cria um [pwn request](https://docs.github.com/actions/reference/security/securely-using-pull_request_target) (uma falha em que código de terceiros roda com os segredos do projeto).",
+      "O GitHub previa a mudança para 2 de novembro, adiou para 2 de dezembro e fez dois apagões de duas horas em 9 e 16 de novembro (16:00 às 18:00 UTC). O bloqueio vale para repositórios públicos no GitHub Free, Team e Enterprise Cloud sem política própria, deixando privados, internos e o Enterprise Server intactos.",
+      "Os mantenedores têm dois caminhos diretos. Migrar builds e testes de forks para o gatilho sem privilégios pull_request, ou configurar uma [política de eventos do Actions](https://docs.github.com/actions/how-tos/administer/control-workflow-execution) restrita apenas aos arquivos que nunca executam código externo."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Checar Policy insights nos repositórios públicos",
+        "detail": "Abra Actions Policies e Policy insights nas configurações do repositório ou organização para ver fluxos bloqueados desde 2 de dezembro."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Migrar builds e testes para pull_request",
+        "detail": "Troque pull_request_target por pull_request onde houver checkout de forks e separe comentários ou rótulos em fluxos sem segredos."
+      },
+      {
+        "timeframe": "14 Dias",
+        "title": "Restringir exceções a arquivos específicos",
+        "detail": "Se um bot de metadados depender de pull_request_target, libere o evento apenas para caminhos específicos após confirmar que não roda código externo."
+      }
+    ],
+    "watchOut": "Liberar pull_request_target no repositório inteiro reabre a exposição de pwn request, e fluxos workflow_run que executam artefatos vindos de forks carregam o mesmo risco."
+  },
+  "mentalModel": "Confira hoje seus repositórios públicos no GitHub porque workflows com pull_request_target agora são bloqueados por padrão sem política explícita.",
+  "sources": [
+    {
+      "name": "GitHub. (2026, December 2). pull_request_target enforcement begins December 2. GitHub Changelog.",
+      "type": "Aviso de Aplicação",
+      "url": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/"
+    },
+    {
+      "name": "GitHub. (2026, November 2). pull_request_target blocked by default December 2. GitHub Changelog.",
+      "type": "Cronograma de Mudança",
+      "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/"
+    },
+    {
+      "name": "GitHub. (2026). Securely using pull_request_target. GitHub Docs.",
+      "type": "Referência Técnica de Segurança",
+      "url": "https://docs.github.com/actions/reference/security/securely-using-pull_request_target"
+    },
+    {
+      "name": "GitHub. (2026). Control workflow execution. GitHub Docs.",
+      "type": "Guia de Políticas",
+      "url": "https://docs.github.com/actions/how-tos/administer/control-workflow-execution"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,95 @@
+{
+  "id": "SIG-2026-175",
+  "translationKey": "github-actions-pull-request-target-default-block",
+  "lang": "tr",
+  "slug": "github-actions-acik-depolarda-pull-request-target-engeli",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "github actions acik depolarda pull_request_target tetikleyicisini varsayilan engelledi",
+  "title": "GitHub Actions açık depolarda pull_request_target tetikleyicisini varsayılan olarak engelledi",
+  "subtitle": "2 Aralık 2026'da GitHub Free, Team ve Enterprise Cloud açık depolarında başlayan kural, fork PR akışlarının pwn request ile gizli anahtar sızdırmasını durdurmayı hedefliyor.",
+  "sourcePlatforms": [
+    "GitHub Changelog",
+    "GitHub Docs"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "pull_request_target için varsayılan engel 2 Aralık'ta devreye girdi",
+      "detail": "GitHub Free, Team ve Enterprise Cloud açık depolarında açıkça izin verilmedikçe pull_request_target akışları engelleniyor."
+    },
+    "commoditized": {
+      "headline": "Gizli anahtarlı temel akışlarda dış fork kodunu çalıştırmak",
+      "detail": "Dış katkılardan gelen kodları depo sırları ve yazma yetkili token'larla birleştiren pratik tetikleyiciler artık varsayılan olarak duruyor."
+    },
+    "newValue": {
+      "headline": "Dosyaya özel olay politikaları ve yetkisiz pull_request akışları",
+      "detail": "Geliştirici ekipleri derleme testlerini yetkisiz pull_request olayına ayırıyor ya da yalnızca güvenli dosyalar için politika izni tanımlıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "2 Aralık 2026 itibarıyla GitHub Actions, etkilenen açık depolarda [pull_request_target](https://docs.github.com/actions/reference/security/securely-using-pull_request_target) (ana daldan depo sırlarıyla çalışan PR tetikleyicisi) akışlarını varsayılan olarak engellemeye başladı.",
+      "İlk planlanan 2 Kasım tarihinin ertelenmesi ve 9 ile 16 Kasım'daki iki saatlik kesinti testlerinin ardından kural artık GitHub Free, Team ve Enterprise Cloud'da geçerli.",
+      "Özel depolar, kurum içi depolar ve GitHub Enterprise Server etkilenmiyor; açık depo yöneticilerinin güvenli tetikleyiciye geçmesi veya kapsamlı bir [Actions olay politikası](https://docs.github.com/actions/how-tos/administer/control-workflow-execution) tanımlaması gerekiyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Açık kaynak bir depoda dışarıdan gelen pull request'leri etiketlemek, önizleme yorumu bırakmak ya da otomatik botları çalıştırmak için GitHub Actions kullanıyorsan bu akışlardan bazıları 2 Aralık 2026'da sessizce durmuş olabilir. GitHub'ın [uygulama duyurusu](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) koruma kuralını uyarı modundan gerçek engele geçirdi.",
+      "Değişikliğin odağındaki [pull_request_target](https://docs.github.com/actions/reference/security/securely-using-pull_request_target), iş akışını deponun ana dalından çalıştırıp ona gizli anahtarlara (secrets) ve yazma yetkili bir token'a erişim veriyor. Ekipler bunu dış fork PR'larında otomasyon çalıştırmak için seçip ardından test amacıyla fork'taki kodu indirince [pwn request](https://docs.github.com/actions/reference/security/securely-using-pull_request_target) (saldırgan fork kodunun depo sırlarıyla çalıştırıldığı tedarik zinciri açığı) doğuyor.",
+      "GitHub aslında bu engeli 2 Kasım için planlamış, ardından tarihi 2 Aralık'a çekip 9 ve 16 Kasım'da (16:00-18:00 UTC) ikişer saatlik test kesintileri uygulamıştı. Varsayılan blok yalnızca önceden tanımlı bir politikası olmayan GitHub Free, Team ve Enterprise Cloud açık depolarını kapsıyor; özel depolar, kurum içi depolar ve Enterprise Server etkilenmiyor.",
+      "Proje yöneticilerinin önünde iki temiz yol var. Fork kodunu derleyen veya test eden işleri yetkisiz pull_request tetikleyicisine taşımak ya da dış kod çalıştırmayan belirli akış dosyaları için [Actions olay politikası](https://docs.github.com/actions/how-tos/administer/control-workflow-execution) üzerinden dosya bazlı izin vermek."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": "Açık depolarda Policy insights ekranını kontrol et",
+        "detail": "Depo veya organizasyon ayarlarından Actions Policies ve Policy insights sekmesine girerek 2 Aralık'tan beri engellenen akışları gör."
+      },
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Derleme ve test işlerini pull_request olayına taşı",
+        "detail": "Fork kodu indiren her akışta pull_request_target yerine pull_request kullan, etiketleme ve yorum adımlarını sır gerektirmeyen akışa ayır."
+      },
+      {
+        "timeframe": "14 Gün",
+        "title": "Açık izinleri yalnızca tekil dosyalara bağla",
+        "detail": "Bir bot gerçekten pull_request_target istiyorsa olay iznini tüm depoya yaymak yerine dış kod çalıştırmadığını doğruladığın tekil dosya yollarına sınırla."
+      }
+    ],
+    "watchOut": "Tüm depo veya organizasyon için pull_request_target izni açmak engellenen pwn request riskini geri getirir; fork çıktısı indirip çalıştıran workflow_run akışları da aynı açığı taşır."
+  },
+  "mentalModel": "Açık GitHub depolarını bugün kontrol et çünkü pull_request_target akışları açık bir politika izni yoksa artık varsayılan olarak engelleniyor.",
+  "sources": [
+    {
+      "name": "GitHub. (2026, December 2). pull_request_target enforcement begins December 2. GitHub Changelog.",
+      "type": "Platform Uygulama Duyurusu",
+      "url": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/"
+    },
+    {
+      "name": "GitHub. (2026, November 2). pull_request_target blocked by default December 2. GitHub Changelog.",
+      "type": "Geçiş Takvimi Duyurusu",
+      "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/"
+    },
+    {
+      "name": "GitHub. (2026). Securely using pull_request_target. GitHub Docs.",
+      "type": "Teknik Güvenlik Referansı",
+      "url": "https://docs.github.com/actions/reference/security/securely-using-pull_request_target"
+    },
+    {
+      "name": "GitHub. (2026). Control workflow execution. GitHub Docs.",
+      "type": "Politika Yapılandırma Rehberi",
+      "url": "https://docs.github.com/actions/how-tos/administer/control-workflow-execution"
+    }
+  ],
+  "initialComments": []
+}
