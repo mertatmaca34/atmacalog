@@ -7,13 +7,11 @@ export interface RightRailCopy {
     eyebrow: string;
     title: string;
   };
+  models: {
+    title: string;
+  };
   assistant: {
     title: string;
-    readProgressLabel: string;
-    criticalUnreadLabel: string;
-    savedCountLabel: string;
-    priorityQueueTitle: string;
-    structuralFallbackTitle: string;
     allCaughtUp: string;
     markReadAria: string;
   };
@@ -29,13 +27,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       eyebrow: 'OVERALL RANKING',
       title: 'Top 5 AI Models',
     },
+    models: {
+      title: 'AI Models',
+    },
     assistant: {
-      title: 'Reading Assistant',
-      readProgressLabel: 'Read',
-      criticalUnreadLabel: '3/3 Unread',
-      savedCountLabel: 'Saved items',
-      priorityQueueTitle: 'Recommended',
-      structuralFallbackTitle: 'Next Unread',
+      title: 'Recommended',
       allCaughtUp: 'All 3/3 signals caught up in this scope.',
       markReadAria: 'Mark as read',
     },
@@ -49,13 +45,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       eyebrow: 'RANKING GENERAL',
       title: 'Top 5 Modelos IA',
     },
+    models: {
+      title: 'Modelos de IA',
+    },
     assistant: {
-      title: 'Asistente de Lectura',
-      readProgressLabel: 'Leído',
-      criticalUnreadLabel: '3/3 Sin leer',
-      savedCountLabel: 'Guardados',
-      priorityQueueTitle: 'Recomendados',
-      structuralFallbackTitle: 'Siguientes sin leer',
+      title: 'Recomendados',
       allCaughtUp: 'Todo al día en las señales 3/3 de este filtro.',
       markReadAria: 'Marcar como leído',
     },
@@ -69,13 +63,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       eyebrow: 'GESAMTRANGLISTE',
       title: 'Top 5 KI-Modelle',
     },
+    models: {
+      title: 'KI-Modelle',
+    },
     assistant: {
-      title: 'Leseassistent',
-      readProgressLabel: 'Gelesen',
-      criticalUnreadLabel: '3/3 Offen',
-      savedCountLabel: 'Gespeichert',
-      priorityQueueTitle: 'Empfohlen',
-      structuralFallbackTitle: 'Nächste ungelesen',
+      title: 'Empfohlen',
       allCaughtUp: 'Alle 3/3-Signale in diesem Bereich gelesen.',
       markReadAria: 'Als gelesen markieren',
     },
@@ -89,13 +81,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       eyebrow: 'CLASSEMENT GÉNÉRAL',
       title: 'Top 5 Modèles IA',
     },
+    models: {
+      title: 'Modèles IA',
+    },
     assistant: {
-      title: 'Assistant de Lecture',
-      readProgressLabel: 'Lu',
-      criticalUnreadLabel: '3/3 Non lus',
-      savedCountLabel: 'Enregistrés',
-      priorityQueueTitle: 'Recommandés',
-      structuralFallbackTitle: 'Prochains non lus',
+      title: 'Recommandés',
       allCaughtUp: 'Tous les signaux 3/3 de ce filtre ont été lus.',
       markReadAria: 'Marquer comme lu',
     },
@@ -109,13 +99,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       eyebrow: 'RANKING GERAL',
       title: 'Top 5 Modelos IA',
     },
+    models: {
+      title: 'Modelos de IA',
+    },
     assistant: {
-      title: 'Assistente de Leitura',
-      readProgressLabel: 'Lido',
-      criticalUnreadLabel: '3/3 Não lidos',
-      savedCountLabel: 'Salvos',
-      priorityQueueTitle: 'Recomendados',
-      structuralFallbackTitle: 'Próximos não lidos',
+      title: 'Recomendados',
       allCaughtUp: 'Todos os sinais 3/3 deste filtro foram lidos.',
       markReadAria: 'Marcar como lido',
     },
@@ -129,13 +117,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       eyebrow: 'GENEL SIRALAMA',
       title: 'Güncel Top 5 Model',
     },
+    models: {
+      title: 'Yapay Zeka Modelleri',
+    },
     assistant: {
-      title: 'Okuma Asistanı',
-      readProgressLabel: 'Okunan',
-      criticalUnreadLabel: '3/3 Okunmamış',
-      savedCountLabel: 'Kayıtlı içerikler',
-      priorityQueueTitle: 'Tavsiye Edilenler',
-      structuralFallbackTitle: 'Sıradaki Okunmamışlar',
+      title: 'Tavsiye Edilenler',
       allCaughtUp: 'Bu alandaki tüm 3/3 kritik sinyalleri okudun.',
       markReadAria: 'Okundu işaretle',
     },
@@ -145,6 +131,60 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     },
   },
 };
+
+export interface RightRailModelDateItem {
+  name: string;
+  releaseDate: string;
+  dateLabel: string;
+  href: string;
+}
+
+const AI_MODEL_DATE_ENTRIES: ReadonlyArray<{
+  name: string;
+  releaseDate: string;
+  translationKey: string;
+}> = [
+  { name: 'Gemini 4 Live', releaseDate: '2026-12-02', translationKey: 'deepmind-gemini-4-live-translate-launch' },
+  { name: 'Amazon Ergo', releaseDate: '2026-12-01', translationKey: 'amazon-ergo-open-weights-launch' },
+  { name: 'GLM-5.4', releaseDate: '2026-11-23', translationKey: 'zai-glm-5-4-loop-transformer-launch' },
+  { name: 'Gemini 4 Neon', releaseDate: '2026-11-18', translationKey: 'deepmind-gemini-4-neon-launch' },
+  { name: 'GPT-6.2 Astra & Sol', releaseDate: '2026-11-17', translationKey: 'openai-gpt-6-2-astra-sol-launch' },
+  { name: 'Qwen4-Max', releaseDate: '2026-11-16', translationKey: 'alibaba-qwen4-max-launch' },
+  { name: 'Gemini 4 Hydrogen', releaseDate: '2026-11-12', translationKey: 'deepmind-gemini-4-hydrogen-launch' },
+  { name: 'Claude Fable 5.2', releaseDate: '2026-11-09', translationKey: 'anthropic-claude-fable-5-2-launch' },
+  { name: 'Gemini 4 Carbon', releaseDate: '2026-10-28', translationKey: 'deepmind-gemini-4-carbon-launch' },
+  { name: 'GPT-6.1 Terra', releaseDate: '2026-10-26', translationKey: 'openai-gpt-6-1-terra-launch' },
+  { name: 'Gemini 4 Argon', releaseDate: '2026-10-13', translationKey: 'deepmind-gemini-4-argon-launch' },
+  { name: 'Claude Haiku 5.5', releaseDate: '2026-10-07', translationKey: 'anthropic-claude-haiku-5-5-launch' },
+  { name: 'Mistral Large 4', releaseDate: '2026-10-06', translationKey: 'mistral-large-4-launch' },
+  { name: 'GPT-6.1 Sol', releaseDate: '2026-09-29', translationKey: 'openai-gpt-6-1-sol-launch' },
+  { name: 'Claude Sonnet 5.5', releaseDate: '2026-09-28', translationKey: 'anthropic-claude-sonnet-5-5-launch' },
+  { name: 'GPT-6 Sol & Luna', releaseDate: '2026-09-22', translationKey: 'openai-gpt-6-sol-luna-launch' },
+  { name: 'Claude Opus 5.5', releaseDate: '2026-09-22', translationKey: 'anthropic-claude-opus-5-5-launch' },
+  { name: 'Grok 4.7', releaseDate: '2026-09-21', translationKey: 'xai-grok-4-7-launch' },
+  { name: 'GPT-6 Astra', releaseDate: '2026-09-03', translationKey: 'openai-gpt-6-astra-launch' },
+  { name: 'DeepSeek-V4-Pro', releaseDate: '2026-08-13', translationKey: 'deepseek-v4-pro-ga-launch' },
+  { name: 'Grok 4.6', releaseDate: '2026-08-12', translationKey: 'xai-grok-4-6-launch' },
+  { name: 'Qwen3.8-Max', releaseDate: '2026-08-03', translationKey: 'alibaba-qwen3-8-max-launch' },
+  { name: 'Claude Opus 5', releaseDate: '2026-07-24', translationKey: 'anthropic-claude-opus-5-launch' },
+  { name: 'Kimi K3', releaseDate: '2026-07-16', translationKey: 'moonshot-kimi-k3-launch' },
+  { name: 'Kimi K2.7 Code', releaseDate: '2026-06-12', translationKey: 'moonshot-kimi-k2-7-code-launch' },
+  { name: 'Claude Fable 5', releaseDate: '2026-06-09', translationKey: 'anthropic-claude-fable-5-mythos-5-launch' },
+  { name: 'DeepSeek-V4', releaseDate: '2026-04-24', translationKey: 'deepseek-v4-architecture-preview-launch' },
+  { name: 'GLM-5', releaseDate: '2026-02-11', translationKey: 'zai-glm-5-open-weights-launch' },
+  { name: 'Llama 4', releaseDate: '2025-04-05', translationKey: 'meta-llama-4-scout-maverick-launch' },
+];
+
+function formatModelReleaseDate(isoDate: string, lang: Lang): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const date = new Date(Date.UTC(year, (month ?? 1) - 1, day ?? 1));
+  return new Intl.DateTimeFormat(UI[lang].dateLocale, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
 
 export interface RightRailPriorityPreview {
   translationKey: string;
@@ -156,9 +196,8 @@ export interface RightRailPriorityPreview {
 
 export interface RightRailPreparedData {
   top5Models: Array<{ row: RankedModelRow; href: string; pct: number }>;
+  modelTimeline: RightRailModelDateItem[];
   highUnreadDefault: RightRailPriorityPreview[];
-  highTotalDefault: number;
-  totalSignalCount: number;
   safeAssistantJson: string;
 }
 
@@ -187,6 +226,16 @@ export function getPreparedRightRailData(
       row,
       href: slug ? `/${lang}/${slug}/` : `/${lang}/rankings/`,
       pct: Math.min(100, Math.round((row.model.indexScore / 68) * 100)),
+    };
+  });
+
+  const modelTimeline: RightRailModelDateItem[] = AI_MODEL_DATE_ENTRIES.map((entry) => {
+    const slug = slugByTranslationKey.get(entry.translationKey);
+    return {
+      name: entry.name,
+      releaseDate: entry.releaseDate,
+      dateLabel: formatModelReleaseDate(entry.releaseDate, lang),
+      href: slug ? `/${lang}/${slug}/` : `/${lang}/rankings/`,
     };
   });
 
@@ -224,9 +273,8 @@ export function getPreparedRightRailData(
 
   const result: RightRailPreparedData = {
     top5Models,
+    modelTimeline,
     highUnreadDefault,
-    highTotalDefault: highSignals.length,
-    totalSignalCount: signals.length,
     safeAssistantJson: JSON.stringify(assistantPayload).replace(/</g, '\\u003c'),
   };
 

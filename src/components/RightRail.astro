@@ -13,9 +13,8 @@ const t = UI[lang];
 const copy = RIGHT_RAIL_COPY[lang];
 const {
   top5Models,
+  modelTimeline,
   highUnreadDefault,
-  highTotalDefault,
-  totalSignalCount,
   safeAssistantJson,
 } = getPreparedRightRailData(lang, signals);
 ---
@@ -80,7 +79,38 @@ const {
       </ul>
     </section>
 
-    <!-- Module 2: Personal Reading Assistant -->
+    <!-- Module 2: AI Models & Release Dates -->
+    <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-3.5 dark:border-[#222222] dark:bg-[#151515]">
+      <h2 class="truncate text-[13px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
+        {copy.models.title}
+      </h2>
+
+      <ul class="al-scroll-pane mt-2.5 max-h-[196px] space-y-1 overflow-y-auto pr-0.5">
+        {
+          modelTimeline.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                title={item.name}
+                class="group flex items-center justify-between gap-2 rounded-md px-1.5 py-1 transition-colors hover:bg-[#F5F5F5] dark:hover:bg-[#1C1C1C]"
+              >
+                <span class="truncate text-[11.5px] font-medium text-[#1F1F1F] transition-colors group-hover:text-[var(--al-accent)] dark:text-[#E2E2E2]">
+                  {item.name}
+                </span>
+                <time
+                  datetime={item.releaseDate}
+                  class="shrink-0 font-mono text-[10.5px] whitespace-nowrap tabular-nums text-[#7A7A7A] dark:text-[#737373]"
+                >
+                  {item.dateLabel}
+                </time>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Module 3: Recommended -->
     <section
       id="rr-reading-assistant"
       class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-3.5 dark:border-[#222222] dark:bg-[#151515]"
@@ -99,60 +129,8 @@ const {
         </span>
       </div>
 
-      <!-- Reading Progress Bar + Slim Horizontal Stat Rows -->
-      <div class="mt-3 rounded-lg border border-[#EFEFEF] bg-[#FAFAFA] p-2.5 dark:border-[#222222] dark:bg-[#191919]">
-        <div class="flex items-center justify-between text-[11px]">
-          <span class="text-[#666666] dark:text-[#969696]">{copy.assistant.readProgressLabel}</span>
-          <span
-            id="rr-progress-text"
-            class="font-mono font-semibold tabular-nums text-[#141414] dark:text-[#F0F0F0]"
-          >
-            {`0 / ${totalSignalCount} (0%)`}
-          </span>
-        </div>
-        <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E5E5] dark:bg-[#282828]">
-          <div
-            id="rr-progress-fill"
-            class="h-full w-0 rounded-full bg-[var(--al-accent)] transition-[width] duration-200"
-          ></div>
-        </div>
-
-        <div class="mt-2.5 space-y-1.5">
-          <div class="flex items-center justify-between gap-2 rounded-md border border-[#EAEAEA] bg-[#FFFFFF] px-2.5 py-1.5 dark:border-[#242424] dark:bg-[#151515]">
-            <span class="truncate text-[11px] whitespace-nowrap text-[#6B6B6B] dark:text-[#8E8E8E]">
-              {copy.assistant.criticalUnreadLabel}
-            </span>
-            <span
-              id="rr-critical-count"
-              class="shrink-0 font-mono text-[12px] font-semibold tabular-nums text-[#141414] dark:text-[#F2F2F2]"
-            >
-              {highTotalDefault}
-            </span>
-          </div>
-          <a
-            href={`/${lang}/?tab=saved`}
-            class="flex items-center justify-between gap-2 rounded-md border border-[#EAEAEA] bg-[#FFFFFF] px-2.5 py-1.5 transition-colors hover:border-[var(--al-accent-border)] dark:border-[#242424] dark:bg-[#151515]"
-          >
-            <span class="truncate text-[11px] whitespace-nowrap text-[#6B6B6B] dark:text-[#8E8E8E]">
-              {copy.assistant.savedCountLabel}
-            </span>
-            <span
-              data-saved-total
-              class="shrink-0 font-mono text-[12px] font-semibold tabular-nums text-[#141414] dark:text-[#F2F2F2]"
-            >
-              0
-            </span>
-          </a>
-        </div>
-      </div>
-
       <!-- Recommended (3/3 High Signal Unread Queue) -->
-      <div class="mt-3.5 border-t border-[#EFEFEF] pt-3 dark:border-[#222222]">
-        <h3 id="rr-priority-heading" class="text-[11.5px] font-semibold text-[#333333] dark:text-[#CCCCCC]">
-          {copy.assistant.priorityQueueTitle}
-        </h3>
-
-        <ul id="rr-priority-list" class="mt-2 space-y-2">
+      <ul id="rr-priority-list" class="mt-3 space-y-2">
           {
             highUnreadDefault.map((item) => (
               <li class="flex items-start justify-between gap-2 rounded-lg border border-[#EFEFEF] bg-[#FCFCFC] px-2.5 py-2 dark:border-[#222222] dark:bg-[#181818]">
@@ -183,7 +161,6 @@ const {
             ))
           }
         </ul>
-      </div>
     </section>
 
     <!-- Compact Trust & Methodology Note -->
@@ -223,10 +200,6 @@ const {
       var readTimeSuffix = data.readTimeSuffix || 'min';
 
       var scopeBadge = document.getElementById('rr-scope-badge');
-      var progressText = document.getElementById('rr-progress-text');
-      var progressFill = document.getElementById('rr-progress-fill');
-      var criticalCountEl = document.getElementById('rr-critical-count');
-      var priorityHeadingEl = document.getElementById('rr-priority-heading');
       var priorityListEl = document.getElementById('rr-priority-list');
 
       var activeProf = 'all';
@@ -319,44 +292,26 @@ const {
           return matchesScope(it, activeProf);
         });
 
-        var totalCount = scoped.length;
-        var readCount = 0;
         var unreadHigh = [];
         var unreadOther = [];
 
         scoped.forEach(function (it) {
-          var isRead = reads.has(it.k);
-          if (isRead) {
-            readCount += 1;
-          } else if (it.sr === 3) {
+          if (reads.has(it.k)) return;
+          if (it.sr === 3) {
             unreadHigh.push(it);
           } else {
             unreadOther.push(it);
           }
         });
 
-        var pct = totalCount > 0 ? Math.round((readCount / totalCount) * 100) : 0;
-
         if (scopeBadge) {
           scopeBadge.textContent = profLabels[activeProf] || profLabels.all || activeProf;
-        }
-        if (progressText) {
-          progressText.textContent = readCount + ' / ' + totalCount + ' (' + pct + '%)';
-        }
-        if (progressFill) {
-          progressFill.style.width = pct + '%';
-        }
-        if (criticalCountEl) {
-          criticalCountEl.textContent = String(unreadHigh.length);
         }
 
         if (priorityListEl) {
           while (priorityListEl.firstChild) priorityListEl.removeChild(priorityListEl.firstChild);
 
           if (unreadHigh.length > 0) {
-            if (priorityHeadingEl) {
-              priorityHeadingEl.textContent = copy.priorityQueueTitle || 'Recommended';
-            }
             unreadHigh.slice(0, 3).forEach(function (it) {
               priorityListEl.appendChild(buildQueueRow(it));
             });
@@ -368,9 +323,6 @@ const {
             priorityListEl.appendChild(caughtLi);
 
             if (unreadOther.length > 0) {
-              if (priorityHeadingEl) {
-                priorityHeadingEl.textContent = copy.structuralFallbackTitle || 'Next Unread';
-              }
               unreadOther.slice(0, 2).forEach(function (it) {
                 priorityListEl.appendChild(buildQueueRow(it));
               });
