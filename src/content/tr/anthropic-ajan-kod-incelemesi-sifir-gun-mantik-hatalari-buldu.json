@@ -1,0 +1,91 @@
+{
+  "id": "SIG-2026-187",
+  "translationKey": "anthropic-frontier-red-team-finding-logic-bugs",
+  "lang": "tr",
+  "slug": "anthropic-ajan-kod-incelemesi-sifir-gun-mantik-hatalari-buldu",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "anthropic ajan incelemesi 21 mantik hatasinda fuzzerlari gecti ve sifir gun aciklari buldu",
+  "title": "Anthropic sade ajan kod incelemesiyle Caliptra, macOS, eBPF ve Rust içinde sıfır gün mantık hataları buldu",
+  "subtitle": "21 geçmiş mantık hatası testinde Claude Code ipucu olmadan 11 hata yakalarken LLM destekli fuzzer ve sembolik yürütme sıfırda kaldı; ayrıca 316 ek hata ve dört sıfır gün sınıfı ortaya çıktı.",
+  "sourcePlatforms": [
+    "Anthropic Frontier Red Team",
+    "GitHub (Caliptra & Rust)",
+    "Linux Kernel eBPF"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Sade ajan kod incelemesi LLM sarmalı fuzzerları geride bıraktı",
+      "detail": "Anthropic 21 yamalanmış mantık hatasını Claude Mythos 5 ile test etti: ipuçsuz ajan incelemesi 11 hata bulurken fuzzing ve sembolik yürütme 0'da kaldı."
+    },
+    "commoditized": {
+      "headline": "Mantık hatalarında sanitizer, fuzzer veya bellek güvenli Rust'a güvenmek",
+      "detail": "Mantık hataları çökme üretmeden örtük kural ihlali yaptığı için bellek kontrolleri ve işaretçi korumaları sessiz kalıyor."
+    },
+    "newValue": {
+      "headline": "Hipotez kuran ajan incelemesi ve doğal dilde doğruluk kanıtları",
+      "detail": "Modele doğrudan kaynak kod ve test çalıştırma yetkisi vermek Caliptra, macOS, eBPF ve Rust derleyicisinde sıfır gün açıkları çıkardı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Klasik güvenlik araçları [hata kahinlerine](https://www.anthropic.com/research/finding-logic-bugs) (çökmeyi veya geçersiz bellek okumasını otomatik yakalayan sanitizer gibi kontrollere) yaslandığı için programı çökertmeden kural bozan mantık hatalarını kaçırıyor.",
+      "SQLite, zstd, brotli ve image-png içindeki 21 geçmiş hatada Claude Mythos 5 ile ipuçsuz ajan incelemesi 11 hata buldu; LLM destekli fuzzing ve sembolik yürütme ise sıfır çekti.",
+      "Aynı yaklaşım gerçek sistemlerde [Caliptra](https://github.com/chipsalliance/caliptra-sw/commit/0d04a926d90334d57a1c61975fd57caaac35719c) (Rust ile yazılmış açık kaynaklı silikon güven kökü), Apple macOS, Linux eBPF ve [Rust derleyicisinde](https://github.com/rust-lang/rust/issues/160525) sıfır gün açıkları yakaladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Bellek güvenliği araçları her yazılımda aynı kuralı aradığı için taşmaları ve geçersiz işaretçileri kolayca yakalar. Mantık hataları ise o koda özgü örtük kuralları bozduğu için genel [hata kahinleri](https://www.anthropic.com/research/finding-logic-bugs) (hatayı otomatik tanıyan sabit kontroller) tarafından fark edilmez.",
+      "Anthropic'in Frontier Red Team ekibi SQLite, zstd, brotli ve image-png projelerinden derlenen 21 yamalanmış mantık hatasında dört yöntemi karşılaştırdı. İpucu verilmeyen kör testte Claude Code içindeki Claude Mythos 5 tam 11 hatayı yeniden buldu (Mythos 5.2 ise 15'e çıktı), buna karşın LLM ile üretilen fuzzing iddiaları ve sembolik yürütme araçları sıfır hata yakaladı. Modellerin eğitimden hatırlamadığı dokuz hatada bile Opus 5 ve sonrası 2 ila 5 hata çözdü; tüm deneyler toplam 316 ek hata üretti.",
+      "Ekip ardından sıkı denetlenmiş canlı hedeflere yöneldi. Rust ile yazılmış silikon güven kökü [Caliptra](https://github.com/chipsalliance/caliptra-sw/commit/0d04a926d90334d57a1c61975fd57caaac35719c) içinde Claude, CVE-2026-11835 açığını buldu: ROM, DMA belleğindeki yazılımı doğrulayıp sonra yüklemek için aynı adresi ikinci kez okuyordu ve arada baytların değiştirilmesi fark edilmiyordu. macOS `DesktopServicesHelper` bileşenindeki CVE-2026-43783 ise kendini sandbox içine alan sıradan bir sürecin sistem dosyalarının sahipliğini root yetkisiyle almasına yol açıyordu.",
+      "Doğal dilde yazılan gayriresmi doğruluk kanıtlarıyla Claude ayrıca Linux eBPF doğrulayıcısında yüzün üzerinde sağlamlık hatası (örneğin CVE-2026-98041) ve [Rust derleyicisinde](https://github.com/rust-lang/rust/issues/160525) onlarca tip güvenliği deliği tespit etti. Güvenlik ekipleri karmaşık fuzzing düzenekleri kurmadan önce kritik sınırlar için doğrudan ajan kod incelemesini devreye almalı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Güven sınırlarını ajan incelemesinden geçir",
+        "detail": "Özel test düzeneği beklemek yerine firmware yükleyicileri, IPC yardımcılarını ve yetki kontrollerini test çalıştırabilen bir ajanla tara."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "TOCTOU hatlarında kopya sonrası doğrulama ekle",
+        "detail": "Paylaşımlı veya DMA bellekte doğrulama yapıp sonra tekrar okuyan her akışı incele ve son kopyadan sonra özet kontrolü ekle."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Çekirdek ayrıştırıcılarda kanıt istemi dene",
+        "detail": "Durum makineleri ve tip kuralları için modele düz metin doğruluk kanıtı yazdır, kanıtlayamadığı her adımı regresyon testine çevir."
+      }
+    ],
+    "watchOut": "Mythos 5.2 bile gizli iş kurallarını tek başına tahmin etmek zorunda kaldığı kör testlerde birkaç hatayı kaçırdı; bu yüzden alan bilgisini modele vermek kritik kalıyor."
+  },
+  "mentalModel": "Bellek güvenliği ve fuzzerlar sessiz kural ihlallerini kaçırdığı için kritik değişmezlerde doğrudan ajan kod incelemesi şart.",
+  "sources": [
+    {
+      "name": "Fleischer, M., Matrosov, A., Carlini, N., & Nasr, M. (2026, December 2). Finding logic bugs without general-purpose bug oracles. Anthropic.",
+      "type": "Birincil Güvenlik Araştırması",
+      "url": "https://www.anthropic.com/research/finding-logic-bugs"
+    },
+    {
+      "name": "CHIPS Alliance. (2026). Caliptra: ROM verify firmware after loading to ICCM (Commit 0d04a92). GitHub.",
+      "type": "Güvenlik Yaması Commit'i",
+      "url": "https://github.com/chipsalliance/caliptra-sw/commit/0d04a926d90334d57a1c61975fd57caaac35719c"
+    },
+    {
+      "name": "Rust Project Contributors. (2026, August 4). ConstantIndex and Index not flagged as potential aliases (Issue #160525). GitHub.",
+      "type": "Derleyici Hata Bildirimi",
+      "url": "https://github.com/rust-lang/rust/issues/160525"
+    }
+  ],
+  "initialComments": []
+}

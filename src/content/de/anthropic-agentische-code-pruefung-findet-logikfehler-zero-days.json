@@ -1,0 +1,91 @@
+{
+  "id": "SIG-2026-187",
+  "translationKey": "anthropic-frontier-red-team-finding-logic-bugs",
+  "lang": "de",
+  "slug": "anthropic-agentische-code-pruefung-findet-logikfehler-zero-days",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-02",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "gundemTitle": "anthropic findet zero-day-logikfehler per agentischer code-pruefung",
+  "title": "Anthropic entdeckt Zero-Day-Logikfehler in Caliptra, macOS, eBPF und Rust per einfachem Agenten-Review",
+  "subtitle": "Bei 21 historischen Logikfehlern fand Claude Code 11 ohne Hinweise, während LLM-Fuzzer und symbolische Ausführung bei null blieben, plus 316 weitere Bugs und vier Zero-Day-Klassen.",
+  "sourcePlatforms": [
+    "Anthropic Frontier Red Team",
+    "GitHub (Caliptra & Rust)",
+    "Linux Kernel eBPF"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Direktes Agenten-Review schlägt LLM-gestütztes Fuzzing und Solver",
+      "detail": "Auf 21 gepatchten Logikfehlern fand Claude Mythos 5 im blinden Review 11 Treffer ohne Hinweise, Fuzzing und symbolische Ausführung 0."
+    },
+    "commoditized": {
+      "headline": "Sich bei Logikfehlern auf Sanitizer, Fuzzer oder Rusts Speicherschutz verlassen",
+      "detail": "Logikfehler verletzen implizite Programmregeln ohne Absturz, weshalb klassische Speicherchecks und Pointer-Schutz blind bleiben."
+    },
+    "newValue": {
+      "headline": "Hypothesengetriebenes Agenten-Review und informelle Korrektheitsbeweise",
+      "detail": "Direkter Quellcode- und Testzugriff deckte Zero-Days in Caliptra, macOS, eBPF und dem Rust-Compiler auf."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Klassische Werkzeuge brauchen [Bug-Orakel](https://www.anthropic.com/research/finding-logic-bugs) (automatische Prüfer wie Sanitizer für Abstürze oder Speicherfehler), die bei stillen Regelverstößen versagen.",
+      "In 21 historischen Fällen aus SQLite, zstd, brotli und image-png fand Claude Mythos 5 im blinden Agenten-Review 11 Bugs, während LLM-Fuzzing und symbolische Ausführung ohne Hinweise null fanden.",
+      "Auf Produktivcode angewandt spürte der Ansatz Zero-Days in [Caliptra](https://github.com/chipsalliance/caliptra-sw/commit/0d04a926d90334d57a1c61975fd57caaac35719c) (einem Silicon Root of Trust in Rust), macOS, Linux eBPF und dem [Rust-Compiler](https://github.com/rust-lang/rust/issues/160525) auf."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Speicherschutz-Tools greifen zuverlässig, weil ungültige Zeiger in jedem Programm falsch sind. Logikfehler verstoßen gegen implizite Fachregeln eines konkreten Projekts, sodass generische [Bug-Orakel](https://www.anthropic.com/research/finding-logic-bugs) (automatische Fehlersensoren) keinen Alarm schlagen.",
+      "Anthropics Frontier Red Team verglich vier LLM-Ansätze an 21 gepatchten Logikfehlern aus SQLite, zstd, brotli und image-png. Ohne Hinweise fand Claude Mythos 5 in Claude Code 11 von 21 Bugs (Mythos 5.2 bis zu 15), während LLM-Fuzzer und symbolische Ausführung null erreichten. Selbst bei neun nicht memorierten Fehlern fanden Opus 5 und neuere Modelle zwei bis fünf, und insgesamt tauchten 316 zusätzliche Bugs auf.",
+      "Anschließend prüfte das Team stark auditierte Systeme. In [Caliptra](https://github.com/chipsalliance/caliptra-sw/commit/0d04a926d90334d57a1c61975fd57caaac35719c) (einem Open-Source-Root-of-Trust in Rust) fand Claude CVE-2026-11835: Das ROM prüfte Firmware im DMA-Puffer und las sie danach erneut zum Laden ein, was Manipulationen dazwischen ermöglichte. In macOS `DesktopServicesHelper` erlaubte CVE-2026-43783 jedem selbst gesandboxten Prozess, Systemdateien als Root zu übernehmen.",
+      "Mit informellen Korrektheitsbeweisen in natürlicher Sprache fand Claude zudem über hundert Fehler im Linux-eBPF-Verifier (darunter CVE-2026-98041) sowie Dutzende Typlücken im [Rust-Compiler](https://github.com/rust-lang/rust/issues/160525). Sicherheitsteams sollten vor teuren Fuzzing-Harnesses direktes Agenten-Review auf kritische Grenzen ansetzen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Vertrauensgrenzen per Agenten-Review prüfen",
+        "detail": "Lass ein Modell mit Testzugriff direkt Firmware-Loader, IPC-Helfer und Rechteprüfungen durchleuchten, bevor du komplexe Harnesses baust."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Prüfsummen nach der letzten Kopie erzwingen",
+        "detail": "Prüfe Pfade, die Daten im Shared- oder DMA-Speicher verifizieren und später erneut lesen, auf TOCTOU-Lücken nach dem Kopieren."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Informelle Beweise für Zustandsmaschinen testen",
+        "detail": "Lass Modelle Invarianten-Beweise in Klartext schreiben und wandle jede unbewiesene Annahme in einen Regressionstest um."
+      }
+    ],
+    "watchOut": "Selbst Mythos 5.2 verfehlte im Blindtest mehrere Bugs mit verborgenen Invarianten, sodass menschliche Spezifikationen bei Geschäftslogik unverzichtbar bleiben."
+  },
+  "mentalModel": "Speicherschutz und Fuzzer übersehen stille Regelbrüche, darum brauchen kritische Invarianten ein direktes Agenten-Code-Review.",
+  "sources": [
+    {
+      "name": "Fleischer, M., Matrosov, A., Carlini, N., & Nasr, M. (2026, December 2). Finding logic bugs without general-purpose bug oracles. Anthropic.",
+      "type": "Primäre Sicherheitsforschung",
+      "url": "https://www.anthropic.com/research/finding-logic-bugs"
+    },
+    {
+      "name": "CHIPS Alliance. (2026). Caliptra: ROM verify firmware after loading to ICCM (Commit 0d04a92). GitHub.",
+      "type": "Sicherheits-Patch-Commit",
+      "url": "https://github.com/chipsalliance/caliptra-sw/commit/0d04a926d90334d57a1c61975fd57caaac35719c"
+    },
+    {
+      "name": "Rust Project Contributors. (2026, August 4). ConstantIndex and Index not flagged as potential aliases (Issue #160525). GitHub.",
+      "type": "Compiler-Fehlerbericht",
+      "url": "https://github.com/rust-lang/rust/issues/160525"
+    }
+  ],
+  "initialComments": []
+}
