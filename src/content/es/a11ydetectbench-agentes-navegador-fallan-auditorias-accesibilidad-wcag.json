@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-192",
+  "translationKey": "chen-2026-a11ydetectbench-browser-agents-wcag",
+  "lang": "es",
+  "slug": "a11ydetectbench-agentes-navegador-fallan-auditorias-accesibilidad-wcag",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-26",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "a11ydetectbench (686 tareas): agentes logran 0.81 con guía y caen a 0.03 a ciegas",
+  "title": "Un benchmark de Microsoft con 686 tareas muestra que los agentes fallan en auditorías de accesibilidad a ciegas",
+  "subtitle": "En A11yDetectBench, GPT-5.5 detecta el 81% de fallos de foco cuando recibe el control exacto, pero cae al 3% de exhaustividad en revisiones abiertas y empeora al añadir texto WCAG.",
+  "sourcePlatforms": [
+    "arXiv (2611.35506)",
+    "GitHub (cckkq/A11yDetectBench)",
+    "Accessibility Insights"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Microsoft evaluó agentes web en 686 tareas WCAG interactivas",
+      "detail": "Chen et al. (2026) probaron GPT-5.2, GPT-5.5 y Kimi-K2.6 en cuatro apps de WebArena sobre enlaces, teclado, errores y foco."
+    },
+    "commoditized": {
+      "headline": "Lanzar agentes genéricos con reglas WCAG pegadas en el prompt",
+      "detail": "Añadir texto de la guía WAI bajó el acierto de teclado de GPT-5.5 de 0.94 a 0.73, y duplicar pasos dejó el foco en 0.08."
+    },
+    "newValue": {
+      "headline": "Pasar telemetría del DOM y sondas de foco a revisiones acotadas",
+      "detail": "Inyectar datos de sondas subió la exhaustividad de GPT-5.2 en teclado de 0.10 a 0.67 y la precisión de 0.47 a 0.88."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de Microsoft publicaron [A11yDetectBench](https://arxiv.org/abs/2611.35506), una batería de 686 tareas sobre cuatro entornos de [WebArena](https://github.com/cckkq/A11yDetectBench) (comercio, administración, GitLab y Reddit) basada en [Accessibility Insights for Web](https://accessibilityinsights.io/docs/web/overview/), la herramienta de auditoría manual WCAG.",
+      "GPT-5.2, GPT-5.5 y Kimi-K2.6 acertaron entre 45% y 93% al recibir el elemento y la regla exactos, pero sin pistas la exhaustividad en foco cayó a 0.01–0.10 con 0.02–0.03 de precisión.",
+      "Duplicar pasos de 25 a 50 o pegar documentación WCAG no salvó las auditorías abiertas, mientras que añadir sondas de DOM y foco subió la detección en teclado de 0.10 a 0.67."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchos equipos de diseño y producto dan por hecho que un agente capaz de operar el navegador puede auditar [WCAG 2.1](https://accessibilityinsights.io/docs/web/overview/) (las pautas técnicas de accesibilidad web) antes de lanzar una interfaz. [A11yDetectBench](https://arxiv.org/abs/2611.35506), creado por investigadores de Microsoft, pone a prueba esa idea en 686 tareas reales dentro de cuatro aplicaciones web.",
+      "Cuando el prompt indicaba el botón y la regla exactos, los modelos parecían sólidos: GPT-5.5 alcanzó 0.85 en teclado y 0.81 en foco, y Kimi-K2.6 llegó a 0.93 en enlaces. Al quitar esas pistas para pedir listas completas de fallos, el rendimiento se desplomó. En foco, la mejor exhaustividad bajó a 0.17 sin elemento señalado y a 0.01–0.10 con categoría amplia, con precisión de 0.02–0.03. En 121 controles ya reparados, GPT-5.2 y GPT-5.5 mantuvieron alta fiabilidad (0.89–1.00), mientras Kimi-K2.6 cayó a 0.69 en foco y reportó errores inexistentes.",
+      "Las pruebas diagnósticas descartaron arreglos rápidos de prompt. Subir el límite de 25 a 50 pasos en GPT-5.5 redujo su acierto guiado en foco de 0.81 a 0.73 y dejó la detección abierta en 0.08. Pegar la guía oficial de WAI en teclado también empeoró los resultados, bajando de 0.94 a 0.73. Solo capturar señales reales del DOM e interacción mejoró a GPT-5.2: la exhaustividad en teclado subió de 0.10 a 0.67 (precisión de 0.47 a 0.88) y en foco visible de 0.03 a 0.20.",
+      "Los equipos de diseño y QA no pueden delegar auditorías completas de accesibilidad a un agente de navegador estándar. Conviene limitarlos a verificar correcciones puntuales o alimentarlos con sondas automáticas de foco y tabulación, manteniendo la revisión manual antes de publicar."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Limita los agentes a revalidar tickets concretos",
+        "detail": "Usa agentes de navegador solo cuando puedas especificar el control y el criterio WCAG exactos, donde GPT-5.5 y GPT-5.2 logran 0.89–1.00 en controles reparados."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Conecta sondas de foco y tabulación antes del análisis",
+        "detail": "Entrega al agente registros programáticos del DOM, orden de tabulación y estados ARIA en lugar de copiar manuales extensos de WCAG en el prompt."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Mantén revisión humana en flujos de teclado y foco",
+        "detail": "Exige pruebas manuales con Accessibility Insights o lector de pantalla antes del lanzamiento, ya que la detección abierta de foco sigue entre 0.10 y 0.20."
+      }
+    ],
+    "watchOut": "El estudio evaluó cuatro apps de WebArena con la interfaz estándar de browser-use y excluyó contraste de color o certificación completa del sitio, por lo que herramientas especializadas pueden variar."
+  },
+  "mentalModel": "Los agentes verifican bien correcciones concretas, pero pierden hasta el 90% de los fallos de foco sin sondas reales del DOM.",
+  "sources": [
+    {
+      "name": "Chen, K., Dong, H., Qiao, B., Qin, S., Lin, Q., & Rajmohan, S. (2026, November 26). Can browser agents detect accessibility issues? An interaction-aware benchmark for web accessibility testing. arXiv:2611.35506.",
+      "type": "Preprint de Investigación",
+      "url": "https://arxiv.org/abs/2611.35506"
+    },
+    {
+      "name": "Chen, K., Dong, H., Qiao, B., Qin, S., Lin, Q., & Rajmohan, S. (2026). A11yDetectBench benchmark tasks, prompts, and evaluation code. GitHub.",
+      "type": "Repositorio de Benchmark",
+      "url": "https://github.com/cckkq/A11yDetectBench"
+    },
+    {
+      "name": "Microsoft. (2026). Accessibility Insights for Web: FastPass and WCAG 2.1 Assessment documentation.",
+      "type": "Documentación Oficial",
+      "url": "https://accessibilityinsights.io/docs/web/overview/"
+    }
+  ],
+  "initialComments": []
+}

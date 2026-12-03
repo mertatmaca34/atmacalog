@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2026-192",
+  "translationKey": "chen-2026-a11ydetectbench-browser-agents-wcag",
+  "lang": "en",
+  "slug": "a11ydetectbench-browser-agents-fail-blind-wcag-accessibility-audits",
+  "editorId": "defne-design",
+  "publishedAt": "2026-11-26",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "gundemTitle": "a11ydetectbench (686 tasks): browser agents hit 0.81 on guided focus, drop to 0.03 blind",
+  "title": "Microsoft's 686-Task Benchmark Shows Browser Agents Fail Blind Accessibility Audits",
+  "subtitle": "On A11yDetectBench, GPT-5.5 finds 81% of focus bugs when handed the target element, yet drops to 3% recall on unguided page audits, and adding WCAG docs hurts scores.",
+  "sourcePlatforms": [
+    "arXiv (2611.35506)",
+    "GitHub (cckkq/A11yDetectBench)",
+    "Accessibility Insights"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Microsoft evaluated browser agents on 686 interactive WCAG tasks",
+      "detail": "Chen et al. (2026) tested GPT-5.2, GPT-5.5, and Kimi-K2.6 across four WebArena apps covering links, keyboard, errors, and focus."
+    },
+    "commoditized": {
+      "headline": "Running generic browser agents with WCAG rules pasted into prompts",
+      "detail": "Appending WAI guidance cut GPT-5.5 keyboard hit rate from 0.94 to 0.73, and doubling step budgets left focus recall at 0.08."
+    },
+    "newValue": {
+      "headline": "Feeding DOM and focus-probe telemetry into scoped review workflows",
+      "detail": "Injecting probe observations lifted GPT-5.2 keyboard issue-list recall from 0.10 to 0.67 and precision from 0.47 to 0.88."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft researchers released [A11yDetectBench](https://arxiv.org/abs/2611.35506), a 686-task benchmark built on live [WebArena](https://github.com/cckkq/A11yDetectBench) web apps (simulated e-commerce, GitLab, and Reddit environments) using [Accessibility Insights for Web](https://accessibilityinsights.io/docs/web/overview/) manual WCAG workflows.",
+      "GPT-5.2, GPT-5.5, and Kimi-K2.6 spotted 45% to 93% of issues when given the exact element and check, yet unguided focus issue-list recall collapsed to 0.01–0.10 with 0.02–0.03 precision.",
+      "Doubling browser steps from 25 to 50 or pasting WCAG reference text did not fix blind audits, whereas feeding DOM and focus-probe data lifted keyboard recall from 0.10 to 0.67."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Product and design teams often assume computer-use browser agents can run pre-launch [WCAG 2.1](https://accessibilityinsights.io/docs/web/overview/) (the standard web accessibility guidelines) audits on live staging apps. Microsoft's [A11yDetectBench](https://arxiv.org/abs/2611.35506) tests that idea across 686 tasks in four apps: Shopping, Shopping Admin, GitLab, and Reddit.",
+      "When prompts named both the exact UI control and check, agents looked capable: GPT-5.5 hit 0.85 on keyboard and 0.81 on focus, and Kimi-K2.6 reached 0.93 on links. Once those hints were removed in real issue-list audits, scores collapsed. On focus checks, best recall fell to 0.17 when the target was hidden and 0.01–0.10 under broad category prompts, with precision at 0.02–0.03. On 121 repaired controls, GPT-5.2 and GPT-5.5 stayed conservative (0.89–1.00 no-issue accuracy), while Kimi-K2.6 dropped to 0.69 on focus and flagged fixed buttons as broken.",
+      "Diagnostics ruled out easy prompt fixes. Giving GPT-5.5 50 browser steps instead of 25 dropped its guided focus hit rate from 0.81 to 0.73 and left unguided focus recall at 0.08. Appending official WAI rule text to keyboard prompts also backfired, cutting guided hit rate from 0.94 to 0.73. Only feeding live DOM and interaction-probe data into GPT-5.2 moved the needle, lifting keyboard recall from 0.10 to 0.67 (precision 0.47 to 0.88) and visible-focus recall from 0.03 to 0.20.",
+      "Design QA teams cannot hand whole-page accessibility signoff to a vanilla browser agent. Keep agents scoped to verifying specific repaired tickets or pair them with deterministic DOM and focus probes, while humans still own exploratory keyboard and focus reviews."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Restrict browser agents to targeted ticket re-checks",
+        "detail": "Use computer-use agents only when you can name the exact control and WCAG check, where GPT-5.5 and GPT-5.2 reach 0.89–1.00 no-issue precision on fixes."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Wire focus and keyboard probes before agent review",
+        "detail": "Stream programmatic tab-order, focus-ring, and ARIA state logs into the agent context instead of pasting long WCAG documentation into prompts."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Keep human QA gates on exploratory focus and keyboard flows",
+        "detail": "Require manual Accessibility Insights or screen-reader walkthroughs before release signoff, since unguided focus recall still tops out at 0.10–0.20."
+      }
+    ],
+    "watchOut": "The benchmark tested four WebArena apps with default browser-use observations and excludes color contrast or full-site WCAG-EM conformance, so results may vary with custom instrumentation."
+  },
+  "mentalModel": "Browser agents verify named UI fixes well, yet miss up to 90% of unguided focus bugs unless paired with live DOM probes.",
+  "sources": [
+    {
+      "name": "Chen, K., Dong, H., Qiao, B., Qin, S., Lin, Q., & Rajmohan, S. (2026, November 26). Can browser agents detect accessibility issues? An interaction-aware benchmark for web accessibility testing. arXiv:2611.35506.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2611.35506"
+    },
+    {
+      "name": "Chen, K., Dong, H., Qiao, B., Qin, S., Lin, Q., & Rajmohan, S. (2026). A11yDetectBench benchmark tasks, prompts, and evaluation code. GitHub.",
+      "type": "Benchmark Repository",
+      "url": "https://github.com/cckkq/A11yDetectBench"
+    },
+    {
+      "name": "Microsoft. (2026). Accessibility Insights for Web: FastPass and WCAG 2.1 Assessment documentation.",
+      "type": "Official Documentation",
+      "url": "https://accessibilityinsights.io/docs/web/overview/"
+    }
+  ],
+  "initialComments": []
+}
