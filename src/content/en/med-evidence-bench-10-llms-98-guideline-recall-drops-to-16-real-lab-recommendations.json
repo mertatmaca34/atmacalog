@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-253",
+  "translationKey": "zhao-2026-med-evidence-bench-clinical-llm",
+  "lang": "en",
+  "slug": "med-evidence-bench-10-llms-98-guideline-recall-drops-to-16-real-lab-recommendations",
+  "editorId": "selin-med",
+  "publishedAt": "2026-11-10",
+  "readTimeMinutes": 3,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "med evidence bench (10 llms): 98% guideline recall drops to 16% on real lab advice",
+  "title": "Med Evidence Bench Tests 10 Medical LLMs: 98% Guideline Recall Collapses to 16% on Real Lab Recommendations",
+  "subtitle": "Across 1,536 physician-built items, Evidence Trace Scores plunged from 0.98–1.00 on guideline recall to 0.18–0.45 on unprompted lab records, with rankings shuffling across levels.",
+  "sourcePlatforms": [
+    "arXiv (2611.13562)",
+    "Med Evidence Bench",
+    "Shandong University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Med Evidence Bench evaluates 10 LLMs across 6,411 source-linked clinical criteria",
+      "detail": "Zhao et al. (2026) tested 8 general and 2 medical LLMs on guideline knowledge, standardized cases, and raw de-identified laboratory records."
+    },
+    "commoditized": {
+      "headline": "Treating 98% medical exam and guideline-recall scores as bedside readiness",
+      "detail": "Models read lab figures accurately (0.770 mean) yet scored 0.165 on matching evidence rules and 0.160 on clinical recommendations."
+    },
+    "newValue": {
+      "headline": "Auditing evidence activation on unprompted patient charts with source spans",
+      "detail": "Hospital evaluation teams must trace claims back to versioned guideline text before deploying AI beyond exam-style Q&A."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Zhao et al. (2026) built [Med Evidence Bench (MEB)](https://arxiv.org/abs/2611.13562), tying 1,536 physician-authored items (6,411 atomic criteria) directly to versioned clinical guideline spans across guideline recall, standardized scenarios, and raw laboratory reports.",
+      "Across 10 models (including medical systems Baichuan-M4 and OpenEvidence), the [Evidence Trace Score (ETS)](https://arxiv.org/html/2611.13562v1) (points earned minus safety-critical penalties) dropped from 0.975–0.997 on guideline recall to 0.292–0.658 on standardized scenarios and 0.182–0.447 on real lab records.",
+      "On unprompted lab charts, models extracted clinical numbers well (0.770 mean) yet collapsed on matching supporting evidence (0.165) and formulating recommendations (0.160), while rankings scrambled across levels (Spearman rho = 0.19)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Medical AI models routinely pass licensing exams and guideline quizzes, yet doctors care whether a model spots an unstated problem inside messy lab panels. In [Med Evidence Bench](https://arxiv.org/abs/2611.13562), 69 clinicians and researchers led by Shandong University evaluated ten LLMs across 1,536 items linking every medical claim to a specific guideline text span.",
+      "The drop from textbook recall to patient charts was stark. On 319 guideline-knowledge questions, all ten models clustered near ceiling with [Evidence Trace Scores](https://arxiv.org/html/2611.13562v1) (ETS, zeroing items that trigger safety-critical errors) between 0.975 and 0.997. On 852 standardized cases, ETS fell to 0.292–0.658, and on 365 real-world laboratory reports without stated clinical questions, scores plunged to 0.182–0.447.",
+      "Decomposing those real lab cases exposed the bottleneck. Models identified abnormal clinical data reliably (0.770 mean), yet failed when required to match the governing evidence rule (0.165) or write an actionable recommendation (0.160). Rankings flipped too (Spearman rho = 0.19): Baichuan-M4 led standardized cases (0.658) but lagged in clinical recommendations (0.082), while OpenEvidence led real-world charts (0.447) via its web workflow after ranking seventh on standardized cases (0.363).",
+      "Clinical informatics teams evaluating vendor LLMs should stop trusting multiple-choice exam scores and insist on traceable evidence activation tests using raw unprompted patient records."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Drop guideline-quiz benchmarks from clinical vendor RFPs",
+        "detail": "Require evaluations on raw de-identified lab panels where the clinical issue is unstated rather than pre-framed exam vignettes."
+      },
+      {
+        "timeframe": "60 Days",
+        "title": "Mandate span-level source citations in clinical decision support",
+        "detail": "Configure clinician-facing tools to display the exact guideline clause and version date alongside every recommendation for rapid verification."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Track omission and evidence-matching rates separately",
+        "detail": "Audit pilot logs for cases where models correctly extract lab values yet fail to connect them to guideline escalation criteria."
+      }
+    ],
+    "watchOut": "MEB used Chinese-language clinical records and guidelines, and OpenEvidence ran through its web interface rather than fixed API prompts, limiting direct cross-system ranking."
+  },
+  "mentalModel": "Near-perfect guideline recall hides severe failure when medical LLMs must spot unstated problems and apply evidence to raw lab reports.",
+  "sources": [
+    {
+      "name": "Zhao, Z., Yang, X., Gu, B., Li, M., Fu, Y., Li, S., ... & Wu, X. (2026, November 10). An evidence-traceable benchmark of clinical reasoning in large language models. arXiv:2611.13562.",
+      "type": "Preprint Clinical Benchmark",
+      "url": "https://arxiv.org/abs/2611.13562"
+    }
+  ],
+  "initialComments": []
+}

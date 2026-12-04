@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-253",
+  "translationKey": "zhao-2026-med-evidence-bench-clinical-llm",
+  "lang": "pt",
+  "slug": "med-evidence-bench-10-llms-98-por-cento-diretrizes-cai-para-16-em-exames-reais",
+  "editorId": "selin-med",
+  "publishedAt": "2026-11-10",
+  "readTimeMinutes": 3,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "med evidence bench (10 llms): 98% em diretrizes despenca para 16% em exames reais",
+  "title": "Med Evidence Bench Testa 10 LLMs Médicos: 98% em Diretrizes Desaba Para 16% em Recomendações de Exames Reais",
+  "subtitle": "Em 1.536 itens feitos por médicos, o Evidence Trace Score cai de 0,98–1,00 em diretrizes para 0,18–0,45 em laudos reais sem pergunta prévia, embaralhando o ranking.",
+  "sourcePlatforms": [
+    "arXiv (2611.13562)",
+    "Med Evidence Bench",
+    "Universidade de Shandong"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Med Evidence Bench avalia 10 LLMs em 6.411 critérios ligados a fontes",
+      "detail": "Zhao et al. (2026) testaram 8 LLMs gerais e 2 médicos em conhecimento de diretrizes, casos padrão e laudos laboratoriais reais."
+    },
+    "commoditized": {
+      "headline": "Usar notas de 98% em provas teóricas como sinal de prontidão clínica",
+      "detail": "Os modelos leem bem os números (média 0,770), mas caem para 0,165 ao cruzar evidências e 0,160 ao sugerir condutas."
+    },
+    "newValue": {
+      "headline": "Auditar ativação de evidências em prontuários reais com citação rastreável",
+      "detail": "Equipes hospitalares devem exigir vínculo direto com trechos datados de diretrizes antes de liberar IA fora de questionários."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Zhao et al. (2026) criaram o [Med Evidence Bench (MEB)](https://arxiv.org/abs/2611.13562), ligando 1.536 itens escritos por médicos (6.411 critérios) a trechos versionados de diretrizes em três níveis: memória teórica, casos padronizados e laudos reais.",
+      "Em 10 modelos (incluindo os sistemas médicos Baichuan-M4 e OpenEvidence), o [Evidence Trace Score (ETS)](https://arxiv.org/html/2611.13562v1) (pontos ganhos com nota zero quando há erro crítico de segurança) caiu de 0,975–0,997 em diretrizes para 0,292–0,658 em casos padrão e 0,182–0,447 em laudos reais.",
+      "Nos exames laboratoriais sem pergunta explícita, os modelos identificaram dados clínicos (0,770), mas falharam ao conectar a regra de evidência (0,165) e propor recomendações (0,160), invertendo posições entre níveis (rho = 0,19)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Modelos médicos batem notas altíssimas em provas de residência, mas na clínica importa descobrir um problema não declarado dentro de um exame real. No [Med Evidence Bench](https://arxiv.org/abs/2611.13562), 69 médicos e pesquisadores liderados pela Universidade de Shandong testaram dez LLMs em 1.536 itens ligados a trechos versionados de diretrizes.",
+      "A queda da teoria para o prontuário real foi brusca. Em 319 questões de diretrizes, os dez modelos ficaram perto do teto com [Evidence Trace Score](https://arxiv.org/html/2611.13562v1) (ETS, que zera itens com falha grave de segurança) entre 0,975 e 0,997. Em 852 cenários padronizados o escore baixou para 0,292–0,658, e nos 365 laudos laboratoriais reais sem pergunta formulada despencou para 0,182–0,447.",
+      "A divisão por etapas nos laudos reais mostra o gargalo. Os sistemas leram bem os achados clínicos (média 0,770), porém erraram ao parear a evidência aplicável (0,165) e ao gerar recomendação clínica (0,160). O ranking também mudou (Spearman rho = 0,19): Baichuan-M4 liderou cenários padrão (0,658) mas ficou em 0,082 nas recomendações reais, enquanto o OpenEvidence liderou os laudos reais (0,447) usando interface web.",
+      "Times de informática em saúde devem abandonar métricas de múltipla escolha e cobrar avaliações rastreáveis em exames brutos sem pistas prévias."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mês",
+        "title": "Retirar benchmarks de provas teóricas dos editais clínicos",
+        "detail": "Exija testes em laudos laboratoriais anonimizados sem pergunta clínica pronta em vez de vinhetas estilo prova."
+      },
+      {
+        "timeframe": "60 Dias",
+        "title": "Exigir citação do trecho e data da diretriz no apoio à decisão",
+        "detail": "Configure ferramentas médicas para exibir a cláusula exata da diretriz junto a cada conduta sugerida."
+      },
+      {
+        "timeframe": "Neste Trimestre",
+        "title": "Separar extração de dados e uso de evidências em auditorias",
+        "detail": "Monitore pilotos para flagrar casos em que o modelo lê o exame alterado corretamente mas deixa de indicar escalonamento."
+      }
+    ],
+    "watchOut": "O MEB usou laudos e diretrizes em chinês, e o OpenEvidence foi testado pela interface web em vez de API fixa, limitando comparações diretas."
+  },
+  "mentalModel": "Quase 100% de acerto em diretrizes esconde falhas graves quando LLMs médicos precisam interpretar laudos reais sem pergunta prévia.",
+  "sources": [
+    {
+      "name": "Zhao, Z., Yang, X., Gu, B., Li, M., Fu, Y., Li, S., ... & Wu, X. (2026, November 10). An evidence-traceable benchmark of clinical reasoning in large language models. arXiv:2611.13562.",
+      "type": "Preprint de Benchmark Clínico",
+      "url": "https://arxiv.org/abs/2611.13562"
+    }
+  ],
+  "initialComments": []
+}

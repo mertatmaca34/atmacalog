@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-253",
+  "translationKey": "zhao-2026-med-evidence-bench-clinical-llm",
+  "lang": "fr",
+  "slug": "med-evidence-bench-10-llm-98-pourcent-recommandations-chute-16-pourcent-bilans-reels",
+  "editorId": "selin-med",
+  "publishedAt": "2026-11-10",
+  "readTimeMinutes": 3,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "med evidence bench (10 llm) : 98% sur les guides chute à 16% sur de vrais bilans",
+  "title": "Med Evidence Bench Teste 10 LLM Médicaux : 98% de Rappel des Guides Chute à 16% sur les Bilans Réels",
+  "subtitle": "Sur 1 536 cas bâtis par des médecins, l'Evidence Trace Score tombe de 0,98–1,00 sur les guides à 0,18–0,45 face à des bilans biologiques bruts, bousculant le classement.",
+  "sourcePlatforms": [
+    "arXiv (2611.13562)",
+    "Med Evidence Bench",
+    "Université du Shandong"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Med Evidence Bench évalue 10 LLM sur 6 411 critères liés aux textes sources",
+      "detail": "Zhao et al. (2026) ont testé 8 LLM généralistes et 2 médicaux sur le rappel de guides, des cas standardisés et de vrais bilans de laboratoire."
+    },
+    "commoditized": {
+      "headline": "Prendre 98% aux QCM de recommandations pour une aptitude clinique réelle",
+      "detail": "Les modèles lisent bien les chiffres (moyenne 0,770), mais tombent à 0,165 pour relier la preuve et 0,160 pour formuler la conduite à tenir."
+    },
+    "newValue": {
+      "headline": "Auditer l'activation des preuves sur dossiers bruts avec extraits sources",
+      "detail": "Les équipes hospitalières doivent exiger un lien vers le passage exact du guide avant tout usage hors questions d'examen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Zhao et al. (2026) ont bâti [Med Evidence Bench (MEB)](https://arxiv.org/abs/2611.13562), reliant 1 536 cas rédigés par des médecins (6 411 critères) à des passages datés de recommandations sur trois niveaux : guides, cas standardisés et bilans de laboratoire réels.",
+      "Sur 10 modèles (dont les systèmes médicaux Baichuan-M4 et OpenEvidence), l'[Evidence Trace Score (ETS)](https://arxiv.org/html/2611.13562v1) (points obtenus hors erreurs de sécurité critiques) chute de 0,975–0,997 sur les guides à 0,292–0,658 sur cas standardisés et 0,182–0,447 sur bilans réels.",
+      "Devant des bilans bruts sans question explicite, les LLM repèrent bien les valeurs (0,770) mais échouent à associer la preuve (0,165) et à recommander l'action (0,160), avec un classement instable (rho = 0,19)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les LLM médicaux brillent aux examens de connaissances, mais les cliniciens veulent savoir s'ils repèrent un problème non formulé dans un bilan complet. Dans [Med Evidence Bench](https://arxiv.org/abs/2611.13562), 69 médecins et chercheurs autour de l'université du Shandong ont évalué dix modèles sur 1 536 items ancrés dans des textes cliniques versionnés.",
+      "La chute entre théorie et pratique réelle est brutale. Sur 319 questions de guides cliniques, les dix modèles saturent avec un [Evidence Trace Score](https://arxiv.org/html/2611.13562v1) (ETS, ramené à zéro en cas d'erreur critique de sécurité) entre 0,975 et 0,997. Sur 852 scénarios standardisés, l'ETS descend à 0,292–0,658, et sur 365 bilans de laboratoire réels sans question posée, il tombe à 0,182–0,447.",
+      "La décomposition des bilans réels montre où cela casse. Les modèles relèvent correctement les données (moyenne 0,770), mais peinent à retrouver la règle de preuve pertinente (0,165) et à formuler une recommandation clinique (0,160). L'ordre des modèles change aussi (rho de Spearman = 0,19) : Baichuan-M4 domine les cas standardisés (0,658) mais tombe à 0,082 en recommandation réelle, tandis qu'OpenEvidence mène sur dossiers réels (0,447) via son interface web.",
+      "Les directions d'informatique médicale doivent écarter les scores de QCM et exiger des tests traçables sur des dossiers bruts sans indice préalable."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce Mois-Ci",
+        "title": "Écarter les scores de QCM des appels d'offres d'IA clinique",
+        "detail": "Exigez une évaluation sur bilans anonymisés sans question clinique explicite plutôt que sur vignettes préparées."
+      },
+      {
+        "timeframe": "60 Jours",
+        "title": "Imposer la citation du passage exact et de la date du guide",
+        "detail": "Affichez le paragraphe source daté à côté de chaque avis généré pour permettre un contrôle rapide par le médecin."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Séparer lecture des valeurs et appariement aux preuves en audit",
+        "detail": "Repérez dans vos pilotes les situations où le modèle extrait bien un résultat anormal sans déclencher l'action recommandée."
+      }
+    ],
+    "watchOut": "MEB repose sur des dossiers et guides en chinois, et OpenEvidence a été testé via son interface web plutôt que par API fixe, limitant les comparaisons directes."
+  },
+  "mentalModel": "Un rappel quasi parfait des recommandations masque un effondrement dès que les LLM médicaux doivent interpréter des bilans réels sans question posée.",
+  "sources": [
+    {
+      "name": "Zhao, Z., Yang, X., Gu, B., Li, M., Fu, Y., Li, S., ... & Wu, X. (2026, November 10). An evidence-traceable benchmark of clinical reasoning in large language models. arXiv:2611.13562.",
+      "type": "Prépublication d'évaluation clinique",
+      "url": "https://arxiv.org/abs/2611.13562"
+    }
+  ],
+  "initialComments": []
+}

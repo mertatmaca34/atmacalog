@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-253",
+  "translationKey": "zhao-2026-med-evidence-bench-clinical-llm",
+  "lang": "es",
+  "slug": "med-evidence-bench-10-llms-98-recuerdo-guias-cae-16-recomendaciones-laboratorio",
+  "editorId": "selin-med",
+  "publishedAt": "2026-11-10",
+  "readTimeMinutes": 3,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "med evidence bench (10 llms): 98% en guías clínicas cae a 16% en laboratorio real",
+  "title": "Med Evidence Bench Evalúa 10 LLM Médicos: 98% en Guías Cae al 16% en Recomendaciones de Laboratorio Real",
+  "subtitle": "En 1.536 casos creados por médicos, el Evidence Trace Score bajó de 0,98–1,00 en memoria de guías a 0,18–0,45 ante analíticas reales sin pregunta previa, alterando el ranking.",
+  "sourcePlatforms": [
+    "arXiv (2611.13562)",
+    "Med Evidence Bench",
+    "Universidad de Shandong"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Med Evidence Bench mide 10 LLM en 6.411 criterios clínicos vinculados a fuente",
+      "detail": "Zhao et al. (2026) evaluaron 8 LLM generales y 2 médicos en memoria de guías, casos estandarizados e informes reales de laboratorio."
+    },
+    "commoditized": {
+      "headline": "Tomar notas del 98% en exámenes médicos como prueba de aptitud clínica",
+      "detail": "Los modelos leen bien los datos (media 0,770), pero caen a 0,165 al emparejar evidencia y 0,160 al formular recomendaciones."
+    },
+    "newValue": {
+      "headline": "Auditar la activación de evidencia sobre historias reales con cita exacta",
+      "detail": "Los equipos hospitalarios deben exigir trazabilidad hasta el párrafo de la guía antes de usar IA fuera de cuestionarios."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Zhao et al. (2026) crearon [Med Evidence Bench (MEB)](https://arxiv.org/abs/2611.13562), conectando 1.536 ítems médicos (6.411 criterios) a fragmentos versionados de guías clínicas en tres niveles: memoria de guías, escenarios estándar e informes reales de laboratorio.",
+      "En 10 modelos (incluidos los sistemas médicos Baichuan-M4 y OpenEvidence), el [Evidence Trace Score (ETS)](https://arxiv.org/html/2611.13562v1) (puntos válidos anulando respuestas con fallo crítico de seguridad) bajó de 0,975–0,997 en guías a 0,292–0,658 en casos estándar y 0,182–0,447 en laboratorio real.",
+      "Ante analíticas sin pregunta explícita, los LLM identificaron datos clínicos (0,770), pero fallaron al vincular la evidencia (0,165) y redactar recomendaciones (0,160), con cambios fuertes de posición entre niveles (rho = 0,19)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los modelos de lenguaje aprueban con nota alta exámenes médicos y pruebas de guías, pero en consulta importa si detectan un problema oculto dentro de una analítica real. En [Med Evidence Bench](https://arxiv.org/abs/2611.13562), 69 médicos e investigadores liderados por la Universidad de Shandong evaluaron diez LLM en 1.536 casos donde cada afirmación remite a un texto clínico versionado.",
+      "El salto entre recordar teoría y leer informes reales fue abrupto. En 319 preguntas de guías, los diez modelos tocaron techo con un [Evidence Trace Score](https://arxiv.org/html/2611.13562v1) (ETS, que deja en cero los casos con error crítico de seguridad) de entre 0,975 y 0,997. En 852 casos estandarizados bajó a 0,292–0,658, y en 365 analíticas reales sin diagnóstico formulado cayó a 0,182–0,447.",
+      "Al desglosar esas analíticas reales apareció el cuello de botella. Los sistemas extrajeron bien los valores alterados (media 0,770), pero fallaron al asociar la regla clínica aplicable (0,165) y al proponer una conducta terapéutica (0,160). Los puestos también rotaron (Spearman rho = 0,19): Baichuan-M4 lideró casos estándar (0,658) aunque quedó bajo en recomendaciones reales (0,082), mientras OpenEvidence lideró informes reales (0,447) vía web tras quedar séptimo en casos estándar (0,363).",
+      "Los servicios de informática clínica deben dejar de validar proveedores con pruebas tipo test y exigir auditorías trazables sobre informes reales sin pistas previas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mes",
+        "title": "Excluir benchmarks de memoria teórica en compras de IA clínica",
+        "detail": "Pida pruebas sobre paneles de laboratorio anonimizados sin pregunta clínica redactada en lugar de viñetas de examen."
+      },
+      {
+        "timeframe": "60 Días",
+        "title": "Exigir citas al párrafo exacto y fecha de guía en apoyo clínico",
+        "detail": "Configure las herramientas para mostrar la cláusula exacta de la guía junto a cada sugerencia y facilitar la revisión médica."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Medir por separado lectura de datos y vínculo con evidencia",
+        "detail": "Audite pilotos clínicos para detectar cuándo un modelo copia bien valores de laboratorio pero omite escalar el caso."
+      }
+    ],
+    "watchOut": "MEB empleó guías e historiales en chino y evaluó OpenEvidence mediante su interfaz web en lugar de prompts fijos de API, lo que limita comparaciones directas."
+  },
+  "mentalModel": "Aprobar exámenes de guías con 98% oculta caídas severas cuando los LLM médicos deben detectar problemas sin pista en analíticas reales.",
+  "sources": [
+    {
+      "name": "Zhao, Z., Yang, X., Gu, B., Li, M., Fu, Y., Li, S., ... & Wu, X. (2026, November 10). An evidence-traceable benchmark of clinical reasoning in large language models. arXiv:2611.13562.",
+      "type": "Preprint de Benchmark Clínico",
+      "url": "https://arxiv.org/abs/2611.13562"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-252",
+  "translationKey": "imteyaz-2026-design-theater-generative-ui",
+  "lang": "en",
+  "slug": "design-theater-benchmark-120-ai-interfaces-25-percent-ux-rationales-missing",
+  "editorId": "defne-design",
+  "publishedAt": "2026-07-31",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "design theater benchmark (120 uis): over 25% of ai design rationales never ship",
+  "title": "Design Theater Benchmark Across 120 AI Interfaces: Over 25% of Stated UX Rationales Never Ship in Code",
+  "subtitle": "Evaluating 120 screens across Claude, Bolt, ChatGPT, Vercel v0, and Firebase Studio reveals 34% functional rationale drops and four of five tools scoring 0.06 or less on interactive UX rules.",
+  "sourcePlatforms": [
+    "arXiv (2607.22928)",
+    "AAAI/AIES",
+    "Generative UI Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Design Theater benchmark audits 120 interfaces from five leading UI tools",
+      "detail": "Imteyaz et al. (2026) tested Claude, Bolt, ChatGPT, Vercel v0, and Firebase Studio on 24 structural, styling, and functional UI tasks."
+    },
+    "commoditized": {
+      "headline": "Treating persuasive AI design explanations as proof of UX quality",
+      "detail": "Roughly 25% of stated design claims (and 34% on interactive flows) vanish before reaching the rendered UI code."
+    },
+    "newValue": {
+      "headline": "Auditing live DOM behavior and functional UX states instead of chat prose",
+      "detail": "Product designers and reviewers need interactive state checks for keyboard flow, error recovery, and system feedback."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Imteyaz et al. (2026) coined [Design Theater](https://arxiv.org/abs/2607.22928) (confident user-facing design explanations that do not appear in generated code) after auditing 120 interfaces across Claude, Bolt, ChatGPT, Vercel v0, and Firebase Studio.",
+      "Across 24 tasks, average [Thinking Fidelity Score (TFS)](https://arxiv.org/html/2607.22928v2) (the share of stated rationales built into the UI) hit 0.75 overall and fell to 0.66 on functional flows, ranging from 0.87 for Claude down to 0.53 for Firebase Studio.",
+      "On implicit UX principles inside prompts, four of five tools (Bolt, Vercel v0, Claude at 0.06, and Firebase Studio at 0.00) implemented 6% or fewer functional rules, while ChatGPT led at 0.38 functional and 0.73 overall."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Generative UI tools increasingly narrate their layout and accessibility choices in polished design language, convincing product managers and engineers that a screen was thoughtfully built. In an AAAI/AIES study across 120 interfaces (Imteyaz et al., 2026, [arXiv:2607.22928](https://arxiv.org/abs/2607.22928)), researchers at Northeastern, Saarland University, and UNAM tested whether five major tools actually deliver what their summaries promise.",
+      "Across 24 prompts spanning structural, styling, and interactive tasks, about one in four stated design claims never appeared in the output (mean [Thinking Fidelity Score 0.75](https://arxiv.org/html/2607.22928v2), measuring verified claims in rendered UI). Claude led fidelity at 0.87, followed by Bolt (0.84), ChatGPT (0.80), Vercel v0 (0.74), and Firebase Studio (0.53). Functional interactions broke worst, dropping to 0.66 overall and 0.56 on Vercel v0.",
+      "When prompts embedded implicit UX rules from Nielsen heuristics and WCAG accessibility rather than explicit checklists, adherence collapsed on interaction behavior. Overall Principle Adherence averaged 0.54 (from 0.73 for ChatGPT down to 0.29 for Firebase Studio), yet four of five tools scored 0.06 or lower on functional UX principles such as system status feedback, user control, and error recovery. Cross-tool image checks also showed layouts converging toward nearly identical templates.",
+      "Designers and product leads reviewing AI prototypes should ignore the persuasive reasoning trace and inspect keyboard focus, empty states, and error paths directly in the browser."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Ignore AI rationale summaries during design critiques",
+        "detail": "Verify accessibility contrast, tab order, and interactive states directly in the live DOM before signing off on generated UI prototypes."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Spell out functional UX states explicitly in UI prompts",
+        "detail": "Because implicit interaction rules fail at 94%+ rates in four tools, explicitly specify loading indicators, undo flows, and validation messages."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Run functional interaction checks before prototype handoff",
+        "detail": "Add a lightweight checklist for keyboard navigation, error recovery, and layout differentiation so teams avoid shipping lookalike templates."
+      }
+    ],
+    "watchOut": "The benchmark tested 24 standardized single-shot tasks across five specific tool snapshots in 2026 rather than multi-turn human-edited production apps."
+  },
+  "mentalModel": "Generative UI tools write confident design rationales that omit a quarter of promised features and nearly all interactive UX safeguards in real code.",
+  "sources": [
+    {
+      "name": "Imteyaz, K., Imteyaz, K., Rajpal, N., Shaikh, K., Muller, M., & Savage, S. (2026, July 31). Design Theater: Evaluating the gap between user-facing design reasoning and implementation in generative UI tools. arXiv:2607.22928.",
+      "type": "Empirical Benchmark Study (AAAI/AIES)",
+      "url": "https://arxiv.org/abs/2607.22928"
+    }
+  ],
+  "initialComments": []
+}
