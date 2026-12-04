@@ -1,0 +1,89 @@
+{
+  "id": "SIG-2026-257",
+  "translationKey": "pan-2026-harnesstax-coding-agent-cost-success",
+  "lang": "en",
+  "slug": "harnesstax-7092-agent-runs-minimal-4-tool-harness-beats-claude-code-codex-on-cost",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "gundemTitle": "harnesstax (7,092 runs): coding agent wrappers cost up to 5.1x with flat pass rates",
+  "title": "HarnessTax Across 7,092 Runs: Minimal 4-Tool Coding Harness Cuts Costs Up to 5.1x With Flat Success Rates",
+  "subtitle": "Evaluating eight models across Claude Code, Codex CLI, and open-source Pi on four benchmarks, UC Berkeley researchers show provider harnesses cost more than Pi in 17 of 21 tests while Codex subagents triple cost with zero accuracy gain.",
+  "sourcePlatforms": [
+    "arXiv (2612.05657)",
+    "UC Berkeley",
+    "Terminal-Bench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "7,092-run audit separating coding models from their CLI harnesses",
+      "detail": "Pan et al. (2026) ran eight models inside Claude Code, Codex CLI, and open-source Pi across SWE-bench Lite and Terminal-Bench."
+    },
+    "commoditized": {
+      "headline": "Paying a provider-harness premium for bloated prompts and unused tools",
+      "detail": "Claude Code carries 3.7x Pi's input tokens on SWE-bench Lite and costs 2.1x Pi with Claude Fable 5 on TB4 for the same pass rate."
+    },
+    "newValue": {
+      "headline": "Lean four-tool agent loops paired with strict token and subagent budgets",
+      "detail": "Engineering teams can run models outside provider CLIs, cut unused tool schemas, and disable unverified subagent fan-outs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Across 7,092 runs testing eight models in Claude Code, Codex CLI, and [Pi](https://arxiv.org/abs/2612.05657v1) (an open-source coding harness with only four tools) on four benchmarks, half of paired comparisons (36 of 72) showed success rates within 5%, while costs varied up to 5.1x (median 1.33x).",
+      "Pi reached the cost-success [Pareto frontier](https://arxiv.org/html/2612.05657v1) (best possible accuracy at a given price) on all four benchmarks, and models cost more inside their own provider's harness than in Pi in 17 of 21 comparisons with no statistically detectable accuracy lead.",
+      "Turning on subagents in Codex raised Terminal-Bench 2.0 cost by 3.0x (60.0% vs. 63.3% pass rate, 24% slower wall time) and Terminal-Bench Science cost by 14.2x without statistically detectable gains."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Engineering teams obsess over which frontier model to buy while ignoring the CLI wrapper running it. Pan et al. (2026) ran 7,092 controlled benchmarks across eight models in Claude Code, Codex CLI, and open-source Pi to measure what they call the [harness tax](https://arxiv.org/abs/2612.05657v1) (extra token spend caused by the surrounding agent software rather than the model).",
+      "In 36 of 72 model comparisons, pass rates landed within 5% across harnesses, yet bills diverged up to 5.1x. With Claude Fable 5 on Terminal-Bench 4.0, Claude Code took 1.3x Pi's turns yet cost 2.1x as much with no detectable accuracy lead. On SWE-bench Lite, Claude Code's calls averaged 3.7x Pi's input tokens because large system prompts, unused tool schemas, and unpruned context get resent on every step.",
+      "Models also showed zero lock-in advantage inside their vendor's own CLI. Provider harnesses cost more than four-tool [Pi](https://arxiv.org/html/2612.05657v1) in 17 of 21 matchups and never led the top alternative by a statistically detectable margin. Worse, enabling Codex subagent delegation tripled Terminal-Bench 2.0 cost (and multiplied science tasks by 14.2x) while making runs 24% slower and leaving pass rates flat.",
+      "DevOps and platform teams footing AI coding bills should benchmark lean harnesses before buying seat upgrades. Cutting unused MCP or tool definitions and keeping subagents off by default trims token waste without sacrificing merge rates."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit system prompt and unused tool-schema overhead",
+        "detail": "Measure input tokens on turn one of your coding CLI and strip tool definitions your agents rarely invoke during standard repo tasks."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Disable automatic subagent fan-outs for routine coding tickets",
+        "detail": "Keep subagents opt-in for explicit parallel work, since default delegation tripled benchmark cost and slowed completion by 24%."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Benchmark models in a lean harness before renewing seats",
+        "detail": "Test your top two models in a minimal four-tool runner on internal repo tasks to compare cost per merged PR against vendor CLIs."
+      }
+    ],
+    "watchOut": "Long-horizon tasks still depend on harness system guardrails like hung-command timeouts and large image handling, so stripping features blindly can break edge-case reliability."
+  },
+  "mentalModel": "Heavy coding-agent wrappers multiply token bills up to 5.1x with flat pass rates, so slimming tool schemas and subagents pays immediately.",
+  "sources": [
+    {
+      "name": "Pan, M. Z., Yang, S., Arabzadeh, N., Chiang, W.-L., Stoica, I., & Zaharia, M. (2026, December 3). HarnessTax: How Much Does the Harness Matter for Coding Agents? arXiv:2612.05657.",
+      "type": "Controlled Systems Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.05657v1"
+    },
+    {
+      "name": "Pan, M. Z., Yang, S., Arabzadeh, N., Chiang, W.-L., Stoica, I., & Zaharia, M. (2026, December 3). HarnessTax full component ablations and cost decomposition. arXiv HTML.",
+      "type": "Primary Experimental Results",
+      "url": "https://arxiv.org/html/2612.05657v1"
+    }
+  ],
+  "initialComments": []
+}

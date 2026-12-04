@@ -1,0 +1,89 @@
+{
+  "id": "SIG-2026-257",
+  "translationKey": "pan-2026-harnesstax-coding-agent-cost-success",
+  "lang": "de",
+  "slug": "harnesstax-7092-laeufe-schlanker-4-tool-runner-spart-bis-zu-5x-kosten-bei-gleicher-quote",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "gundemTitle": "harnesstax (7.092 läufe): coding-agent-wrapper kosten bis zu 5,1x mehr",
+  "title": "HarnessTax in 7.092 Läufen: Schlanker 4-Tool-Runner Senkt Agenten-Kosten um bis zu 5,1x bei Gleicher Erfolgsquote",
+  "subtitle": "UC Berkeley testete acht Modelle in Claude Code, Codex CLI und Pi auf vier Benchmarks: Anbieter-CLIs sind in 17 von 21 Fällen teurer als Pi, und Codex-Subagenten verdreifachen die Kosten ohne messbaren Gewinn.",
+  "sourcePlatforms": [
+    "arXiv (2612.05657)",
+    "UC Berkeley",
+    "Terminal-Bench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "7.092 Benchmark-Läufe trennen Sprachmodell und CLI-Laufzeitumgebung",
+      "detail": "Pan et al. (2026) prüften acht Modelle in Claude Code, Codex CLI und dem Open-Source-Runner Pi über vier Coding-Benchmarks."
+    },
+    "commoditized": {
+      "headline": "Hohe Token-Aufschläge für riesige System-Prompts und ungenutzte Tools",
+      "detail": "Claude Code verbraucht auf SWE-bench Lite 3,7x so viele Eingabe-Tokens wie Pi und kostet mit Fable 5 auf TB4 2,1x so viel."
+    },
+    "newValue": {
+      "headline": "Schlanke Vier-Tool-Schleifen und strikte Budgets für Subagenten",
+      "detail": "Teams können Modelle anbieterunabhängig nutzen, ungenutzte Tool-Schemata streichen und automatische Subagenten abschalten."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Über 7.092 Läufe mit acht Modellen in Claude Code, Codex CLI und [Pi](https://arxiv.org/abs/2612.05657v1) (einem offenen Coding-Harness mit nur vier Werkzeugen) lagen die Erfolgsquoten in 36 von 72 Vergleichen binnen 5%, während die Kosten um bis zu 5,1x schwankten (Median 1,33x).",
+      "Pi erreichte auf allen vier Benchmarks die Kosten-Erfolgs-[Pareto-Front](https://arxiv.org/html/2612.05657v1) (höchste Trefferquote pro Euro); in 17 von 21 Fällen kostete das eigene Anbieter-Harness mehr als Pi ohne statistischen Vorteil.",
+      "Aktivierte Subagenten in Codex verdreifachten die Kosten auf Terminal-Bench 2.0 (60,0% vs. 63,3% Erfolg, 24% langsamer) und verteuerten TB-Science um 14,2x ohne messbaren Qualitätsgewinn."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Entwicklungsteams vergleichen akribisch Modellpreise, übersehen aber oft die Kosten der CLI-Umgebung rund um das Modell. Pan et al. (2026) untersuchten in 7.092 Läufen mit acht Modellen in Claude Code, Codex CLI und dem offenen Pi-Runner die sogenannte [Harness Tax](https://arxiv.org/abs/2612.05657v1) (Mehrkosten durch Prompt-Ballast und Kontextführung).",
+      "In 36 von 72 Vergleichen lagen die Lösungsquoten unter 5% auseinander, während die Kosten bis zum 5,1-Fachen stiegen. Mit Claude Fable 5 auf Terminal-Bench 4.0 brauchte Claude Code nur 1,3x so viele Züge wie Pi, kostete aber 2,1x so viel. Auf SWE-bench Lite trug jeder Aufruf 3,7x so viele Eingabe-Tokens wegen langer System-Prompts, ungenutzter Tool-Definitionen und wachsendem Verlauf.",
+      "Auch die Bindung an das Anbieter-eigene CLI zahlt sich nicht aus. Das Hersteller-Harness war in 17 von 21 Fällen teurer als Vier-Tool-[Pi](https://arxiv.org/html/2612.05657v1) und führte nie statistisch nachweisbar. Schlimmer noch: Zugeschaltete Codex-Subagenten verdreifachten die TB2-Rechnung, erhöhten TB-Science um 14,2x und verlangsamten Läufe um 24%.",
+      "Plattform- und DevOps-Teams sollten schlanke Runner testen, bevor sie weitere CLI-Lizenzen buchen. Überflüssige Tool-Schemata zu entfernen und Subagenten standardmäßig auszulassen senkt den Token-Verbrauch sofort ohne Qualitätsverlust."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Token-Last von System-Prompt und ungenutzten Tools messen",
+        "detail": "Prüfen Sie die Eingabe-Tokens beim ersten Zug Ihrer Coding-CLI und entfernen Sie Tool-Definitionen, die bei Repo-Aufgaben brachliegen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Automatische Subagenten für Standard-Tickets deaktivieren",
+        "detail": "Halten Sie Subagenten für klar getrennte Parallel-Aufgaben opt-in, da Standard-Delegation die Kosten verdreifacht und Läufe um 24% bremst."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Schlanken Vier-Tool-Runner auf eigenen Repos gegenmessen",
+        "detail": "Testen Sie Ihre zwei Hauptmodelle außerhalb der Hersteller-CLI an internen Tickets, um die realen Kosten pro gemergtem PR zu prüfen."
+      }
+    ],
+    "watchOut": "Bei langen Aufgaben schützen Harness-Mechanismen wie Timeouts für hängende Kommandos und Bildgrößen-Grenzen vor Abbrüchen; zu radikales Kürzen kann dort Stabilität kosten."
+  },
+  "mentalModel": "Schwere Coding-Agent-Wrapper vervielfachen Token-Kosten bis zu 5,1x bei gleicher Quote; weniger Tool-Ballast und abgeschaltete Subagenten sparen sofort.",
+  "sources": [
+    {
+      "name": "Pan, M. Z., Yang, S., Arabzadeh, N., Chiang, W.-L., Stoica, I., & Zaharia, M. (2026, 3. Dezember). HarnessTax: How Much Does the Harness Matter for Coding Agents? arXiv:2612.05657.",
+      "type": "Kontrolliertes System-Benchmark-Preprint",
+      "url": "https://arxiv.org/abs/2612.05657v1"
+    },
+    {
+      "name": "Pan, M. Z., Yang, S., Arabzadeh, N., Chiang, W.-L., Stoica, I., & Zaharia, M. (2026, 3. Dezember). Vollständige Komponenten-Ablationen und Kostenaufschlüsselung zu HarnessTax. arXiv HTML.",
+      "type": "Primäre Experimentelle Ergebnisse",
+      "url": "https://arxiv.org/html/2612.05657v1"
+    }
+  ],
+  "initialComments": []
+}

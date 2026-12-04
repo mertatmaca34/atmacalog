@@ -1,0 +1,89 @@
+{
+  "id": "SIG-2026-257",
+  "translationKey": "pan-2026-harnesstax-coding-agent-cost-success",
+  "lang": "fr",
+  "slug": "harnesstax-7092-executions-harnais-minimal-4-outils-divise-cout-jusqua-5x",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "gundemTitle": "harnesstax (7 092 tests) : les harnais d'agents coûtent jusqu'à 5,1x plus cher",
+  "title": "HarnessTax sur 7 092 Exécutions : Un Harnais à 4 Outils Réduit les Coûts Jusqu'à 5,1x à Succès Égal",
+  "subtitle": "En testant huit modèles dans Claude Code, Codex CLI et Pi sur quatre benchmarks, UC Berkeley révèle que le harnais du fournisseur coûte plus cher que Pi dans 17 cas sur 21 et que les sous-agents Codex triplent la facture sans gain.",
+  "sourcePlatforms": [
+    "arXiv (2612.05657)",
+    "UC Berkeley",
+    "Terminal-Bench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Audit sur 7 092 runs isolant le modèle de son harnais CLI",
+      "detail": "Pan et al. (2026) ont évalué huit modèles dans Claude Code, Codex CLI et l'outil ouvert Pi sur SWE-bench Lite et Terminal-Bench."
+    },
+    "commoditized": {
+      "headline": "Payer un surcoût dans les CLI éditeurs pour des prompts et outils inutilisés",
+      "detail": "Claude Code envoie 3,7x plus de jetons d'entrée que Pi sur SWE-bench Lite et coûte 2,1x plus avec Fable 5 sur TB4 pour un taux égal."
+    },
+    "newValue": {
+      "headline": "Boucles légères à quatre outils et contrôle strict des sous-agents",
+      "detail": "Les équipes peuvent sortir des CLI propriétaires, élaguer les schémas d'outils inutiles et désactiver les sous-agents automatiques."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sur 7 092 exécutions évaluant huit modèles dans Claude Code, Codex CLI et [Pi](https://arxiv.org/abs/2612.05657v1) (un harnais open source réduit à quatre outils), 36 comparaisons sur 72 restent à moins de 5% d'écart en réussite, mais le coût varie jusqu'à 5,1x (médiane 1,33x).",
+      "Pi se place sur la [frontière de Pareto](https://arxiv.org/html/2612.05657v1) coût-succès sur les quatre benchmarks, tandis que le harnais officiel du fournisseur coûte plus cher que Pi dans 17 comparaisons sur 21 sans avantage statistique.",
+      "Activer les sous-agents dans Codex triple le coût sur Terminal-Bench 2.0 (60,0% contre 63,3% de succès, 24% plus lent) et le multiplie par 14,2x sur TB-Science sans gain mesurable."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes techniques comparent chaque centime du tarif des modèles tout en négligeant la facture du harnais CLI qui les pilote. Pan et al. (2026) ont mené 7 092 exécutions contrôlées avec huit modèles sous Claude Code, Codex CLI et Pi pour mesurer la [taxe de harnais](https://arxiv.org/abs/2612.05657v1) (surcoût en jetons généré par l'enveloppe logicielle).",
+      "Dans la moitié des duels (36 sur 72), les taux de réussite tiennent dans un mouchoir de 5%, mais les prix s'écartent jusqu'à 5,1x. Avec Claude Fable 5 sur Terminal-Bench 4.0, Claude Code prend 1,3x les tours de Pi mais coûte 2,1x plus cher à réussite indiscernable. Sur SWE-bench Lite, chaque appel pèse 3,7x plus de jetons d'entrée à cause de prompts système massifs, d'outils jamais appelés et du contexte accumulé.",
+      "Un modèle n'a pas non plus besoin du CLI de son créateur. Le harnais du fournisseur revient plus cher que [Pi](https://arxiv.org/html/2612.05657v1) dans 17 cas sur 21 sans jamais dominer statistiquement. Pire, activer la délégation par sous-agents dans Codex triple la note sur TB2, la multiplie par 14,2x en science et ralentit les tâches de 24%.",
+      "Les équipes plateforme doivent comparer un exécuteur minimaliste sur leurs propres dépôts avant d'élargir leurs licences. Alléger les définitions d'outils et garder les sous-agents éteints par défaut coupe le gaspillage sans nuire aux livraisons."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Mesurer le poids du prompt système et des outils inutilisés",
+        "detail": "Inspectez les jetons d'entrée au premier tour de votre CLI de code et retirez les outils rarement déclenchés sur vos dépôts."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Couper les sous-agents automatiques sur les tickets courants",
+        "detail": "Gardez la délégation en option explicite, car son activation par défaut triple les coûts et ralentit l'exécution de 24%."
+      },
+      {
+        "timeframe": "Ce trimestre",
+        "title": "Tester un harnais sobre à quatre outils avant renouvellement",
+        "detail": "Comparez vos deux meilleurs modèles dans un exécuteur léger sur des tâches internes pour chiffrer le coût réel par PR fusionnée."
+      }
+    ],
+    "watchOut": "Sur les tâches longues, des sécurités du harnais comme l'arrêt des commandes bloquées ou la gestion des grandes images restent utiles ; élaguer à l'aveugle peut fragiliser ces cas limites."
+  },
+  "mentalModel": "Les wrappers d'agents de code multiplient les factures jusqu'à 5,1x à succès égal ; alléger outils et sous-agents économise aussitôt.",
+  "sources": [
+    {
+      "name": "Pan, M. Z., Yang, S., Arabzadeh, N., Chiang, W.-L., Stoica, I., & Zaharia, M. (2026, 3 décembre). HarnessTax: How Much Does the Harness Matter for Coding Agents? arXiv:2612.05657.",
+      "type": "Prépublication Contrôlée de Benchmark Systèmes",
+      "url": "https://arxiv.org/abs/2612.05657v1"
+    },
+    {
+      "name": "Pan, M. Z., Yang, S., Arabzadeh, N., Chiang, W.-L., Stoica, I., & Zaharia, M. (2026, 3 décembre). Ablations complètes et décomposition des coûts de HarnessTax. arXiv HTML.",
+      "type": "Résultats Expérimentaux Primaires",
+      "url": "https://arxiv.org/html/2612.05657v1"
+    }
+  ],
+  "initialComments": []
+}
