@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-277",
+  "translationKey": "bulut-2026-irt-model-vs-scaffold-coding-agents",
+  "lang": "pt",
+  "slug": "irt-explicativa-modelo-vs-arcabouco-309-execucoes-agentes-codigo",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "variancia de agentes de codigo vem do modelo",
+  "title": "Em 309 execuções de agentes de código, 81% a 91% da variância vem do modelo",
+  "subtitle": "Estudo com teoria de resposta ao item no SWE-bench Verified e Terminal-Bench 2.0 separa o peso do modelo e do arcabouço.",
+  "sourcePlatforms": [
+    "arXiv",
+    "DataCite"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "309 execuções decompostas",
+      "detail": "IRT explicativa divide 166 execuções do SWE-bench Verified e 143 do Terminal-Bench 2.0 entre modelo, arcabouço e par."
+    },
+    "commoditized": {
+      "headline": "Rankings com taxa única",
+      "detail": "Tabelas públicas somam modelo e arcabouço num só número e ocultam qual camada realmente gera os acertos."
+    },
+    "newValue": {
+      "headline": "Avaliação adaptativa em 25 tarefas",
+      "detail": "O modelo concentra 81% a 91% da variância e 25 tarefas adaptativas recuperam o placar total com r = .98."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Modelagem por [teoria de resposta ao item](https://arxiv.org/abs/2611.41619) em 309 execuções atribui de 81% a 91% da variância ao modelo.",
+      "O arcabouço responde por 5% a 14% da variância e a combinação modelo-arcabouço soma de 4% a 5% nos cruzamentos.",
+      "Execuções retidas são previstas com erro de 4 a 7 pontos percentuais e 25 tarefas adaptativas atingem r = .98."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Times que escolhem entre ajustar loops de prompt e trocar de modelo costumam olhar para [taxas únicas de resolução](https://arxiv.org/abs/2611.41619) que misturam as duas peças. No conjunto total do SWE-bench, esses efeitos seguem confundidos porque quase todo modelo roda em apenas um arcabouço.",
+      "Com um modelo linear generalizado misto cruzado sobre 166 execuções do SWE-bench Verified e 143 do [Terminal-Bench 2.0](https://doi.org/10.48550/arXiv.2611.41619), a pesquisa isola cada parte onde há cruzamento. O modelo de linguagem sustenta 81% a 91% da variância, o arcabouço 5% a 14% e o par específico 4% a 5%.",
+      "O desvio da aditividade pura permanece pequeno o bastante para prever novas combinações numa faixa de 4 a 7 pontos percentuais. Além disso, a seleção adaptativa de itens recupera a capacidade completa em apenas 25 tarefas com r = .98, cortando custos de regressão."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Neste sprint",
+        "title": "Isole testes de modelo e arcabouço",
+        "detail": "Evite alterar prompts e ferramentas na mesma bateria em que avalia um modelo novo para não mascarar o ganho real."
+      },
+      {
+        "timeframe": "Neste trimestre",
+        "title": "Adote checagens adaptativas de 25 tarefas",
+        "detail": "Substitua suítes completas em cada pull request por amostras calibradas conferidas periodicamente no banco inteiro."
+      },
+      {
+        "timeframe": "Orçamento",
+        "title": "Pese engenharia de loop contra licença",
+        "detail": "Considere que refinar o arcabouço move 5% a 14% da variância diante do peso predominante do modelo escolhido."
+      }
+    ],
+    "watchOut": "Assumir aditividade total ignora de 4% a 5% de sinergia por par, e testes sem cruzamento mantêm os efeitos misturados."
+  },
+  "mentalModel": "Quando um agente de código empaca, trocar o modelo base move quatro vezes mais variância do que polir o arcabouço.",
+  "sources": [
+    {
+      "name": "Bulut, O. (2026, November 30). Model or Scaffold? Decomposing the Ability of AI Coding Agents with Explanatory Item Response Theory (arXiv:2611.41619). arXiv.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2611.41619"
+    },
+    {
+      "name": "DataCite. (2026). DOI Record for arXiv:2611.41619.",
+      "type": "DOI Registry",
+      "url": "https://doi.org/10.48550/arXiv.2611.41619"
+    }
+  ],
+  "initialComments": []
+}

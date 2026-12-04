@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-277",
+  "translationKey": "bulut-2026-irt-model-vs-scaffold-coding-agents",
+  "lang": "es",
+  "slug": "irt-explicativa-modelo-vs-andamiaje-309-pruebas-agentes-codigo",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "el modelo explica casi toda la capacidad del agente",
+  "title": "En 309 ejecuciones de agentes de código, entre el 81 % y el 91 % de la varianza proviene del modelo",
+  "subtitle": "Un estudio de teoría de respuesta al ítem sobre SWE-bench Verified y Terminal-Bench 2.0 separa el peso del modelo y del andamiaje.",
+  "sourcePlatforms": [
+    "arXiv",
+    "DataCite"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "309 pruebas descompuestas por factores",
+      "detail": "La IRT explicativa divide 166 ejecuciones de SWE-bench Verified y 143 de Terminal-Bench 2.0 entre modelo, andamiaje e interacción."
+    },
+    "commoditized": {
+      "headline": "Clasificaciones con una sola cifra",
+      "detail": "Las tablas públicas mezclan modelo y arnés en un porcentaje único, ocultando qué parte impulsa la resolución."
+    },
+    "newValue": {
+      "headline": "Evaluación adaptativa en 25 tareas",
+      "detail": "El modelo explica del 81 % al 91 % de la varianza y las pruebas adaptativas recuperan la puntuación total con r = .98 en 25 tareas."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un análisis mediante [teoría de respuesta al ítem](https://arxiv.org/abs/2611.41619) sobre 309 ejecuciones atribuye al modelo del 81 % al 91 % de la varianza.",
+      "El andamiaje aporta entre el 5 % y el 14 %, mientras la combinación específica añade entre el 4 % y el 5 % en ejecuciones cruzadas.",
+      "Los resultados en ejecuciones retenidas se predicen con margen de 4 a 7 puntos y 25 tareas adaptativas logran r = .98."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los equipos que deciden entre ajustar bucles de prompts o cambiar de modelo suelen guiarse por [tasas de resolución agregadas](https://arxiv.org/abs/2611.41619) que funden ambos elementos. En el conjunto completo de SWE-bench, esa mezcla impide aislar efectos porque casi cada modelo corre en un único arnés.",
+      "Mediante un modelo lineal generalizado mixto con efectos cruzados sobre 166 ejecuciones de SWE-bench Verified y 143 de [Terminal-Bench 2.0](https://doi.org/10.48550/arXiv.2611.41619), el estudio separa cada componente donde hay cruce. El modelo base concentra entre el 81 % y el 91 % de la varianza, el andamiaje entre el 5 % y el 14 %, y el par modelo-andamiaje entre el 4 % y el 5 %.",
+      "La desviación respecto a la aditividad estricta resulta lo bastante reducida como para predecir ejecuciones nuevas con un margen de 4 a 7 puntos porcentuales. Además, la selección adaptativa estima la capacidad completa usando solo 25 tareas con correlación r = .98, reduciendo el coste de regresión."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este sprint",
+        "title": "Aísla cambios de modelo frente a arnés",
+        "detail": "Evita modificar prompts y herramientas en el mismo experimento que actualiza el modelo base para medir ganancias reales."
+      },
+      {
+        "timeframe": "Este trimestre",
+        "title": "Prueba regresión adaptativa de 25 tareas",
+        "detail": "Sustituye baterías completas en cada pull request por subconjuntos calibrados frente al banco íntegro."
+      },
+      {
+        "timeframe": "Presupuesto",
+        "title": "Compara coste de ingeniería frente a licencia",
+        "detail": "Valora que optimizar reintentos aporta entre 5 % y 14 % frente al peso dominante del modelo elegido."
+      }
+    ],
+    "watchOut": "La aditividad omite un 4 %–5 % real de sinergia por pareja, y los registros sin cruce siguen mezclando ambos factores."
+  },
+  "mentalModel": "Cuando un agente de código falla por debajo de lo esperado, cambiar el modelo base mueve cuatro veces más capacidad que pulir el arnés.",
+  "sources": [
+    {
+      "name": "Bulut, O. (2026, November 30). Model or Scaffold? Decomposing the Ability of AI Coding Agents with Explanatory Item Response Theory (arXiv:2611.41619). arXiv.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2611.41619"
+    },
+    {
+      "name": "DataCite. (2026). DOI Record for arXiv:2611.41619.",
+      "type": "DOI Registry",
+      "url": "https://doi.org/10.48550/arXiv.2611.41619"
+    }
+  ],
+  "initialComments": []
+}

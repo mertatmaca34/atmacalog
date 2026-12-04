@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-277",
+  "translationKey": "bulut-2026-irt-model-vs-scaffold-coding-agents",
+  "lang": "fr",
+  "slug": "irt-explicative-modele-vs-harnais-309-executions-agents-code",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "les écarts des agents de code tiennent au modèle",
+  "title": "Sur 309 exécutions d'agents de code, 81 % à 91 % de la variance vient du modèle",
+  "subtitle": "Une étude par théorie de réponse à l'item sur SWE-bench Verified et Terminal-Bench 2.0 sépare l'apport du modèle de celui du harnais.",
+  "sourcePlatforms": [
+    "arXiv",
+    "DataCite"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "309 exécutions décomposées",
+      "detail": "L'IRT explicative sépare 166 exécutions SWE-bench Verified et 143 Terminal-Bench 2.0 en effets modèle, harnais et paire."
+    },
+    "commoditized": {
+      "headline": "Classements à score unique",
+      "detail": "Les tableaux publics confondent modèle et harnais dans un taux global, masquant la source réelle du gain."
+    },
+    "newValue": {
+      "headline": "Tests adaptatifs sur 25 tâches",
+      "detail": "Le modèle porte 81 % à 91 % de la variance et 25 tâches adaptatives retrouvent le score complet avec r = .98."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La modélisation par [théorie de réponse à l'item](https://arxiv.org/abs/2611.41619) sur 309 exécutions attribue au modèle 81 % à 91 % de la variance.",
+      "Le harnais représente 5 % à 14 % de la variance et l'association modèle-harnais ajoute 4 % à 5 % sur les essais croisés.",
+      "Les exécutions réservées sont prédites à 4 à 7 points près et 25 tâches adaptatives atteignent r = .98."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes qui arbitrent entre boucles de prompts maison et changement de modèle s'appuient souvent sur des [taux de résolution globaux](https://arxiv.org/abs/2611.41619). Sur l'ensemble de SWE-bench, les deux facteurs restent confondus car la majorité des modèles n'apparaissent que dans un seul harnais.",
+      "À l'aide d'un modèle linéaire généralisé mixte croisé sur 166 exécutions SWE-bench Verified et 143 sur [Terminal-Bench 2.0](https://doi.org/10.48550/arXiv.2611.41619), l'étude isole chaque facteur là où les combinaisons se recoupent. Le modèle pèse 81 % à 91 % de la variance, le harnais 5 % à 14 % et leur paire 4 % à 5 %.",
+      "L'écart à l'additivité reste assez faible pour prévoir une nouvelle exécution à 4 à 7 points de pourcentage près. En parallèle, une sélection adaptative restitue la capacité globale en 25 tâches avec r = .98, réduisant fortement le coût de suivi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce sprint",
+        "title": "Séparer essais de modèle et de harnais",
+        "detail": "Évite de remanier prompts et outils en même temps qu'un changement de modèle pour mesurer les gains réels."
+      },
+      {
+        "timeframe": "Ce trimestre",
+        "title": "Tester un contrôle adaptatif de 25 tâches",
+        "detail": "Remplace les suites complètes en intégration continue par un sous-ensemble calibré vérifié périodiquement."
+      },
+      {
+        "timeframe": "Budget",
+        "title": "Comparer le harnais au choix du modèle",
+        "detail": "Situe l'ingénierie des boucles de reprise entre 5 % et 14 % de levier face au choix du modèle sous-jacent."
+      }
+    ],
+    "watchOut": "Supposer une stricte additivité néglige 4 % à 5 % d'effets de paire, et les essais non croisés restent confondus."
+  },
+  "mentalModel": "Quand un agent de code plafonne, changer de modèle déplace quatre fois plus de variance que retoucher son harnais.",
+  "sources": [
+    {
+      "name": "Bulut, O. (2026, November 30). Model or Scaffold? Decomposing the Ability of AI Coding Agents with Explanatory Item Response Theory (arXiv:2611.41619). arXiv.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2611.41619"
+    },
+    {
+      "name": "DataCite. (2026). DOI Record for arXiv:2611.41619.",
+      "type": "DOI Registry",
+      "url": "https://doi.org/10.48550/arXiv.2611.41619"
+    }
+  ],
+  "initialComments": []
+}
