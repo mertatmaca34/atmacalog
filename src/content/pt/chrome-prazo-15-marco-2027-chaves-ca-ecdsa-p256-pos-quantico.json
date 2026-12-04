@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-267",
+  "translationKey": "chrome-2027-ecdsa-p256-ca-distrust-pqc",
+  "lang": "pt",
+  "slug": "chrome-prazo-15-marco-2027-chaves-ca-ecdsa-p256-pos-quantico",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "gundemTitle": "chrome define 15 de marco de 2027 para encerrar confianca em chaves ca ecdsa p-256",
+  "title": "Chrome define 15 de março de 2027 para encerrar confiança em chaves CA ECDSA P-256 e acelerar ML-KEM híbrido",
+  "subtitle": "Sites com certificados encadeados a autoridades ECDSA P-256 exibirão alertas em tela cheia se operadores não trocarem cadeias e adotarem troca de chaves pós-quântica.",
+  "sourcePlatforms": [
+    "Chrome Security Team",
+    "Google Security Blog",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Chrome estabelece corte firme em 15 de março de 2027",
+      "detail": "Em 3 de dezembro de 2026, o Chrome anunciou que deixará de confiar em chaves de autoridade certificadora ECDSA P-256 (secp256r1) com tela de bloqueio."
+    },
+    "commoditized": {
+      "headline": "Adiar a revisão de cadeias P-256 para a década de 2030",
+      "detail": "Manter cadeias TLS legadas sem inspeção passa a representar risco imediato de indisponibilidade nos navegadores em poucos meses."
+    },
+    "newValue": {
+      "headline": "Cadeias sem P-256, ML-KEM híbrido e preparo para MTC",
+      "detail": "Equipes que auditarem emissores agora, ativarem X25519MLKEM768 e acompanharem Merkle Tree Certificates evitam falhas em março."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em 3 de dezembro de 2026, a [equipe de segurança do Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) anunciou que o navegador deixará de confiar em chaves de Autoridade Certificadora (CA) com ECDSA P-256 (`secp256r1`) em 15 de março de 2027.",
+      "Qualquer site cujo certificado TLS encadeie para uma CA ECDSA P-256 exibirá um aviso em tela cheia, exigindo migração para um emissor compatível com CNSA 1.0.",
+      "O Chrome também orienta retirar chaves de servidor ECDSA P-256, ativar [ML-KEM](https://blog.google/security/keeping-https-connections-safe-in-chrome/) híbrido (`X25519MLKEM768`, acordo de chaves pós-quântico) e preparar [Merkle Tree Certificates](https://blog.google/security/keeping-https-connections-safe-in-chrome/) (MTCs) no início de 2027."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "A transição pós-quântica ganhou uma data dura no navegador a pouco mais de três meses de distância. Em 3 de dezembro de 2026, a [equipe de segurança do Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) informou que, a partir de 15 de março de 2027, deixará de confiar em chaves de Autoridade Certificadora (CA) baseadas em ECDSA P-256 (`secp256r1`, padrão comum de curva elíptica).",
+      "Se o certificado TLS de um serviço ainda encadear para uma CA ECDSA P-256 nessa data, visitantes no Chrome verão uma tela de erro bloqueando o acesso padrão. Embora o Google já tenha contatado as CAs afetadas, operadores precisam checar toda a cadeia e instalar certificados de um emissor fora do P-256, idealmente alinhado ao CNSA 1.0.",
+      "As chaves de servidor e os handshakes entram junto no pacote. O Chrome recomenda migrar chaves de servidor para longe do ECDSA P-256, ativar [ML-KEM](https://blog.google/security/keeping-https-connections-safe-in-chrome/) híbrido (`X25519MLKEM768`) e acompanhar os [Merkle Tree Certificates](https://blog.google/security/keeping-https-connections-safe-in-chrome/) (MTCs, certificados pós-quânticos compactos) que chegam para interoperabilidade no começo de 2027.",
+      "Equipes de infraestrutura devem auditar domínios públicos, CDNs e fluxos ACME ainda este mês para não enfrentar bloqueios na renovação de março."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Inspecionar toda cadeia TLS pública para achar CA P-256",
+        "detail": "Use OpenSSL ou diagnósticos de CDN em todos os domínios de produção para verificar se alguma raiz ou intermediária usa secp256r1."
+      },
+      {
+        "timeframe": "Antes de março de 2027",
+        "title": "Substituir certificados afetados e chaves do servidor",
+        "detail": "Reemita certificados por uma CA sem P-256 (de preferência compatível com CNSA 1.0) e troque as chaves de servidor ECDSA P-256."
+      },
+      {
+        "timeframe": "Este trimestre",
+        "title": "Ativar X25519MLKEM768 e testar suporte a MTC",
+        "detail": "Habilite o acordo híbrido ML-KEM nos balanceadores e CDNs e confirme com sua CA o cronograma de Merkle Tree Certificates."
+      }
+    ],
+    "watchOut": "Renovações automáticas via ACME podem continuar puxando a mesma cadeia intermediária P-256 se você não alterar o perfil de emissão antes de 15 de março de 2027."
+  },
+  "mentalModel": "O prazo de 15 de março de 2027 do Chrome transforma a transição pós-quântica em uma troca concreta de certificados TLS.",
+  "sources": [
+    {
+      "name": "Chrome Security Team. (2026, December 3). Keeping HTTPS connections safe in Chrome. Google Security Blog.",
+      "type": "Official Browser Security Policy",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+    }
+  ],
+  "initialComments": []
+}

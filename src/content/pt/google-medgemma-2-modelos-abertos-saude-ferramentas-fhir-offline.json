@@ -1,0 +1,94 @@
+{
+  "id": "SIG-2026-268",
+  "translationKey": "google-medgemma-2-open-health-models-fhir-edge",
+  "lang": "pt",
+  "slug": "google-medgemma-2-modelos-abertos-saude-ferramentas-fhir-offline",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "google lanca medgemma 2 com chamadas fhir/sql nativas e modo offline",
+  "title": "Google lança modelos abertos MedGemma 2 para saúde com consultas nativas ao prontuário e uso offline",
+  "subtitle": "Baseado no Gemma 4 em versões 26B MoE para servidores e 4–5 GB offline, o MedGemma 2 consulta registros FHIR, calcula escores clínicos em Python e cita diretrizes.",
+  "sourcePlatforms": [
+    "Google Research",
+    "Google Health",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "MedGemma 2 abre pesos Gemma 4 para fluxos clínicos com ferramentas",
+      "detail": "Lançado em 3 de dezembro de 2026 nos formatos 26B MoE (4B ativos) e E4B, soma consultas SQL/FHIR, cálculos isolados em Python e citações."
+    },
+    "commoditized": {
+      "headline": "Chatbots médicos estáticos desconectados do prontuário",
+      "detail": "Assistentes de turno único sem acesso ao histórico do paciente nem a protocolos locais obrigam o médico a copiar dados e checar tudo do zero."
+    },
+    "newValue": {
+      "headline": "Agentes clínicos locais e offline sob supervisão médica",
+      "detail": "Hospitais podem rodar fluxos conectados ao prontuário na rede interna ou em celulares de 4–5 GB após validação local."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em 3 de dezembro de 2026, o [Google Research](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) lançou o [MedGemma 2](https://blog.google/innovation-and-ai/technology/health/medgemma-2/), família aberta baseada no Gemma 4 que evolui de perguntas médicas simples para chamadas de ferramentas clínicas em várias etapas.",
+      "O lançamento traz um modelo 26B Mixture-of-Experts (4B parâmetros ativos por token, ~58 GB em 16 bits para GPUs hospitalares de 80 GB) e a versão E4B (~4–5 GB via LiteRT-LM) que roda totalmente offline em celulares e notebooks.",
+      "O suporte nativo permite consultar prontuários via [FHIR](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) (padrão digital de registros clínicos) e SQL (+31% de F1 sobre Gemma 4 no AgentEHR no 26B MoE), rodar fórmulas em Python isolado e citar protocolos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Equipes de TI hospitalar evitam chatbots na nuvem porque dados de pacientes não podem sair da rede local e muitas clínicas sofrem com internet instável. Em 3 de dezembro de 2026, o [Google Research](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) respondeu com o [MedGemma 2](https://blog.google/innovation-and-ai/technology/health/medgemma-2/), construído sobre o Gemma 4 após a família original superar 10 milhões de downloads.",
+      "Em vez de apenas responder questões estáticas, o MedGemma 2 traz chamada nativa de ferramentas clínicas. Ele gera consultas SQL e [FHIR](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) (Fast Healthcare Interoperability Resources) elevando o F1 no AgentEHR em 31% sobre o Gemma 4 no 26B MoE (mais de 2,5x no E4B), além de escrever código Python para escores médicos (+56% de acurácia relativa no E4B em MedCalc-Bench-Verified).",
+      "Os tamanhos atendem servidores e borda. O modelo 26B MoE ativa 4B parâmetros por token (~58 GB em 16 bits) em uma GPU de 80 GB, enquanto o E4B cai para cerca de 4–5 GB em checkpoints `.litertlm` para rodar sem conexão em celulares e estações locais.",
+      "O Google reforça que o MedGemma 2 exige supervisão clínica e não toma decisões autônomas; hospitais ainda precisam validar permissões FHIR e checar citações contra seus próprios protocolos antes de qualquer uso assistencial."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Testar E4B e 26B MoE em prontuários anonimizados",
+        "detail": "Baixe os pesos do Hugging Face no vLLM, Ollama ou LiteRT-LM e avalie a precisão das consultas FHIR no esquema do seu hospital."
+      },
+      {
+        "timeframe": "Em 30 dias",
+        "title": "Isolar execução em Python e exigir citações de protocolo",
+        "detail": "Rode scripts de cálculo clínico em contêineres fechados e configure o agente para citar trechos exatos das diretrizes da instituição."
+      },
+      {
+        "timeframe": "Antes de piloto clínico",
+        "title": "Conduzir validação prospectiva com revisão médica",
+        "detail": "Combine os benchmarks técnicos com avaliação clínica local e checagem regulatória, pois os pesos HAI-DEF não substituem aprovação sanitária."
+      }
+    ],
+    "watchOut": "Ganhos em benchmarks sobre o Gemma 4 não equivalem a liberação regulatória; valide acessos FHIR, isolamento de sandbox e protocolos locais antes de qualquer fluxo com pacientes."
+  },
+  "mentalModel": "O MedGemma 2 leva consultas FHIR, cálculo de escores e inferência offline para dentro do firewall hospitalar.",
+  "sources": [
+    {
+      "name": "Mahvar, F., & Traverse, M. (2026, December 3). Introducing MedGemma 2: Our most capable open model for health AI developers. Google Research Blog.",
+      "type": "Official Technical Release",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+    },
+    {
+      "name": "Mohta, G., & Golden, D. (2026, December 3). Introducing MedGemma 2: Our most advanced open model for healthcare. Google Blog.",
+      "type": "Official Product Announcement",
+      "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+    },
+    {
+      "name": "Google. (2026, December 3). MedGemma 2 collection (medgemma-2-26B-A4B-it & medgemma-2-E4B-it). Hugging Face.",
+      "type": "Model Release Repository",
+      "url": "https://huggingface.co/collections/google/medgemma-2"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,94 @@
+{
+  "id": "SIG-2026-268",
+  "translationKey": "google-medgemma-2-open-health-models-fhir-edge",
+  "lang": "tr",
+  "slug": "google-medgemma-2-acik-saglik-modelleri-fhir-arac-cagrisi-cevrimdisi-uc",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "google medgemma 2 acik saglik modellerini fhir arac cagrisi ve cevrimdisi surumle yayimladi",
+  "title": "Google, doğrudan FHIR hasta kaydı sorgulayan ve çevrimdışı çalışabilen açık MedGemma 2 sağlık modellerini yayımladı",
+  "subtitle": "Gemma 4 üzerine kurulan 26B MoE sunucu ve 4–5 GB çevrimdışı uç modelleri; elektronik hasta kayıtlarını sorguluyor, güvenli Python alanında klinik skor hesaplıyor ve hastane protokollerinden alıntı yapıyor.",
+  "sourcePlatforms": [
+    "Google Research",
+    "Google Health",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "MedGemma 2 klinik araç çağrılı açık Gemma 4 ağırlıklarını sundu",
+      "detail": "3 Aralık 2026 tarihinde yayımlanan 26B MoE (4B aktif) ve E4B sürümleri SQL/FHIR sorgusu, Python hesaplama ve kaynak alıntısı ekliyor."
+    },
+    "commoditized": {
+      "headline": "Hasta kaydından kopuk tek turlu tıbbi soru-cevap botları",
+      "detail": "Kayıtlara ve kurum protokollerine bağlanmayan sohbet araçları, hekimleri veriyi elle kopyalamaya ve her bilgiyi baştan doğrulamaya zorluyor."
+    },
+    "newValue": {
+      "headline": "Hastane ağı içinde ve çevrimdışı çalışan denetimli klinik ajanlar",
+      "detail": "Sağlık kurumları yerel doğrulama sonrası FHIR bağlantılı akışları kendi sunucularında ya da 4–5 GB mobil cihazlarda çalıştırabiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Google Research](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) 3 Aralık 2026 tarihinde Gemma 4 tabanlı [MedGemma 2](https://blog.google/innovation-and-ai/technology/health/medgemma-2/) açık sağlık modeli ailesini duyurdu; modeller basit soru-cevap yerine çok adımlı klinik araç kullanımına odaklanıyor.",
+      "Ailede 80 GB hastane GPU'larında çalışan 26B Mixture-of-Experts (token başına 4B aktif parametre, 16-bitte ~58 GB) ve telefonlarda tamamen çevrimdışı çalışan E4B (~4–5 GB LiteRT-LM) sürümleri yer alıyor.",
+      "Yerleşik araç çağrısı sayesinde uygulamalar [FHIR](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) (elektronik sağlık kayıtları için evrensel veri standardı) ve SQL sorguları yazıyor (AgentEHR'de 26B MoE için Gemma 4 üzerinde %31 F1 artışı), Python içinde klinik skor hesaplıyor ve kılavuzlardan alıntı gösteriyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Hastane bilgi işlem ekipleri hasta verisini kurum dışına çıkaramadığı ve saha kliniklerinde internet sık sık koptuğu için bulut tabanlı sohbet botlarına mesafeli duruyor. [Google Research](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/), ilk neslin 10 milyon indirmeyi aşmasının ardından 3 Aralık 2026 tarihinde Gemma 4 temelli [MedGemma 2](https://blog.google/innovation-and-ai/technology/health/medgemma-2/) ailesini açarak bu iki engeli hedefliyor.",
+      "Yeni modeller sadece tıbbi sınav sorusu yanıtlamak yerine doğrudan klinik araçları çağırıyor. Hastanın geçmişini çekmek için SQL ve [FHIR](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) (Fast Healthcare Interoperability Resources, elektronik sağlık kayıtları değişim standardı) sorguları yazarak AgentEHR testinde F1 puanını 26B MoE ile %31 (E4B ile 2.5 kattan fazla) artırıyor. Ayrıca izole Python ortamında klinik skor hesaplayıp MedCalc-Bench-Verified üzerinde E4B doğruluğunu %56 yukarı çekiyor.",
+      "Donanım seçenekleri ortama göre ayrılıyor. 26B MoE modeli tek bir 80 GB GPU'da yaklaşık 58 GB bellekle sunucu iş yüklerini sırtlarken, 4/8-bit karma duyarlıklı `.litertlm` biçimindeki E4B sürümü yaklaşık 4–5 GB belleğe inerek telefon ve dizüstü bilgisayarlarda internet olmadan çalışabiliyor.",
+      "Google, MedGemma 2'nin otonom karar verici olmadığını ve hekim gözetimi gerektirdiğini vurguluyor; hastanelerin canlı klinik akış öncesinde yerel doğrulama, FHIR yetki sınırları ve protokol alıntı kontrolü kurması şart."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu hafta",
+        "title": "E4B ve 26B MoE sürümlerini anonim kayıtlarla test et",
+        "detail": "Hugging Face ağırlıklarını vLLM, Ollama veya LiteRT-LM üzerinde çalıştırıp kendi EHR şemanda FHIR sorgu doğruluğunu ölç."
+      },
+      {
+        "timeframe": "30 gün içinde",
+        "title": "Python hesaplamalarını izole et ve kaynak bağla",
+        "detail": "Üretilen klinik skor kodlarını kapalı konteynerlerde çalıştır; her çıktıyı kurumun onaylı kılavuz pasajına bağla."
+      },
+      {
+        "timeframe": "Klinik pilot öncesi",
+        "title": "Hekim gözetimli prospektif güvenlik doğrulaması yap",
+        "detail": "Teknik testleri yerel hekim değerlendirmesi ve tıbbi cihaz mevzuatı kontrolüyle tamamla; açık ağırlıklar tek başına klinik onay sağlamıyor."
+      }
+    ],
+    "watchOut": "Gemma 4 üzerindeki kıyaslama artışları tıbbi cihaz onayı anlamına gelmiyor; hasta akışına geçmeden önce FHIR erişim yetkileri ve kurum protokolü uyumu mutlaka doğrulanmalı."
+  },
+  "mentalModel": "MedGemma 2, FHIR kayıt sorgularını, klinik skor hesaplamasını ve çevrimdışı çıkarımı hastane ağının içine taşıyor.",
+  "sources": [
+    {
+      "name": "Mahvar, F., & Traverse, M. (2026, December 3). Introducing MedGemma 2: Our most capable open model for health AI developers. Google Research Blog.",
+      "type": "Official Technical Release",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+    },
+    {
+      "name": "Mohta, G., & Golden, D. (2026, December 3). Introducing MedGemma 2: Our most advanced open model for healthcare. Google Blog.",
+      "type": "Official Product Announcement",
+      "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+    },
+    {
+      "name": "Google. (2026, December 3). MedGemma 2 collection (medgemma-2-26B-A4B-it & medgemma-2-E4B-it). Hugging Face.",
+      "type": "Model Release Repository",
+      "url": "https://huggingface.co/collections/google/medgemma-2"
+    }
+  ],
+  "initialComments": []
+}

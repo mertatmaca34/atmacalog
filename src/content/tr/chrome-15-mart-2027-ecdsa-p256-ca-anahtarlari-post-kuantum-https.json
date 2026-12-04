@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-267",
+  "translationKey": "chrome-2027-ecdsa-p256-ca-distrust-pqc",
+  "lang": "tr",
+  "slug": "chrome-15-mart-2027-ecdsa-p256-ca-anahtarlari-post-kuantum-https",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "gundemTitle": "chrome 15 mart 2027 itibariyla ecdsa p-256 ca anahtarlarina guveni kesiyor",
+  "title": "Chrome, ECDSA P-256 CA anahtarlarına güveni 15 Mart 2027 tarihinde sonlandırıyor ve hibrit ML-KEM geçişini hızlandırıyor",
+  "subtitle": "Sertifika zinciri ECDSA P-256 kök veya ara otoritelerine bağlı siteler, yeni sertifika yüklemezse tam ekran tarayıcı uyarısı görecek.",
+  "sourcePlatforms": [
+    "Chrome Security Team",
+    "Google Security Blog",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Chrome 15 Mart 2027 için kesin sertifika kesim tarihi koydu",
+      "detail": "3 Aralık 2026 tarihli duyuruya göre Chrome, ECDSA P-256 (secp256r1) kullanan CA anahtarlarını tam ekran uyarıyla engelleyecek."
+    },
+    "commoditized": {
+      "headline": "P-256 sertifika zincirlerini 2030 sonrası kuantum takvimine bırakmak",
+      "detail": "Varsayılan TLS sertifika zincirlerini kontrol etmeden bırakmak artık büyük ölçekli kuantum bilgisayarlardan önce bile erişim kesintisi riski taşıyor."
+    },
+    "newValue": {
+      "headline": "P-256 dışı CA zinciri, hibrit ML-KEM ve MTC hazırlığı",
+      "detail": "Zincirini şimdiden yenileyen, X25519MLKEM768 açan ve 2027 başındaki Merkle Tree Certificates geçişini izleyen ekipler kesinti yaşamıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Google [Chrome Güvenlik Ekibi](https://blog.google/security/keeping-https-connections-safe-in-chrome/) 3 Aralık 2026 tarihinde yaptığı duyuruda, 15 Mart 2027 itibarıyla ECDSA P-256 (`secp256r1`) kullanan Sertifika Otoritesi (CA) anahtarlarına güveni keseceğini açıkladı.",
+      "Bu tarihten sonra sertifika zinciri ECDSA P-256 CA anahtarına bağlanan web sitelerinde tam ekran güvenlik uyarısı çıkacak; işletmecilerin tercihen CNSA 1.0 uyumlu yeni sertifika kurması gerekiyor.",
+      "Chrome ayrıca sunucu anahtarlarının da P-256 dışına taşınmasını, hibrit [ML-KEM](https://blog.google/security/keeping-https-connections-safe-in-chrome/) (`X25519MLKEM768`, kuantuma dayanıklı anahtar anlaşması) açılmasını ve 2027 başında gelecek [Merkle Tree Certificates](https://blog.google/security/keeping-https-connections-safe-in-chrome/) (MTC) desteğine hazırlanılmasını istiyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Kuantum sonrası şifreleme tartışması tarayıcı tarafında 101 gün sonraya sabitlenmiş somut bir takvime kavuştu. Google [Chrome Güvenlik Ekibi](https://blog.google/security/keeping-https-connections-safe-in-chrome/), 3 Aralık 2026 tarihinde yayımladığı kararla 15 Mart 2027 sonrasında ECDSA P-256 (`secp256r1`, yaygın eliptik eğri imza standardı) kullanan Sertifika Otoritesi (CA) anahtarlarına güvenmeyeceğini duyurdu.",
+      "Bir sitenin TLS sertifikası o gün hala ECDSA P-256 kullanan bir kök veya ara otoriteye bağlanıyorsa ziyaretçiler tam ekran uyarı sayfasıyla karşılaşacak. Google etkilenen otoritelerle iletişime geçtiğini belirtse de, site ekiplerinin kendi sertifika zincirini kontrol edip tercihen CNSA 1.0 uyumlu yeni sertifika kurması şart.",
+      "Değişiklik yalnızca otorite anahtarlarıyla sınırlı kalmıyor. Chrome, sunucu tarafındaki yaprak anahtarların da ECDSA P-256 dışına çıkarılmasını, hibrit [ML-KEM](https://blog.google/security/keeping-https-connections-safe-in-chrome/) (`X25519MLKEM768`) anahtar değişiminin açılmasını ve 2027 başında test edilecek kompakt kuantum sonrası sertifika biçimi [Merkle Tree Certificates](https://blog.google/security/keeping-https-connections-safe-in-chrome/) (MTC) için hazırlık yapılmasını istiyor.",
+      "Platform ve güvenlik ekipleri Mart ayındaki yenileme döngüsünü beklemeden tüm alan adlarını, CDN uçlarını ve ACME profillerini bu ay taramalı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu hafta",
+        "title": "Tüm TLS zincirlerini ECDSA P-256 için tara",
+        "detail": "Üretimdeki tüm alan adlarında OpenSSL veya CDN araçlarıyla kök ya da ara sertifikanın secp256r1 kullanıp kullanmadığını kontrol et."
+      },
+      {
+        "timeframe": "Mart 2027 öncesi",
+        "title": "Etkilenen sertifikaları ve sunucu anahtarlarını değiştir",
+        "detail": "ECDSA P-256 dışı (tercihen CNSA 1.0 uyumlu) bir CA üzerinden yeni sertifika üretip sunucu yaprak anahtarlarını da taşı."
+      },
+      {
+        "timeframe": "Bu çeyrekte",
+        "title": "X25519MLKEM768 aç ve MTC takvimini izle",
+        "detail": "Yük dengeleyiciler ve CDN katmanında hibrit ML-KEM anahtar anlaşmasını etkinleştir, sertifika sağlayıcından 2027 başı MTC desteğini öğren."
+      }
+    ],
+    "watchOut": "Otomatik ACME yenileme betikleri, 15 Mart 2027 öncesinde yayıncı profilini değiştirmezseniz aynı eski P-256 ara zincirinden sertifika çekmeye devam edebilir."
+  },
+  "mentalModel": "Chrome'un 15 Mart 2027 kesimi, kuantum sonrası hazırlığı site ekipleri için somut bir TLS sertifika süresine çeviriyor.",
+  "sources": [
+    {
+      "name": "Chrome Security Team. (2026, December 3). Keeping HTTPS connections safe in Chrome. Google Security Blog.",
+      "type": "Official Browser Security Policy",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+    }
+  ],
+  "initialComments": []
+}
