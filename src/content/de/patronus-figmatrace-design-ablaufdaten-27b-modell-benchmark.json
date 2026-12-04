@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-266",
+  "translationKey": "patronus-figmatrace-design-trajectories-vlm-benchmark",
+  "editorId": "defne-design",
+  "publishedAt": "2026-08-20",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "Hugging Face / Patronus AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "patronus-figmatrace-design-ablaufdaten-27b-modell-benchmark",
+  "gundemTitle": "figmatrace: 3.469 figma-abläufe heben offenes 27b-modell über geschlossene systeme",
+  "title": "FigmaTrace trainiert offene 27B-Agenten auf 3.469 Design-Trajektorien und schlägt geschlossene Modelle bei klaren GUI-Aufgaben",
+  "subtitle": "Patronus AI zerlegte über 200 Stunden Figma-Aufnahmen nach Arbeitsphasen für 126 Aufgaben; Qwen-3.8-27B übertraf Claude-Opus-5 auf GUI-Odyssey und AndroidControl, verlor aber bei freiem VideoGUI.",
+  "shift": {
+    "trigger": {
+      "headline": "Patronus AI veröffentlicht FigmaTrace-Datensatz und 27B-Designmodell",
+      "detail": "Aus 200+ Stunden Figma-Videos und 3.469 Phasen-Trajektorien erreichte das Feintuning 53,7 % auf GUI-Odyssey und 99,1 % auf AndroidControl."
+    },
+    "commoditized": {
+      "headline": "Design-Agenten nur auf fertigen Screenshots oder starren Clips trainieren",
+      "detail": "Fertige PNGs zeigen Endstände, verbergen aber Variablenaufbau, Barrierefreiheits-Fixes und Auto-Layout-Entscheidungen."
+    },
+    "newValue": {
+      "headline": "Phasenbasierte Workflow-Daten entlang echter Designschritte",
+      "detail": "Teams können kompakte offene Modelle auf klaren Designphasen trainieren (+7,3 Punkte gegenüber Längenschnitt), während offene Briefings beim Menschen bleiben."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Deshpande et al. (2026) von Patronus AI stellten mit [FigmaTrace](https://arxiv.org/abs/2608.21460) einen offenen Datensatz vor, der über 200 Stunden Figma-Bildschirmvideos in 3.469 Trajektorien über 126 Aufgaben überführt.",
+      "Das auf Designphasen feingetunte [Qwen-3.8-27B](https://huggingface.co/PatronusAI/Qwen3.8-27B-Figmatrace-SFT) erreichte 53,7 % auf GUI-Odyssey und 99,1 % auf AndroidControl und schlug Claude-Opus-5 (47,3 % und 87,3 %) sowie GPT-5.6-Sol (44,0 % und 83,2 %).",
+      "Die Phasensegmentierung übertraf starres Kontext-Sharding um 7,3 Prozentpunkte, während ungerichtetes VideoGUI von 26,0 % auf 19,3 % fiel."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die meisten UI-Datensätze zeigen Bild-Sprach-Modellen fertige Screenshots oder HTML-Code; Agenten lernen also das Endergebnis statt des Handwerks. [FigmaTrace](https://arxiv.org/abs/2608.21460) erfasst Klicks, Tasteneingaben, Variablenwechsel und Auto-Layout-Korrekturen dazwischen.",
+      "Patronus AI zeichnete über 200 Stunden Expertenarbeit an 126 Aufgaben auf, darunter Pixel-Replikation, responsive Anpassung, Hell-Dunkel-Theming über Figma-Variablen, Skizze-zu-Figma, Barrierefreiheit und Prototyping. Die Einteilung nach Designphasen statt Token-Länge ergab 3.469 Trajektorien ([Hugging-Face-Datensatz](https://huggingface.co/datasets/PatronusAI/figmatrace)) und steigerte die Genauigkeit um 7,3 Prozentpunkte.",
+      "Damit schlug das offene 27B-Modell deutlich größere geschlossene Systeme in strukturierter GUI-Steuerung. Qwen-3.8-27B stieg auf GUI-Odyssey von 44,0 % auf 53,7 % und auf AndroidControl von 82,7 % auf 99,1 %, vorbei an Claude-Opus-5 (47,3 % und 87,3 %) und GPT-5.6-Sol (44,0 % und 83,2 %), plus 7,4 Punkte auf ScreenSpot-Pro Creative (36,7 %).",
+      "Die Grenzen zeigt jedoch der Blick auf freie Aufgaben: Auf dem ungerichteten VideoGUI-Split sank die Trefferquote nach dem Feintuning von 26,0 % auf 19,3 %, weit hinter Claude-Opus-5 (40,7 %)."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Klare Produktionsschritte von freien Entwürfen trennen",
+        "detail": "Design-Agenten auf Token-Theming, Umbruch-Anpassung und Barrierefreiheit testen, offene Konzeptionsphasen aber bei Designerinnen belassen."
+      },
+      {
+        "timeframe": "In 30 Tagen",
+        "title": "Interne Figma-Aufzeichnungen nach Phasen markieren",
+        "detail": "Bei Schulungs- oder Design-Ops-Videos Schnitte entlang kreativer Arbeitsschritte statt nach festen Zeitfenstern setzen."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Offenes 27B-Modell am eigenen Designsystem prüfen",
+        "detail": "`Qwen3.8-27B-Figmatrace-SFT` bei wiederkehrenden Komponenten- und Token-Umbauten gegen gehostete APIs messen."
+      }
+    ],
+    "watchOut": "Durch das Feintuning verschlechterte sich ungerichtetes VideoGUI (19,3 % statt 26,0 %), und auf Mind2Web (70,7 % bei vp800) blieb Claude-Opus-5 (100,0 %) vorn."
+  },
+  "mentalModel": "Phasenbasierte Figma-Daten heben kompakte offene Modelle bei klaren Edits nach vorn, nicht bei offenen Entwürfen.",
+  "sources": [
+    {
+      "name": "Deshpande, D., Fujinuma, Y., Markiewicz, M., Bansal, D., Jain, S., Saban, N., Maheshwari, C., & Kannappan, A. (2026, August 20). FigmaTrace: Capturing creative nuances in human Figma design workflows (arXiv:2608.21460v1). arXiv.",
+      "type": "Preprint & Benchmark",
+      "url": "https://arxiv.org/abs/2608.21460"
+    },
+    {
+      "name": "Patronus AI. (2026). FigmaTrace dataset and Qwen3.8-27B-Figmatrace-SFT model. Hugging Face.",
+      "type": "Offener Datensatz & Modell",
+      "url": "https://huggingface.co/datasets/PatronusAI/figmatrace"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-261",
+  "translationKey": "rust-1-100-never-type-allocator-dropguard-cargo-cooldowns",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-12",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Rust Official Blog",
+    "Rust Release Team"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "rust-1-100-tipo-never-allocator-dropguard-espera-cargo",
+  "gundemTitle": "rust 1.100.0: tipo never chega após 10 anos com travas no cargo",
+  "title": "Rust 1.100.0 estabiliza o tipo never, Allocator API, DropGuard e quarentena no Cargo",
+  "subtitle": "Após 10 anos e cinco tentativas, Rust libera ! em qualquer lugar, cria rollbacks com DropGuard, isola builds em worktrees e segura crates recém-publicados.",
+  "shift": {
+    "trigger": {
+      "headline": "Rust 1.100.0 entrega avanços de compilador e cadeia de suprimentos",
+      "detail": "A versão de 12 de novembro de 2026 estabiliza o tipo never (!), o trait Allocator, DropGuard e o recurso min-publish-age no Cargo."
+    },
+    "commoditized": {
+      "headline": "Atualizações imediatas e atalhos inseguros com transmute",
+      "detail": "Baixar versões recém-enviadas ao registro e usar truques com MaybeUninit ou pastas compartilhadas amplia falhas de cache e risco de pacotes comprometidos."
+    },
+    "newValue": {
+      "headline": "Tipos mais rígidos na compilação e janela de espera em crates",
+      "detail": "Equipes podem escrever Result<T, !>, isolar diretórios entre worktrees paralelos de agentes e exigir dias mínimos antes de adotar novas versões."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em 12 de novembro de 2026, o [lançamento do Rust 1.100.0](https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/) estabilizou o [tipo never (!)](https://doc.rust-lang.org/nightly/releases.html), usado para fluxos sem retorno, após 10 anos e cinco tentativas.",
+      "A versão também traz o trait Allocator para `Vec` e `Box`, [DropGuard](https://doc.rust-lang.org/nightly/releases.html) para reverter estados em caso de falha e `std::mem::conjure_zst` no lugar de conversões arriscadas.",
+      "No Cargo, entram [min-publish-age](https://doc.rust-lang.org/cargo/reference/config.html) (`global-min-publish-age = \"3 days\"`), alertas padrão de dependências ociosas e isolamento por hash de `build-dir` para worktrees Git."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muita gente já dava o [tipo never (!)](https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/) como eternamente instável depois de cinco travamentos em dez anos. O Rust 1.100.0 libera `Result<T, !>` em qualquer posição, transforma `Infallible` em alias de `!` e muda o fallback de edições pré-2024 de `()` para `!`, expondo trechos inalcançáveis.",
+      "O pacote também aperta o controle de memória e erros. O trait `Allocator` chega a `Vec` e `Box`, `core::mem::DropGuard` roda uma função de reversão ao sair do escopo caso não seja dispensado, e `std::mem::conjure_zst` substitui gambiarras com `MaybeUninit`.",
+      "Para quem roda CI pesada ou múltiplos agentes de código em worktrees do Git, o Cargo elimina dois problemas recorrentes. Mover o hash de configuração para a pasta pai em `build-dir` evita colisões de cache, e `cargo::unused_dependencies` avisa por padrão sobre sobras no `Cargo.toml`.",
+      "Igual impacto tem [min-publish-age](https://doc.rust-lang.org/cargo/reference/config.html), que permite segurar atualizações por três dias ou outro prazo escolhido até que scanners peguem versões maliciosas antes do `cargo update`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Ativar janela de espera no Cargo",
+        "detail": "Incluir `global-min-publish-age = \"3 days\"` em `[registry]` no `.cargo/config.toml` para evitar crates recém-subidos em atualizações comuns."
+      },
+      {
+        "timeframe": "Em 30 dias",
+        "title": "Validar avisos do novo fallback na CI",
+        "detail": "Rodar `rustup update stable` nos pipelines para localizar crates antigos afetados pela troca de `()` para `!` e atualizar versões corrigidas."
+      },
+      {
+        "timeframe": "Neste trimestre",
+        "title": "Migrar rollbacks para DropGuard",
+        "detail": "Trocar guardas manuais por `core::mem::DropGuard` e limpar dependências listadas por `cargo::unused_dependencies`."
+      }
+    ],
+    "watchOut": "A trava ignora versões sem campo pubtime e não afeta `cargo install`, enquanto avisos de dependências ociosas só aparecem ao compilar todos os alvos."
+  },
+  "mentalModel": "Rust 1.100.0 une um marco de dez anos no sistema de tipos a travas reais para worktrees e crates.",
+  "sources": [
+    {
+      "name": "Rust Release Team. (2026, November 12). Announcing Rust 1.100.0. Rust Blog.",
+      "type": "Anúncio Oficial de Lançamento",
+      "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/"
+    },
+    {
+      "name": "The Rust Project Developers. (2026). Cargo reference: Configuration and registry settings. The Rust Programming Language.",
+      "type": "Documentação Oficial",
+      "url": "https://doc.rust-lang.org/cargo/reference/config.html"
+    }
+  ]
+}

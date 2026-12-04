@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-261",
+  "translationKey": "rust-1-100-never-type-allocator-dropguard-cargo-cooldowns",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-11-12",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Rust Official Blog",
+    "Rust Release Team"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "rust-1-100-never-tipi-allocator-dropguard-cargo-bekleme-suresi",
+  "gundemTitle": "rust 1.100.0: 10 yıllık never tipi ve cargo bekleme kilidi geldi",
+  "title": "Rust 1.100.0 Never Tipini, Allocator API’yi, DropGuard’ı ve Cargo Paket Bekleme Süresini Kararlı Hale Getirdi",
+  "subtitle": "10 yıl ve beş başarısız denemenin ardından ! tipi her yerde açıldı; hata geri alımı için DropGuard, worktree derleme yalıtımı ve yeni paketlere gün kilidi eklendi.",
+  "shift": {
+    "trigger": {
+      "headline": "Rust 1.100.0 derleyici ve Cargo korumalarıyla çıktı",
+      "detail": "12 Kasım 2026 sürümü never tipini (!), Allocator özelliğini, DropGuard yapısını ve Cargo min-publish-age ayarını kararlı yaptı."
+    },
+    "commoditized": {
+      "headline": "Yeni paketleri anında çekmek ve güvensiz ZST hileleri",
+      "detail": "Dakikalar önce yüklenen paketleri hemen güncellemek ve MaybeUninit hileleriyle paylaşılan derleme önbellekleri tedarik zinciri riskini büyütüyor."
+    },
+    "newValue": {
+      "headline": "Derleme anı tip garantisi ve kayıt defteri bekleme penceresi",
+      "detail": "Ekipler Result<T, !> yazabiliyor, paralel ajan worktree derlemelerini ayırıyor ve yeni paket sürümlerini birkaç gün bekletebiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "12 Kasım 2026 tarihli [Rust 1.100.0 sürümü](https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/), hiç değer döndürmeyen akışları gösteren [never tipini (!)](https://doc.rust-lang.org/nightly/releases.html) 10 yıl ve beş denemenin ardından kararlı hale getirdi.",
+      "Sürüm aynı anda `Vec` ve `Box` için `Allocator` arayüzünü, hata durumunda değişikliği geri alan [DropGuard](https://doc.rust-lang.org/nightly/releases.html) yapısını ve belirsiz dönüşümleri kaldıran `std::mem::conjure_zst` işlevini sunuyor.",
+      "Cargo tarafında ise yeni paketleri bekleten [min-publish-age](https://doc.rust-lang.org/cargo/reference/config.html) (`global-min-publish-age = \"3 days\"`), gereksiz bağımlılık uyarısı ve ortak git worktree önbelleklerini ayıran klasör karma sistemi geldi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Geliştiricilerin çoğu beş kez ertelenen [never tipinin (!)](https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/) sonsuza kadar deneysel kalacağını düşünüyordu. Rust 1.100.0 artık `Result<T, !>` yazımını her yerde açıyor, `Infallible` tipini `!` takma adına çeviriyor ve 2024 öncesi sürümlerde varsayılan dönüşü `()` yerine `!` yaparak ulaşılamaz dalları derleyicide yakalıyor.",
+      "Aynı paket bellek ve işlem güvenliğini de sıkılaştırıyor. `Allocator` özelliği `Vec` ve `Box` içine yerleşirken, `core::mem::DropGuard` fonksiyon erken çıkarsa değişiklikleri geri sarıyor ve `std::mem::conjure_zst` sıfır boyutlu tiplerde riskli `MaybeUninit` hilelerini bitiriyor.",
+      "Paralel CI hatları veya birden fazla git worktree üzerinde kodlama ajanları çalıştıran ekipler için Cargo iki günlük sorunu çözüyor. Yapılandırma karmasının üst `build-dir` klasörüne taşınması önbellek çakışmalarını bitiriyor, `cargo::unused_dependencies` ise `Cargo.toml` içinde unutulan paketleri varsayılan olarak uyarıyor.",
+      "En pratik ekleme ise [min-publish-age](https://doc.rust-lang.org/cargo/reference/config.html) ayarı oldu. Projeler örneğin üç günlük bir bekleme süresi koyarak yeni yüklenen paketleri hemen çekmiyor, böylece ele geçirilmiş kötü amaçlı sürümler `cargo update` çalışmadan yakalanıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu hafta",
+        "title": "Cargo paket bekleme süresi tanımlayın",
+        "detail": "`.cargo/config.toml` dosyasındaki `[registry]` altına `global-min-publish-age = \"3 days\"` ekleyerek yeni çıkan sürümleri birkaç gün bekletin."
+      },
+      {
+        "timeframe": "30 gün",
+        "title": "Eski sürümlerde never uyumu test edin",
+        "detail": "CI hattında `rustup update stable` çalıştırarak `()` yerine `!` dönüşünden etkilenen eski bağımlılıkları güncelleyin."
+      },
+      {
+        "timeframe": "Bu çeyrek",
+        "title": "Elle yazılan geri alma bloklarını sadeleştirin",
+        "detail": "Özel temizleme yapılarını `core::mem::DropGuard` ile değiştirin ve `cargo::unused_dependencies` uyarısının bulduğu ölü paketleri silin."
+      }
+    ],
+    "watchOut": "Bekleme kuralı `pubtime` alanı olmayan kayıtları ve `cargo install` komutunu kapsamıyor; kullanılmayan paket uyarısı da tüm derleme hedefleri çalıştırıldığında görünüyor."
+  },
+  "mentalModel": "Rust 1.100.0 on yıllık tip sistemi hedefini paralel worktree ve paket güvenliğiyle birleştiriyor.",
+  "sources": [
+    {
+      "name": "Rust Release Team. (2026, November 12). Announcing Rust 1.100.0. Rust Blog.",
+      "type": "Resmi Sürüm Duyurusu",
+      "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/"
+    },
+    {
+      "name": "The Rust Project Developers. (2026). Cargo reference: Configuration and registry settings. The Rust Programming Language.",
+      "type": "Resmi Dokümantasyon",
+      "url": "https://doc.rust-lang.org/cargo/reference/config.html"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-266",
+  "translationKey": "patronus-figmatrace-design-trajectories-vlm-benchmark",
+  "editorId": "defne-design",
+  "publishedAt": "2026-08-20",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "Hugging Face / Patronus AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "patronus-figmatrace-design-trajectories-vlm-benchmark",
+  "gundemTitle": "figmatrace: 3,469 human figma workflows train open 27b model past closed frontier models",
+  "title": "FigmaTrace Trains Open 27B Agents on 3,469 Designer Trajectories, Beating Closed Frontier Models on Structured GUI Tasks",
+  "subtitle": "Patronus AI converted 200+ hours of Figma sessions into phase-labeled trajectories across 126 design tasks; open Qwen-3.8-27B topped Claude-Opus-5 on GUI-Odyssey and AndroidControl yet slipped on open-ended VideoGUI.",
+  "shift": {
+    "trigger": {
+      "headline": "Patronus AI releases FigmaTrace dataset and fine-tuned 27B design model",
+      "detail": "Built from 200+ hours of human Figma videos and 3,469 trajectories, phase-segmented training boosted GUI-Odyssey to 53.7% and AndroidControl to 99.1%."
+    },
+    "commoditized": {
+      "headline": "Training design agents on static screenshots or context-sliced videos",
+      "detail": "Finished PNG exports teach what layouts look like rather than how designers create variables, check accessibility, and refactor auto-layout."
+    },
+    "newValue": {
+      "headline": "Design-phase trajectory data covering multi-step tool intent",
+      "detail": "Design-tool teams can train smaller open models on explicit workflow phases (+7.3 points over length sharding) while keeping human leads on open-ended briefs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Deshpande et al. (2026) at Patronus AI released [FigmaTrace](https://arxiv.org/abs/2608.21460), an open dataset converting 200+ hours of human Figma screen recordings into 3,469 trajectories across 126 long-horizon tasks.",
+      "Fine-tuning [Qwen-3.8-27B](https://huggingface.co/PatronusAI/Qwen3.8-27B-Figmatrace-SFT) on design-phase segments hit 53.7% on GUI-Odyssey and 99.1% on AndroidControl, beating Claude-Opus-5 (47.3% and 87.3%) and GPT-5.6-Sol (44.0% and 83.2%).",
+      "Phase-based segmentation outperformed fixed context-length sharding by 7.3 percentage points, yet undirected VideoGUI accuracy fell from 26.0% to 19.3% (versus 40.7% for Claude-Opus-5)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Most UI datasets feed vision-language models finished screenshots or flat HTML, so agents learn what a page looks like rather than how a designer builds it. [FigmaTrace](https://arxiv.org/abs/2608.21460) captures the actual mouse clicks, keystrokes, variable edits, and auto-layout repairs in between.",
+      "Patronus AI recorded over 200 hours of expert work across 126 tasks spanning pixel replication, mobile adaptation, dark/light Figma variables, sketch-to-Figma conversion, accessibility fixes, and prototype wiring. Labeling recordings by creative design phases rather than arbitrary token slices yielded 3,469 open trajectories ([Hugging Face dataset](https://huggingface.co/datasets/PatronusAI/figmatrace)) and raised agent accuracy by 7.3 percentage points over length-based sharding.",
+      "That phase structure let a 27B open model punch well above its weight on structured GUI navigation. Fine-tuned Qwen-3.8-27B jumped from 44.0% to 53.7% on GUI-Odyssey and from 82.7% to 99.1% on AndroidControl, passing Claude-Opus-5 (47.3% and 87.3%) and GPT-5.6-Sol (44.0% and 83.2%), while adding 7.4 points on ScreenSpot-Pro Creative (29.3% to 36.7%).",
+      "The benchmark table also warns against over-claiming creative autonomy. On undirected VideoGUI tasks without step-by-step instructions, fine-tuning dropped Qwen-3.8-27B from 26.0% to 19.3%, leaving closed frontier models ahead when briefs stay open-ended."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Separate directed production tasks from open briefs",
+        "detail": "Test open design agents on variable theming, responsive resizing, and accessibility cleanup while keeping human designers on ambiguous visual exploration."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Segment internal design logs by workflow phase",
+        "detail": "If your design-ops team records Figma telemetry or tutorials, tag actions by creative phase instead of fixed time clips before fine-tuning assistants."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Benchmark open 27B models on your design system",
+        "detail": "Evaluate `Qwen3.8-27B-Figmatrace-SFT` against hosted frontier APIs on repetitive Figma token and component migrations."
+      }
+    ],
+    "watchOut": "Fine-tuning degraded undirected VideoGUI performance (19.3% vs 26.0% base) and Mind2Web lagged Claude-Opus-5 (70.7% vs 100.0% at vp800), showing narrow specialization."
+  },
+  "mentalModel": "Phase-labeled Figma workflows help compact open models beat frontier bots on structured edits, not open-ended direction.",
+  "sources": [
+    {
+      "name": "Deshpande, D., Fujinuma, Y., Markiewicz, M., Bansal, D., Jain, S., Saban, N., Maheshwari, C., & Kannappan, A. (2026, August 20). FigmaTrace: Capturing creative nuances in human Figma design workflows (arXiv:2608.21460v1). arXiv.",
+      "type": "Research Preprint & Benchmark",
+      "url": "https://arxiv.org/abs/2608.21460"
+    },
+    {
+      "name": "Patronus AI. (2026). FigmaTrace dataset and Qwen3.8-27B-Figmatrace-SFT model. Hugging Face.",
+      "type": "Open Dataset & Model Weights",
+      "url": "https://huggingface.co/datasets/PatronusAI/figmatrace"
+    }
+  ]
+}

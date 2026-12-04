@@ -1,0 +1,88 @@
+{
+  "id": "SIG-2026-266",
+  "translationKey": "patronus-figmatrace-design-trajectories-vlm-benchmark",
+  "editorId": "defne-design",
+  "publishedAt": "2026-08-20",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "Hugging Face / Patronus AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "patronus-figmatrace-trajetorias-figma-modelo-aberto-27b",
+  "gundemTitle": "figmatrace: 3.469 fluxos no figma levam modelo 27b acima de rivais fechados",
+  "title": "FigmaTrace treina agente aberto de 27B com 3.469 trajetórias no Figma e supera modelos fechados em tarefas GUI guiadas",
+  "subtitle": "A Patronus AI converteu mais de 200 horas de sessões no Figma em fases rotuladas para 126 tarefas; o Qwen-3.8-27B bateu o Claude-Opus-5 no GUI-Odyssey e AndroidControl, mas caiu no VideoGUI livre.",
+  "shift": {
+    "trigger": {
+      "headline": "Patronus AI abre o conjunto FigmaTrace e o modelo 27B ajustado",
+      "detail": "Com 200+ horas de vídeo no Figma e 3.469 trajetórias por fase, o ajuste levou o GUI-Odyssey a 53,7% e o AndroidControl a 99,1%."
+    },
+    "commoditized": {
+      "headline": "Treinar agentes visuais com telas prontas ou cortes fixos de vídeo",
+      "detail": "Capturas finais mostram o layout pronto, mas escondem como designers criam variáveis, corrigem acessibilidade e ajustam auto-layout."
+    },
+    "newValue": {
+      "headline": "Dados por fases reais do processo de criação",
+      "detail": "Equipes podem treinar modelos abertos menores em etapas claras (+7,3 pontos sobre cortes por tamanho), mantendo briefs abertos com designers."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Deshpande et al. (2026), da Patronus AI, lançaram o [FigmaTrace](https://arxiv.org/abs/2608.21460), dataset aberto que transforma mais de 200 horas de gravações no Figma em 3.469 trajetórias em 126 tarefas longas.",
+      "Treinar o [Qwen-3.8-27B](https://huggingface.co/PatronusAI/Qwen3.8-27B-Figmatrace-SFT) por fases de design atingiu 53,7% no GUI-Odyssey e 99,1% no AndroidControl, superando Claude-Opus-5 (47,3% e 87,3%) e GPT-5.6-Sol (44,0% e 83,2%).",
+      "A segmentação por fase bateu em 7,3 pontos percentuais o corte por limite de contexto, embora o VideoGUI sem direção tenha caído de 26,0% para 19,3%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quase todos os bancos de interface entregam aos modelos apenas telas finais ou HTML pronto, ensinando o resultado sem mostrar o ofício. O [FigmaTrace](https://arxiv.org/abs/2608.21460) grava cliques, atalhos, edição de variáveis e reparos de auto-layout ao longo do trabalho.",
+      "A Patronus AI capturou mais de 200 horas de especialistas em 126 tarefas: réplica fiel, adaptação responsiva, temas claro/escuro com variáveis do Figma, esboço para tela, acessibilidade e prototipagem. Dividir os vídeos por fases criativas em vez de blocos fixos de tokens gerou 3.469 trajetórias ([dataset no Hugging Face](https://huggingface.co/datasets/PatronusAI/figmatrace)) e somou 7,3 pontos de acerto.",
+      "Com essa base, um modelo aberto de 27B venceu modelos fechados grandes em navegação GUI estruturada. O Qwen-3.8-27B ajustado subiu de 44,0% para 53,7% no GUI-Odyssey e de 82,7% para 99,1% no AndroidControl, superando Claude-Opus-5 (47,3% e 87,3%) e GPT-5.6-Sol (44,0% e 83,2%), além de ganhar 7,4 pontos no ScreenSpot-Pro Creative (36,7%).",
+      "Os números também freiam exageros: em tarefas livres do VideoGUI sem passo a passo, o modelo caiu de 26,0% para 19,3%, bem abaixo dos 40,7% do Claude-Opus-5."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Separar produção guiada de exploração livre",
+        "detail": "Testar agentes em temas com variáveis, ajuste responsivo e acessibilidade, deixando direção visual aberta com designers humanos."
+      },
+      {
+        "timeframe": "Em 30 dias",
+        "title": "Rotular gravações internas por etapa de fluxo",
+        "detail": "Se a equipe de design-ops grava sessões no Figma, segmentar ações por fase criativa em vez de trechos de tempo fixos."
+      },
+      {
+        "timeframe": "Neste trimestre",
+        "title": "Comparar o 27B aberto no seu design system",
+        "detail": "Medir `Qwen3.8-27B-Figmatrace-SFT` contra APIs fechadas em migrações repetitivas de tokens e componentes."
+      }
+    ],
+    "watchOut": "O ajuste derrubou o desempenho no VideoGUI não guiado (19,3% vs. 26,0% base) e ficou atrás do Claude-Opus-5 no Mind2Web (70,7% vs. 100,0% em vp800)."
+  },
+  "mentalModel": "Fluxos do Figma divididos por fase fazem modelos abertos vencerem edições guiadas, mas não briefs em aberto.",
+  "sources": [
+    {
+      "name": "Deshpande, D., Fujinuma, Y., Markiewicz, M., Bansal, D., Jain, S., Saban, N., Maheshwari, C., & Kannappan, A. (2026, August 20). FigmaTrace: Capturing creative nuances in human Figma design workflows (arXiv:2608.21460v1). arXiv.",
+      "type": "Preprint de Pesquisa e Benchmark",
+      "url": "https://arxiv.org/abs/2608.21460"
+    },
+    {
+      "name": "Patronus AI. (2026). FigmaTrace dataset and Qwen3.8-27B-Figmatrace-SFT model. Hugging Face.",
+      "type": "Dataset e Pesos Abertos",
+      "url": "https://huggingface.co/datasets/PatronusAI/figmatrace"
+    }
+  ]
+}
