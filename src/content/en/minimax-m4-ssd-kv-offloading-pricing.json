@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-243",
+  "translationKey": "minimax-m4-ssd-kv-pricing-launch",
+  "lang": "en",
+  "slug": "minimax-m4-ssd-kv-offloading-pricing",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "minimax-m4 pairs 2.74t moe with ssd kv offloading at $0.80/$3.10 api pricing",
+  "title": "MiniMax Launches M4 at $0.80/$3.10: 2.74T MoE Offloads KV Cache to SSDs to Beat HBM Limits",
+  "subtitle": "With 66B active parameters and a 1M-token window, MiniMax-M4 cuts per-token KV memory 4x via MSA2 and MFlashKV while opening API access ahead of public weights.",
+  "sourcePlatforms": [
+    "MiniMax Research",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "MiniMax-M4 debuts with SSD-backed attention and $0.80/$3.10 API rates",
+      "detail": "MSA2 sparse attention and MFlashKV offload most decoding KV history to SSDs, cutting per-token KV cache needs 4x across 68 layers."
+    },
+    "commoditized": {
+      "headline": "Assuming frontier long-context serving requires top-tier NVIDIA HBM",
+      "detail": "MiniMax reports 3x the throughput of Kimi K3.1 on GB300 while running M4 at 100 tokens/s on Ascend 950DT with 50% of the HBM."
+    },
+    "newValue": {
+      "headline": "Co-designing sparse KV hierarchies for cheaper multi-chip inference",
+      "detail": "Inference teams gain an architectural template and sub-dollar input pricing for million-token agent loops, though open weights remain pending."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Published December 3, 2026 on [MiniMax Research](https://www.minimax.io/blog/m4) alongside a [GitHub technical report](https://github.com/MiniMax-AI/MiniMax-M4), MiniMax-M4 introduces a 2.74-trillion-parameter MoE with 66B active parameters and a 1M context window.",
+      "Its [MSA2](https://www.minimax.io/blog/m4) sparse attention and MFlashKV engine offload KV caches to SSDs, cutting per-token KV cache by 4x and lifting decoding throughput 8x.",
+      "API access is live at $0.80 per million input tokens, $3.10 output, and $0.05 cached input, while open weights are still listed as coming soon."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "High-bandwidth memory limits have gated who can serve million-token reasoning models at low cost. On December 3, 2026, [MiniMax Research](https://www.minimax.io/blog/m4) released MiniMax-M4, a natively multimodal Mixture-of-Experts model with 2.74 trillion total parameters, 66 billion active parameters, and a 1M-token context window.",
+      "Instead of keeping full attention history in HBM, all 68 layers use [MSA2](https://www.minimax.io/blog/m4) sparse attention paired with MFlashKV, which keeps hot blocks in memory and streams the rest from SSDs. MiniMax reports 4x smaller per-token KV caches, 4.48x faster prefill, and 8x higher decoding throughput. At 100 tokens per second on Huawei Ascend 950DT, it reports 3x the throughput of Kimi K3.1 on NVIDIA GB300 despite half the HBM and 13% of the compute.",
+      "MiniMax also spent 20% of pre-training compute on reinforcement learning across 28 domains and launched API access at $0.80 per million input tokens and $3.10 output ($0.05 cached). After internal runs uncovered zero-day open-source bugs and broke cryptographic schemes, the company attenuated offensive cyber capabilities in the general release and held open weights on [GitHub](https://github.com/MiniMax-AI/MiniMax-M4) for an upcoming drop."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark long-context agent cost against current routing tiers",
+        "detail": "Run a representative coding or document-heavy workload against the $0.80/$3.10 API tier ($0.05 cached) before committing."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Evaluate SSD-offloaded KV serving for self-hosted roadmaps",
+        "detail": "Review the MSA2 and MFlashKV specs in the technical report if HBM capacity is your main serving bottleneck."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Wait for public weights and independent security audits",
+        "detail": "Keep self-hosting timelines tentative until MiniMax uploads the weights and third parties verify the attenuated cyber release."
+      }
+    ],
+    "watchOut": "Open weights are not uploaded yet, and the 3x Ascend 950DT throughput claim and 120,000-line Rust browser showcase come from vendor reporting."
+  },
+  "mentalModel": "Offloading KV cache to SSDs lets trillion-scale models run cheap long-context loops without flagship GPU memory.",
+  "sources": [
+    {
+      "name": "MiniMax. (2026, December 3). MiniMax M4: The intelligence frontier under compute constraints. MiniMax Research.",
+      "type": "Official Technical Release",
+      "url": "https://www.minimax.io/blog/m4"
+    },
+    {
+      "name": "MiniMax AI. (2026, December 3). MiniMax-M4 repository and technical report. GitHub.",
+      "type": "Official Technical Repository",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+    }
+  ],
+  "initialComments": []
+}

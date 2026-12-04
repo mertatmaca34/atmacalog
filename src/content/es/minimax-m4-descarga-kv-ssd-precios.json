@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-243",
+  "translationKey": "minimax-m4-ssd-kv-pricing-launch",
+  "lang": "es",
+  "slug": "minimax-m4-descarga-kv-ssd-precios",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "minimax-m4 combina moe de 2.74t con cache kv en ssd a $0.80/$3.10 en api",
+  "title": "MiniMax lanza M4 a $0.80/$3.10: un MoE de 2.74T descarga la caché KV a SSD para superar el límite HBM",
+  "subtitle": "Con 66B de parámetros activos y ventana de 1M de tokens, MiniMax-M4 reduce 4x la memoria KV por token con MSA2 y MFlashKV y abre su API antes de publicar los pesos.",
+  "sourcePlatforms": [
+    "MiniMax Research",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "MiniMax-M4 debuta con atención en SSD y tarifas API de $0.80/$3.10",
+      "detail": "La atención dispersa MSA2 y MFlashKV mueven gran parte del historial KV a unidades SSD, bajando 4x el consumo KV en 68 capas."
+    },
+    "commoditized": {
+      "headline": "Asumir que el contexto largo de frontera exige HBM NVIDIA de gama alta",
+      "detail": "MiniMax reporta 3x el rendimiento de Kimi K3.1 en GB300 usando M4 a 100 tokens/s en Ascend 950DT con la mitad de HBM."
+    },
+    "newValue": {
+      "headline": "Codiseñar jerarquías KV dispersas para inferencia multichip barata",
+      "detail": "Los equipos obtienen una guía arquitectónica y precios por debajo del dólar para bucles de un millón de tokens, aunque faltan los pesos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Publicado el 3 de diciembre de 2026 en [MiniMax Research](https://www.minimax.io/blog/m4) junto al [informe en GitHub](https://github.com/MiniMax-AI/MiniMax-M4), MiniMax-M4 presenta un MoE multimodal de 2.74T parámetros totales, 66B activos y 1M de contexto.",
+      "Su atención dispersa [MSA2](https://www.minimax.io/blog/m4) y el motor MFlashKV descargan la caché KV a SSD, reduciendo 4x la memoria por token y multiplicando 8x la decodificación.",
+      "La API ya opera a $0.80 por millón de tokens de entrada, $3.10 de salida y $0.05 en caché, mientras los pesos abiertos siguen anunciados como próximos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La memoria HBM ha marcado quién puede servir modelos de razonamiento de un millón de tokens a bajo coste. El 3 de diciembre de 2026, [MiniMax Research](https://www.minimax.io/blog/m4) lanzó MiniMax-M4, un modelo Mixture-of-Experts multimodal nativo con 2.74 billones de parámetros totales, 66.000 millones activos y ventana de 1M de tokens.",
+      "En lugar de retener todo el historial en HBM, sus 68 capas usan atención dispersa [MSA2](https://www.minimax.io/blog/m4) junto a MFlashKV, que mantiene bloques calientes en memoria y lee el resto desde SSD. MiniMax reporta 4x menos caché KV por token, 4.48x más velocidad de prefill y 8x en decodificación. A 100 tokens por segundo en Huawei Ascend 950DT, afirma lograr 3x el rendimiento de Kimi K3.1 en NVIDIA GB300 pese a tener la mitad de HBM y 13% de cómputo.",
+      "La firma dedicó el 20% del cómputo de preentrenamiento a aprendizaje por refuerzo en 28 dominios y fijó su API en $0.80 de entrada y $3.10 de salida ($0.05 en caché). Tras detectar fallos de día cero en pruebas internas, atenuó capacidades ofensivas cibernéticas en la versión general y mantiene los pesos en [GitHub](https://github.com/MiniMax-AI/MiniMax-M4) pendientes de publicación."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Comparar costes de agentes con contexto largo frente al enrutamiento actual",
+        "detail": "Prueba una carga real de código o documentos en el nivel de $0.80/$3.10 ($0.05 en caché) antes de migrar."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Evaluar la descarga KV a SSD para despliegues propios",
+        "detail": "Revisa las especificaciones de MSA2 y MFlashKV en el informe técnico si la capacidad HBM frena tu servicio."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Esperar la publicación de pesos y auditorías externas",
+        "detail": "Mantén en pausa los planes de autohospedaje hasta que MiniMax suba los pesos y terceros verifiquen la edición general."
+      }
+    ],
+    "watchOut": "Los pesos abiertos aún no están disponibles y tanto el 3x en Ascend 950DT como el navegador en Rust de 120.000 líneas provienen de cifras del proveedor."
+  },
+  "mentalModel": "Descargar la caché KV a SSD permite ejecutar agentes de contexto largo a bajo coste sin depender de memoria GPU tope.",
+  "sources": [
+    {
+      "name": "MiniMax. (2026, December 3). MiniMax M4: The intelligence frontier under compute constraints. MiniMax Research.",
+      "type": "Lanzamiento Técnico Oficial",
+      "url": "https://www.minimax.io/blog/m4"
+    },
+    {
+      "name": "MiniMax AI. (2026, December 3). MiniMax-M4 repository and technical report. GitHub.",
+      "type": "Repositorio Técnico Oficial",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+    }
+  ],
+  "initialComments": []
+}

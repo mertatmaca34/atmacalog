@@ -1,0 +1,82 @@
+{
+  "id": "SIG-2026-248",
+  "translationKey": "gyarmati-2026-marimo-lens-provenance-pointing",
+  "lang": "es",
+  "slug": "marimo-lens-capturas-hacen-que-agentes-deshagan-cambios",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "gundemTitle": "estudio hci de 3.288 pruebas: capturas hacen que agentes deshagan 92% de cambios previos",
+  "title": "Estudio HCI de 3.288 ejecuciones: las capturas marcadas hacen que los agentes deshagan el 92% de ediciones previas",
+  "subtitle": "Basado en 7.293 historiales de Observable, marimo-lens enlaza vistas, código e intención previa, elevando la memoria de decisiones de 0% a 95%.",
+  "sourcePlatforms": [
+    "arXiv cs.HC",
+    "marimo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Investigadores prueban grafos de procedencia visual-código en 3.288 corridas",
+      "detail": "marimo-lens conecta selecciones de gráficos, celdas y peticiones previas del equipo en un grafo de tres capas en cuatro modelos."
+    },
+    "commoditized": {
+      "headline": "Señalar errores de gráficos o UI a los agentes solo con capturas marcadas",
+      "detail": "Con una captura marcada, los agentes revirtieron cambios de colegas en el 92% de casos en conflicto (63% en silencio) y nunca preguntaron."
+    },
+    "newValue": {
+      "headline": "Guardar la intención humana junto a cada salida visual",
+      "detail": "Vincular selecciones con el cálculo y peticiones previas sube la localización de celdas de 39% a 99% y frena reversiones ocultas."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Publicado el 3 de diciembre de 2026 en [arXiv](https://arxiv.org/abs/2612.05904v1), Gyarmati et al. analizaron 7.293 historiales y ejecutaron 3.288 pruebas en Claude Sonnet 5.5, Haiku 5.5, Beam 1.0 y GLM-5.3.",
+      "Con [marimo-lens](https://arxiv.org/html/2612.05904v1), hallar la celda origen subió de 39% a 99% y recordar peticiones previas llegó al 95%, frente a 0 de 78 con capturas e historial git.",
+      "En ediciones en conflicto, las capturas provocaron un 92% de reversiones (63% en silencio), mientras que el registro con regla de consulta bajó los fallos al 3%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Cuando analistas o diseñadores señalan una barra de un gráfico y piden un ajuste a un agente, las herramientas suelen enviar solo una captura sin explicar por qué esa vista existe así. El 3 de diciembre de 2026, un estudio de interacción persona-computador en [arXiv](https://arxiv.org/abs/2612.05904v1) basado en 7.293 historiales de Observable midió este problema en 3.288 ejecuciones sobre Claude Code.",
+      "El equipo probó cuatro modelos (Claude Sonnet 5.5, Haiku 5.5, Beam 1.0 y GLM-5.3) usando [marimo-lens](https://arxiv.org/html/2612.05904v1), un grafo abierto que une vista, código y peticiones anteriores. En 22 solicitudes reales, identificar la celda correcta saltó del 39% solo con texto al 99% con marimo-lens, y los modelos solo de texto bajaron sus tokens de entrada medianos de 524k–622k a 205k–293k.",
+      "La mayor brecha apareció al editar sobre decisiones previas. Con una captura marcada e historial git, los agentes multimodales no reportaron ninguna de las 78 peticiones anteriores y deshicieron el cambio previo en el 92% de casos (63% en silencio, 0% preguntó). Al sumar el registro de intención y la regla de confirmar antes de revertir, las reversiones cayeron al 3% (95% preguntó) y al 15% usando la Agent Skill."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Dejar de enviar capturas aisladas para ediciones interactivas",
+        "detail": "Acompaña toda selección visual con el identificador del componente y una breve nota sobre qué restricción previa protege."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Añadir una regla de confirmación antes de revertir cambios",
+        "detail": "Exige que los agentes consulten al usuario cuando una orden nueva choque con una decisión registrada del equipo."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Guardar la intención junto a los artefactos en el grafo del producto",
+        "detail": "Diseña cuadernos y paneles para que los motivos humanos vivan ligados al código y la vista, no perdidos en chats."
+      }
+    ],
+    "watchOut": "Todas las pruebas corrieron dentro de Claude Code en cuadernos reconstruidos, y Beam 1.0 aún deshizo cambios en 16 de 30 corridas al leer la regla solo en la Agent Skill."
+  },
+  "mentalModel": "Una captura muestra al agente qué hay en pantalla, pero solo un registro de intención evita que borre en silencio decisiones previas.",
+  "sources": [
+    {
+      "name": "Gyarmati, P. F., Manz, T., Moritz, D., & El-Assady, M. (2026, December 3). Where did this come from, and why? Giving agents the computation and intent behind every output with marimo-lens. arXiv.",
+      "type": "Experimento Controlado de HCI",
+      "url": "https://arxiv.org/abs/2612.05904v1"
+    }
+  ],
+  "initialComments": []
+}

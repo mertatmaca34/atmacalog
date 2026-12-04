@@ -1,0 +1,82 @@
+{
+  "id": "SIG-2026-248",
+  "translationKey": "gyarmati-2026-marimo-lens-provenance-pointing",
+  "lang": "en",
+  "slug": "marimo-lens-screenshots-make-agents-undo-prior-decisions",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "gundemTitle": "3,288-run hci study: circled screenshots make agents undo prior user edits 92% of the time",
+  "title": "3,288-Run HCI Study: Circled Screenshots Make Agents Undo Prior Decisions in 92% of Conflicting Edits",
+  "subtitle": "Grounded in 7,293 Observable histories, marimo-lens links visual outputs to code and prior requests, raising intent recall from 0% to 95% and cutting silent undos.",
+  "sourcePlatforms": [
+    "arXiv cs.HC",
+    "marimo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Researchers test visual-to-code provenance pointing across 3,288 agent runs",
+      "detail": "marimo-lens connects chart selections, notebook cells, and earlier team requests in a provenance graph across four models."
+    },
+    "commoditized": {
+      "headline": "Pointing agents at charts or UI bugs using marked screenshots alone",
+      "detail": "Given a marked screenshot, agents undid an earlier colleague’s change in 92% of conflicting runs (63% silently) and asked zero times."
+    },
+    "newValue": {
+      "headline": "Recording human intent beside visual outputs in interactive tools",
+      "detail": "Linking each UI selection to computation and prior requests lifts cell finding from 39% to 99% and prompts agents to ask before reversing work."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Posted December 3, 2026 on [arXiv](https://arxiv.org/abs/2612.05904v1), Gyarmati et al. analyzed 7,293 Observable histories and ran 3,288 trials across Claude Sonnet 5.5, Haiku 5.5, Beam 1.0, and GLM-5.3.",
+      "With [marimo-lens](https://arxiv.org/html/2612.05904v1), finding the code behind a pointed output jumped from 39% to 99% and recalling earlier requests hit 95%, versus 0 of 78 from screenshots plus git history.",
+      "On conflicting edits, agents given marked screenshots undid prior changes in 92% of runs (63% silently), while pairing provenance records with an acting rule cut undos to 3%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "When analysts or designers point at a chart bar and ask an AI agent to tweak it, tools usually send a screenshot and omit why that output looks the way it does. On December 3, 2026, an [arXiv HCI study](https://arxiv.org/abs/2612.05904v1) built from 7,293 Observable notebook histories measured what happens across 3,288 runs in Claude Code.",
+      "Researchers tested four models (Claude Sonnet 5.5, Haiku 5.5, Beam 1.0, and GLM-5.3) with [marimo-lens](https://arxiv.org/html/2612.05904v1), an open-source provenance graph connecting visual views, code cells, and earlier requests. On 22 real requests, naming the producing cell rose from 39% with text alone to 99% with marimo-lens, while text-only models cut median input tokens from 524k–622k down to 205k–293k.",
+      "The sharpest split hit conflicting edits. Image-reading agents given a marked screenshot plus git history reported 0 of 78 earlier requests and undid a colleague’s prior decision in 92% of runs (63% silently, 0% asked). Adding the intent record plus an explicit rule to check before reversing cut undos to 3% (95% asked), while marimo-lens’s Agent Skill held undos at 15%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Stop passing naked screenshots for interactive edits",
+        "detail": "Pair visual selections with a pointer to the underlying component and a short note on why existing filters or constraints exist."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Add an explicit ask-before-reversing rule to agent prompts",
+        "detail": "In team workflows, require coding agents to pause and confirm whenever a new UI request conflicts with a logged prior decision."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Store decision intent inside notebook and UI provenance graphs",
+        "detail": "Design interactive workspaces so human reasons live alongside rendered widgets and code rather than disappearing in chat threads."
+      }
+    ],
+    "watchOut": "All 3,288 trials ran inside Claude Code on reconstructed marimo notebooks, and Beam 1.0 still undid prior edits in 16 of 30 runs when reading the rule only from an Agent Skill."
+  },
+  "mentalModel": "Screenshots show an agent what sits on screen, but only a saved intent trail stops it from silently erasing a teammate’s decision.",
+  "sources": [
+    {
+      "name": "Gyarmati, P. F., Manz, T., Moritz, D., & El-Assady, M. (2026, December 3). Where did this come from, and why? Giving agents the computation and intent behind every output with marimo-lens. arXiv.",
+      "type": "Controlled HCI Experiment",
+      "url": "https://arxiv.org/abs/2612.05904v1"
+    }
+  ],
+  "initialComments": []
+}
