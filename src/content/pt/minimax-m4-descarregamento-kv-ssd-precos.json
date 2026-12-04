@@ -81,5 +81,42 @@
       "url": "https://github.com/MiniMax-AI/MiniMax-M4"
     }
   ],
-  "initialComments": []
+  "initialComments": [],
+  "verdict": {
+    "score": "$0,80/$3,10 · 1M ctx",
+    "label": "KV em SSD e Preços de API",
+    "summary": "MiniMax-M4 reduz o cache KV por token em 4x com MSA2 e entrega 3x a vazão do Kimi K3.1 no Ascend 950DT a $0,80/$3,10, enquanto aguarda avaliação no AA Index v5.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Aguardando AA Index",
+        "baseline": "47 (Kimi K3.1 Pro) · 43 (Qwen4-Max)"
+      },
+      {
+        "metric": "Parâmetros Ativos / Totais",
+        "candidate": "66B / 2,74T MoE",
+        "baseline": "50B / 2,8T (Kimi K3) · 55B / 1,1T (Ergo)"
+      },
+      {
+        "metric": "Vazão vs Kimi K3.1 (100 tok/s)",
+        "candidate": "3x no Ascend 950DT",
+        "baseline": "1x base no NVIDIA GB300"
+      },
+      {
+        "metric": "Ganho em KV e Decodificação",
+        "candidate": "KV 4x menor · 8x decode",
+        "baseline": "Geração anterior (MiniMax M3)"
+      },
+      {
+        "metric": "Preço API (Entrada / Saída / Cache)",
+        "candidate": "$0,80 / $3,10 / $0,05",
+        "baseline": "$1,00 / $3,00 / $0,03 (Amazon Ergo)"
+      },
+      {
+        "metric": "Janela de Contexto",
+        "candidate": "1M tokens",
+        "baseline": "1M (Kimi K3 / Ergo)"
+      }
+    ]
+  }
 }

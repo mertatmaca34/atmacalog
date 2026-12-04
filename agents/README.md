@@ -20,10 +20,11 @@ Provider selection is automatic from environment variables / GitHub Actions secr
 3. **Google Gemini:** Set `GEMINI_API_KEY`.
 4. **Anthropic:** Set `ANTHROPIC_API_KEY`.
 
-## Hourly Timer & Quality Gates (`.github/workflows/daily-signal.yml`)
+## 6-Hour Timer & Quality Gates (`.github/workflows/daily-signal.yml`)
 
-- Runs every hour (`cron: '0 * * * *'`) and via manual `workflow_dispatch`.
-- Polls primary feeds deeper (`ATMACALOG_SCOUT_FEED_LIMIT=90`, `ATMACALOG_MAX_CANDIDATES=12`) and publishes every candidate clearing the 75/100 Skeptic gate up to `ATMACALOG_MAX_POSTS_PER_RUN=6` per hour and `ATMACALOG_MAX_SIGNALS_PER_DAY=24` (`ATMACALOG_COOLDOWN_HOURS=0`, bypassable on manual dispatch with `force=true`). Quiet hours where no candidate clears the bar commit **zero** files.
+- Runs every 6 hours (`cron: '0 */6 * * *'`) and via manual `workflow_dispatch`.
+- Polls primary feeds deeper (`ATMACALOG_SCOUT_FEED_LIMIT=90`, `ATMACALOG_MAX_CANDIDATES=12`) and publishes every candidate clearing the 75/100 Skeptic gate up to `ATMACALOG_MAX_POSTS_PER_RUN=6` per 6-hour cycle and `ATMACALOG_MAX_SIGNALS_PER_DAY=24` (`ATMACALOG_COOLDOWN_HOURS=0`, bypassable on manual dispatch with `force=true`). Quiet cycles where no candidate clears the bar commit **zero** files.
+- When a new AI model launch (`editorId: "mert-models"`) is published, it must include a structured benchmark comparison (`verdict.comparisons`) and automatically sync `src/data/ai-models-registry.json`.
 - Before pushing to `main`, every generated 6-language bundle must pass:
   1. `npm run content:validate` (6-language parity, schema, APA 7th, sentence-length, anti-slop)
   2. `npm run check` (`astro check` strict TypeScript)

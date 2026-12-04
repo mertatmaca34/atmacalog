@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * AtmacaLog Local Hourly Autonomous Cron Runner
+ * AtmacaLog Local 6-Hour Autonomous Cron Runner
  *
  * Runs the 5-stage autonomous signal pipeline (01_scout -> 05_localizer) every N minutes
- * (default: 60 min, 180-day / 6-month lookback), validates all 4 quality gates
+ * (default: 360 min / 6 hours, 180-day / 6-month lookback), validates all 4 quality gates
  * (content:validate, pipeline:test, astro check, astro build), and pushes newly generated
- * 6-language signals directly to origin/main.
+ * 6-language signals (plus any updated AI model registry) directly to origin/main.
  *
  * Publishes NOTHING if Skeptic rejects all candidates. Reverts cleanly on any gate failure.
  *
  * Usage:
- *   node agents/pipeline/local-cron.mjs [--interval-minutes=60] [--lookback-days=180] [--max-per-run=6] [--once] [--dry-run]
+ *   node agents/pipeline/local-cron.mjs [--interval-minutes=360] [--lookback-days=180] [--max-per-run=6] [--once] [--dry-run]
  */
 
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -23,7 +23,7 @@ const ROOT = path.resolve(__dirname, '../..');
 
 function parseArgs(argv) {
   const opts = {
-    intervalMinutes: Number(process.env.ATMACALOG_CRON_INTERVAL_MIN || 60),
+    intervalMinutes: Number(process.env.ATMACALOG_CRON_INTERVAL_MIN || 360),
     lookbackDays: Number(process.env.ATMACALOG_LOOKBACK_DAYS || 180),
     maxPerRun: Number(process.env.ATMACALOG_MAX_POSTS_PER_RUN || 6),
     once: false,
@@ -71,7 +71,7 @@ function gitOut(args) {
 }
 
 function getNewContentFiles() {
-  const out = gitOut(['status', '--porcelain', 'src/content']);
+  const out = gitOut(['status', '--porcelain', 'src/content', 'src/data/ai-models-registry.json']);
   if (!out) return [];
   return out
     .split(/\r?\n/)
@@ -81,6 +81,7 @@ function getNewContentFiles() {
 
 function rollbackContent(files) {
   for (const rel of files) {
+    if (rel === 'src/data/ai-models-registry.json') continue;
     const abs = path.join(ROOT, rel);
     if (fs.existsSync(abs)) {
       try {
@@ -90,12 +91,12 @@ function rollbackContent(files) {
       }
     }
   }
-  runCmd('git', ['checkout', '--', 'src/content'], { allowFail: true });
+  runCmd('git', ['checkout', '--', 'src/content', 'src/data/ai-models-registry.json'], { allowFail: true });
 }
 
 function runCycle(opts) {
   console.log(`\n============================================================`);
-  console.log(`[CRON ${nowStamp()}] Starting hourly autonomous cycle (interval=${opts.intervalMinutes}m, lookback=${opts.lookbackDays}d, maxPerRun=${opts.maxPerRun}, dryRun=${opts.dryRun})`);
+  console.log(`[CRON ${nowStamp()}] Starting 6-hour autonomous cycle (interval=${opts.intervalMinutes}m, lookback=${opts.lookbackDays}d, maxPerRun=${opts.maxPerRun}, dryRun=${opts.dryRun})`);
   console.log(`============================================================`);
 
   // 1. Ensure we are clean and up to date with origin/main
@@ -165,7 +166,7 @@ function runCycle(opts) {
       const ids = enFiles.map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).id);
       commitSummary = `publish ${enFiles.length} signals (${ids[0]}..${ids[ids.length - 1]}) across 6 languages`;
     }
-    runCmd('git', ['add', 'src/content']);
+    runCmd('git', ['add', 'src/content', 'src/data/ai-models-registry.json']);
     runCmd('git', ['commit', '-m', `content(autonomous): ${commitSummary}`]);
     runCmd('git', ['push', 'origin', 'main']);
     console.log(`[CRON ${nowStamp()}] SUCCESS: Pushed ${commitSummary} to origin/main.`);

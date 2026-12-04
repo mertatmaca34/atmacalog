@@ -18,8 +18,10 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { LANGS, PROFESSIONS } from './editorial-rules.mjs';
+import { fetchAaLeaderboard } from './aa-benchmarks.mjs';
 import { checkCadenceGate, isDuplicateCandidate, loadInventory, recordSignalInInventory } from './dedupe.mjs';
 import { LlmClient, resolveProviderConfig } from './llm-client.mjs';
+import { syncExistingPendingModelsWithAa, syncModelRegistryFromBundle } from './model-registry.mjs';
 import { runScout } from '../01_scout/index.mjs';
 import { runSkepticBatch, SKEPTIC_THRESHOLDS } from '../02_skeptic/index.mjs';
 import { runSynthesizer } from '../03_synthesizer/index.mjs';
@@ -187,10 +189,35 @@ async function main() {
       console.log(
         `\n[PUBLISHED ${publishedCount}] ${bundle.en.id} (${bundle.en.title}) across ${LANGS.join('/').toUpperCase()}. Total signals: ${globalCheck.signalCount} (${globalCheck.fileCount} files).`
       );
+      if (bundle.en.editorId === 'mert-models') {
+        try {
+          const aaRows = await fetchAaLeaderboard().catch(() => []);
+          const regRes = await syncModelRegistryFromBundle(llm, bundle, { aaEntries: aaRows });
+          if (regRes.added) {
+            console.log(
+              `[MODEL REGISTRY] Synced "${regRes.entry.name}" (AA Index: ${regRes.entry.indexScore ?? 'pending'}) to src/data/ai-models-registry.json.`
+            );
+          }
+        } catch (regErr) {
+          console.warn(`[MODEL REGISTRY] Non-fatal sync error: ${regErr?.message || regErr}`);
+        }
+      }
       inventory = loadInventory(CONTENT_DIR);
     } catch (err) {
       errorCount += 1;
       console.error(`\n[WARN] Failed to publish "${winner.candidate.title}": ${err?.message || err}`);
+    }
+  }
+
+  if (!opts.dryRun) {
+    try {
+      const aaRows = await fetchAaLeaderboard().catch(() => []);
+      const syncRes = syncExistingPendingModelsWithAa(aaRows);
+      if (syncRes.updated.length > 0) {
+        console.log('[MODEL REGISTRY] Updated pending AA Index scores:', syncRes.updated);
+      }
+    } catch {
+      // ignore non-fatal AA sync failures
     }
   }
 
@@ -199,7 +226,7 @@ async function main() {
   }
 
   console.log(
-    `\n${opts.dryRun ? '[DRY RUN COMPLETE]' : 'SUCCESS:'} Processed ${publishedCount} signal(s) in this hourly cycle.`
+    `\n${opts.dryRun ? '[DRY RUN COMPLETE]' : 'SUCCESS:'} Processed ${publishedCount} signal(s) in this 6-hour cycle.`
   );
 }
 

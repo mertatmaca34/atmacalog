@@ -57,7 +57,9 @@ const headingSubtitle = focusedHeadline ? focusedHeadline.subtitle : copy.subtit
 
 // Geometry constants for SVG Bump Chart & Score Trajectory Chart
 const vbWidth = isPost ? 660 : 780;
-const vbHeight = isPost ? Math.max(175, Math.min(295, 100 + totalSteps * 18)) : 345;
+const vbHeight = isPost
+  ? Math.max(185, Math.min(440, 100 + totalSteps * 18))
+  : Math.max(345, 100 + totalSteps * 18);
 const padLeft = 34;
 const padRight = isPost ? 124 : 134;
 const padTop = 20;
@@ -77,10 +79,12 @@ const rankY = (rank: number): number => {
   return Number((padTop + ((rank - 1) / (totalSteps - 1)) * plotH).toFixed(1));
 };
 
-// Score Y-axis spans 20..70
+// Score Y-axis dynamically scales above 70 if future models exceed 70
+const maxModelScore = Math.max(68, ...scopedReleases.map((m) => m.indexScore));
 const scoreMin = 20;
-const scoreMax = 70;
-const scoreTicks = [20, 30, 40, 50, 60, 70];
+const scoreMax = Math.max(70, Math.ceil((maxModelScore + 5) / 10) * 10);
+const scoreTicks: number[] = [];
+for (let t = scoreMin; t <= scoreMax; t += 10) scoreTicks.push(t);
 const scoreY = (score: number): number => {
   const clamped = Math.max(scoreMin, Math.min(scoreMax, score));
   const ratio = (clamped - scoreMin) / (scoreMax - scoreMin);
@@ -93,13 +97,19 @@ const scoreLabelDyById: Record<string, number> = {
   'gpt-6-astra': -11,
   'grok-4-7': -10,
   'claude-opus-5-5': -11,
+  'claude-sonnet-5-5': 15,
   'mistral-large-4': -10,
+  'claude-haiku-5-5': 15,
   'gemini-4-argon': -10,
+  'gpt-6-1-terra': 15,
   'gemini-4-carbon': -11,
   'claude-fable-5-2': -11,
+  'gemini-4-hydrogen': 15,
   'qwen4-max': 15,
   'gpt-6-2-astra': -11,
   'gemini-4-neon': 15,
+  'glm-5-4': -10,
+  'amazon-ergo': 15,
 };
 
 interface BumpPoint {
@@ -147,9 +157,13 @@ const modelSeries = scopedReleases.map((model, launchIdx) => {
     endPoint,
     launchX: colX(launchIdx),
     launchScoreY: scoreY(model.indexScore),
-    scoreDy: scoreLabelDyById[model.id] ?? -10,
+    scoreDy: scoreLabelDyById[model.id] ?? (launchIdx % 2 === 0 ? -11 : 15),
   };
 });
+
+const xLabelStride = totalSteps > 18 ? 3 : totalSteps > 11 ? 2 : 1;
+const shouldShowXLabel = (idx: number): boolean =>
+  idx === 0 || idx === lastStep || idx % xLabelStride === 0;
 
 // Build step-function Frontier Ceiling (#1 score envelope) path and area fill
 const envelopeLineParts: string[] = [];
@@ -183,6 +197,8 @@ const initialRows = finalSnapshot.standings;
 const clientPayload = {
   isCompact: false,
   lastStep,
+  scoreMax,
+  xLabelStride,
   copy: {
     stepPrefix: copy.stepPrefix,
     newBadge: copy.newBadge,
@@ -407,11 +423,12 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
                     text-anchor="middle"
                     fill="currentColor"
                     data-step-xlabel={String(sIdx)}
-                    class={
+                    class:list={[
                       isDefaultActive
                         ? 'font-mono text-[9.5px] font-semibold text-[var(--al-accent)]'
-                        : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]'
-                    }
+                        : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]',
+                      !isDefaultActive && !shouldShowXLabel(sIdx) ? 'opacity-0' : '',
+                    ]}
                   >
                     {formatSignalDate(snap.date, lang)}
                   </text>
@@ -572,11 +589,12 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
                     text-anchor="middle"
                     fill="currentColor"
                     data-score-xlabel={String(sIdx)}
-                    class={
+                    class:list={[
                       isDefaultActive
                         ? 'font-mono text-[9.5px] font-semibold text-[var(--al-accent)]'
-                        : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]'
-                    }
+                        : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]',
+                      !isDefaultActive && !shouldShowXLabel(sIdx) ? 'opacity-0' : '',
+                    ]}
                   >
                     {formatSignalDate(snap.date, lang)}
                   </text>
@@ -789,7 +807,7 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
           {
             initialRows.map((row) => {
               const rowHref = hrefByModelId.get(row.model.id) ?? null;
-              const pct = Math.min(100, Math.round((row.model.indexScore / 70) * 100));
+              const pct = Math.min(100, Math.round((row.model.indexScore / scoreMax) * 100));
               return (
                 <tr
                   data-standings-row={row.model.id}
@@ -916,6 +934,8 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
       if (snapshots.length === 0) return;
 
       var copy = data.copy || {};
+      var scoreMax = typeof data.scoreMax === 'number' ? data.scoreMax : 70;
+      var xLabelStride = typeof data.xLabelStride === 'number' ? data.xLabelStride : 1;
       var isCompact = Boolean(data.isCompact);
       var currentStep = typeof data.lastStep === 'number' ? data.lastStep : snapshots.length - 1;
       var showAllRows = !isCompact;
@@ -1170,7 +1190,7 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
           barTrack.className = 'hidden h-1.5 w-16 overflow-hidden rounded-full bg-[#EAEAEA] sm:inline-block dark:bg-[#262626]';
           var barFill = document.createElement('span');
           barFill.className = 'block h-full rounded-full';
-          barFill.style.width = Math.min(100, Math.round((row.indexScore / 70) * 100)) + '%';
+          barFill.style.width = Math.min(100, Math.round((row.indexScore / scoreMax) * 100)) + '%';
           barFill.style.backgroundColor = row.labColor;
           barTrack.appendChild(barFill);
           scoreWrap.appendChild(barTrack);
@@ -1228,23 +1248,20 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
           var s = Number(el.getAttribute('data-score-band'));
           el.setAttribute('fill-opacity', s === currentStep ? '0.13' : '0');
         });
-        root.querySelectorAll('[data-step-xlabel]').forEach(function (el) {
-          var s = Number(el.getAttribute('data-step-xlabel'));
+        function applyXLabelClass(el, s) {
+          var isVisibleTick = s === currentStep || s === 0 || s === snapshots.length - 1 || s % xLabelStride === 0;
           el.setAttribute(
             'class',
             s === currentStep
               ? 'font-mono text-[9.5px] font-semibold text-[var(--al-accent)]'
-              : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]'
+              : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]' + (isVisibleTick ? '' : ' opacity-0')
           );
+        }
+        root.querySelectorAll('[data-step-xlabel]').forEach(function (el) {
+          applyXLabelClass(el, Number(el.getAttribute('data-step-xlabel')));
         });
         root.querySelectorAll('[data-score-xlabel]').forEach(function (el) {
-          var s = Number(el.getAttribute('data-score-xlabel'));
-          el.setAttribute(
-            'class',
-            s === currentStep
-              ? 'font-mono text-[9.5px] font-semibold text-[var(--al-accent)]'
-              : 'font-mono text-[9px] text-[#808080] dark:text-[#707070]'
-          );
+          applyXLabelClass(el, Number(el.getAttribute('data-score-xlabel')));
         });
 
         // Reveal nodes & highlight active step column dots

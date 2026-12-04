@@ -5,6 +5,8 @@
  */
 
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -19,6 +21,12 @@ import {
   tokenizeTitle,
 } from './dedupe.mjs';
 import { resolveProviderConfig } from './llm-client.mjs';
+import { findAaModelMatch, parseAaLeaderboardText } from './aa-benchmarks.mjs';
+import {
+  looksLikeModelLaunchSignal,
+  syncExistingPendingModelsWithAa,
+  upsertModelRegistryEntry,
+} from './model-registry.mjs';
 import { interleaveSourceItems } from '../01_scout/index.mjs';
 import { evaluateSkepticVerdict, selectPassingWinners } from '../02_skeptic/index.mjs';
 import { validateAllContent, validateSignalObject } from './validate-content.mjs';
@@ -300,11 +308,94 @@ assert.equal(
   'Should catch duplicate URL within the same hourly batch'
 );
 
-// 11. Full 6-language content validation parity
+// 11. AA benchmark parser, model registry sync, and mandatory verdict check for new model releases
+const aaParsed = parseAaLeaderboardText(
+  'View Further Analysis Claude Fable 5.2 Max, Default Fallback 65 $26.54 42.0 198.06 1M Model Providers Amazon Ergo 38 $1.67 7.9 16.01 1M Model Providers'
+);
+assert.equal(aaParsed.length, 2, 'Should parse AA leaderboard rows');
+assert.equal(aaParsed[0].name, 'Claude Fable 5.2');
+assert.equal(aaParsed[0].indexScore, 65);
+assert.equal(findAaModelMatch(aaParsed, 'Amazon Ergo')?.indexScore, 38);
+assert.equal(findAaModelMatch(aaParsed, 'Gemini 4 Live'), null, 'Digit-distinct model must not mismatch');
+
+assert.equal(
+  looksLikeModelLaunchSignal({
+    editorId: 'mert-models',
+    translationKey: 'openai-gpt-7-launch',
+    title: 'OpenAI Launches GPT-7 With 10M Context',
+  }),
+  true
+);
+assert.equal(
+  looksLikeModelLaunchSignal({
+    editorId: 'mert-models',
+    translationKey: 'openai-reasoning-usage-study',
+    title: 'OpenAI Economic Research: Enterprise Usage Survey',
+  }),
+  false
+);
+
+const tmpRegPath = path.join(os.tmpdir(), `atmacalog-reg-test-${Date.now()}.json`);
+fs.writeFileSync(
+  tmpRegPath,
+  JSON.stringify({
+    updatedAt: '2026-12-03',
+    benchmarkMeta: { name: 'AA v5', sourceUrl: 'https://artificialanalysis.ai/leaderboards/models' },
+    models: [],
+  })
+);
+upsertModelRegistryEntry(
+  {
+    id: 'amazon-ergo',
+    name: 'Amazon Ergo',
+    shortName: 'Amazon Ergo',
+    lab: 'Amazon',
+    labColor: '#FF9900',
+    releaseDate: '2026-12-01',
+    indexScore: null,
+    effortLabel: null,
+    translationKey: 'amazon-ergo-open-weights-launch',
+    highlight: { en: 'e', es: 's', de: 'd', fr: 'f', pt: 'p', tr: 't' },
+  },
+  tmpRegPath
+);
+const synced = syncExistingPendingModelsWithAa(aaParsed, tmpRegPath);
+assert.equal(synced.updated.length, 1);
+assert.equal(synced.updated[0].indexScore, 38);
+fs.unlinkSync(tmpRegPath);
+
+const missingVerdictModel = {
+  ...sloppyDraft,
+  id: 'SIG-2026-998',
+  lang: 'en',
+  editorId: 'mert-models',
+  profession: 'software',
+  publishedAt: '2026-12-04',
+  translationKey: 'test-model-launch',
+  title: 'Acme Launches Nova 5 With 1M Context',
+  subtitle: 'Acme shipped Nova 5 with new pricing and coding benchmarks.',
+  deepDive: {
+    analysis: ['Nova 5 shipped with lower latency.', 'Developers can test the new endpoints today.'],
+    actionItems: [
+      { timeframe: 'Today', title: 'Test endpoint', detail: 'Run a basic benchmark against your baseline.' },
+      { timeframe: 'Week', title: 'Compare cost', detail: 'Measure token cost on representative workloads.' },
+    ],
+    watchOut: 'Vendor benchmarks have not been independently reproduced yet.',
+  },
+  mentalModel: 'Nova 5 cuts coding latency in half while matching prior tier accuracy.',
+  sources: [{ name: 'Acme. (2026, December 4). Introducing Nova 5. Acme Blog.', type: 'Release', url: 'https://example.com/nova5' }],
+};
+const missingVerdictRes = validateSignalObject(missingVerdictModel, 'en/test-model-launch.json');
+assert.ok(
+  missingVerdictRes.errors.some((e) => e.includes('verdict')),
+  'New mert-models launch >= 2026-12-04 without verdict benchmark table must fail validation'
+);
+
+// 12. Full 6-language content validation parity + ai-models-registry.json
 const validation = validateAllContent();
 assert.equal(validation.ok, true, `Content validation failed: ${validation.errors.join('; ')}`);
 assert.equal(validation.fileCount, validation.signalCount * 6, 'Every signal must exist in all 6 languages');
 
 console.log(
-  `[PIPELINE TESTS PASSED] Deduplication, cadence gate, 6-month original dating, Skeptic batch & thresholds, anti-slop negative constraints, provider auto-detection, and 6-lang parity (${validation.fileCount} files) verified.`
+  `[PIPELINE TESTS PASSED] Deduplication, cadence gate, 6-month original dating, Skeptic batch & thresholds, AA benchmark parser & registry sync, anti-slop negative constraints, provider auto-detection, and 6-lang parity (${validation.fileCount} files) verified.`
 );

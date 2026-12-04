@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EDITORIAL_CHARTER } from '../pipeline/editorial-rules.mjs';
+import { fetchAaLeaderboard } from '../pipeline/aa-benchmarks.mjs';
 import { resolveSignalPublishedDate, slugifyAscii } from '../pipeline/dedupe.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -66,12 +67,22 @@ export async function runSynthesizer(llm, winner, inventory, opts = {}) {
   );
 
   const urls = (winner.candidate.primaryUrls || []).slice(0, 3);
-  const excerpts = await Promise.all(
-    urls.map(async (url) => ({
-      url,
-      excerpt: await fetchPrimarySourceExcerpt(url),
-    }))
-  );
+  const [excerpts, aaLeaderboard] = await Promise.all([
+    Promise.all(
+      urls.map(async (url) => ({
+        url,
+        excerpt: await fetchPrimarySourceExcerpt(url),
+      }))
+    ),
+    winner.candidate.profession === 'software'
+      ? fetchAaLeaderboard().catch(() => [])
+      : Promise.resolve([]),
+  ]);
+
+  const aaContextBlock =
+    aaLeaderboard.length > 0
+      ? `\nLIVE ARTIFICIAL ANALYSIS INTELLIGENCE INDEX v5 SNAPSHOT (TOP / RECENT MODELS — USE FOR VERIFIED BASELINE COMPARISONS):\n${JSON.stringify(aaLeaderboard.slice(0, 22), null, 2)}\n`
+      : '';
 
   const prompt = `
 Produce ONE canonical English ("en") AtmacaLog signal JSON object grounded strictly in the vetted candidate and fetched primary source excerpts below.
@@ -108,12 +119,16 @@ Write directly like one sharp person explaining what happened to a friend — ze
 - Vary sentence lengths naturally (no robotic metronome staccato).
 - fieldPulse.summary: 3 punchy plain-language bullets with exact numbers, linking ONLY 1-2 unfamiliar key terms ("what is this?" legal/technical/benchmark terms) inline as [Term](https://verified-url).
 - deepDive.actionItems: 3 concrete actions tailored to the affected audience.
+- MANDATORY FOR AI MODEL LAUNCHES (when editorId is "mert-models" covering a new AI model release):
+  * You MUST populate \`verdict\` with \`score\`, \`label\`, \`summary\`, and \`comparisons\` (3 to 6 concrete rows of \`{ metric, candidate, baseline }\`).
+  * Compare against verified leading rivals from the primary source or the live Artificial Analysis Intelligence Index v5 snapshot below (AA Index v5, SWE-bench/DeepSWE/Terminal-Bench, GPQA/HLE/AIME, throughput/latency, context window, and API pricing). Never fabricate an AA Index score if the model is not listed yet.
 
 VETTED CANDIDATE:
 ${JSON.stringify(winner.candidate, null, 2)}
 
 PRIMARY SOURCE EXCERPTS:
 ${JSON.stringify(excerpts, null, 2)}
+${aaContextBlock}
 `.trim();
 
   const draft = await llm.generateJson({

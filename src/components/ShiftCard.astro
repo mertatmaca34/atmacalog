@@ -452,6 +452,67 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
           </aside>
         </div>
 
+        {
+          signal.verdict && (
+            <section
+              aria-label={t.verdictTitle}
+              class="mt-6 rounded-xl border border-[#E6E6E6] bg-[#FCFCFC] p-4 sm:p-5 dark:border-[#222222] dark:bg-[#151515]"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[var(--al-accent)]">
+                    {t.verdictTitle}
+                  </span>
+                  <span class="text-[#CCCCCC] dark:text-[#333333]" aria-hidden="true">·</span>
+                  <span class="text-[12.5px] font-semibold text-[#141414] dark:text-[#F0F0F0]">
+                    {signal.verdict.label}
+                  </span>
+                </div>
+                <span class="rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[var(--al-accent)]">
+                  {signal.verdict.score}
+                </span>
+              </div>
+
+              <p class="mt-2 text-[13px] leading-[1.6] text-[#4A4A4A] dark:text-[#BDBDBD]">
+                {signal.verdict.summary}
+              </p>
+
+              {
+                signal.verdict.comparisons && signal.verdict.comparisons.length > 0 && (
+                  <div class="mt-3.5 overflow-x-auto rounded-lg border border-[#E8E8E8] bg-[#FFFFFF] dark:border-[#242424] dark:bg-[#121212]">
+                    <table class="w-full border-collapse text-left text-[12.5px]">
+                      <thead>
+                        <tr class="border-b border-[#EAEAEA] font-mono text-[10px] uppercase tracking-wider text-[#7A7A7A] dark:border-[#242424] dark:text-[#787878]">
+                          <th class="px-3 py-2 font-medium">{t.benchmarkColumns.metric}</th>
+                          <th class="px-3 py-2 font-medium text-[var(--al-accent)]">{t.benchmarkColumns.candidate}</th>
+                          <th class="px-3 py-2 font-medium">{t.benchmarkColumns.baseline}</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-[#F0F0F0] dark:divide-[#1E1E1E]">
+                        {
+                          signal.verdict.comparisons.map((row) => (
+                            <tr class="transition-colors hover:bg-[#FAFAFA] dark:hover:bg-[#181818]">
+                              <td class="px-3 py-2 font-medium text-[#222222] dark:text-[#E5E5E5]">
+                                {row.metric}
+                              </td>
+                              <td class="px-3 py-2 font-mono font-semibold tabular-nums text-[#111111] dark:text-[#F5F5F5]">
+                                {row.candidate}
+                              </td>
+                              <td class="px-3 py-2 font-mono text-[11.5px] tabular-nums text-[#666666] dark:text-[#969696]">
+                                {row.baseline}
+                              </td>
+                            </tr>
+                          ))
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                )
+              }
+            </section>
+          )
+        }
+
         <slot />
 
         {/* 3. Sources — Primary Source Pills + Alphabetized APA 7th Reference List */}

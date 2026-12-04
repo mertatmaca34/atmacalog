@@ -106,6 +106,11 @@ export interface UIDictionary {
   picksTitle: string;
   sourcesScanned: (count: number) => string;
   verdictTitle: string;
+  benchmarkColumns: {
+    metric: string;
+    candidate: string;
+    baseline: string;
+  };
   readTimeLabel: (minutes: number) => string;
   professions: Record<ProfessionKey, string>;
   professionFilterAria: string;
@@ -240,7 +245,8 @@ export const UI: Record<Lang, UIDictionary> = {
     radarIndependence: 'Independent publication · Not affiliated with or endorsed by listed platforms.',
     picksTitle: 'Editor Picks',
     sourcesScanned: (n) => `${n} platforms cited`,
-    verdictTitle: 'Switching Verdict',
+    verdictTitle: 'Benchmark & Switching Verdict',
+    benchmarkColumns: { metric: 'Benchmark / Metric', candidate: 'This Model', baseline: 'Baseline / Rival' },
     readTimeLabel: (m) => `${m} min`,
     professions: {
       all: 'All',
@@ -382,7 +388,8 @@ export const UI: Record<Lang, UIDictionary> = {
     radarIndependence: 'Publicación independiente · Sin afiliación oficial con las plataformas citadas.',
     picksTitle: 'Selección Editorial',
     sourcesScanned: (n) => `${n} fuentes citadas`,
-    verdictTitle: 'Veredicto de Migración',
+    verdictTitle: 'Veredicto y Benchmarks',
+    benchmarkColumns: { metric: 'Benchmark / Métrica', candidate: 'Este Modelo', baseline: 'Referencia / Rival' },
     readTimeLabel: (m) => `${m} min`,
     professions: {
       all: 'Todos',
@@ -524,7 +531,8 @@ export const UI: Record<Lang, UIDictionary> = {
     radarIndependence: 'Unabhängige Publikation · Keine offizielle Partnerschaft mit genannten Plattformen.',
     picksTitle: 'Redaktionsauswahl',
     sourcesScanned: (n) => `${n} Quellen zitiert`,
-    verdictTitle: 'Wechsel-Urteil',
+    verdictTitle: 'Benchmarks & Wechsel-Urteil',
+    benchmarkColumns: { metric: 'Benchmark / Metrik', candidate: 'Dieses Modell', baseline: 'Referenz / Rivale' },
     readTimeLabel: (m) => `${m} Min.`,
     professions: {
       all: 'Alle',
@@ -666,7 +674,8 @@ export const UI: Record<Lang, UIDictionary> = {
     radarIndependence: 'Publication indépendante · Sans affiliation officielle avec les plateformes citées.',
     picksTitle: 'Choix des Éditeurs',
     sourcesScanned: (n) => `${n} sources citées`,
-    verdictTitle: 'Verdict de Migration',
+    verdictTitle: 'Benchmarks & Verdict',
+    benchmarkColumns: { metric: 'Benchmark / Métrique', candidate: 'Ce Modèle', baseline: 'Référence / Concurrent' },
     readTimeLabel: (m) => `${m} min`,
     professions: {
       all: 'Tous',
@@ -808,7 +817,8 @@ export const UI: Record<Lang, UIDictionary> = {
     radarIndependence: 'Publicação independente · Sem afiliação oficial com as plataformas citadas.',
     picksTitle: 'Seleção Editorial',
     sourcesScanned: (n) => `${n} fontes citadas`,
-    verdictTitle: 'Veredito de Migração',
+    verdictTitle: 'Benchmarks e Veredito',
+    benchmarkColumns: { metric: 'Benchmark / Métrica', candidate: 'Este Modelo', baseline: 'Referência / Rival' },
     readTimeLabel: (m) => `${m} min`,
     professions: {
       all: 'Todos',
@@ -950,7 +960,8 @@ export const UI: Record<Lang, UIDictionary> = {
     radarIndependence: 'Bağımsız yayın · Listelenen platformlarla resmi ortaklık bulunmaz.',
     picksTitle: 'Editör Seçkisi',
     sourcesScanned: (n) => `${n} kaynak`,
-    verdictTitle: 'Geçiş Değerlendirmesi',
+    verdictTitle: 'Benchmark & Geçiş Özeti',
+    benchmarkColumns: { metric: 'Benchmark / Ölçüt', candidate: 'Bu Model', baseline: 'Referans / Rakip' },
     readTimeLabel: (m) => `${m} dk`,
     professions: {
       all: 'Tümü',

@@ -214,6 +214,8 @@ export const TRUSTED_PRIMARY_DOMAINS = [
   'python.org',
   'devblogs.microsoft.com',
   'typescriptlang.org',
+  'artificialanalysis.ai',
+  'minimax.io',
 ];
 
 export const GOLD_STANDARD_TR_EXAMPLE = `
@@ -277,6 +279,13 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
      * \`medicine\` (selin-med): Preclinical work or small feasibility/single-center pilots are capped below 90; 90+ requires a practice-changing large trial or FDA/EMA/guideline mandate.
      * \`software\` (mert-models / kaan-eng): Small benchmark bumps alone cannot reach 90+; require major API pricing/capability discontinuity, critical security alert, or ecosystem-wide standard change.
      * \`design\` / \`psychology\` / \`student\` (defne-design / ece-edu): Cap below 90 unless backed by large-scale economic/labor data, binding regulation, or major public-safety shift.
+
+6. MANDATORY BENCHMARK TABLE FOR AI MODEL LAUNCHES (\`editorId: "mert-models"\`):
+   - Whenever a signal announces a NEW AI model release or frontier model version, you MUST include a structured \`verdict\` object:
+     * \`verdict.score\`: concise headline metric (e.g. \`"AA Index 54 · $1.50/$7.50"\` or \`"$0.80/$3.10 · 1M ctx"\`).
+     * \`verdict.label\`: short label (e.g. \`"Frontier Coding & Cost Snapshot"\`).
+     * \`verdict.summary\`: 1 clear sentence summarizing benchmark standing and key tradeoff.
+     * \`verdict.comparisons\`: 3 to 6 verified rows (\`{ metric, candidate, baseline }\`) comparing this model against leading baseline/rival models on standardized benchmarks (e.g., Artificial Analysis Intelligence Index v5, SWE-bench / DeepSWE / Terminal-Bench, GPQA / HLE / AIME, throughput/latency, context window, and API pricing). Never invent missing benchmark numbers; state \`"Pending AA Index"\` or cite the exact vendor/paper scope honestly.
 `.trim();
 
 export const CANDIDATES_RESPONSE_SCHEMA = {

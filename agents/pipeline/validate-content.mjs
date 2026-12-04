@@ -207,6 +207,33 @@ export function validateSignalObject(signal, fileLabel) {
   }
   reqStr(signal.deepDive?.watchOut, 'deepDive.watchOut', 12, 340);
 
+  if (signal.verdict) {
+    reqStr(signal.verdict.score, 'verdict.score', 2, 24);
+    reqStr(signal.verdict.label, 'verdict.label', 4, 90);
+    reqStr(signal.verdict.summary, 'verdict.summary', 12, 340);
+    if (signal.verdict.comparisons !== undefined) {
+      if (!Array.isArray(signal.verdict.comparisons)) {
+        errors.push(`${fileLabel}: verdict.comparisons must be an array.`);
+      } else {
+        for (const [idx, row] of signal.verdict.comparisons.entries()) {
+          reqStr(row?.metric, `verdict.comparisons[${idx}].metric`, 2, 120);
+          reqStr(row?.candidate, `verdict.comparisons[${idx}].candidate`, 2, 160);
+          reqStr(row?.baseline, `verdict.comparisons[${idx}].baseline`, 2, 160);
+        }
+      }
+    }
+  } else if (
+    signal.editorId === 'mert-models' &&
+    signal.publishedAt >= '2026-12-04' &&
+    /\b(launch|release|launches|releases|ships|unveils|introduces|debuts)\b/i.test(
+      `${signal.translationKey || ''} ${signal.title || ''}`
+    )
+  ) {
+    errors.push(
+      `${fileLabel}: new AI model release (mert-models, >= 2026-12-04) must include a structured "verdict" benchmark comparison table.`
+    );
+  }
+
   if (!Array.isArray(signal.sources) || signal.sources.length < 1) {
     errors.push(`${fileLabel}: sources must contain at least 1 primary source.`);
   } else {
@@ -406,6 +433,38 @@ export function validateAllContent() {
     const scores = new Set(entries.map((e) => e.importanceScore));
     if (scores.size > 1) {
       allErrors.push(`translationKey "${tKey}" has mismatched importanceScores: ${Array.from(scores).join(', ')}`);
+    }
+  }
+
+  const registryPath = path.join(ROOT, 'src/data/ai-models-registry.json');
+  if (fs.existsSync(registryPath)) {
+    try {
+      const reg = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+      const seenIds = new Set();
+      const seenKeys = new Set();
+      for (const [idx, m] of (reg.models || []).entries()) {
+        if (!m?.id || seenIds.has(m.id)) {
+          allErrors.push(`ai-models-registry.json[${idx}]: duplicate or missing id "${m?.id}".`);
+        }
+        seenIds.add(m?.id);
+        if (!m?.translationKey || seenKeys.has(m.translationKey)) {
+          allErrors.push(`ai-models-registry.json[${idx}]: duplicate or missing translationKey "${m?.translationKey}".`);
+        }
+        seenKeys.add(m?.translationKey);
+        if (!isValidIsoDate(m?.releaseDate)) {
+          allErrors.push(`ai-models-registry.json[${idx}]: invalid releaseDate "${m?.releaseDate}".`);
+        }
+        if (m?.indexScore !== null && typeof m?.indexScore !== 'number') {
+          allErrors.push(`ai-models-registry.json[${idx}]: indexScore must be number or null.`);
+        }
+        for (const lang of LANGS) {
+          if (typeof m?.highlight?.[lang] !== 'string' || !m.highlight[lang].trim()) {
+            allErrors.push(`ai-models-registry.json[${idx}]: missing highlight.${lang} for "${m?.id}".`);
+          }
+        }
+      }
+    } catch (err) {
+      allErrors.push(`ai-models-registry.json: invalid JSON (${err.message})`);
     }
   }
 

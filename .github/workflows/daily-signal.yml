@@ -1,9 +1,9 @@
-name: Autonomous Hourly High-Signal Publish
+name: Autonomous 6-Hour High-Signal Publish
 
 on:
   schedule:
-    # Runs every hour (UTC). Scans up to 6 months back; researches deeper and publishes all candidates clearing the Skeptic gate.
-    - cron: '0 * * * *'
+    # Runs every 6 hours (UTC: 00:00, 06:00, 12:00, 18:00). Scans up to 6 months back; researches deeper and publishes all candidates clearing the Skeptic gate.
+    - cron: '0 */6 * * *'
   workflow_dispatch:
     inputs:
       profession:
@@ -108,14 +108,14 @@ jobs:
       - name: Check for newly generated 6-language signal files
         id: changes
         run: |
-          CHANGED="$(git status --porcelain src/content)"
+          CHANGED="$(git status --porcelain src/content src/data/ai-models-registry.json)"
           if [ -n "$CHANGED" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
-            echo "New 6-language content files:"
+            echo "New 6-language content / model registry files:"
             echo "$CHANGED"
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
-            echo "No worthy signal to publish in this hourly cycle (dry-run or Skeptic gate rejected all candidates)."
+            echo "No worthy signal to publish in this 6-hour cycle (dry-run or Skeptic gate rejected all candidates)."
           fi
 
       - name: Quality Gate 1 — Strict 6-language schema, sentence-length, and APA 7th validator
@@ -135,8 +135,8 @@ jobs:
         run: |
           git config user.name "AtmacaLog AI Desk"
           git config user.email "bot@atmacalog.com"
-          git add src/content/en src/content/es src/content/de src/content/fr src/content/pt src/content/tr
-          NEW_TITLE="$(node -e "const fs=require('fs'),cp=require('child_process'); const files=cp.execSync('git diff --cached --name-only src/content/en').toString().trim().split(/\r?\n/).filter(Boolean); if(files.length===1){ const j=JSON.parse(fs.readFileSync(files[0],'utf8')); console.log(j.id + ': ' + j.title.slice(0,72)); } else if(files.length>1){ const ids=files.map(f=>JSON.parse(fs.readFileSync(f,'utf8')).id); console.log(ids.length + ' signals (' + ids[0] + '..' + ids[ids.length-1] + ')'); } else { console.log('verified 6-language signal'); }")"
+          git add src/content/en src/content/es src/content/de src/content/fr src/content/pt src/content/tr src/data/ai-models-registry.json
+          NEW_TITLE="$(node -e "const fs=require('fs'),cp=require('child_process'); const files=cp.execSync('git diff --cached --name-only src/content/en').toString().trim().split(/\r?\n/).filter(Boolean); if(files.length===1){ const j=JSON.parse(fs.readFileSync(files[0],'utf8')); console.log(j.id + ': ' + j.title.slice(0,72)); } else if(files.length>1){ const ids=files.map(f=>JSON.parse(fs.readFileSync(f,'utf8')).id); console.log(ids.length + ' signals (' + ids[0] + '..' + ids[ids.length-1] + ')'); } else { console.log('ai models registry sync'); }")"
           git commit -m "content: publish ${NEW_TITLE}"
           git pull --rebase origin main
           git push origin main
