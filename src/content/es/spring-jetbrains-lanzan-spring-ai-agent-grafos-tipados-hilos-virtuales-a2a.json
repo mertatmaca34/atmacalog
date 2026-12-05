@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-283",
+  "translationKey": "spring-jetbrains-spring-ai-agent-release",
+  "lang": "es",
+  "slug": "spring-jetbrains-lanzan-spring-ai-agent-grafos-tipados-hilos-virtuales-a2a",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "spring y jetbrains lanzan spring ai agent con grafos tipados, hilos virtuales y a2a",
+  "title": "Spring y JetBrains lanzan Spring AI Agent con grafos tipados, hilos virtuales y soporte nativo A2A",
+  "subtitle": "Construido sobre Spring AI 2.1 antes de Spring AI 3.0 en mayo de 2027, el marco para Java y Kotlin sustituye Reactor obligatorio por streaming en hilos virtuales y checkpoints.",
+  "sourcePlatforms": [
+    "Spring Blog",
+    "GitHub",
+    "JetBrains"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Spring y JetBrains lanzaron Spring AI Agent 0.8.0 el 3 de diciembre",
+      "detail": "Basado en JetBrains Koog, aporta Agent<I, O> tipado, flujos Source<T> sobre hilos virtuales, checkpoints y módulos A2A."
+    },
+    "commoditized": {
+      "headline": "Cablear bucles de herramientas sin tipado sobre Reactor Flux en Java",
+      "detail": "ModelGraphAgent detecta fallos de tipo al compilar, elimina Reactor obligatorio en Java 25+ y aísla guardrails de la salida."
+    },
+    "newValue": {
+      "headline": "Grafos empresariales reanudables ante fallos con subagentes de mínimo privilegio",
+      "detail": "Los equipos aíslan contexto mediante propagación DELEGATED o FORKED, pausan para aprobación humana e integran agentes A2A."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 3 de diciembre de 2026, Spring y JetBrains presentaron [Spring AI Agent](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/) (`0.8.0` en [spring-ai-agent](https://github.com/spring-projects-experimental/spring-ai-agent)) con abstracciones tipadas `Agent<I, O>` para Java y Kotlin.",
+      "Basado en Spring AI 2.1 y previsto para Spring AI 3.0 en mayo de 2027, cambia Reactor obligatorio por `stream-source`, una API imperativa `Source<T>` apoyada en hilos virtuales en Java 25+.",
+      "Incluye recuperación tras fallos con `CheckpointFeature`, barreras deterministas en `ModelGraphAgent`, políticas paralelas en `GraphAgent` y módulos [A2A](https://github.com/spring-projects-experimental/spring-ai-agent)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En backends Java y Kotlin, llevar prototipos de chat a producción suele atascarse por la complejidad reactiva y cadenas de herramientas sin tipado estricto. El 3 de diciembre, Spring y JetBrains respondieron con [Spring AI Agent](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/), inspirado en el marco Koog de JetBrains.",
+      "En lugar de encadenar cadenas de texto frágiles, los equipos definen contratos `Agent<I, O>` con records de Java o data classes de Kotlin para que el compilador detecte errores antes de ejecutar. `ModelGraphAgent` evalúa nodos deterministas solo sobre salidas completas, aplicando reglas de cumplimiento o pausas humanas antes de seguir.",
+      "En orquestación multiagente, `GraphAgent` ejecuta ramas en paralelo con políticas (`first()`, `all()`, `atLeast(n, timeout)`) y controla qué ve cada subagente mediante propagación `DELEGATED` o `FORKED`. Además, `stream-source` lee eventos `Source<T>` en bucles simples sobre hilos virtuales, eliminando Reactor como requisito de base rumbo a Spring AI 3.0 en mayo de 2027 sin perder soporte para Java 17 y 21.",
+      "Al incubar aún en versión `0.8.0` dentro de [spring-projects-experimental](https://github.com/spring-projects-experimental/spring-ai-agent), conviene probarlo en flujos acotados antes de llevarlo a producción crítica."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Prototipar un flujo de aprobación con ModelGraphAgent y records",
+        "detail": "Probar org.springframework.experimental.ai:spring-ai-agent:0.8.0 en un flujo acotado para validar el tipado en compilación."
+      },
+      {
+        "timeframe": "14 Días",
+        "title": "Separar permisos de subagentes con contexto FORKED",
+        "detail": "Usar propagación FORKED y herramientas distintas por nodo para mantener el principio de mínimo privilegio."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Planificar la salida de Reactor obligatorio rumbo a Spring AI 3.0",
+        "detail": "Evaluar bucles Source<T> con hilos virtuales en Java 25+ y dejar adaptadores Reactor solo donde WebFlux los exija."
+      }
+    ],
+    "watchOut": "Spring AI Agent 0.8.0 está en incubación experimental hasta Spring AI 3.0 en mayo de 2027 y sus checkpoints iniciales solo cubren memoria y archivos."
+  },
+  "mentalModel": "Elige Spring AI Agent cuando tus servicios JVM necesiten grafos tipados en compilación, hilos virtuales y checkpoints frente a bucles improvisados.",
+  "sources": [
+    {
+      "name": "Deleuze, S. (2026, December 3). Introducing Spring AI Agent: Type-safe agentic foundations for Java and Kotlin. Spring Blog.",
+      "type": "Anuncio oficial del framework",
+      "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/"
+    },
+    {
+      "name": "Spring Projects Experimental. (2026, December 3). spring-ai-agent: Incubating Spring AI modules providing type-safe agentic foundations for Java and Kotlin (Version 0.8.0). GitHub.",
+      "type": "Repositorio de código abierto",
+      "url": "https://github.com/spring-projects-experimental/spring-ai-agent"
+    }
+  ],
+  "initialComments": []
+}

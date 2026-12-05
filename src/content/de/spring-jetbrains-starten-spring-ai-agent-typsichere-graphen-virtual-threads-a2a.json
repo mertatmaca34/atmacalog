@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-283",
+  "translationKey": "spring-jetbrains-spring-ai-agent-release",
+  "lang": "de",
+  "slug": "spring-jetbrains-starten-spring-ai-agent-typsichere-graphen-virtual-threads-a2a",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "spring und jetbrains starten spring ai agent mit typsicheren graphen, virtual threads und a2a",
+  "title": "Spring und JetBrains starten Spring AI Agent mit typsicheren Graphen, Virtual Threads und nativem A2A",
+  "subtitle": "Auf Basis von Spring AI 2.1 und vor Spring AI 3.0 im Mai 2027 ersetzt das Java- und Kotlin-Framework den Reactor-Zwang durch Virtual-Thread-Streaming und Checkpoints.",
+  "sourcePlatforms": [
+    "Spring Blog",
+    "GitHub",
+    "JetBrains"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Spring und JetBrains starteten Spring AI Agent 0.8.0 am 3. Dezember",
+      "detail": "Inspiriert von JetBrains Koog bringt das Projekt typsichere Agent<I, O>-Graphen, Source<T>-Streams, Checkpoints und A2A in die JVM."
+    },
+    "commoditized": {
+      "headline": "Untypisierte Tool-Schleifen über Reactor-Flux-Pipelines in Java-Backends",
+      "detail": "ModelGraphAgent prüft Typen zur Compile-Zeit, verzichtet ab Java 25+ auf Reactor-Pflicht und prüft Guardrails erst am fertigen Modelllauf."
+    },
+    "newValue": {
+      "headline": "Absturzsichere Unternehmens-Graphen mit Least-Privilege-Subagenten",
+      "detail": "Teams trennen Kontext über DELEGATED oder FORKED, pausieren für menschliche Freigaben und binden entfernte A2A-Agenten ein."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Am 3. Dezember 2026 stellten Spring und JetBrains [Spring AI Agent](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/) (`0.8.0` unter [spring-ai-agent](https://github.com/spring-projects-experimental/spring-ai-agent)) vor, mit typsicheren `Agent<I, O>`-Verträgen für Java und Kotlin.",
+      "Aufbauend auf Spring AI 2.1 und geplant für Spring AI 3.0 im Mai 2027 ersetzt `stream-source` (`Source<T>`) den Reactor-Zwang durch imperativen Virtual-Thread-Code ab Java 25+.",
+      "Dazu kommen `CheckpointFeature` für Neustarts nach Abstürzen, deterministische `ModelGraphAgent`-Prüfknoten, parallele `GraphAgent`-Auswahlregeln und [A2A](https://github.com/spring-projects-experimental/spring-ai-agent)-Module."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "In Java- und Kotlin-Backends scheitern Agenten-Prototypen auf dem Weg in den Betrieb oft an komplexen Reactive-Ketten und ungetypten Tool-Aufrufen. Am 3. Dezember legten Spring und JetBrains mit [Spring AI Agent](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/) eine gemeinsame Architektur vor, die Konzepte aus JetBrains Koog übernimmt.",
+      "Statt loser Strings definieren Teams `Agent<I, O>` über Java-Records oder Kotlin-Data-Classes, sodass der Compiler Typfehler sofort meldet. `ModelGraphAgent` führt Guardrails oder menschliche Freigaben erst auf vollständigen Ausgaben aus, statt gestreamte Textfetzen zu prüfen.",
+      "Für mehrere Agenten steuert `GraphAgent` parallele Zweige über Policies (`first()`, `all()`, `atLeast(n, timeout)`) und trennt Gesprächsverläufe per `DELEGATED` oder `FORKED`. Mit `stream-source` lesen Entwickler `Source<T>`-Ereignisse in einer normalen Schleife auf Virtual Threads, womit Reactor ab Spring AI 3.0 im Mai 2027 optional wird, während Java 17 und 21 unterstützt bleiben.",
+      "Da `0.8.0` noch im Inkubator [spring-projects-experimental](https://github.com/spring-projects-experimental/spring-ai-agent) liegt, sollten Teams APIs noch als veränderlich einplanen und eigene Checkpoint-Stores prüfen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Einen Freigabe-Workflow mit ModelGraphAgent testen",
+        "detail": "org.springframework.experimental.ai:spring-ai-agent:0.8.0 in einem kleinen Prüfprozess testen und die Compile-Zeit-Typprüfung bewerten."
+      },
+      {
+        "timeframe": "14 Tage",
+        "title": "Subagenten-Rechte mit FORKED-Kontexten abgrenzen",
+        "detail": "FORKED-Propagation und getrennte Tool-Listen je Knoten nutzen, damit Such- oder Code-Subagenten minimal berechtigt bleiben."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Migration weg vom Reactor-Zwang für Spring AI 3.0 vorbereiten",
+        "detail": "Virtual-Thread-Schleifen über Source<T> auf Java 25+ prüfen und Reactor-Adapter nur noch für WebFlux vorhalten."
+      }
+    ],
+    "watchOut": "Spring AI Agent 0.8.0 befindet sich bis Spring AI 3.0 im Mai 2027 in der Inkubation, und ab Werk liegen Checkpoints nur für Arbeitsspeicher und Dateisystem bei."
+  },
+  "mentalModel": "Setzen Sie auf Spring AI Agent, wenn JVM-Backends typsichere Graphen, Virtual Threads und Checkpoints statt loser Prompt-Schleifen brauchen.",
+  "sources": [
+    {
+      "name": "Deleuze, S. (2026, December 3). Introducing Spring AI Agent: Type-safe agentic foundations for Java and Kotlin. Spring Blog.",
+      "type": "Offizielle Framework-Ankündigung",
+      "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/"
+    },
+    {
+      "name": "Spring Projects Experimental. (2026, December 3). spring-ai-agent: Incubating Spring AI modules providing type-safe agentic foundations for Java and Kotlin (Version 0.8.0). GitHub.",
+      "type": "Open-Source-Repository",
+      "url": "https://github.com/spring-projects-experimental/spring-ai-agent"
+    }
+  ],
+  "initialComments": []
+}

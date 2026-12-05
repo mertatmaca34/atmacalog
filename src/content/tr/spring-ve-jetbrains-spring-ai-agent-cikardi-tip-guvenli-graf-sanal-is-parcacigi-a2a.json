@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-283",
+  "translationKey": "spring-jetbrains-spring-ai-agent-release",
+  "lang": "tr",
+  "slug": "spring-ve-jetbrains-spring-ai-agent-cikardi-tip-guvenli-graf-sanal-is-parcacigi-a2a",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-03",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "spring ve jetbrains tip güvenli graf, sanal iş parçacığı ve a2a ile spring ai agenti açtı",
+  "title": "Spring ve JetBrains, Tip Güvenli Graf ve Sanal İş Parçacıklı Spring AI Agent’ı Yayınladı",
+  "subtitle": "Mayıs 2027’deki Spring AI 3.0 öncesi Spring AI 2.1 üstünde açılan Java ve Kotlin çatısı, zorunlu Reactor akışı yerine sanal iş parçacıkları ve çökme kurtarma getiriyor.",
+  "sourcePlatforms": [
+    "Spring Blog",
+    "GitHub",
+    "JetBrains"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Spring ve JetBrains 3 Aralıkta Spring AI Agent 0.8.0 sürümünü açtı",
+      "detail": "JetBrains Koog tasarımından beslenen proje, JVMye tip güvenli Agent<I, O> grafları, sanal iş parçacıklı Source<T> ve A2A modülleri ekliyor."
+    },
+    "commoditized": {
+      "headline": "Java servislerinde tipsiz araç döngülerini zorunlu Reactor Flux içine sıkıştırmak",
+      "detail": "ModelGraphAgent tip hatalarını derleme anında yakalıyor, Java 25+ üzerinde Reactor zorunluluğunu kaldırıyor ve denetimi tam çıktıya uyguluyor."
+    },
+    "newValue": {
+      "headline": "Çökme sonrası kaldığı yerden süren ve en az yetkili alt ajan kuran kurumsal graflar",
+      "detail": "Ekipler DELEGATED veya FORKED bağlamıyla alt ajan yetkilerini ayırıyor, insan onayı için durduruyor ve A2A ajanlarına bağlanıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "3 Aralık 2026’da Spring ve JetBrains, Java ve Kotlin için tip güvenli `Agent<I, O>` soyutlamaları sunan [Spring AI Agent](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/) (`0.8.0`, [spring-ai-agent](https://github.com/spring-projects-experimental/spring-ai-agent)) projesini yayınladı.",
+      "Spring AI 2.1 üzerine kurulan ve Mayıs 2027’de Spring AI 3.0’a girecek yapı, zorunlu Reactor bağımlılığı yerine Java 25+ sanal iş parçacıklarıyla çalışan `stream-source` (`Source<T>`) akışını getiriyor.",
+      "Çatıda çökme kurtarmalı `CheckpointFeature`, deterministik `ModelGraphAgent` koruma kenarları, paralel `GraphAgent` seçim kuralları ve yerleşik [A2A](https://github.com/spring-projects-experimental/spring-ai-agent) istemci/sunucu modülleri bulunuyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Java ve Kotlin kullanan kurumsal ekipler, sohbet prototiplerini canlı servise taşırken reaktif akış karmaşası ve tipsiz araç çağrıları yüzünden sık sık tıkanıyor. 3 Aralık’ta Spring ve JetBrains, JetBrains’in Koog çerçevesinden esinlenen [Spring AI Agent](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/) projesiyle bu eksiği kapattı.",
+      "Geliştiriciler gevşek metin şablonları yerine Java record veya Kotlin data class tabanlı `Agent<I, O>` sözleşmeleri tanımlıyor ve uyumsuzluklar daha derleme aşamasında yakalanıyor. `ModelGraphAgent`, uyumluluk kontrolünü veya insan onayı duraklatmasını akan metin parçalarına değil, yalnızca tamamlanmış model çıktısına uyguluyor.",
+      "Çoklu ajan akışında `GraphAgent` paralel dalları `first()`, `all()` ve `atLeast(n, timeout)` kurallarıyla yönetip konuşma geçmişini `DELEGATED` veya `FORKED` olarak ayırıyor. Yeni `stream-source` katmanı ise Java 17 ve 21 desteğini korurken Java 25+ üzerinde sanal iş parçacıklı düz döngülerle çalışarak Mayıs 2027’deki Spring AI 3.0’da Reactor zorunluluğunu kaldırıyor.",
+      "Proje henüz [spring-projects-experimental](https://github.com/spring-projects-experimental/spring-ai-agent) altında `0.8.0` kuluçka aşamasında olduğu için canlıya geçmeden önce yerleşik bellek ve dosya dışı kalıcı kayıt katmanını planlamak gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "ModelGraphAgent ve record tipleriyle küçük bir onay akışı dene",
+        "detail": "org.springframework.experimental.ai:spring-ai-agent:0.8.0 paketini sınırlı bir inceleme akışında deneyip derleme anı tip denetimini gör."
+      },
+      {
+        "timeframe": "14 Gün",
+        "title": "Alt ajan yetkilerini FORKED bağlamıyla yalıt",
+        "detail": "Paralel çalışan alt ajanların gereksiz araçlara ve tüm geçmişe erişmemesi için FORKED yayılım ve düğüm bazlı izinler tanımla."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Spring AI 3.0 için Reactor’dan çıkış planını hazırla",
+        "detail": "Java 25+ üzerinde Source<T> sanal iş parçacığı döngülerini ölç ve Reactor adaptörlerini yalnızca WebFlux gereken noktalarda tut."
+      }
+    ],
+    "watchOut": "Spring AI Agent 0.8.0 Mayıs 2027’deki Spring AI 3.0’a kadar deneysel kuluçka sürümünde kalacak ve kutudan yalnızca bellek ile dosya tabanlı kontrol noktaları çıkıyor."
+  },
+  "mentalModel": "JVM servislerinde doğaçlama istem döngüleri yerine derleme anı tip güvenliği, sanal iş parçacığı akışı ve çökme kurtarma için Spring AI Agent kullanın.",
+  "sources": [
+    {
+      "name": "Deleuze, S. (2026, December 3). Introducing Spring AI Agent: Type-safe agentic foundations for Java and Kotlin. Spring Blog.",
+      "type": "Resmi Çatı Duyurusu",
+      "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/"
+    },
+    {
+      "name": "Spring Projects Experimental. (2026, December 3). spring-ai-agent: Incubating Spring AI modules providing type-safe agentic foundations for Java and Kotlin (Version 0.8.0). GitHub.",
+      "type": "Açık Kaynak Deposu",
+      "url": "https://github.com/spring-projects-experimental/spring-ai-agent"
+    }
+  ],
+  "initialComments": []
+}
