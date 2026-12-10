@@ -1,0 +1,115 @@
+{
+  "id": "SIG-2026-307",
+  "translationKey": "meta-muse-ember-1-1-efficiency-frontier-launch",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-08",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Meta AI Research",
+    "Artificial Analysis"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "meta-launches-muse-ember-1-1-efficiency-frontier-aa-41",
+  "gundemTitle": "meta launches muse ember 1.1 at $0.07/$0.35 with 41 aa index",
+  "title": "Meta Launches Muse Ember 1.1: Score 41 on AA Index at Half the Task Cost",
+  "subtitle": "Meta cuts input and output rates by 30%, halves cached reads, and drops long-prompt premiums across a 1M-token context window.",
+  "verdict": {
+    "score": "AA 41 · $0.07/$0.35",
+    "label": "Budget Subagent Leader",
+    "summary": "Scores 41 on AA Index v5.0.2 at $0.0773 per task, beating Claude Haiku 5.5 and GPT-6 Luna at a fraction of the cost.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5.0.2",
+        "candidate": "41 (40.8 exact)",
+        "baseline": "Haiku 5.5: 37 · GPT-6 Luna: 28 · Ember 1.0: 36"
+      },
+      {
+        "metric": "Cost per AA Index Task",
+        "candidate": "$0.0773 (max)",
+        "baseline": "Haiku 5.5: $0.411 · GPT-6 Luna: $0.152 · Ember 1.0: $0.136"
+      },
+      {
+        "metric": "Terminal-Bench 4.1-AA",
+        "candidate": "54.0%",
+        "baseline": "Ember 1.0: 41.9% · Haiku 5.5: 33.3% · GPT-6 Luna: 12.6%"
+      },
+      {
+        "metric": "Coding Agent Index-AA",
+        "candidate": "46",
+        "baseline": "Ember 1.0: 40 · Haiku 5.5: 30 · GPT-6 Luna: 26"
+      },
+      {
+        "metric": "API Pricing (1M in/out/cache)",
+        "candidate": "$0.07 / $0.35 / $0.002 (1M ctx)",
+        "baseline": "Ember 1.0: 30% higher list, 2x cache, up to 11.9x prefill at 1M"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Meta ships Muse Ember 1.1 with 30% price cuts and 41 AA Index",
+      "detail": "Free through December 15 on Meta Model API and OpenRouter, then $0.07 input, $0.35 output, and $0.002 cached reads."
+    },
+    "commoditized": {
+      "headline": "Paying long-context surcharges for repetitive subagent tool loops",
+      "detail": "At 256K tokens, Ember 1.1 matches the generation cost that Ember 1.0 hit at 48K tokens."
+    },
+    "newValue": {
+      "headline": "Pairing frontier planners with ultra-cheap 1M-context execution workers",
+      "detail": "Teams keep Muse Wonder or Opus for planning while delegating bulk file reads and subtasks to Ember 1.1."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Meta released [Muse Ember 1.1](https://research.meta.ai/blog/muse-ember-1-1) on December 8 as a multimodal execution model for coding subtasks, document parsing, and tool loops, free through December 15 before moving to $0.07 per million input tokens and $0.35 output.",
+      "Independent [Artificial Analysis](https://artificialanalysis.ai/models/muse-ember-1-1) runs place it at 41 on Intelligence Index v5.0.2 for $0.0773 per task, giving multi-agent stacks a subagent that beats Claude Haiku 5.5 on coding at one-fifth the task spend."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Multi-agent coding sessions burn most of their budget on hundreds of repetitive file searches, test runs, and long-document extractions rather than top-level planning. Meta redesigned Muse Ember 1.1 specifically for that workload, cutting list prices 30%, slashing cached reads 50% to $0.002 per million tokens, and removing long-prompt surcharges across its 1M context window.",
+      "Throughput reaches 312 output tokens per second on Artificial Analysis, and Terminal-Bench 4.1 jumped 12.1 points over Ember 1.0 to 54.0%. Teams should still reserve frontier models for open-ended reasoning, because AA notes high output verbosity (95.9k tokens per task) and stronger execution than general-knowledge recall."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark Ember 1.1 as your coding-agent worker tier",
+        "detail": "Test muse-ember-1.1 on file search, extraction, and test-fix loops via Meta API or OpenRouter during the free week through December 15."
+      },
+      {
+        "timeframe": "Routing Budgets",
+        "title": "Cap verbose output loops with strict turn limits",
+        "detail": "Monitor completion token volume per task, as max reasoning averages 95.9k output tokens per AA evaluation task."
+      }
+    ],
+    "watchOut": "Max reasoning produces 95.9k output tokens per task on AA and shows higher hallucination on broad trivia, so keep it on grounded execution rather than open lookup."
+  },
+  "mentalModel": "When subagent execution hits 41 AA Index under eight cents per task, frontier models only make sense for high-level planning.",
+  "sources": [
+    {
+      "name": "Meta AI Research. (2026, December 8). Muse Ember 1.1: Pushing the intelligence-efficiency frontier. Meta AI.",
+      "type": "Official Model Release",
+      "url": "https://research.meta.ai/blog/muse-ember-1-1"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December 8). Muse Ember 1.1: Intelligence, performance & price analysis.",
+      "type": "Independent Benchmark",
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1"
+    },
+    {
+      "name": "OpenRouter. (2026, December 8). Meta: Muse Ember 1.1 (free) API pricing & providers.",
+      "type": "API Distribution Spec",
+      "url": "https://openrouter.ai/meta/muse-ember-1.1:free"
+    }
+  ]
+}

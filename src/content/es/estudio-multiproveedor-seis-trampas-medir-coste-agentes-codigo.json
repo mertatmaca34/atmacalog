@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-305",
+  "translationKey": "coding-agent-cost-measurement-six-pitfalls-arxiv",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Pre-registered Gateway Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "estudio-multiproveedor-seis-trampas-medir-coste-agentes-codigo",
+  "gundemTitle": "estudio de 8.520 celdas revela seis errores que invierten el coste de agentes",
+  "title": "Seis Errores de Medición Invierten Qué Agente de Código Parece Más Barato",
+  "subtitle": "Medir 8.520 ejecuciones en seis modelos y cinco proveedores demuestra que los puntos de caché, facturas incompletas y tasa de éxito cambian el resultado.",
+  "shift": {
+    "trigger": {
+      "headline": "Un estudio prerregistrado audita recibos de pasarela en cinco proveedores",
+      "detail": "Mover un punto de corte de caché abarató 3,4 veces la misma matriz, e ignorar la caché invirtió tres de seis modelos."
+    },
+    "commoditized": {
+      "headline": "Estimar el gasto de agentes desde tokens brutos en una sola batería",
+      "detail": "El orden de ejecución varió el coste hasta 3,82 veces y un endpoint omitió el desglose de caché en 128,1M tokens."
+    },
+    "newValue": {
+      "headline": "Coste por tarea resuelta medido en pasarela con baterías contrabalanceadas",
+      "detail": "Detecta regresiones donde opciones aparentemente baratas cuestan un 101 % más por problema resuelto."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [estudio prerregistrado](https://arxiv.org/abs/2612.15434v1) midió en pasarela 8.520 celdas entre seis modelos, cinco proveedores y cuatro entornos abiertos para comparar llamadas de código programáticas frente a herramientas nativas.",
+      "Calcular el gasto solo con tokens totales invirtió qué método parecía más barato en tres de seis modelos, mostrando que los equipos deben registrar caché real y tareas resueltas antes de cambiar de arquitectura."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchas comparativas publican costes en dólares junto al acierto, pero los calculan desde tarifas nominales sobre una única suite. Al auditar los recibos reales del proveedor, mover un corte de caché abarató 3,4 veces la misma matriz y el turno de ejecución movió el gasto hasta 3,82 veces.",
+      "Los errores de denominador distorsionan igual. En un modelo, el modo código parecía un 54 % más caro por tarea, pero resultó un 101 % más costoso por tarea resuelta porque bajó de 60 a 46 éxitos de 62. Los ahorros de una batería tampoco se replicaron en la otra."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Registrar el consumo real de caché en la pasarela",
+        "detail": "Separar lecturas de caché, escrituras y tokens sin caché por turno en vez de multiplicar el total por precios de lista."
+      },
+      {
+        "timeframe": "Evaluaciones",
+        "title": "Publicar coste por tarea resuelta en dos suites",
+        "detail": "Alternar el orden de ejecución y repetir en dos conjuntos para que el calentamiento de caché no oculte el gasto real."
+      }
+    ],
+    "watchOut": "Algunos endpoints de compatibilidad omiten el desglose de caché: uno entregó 128,1 millones de tokens sin marcar caché e infló el gasto reportado."
+  },
+  "mentalModel": "Contar tokens engaña al elegir agentes porque los cortes de caché, el orden y la tasa de resolución invierten quién ahorra dinero.",
+  "sources": [
+    {
+      "name": "Reischl, M., & Feurer, A. (2026, December 9). Six pitfalls in measuring the cost of coding agents: Evidence from a cross-provider study of code mode. arXiv.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2612.15434v1"
+    }
+  ]
+}

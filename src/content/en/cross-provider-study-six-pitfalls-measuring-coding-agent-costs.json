@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-305",
+  "translationKey": "coding-agent-cost-measurement-six-pitfalls-arxiv",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Pre-registered Gateway Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "cross-provider-study-six-pitfalls-measuring-coding-agent-costs",
+  "gundemTitle": "8,520-cell study exposes six pitfalls that flip coding-agent cost benchmarks",
+  "title": "Six Measurement Pitfalls Flip Which Coding-Agent Harness Looks Cheaper",
+  "subtitle": "Metering 8,520 runs across six models and five providers shows cache breakpoints, missing billing splits, and solve rates reverse naive cost claims.",
+  "shift": {
+    "trigger": {
+      "headline": "Pre-registered study audits gateway bills across six models and five providers",
+      "detail": "Moving one cache breakpoint cut costs 3.4x, while ignoring cache splits reversed winners on three of six models."
+    },
+    "commoditized": {
+      "headline": "Estimating agent spend from raw token counts and list prices on one suite",
+      "detail": "Execution-order slots swung run bills up to 3.82x, and a compatibility endpoint dropped cache splits on 128.1M tokens."
+    },
+    "newValue": {
+      "headline": "Gateway-metered cost per solved task across counterbalanced suites",
+      "detail": "Exposes hidden regressions where cheaper per-task setups actually cost 101% more per solved task."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A pre-registered [cross-provider study](https://arxiv.org/abs/2612.15434v1) metered 8,520 planned agent cells across six models, five providers, and four open-source harnesses to compare programmatic code mode against native tool calling.",
+      "Estimating cost from token totals alone reversed which approach looked cheaper on three of six models, showing engineering teams need provider-level cache telemetry and solved-task denominators before switching agent harnesses."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agent benchmarks increasingly print dollar estimates beside pass rates, yet most derive those numbers from one suite and static list pricing. When researchers metered actual gateway receipts, shifting a single cache breakpoint cut costs 3.4 times on the exact same task matrix, while execution-order slots shifted bills up to 3.82 times.",
+      "Denominator errors distorted decisions just as sharply. On one model, code mode appeared 54% pricier per task yet ran 101% dearer per solved task because completion fell from 60 to 46 out of 62 tasks. Savings seen for DeepSeek and gpt-6-luna on one suite also vanished on the second suite."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Meter actual provider invoices at the gateway",
+        "detail": "Record cached-read, cache-write, and uncached token fields per turn instead of multiplying total tokens by headline input rates."
+      },
+      {
+        "timeframe": "Eval Pipelines",
+        "title": "Report cost per solved task across counterbalanced runs",
+        "detail": "Randomize task execution order across two independent suites so cache warmth and unsolved retries cannot disguise true spend."
+      }
+    ],
+    "watchOut": "Compatibility proxies can strip cache metadata silently; one tested endpoint delivered 128.1 million input tokens without a cache split and inflated reported spend."
+  },
+  "mentalModel": "Token counts deceive agent buyers because cache breakpoints, run order, and solve rates regularly flip which harness actually saves money.",
+  "sources": [
+    {
+      "name": "Reischl, M., & Feurer, A. (2026, December 9). Six pitfalls in measuring the cost of coding agents: Evidence from a cross-provider study of code mode. arXiv.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2612.15434v1"
+    }
+  ]
+}

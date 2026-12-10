@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-305",
+  "translationKey": "coding-agent-cost-measurement-six-pitfalls-arxiv",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Pre-registered Gateway Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "estudo-multiprovedor-seis-armadilhas-ao-medir-custo-de-agentes",
+  "gundemTitle": "estudo de 8.520 celulas expoe seis erros que invertem o custo de agentes",
+  "title": "Seis Armadilhas de Medição Invertem Qual Agente de Código Sai Mais Barato",
+  "subtitle": "Medir 8.520 execuções em seis modelos e cinco provedores mostra que quebras de cache, faturas sem divisão e taxa de acerto mudam o vencedor.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudo pré-registrado audita faturas de gateway em cinco provedores",
+      "detail": "Mover um ponto de cache barateou 3,4x a mesma matriz, e ignorar cache inverteu três de seis modelos."
+    },
+    "commoditized": {
+      "headline": "Estimar gasto de agentes por contagem bruta de tokens em uma única suíte",
+      "detail": "A ordem de execução variou contas em até 3,82x, e um endpoint omitiu a divisão de cache em 128,1M tokens."
+    },
+    "newValue": {
+      "headline": "Custo por tarefa resolvida medido no gateway em suítes contrabalanceadas",
+      "detail": "Expõe casos em que setups aparentemente baratos custam 101% mais por problema resolvido."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um [estudo pré-registrado](https://arxiv.org/abs/2612.15434v1) mediu no gateway 8.520 células planejadas em seis modelos, cinco provedores e quatro harnesses abertos para comparar modo código e chamadas nativas de ferramentas.",
+      "Calcular gastos apenas pelo volume de tokens inverteu qual abordagem parecia mais barata em três de seis modelos, mostrando que equipes precisam de telemetria real de cache e taxa de resolução."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Benchmarks costumam exibir valores em dólar ao lado da acurácia, mas estimam isso por tabelas nominais em uma única suíte. Ao auditar recibos reais de gateway, mover um único ponto de cache reduziu o custo em 3,4 vezes na mesma matriz, enquanto a ordem de execução variou contas em até 3,82 vezes.",
+      "Erros no denominador distorcem igualmente a escolha. Em um modelo, o modo código parecia 54% mais caro por tarefa, mas custou 101% mais por tarefa resolvida ao cair de 60 para 46 acertos em 62. Economias vistas em uma bateria também desapareceram na outra."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir campos reais de cache no gateway",
+        "detail": "Registrar leituras de cache, gravações e tokens sem cache por turno em vez de multiplicar o total pela tarifa cheia."
+      },
+      {
+        "timeframe": "Avaliações",
+        "title": "Reportar custo por tarefa resolvida em duas suítes",
+        "detail": "Alternar a ordem de execução em dois conjuntos independentes para que cache aquecido não mascare o gasto real."
+      }
+    ],
+    "watchOut": "Endpoints de compatibilidade podem apagar metadados de cache; um deles entregou 128,1 milhões de tokens sem divisão de cache e inflou o gasto medido."
+  },
+  "mentalModel": "Contar tokens brutos engana compradores porque pontos de cache, ordem de execução e taxa de sucesso frequentemente invertem o vencedor.",
+  "sources": [
+    {
+      "name": "Reischl, M., & Feurer, A. (2026, December 9). Six pitfalls in measuring the cost of coding agents: Evidence from a cross-provider study of code mode. arXiv.",
+      "type": "Pré-publicação",
+      "url": "https://arxiv.org/abs/2612.15434v1"
+    }
+  ]
+}

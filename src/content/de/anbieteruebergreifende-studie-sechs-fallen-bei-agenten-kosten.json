@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-305",
+  "translationKey": "coding-agent-cost-measurement-six-pitfalls-arxiv",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Pre-registered Gateway Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "anbieteruebergreifende-studie-sechs-fallen-bei-agenten-kosten",
+  "gundemTitle": "8.520-zellen-studie zeigt sechs messfallen bei kosten von coding-agenten",
+  "title": "Sechs Messfallen Kehren Um, Welcher Coding-Agent Wirklich Günstiger Ist",
+  "subtitle": "8.520 gemessene Läufe über sechs Modelle und fünf Anbieter zeigen, wie Cache-Grenzen, fehlende Splits und Lösungsraten Kostenvergleiche verzerren.",
+  "shift": {
+    "trigger": {
+      "headline": "Vorregistrierte Studie misst Gateway-Abrechnungen bei fünf Anbietern",
+      "detail": "Ein verschobener Cache-Breakpoint senkte Kosten um Faktor 3,4, und fehlende Cache-Daten drehten drei von sechs Modellen."
+    },
+    "commoditized": {
+      "headline": "Agenten-Kosten aus bloßen Token-Summen auf einer Testreihe schätzen",
+      "detail": "Die Ausführungsreihenfolge änderte Rechnungen bis Faktor 3,82, und ein Endpoint unterschlug Cache-Splits bei 128,1M Tokens."
+    },
+    "newValue": {
+      "headline": "Gateway-gemessene Kosten je gelöster Aufgabe über gegenbalancierte Suites",
+      "detail": "Deckt Fälle auf, in denen scheinbar günstige Setups pro gelöster Aufgabe tatsächlich 101 % teurer ausfallen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine vorregistrierte [Anbieterstudie](https://arxiv.org/abs/2612.15434v1) hat 8.520 geplante Zellen über sechs Modelle, fünf Anbieter und vier Open-Source-Harnesses am Gateway gemessen, um Code-Mode mit nativen Tool-Calls zu vergleichen.",
+      "Wer Kosten nur aus Token-Mengen schätzt, kehrt bei drei von sechs Modellen den Sieger um; Teams brauchen echte Cache-Telemetrie und gelöste Aufgaben als Nenner vor einem Harness-Wechsel."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Viele Benchmarks nennen Dollar-Beträge neben der Erfolgsquote, leiten sie aber aus Listenpreisen einer einzigen Testsuite ab. Im Gateway-Log verbilligte schon ein verschobener Cache-Breakpoint dieselbe Matrix um das 3,4-Fache, während die Startreihenfolge Ausgaben bis zum 3,82-Fachen verschob.",
+      "Falsche Bezugsgrößen täuschen ebenso stark. Bei einem Modell wirkte Code-Mode je Aufgabe 54 % teurer, lag je gelöster Aufgabe aber 101 % höher, weil nur 46 statt 60 von 62 Aufgaben gelangen. Einsparungen aus Suite zwei ließen sich auf Suite eins nicht wiederholen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Echte Anbieter-Cache-Felder am Gateway loggen",
+        "detail": "Cache-Reads, Cache-Writes und reguläre Tokens je Zug erfassen statt Gesamttokens mit Standardpreisen zu multiplizieren."
+      },
+      {
+        "timeframe": "Eval-Pipelines",
+        "title": "Kosten je gelöster Aufgabe über zwei Suites berichten",
+        "detail": "Ausführungsreihenfolgen mischen und unabhängig replizieren, damit Cache-Wärme und Fehlversuche kein falsches Bild liefern."
+      }
+    ],
+    "watchOut": "Kompatibilitäts-Proxys verlieren oft Cache-Metadaten; ein getesteter Endpoint lieferte 128,1 Millionen Input-Tokens ohne Cache-Split und überhöhte den gemeldeten Verbrauch."
+  },
+  "mentalModel": "Reine Token-Zählung führt Käufer in die Irre, weil Cache-Grenzen, Laufreihenfolge und Lösungsraten den Kostensieger oft umkehren.",
+  "sources": [
+    {
+      "name": "Reischl, M., & Feurer, A. (2026, December 9). Six pitfalls in measuring the cost of coding agents: Evidence from a cross-provider study of code mode. arXiv.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2612.15434v1"
+    }
+  ]
+}

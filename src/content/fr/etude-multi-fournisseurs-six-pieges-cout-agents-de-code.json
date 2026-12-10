@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-305",
+  "translationKey": "coding-agent-cost-measurement-six-pitfalls-arxiv",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Pre-registered Gateway Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "etude-multi-fournisseurs-six-pieges-cout-agents-de-code",
+  "gundemTitle": "une etude sur 8 520 cellules revele six biais qui inversent le cout des agents",
+  "title": "Six Biais de Mesure Inversent Quel Agent de Code Coûte le Moins Cher",
+  "subtitle": "En mesurant 8 520 exécutions sur six modèles et cinq fournisseurs, seuils de cache, facturation tronquée et taux de succès renversent les classements.",
+  "shift": {
+    "trigger": {
+      "headline": "Une étude préenregistrée audite les reçus passerelle chez cinq fournisseurs",
+      "detail": "Déplacer un point de cache a divisé la facture par 3,4, et ignorer le cache a inversé trois modèles sur six."
+    },
+    "commoditized": {
+      "headline": "Estimer le coût d'un agent d'après les seuls jetons sur une suite unique",
+      "detail": "L'ordre d'exécution a fait varier les coûts jusqu'à 3,82 fois et un point d'accès a omis le cache sur 128,1M jetons."
+    },
+    "newValue": {
+      "headline": "Coût par tâche résolue mesuré en passerelle sur des suites contrebalancées",
+      "detail": "Met au jour des régressions où un réglage en apparence modéré revient en fait 101 % plus cher par succès."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une [étude préenregistrée](https://arxiv.org/abs/2612.15434v1) a mesuré à la passerelle 8 520 cellules prévues sur six modèles, cinq fournisseurs et quatre harnais open source pour comparer le mode code aux appels d'outils natifs.",
+      "Estimer le coût d'après le seul volume de jetons a inversé la méthode la moins chère sur trois modèles sur six, prouvant qu'il faut mesurer le cache réel et le coût par tâche résolue."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les bancs d'essai affichent souvent des dollars à côté de la précision, mais calculés sur une seule suite à partir des tarifs publics. Sur les relevés réels, déplacer un simple seuil de cache a réduit le coût de 3,4 fois, et l'ordre de passage a fait varier la facture jusqu'à 3,82 fois.",
+      "Le mauvais dénominateur fausse autant la décision. Sur un modèle, le mode code paraissait 54 % plus cher par tâche mais coûtait 101 % de plus par tâche résolue, car il n'en réussissait que 46 sur 62 contre 60. Les gains d'une suite ont aussi disparu sur l'autre."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Tracer les compteurs de cache réels à la passerelle",
+        "detail": "Enregistrer lectures de cache, écritures et jetons non mis en cache par tour au lieu de multiplier le total brut."
+      },
+      {
+        "timeframe": "Évaluations",
+        "title": "Rapporter le coût par tâche réussie sur deux suites",
+        "detail": "Alterner l'ordre d'exécution entre deux jeux indépendants pour éviter que le cache chaud ne masque le vrai prix."
+      }
+    ],
+    "watchOut": "Les passerelles compatibles peuvent perdre le détail du cache : un point d'accès a renvoyé 128,1 millions de jetons sans ventilation et surestimé la dépense."
+  },
+  "mentalModel": "Le simple comptage de jetons trompe les équipes car seuils de cache, ordre d'exécution et taux de réussite inversent souvent le vrai gagnant.",
+  "sources": [
+    {
+      "name": "Reischl, M., & Feurer, A. (2026, December 9). Six pitfalls in measuring the cost of coding agents: Evidence from a cross-provider study of code mode. arXiv.",
+      "type": "Prépublication",
+      "url": "https://arxiv.org/abs/2612.15434v1"
+    }
+  ]
+}
