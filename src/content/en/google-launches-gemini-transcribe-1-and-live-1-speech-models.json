@@ -1,0 +1,116 @@
+{
+  "id": "SIG-2026-309",
+  "translationKey": "google-gemini-transcribe-1-live-speech-to-text-launch",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Google DeepMind",
+    "Artificial Analysis",
+    "Google AI Studio"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "google-launches-gemini-transcribe-1-and-live-1-speech-models",
+  "gundemTitle": "google launches gemini transcribe 1 at 2.18% wer and $3.20 per 1,000 min",
+  "title": "Google Launches Gemini Transcribe 1 and Live 1 for Noisy Real-World Audio",
+  "subtitle": "New speech-to-text models cut word error rates, add 1,000-term glossaries, and lower batch transcription cost by 36%.",
+  "verdict": {
+    "score": "2.18% WER · $3.20/1k",
+    "label": "Production ASR Benchmark",
+    "summary": "Gemini Transcribe 1 hits 2.18% AA-WER at 144.7x speed and $3.20 per 1,000 minutes, while Live 1 leads Voice Arena streaming accuracy.",
+    "comparisons": [
+      {
+        "metric": "AA-WER v2.2 (Non-streaming)",
+        "candidate": "2.18% (Gemini Transcribe 1)",
+        "baseline": "Gemini 3.5 Transcribe: 2.60% · GPT Transcribe: 3.31%"
+      },
+      {
+        "metric": "Speed Factor (AA Median)",
+        "candidate": "144.7x real-time",
+        "baseline": "Gemini 3.5 Transcribe: 114.1x · GPT Transcribe: 54.7x"
+      },
+      {
+        "metric": "Price per 1,000 Minutes (AA)",
+        "candidate": "$3.20 ($1.25/1M audio in, $7.50/1M out)",
+        "baseline": "Gemini 3.5 Transcribe: $5.00 · GPT Transcribe: $4.50"
+      },
+      {
+        "metric": "Streaming Accuracy",
+        "candidate": "2.6% AA WER · #1 Voice Arena (Live 1)",
+        "baseline": "Tops all 7 accents on Voice Arena streaming"
+      },
+      {
+        "metric": "Batch Capacity & Biasing",
+        "candidate": "8 hrs · 8 speakers · 1,000 custom terms",
+        "baseline": "93 languages (batch) · 88 languages (Live 1)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Google ships Gemini Transcribe 1 and Live 1 across AI Studio and Gemini API",
+      "detail": "Supports 88 streaming and 93 batch languages, 8-hour audio files, and 1,000-term custom vocabulary biasing."
+    },
+    "commoditized": {
+      "headline": "Chaining separate noise filters and post-edit dictionaries around ASR",
+      "detail": "Teams previously patched phone-line static and misspelled drug or legal terms with fragile regex cleanup."
+    },
+    "newValue": {
+      "headline": "Single-pass noisy telephony recognition with inline domain glossaries",
+      "detail": "Developers pass up to 1,000 specialized terms per request and stream 8kHz calls without cutting callers off."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Google DeepMind launched [Gemini Transcribe 1 and Gemini Transcribe Live 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/) on December 10 across Google AI Studio, the Gemini API, the Gemini app, and YouTube captions.",
+      "Independent [Artificial Analysis](https://artificialanalysis.ai/speech-to-text) tests place Gemini Transcribe 1 at 2.18% word error rate and $3.20 per 1,000 minutes, giving voice-agent and compliance teams stronger noise resilience at 36% lower cost."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Live phone support and clinical or legal recordings routinely trip generic speech models with compressed 8kHz audio, background chatter, and specialized jargon. Google split the new release into Live 1 for low-latency streaming and Transcribe 1 for up to eight hours of batch audio with word timestamps and eight-speaker separation.",
+      "Both models accept up to 1,000 custom glossary terms in a single call, spelling medication names, ticker symbols, or case citations accurately only when spoken. On Artificial Analysis, Transcribe 1 runs ~30% faster than its predecessor while beating OpenAI GPT Transcribe on both accuracy and price."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Test 1,000-term glossary biasing on noisy calls",
+        "detail": "Run sample 8kHz support or clinical recordings with domain terms to measure entity-spelling accuracy against your current ASR."
+      },
+      {
+        "timeframe": "Voice Stack",
+        "title": "Compare Live 1 against existing streaming pipelines",
+        "detail": "Evaluate Pipecat or LiveKit integrations for turn-taking stability on short replies and spoken alphanumeric codes."
+      }
+    ],
+    "watchOut": "Eight-speaker separation only covers recordings under 15 minutes, and specialized models like Microsoft MAI-Transcribe-2.5 still post lower raw AA-WER (1.95%) at $1.67 per 1,000 minutes."
+  },
+  "mentalModel": "Native custom glossaries and 8kHz noise handling make managed speech APIs practical for domain-heavy voice workflows.",
+  "sources": [
+    {
+      "name": "Haghani, P., & Beckerman, A. (2026, December 10). Accurate, robust transcription for real-world audio. Google DeepMind.",
+      "type": "Official Model Release",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    {
+      "name": "Google DeepMind. (2026, December 10). Gemini Transcribe 1: Higher-accuracy AI speech-to-text. Google DeepMind Blog.",
+      "type": "Official Technical Blog",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December 10). Speech to Text (ASR) providers leaderboard and comparison.",
+      "type": "Independent Benchmark",
+      "url": "https://artificialanalysis.ai/speech-to-text"
+    }
+  ]
+}

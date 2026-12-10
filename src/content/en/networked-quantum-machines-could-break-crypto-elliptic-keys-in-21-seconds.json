@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-314",
+  "translationKey": "google-quantum-ai-kth-2026-21-second-ecc-attack",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-08",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (quant-ph)",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "networked-quantum-machines-could-break-crypto-elliptic-keys-in-21-seconds",
+  "gundemTitle": "networked quantum machines cut secp256k1 key recovery to 21 seconds in paper",
+  "title": "Networked Quantum Machines Could Break Crypto Elliptic Keys in 21 Seconds",
+  "subtitle": "Google Quantum AI and KTH researchers show pre-primed quantum fleets compress Shor’s online step into single block windows.",
+  "shift": {
+    "trigger": {
+      "headline": "Khattar, Ekerå, Babbush, and Gidney post distributed Shor’s paper on arXiv",
+      "detail": "Estimates 13 quantumly or 37 classically networked machines can recover a secp256k1 private key in roughly 21 seconds."
+    },
+    "commoditized": {
+      "headline": "Assuming block confirmation times protect reused or exposed ECC public keys",
+      "detail": "Once primed before seeing the target public key, machines run only a short post-key step and reuse the primed state."
+    },
+    "newValue": {
+      "headline": "Post-quantum signature migration before on-spend attack windows close",
+      "detail": "Security teams and blockchain protocols prioritize NIST post-quantum signatures over short-window key rotation."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers from Google Quantum AI and KTH published [arXiv:2612.13694](https://arxiv.org/abs/2612.13694) on December 8, showing how networked quantum computers can shrink elliptic-curve private-key recovery to about 21 seconds.",
+      "Splitting Shor’s algorithm into reusable pre-key priming and a one-step online phase lifts estimated Bitcoin on-spend attack success from 61% to 96% and brings Ethereum block times into reach."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Prior estimates assumed a single quantum computer had to run Shor’s discrete logarithm steps sequentially after a transaction exposed a public key. By priming a fleet of at most 13 quantumly entangled or 37 classically linked superconducting machines beforehand, attackers only execute one windowed operation once the target key appears.",
+      "Even better for an attacker, the primed fleet state can be reused against consecutive targets without restarting from scratch. For wallet engineers and infrastructure teams, short block times no longer guarantee safety once fault-tolerant fleets arrive, reinforcing the push toward NIST post-quantum signatures."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Security Roadmap",
+        "title": "Inventory exposed secp256k1 and ECDSA signing paths",
+        "detail": "Map long-lived keys, wallet reuse habits, and custody workflows that expose raw public keys prior to confirmation."
+      },
+      {
+        "timeframe": "Architecture",
+        "title": "Plan post-quantum signature upgrades alongside ML-KEM",
+        "detail": "Track NIST ML-DSA and SLH-DSA migration timelines rather than assuming block latency buys safety."
+      }
+    ],
+    "watchOut": "This is an unrefereed theoretical architecture study assuming fast-clock fault-tolerant superconducting quantum fleets that do not yet exist at cryptanalytic scale."
+  },
+  "mentalModel": "Pre-primed quantum fleets turn key cracking from hours into seconds, removing block confirmation time as a defense.",
+  "sources": [
+    {
+      "name": "Khattar, T., Zalcman, A., Ekerå, M., Babbush, R., & Gidney, C. (2026, December 8). Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies. arXiv:2612.13694.",
+      "type": "Preprint Research Paper",
+      "url": "https://arxiv.org/abs/2612.13694"
+    }
+  ]
+}
