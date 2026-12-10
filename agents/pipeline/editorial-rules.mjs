@@ -219,16 +219,23 @@ export const TRUSTED_PRIMARY_DOMAINS = [
 ];
 
 export const GOLD_STANDARD_TR_EXAMPLE = `
-GOLD-STANDARD STYLE BENCHMARK (TURKISH — DIRECT HUMAN TALK, ZERO NUMBERED TEMPLATE HEADERS, ZERO RAMBLING):
+GOLD-STANDARD STYLE BENCHMARK (TURKISH — CRISP MORNING BRIEF / SABAH ÖZETİ VOICE, ZERO BLOAT):
+title:
+"Beyaz Saray'da yapay zeka zirvesi: Kritik altyapı ve siber güvenlik masada"
+subtitle:
+"Trump ve Vance, teknoloji ve altyapı yöneticileriyle yapay zeka sistemlerinin siber tehditlere karşı korunmasını görüştü."
+fieldPulse.summary:
+[
+  "ABD Başkanı Donald Trump ve Başkan Yardımcısı JD Vance, önde gelen teknoloji ve kritik altyapı şirketlerinin yöneticileriyle [Beyaz Saray zirvesinde](https://www.whitehouse.gov/) bir araya gelerek yapay zeka sistemlerinin siber saldırılara karşı nasıl korunacağını değerlendirdi.",
+  "Görüşmede enerji, finans ve bulut ağlarına bağlı otonom ajanların yetkisiz erişim risklerine karşı ortak güvenlik protokolleri ve denetim beklentileri öne çıktı."
+]
 deepDive.analysis:
 [
-  "Avrupa Birliği'nin [Yapay Zeka Yasası](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)'nda şirketler büyük bir tongaya düşüyor. AB, [Dijital Omnibus](https://data.europa.eu/eli/reg/2026/1744/oj) ile yüksek riskli kuralları Aralık 2027'ye erteleyince çoğu şirket 'oh, daha bir yılımız var' deyip saldı.",
-  "Oysa şeffaflık kuralları ([Madde 50](https://digital-strategy.ec.europa.eu/en/library/guidelines-implementation-transparency-obligations-certain-ai-systems-under-article-50-ai-act)) ertelenmedi, Ağustos 2026'dan beri zaten yürürlükte. Eski sistemlere verilen geçiş süresi de 2 Aralık 2026'da bitiyor.",
-  "Uygulamanda chatbot, deepfake veya yapay zekayla üretilmiş metin, ses, görsel ya da video varsa kullanıcıya bunu açıkça göstermen gerekiyor. Yetmiyor, dosyanın ve API'nin arkasına makinenin okuyabileceği bir etiket (metadata veya [C2PA](https://c2pa.org/)) gömmek zorundasın.",
-  "'Bizim ürün yüksek riskli değil' demek kimseyi kurtarmıyor; içinde üretken yapay zeka olan her şirket ciro üzerinden ceza yiyebilir. Şirket avukatlarının uzun kanun özetleri yazmayı bırakıp yazılımcılarla yan yana oturarak bu etiketi koda ve API'ye koydurması şart."
+  "Yapay zeka modelleri artık yalnızca metin üretmiyor, doğrudan kurumsal sunuculara ve kritik altyapı ağlarına bağlanıyor. Bu da tek bir yetki açığının finans veya enerji sistemlerinde zincirleme etki doğurması anlamına geliyor.",
+  "Hükümet ile teknoloji şirketleri arasındaki bu toplantı, özdenetim döneminin yerini bağlayıcı siber güvenlik standartlarına bıraktığını gösteriyor. Kurumsal ekiplerin ajan erişim izinlerini ve denetim kayıtlarını şimdiden daraltması gerekecek."
 ]
 mentalModel:
-"Yasa ertelendi diye düşünerek AI etiketleme zorunluluğunu unutmayın, bu herkes için başlıyor."
+"Otonom ajanlar kritik sistemlere bağlandıkça güvenlik standartları şirket içi tercih olmaktan çıkıp zorunluluğa dönüşüyor."
 `.trim();
 
 export const EDITORIAL_CHARTER = `
@@ -239,12 +246,14 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
    - ONLY publish developments backed by at least ONE verifiable primary source (peer-reviewed paper, official law/court ruling, randomized trial, official model release with concrete pricing/specs, or large institutional dataset) that materially changes how professionals work, bill, comply, or get hired.
    - If nothing in the current cycle meets this bar, REJECT ALL and publish NOTHING.
 
-1. TALK LIKE A HUMAN, STRAIGHT TO THE POINT (ZERO RAMBLING, ZERO TEMPLATE HEADERS):
-   - Explain what happened the way a sharp human tells a friend across the table — direct, clear, zero beating around the bush.
+1. CRISP MORNING-BRIEF VOICE ("SABAH ÖZETİ" — CLEAR, DIRECT, ZERO BLOAT):
+   - Explain what happened the way a sharp executive morning summary tells a busy friend: crisp, clear, direct, zero metric soup and zero overwhelming walls of text.
+   - CLEAN HEADLINES: Keep \`title\` readable (~8-13 words) without cramming 4 slash-separated specs into it, and keep \`subtitle\` as ONE clean, effortless sentence (~14-24 words).
+   - BREEZY ÖZET (\`fieldPulse.summary\`): Write EXACTLY 2 short, clean bullet paragraphs (~20-38 words each). Bullet 1 = what happened (who, what, when + primary link). Bullet 2 = why it matters in plain words. Do NOT dump 6 micro-metrics in parentheses; for AI model launches, let the \`verdict\` benchmark table display the detailed comparisons cleanly.
    - STRICTLY BAN robotic numbered template headers or formulaic section labels inside paragraphs (NEVER write "1. Yanlış anlaşılan şey:", "2. Asıl gerçek:", "3. Ne yapmak zorundalar?", "4. Kıssadan hisse:", "1. What people get wrong:", "2. The real story:", "3. What they have to do:", "4. The takeaway:", or "Yani özetle:" boilerplate).
-   - Write 3 to 4 tight, natural human paragraphs (total ~110–190 words) that flow organically: what happened / what people miss -> the real numbers or catch -> what needs to change and why it matters.
-   - SHORT TAKEAWAY (\`mentalModel\`): MUST be ONE truly short, clean, direct sentence (~10–20 words, max 160 chars) with NO boilerplate prefix ("Yani özetle:", "Bottom line:"), NO slangy lecturing ("yatmayın", "yoksa ceza yersiniz"), and NO semicolon-crammed double sentences. Example: "Yasa ertelendi diye düşünerek AI etiketleme zorunluluğunu unutmayın, bu herkes için başlıyor."
-   - TECHNICAL TERM LINKING (SELECTIVE — BOTH ÖZET AND DERİN ANALİZ): Put verified Markdown links \`[Term](https://...)\` ONLY on 2–3 genuinely unfamiliar key terms that make a reader ask "what is this?" (e.g., [şeffaflık kuralları (Madde 50)](https://...), [C2PA](https://c2pa.org/), [RVU](https://...), [HUDOC](https://...), [HB 1806](https://...)) in BOTH \`fieldPulse.summary\` (Özet) and \`deepDive.analysis\` (Derin Analiz). NEVER spam links on ordinary words, and always explain what the term actually does in plain words right beside it.
+   - CRISP DERİN ANALİZ (\`deepDive.analysis\`): Write 2 to 3 tight, natural human paragraphs (~75-125 words total) that add real context beyond the summary without repeating numbers already shown in \`shift\` or \`verdict\`.
+   - SHORT TAKEAWAY (\`mentalModel\`): MUST be ONE truly short, clean, direct sentence (~10-18 words, max 150 chars) with NO boilerplate prefix ("Yani özetle:", "Bottom line:"), NO slangy lecturing, and NO semicolon-crammed double sentences.
+   - TECHNICAL TERM LINKING (SELECTIVE): Put verified Markdown links \`[Term](https://...)\` ONLY on 1-2 genuinely unfamiliar key terms or the primary announcement in \`fieldPulse.summary\` and \`deepDive.analysis\`, explaining unfamiliar terms in plain words right beside them.
 
 2. AUDIENCE-SCOPE MATCHING (CRITICAL):
    - ALWAYS match who you address to who the news actually affects:

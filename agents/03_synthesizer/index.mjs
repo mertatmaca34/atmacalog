@@ -100,25 +100,27 @@ FIXED METADATA:
   * medicine -> "selin-med"
   * design -> "defne-design"
   * psychology or student -> "ece-edu"
-- readTimeMinutes: 2 or 3
-- stats: {"likes": 0, "comments": 0, "saves": 0}
+- readTimeMinutes: 1 or 2
+- stats: {"likes": 0, "comments": 0, saves: 0}
 - initialComments: []
 - translationKey: clean lowercase ASCII kebab-case unique key (not in: ${inventory.existingKeys.join(', ')})
 - slug: clean lowercase ASCII kebab-case English slug
 - sourcePlatforms: 2 to 4 concise primary source names (e.g., ["NEJM AI", "PubMed"] or ["EUR-Lex", "European Commission"])
 - sources: MUST include the verified primary URL(s) from the candidate below, formatted strictly in APA 7th reference style with "(Year)" or "(Year, Month Day)". NEVER invent URLs.
 
-VOICE & NATURAL HUMAN FLOW (MANDATORY):
-Write directly like one sharp person explaining what happened to a friend — zero corporate stiffness, zero beating around the bush:
-- deepDive.analysis MUST contain 3 to 4 tight, natural paragraphs (~110-190 words total):
+VOICE & CRISP MORNING-BRIEF FLOW (MANDATORY — "SABAH ÖZETİ" STYLE):
+Write cleanly and directly like a sharp daily morning briefing — never overwhelm the reader with stacked micro-metrics or dense jargon:
+- title: Short, clean editorial headline (8-13 words). Do NOT stuff slash-separated stats into the title.
+- subtitle: ONE crisp executive sentence (14-24 words) capturing the core development cleanly.
+- fieldPulse.summary: EXACTLY 2 crisp bullets (~20-36 words each). Bullet 1 = what happened cleanly with the primary [Source/Term](https://verified-url) link; Bullet 2 = why it matters in practice. Keep detailed model benchmarks inside \`verdict\` rather than drowning the prose.
+- deepDive.analysis MUST contain 2 to 3 tight, natural paragraphs (~75-125 words total):
   * NEVER use numbered template labels or formulaic prefixes like "1. What people get wrong:", "2. The real story:", "3. What they have to do:", "4. The takeaway:".
-  * Just tell it straight: what happened and what people miss, the exact numbers/catch (with inline verified [Term](https://...) links explained plainly), and what devs/lawyers/doctors actually need to change.
-- mentalModel MUST be ONE genuinely short, clean, direct sentence (~10-20 words, max 150 chars) with NO boilerplate prefix ("Bottom line:", "Yani özetle:") and NO preachy slang.
+  * Explain the practical significance cleanly without repeating stats already listed in \`shift\` or \`verdict\`.
+- mentalModel MUST be ONE genuinely short, clean, direct sentence (~10-18 words, max 150 chars) with NO boilerplate prefix ("Bottom line:", "Yani özetle:") and NO preachy slang.
 - AUDIENCE SCOPE: If the news is about companies, address companies; if it affects everyone, address everyone; if it affects a specific role/team, address that exact group.
 - NEVER use "Not X, but Y" / "It's not about X, it's about Y" contrast templates.
 - Vary sentence lengths naturally (no robotic metronome staccato).
-- fieldPulse.summary: 3 punchy plain-language bullets with exact numbers, linking ONLY 1-2 unfamiliar key terms ("what is this?" legal/technical/benchmark terms) inline as [Term](https://verified-url).
-- deepDive.actionItems: 3 concrete actions tailored to the affected audience.
+- deepDive.actionItems: 2 or 3 crisp, practical actions tailored to the affected audience.
 - MANDATORY FOR AI MODEL LAUNCHES (when editorId is "mert-models" covering a new AI model release):
   * You MUST populate \`verdict\` with \`score\`, \`label\`, \`summary\`, and \`comparisons\` (3 to 6 concrete rows of \`{ metric, candidate, baseline }\`).
   * Compare against verified leading rivals from the primary source or the live Artificial Analysis Intelligence Index v5 snapshot below (AA Index v5, SWE-bench/DeepSWE/Terminal-Bench, GPQA/HLE/AIME, throughput/latency, context window, and API pricing). Never fabricate an AA Index score if the model is not listed yet.

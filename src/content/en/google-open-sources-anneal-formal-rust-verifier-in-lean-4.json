@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-294",
+  "translationKey": "google-anneal-rust-formal-verification-lean4",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Google",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "google-open-sources-anneal-formal-rust-verifier-in-lean-4",
+  "gundemTitle": "google open-sources anneal to verify unsafe rust with lean 4",
+  "title": "Google Releases Anneal to Formally Verify Unsafe Rust Code With Lean 4",
+  "subtitle": "The open-source tool checks custom specs and unsafe blocks by translating rustc MIR into Lean 4 proofs.",
+  "shift": {
+    "trigger": {
+      "headline": "Google open-sources Anneal alongside cargo-anneal agent skills",
+      "detail": "Translates rustc intermediate code into Lean 4 and isolates proof search inside an OS sandbox."
+    },
+    "commoditized": {
+      "headline": "Relying solely on Rust’s borrow checker across unsafe blocks",
+      "detail": "Memory-safe compiles do not prove business invariants or low-level pointer logic inside unsafe code."
+    },
+    "newValue": {
+      "headline": "Auditable proof receipts backed by Lean 4’s small trusted kernel",
+      "detail": "Anchored against lean-miri and MiniRust semantics with bundled Codex skills for authoring specs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Google open-sourced [Anneal](https://github.com/google/anneal), a formal verification tool that translates `rustc` intermediate code into Lean 4 to prove correctness across both safe and `unsafe` Rust blocks.",
+      "By separating AI-assisted proof search from Lean’s tiny verification kernel inside an OS sandbox, teams get an auditable receipt confirming exact assumptions rather than trusting an opaque check."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Even in Rust, critical systems libraries rely on `unsafe` blocks for zero-copy parsing or concurrency, where the borrow checker steps back. Anneal targets that blind spot by letting developers attach explicit specifications and check proofs mechanically.",
+      "The project also ships `cargo-anneal` agent skills so coding agents can help write specs and proofs without ever weakening the trusted kernel. Anneal remains alpha software, so critical codebases should pair it with existing tests and Miri runs."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This sprint",
+        "title": "Pilot Anneal on one small unsafe boundary",
+        "detail": "Run `cargo anneal` on an isolated low-level parser or FFI helper to inspect generated receipts."
+      },
+      {
+        "timeframe": "Security review",
+        "title": "Audit the trusted computing boundary list",
+        "detail": "Document which compiler assumptions remain outside verified specifications."
+      }
+    ],
+    "watchOut": "Anneal is explicitly labeled alpha software, so verification receipts still rely on documented compiler and platform assumptions."
+  },
+  "mentalModel": "Formal Rust checks are moving into AI-friendly workflows where agents find proofs and a tiny kernel checks them.",
+  "sources": [
+    {
+      "name": "Google. (2026, December). Anneal: Formal verification for Rust programs in Lean 4 [Software]. GitHub.",
+      "type": "Open-Source Engineering Tool",
+      "url": "https://github.com/google/anneal"
+    }
+  ]
+}

@@ -199,6 +199,24 @@ export function interleaveSourceItems(buckets) {
   return interleaved;
 }
 
+export function prioritizeFreshItems(items, freshDays = 7) {
+  const cutoffTs = Date.now() - freshDays * 86400 * 1000;
+  const fresh = [];
+  const older = [];
+  for (const item of items) {
+    const ts = item?.publishedDate ? Date.parse(`${item.publishedDate}T00:00:00Z`) : NaN;
+    if (!Number.isNaN(ts) && ts >= cutoffTs) {
+      fresh.push(item);
+    } else {
+      older.push(item);
+    }
+  }
+  const byDateDesc = (a, b) => (b?.publishedDate || '').localeCompare(a?.publishedDate || '');
+  fresh.sort(byDateDesc);
+  older.sort(byDateDesc);
+  return { fresh, older, combined: [...fresh, ...older] };
+}
+
 export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {}) {
   const results = await Promise.allSettled(
     PRIMARY_FEED_SOURCES.map(async (source) => {
@@ -217,12 +235,16 @@ export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {})
   );
 
   const seenUrls = new Set();
-  const sourceBuckets = [];
+  const freshBuckets = [];
+  const archiveBuckets = [];
+  const freshCutoffTs = Date.now() - 7 * 86400 * 1000;
 
   for (const r of results) {
     if (r.status !== 'fulfilled') continue;
-    const bucket = [];
-    for (const item of r.value) {
+    const freshBucket = [];
+    const archiveBucket = [];
+    const sortedValue = [...r.value].sort((a, b) => (b.publishedDate || '').localeCompare(a.publishedDate || ''));
+    for (const item of sortedValue) {
       const norm = normalizeUrl(item.url);
       if (!norm || seenUrls.has(norm)) continue;
       if (!isRecentEnough(item.publishedDate, maxAgeDays)) continue;
@@ -231,19 +253,25 @@ export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {})
       if (dup.duplicate) continue;
 
       seenUrls.add(norm);
-      bucket.push(item);
+      const ts = item.publishedDate ? Date.parse(`${item.publishedDate}T00:00:00Z`) : NaN;
+      if (!Number.isNaN(ts) && ts >= freshCutoffTs) {
+        freshBucket.push(item);
+      } else {
+        archiveBucket.push(item);
+      }
     }
-    if (bucket.length) sourceBuckets.push(bucket);
+    if (freshBucket.length) freshBuckets.push(freshBucket);
+    if (archiveBucket.length) archiveBuckets.push(archiveBucket);
   }
 
-  return interleaveSourceItems(sourceBuckets);
+  return [...interleaveSourceItems(freshBuckets), ...interleaveSourceItems(archiveBuckets)];
 }
 
 export async function runScout(llm, inventory, opts = {}) {
   const maxAgeDays = Number(opts.lookbackDays || process.env.ATMACALOG_LOOKBACK_DAYS || 180);
   const maxFeedItems = Number(opts.maxFeedItems || process.env.ATMACALOG_SCOUT_FEED_LIMIT || 90);
   const maxCandidates = Number(opts.maxCandidates || process.env.ATMACALOG_MAX_CANDIDATES || 12);
-  console.log(`\n[01 SCOUT] Polling primary sources (hourly sweep | lookback: ${maxAgeDays}d | maxFeedItems: ${maxFeedItems} | maxCandidates: ${maxCandidates})...`);
+  console.log(`\n[01 SCOUT] Polling primary sources (6h fresh-first sweep | lookback: ${maxAgeDays}d | maxFeedItems: ${maxFeedItems} | maxCandidates: ${maxCandidates})...`);
 
   const rawItems = await fetchAllPrimaryFeeds(inventory, { maxAgeDays });
   console.log(`[01 SCOUT] Collected ${rawItems.length} deduplicated primary feed item(s) within ${maxAgeDays} days.`);
@@ -261,14 +289,15 @@ export async function runScout(llm, inventory, opts = {}) {
       : `Under-covered priority professions: ${inventory.priorityProfessions.join(', ')}. Cover multiple professions when strong evidence exists across ALL professions: ${PROFESSIONS.join(', ')}.`;
 
   const prompt = `
-Today is ${inventory.todayIso}. You run on an HOURLY research cadence with up to a ${maxAgeDays}-day (~6-month) lookback window.
-Review the REAL fetched primary-source feed items below and select AT MOST ${maxCandidates} genuinely high-signal candidates that materially impact professional work (software, medicine, law, design, psychology, student).
+Today is ${inventory.todayIso}. You run on a 6-HOUR fresh-first research cadence.
+Review the REAL fetched primary-source feed items below (ordered newest/last-7-days first) and select AT MOST ${maxCandidates} genuinely high-signal candidates that materially impact professional work (software, medicine, law, design, psychology, student).
 
 CRITICAL RULES:
+- FRESHNESS FIRST: Strongly prioritize breaking items from today and the last 24-72 hours (or at most the last 7 days) so the homepage stays anchored on current news. Only select older items (>7 days) if fewer than 2 fresh items pass or if a major landmark release was missed.
 - If NONE of the items below represent a substantial, data-backed, or high-engagement professional shift, return {"candidates": []}. Do NOT force weak items.
 - Only include items with genuine milestone value, concrete metrics, or major regulatory/clinical/pricing impact — Stage 02 Skeptic will reject anything below 75/100.
 - EVERY candidate's "primaryUrls" MUST come verbatim from the fetched feed items below. NEVER invent or guess URLs.
-- Preserve each item's REAL original publication date in "publishedDate" (YYYY-MM-DD) — if the news is older (within the last 6 months), keep its real original date!
+- Preserve each item's REAL original publication date in "publishedDate" (YYYY-MM-DD).
 - Classify each candidate into its most accurate profession (software, medicine, law, design, psychology, student).
 - Reject minor patch releases, generic blog opinions, tutorials, or anything duplicating existing AtmacaLog articles.
 

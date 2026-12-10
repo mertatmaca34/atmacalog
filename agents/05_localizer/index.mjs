@@ -47,21 +47,20 @@ async function adaptSingleLanguage(llm, canonicalEn, lang) {
   const trExtraGuide =
     lang === 'tr'
       ? `
-TURKISH DIRECT HUMAN RULES (CRITICAL — ZERO TEMPLATE HEADERS, ZERO TRANSLATIONESE):
-- Tell it straight like a real person talking to a friend over coffee — short, clear, zero beating around the bush.
+TURKISH CRISP MORNING-BRIEF RULES ("SABAH ÖZETİ" — ZERO BLOAT, ZERO TRANSLATIONESE):
+- Tell it like a clear, crisp daily morning summary ("Sabah Özeti") — short, effortless to read, straight to the point, never overwhelming the reader with jammed stats.
 - NEVER use em-dashes ("—") in Turkish prose; use regular commas, periods, or parentheses instead.
-- NEVER use numbered template labels ("1. Yanlış anlaşılan şey:", "2. Asıl gerçek:", "3. Ne yapmak zorundalar?", "4. Kıssadan hisse:"). Just write 3-4 natural paragraphs that flow straight.
+- Keep \`fieldPulse.summary\` to EXACTLY 2 short, clean paragraphs (what happened + why it matters). Keep \`deepDive.analysis\` to 2-3 tight paragraphs (~75-125 words total) with ZERO numbered template labels ("1. Yanlış anlaşılan şey:", etc.).
 - NEVER use translated-English Turkish phrases: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "şirket içi hukuk ekipleri", "mühendislik birimi", "ciro bazlı yaptırımlar".
 - NEVER use dramatic "X değil, Y" contrasts ("Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek").
 - Match this exact benchmark tone and compactness:
 ${GOLD_STANDARD_TR_EXAMPLE}
 `.trim()
       : `
-NATIVE DIRECT HUMAN REGISTER FOR ${LANG_NAMES[lang]}:
-- Rewrite natively as a sharp person telling a friend straight over coffee in ${LANG_NAMES[lang]} — NEVER translate word-for-word from English and NEVER beat around the bush.
-- NEVER use numbered template labels ("1. ...", "2. ...", "3. ...", "4. ..."). Write 3-4 tight, natural paragraphs.
-- Ban dramatic "Not X, but Y" contrast crutches and bureaucratic department phrasing; name real people and concrete real-world stakes.
-- Vary sentence length naturally (no metronome staccato).
+NATIVE CRISP MORNING-BRIEF REGISTER FOR ${LANG_NAMES[lang]}:
+- Rewrite natively as a crisp, effortless executive morning brief in ${LANG_NAMES[lang]} — NEVER translate word-for-word from English and NEVER drown the reader in bloated detail.
+- Keep \`fieldPulse.summary\` to 2 concise bullets and \`deepDive.analysis\` to 2-3 tight paragraphs (~75-125 words total) with ZERO numbered template labels.
+- Ban dramatic "Not X, but Y" contrast crutches and bureaucratic department phrasing; keep prose light, clear, and direct.
 `.trim();
 
   const prompt = `
@@ -70,8 +69,9 @@ Culturally adapt the vetted canonical English AtmacaLog signal below into ${LANG
 ${trExtraGuide}
 
 STRUCTURE FOR "${lang}":
-- deepDive.analysis: 3 to 4 tight, natural human paragraphs (~110-190 words total), with ZERO numbered template labels.
-- mentalModel: ONE genuinely short, clean, direct sentence (~10-20 words, max 155 chars) with NO boilerplate prefix ("Yani özetle:", "Bottom line:", "En resumen:", "Kurz gesagt:", "En bref:", "Em resumo:") and NO preachy filler.
+- fieldPulse.summary: EXACTLY 2 short, clear paragraphs (~20-36 words each).
+- deepDive.analysis: 2 to 3 tight, natural paragraphs (~75-125 words total), with ZERO numbered template labels.
+- mentalModel: ONE genuinely short, clean, direct sentence (~10-18 words, max 150 chars) with NO boilerplate prefix ("Yani özetle:", "Bottom line:", "En resumen:", "Kurz gesagt:", "En bref:", "Em resumo:").
 - AUDIENCE SCOPE: Match who you talk about to who the story actually affects (companies -> companies, everyone -> everyone, specific role -> that role).
 - Keep ALL facts, numbers, dates, percentages, inline [Term](https://...) links, and exact sources[].url 100% intact.
 - If \`verdict\` is present, culturally localize \`verdict.label\`, \`verdict.summary\`, and \`verdict.comparisons[].metric/candidate/baseline\` into ${LANG_NAMES[lang]} while preserving every exact benchmark score, price, and model name unchanged.
