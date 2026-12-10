@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-288",
+  "translationKey": "arxiv-2612-02028-ai-coding-agents-web-accessibility-public-forms",
+  "lang": "fr",
+  "slug": "etude-formulaires-publics-scanners-accessibilite-ratent-blocages-clavier",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "gundemTitle": "les scanners d’accessibilité ratent 10 blocages clavier sur 10",
+  "title": "Étude sur les formulaires publics : les PR d’agents IA préservent le clavier, mais les scanners ratent 100 % des blocages simulés",
+  "subtitle": "Sur 91 PR d’agents dans trois applications civiques, aucune panne clavier n’est survenue, mais 14 obstacles injectés ont contourné linters, tests et 13 vérifications sur 14.",
+  "sourcePlatforms": [
+    "arXiv cs.HC (2612.02028)",
+    "Zenodo Replication Archive"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.02028 teste les PR d’IA et des défauts injectés d’accessibilité",
+      "detail": "Trois formulaires d’aides publiques ont été audités par pilote clavier scripté et lecteur NVDA sur 91 PR fusionnées, 48 modifications et 14 pièges."
+    },
+    "commoditized": {
+      "headline": "Se fier aux linters et scanners DOM pour garantir l’accès clavier",
+      "detail": "Linters, tests unitaires et scanners de sécurité ont manqué les 14 obstacles plantés, et l’audit automatique n’a vu qu’une étiquette supprimée."
+    },
+    "newValue": {
+      "headline": "Parcours complet scripté au clavier dans l’intégration continue",
+      "detail": "Simuler une saisie intégrale sans souris bloque dès la CI les pièges de focus et schémas clavier cassés avant mise en production."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une étude publiée le 1er décembre 2026 ([arXiv:2612.02028](https://arxiv.org/abs/2612.02028)) a vérifié si les agents de code IA cassent la navigation au clavier et au lecteur d’écran sur trois formulaires publics open source.",
+      "Côté production réelle, le bilan surprend plutôt en bien : 0 sur 41 PR touchant aux formulaires, 0 sur 91 touchant à l’interface et 0 sur 48 éditions commandées n’ont bloqué la soumission au clavier, hormis un bouton radio au comportement atypique.",
+      "La faille vient des outils de contrôle. Sur 14 obstacles plantés manuellement (10 blocages clavier et 4 pertes d’attributs d’assistance), linters et tests unitaires en ont raté 14 sur 14. Le [scanner d’accessibilité](https://arxiv.org/abs/2612.02028) (analyseur DOM automatique) n’a relevé qu’une étiquette manquante et 0 des 10 blocages clavier."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes design redoutent que les PR rédigées par IA dégradent l’accessibilité en silence, sans vérifier si leurs tests sauraient détecter une vraie panne. Dans [arXiv:2612.02028](https://arxiv.org/abs/2612.02028), Shirshak Jung Thapa a testé trois applications publiques via des pilotes scriptés clavier/souris et des captures du lecteur d’écran [NVDA](https://arxiv.org/abs/2612.02028) (lecteur d’écran gratuit de référence sous Windows).",
+      "Dans les fusions réelles, les agents ont préservé le parcours. Aucune des 41 PR de formulaire n’a bloqué le clavier (IC 95 % : 0 % à 9 %), ni aucune des 91 PR d’interface (0 % à 4 %). Les 48 éditions commandées à deux modèles ont aussi réussi (0 % à 7 %), malgré un groupe radio atypique.",
+      "L’angle mort se situe dans la chaîne CI. Lorsque l’auteur a injecté 14 défauts réalistes dans une application (10 barrières clavier et 4 pertes de données pour technologies d’assistance), le linter, le scan sécurité et les tests unitaires ont tous affiché zéro alerte. Le scanner d’accessibilité n’a signalé qu’un libellé retiré et manqué les 10 barrières clavier.",
+      "Les relevés NVDA confirment cet écart : la synthèse vocale perdait des repères sur 10 défauts sur 14, mais le mode navigation de NVDA contournait six pièges alors que l’utilisateur clavier seul restait bloqué sur les 10. Les équipes doivent intégrer de vrais tests clavier bout en bout."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce sprint",
+        "title": "Ajouter un parcours de formulaire complet au clavier en CI",
+        "detail": "Exécutez un test navigateur sans tête validant le formulaire principal uniquement avec Tab, Maj+Tab, Espace et Entrée sans souris."
+      },
+      {
+        "timeframe": "Sous 30 jours",
+        "title": "Compléter les scanners statiques par des tests de piège de focus",
+        "detail": "Considérez les analyseurs DOM automatiques comme un minimum pour les libellés, jamais comme une preuve d’usage clavier."
+      },
+      {
+        "timeframe": "Revue design",
+        "title": "Vérifier boutons radio, modales et étapes issus de PR d’IA",
+        "detail": "Inspectez en revue UX les composants sur mesure dont la gestion des flèches ou du focus échappe aux règles statiques."
+      }
+    ],
+    "watchOut": "Cette prépublication d’un seul auteur porte sur trois formulaires open source simples ; le taux d’erreur bas des agents (plafonné à 9 %) pourrait grimper dans des applications SPA complexes."
+  },
+  "mentalModel": "Les scanners automatiques ratent presque chaque blocage clavier réel, imposant de vrais parcours clavier scriptés en CI.",
+  "sources": [
+    {
+      "name": "Thapa, S. J. (2026, December 1). AI coding agents and web accessibility: Keyboard and screen-reader access to public-benefit forms (arXiv:2612.02028). arXiv.",
+      "type": "HCI Empirical Preprint",
+      "url": "https://arxiv.org/abs/2612.02028"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-288",
+  "translationKey": "arxiv-2612-02028-ai-coding-agents-web-accessibility-public-forms",
+  "lang": "tr",
+  "slug": "kamu-formlari-arastirmasi-erisilebilirlik-tarayicilari-klavye-hatalarini-kaciriyor",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "gundemTitle": "erişilebilirlik tarayıcıları 10 klavye engelinin 10’unu da kaçırdı",
+  "title": "Kamu Formları Çalışması: Yapay Zeka PR’ları Klavye Akışını Korudu, Ancak Tarayıcılar Eklenen Klavye Engellerinin %100’ünü Kaçırdı",
+  "subtitle": "Üç açık kaynak kamu başvuru uygulamasında 91 ajan PR’ı klavye tamamlamayı bozmadı, fakat elle eklenen 14 engel linter, test ve 14 tarayıcı kontrolünün 13’ünden geçti.",
+  "sourcePlatforms": [
+    "arXiv cs.HC (2612.02028)",
+    "Zenodo Replication Archive"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.02028 yapay zeka PR’larını ve eklenen erişilebilirlik engellerini ölçtü",
+      "detail": "Üç açık kaynak kamu formunda betikli klavye sürücüsü ve NVDA ekran okuyucu ile 91 birleştirilmiş PR, 48 sipariş değişiklik ve 14 yapay engel test edildi."
+    },
+    "commoditized": {
+      "headline": "Yeşil geçen linter ve otomatik DOM tarayıcılarına güvenmek",
+      "detail": "Proje linterları, güvenlik taramaları ve birim testleri eklenen 14 engelin hiçbirini yakalayamadı; erişilebilirlik tarayıcısı yalnızca 1 eksik etiketi gördü."
+    },
+    "newValue": {
+      "headline": "CI hattında betikli uçtan uca klavye tamamlama testleri çalıştırmak",
+      "detail": "Fare kullanmadan formu baştan sona tamamlayan otomatik klavye testleri odak tuzaklarını yayından önce yakalıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "1 Aralık 2026 tarihli bir HCI çalışması ([arXiv:2612.02028](https://arxiv.org/abs/2612.02028)), kodlama ajanlarının üç açık kaynak kamu yardımı başvuru formunda klavye ve ekran okuyucu erişimini bozup bozmadığını ölçtü.",
+      "Gerçekleştirilen değişikliklerde ajanlar temel akışı korudu: formu etkileyen 41 PR’ın 0’ı, arayüz veya formu etkileyen 91 PR’ın 0’ı ve iki modelden istenen 48 değişikliğin 0’ı klavyeyle form tamamlamayı bozdu; yalnızca bir PR standart dışı radyo düğmesi klavye deseni ekledi.",
+      "Asıl kör nokta proje testlerinde çıktı. Araştırmacı 14 gerçekçi engel (10 klavye tıkanması ve 4 yardımcı teknoloji veri kaybı) eklediğinde linter ve birim testler 14’te 0 yakaladı, otomatik [erişilebilirlik tarayıcısı](https://arxiv.org/abs/2612.02028) (etiket ve kontrast denetleyen kural tabanlı DOM kontrolü) ise yalnızca 1 silinmiş etiketi yakalayıp 10 klavye engelinin tamamını kaçırdı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Tasarım sistemleri ve ürün ekipleri kodlama ajanlarının erişilebilirliği sessizce bozmasından çekiniyor ama mevcut test hatlarının gerçek bir hatayı yakalayıp yakalayamayacağını nadiren sınıyor. Shirshak Jung Thapa [arXiv:2612.02028](https://arxiv.org/abs/2612.02028) çalışmasında üç açık kaynak kamu formunu betikli klavye ve fare sürücüleri ile [NVDA](https://arxiv.org/abs/2612.02028) (Windows üzerinde yaygın kullanılan ücretsiz ekran okuyucu) konuşma kayıtlarıyla test etti.",
+      "Birleştirilmiş gerçek kodlarda ajanlar beklenenden temiz çıktı. Form koduna dokunan 41 ajan PR’ının hiçbiri klavye tamamlamayı bozmadı (%95 güven aralığı %0 ile %9), arayüzü etkileyen 91 PR’da (%0 ile %4) ve iki modelden alınan 48 değişiklikte (%0 ile %7) tamamlama kaybı yaşanmadı.",
+      "Yanıltıcı güven test katmanının kendisinden doğuyor. Yazar uygulamaya 10 klavye engeli ve 4 yardımcı teknoloji bilgi kaybından oluşan 14 hata yerleştirdiğinde projenin linter, güvenlik taraması ve birim testleri tek bir uyarı bile vermedi. Erişilebilirlik tarayıcısı sadece kaldırılmış bir etiketi raporladı ve 10 klavye engelinin tamamını görmezden geldi.",
+      "Ekran okuyucu testleri de kritik bir ayrım gösterdi: NVDA konuşma çıktısı 14 engelin 10’unda eksik bilgi verdi ama NVDA tarama kipi denenen altı engeli aşarken yalnızca klavye kullananlar 10 engelin hepsinde takılı kaldı. Tasarım ve mühendislik ekipleri CI içine gerçek klavye akış testleri eklemek zorunda."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu sprint",
+        "title": "CI içine yalnızca klavyeyle çalışan tek bir form testi ekleyin",
+        "detail": "Fare olayları olmadan yalnızca Tab, Shift+Tab, Space ve Enter tuşlarıyla ana başvuru veya ödeme formunu tamamlayan başsız tarayıcı testi çalıştırın."
+      },
+      {
+        "timeframe": "30 gün içinde",
+        "title": "Statik DOM tarayıcılarını odak tuzağı kontrolleriyle eşleştirin",
+        "detail": "Otomatik erişilebilirlik tarayıcılarını klavye erişim kanıtı saymak yerine yalnızca etiket ve kontrast için temel hijyen adımı olarak tutun."
+      },
+      {
+        "timeframe": "Tasarım QA",
+        "title": "Yapay zeka PR’larındaki özel radyo, modal ve adım bileşenlerini inceleyin",
+        "detail": "Linter kurallarından kaçabilen standart dışı ok tuşu veya odak sırası davranışları için özel form bileşenlerini tasarım incelemesinde kontrol edin."
+      }
+    ],
+    "watchOut": "Çalışma üç açık kaynak kamu formunu kapsayan tek yazarlı bir ön baskıdır; karmaşık tek sayfa web uygulamalarında ajanların hata oranı (%9 üst sınırı) daha yüksek çıkabilir."
+  },
+  "mentalModel": "Otomatik erişilebilirlik tarayıcıları gerçek klavye engellerinin neredeyse tamamını kaçırdığından CI hattında betikli klavye testleri şarttır.",
+  "sources": [
+    {
+      "name": "Thapa, S. J. (2026, December 1). AI coding agents and web accessibility: Keyboard and screen-reader access to public-benefit forms (arXiv:2612.02028). arXiv.",
+      "type": "HCI Empirical Preprint",
+      "url": "https://arxiv.org/abs/2612.02028"
+    }
+  ],
+  "initialComments": []
+}

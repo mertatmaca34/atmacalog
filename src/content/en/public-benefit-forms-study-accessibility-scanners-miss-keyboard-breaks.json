@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-288",
+  "translationKey": "arxiv-2612-02028-ai-coding-agents-web-accessibility-public-forms",
+  "lang": "en",
+  "slug": "public-benefit-forms-study-accessibility-scanners-miss-keyboard-breaks",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "gundemTitle": "accessibility scanners miss 10 of 10 keyboard barriers on public forms",
+  "title": "Public-Benefit Forms Study: AI Agent PRs Keep Keyboard Flow, Yet Scanners Miss 100% of Planted Keyboard Barriers",
+  "subtitle": "Testing 91 AI agent PRs across three civic form apps found zero keyboard completion breaks, while 14 hand-planted regressions bypassed project linters, tests, and 13 of 14 scanner checks.",
+  "sourcePlatforms": [
+    "arXiv cs.HC (2612.02028)",
+    "Zenodo Replication Archive"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.02028 benchmarks AI agent PRs and planted accessibility breaks",
+      "detail": "Across three open-source public-benefit apps, scripted keyboard and NVDA screen-reader drivers audited 91 merged PRs, 48 commissioned edits, and 14 planted barriers."
+    },
+    "commoditized": {
+      "headline": "Assuming passing CI linters and automated scanners ensure keyboard access",
+      "detail": "Repo linters, security checks, and unit tests missed all 14 planted regressions, and the accessibility scanner flagged only 1 removed label."
+    },
+    "newValue": {
+      "headline": "Scripted end-to-end keyboard completion checks in CI pipelines",
+      "detail": "Running an automated keyboard driver through critical form flows catches trap states and broken focus order before shipping."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 1, 2026 HCI study ([arXiv:2612.02028](https://arxiv.org/abs/2612.02028)) tested whether AI coding agents break keyboard and screen-reader navigation on three open-source public-benefit application forms.",
+      "Surprisingly, merged AI agent pull requests held up well: 0 of 41 form-touching PRs, 0 of 91 UI/form PRs, and 0 of 48 newly commissioned model edits broke keyboard completion, though one PR introduced radio buttons with a non-standard key pattern.",
+      "The real danger sits in test blind spots. When the researcher planted 14 manual barriers (10 keyboard blocks plus 4 stripped assistive labels), repo linters and unit tests caught 0 of 14. An automated [accessibility scanner](https://arxiv.org/abs/2612.02028) (rule-based DOM checker for missing tags or contrast) caught only 1 label issue and 0 of 10 keyboard blocks."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Design systems and civic product teams worry that AI coding PRs silently wreck accessibility, yet we rarely test whether CI pipelines could even catch a real break. In [arXiv:2612.02028](https://arxiv.org/abs/2612.02028), Shirshak Jung Thapa ran scripted keyboard and pointer drivers plus [NVDA](https://arxiv.org/abs/2612.02028) (a widely used free Windows screen reader) speech checks across three open-source benefit-application apps.",
+      "On real merged work, AI coding agents mostly respected form flow. None of 41 merged agent PRs touching form code broke keyboard completion (95% CI: 0% to 9%), and none of 91 UI/form PRs broke it (0% to 4%). All 48 commissioned edits from two models also passed (0% to 7%), save one PR with a non-standard radio-button key pattern.",
+      "The false confidence comes from the verification stack itself. When Thapa planted 14 realistic defects in one application, consisting of 10 keyboard-blocking barriers and 4 losses of assistive metadata, the project linter, security scan, and unit/controller tests flagged zero of 14. The automated accessibility scanner caught only a single removed label and missed every single keyboard barrier.",
+      "Even screen-reader checks showed subtle nuance: recorded NVDA speech lost cues on 10 of 14 planted defects, yet NVDA browse mode bypassed six tested barriers manually where plain keyboard-only users remained completely stuck. Design and engineering leads shipping agent-assisted forms need scripted end-to-end keyboard runs in CI instead of trusting static scans."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Sprint",
+        "title": "Add one scripted keyboard-only end-to-end form test in CI",
+        "detail": "Run a headless browser script that completes your top application or checkout form using Tab, Shift+Tab, Space, and Enter without pointer events."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Pair static accessibility scanners with focus-trap assertions",
+        "detail": "Treat automated DOM scanners as minimum hygiene for labels and contrast rather than proof of keyboard completion."
+      },
+      {
+        "timeframe": "Design QA",
+        "title": "Audit custom radio, modal, and stepper patterns from AI PRs",
+        "detail": "Check custom form widgets during design review for non-standard arrow-key or focus handling that escapes standard linter rules."
+      }
+    ],
+    "watchOut": "The study is a single-author preprint covering three open-source public-benefit apps, so the low AI failure rate (0%–9% upper bound) may not hold in complex proprietary single-page apps."
+  },
+  "mentalModel": "Automated accessibility scanners miss almost every real keyboard barrier, so design teams need scripted keyboard completion tests in CI.",
+  "sources": [
+    {
+      "name": "Thapa, S. J. (2026, December 1). AI coding agents and web accessibility: Keyboard and screen-reader access to public-benefit forms (arXiv:2612.02028). arXiv.",
+      "type": "HCI Empirical Preprint",
+      "url": "https://arxiv.org/abs/2612.02028"
+    }
+  ],
+  "initialComments": []
+}

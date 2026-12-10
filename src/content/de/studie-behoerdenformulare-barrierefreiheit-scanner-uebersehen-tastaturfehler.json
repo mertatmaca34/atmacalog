@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-288",
+  "translationKey": "arxiv-2612-02028-ai-coding-agents-web-accessibility-public-forms",
+  "lang": "de",
+  "slug": "studie-behoerdenformulare-barrierefreiheit-scanner-uebersehen-tastaturfehler",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "gundemTitle": "accessibility-scanner übersehen 10 von 10 tastaturblockaden",
+  "title": "Studie zu Sozialformularen: KI-Agent-PRs halten Tastaturfluss, doch Scanner übersehen 100 % gesetzter Tastaturhürden",
+  "subtitle": "Bei 91 Agent-PRs in drei Open-Source-Formularen brach keine Tastatureingabe ab, doch 14 eingebaute Fehler umgingen Linter, Tests und 13 von 14 Scanner-Checks.",
+  "sourcePlatforms": [
+    "arXiv cs.HC (2612.02028)",
+    "Zenodo Replication Archive"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.02028 prüft KI-Agent-PRs und gesetzte Tastaturbarrieren",
+      "detail": "Skriptgesteuerte Tastatur- und NVDA-Tests prüften drei öffentliche Formular-Apps anhand von 91 gemergten PRs, 48 Auftragsänderungen und 14 Barrieren."
+    },
+    "commoditized": {
+      "headline": "Vertrauen auf grüne Linter und automatische DOM-Scanner",
+      "detail": "Projekt-Linter, Sicherheitschecks und Unit-Tests meldeten 0 von 14 gesetzten Fehlern; der Accessibility-Scanner fand nur 1 fehlendes Label."
+    },
+    "newValue": {
+      "headline": "Skriptbasierte End-to-End-Tastaturtests in der CI-Pipeline",
+      "detail": "Automatisierte Formular-Durchläufe per Tastatur decken Fokusfallen und kaputte Schrittfolgen zuverlässig vor dem Release auf."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine HCI-Studie vom 1. Dezember 2026 ([arXiv:2612.02028](https://arxiv.org/abs/2612.02028)) untersuchte an drei Open-Source-Antragsportalen, ob Code-Änderungen durch KI-Coding-Agenten Tastatur- und Screenreader-Zugänge zerstören.",
+      "Bei den echten Pull Requests blieb die Bedienung intakt: 0 von 41 Formular-PRs, 0 von 91 UI-/Formular-PRs und 0 von 48 beauftragten Modelländerungen brachen den Tastaturabschluss ab; nur ein PR nutzte ein unübliches Radiobutton-Muster.",
+      "Die Lücke liegt in den Prüfwerkzeugen. Von 14 manuell eingesetzten Barrieren (10 Tastaturblockaden plus 4 verlorene Hilfshinweise) fanden Projekt-Linter und Unit-Tests 0 von 14, und ein automatischer [Accessibility-Scanner](https://arxiv.org/abs/2612.02028) (regelbasierter DOM-Prüfer für Labels und Kontrast) meldete nur 1 fehlendes Label und 0 von 10 Tastatursperren."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Designsystem- und Produktteams befürchten, dass KI-Pull-Requests still die Barrierefreiheit brechen, testen aber selten, ob ihre eigene CI echte Brüche überhaupt bemerkt. In [arXiv:2612.02028](https://arxiv.org/abs/2612.02028) prüfte Shirshak Jung Thapa drei Open-Source-Antragsportale mit skriptgesteuerten Tastatur- und Maus-Treibern sowie Sprachaufnahmen des Screenreaders [NVDA](https://arxiv.org/abs/2612.02028) (verbreiteter kostenloser Windows-Screenreader).",
+      "Im produktiven Code blieben die KI-Agenten erstaunlich sauber. Keiner von 41 gemergten Formular-PRs blockierte den Tastaturabschluss (95-%-Konfidenzintervall 0 bis 9 %), keiner von 91 UI-PRs versagte (0 bis 4 %), und auch 48 gezielt erzeugte Modell-Edits liefen durch (0 bis 7 %), abgesehen von einer abweichenden Radiobutton-Tastenlogik.",
+      "Trügerisch wird es bei den Schutznetzen. Als Thapa 14 praxisnahe Fehler einbaute, nämlich 10 Tastatursperren und 4 Informationsverluste für Hilfstechnik, blieben Linter, Security-Scan sowie Unit- und Controller-Tests bei allen 14 stumm. Der Accessibility-Scanner schlug einzig bei einem entfernten Label an und übersah alle 10 Tastaturblockaden.",
+      "Auch NVDA-Tests zeigten ein gespaltenes Bild: In 10 von 14 Fällen fehlten Sprachinfos, doch der NVDA-Browse-Modus umging sechs getestete Hürden, an denen reine Tastaturnutzer komplett scheiterten. Teams sollten daher echte Tastatur-Durchläufe in die CI aufnehmen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Dieser Sprint",
+        "title": "Einen skriptgesteuerten reinen Tastatur-Durchlauf in CI einbauen",
+        "detail": "Führe das wichtigste Antrags- oder Checkout-Formular per Headless-Browser ausschließlich mit Tab, Shift+Tab, Leertaste und Enter aus."
+      },
+      {
+        "timeframe": "In 30 Tagen",
+        "title": "Statische DOM-Scanner durch Fokusfallen-Checks ergänzen",
+        "detail": "Behandle automatische Accessibility-Scanner als Mindestprüfung für Labels und Kontraste statt als Nachweis für Tastaturbedienbarkeit."
+      },
+      {
+        "timeframe": "Design-QA",
+        "title": "Eigene Radio-, Modal- und Stepper-Widgets aus KI-PRs prüfen",
+        "detail": "Kontrolliere im Design-Review benutzerdefinierte Formular-Komponenten auf unübliche Pfeiltasten- oder Fokusführung."
+      }
+    ],
+    "watchOut": "Das Preprint stammt von einem einzelnen Autor und deckt drei Open-Source-Antragsportale ab; in komplexen Single-Page-Apps könnten KI-Fehlerraten höher liegen."
+  },
+  "mentalModel": "Automatische Barrierefreiheits-Scanner übersehen fast jede echte Tastatursperre, weshalb Teams echte Tastatur-Durchläufe in CI brauchen.",
+  "sources": [
+    {
+      "name": "Thapa, S. J. (2026, December 1). AI coding agents and web accessibility: Keyboard and screen-reader access to public-benefit forms (arXiv:2612.02028). arXiv.",
+      "type": "HCI Empirical Preprint",
+      "url": "https://arxiv.org/abs/2612.02028"
+    }
+  ],
+  "initialComments": []
+}

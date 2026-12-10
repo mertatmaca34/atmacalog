@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-288",
+  "translationKey": "arxiv-2612-02028-ai-coding-agents-web-accessibility-public-forms",
+  "lang": "es",
+  "slug": "estudio-formularios-publicos-escaneres-ignoran-barreras-teclado",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-01",
+  "readTimeMinutes": 3,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "gundemTitle": "escáneres de accesibilidad omiten 10 de 10 fallos de teclado en formularios",
+  "title": "Estudio en formularios públicos: los PR de IA mantienen el flujo por teclado, pero los escáneres omiten 100% de barreras implantadas",
+  "subtitle": "Al probar 91 PR de agentes en tres apps cívicas no hubo bloqueos de teclado, pero 14 fallos insertados burlaron linters, pruebas unitarias y 13 de 14 alertas de escáner.",
+  "sourcePlatforms": [
+    "arXiv cs.HC (2612.02028)",
+    "Zenodo Replication Archive"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.02028 audita PR de agentes y fallos sembrados de accesibilidad",
+      "detail": "Con controladores de teclado y lector NVDA en tres apps de ayudas públicas, se evaluaron 91 PR integrados, 48 cambios encargados y 14 barreras manuales."
+    },
+    "commoditized": {
+      "headline": "Confiar en linters y escáneres automáticos para garantizar acceso por teclado",
+      "detail": "Las pruebas unitarias, linters y escáneres de seguridad no detectaron ninguno de los 14 fallos, y el escáner solo vio 1 etiqueta borrada."
+    },
+    "newValue": {
+      "headline": "Pruebas automatizadas de formulario completo solo con teclado en CI",
+      "detail": "Un flujo ejecutado con teclado de principio a fin atrapa bloqueos de foco y atajos rotos antes de publicar cambios."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio publicado el 1 de diciembre de 2026 ([arXiv:2612.02028](https://arxiv.org/abs/2612.02028)) comprobó si los agentes de programación con IA rompen el acceso por teclado y lector de pantalla en tres formularios abiertos de ayudas públicas.",
+      "En los cambios reales integrados, los agentes conservaron la navegación: 0 de 41 PR sobre formularios, 0 de 91 sobre interfaz y 0 de 48 ediciones encargadas rompieron el envío por teclado, aunque un PR usó un patrón atípico en botones de opción.",
+      "El punto ciego apareció en las pruebas del propio proyecto. Al plantar 14 barreras manuales (10 bloqueos de teclado y 4 pérdidas de metadatos asistivos), los linters y pruebas unitarias fallaron en 14 de 14. Un [escáner automático](https://arxiv.org/abs/2612.02028) (reglas DOM sobre etiquetas y contraste) solo detectó 1 etiqueta y 0 de 10 bloqueos de teclado."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los equipos de diseño e ingeniería temen que los PR generados por IA dañen la accesibilidad sin hacer ruido, aunque pocas veces comprueban si su propio pipeline sabría detectarlo. En [arXiv:2612.02028](https://arxiv.org/abs/2612.02028), Shirshak Jung Thapa ejecutó pruebas automatizadas con teclado, puntero y audio del lector [NVDA](https://arxiv.org/abs/2612.02028) (lector de pantalla gratuito estándar en Windows) sobre tres aplicaciones cívicas.",
+      "En el código real ya fusionado, los agentes respetaron la secuencia básica. Ninguno de los 41 PR de formulario rompió el envío por teclado (IC 95%: 0% a 9%), y ninguno de 91 en interfaz falló (0% a 4%). Los 48 cambios encargados a dos modelos también pasaron (0% a 7%), salvo un control radio atípico.",
+      "La falsa seguridad viene de la batería de verificación. Al introducir 14 defectos realistas en una aplicación (10 bloqueos de teclado y 4 omisiones para lectores), ni el linter ni las pruebas unitarias ni el escáner de seguridad marcaron uno solo. El escáner de accesibilidad únicamente detectó una etiqueta eliminada y dejó pasar los 10 bloqueos de teclado.",
+      "Incluso las grabaciones de NVDA mostraron matices: el audio perdió pistas en 10 de los 14 defectos, pero el modo navegación de NVDA sorteó seis barreras probadas a mano mientras un usuario que solo usa teclado quedaba atrapado en las 10. Quien despliega formularios asistidos por IA necesita recorridos completos por teclado en CI."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este sprint",
+        "title": "Añadir un test completo de formulario solo con teclado en CI",
+        "detail": "Configura un navegador sin interfaz que recorra el flujo principal usando únicamente Tab, Shift+Tab, Espacio y Enter sin eventos de ratón."
+      },
+      {
+        "timeframe": "30 días",
+        "title": "Combinar escáneres estáticos con aserciones de trampa de foco",
+        "detail": "Usa los escáneres DOM como higiene básica de contraste y etiquetas, nunca como garantía de operabilidad por teclado."
+      },
+      {
+        "timeframe": "Revisión de diseño",
+        "title": "Auditar selectores radio, modales y pasos creados en PR de IA",
+        "detail": "Revisa controles interactivos propios en busca de manejo atípico de flechas o pérdida de foco que los linters ignoran."
+      }
+    ],
+    "watchOut": "El trabajo es un preprint de un solo autor sobre tres aplicaciones abiertas de trámites públicos; su baja tasa de error (límite superior del 9%) podría subir en aplicaciones SPA más complejas."
+  },
+  "mentalModel": "Los escáneres automáticos omiten casi toda barrera real de teclado, así que el diseño necesita recorridos completos con teclado en CI.",
+  "sources": [
+    {
+      "name": "Thapa, S. J. (2026, December 1). AI coding agents and web accessibility: Keyboard and screen-reader access to public-benefit forms (arXiv:2612.02028). arXiv.",
+      "type": "HCI Empirical Preprint",
+      "url": "https://arxiv.org/abs/2612.02028"
+    }
+  ],
+  "initialComments": []
+}

@@ -1,0 +1,123 @@
+{
+  "id": "SIG-2026-289",
+  "translationKey": "stepfun-step-5-agentic-moe-launch",
+  "lang": "de",
+  "slug": "stepfun-veroeffentlicht-step-5-moe-spart-agenten-tokens-preise",
+  "editorId": "mert-models",
+  "publishedAt": "2026-11-30",
+  "readTimeMinutes": 3,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "gundemTitle": "stepfun bringt step 5: 40 aa-punkte und 63 % weniger tokens für $1/$2,70",
+  "title": "StepFun liefert Step 5 für $1/$2,70: 600B/27B-MoE erreicht 40 im AA Index v5 und spart 63 % Terminal-Bench-Tokens",
+  "subtitle": "Am 30. November mit 1M Kontext gestartet, steigt Step 5 auf 40 Punkte bei Artificial Analysis und senkt Terminal-Bench-4.1-Kosten von $8,69 auf $5,30.",
+  "sourcePlatforms": [
+    "StepFun",
+    "Artificial Analysis (Index v5)",
+    "OpenRouter"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "StepFun veröffentlicht produktives Step-5-API am 30. November 2026",
+      "detail": "Spärliches 600B/27B-MoE mit 1M Kontext, Bild- und Videoeingabe sowie $1,00/$2,70 pro Million Tokens ($0,10 Cache-Read)."
+    },
+    "commoditized": {
+      "headline": "Ausufernde Denk-Schleifen in Coding- und Terminal-Agenten",
+      "detail": "Mit 63 % weniger Ausgabe-Tokens stieg Terminal-Bench 4.1 von 33,8 % auf 44,4 %, während die Aufgabenkosten auf $5,30 fielen."
+    },
+    "newValue": {
+      "headline": "Flottes Routing mit 114–153 tok/s und 90 % Cache-Rabatt",
+      "detail": "Erzielt $1,48 pro AA-Index-Aufgabe bei 7,8 Minuten Laufzeit, liegt bei der Spitzenleistung aber hinter geschlossenen Topmodellen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Am 30. November 2026 hat StepFun das produktive [Step 5](https://platform.stepfun.ai/docs/en/guides/models/step-5) veröffentlicht: ein [Mixture-of-Experts-Modell (MoE)](https://openrouter.ai/stepfun/step-5) mit 600B Gesamt- und 27B aktiven Parametern, 1M Kontextfenster und $1,00/$2,70 API-Preis ($0,10 Cache).",
+      "Der Fokus liegt auf knapperen Denkpfaden. Auf Terminal-Bench 4.1 kletterte die Erfolgsrate gegenüber Step 5 Preview von 33,8 % auf 44,4 %, während der Output-Verbrauch um 63 % und die Aufgabenkosten von $8,69 auf $5,30 sanken.",
+      "Im [Artificial Analysis Index v5](https://artificialanalysis.ai/models/step-5) verbessert sich Step 5 von 29 auf 40 Punkte bei $1,48 pro Aufgabe, 7,8 Minuten Laufzeit und 114 tok/s (153 tok/s über Together auf OpenRouter), liegt aber unter dem Median von 43 in dieser Preisklasse."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agenten-Rechnungen explodieren selten wegen der Grundtarife, sondern weil Denkmodelle über dutzende Tool-Aufrufe hinweg zu viel Text produzieren. Am 30. November 2026 brachte StepFun [Step 5](https://platform.stepfun.ai/docs/en/guides/models/step-5) (`step-5`) exakt dafür heraus: gleicher Tarif von $1,00/$2,70 ($0,10 Cache), aber deutlich kürzere Begründungen.",
+      "Nur 27B der 600B Parameter sind pro Token aktiv, gekoppelt an 1M Eingabekontext (64K Output) für Text, Bilder und MP4-Videos. Das sorgt für Tempo: [Artificial Analysis](https://artificialanalysis.ai/models/step-5) misst 114 tok/s und 7,8 Minuten je Aufgabe (Median: 12,7 Min.), während [OpenRouter](https://openrouter.ai/stepfun/step-5) 153 tok/s über Together und starken Einsatz in Claude Code sowie Codex zeigt.",
+      "Unabhängige Messungen zeigen sowohl den Fortschritt als auch die Grenzen. Step 5 steigt von 29 auf 40 im AA Index v5 und auf 44,4 % in Terminal-Bench 4.1 bei 63 % weniger Output-Tokens, was $1,48 je Index-Aufgabe ergibt. Dennoch liegt der Wert unter dem Median von 43, und MiniMax-M4 (47 bei $1,74) sowie GPT-6.2 Sol (57 bei $1,01) bieten mehr Leistung pro Dollar.",
+      "Über die gesamte AA-Testreihe verbrauchte Step 5 zudem 79,8 Mio. Ausgabe-Tokens gegenüber 71,1 Mio. im Median, und OpenRouter bietet kein EU-Region-Routing. Als flotter multimodaler Worker lohnt sich ein Test, nicht als Hauptplaner."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Reale Aufgabenkosten gegen MiniMax-M4 und Sol testen",
+        "detail": "Bewerte 50 Code- oder Dokumentaufgaben nach Gesamtkosten pro gelöstem Ticket statt nach reinen Million-Token-Preisen."
+      },
+      {
+        "timeframe": "In 14 Tagen",
+        "title": "reasoning_effort von low bis max gezielt abstufen",
+        "detail": "Nutze mittlere oder hohe Stufen für Routineschritte statt jede Agenten-Schleife dauerhaft auf max laufen zu lassen."
+      },
+      {
+        "timeframe": "Compliance-Check",
+        "title": "Datenstandorte vor produktivem EU-Einsatz prüfen",
+        "detail": "Kläre vorab, ob StepFun- oder Together-Endpunkte den eigenen Datenschutzvorgaben genügen, da EU-Routing auf OpenRouter fehlt."
+      }
+    ],
+    "watchOut": "Step 5 erzielt 40 im AA Index v5 (unter dem 43er-Median der >$1-Klasse), erzeugt in der vollen AA-Suite 79,8 Mio. Output-Tokens und bietet auf OpenRouter kein EU-Region-Routing."
+  },
+  "mentalModel": "Step 5 drosselt den Token-Ballast gegenüber dem Preview kräftig, doch GPT-6.2 Sol und MiniMax-M4 liefern weiter mehr Leistung pro Dollar.",
+  "sources": [
+    {
+      "name": "StepFun. (2026, November 30). Step 5 model documentation and capabilities. StepFun Open Platform.",
+      "type": "Official Model Release Docs",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5"
+    },
+    {
+      "name": "Artificial Analysis. (2026, November). Step 5: Intelligence, performance & price analysis (AA Intelligence Index v5). Artificial Analysis.",
+      "type": "Independent Benchmark Evaluation",
+      "url": "https://artificialanalysis.ai/models/step-5"
+    },
+    {
+      "name": "OpenRouter. (2026, November 30). StepFun: Step 5 API pricing, latency, and throughput telemetry. OpenRouter.",
+      "type": "Live API Telemetry & Pricing",
+      "url": "https://openrouter.ai/stepfun/step-5"
+    }
+  ],
+  "initialComments": [],
+  "verdict": {
+    "score": "AA Index 40 · $1/$2,70",
+    "label": "MoE-Benchmark zu Token-Effizienz & Preis",
+    "summary": "Step 5 legt gegenüber Preview um 11 Punkte auf 40 im AA Index v5 zu ($1,48/Aufgabe), bleibt aber hinter MiniMax-M4 (47) und GPT-6.2 Sol (57).",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "40",
+        "baseline": "47 (MiniMax-M4) · 57 (GPT-6.2 Sol)"
+      },
+      {
+        "metric": "Terminal-Bench 4.1",
+        "candidate": "44,4 % (-63 % Output-Tokens)",
+        "baseline": "33,8 % (Step 5 Preview)"
+      },
+      {
+        "metric": "API-Preis (In / Out / Cache)",
+        "candidate": "$1,00 / $2,70 / $0,10",
+        "baseline": "$0,80 / $3,10 (MiniMax-M4)"
+      },
+      {
+        "metric": "AA-Kosten & Zeit pro Aufgabe",
+        "candidate": "$1,48 · 7,8 Min.",
+        "baseline": "$1,74 · 16,6 Min. (MiniMax-M4)"
+      },
+      {
+        "metric": "Durchsatz & Kontextfenster",
+        "candidate": "114 tok/s AA (153 Together) · 1M",
+        "baseline": "1M Kontext · 256K–1M Klasse"
+      }
+    ]
+  }
+}
