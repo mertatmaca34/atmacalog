@@ -231,16 +231,31 @@ export function getPreparedRightRailData(
       readTimeLabel: t.readTimeLabel(s.readTimeMinutes),
     }));
 
+  const previewItemsMap = new Map<string, number>();
+  const previewSignals: Array<{ s: SignalData; dateLabel: string }> = [];
+  for (const item of highSignals.slice(0, 18)) {
+    previewItemsMap.set(item.s.translationKey, 1);
+    previewSignals.push(item);
+  }
+  for (let i = 0; i < signals.length && previewSignals.length < 24; i += 1) {
+    const s = signals[i];
+    if (!previewItemsMap.has(s.translationKey)) {
+      previewItemsMap.set(s.translationKey, 1);
+      previewSignals.push({ s, dateLabel: formattedDates[i] });
+    }
+  }
+
   const assistantPayload = {
     lang,
+    dataUrl: `/${lang}/shell-data.json`,
     profLabels: t.professions as Record<ProfessionKey, string>,
     copy: copy.assistant,
     readTimeSuffix: lang === 'tr' ? 'dk' : lang === 'de' ? 'Min.' : 'min',
-    items: signals.map((s, idx) => ({
+    items: previewSignals.map(({ s, dateLabel }) => ({
       k: s.translationKey,
       t: s.title,
       s: s.slug,
-      d: formattedDates[idx],
+      d: dateLabel,
       m: s.readTimeMinutes,
       p: s.profession,
       sp: s.secondaryProfessions ?? [],

@@ -8,7 +8,7 @@ import { buildSignalJsonLd } from '../../lib/seo';
 import {
   buildLanguageSwitchMap,
   getAllSignals,
-  getGundemSignals,
+  getSignalsByLang,
   type SignalData,
 } from '../../lib/signals';
 
@@ -28,8 +28,7 @@ interface Props {
 const { signal, allSignals } = Astro.props;
 const lang = signal.lang as Lang;
 const t = UI[lang];
-const langSignals = allSignals.filter((s) => s.lang === lang);
-const gundemSignals = getGundemSignals(langSignals);
+const gundemSignals = await getSignalsByLang(lang);
 const langLinks = buildLanguageSwitchMap(allSignals, signal.translationKey);
 const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog.com';
 const articleJsonLd = buildSignalJsonLd(siteBase, lang, signal);
@@ -65,7 +64,7 @@ const rankingContext = getRankingChartContext(signal.translationKey);
           <div class="mt-7 border-t border-[#E6E6E6] pt-6 dark:border-[#202020]">
             <ModelRankingChart
               lang={lang}
-              signals={langSignals}
+              signals={gundemSignals}
               variant="post"
               focusStep={rankingContext.focusStep}
             />

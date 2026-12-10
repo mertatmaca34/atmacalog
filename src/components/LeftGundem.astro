@@ -14,11 +14,23 @@ const { lang, signals, activeSlug } = Astro.props;
 const t = UI[lang];
 const todayLabel = t.sidebarNav.recentWindow;
 const weekLabel = t.sidebarNav.allWindow;
+const INITIAL_GUNDEM_LIMIT = 20;
+const initialSignals = signals.slice(0, INITIAL_GUNDEM_LIMIT);
+const activeSignal =
+  activeSlug && !initialSignals.some((s) => s.slug === activeSlug)
+    ? signals.find((s) => s.slug === activeSlug)
+    : undefined;
+const ssrSignals = activeSignal ? [...initialSignals, activeSignal] : initialSignals;
+const hasMoreGundem = signals.length > initialSignals.length;
 ---
 
 <aside
   id="left-gundem-sidebar"
   tabindex="-1"
+  data-gundem-lang={lang}
+  data-gundem-shell-url={hasMoreGundem ? `/${lang}/shell-data.json` : ''}
+  data-gundem-active-slug={activeSlug || ''}
+  data-gundem-imp-label={t.importanceLabel}
   class="al-scroll-pane z-30 w-[250px] shrink-0 border-r border-[#E6E6E6] bg-[#FAFAFA] px-3.5 py-4 pb-8 focus:outline-none md:h-full md:overflow-y-auto md:overscroll-y-contain dark:border-[#1E1E1E] dark:bg-[#111111]"
 >
   <!-- Independent Scrollable Left Gündem -->
@@ -49,7 +61,7 @@ const weekLabel = t.sidebarNav.allWindow;
 
     <ul id="gundem-items-list" class="space-y-0.5">
       {
-        signals.map((item, idx) => {
+        ssrSignals.map((item, idx) => {
           const isActive = item.slug === activeSlug;
           const shortDate = formatSignalDate(item.publishedAt, lang);
           const isToday = idx < 4;
@@ -141,19 +153,163 @@ const weekLabel = t.sidebarNav.allWindow;
 
 <script is:inline>
   (function () {
+    function getShellData(url) {
+      if (!url) return Promise.resolve(null);
+      if (window.__alShellDataUrl === url && window.__alShellDataPromise) {
+        return window.__alShellDataPromise;
+      }
+      window.__alShellDataUrl = url;
+      window.__alShellDataPromise = fetch(url)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+      return window.__alShellDataPromise;
+    }
+    window.__alGetShellData = getShellData;
+
     function initGundemWindow() {
+      const aside = document.getElementById('left-gundem-sidebar');
+      const listEl = document.getElementById('gundem-items-list');
       const btns = Array.from(document.querySelectorAll('[data-gundem-window]'));
-      const items = Array.from(document.querySelectorAll('[data-gundem-item]'));
-      if (!btns.length || !items.length) return;
+      if (!btns.length || !listEl) return;
+
+      let currentMode = 'week';
+      let hydrated = false;
+      let loading = false;
+
       function setWin(mode) {
+        currentMode = mode;
         btns.forEach((b) => (b.dataset.active = b.getAttribute('data-gundem-window') === mode ? 'true' : 'false'));
+        const items = Array.from(listEl.querySelectorAll('[data-gundem-item]'));
         items.forEach((li) => {
           li.hidden = mode === 'today' && li.getAttribute('data-is-today') !== 'true';
         });
+        if (mode === 'week') ensureHydrated();
       }
+
+      function buildGundemRow(it, lang, impLabel) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const li = document.createElement('li');
+        li.setAttribute('data-gundem-item', '');
+        li.setAttribute('data-is-today', 'false');
+        li.hidden = currentMode === 'today';
+
+        const a = document.createElement('a');
+        a.href = '/' + lang + '/' + it.s + '/';
+        a.setAttribute('data-gundem-tkey', it.k);
+        a.setAttribute('data-read', 'false');
+        a.setAttribute('data-active-item', 'false');
+        a.className =
+          'group flex items-start justify-between gap-2 rounded-md border-l-2 px-2 py-2 text-[13px] leading-[1.35] transition-colors border-transparent text-[#525252] hover:bg-[#F2F2F2] hover:text-[#141414] dark:text-[#9E9E9E] dark:hover:bg-[#181818] dark:hover:text-[#E0E0E0]';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'line-clamp-2';
+        titleSpan.textContent = it.t;
+        a.appendChild(titleSpan);
+
+        const rightCol = document.createElement('span');
+        rightCol.className = 'flex shrink-0 flex-col items-end gap-1 pt-0.5';
+
+        const topRow = document.createElement('span');
+        topRow.className = 'flex items-center gap-1';
+
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('data-gundem-check', '');
+        svg.setAttribute('class', 'h-3 w-3 shrink-0 text-[#8A8A8A] dark:text-[#5E5E5E]');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.5');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        const poly = document.createElementNS(ns, 'polyline');
+        poly.setAttribute('points', '20 6 9 17 4 12');
+        svg.appendChild(poly);
+        topRow.appendChild(svg);
+
+        const timeEl = document.createElement('time');
+        timeEl.setAttribute('datetime', it.dt);
+        timeEl.className = 'font-mono text-[10.5px] whitespace-nowrap tabular-nums text-[#808080] dark:text-[#666666] dark:group-hover:text-[#A3A3A3]';
+        timeEl.textContent = it.d;
+        topRow.appendChild(timeEl);
+        rightCol.appendChild(topRow);
+
+        const score = Math.min(100, Math.max(0, Math.round(it.sc || 0)));
+        const isHigh = score >= 90 || it.sr === 'high';
+        const isStructural = !isHigh && (score >= 82 || it.sr === 'structural');
+        const ariaLabel = impLabel + ': ' + score + '/100 · ' + (it.lb || it.sr || '');
+
+        const scoreWrap = document.createElement('span');
+        scoreWrap.setAttribute('role', 'img');
+        scoreWrap.setAttribute('aria-label', ariaLabel);
+        scoreWrap.title = ariaLabel;
+        scoreWrap.setAttribute('data-signal-score', String(score));
+        scoreWrap.setAttribute('data-signal-strength', it.sr || '');
+        scoreWrap.className = 'inline-flex shrink-0 items-center align-middle whitespace-nowrap leading-none gap-1.5';
+
+        const track = document.createElement('span');
+        track.setAttribute('aria-hidden', 'true');
+        track.className = 'relative overflow-hidden rounded-full bg-[#E5E5E5] dark:bg-[#262626] h-[3px] w-7';
+        const fill = document.createElement('span');
+        fill.className =
+          'block h-full rounded-full ' +
+          (isHigh ? 'bg-[var(--al-accent)]' : isStructural ? 'bg-[#4A4A4A] dark:bg-[#B8B8B8]' : 'bg-[#9A9A9A] dark:bg-[#707070]');
+        fill.style.width = score + '%';
+        track.appendChild(fill);
+        scoreWrap.appendChild(track);
+
+        const num = document.createElement('span');
+        num.className =
+          'font-mono tabular-nums text-[10px] ' +
+          (isHigh
+            ? 'font-semibold text-[var(--al-accent)]'
+            : isStructural
+              ? 'font-medium text-[#525252] dark:text-[#B0B0B0]'
+              : 'text-[#8A8A8A] dark:text-[#707070]');
+        num.textContent = score + '/100';
+        scoreWrap.appendChild(num);
+
+        rightCol.appendChild(scoreWrap);
+        a.appendChild(rightCol);
+        li.appendChild(a);
+        return li;
+      }
+
+      function ensureHydrated() {
+        if (hydrated || loading || !aside) return;
+        const shellUrl = aside.getAttribute('data-gundem-shell-url');
+        if (!shellUrl) {
+          hydrated = true;
+          return;
+        }
+        loading = true;
+        const lang = aside.getAttribute('data-gundem-lang') || 'tr';
+        const impLabel = aside.getAttribute('data-gundem-imp-label') || 'Importance';
+        getShellData(shellUrl).then(function (payload) {
+          loading = false;
+          if (!payload || !Array.isArray(payload.gundem) || hydrated) return;
+          hydrated = true;
+          const existingKeys = new Set(
+            Array.from(listEl.querySelectorAll('[data-gundem-tkey]')).map((el) => el.getAttribute('data-gundem-tkey'))
+          );
+          const frag = document.createDocumentFragment();
+          payload.gundem.forEach(function (it) {
+            if (!it || existingKeys.has(it.k)) return;
+            existingKeys.add(it.k);
+            frag.appendChild(buildGundemRow(it, lang, impLabel));
+          });
+          listEl.appendChild(frag);
+          if (window.__atmacalogSyncDom) window.__atmacalogSyncDom();
+        });
+      }
+
       btns.forEach((b) => b.addEventListener('click', () => setWin(b.getAttribute('data-gundem-window'))));
-      // Default to 'week' so all 6 trending topics show immediately, click 'today' to narrow
-      setWin('week');
+      if (aside) {
+        aside.addEventListener('scroll', ensureHydrated, { passive: true, once: true });
+        aside.addEventListener('pointerenter', ensureHydrated, { passive: true, once: true });
+        aside.addEventListener('focusin', ensureHydrated, { passive: true, once: true });
+      }
+      btns.forEach((b) => (b.dataset.active = b.getAttribute('data-gundem-window') === 'week' ? 'true' : 'false'));
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGundemWindow);
     else initGundemWindow();

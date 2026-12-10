@@ -63,9 +63,14 @@ export function countSignalsByInterest(
   return counts;
 }
 
+let cachedAllSignals: SignalData[] | null = null;
+let cachedSignalsByLang: Map<Lang, SignalData[]> | null = null;
+let cachedLangSwitchByKey: Map<string, Record<Lang, string>> | null = null;
+
 export async function getAllSignals(): Promise<SignalData[]> {
+  if (import.meta.env.PROD && cachedAllSignals) return cachedAllSignals;
   const entries = await getCollection('signals');
-  return entries
+  const sorted = entries
     .map((entry) => entry.data)
     .sort(
       (a, b) =>
@@ -74,10 +79,26 @@ export async function getAllSignals(): Promise<SignalData[]> {
         STRENGTH_RANK[b.signalStrength] - STRENGTH_RANK[a.signalStrength] ||
         a.id.localeCompare(b.id)
     );
+  if (import.meta.env.PROD) {
+    cachedAllSignals = sorted;
+  }
+  return sorted;
 }
 
 export async function getSignalsByLang(lang: Lang): Promise<SignalData[]> {
+  if (import.meta.env.PROD && cachedSignalsByLang) {
+    return cachedSignalsByLang.get(lang) ?? [];
+  }
   const all = await getAllSignals();
+  if (import.meta.env.PROD) {
+    const byLang = new Map<Lang, SignalData[]>();
+    for (const l of SUPPORTED_LANGS) byLang.set(l, []);
+    for (const s of all) {
+      byLang.get(s.lang as Lang)?.push(s);
+    }
+    cachedSignalsByLang = byLang;
+    return byLang.get(lang) ?? [];
+  }
   return all.filter((signal) => signal.lang === lang);
 }
 
@@ -104,10 +125,27 @@ export function buildLanguageSwitchMap(
   allSignals: SignalData[],
   translationKey?: string
 ): Record<Lang, string> {
+  if (!translationKey) return buildStaticLangLinks();
+
+  if (import.meta.env.PROD && cachedLangSwitchByKey) {
+    return cachedLangSwitchByKey.get(translationKey) ?? buildStaticLangLinks();
+  }
+
+  if (import.meta.env.PROD) {
+    const byKey = new Map<string, Record<Lang, string>>();
+    for (const s of allSignals) {
+      let rec = byKey.get(s.translationKey);
+      if (!rec) {
+        rec = buildStaticLangLinks();
+        byKey.set(s.translationKey, rec);
+      }
+      rec[s.lang as Lang] = `/${s.lang}/${s.slug}/`;
+    }
+    cachedLangSwitchByKey = byKey;
+    return byKey.get(translationKey) ?? buildStaticLangLinks();
+  }
+
   const map = buildStaticLangLinks();
-
-  if (!translationKey) return map;
-
   for (const lang of SUPPORTED_LANGS) {
     const match = allSignals.find(
       (s) => s.lang === lang && s.translationKey === translationKey

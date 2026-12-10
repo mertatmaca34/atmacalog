@@ -194,6 +194,8 @@ const {
       }
 
       var items = Array.isArray(data.items) ? data.items : [];
+      var dataUrl = data.dataUrl || '';
+      var fullLoaded = false;
       var lang = data.lang || 'en';
       var profLabels = data.profLabels || {};
       var copy = data.copy || {};
@@ -311,6 +313,20 @@ const {
         return li;
       }
 
+      function ensureFullAssistantData() {
+        if (fullLoaded || !dataUrl) return;
+        fullLoaded = true;
+        var loader = window.__alGetShellData
+          ? window.__alGetShellData(dataUrl)
+          : fetch(dataUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        Promise.resolve(loader).then(function (payload) {
+          if (payload && Array.isArray(payload.assistant) && payload.assistant.length > items.length) {
+            items = payload.assistant;
+            renderAssistant();
+          }
+        });
+      }
+
       function renderAssistant() {
         var reads = readStoredSet('atmacalog-read-v1');
         var scoped = items.filter(function (it) {
@@ -328,6 +344,10 @@ const {
             unreadOther.push(it);
           }
         });
+
+        if (!fullLoaded && dataUrl && ((activeInterests && activeInterests.length > 0) || unreadHigh.length < 3)) {
+          ensureFullAssistantData();
+        }
 
         if (scopeBadge) {
           scopeBadge.textContent = formatScopeLabel(activeInterests);
