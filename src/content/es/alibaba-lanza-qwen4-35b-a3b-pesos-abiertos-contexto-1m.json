@@ -1,0 +1,111 @@
+{
+  "id": "SIG-2026-299",
+  "translationKey": "alibaba-qwen4-35b-a3b-open-weights-launch",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-04",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Alibaba Qwen",
+    "Hugging Face",
+    "Artificial Analysis (Index v5)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "alibaba-lanza-qwen4-35b-a3b-pesos-abiertos-contexto-1m",
+  "gundemTitle": "alibaba lanza qwen4-35b-a3b abierto bajo apache 2.0 con 3b activos y 1m contexto",
+  "title": "Alibaba Lanza Qwen4-35B-A3B Bajo Apache 2.0 Con 3B Activos",
+  "subtitle": "El primer modelo abierto Qwen4 logra 25 puntos en AA Index v5 a $0,06/$0,36 por millón, aunque su verbosidad ralentiza las tareas.",
+  "shift": {
+    "trigger": {
+      "headline": "Alibaba publica Qwen4-35B-A3B abierto con ventana de 1M",
+      "detail": "Combina 35B totales y 3B activos MoE con Gated DeltaNet y Qwen Sparse Attention."
+    },
+    "commoditized": {
+      "headline": "Pagar tarifas propietarias medias para contexto largo multimodal",
+      "detail": "Lidera los 17 modelos abiertos de 4B-40B en AA Index v5 con precio de $0,06 entrada y $0,36 salida."
+    },
+    "newValue": {
+      "headline": "MoE multimodal local preciso frente a alta verbosidad en modo Xhigh",
+      "detail": "Alcanza 153 tok/s y 86,9% en GPQA Diamond, pero emite 205k tokens por tarea en AA Index."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Alibaba publicó [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), el primer modelo de pesos abiertos de la serie Qwen4 bajo licencia Apache 2.0, uniendo 35B totales (3B activos) con entrada de texto, imagen y vídeo y 1M de contexto.",
+      "En [Artificial Analysis Index v5](https://artificialanalysis.ai/models/qwen4-35b-a3b), la versión Xhigh obtuvo 25 puntos (primera de 17 en el rango 4B-40B), ofreciendo alto rendimiento científico y de código a $0,06/$0,36 por millón de tokens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La arquitectura prioriza el ahorro de memoria en secuencias largas mezclando atención lineal Gated DeltaNet y Qwen Sparse Attention en proporción 3:1 junto a una tabla de embeddings de 20B. Esto permite servir contextos de 1M en clústeres vLLM o SGLang con menor huella de caché.",
+      "La medición independiente revela un claro compromiso entre velocidad bruta y extensión de respuesta. Aunque genera a 153 tokens por segundo, el modo Xhigh emite 205k tokens por tarea (frente a 86k de mediana) y tarda 22,3 minutos de media por tarea."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Comparar Qwen4-35B-A3B en esfuerzo estándar y Xhigh",
+        "detail": "Medir gasto y latencia en repositorios o documentos de más de 100k tokens en vLLM u OpenRouter."
+      },
+      {
+        "timeframe": "Control de Coste",
+        "title": "Limitar tokens de razonamiento en rutas interactivas",
+        "detail": "Reservar el modo Xhigh para procesos por lotes y no para chats en vivo."
+      }
+    ],
+    "watchOut": "En modo Xhigh genera 205k tokens de salida por tarea y promedia 22,3 minutos en AA Index, por encima de la mediana de 16,2 minutos."
+  },
+  "mentalModel": "Qwen4-35B-A3B condensa razonamiento multimodal fuerte en 3B activos, siempre que se controle la verbosidad de Xhigh.",
+  "sources": [
+    {
+      "name": "Qwen Team. (2026, December 4). Qwen/Qwen4-35B-A3B model card and weights. Hugging Face.",
+      "type": "Lanzamiento Oficial de Modelo Abierto",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December). Qwen4 35B A3B: Intelligence, performance & price analysis (Index v5.0.2). Artificial Analysis.",
+      "type": "Evaluación Independiente",
+      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+    }
+  ],
+  "verdict": {
+    "score": "AA 25 · $0.06/$0.36",
+    "label": "Resumen de Benchmarks Abiertos 4B-40B",
+    "summary": "Qwen4-35B-A3B lidera la categoría abierta 4B-40B con 25 en AA Index v5 y 153 tok/s, aunque 205k tokens por tarea elevan el tiempo total.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "25 (Xhigh · #1 de 17 en 4B-40B)",
+        "baseline": "11 (mediana 4B-40B) · 43 (Qwen4 Max)"
+      },
+      {
+        "metric": "GPQA Diamond / DeepSWE v1.1",
+        "candidate": "86,9% GPQA · 61,8% DeepSWE",
+        "baseline": "21,2% Terminal-Bench 4.1 (AA)"
+      },
+      {
+        "metric": "Velocidad y Tiempo por Tarea",
+        "candidate": "153 tok/s · 22,3 min/tarea",
+        "baseline": "16,2 min/tarea (mediana 4B-40B)"
+      },
+      {
+        "metric": "Precio API y Coste AA",
+        "candidate": "$0,06 / $0,36 por 1M · $0,55/tarea",
+        "baseline": "$0,13 / $0,31 por 1M (mediana)"
+      },
+      {
+        "metric": "Contexto y Licencia",
+        "candidate": "984k AA (1M) · Apache 2.0",
+        "baseline": "35B totales / 3B activos MoE"
+      }
+    ]
+  }
+}

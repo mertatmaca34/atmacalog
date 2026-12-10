@@ -1,0 +1,111 @@
+{
+  "id": "SIG-2026-299",
+  "translationKey": "alibaba-qwen4-35b-a3b-open-weights-launch",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-04",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Alibaba Qwen",
+    "Hugging Face",
+    "Artificial Analysis (Index v5)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "alibaba-qwen4-35b-a3b-acik-agirlikli-1m-baglam-modeli",
+  "gundemTitle": "alibaba apache 2.0 lisansli 3b aktif parametreli qwen4-35b-a3b modelini yayinladi",
+  "title": "Alibaba, 3B Aktif Parametreli Açık Qwen4-35B-A3B Modelini Yayınladı",
+  "subtitle": "Qwen4 ailesinin ilk açık ağırlıklı üyesi AA Index v5 puanında 25 seviyesine çıkarken Xhigh modundaki uzun çıktı hızı düşürüyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Alibaba, Apache 2.0 lisanslı 1M bağlamlı Qwen4-35B-A3B modelini açtı",
+      "detail": "35B toplam ve 3B aktif MoE yapısını Gated DeltaNet ile Qwen Sparse Attention katmanlarıyla birleştiriyor."
+    },
+    "commoditized": {
+      "headline": "Uzun çok modlu yönlendirmeler için pahalı kapalı orta segment modelleri",
+      "detail": "4B-40B açık modeller arasında AA Index v5 birincisi olup milyon token başına $0,06/$0,36 fiyatla çalışıyor."
+    },
+    "newValue": {
+      "headline": "Düşük maliyetli yerel çok modlu MoE ile Xhigh token uzunluğu dengesi",
+      "detail": "153 tok/s hıza ve %86,9 GPQA Diamond puanına ulaşsa da AA görevinde 205k çıktı üretiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Alibaba, Qwen4 serisinin Apache 2.0 lisanslı ilk açık ağırlıklı modeli [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) sürümünü yayınladı; model 35B toplam (3B aktif) parametreyle metin, görsel ve video girdisini 1M bağlamda işliyor.",
+      "[Artificial Analysis Index v5](https://artificialanalysis.ai/models/qwen4-35b-a3b) testinde Xhigh ayarıyla 25 puan alarak 4B-40B açık ağırlıklı 17 model arasında birinci sıraya yerleşti ve $0,06/$0,36 maliyet sundu."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mimari uzun bağlamda bellek yükünü azaltmak için 3:1 oranında Gated DeltaNet doğrusal dikkat ile Qwen Sparse Attention katmanlarını 20B boyutlu N-gram gömme tablosuyla birleştiriyor. Bu sayede vLLM ve SGLang sunucuları 1M bağlamı yoğun modellere kıyasla çok daha küçük önbellekle servis edebiliyor.",
+      "Bağımsız ölçümler ise hız ile çıktı uzunluğu arasında net bir denge ortaya koyuyor. Saniyede 153 token üretmesine karşın Xhigh modu görev başına 205k çıktı tokenı (medyan 86k) üretiyor ve AA görev süresini ortalama 22,3 dakikaya çıkarıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Standart ve Xhigh modlarını karşılaştırın",
+        "detail": "100k üstü kod veya çok modlu istemlerde vLLM ve OpenRouter üzerinden token harcamasını ölçün."
+      },
+      {
+        "timeframe": "Maliyet Kontrolü",
+        "title": "Canlı sohbet uçlarında düşünme bütçesini sınırlayın",
+        "detail": "Yüksek çıktı üreten Xhigh modunu yalnızca çevrimdışı toplu işlere ayırın."
+      }
+    ],
+    "watchOut": "Xhigh ayarında görev başına 205k çıktı tokenı üretmesi nedeniyle AA Index görev süresi 22,3 dakikaya çıkıyor (sınıf medyanı 16,2 dakika)."
+  },
+  "mentalModel": "Qwen4-35B-A3B, Xhigh çıktı uzunluğu sınırlandığı sürece 3B aktif parametreyle güçlü çok modlu muhakeme sunuyor.",
+  "sources": [
+    {
+      "name": "Qwen Team. (2026, December 4). Qwen/Qwen4-35B-A3B model card and weights. Hugging Face.",
+      "type": "Resmi Açık Ağırlıklı Model Sürümü",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December). Qwen4 35B A3B: Intelligence, performance & price analysis (Index v5.0.2). Artificial Analysis.",
+      "type": "Bağımsız Benchmark Değerlendirmesi",
+      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+    }
+  ],
+  "verdict": {
+    "score": "AA 25 · $0.06/$0.36",
+    "label": "4B-40B Açık Model Benchmark Özeti",
+    "summary": "Qwen4-35B-A3B, 25 AA Index v5 puanı ve 153 tok/s hızla açık 4B-40B sınıfında lider olsa da 205k çıktı tokenı süreyi uzatıyor.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "25 (Xhigh · 4B-40B içinde 1/17)",
+        "baseline": "11 (4B-40B medyan) · 43 (Qwen4 Max)"
+      },
+      {
+        "metric": "GPQA Diamond / DeepSWE v1.1",
+        "candidate": "%86,9 GPQA · %61,8 DeepSWE",
+        "baseline": "%21,2 Terminal-Bench 4.1 (AA)"
+      },
+      {
+        "metric": "Üretim Hızı ve Görev Süresi",
+        "candidate": "153 tok/s · 22,3 dk/görev",
+        "baseline": "16,2 dk/görev (sınıf medyanı)"
+      },
+      {
+        "metric": "API Fiyatı ve AA Görev Maliyeti",
+        "candidate": "$0,06 / $0,36 (1M) · $0,55/görev",
+        "baseline": "$0,13 / $0,31 (sınıf medyanı)"
+      },
+      {
+        "metric": "Bağlam Penceresi ve Lisans",
+        "candidate": "984k AA (1M) · Apache 2.0",
+        "baseline": "35B toplam / 3B aktif MoE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-298",
+  "translationKey": "nodejs-december-2026-lts-security-releases",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Node.js Project",
+    "OpenJS Foundation"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "nodejs-correctifs-securite-decembre-2026-lts-26-24-22",
+  "gundemTitle": "node.js publie des correctifs critiques sur les branches lts 26, 24 et 22",
+  "title": "Node.js Publie des Correctifs Urgents sur les Branches LTS 26, 24 et 22",
+  "subtitle": "Les versions de sécurité corrigent quatre failles élevées dans HTTP/2, la renégociation TLS et le blocage PEM.",
+  "shift": {
+    "trigger": {
+      "headline": "Node.js déploie les versions v26.15.0, v24.24.0 et v22.24.0",
+      "detail": "Corrige quatre CVE élevées ainsi que des failles moyennes mémoire HTTP/2 et mTLS SNI."
+    },
+    "commoditized": {
+      "headline": "Reporter les mises à jour mineures Node.js en production exposée",
+      "detail": "Un client anonyme peut faire planter HTTP/2 ou figer la boucle d'événements via une clé PEM."
+    },
+    "newValue": {
+      "headline": "Mise à niveau LTS immédiate pour HTTP/2, TLS et SAN IPv6",
+      "detail": "Ferme les CVE-2026-143941 à 143948 et corrige d'anciens correctifs TLS/proxy incomplets."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le projet Node.js a publié les [correctifs de sécurité du 9 décembre](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) pour les branches LTS [v26.15.0](https://nodejs.org/en/blog/release/v26.15.0), v24.24.0 et v22.24.0 afin de combler quatre failles élevées.",
+      "Les serveurs exposés risquent des plantages HTTP/2 sans authentification, une usurpation TLS lors de la renégociation, un contournement IPv6 SAN et un blocage complet de la boucle d'événements via des clés PEM."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Deux failles élevées menacent directement la disponibilité. CVE-2026-143941 déclenche une erreur mémoire lorsqu'un client réinitialise une lecture `respondWithFD()`, et CVE-2026-143948 fige OpenSSL sur l'entrée standard face à une clé publique PEM dotée d'en-têtes chiffrés.",
+      "Les deux autres correctifs majeurs ferment des failles de confiance TLS. CVE-2026-143942 laisse `socket.authorized` à true après passage à un certificat non approuvé, tandis que CVE-2026-143943 contourne la vérification SAN pour des adresses `[::1]`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Aujourd'hui",
+        "title": "Mettre à jour les images Node.js LTS en production",
+        "detail": "Déployer v26.15.0, v24.24.0 ou v22.24.0 sur les passerelles et API exposées."
+      },
+      {
+        "timeframe": "48 Heures",
+        "title": "Auditer mTLS, respondWithFD() et le parsing PEM",
+        "detail": "Vérifier les configurations `requestCert`, le streaming HTTP/2 et les entrées `crypto` externes."
+      }
+    ],
+    "watchOut": "Plusieurs correctifs réparent des remédiations 2026 incomplètes, imposant une vérification des contextes SNI mTLS et des proxies."
+  },
+  "mentalModel": "Des resets HTTP/2 ou clés PEM forgées peuvent bloquer les serveurs Node.js LTS non mis à jour.",
+  "sources": [
+    {
+      "name": "The Node.js Project. (2026, December 9). Wednesday, December 9, 2026 security releases. Node.js.",
+      "type": "Bulletin de Sécurité Officiel",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "name": "The Node.js Project. (2026, December 9). Node.js 26.15.0 (LTS) release notes. Node.js.",
+      "type": "Version Runtime Officielle",
+      "url": "https://nodejs.org/en/blog/release/v26.15.0"
+    }
+  ]
+}

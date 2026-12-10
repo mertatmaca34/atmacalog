@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-298",
+  "translationKey": "nodejs-december-2026-lts-security-releases",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Node.js Project",
+    "OpenJS Foundation"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "nodejs-aralik-2026-lts-26-24-22-guvenlik-guncellemeleri",
+  "gundemTitle": "node.js 26, 24 ve 22 lts surumleri icin acil aralik guvenlik yamasi yayinladi",
+  "title": "Node.js, 26, 24 ve 22 LTS Sürümleri İçin Acil Güvenlik Yaması Yayınladı",
+  "subtitle": "Çarşamba güvenlik paketleri HTTP/2 çökmesi, TLS sertifika atlatma ve PEM olay döngüsü kilitlenmesi dahil dört yüksek riskli açığı kapatıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Node.js v26.15.0, v24.24.0 ve v22.24.0 güvenlik sürümleri çıktı",
+      "detail": "Dört yüksek riskli CVE ile birlikte orta seviye HTTP/2 bellek ve SNI mTLS açıklarını kapatıyor."
+    },
+    "commoditized": {
+      "headline": "İnternete açık Node.js sunucularında küçük LTS yamalarını ertelemek",
+      "detail": "Kimliksiz istemciler HTTP/2 akışını sıfırlayarak veya PEM anahtarıyla sunucuyu kilitleyebiliyor."
+    },
+    "newValue": {
+      "headline": "HTTP/2, TLS yeniden anlaşma ve IPv6 SAN denetimlerinde acil koruma",
+      "detail": "CVE-2026-143941 ile 143948 arası açıkları ve önceki eksik yamaları tek seferde gideriyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Node.js Projesi, aktif LTS hatları [v26.15.0](https://nodejs.org/en/blog/release/v26.15.0), v24.24.0 ve v22.24.0 için dört yüksek riskli açığı kapatan [9 Aralık güvenlik yamalarını](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) yayınladı.",
+      "Yamasız sunucular kimliksiz HTTP/2 çökmelerine, TLS yeniden anlaşma taklidine, köşeli IPv6 adres atlatmalarına ve PEM açık anahtarlarıyla olay döngüsü donmalarına açık kalıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Yüksek riskli açıkların ikisi doğrudan erişilebilirliği hedef alıyor. CVE-2026-143941, bir istemci bekleyen `respondWithFD()` dosya okumasını kestiğinde sunucuyu bellek hatasıyla düşürüyor; CVE-2026-143948 ise şifreli başlık taşıyan bir PEM açık anahtarında OpenSSL üzerinden tüm olay döngüsünü kilitliyor.",
+      "Diğer iki yüksek yama TLS doğrulama zincirindeki boşlukları kapatıyor. CVE-2026-143942 güvensiz sertifikaya geçilse bile `socket.authorized` değerini doğru tutuyor, CVE-2026-143943 ise `[::1]` biçimli IPv6 adreslerinde IP SAN denetimini atlayarak sahte sertifika kabulüne yol açıyordu."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": "Üretim Node.js imajlarını güncel LTS etiketlerine çekin",
+        "detail": "API geçitleri ve arka uçlarda v26.15.0, v24.24.0 veya v22.24.0 sürümlerine geçin."
+      },
+      {
+        "timeframe": "48 Saat",
+        "title": "mTLS, respondWithFD() ve PEM anahtar girdilerini denetleyin",
+        "detail": "`requestCert` ayarlarını, HTTP/2 dosya yanıtlarını ve dış `crypto` girdilerini kontrol edin."
+      }
+    ],
+    "watchOut": "Bazı yamalar 2026 içindeki eksik düzeltmeleri tamamladığı için özel SNI mTLS ve vekil sunucu ayarları ayrıca doğrulanmalı."
+  },
+  "mentalModel": "Özel hazırlanmış HTTP/2 kesintileri ve PEM anahtarları yamasız Node.js LTS sunucularını anında kilitleyebiliyor.",
+  "sources": [
+    {
+      "name": "The Node.js Project. (2026, December 9). Wednesday, December 9, 2026 security releases. Node.js.",
+      "type": "Resmi Güvenlik Bülteni",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "name": "The Node.js Project. (2026, December 9). Node.js 26.15.0 (LTS) release notes. Node.js.",
+      "type": "Resmi Çalışma Zamanı Sürümü",
+      "url": "https://nodejs.org/en/blog/release/v26.15.0"
+    }
+  ]
+}

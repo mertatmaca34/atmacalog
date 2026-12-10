@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-298",
+  "translationKey": "nodejs-december-2026-lts-security-releases",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Node.js Project",
+    "OpenJS Foundation"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "nodejs-december-2026-security-releases-lts-26-24-22",
+  "gundemTitle": "node.js ships december security patches across lts 26, 24, and 22",
+  "title": "Node.js Ships Urgent December Security Patches Across LTS Lines 26, 24, and 22",
+  "subtitle": "Wednesday security releases fix four high-severity HTTP/2, TLS authentication, and PEM event-loop flaws across supported production runtimes.",
+  "shift": {
+    "trigger": {
+      "headline": "Node.js ships v26.15.0, v24.24.0, and v22.24.0 security releases",
+      "detail": "Patches four high-severity CVEs alongside medium HTTP/2 memory and SNI mTLS flaws."
+    },
+    "commoditized": {
+      "headline": "Deferring minor runtime bumps on exposed Node.js services",
+      "detail": "Unauthenticated clients can crash HTTP/2 file servers or freeze event loops via crafted PEM keys."
+    },
+    "newValue": {
+      "headline": "Immediate LTS patching across HTTP/2, TLS renegotiation, and IPv6 SAN checks",
+      "detail": "Closes CVE-2026-143941 through 143948 and fixes incomplete earlier TLS/proxy remediations."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "The Node.js Project shipped emergency [December 9 security releases](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) for active LTS lines [v26.15.0](https://nodejs.org/en/blog/release/v26.15.0), v24.24.0, and v22.24.0 to patch four high-severity vulnerabilities and multiple medium flaws.",
+      "Exposed servers face unauthenticated HTTP/2 crashes, TLS client-certificate renegotiation impersonation, bracketed IPv6 hostname bypasses, and event-loop freezes triggered by crafted PEM public keys."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Two high-severity bugs hit availability with trivial remote triggers. CVE-2026-143941 causes a segfault when an HTTP/2 client resets a pending `respondWithFD()` file read, while CVE-2026-143948 lets an encrypted-header PEM public key block the event loop synchronously via OpenSSL.",
+      "The remaining high-severity patches close TLS trust leaks across renegotiation and IPv6 endpoints. CVE-2026-143942 keeps `socket.authorized` true after switching to an untrusted client certificate, and CVE-2026-143943 skips IP SAN matching for bracketed `[::1]` URLs, while medium fixes address HTTP/2 memory leaks and SNI mTLS overrides."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Today",
+        "title": "Upgrade production Node.js images to patched LTS tags",
+        "detail": "Roll out v26.15.0, v24.24.0, or v22.24.0 across API gateways and edge workers."
+      },
+      {
+        "timeframe": "48 Hours",
+        "title": "Audit mTLS, HTTP/2 file responses, and PEM key parsers",
+        "detail": "Verify `requestCert` setups, `respondWithFD()` usage, and untrusted `crypto` key inputs."
+      }
+    ],
+    "watchOut": "Several medium and high CVEs stem from incomplete fixes to earlier 2026 advisories, so services using custom SNI mTLS or proxy redaction need immediate verification."
+  },
+  "mentalModel": "Crafted HTTP/2 resets and PEM keys can crash or stall unpatched Node.js LTS servers, making this patch cycle urgent.",
+  "sources": [
+    {
+      "name": "The Node.js Project. (2026, December 9). Wednesday, December 9, 2026 security releases. Node.js.",
+      "type": "Official Security Advisory",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "name": "The Node.js Project. (2026, December 9). Node.js 26.15.0 (LTS) release notes. Node.js.",
+      "type": "Official Runtime Release",
+      "url": "https://nodejs.org/en/blog/release/v26.15.0"
+    }
+  ]
+}

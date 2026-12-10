@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-300",
+  "translationKey": "github-copilot-fusion-multi-model-router-ga",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-07",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub Blog",
+    "Artificial Analysis"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "github-copilot-fusion-ga-multi-model-router-one-third-cost",
+  "gundemTitle": "github copilot fusion hits ga, ranks #1 coding agent at one-third cost",
+  "title": "GitHub Copilot Fusion Launches GA as Turn-Level Router at One-Third Opus Cost",
+  "subtitle": "Now live across Copilot plans, Fusion routes each coding turn across Single, Cascade, and Critique plans while preserving prompt caches.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub ships Copilot Fusion GA with Standard, High, and Max tiers",
+      "detail": "Scores 71.2% on Terminal-Bench 4.1 and #1 on AA Coding Agent Index at one-third Claude Opus 5.5 cost."
+    },
+    "commoditized": {
+      "headline": "Locking an entire hour-long coding session onto one expensive model",
+      "detail": "Routine file reads and test runs burn frontier budgets while naive switching breaks 90% of prompt caches."
+    },
+    "newValue": {
+      "headline": "Root-model conversation ownership paired with read-only cascade judges",
+      "detail": "Keeping one root model cut session switches from 52% to 37% while keeping cache prefixes warm."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub made [Copilot Fusion](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) generally available across all Copilot tiers, introducing a turn-by-turn router that ranks first on the Artificial Analysis Coding Agent Index at roughly a third of Claude Code Opus 5.5 cost.",
+      "On Terminal-Bench 4.1, Fusion Max reached a 71.2% resolution rate, beating standalone Opus 5.5 and Fable 5.2 by 5.4 points while cutting task spend by 57% and 88%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Multi-model agent routers often backfire because switching models mid-session invalidates provider prompt caches and forces full-history re-billing. GitHub telemetry showed naive model switching dropped full cache hits from roughly 9 in 10 turns down to 1 in 10.",
+      "Copilot Fusion fixes that bottleneck by keeping one root model in charge of the main conversation while judges and cross-family critics inspect work as read-only sidecars. Combined with hysteresis that cut root switches from 52% to 37% of turns, teams capture cascade savings without re-paying prefix tokens."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Sprint",
+        "title": "Split coding tasks across Standard, High, and Max tiers",
+        "detail": "Default routine edits to Fusion Standard or High and reserve Fusion Max for multi-step migrations."
+      },
+      {
+        "timeframe": "Platform Eng",
+        "title": "Audit custom agent routers for prompt-cache invalidation",
+        "detail": "Keep one persistent root model on internal orchestrators and isolate critics to read-only calls."
+      }
+    ],
+    "watchOut": "Fusion Max opens over 150 routing plans that can still trigger costly frontier switches if developers force Max on trivial file edits."
+  },
+  "mentalModel": "Per-turn model routing only saves money when one root model owns the conversation prefix and protects prompt-cache hits.",
+  "sources": [
+    {
+      "name": "GitHub Staff. (2026, December 7). Copilot Fusion: #1 among coding agents, at one-third the cost. The GitHub Blog.",
+      "type": "Official Engineering Release",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+    }
+  ]
+}

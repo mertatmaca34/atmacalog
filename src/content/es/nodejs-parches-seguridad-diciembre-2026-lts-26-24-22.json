@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-298",
+  "translationKey": "nodejs-december-2026-lts-security-releases",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Node.js Project",
+    "OpenJS Foundation"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "nodejs-parches-seguridad-diciembre-2026-lts-26-24-22",
+  "gundemTitle": "node.js lanza parches urgentes de diciembre en las ramas lts 26, 24 y 22",
+  "title": "Node.js Lanza Parches Urgentes de Diciembre en Ramas LTS 26, 24 y 22",
+  "subtitle": "Las versiones de seguridad corrigen cuatro fallos críticos altos en HTTP/2, autenticación TLS y bloqueo del bucle por claves PEM.",
+  "shift": {
+    "trigger": {
+      "headline": "Node.js publica v26.15.0, v24.24.0 y v22.24.0 de seguridad",
+      "detail": "Corrige cuatro CVE de gravedad alta junto a fallos medios en memoria HTTP/2 y mTLS por SNI."
+    },
+    "commoditized": {
+      "headline": "Aplazar actualizaciones menores de Node.js en servidores expuestos",
+      "detail": "Clientes sin autenticar pueden tumbar procesos HTTP/2 o congelar el bucle de eventos con claves PEM."
+    },
+    "newValue": {
+      "headline": "Actualización inmediata de LTS para HTTP/2, TLS e IPv6 SAN",
+      "detail": "Cierra CVE-2026-143941 a 143948 y corrige remediaciones previas incompletas en TLS y proxies."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El proyecto Node.js publicó los [parches de seguridad del 9 de diciembre](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) para las líneas LTS [v26.15.0](https://nodejs.org/en/blog/release/v26.15.0), v24.24.0 y v22.24.0, resolviendo cuatro vulnerabilidades altas y varias medias.",
+      "Los servidores sin parchear quedan expuestos a caídas remotas en HTTP/2, suplantación en renegociación TLS, omisión de IP SAN con IPv6 entre corchetes y bloqueos síncronos mediante claves públicas PEM manipuladas."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Dos fallos altos afectan directamente la disponibilidad con vectores remotos simples. CVE-2026-143941 provoca un cierre por memoria liberada cuando un cliente reinicia una lectura `respondWithFD()`, mientras CVE-2026-143948 bloquea todo el proceso en OpenSSL si recibe una clave pública PEM con cabeceras cifradas.",
+      "Los otros dos parches altos cierran brechas de confianza TLS. CVE-2026-143942 mantiene `socket.authorized` en true tras renegociar con un certificado no confiable, y CVE-2026-143943 omite verificar IP SAN en direcciones como `[::1]`, junto a parches medios en fugas HTTP/2 y contextos SNI."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Actualizar contenedores Node.js a las versiones LTS parcheadas",
+        "detail": "Desplegar v26.15.0, v24.24.0 o v22.24.0 en APIs y servicios expuestos."
+      },
+      {
+        "timeframe": "48 Horas",
+        "title": "Revisar usos de mTLS, respondWithFD() y claves PEM",
+        "detail": "Comprobar configuraciones `requestCert`, entregas HTTP/2 y entradas externas a `crypto`."
+      }
+    ],
+    "watchOut": "Varios fallos corrigen parches previos incompletos de 2026, por lo que conviene verificar entornos con SNI mTLS o proxies configurados."
+  },
+  "mentalModel": "Reinicios HTTP/2 y claves PEM manipuladas pueden colgar servidores Node.js LTS sin parchear.",
+  "sources": [
+    {
+      "name": "The Node.js Project. (2026, December 9). Wednesday, December 9, 2026 security releases. Node.js.",
+      "type": "Aviso Oficial de Seguridad",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "name": "The Node.js Project. (2026, December 9). Node.js 26.15.0 (LTS) release notes. Node.js.",
+      "type": "Lanzamiento Oficial de Runtime",
+      "url": "https://nodejs.org/en/blog/release/v26.15.0"
+    }
+  ]
+}
