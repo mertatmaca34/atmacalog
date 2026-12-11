@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-315",
+  "translationKey": "anthropic-claude-approvals-pr-volume-vs-reverts",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-08",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Anthropic Engineering",
+    "Claude Code Telemetry"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "anthropic-fusionne-96-pour-cent-des-changements-avec-au-plus-un-relecteur",
+  "gundemTitle": "anthropic fusionne 96% des changements avec au plus un humain et coupe les reverts",
+  "title": "Anthropic Fusionne 96% de Ses Changements Avec Au Plus Un Relecteur Humain",
+  "subtitle": "Des classificateurs calibrés sur les incidents réels et Claude Approvals ont réduit les retours arrière des deux tiers tout en septuplant le volume.",
+  "shift": {
+    "trigger": {
+      "headline": "Les fusions hebdomadaires d’Anthropic ont été multipliées par 12 en 23 semaines",
+      "detail": "Le volume est passé de 3 099 à 38 876 changements par semaine avec un doublement des PR tous les 45 jours."
+    },
+    "commoditized": {
+      "headline": "Exiger deux validations humaines pour chaque pull request",
+      "detail": "Une étude Harvard sur 655 firmes montre que la revue par IA ralentit les validations si l’humain reste obligatoire partout."
+    },
+    "newValue": {
+      "headline": "Routage du risque fondé sur l’impact réel via Claude Approvals",
+      "detail": "En novembre, 96% des changements passaient avec un humain ou moins, et les reverts chutaient de 4,9 à 1,6 pour 1 000."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic a révélé le 8 décembre que [Claude Approvals](https://claude.dev/blog/our-prs-doubled-every-45-days/) permet désormais de fusionner 96% des changements avec au plus un relecteur humain, dont environ un tiers sans revue humaine.",
+      "Entre juin et octobre 2026, les fusions mensuelles ont dépassé 100 788 changements, soit plus de sept fois plus, tandis que le taux de revert tombait de 4,9 à 1,6 pour mille."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Ajouter un relecteur IA tout en exigeant une signature humaine sur chaque ticket déplace simplement le goulot vers des validations de complaisance. Anthropic a donc entraîné ses classificateurs sur 12 mois d’incidents clients, de reverts et de blocages canary réels.",
+      "Au lieu de verrouiller des répertoires entiers, Claude Approvals vérifie l’intention du diff et évite de redemander une approbation après des retouches mineures. Facturation, sécurité et données sensibles gardent deux relecteurs, tandis que les changements bénins passent sous surveillance continue."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Tester les revues sur les incidents passés",
+        "detail": "Évalue la capacité de vos contrôles automatisés à bloquer d’anciens bugs ayant provoqué des retours arrière."
+      },
+      {
+        "timeframe": "Politique CI",
+        "title": "Différencier les chemins critiques des flux sûrs",
+        "detail": "Maintiens la double validation sur l’authentification et les paiements et allège les correctifs à faible portée."
+      }
+    ],
+    "watchOut": "Alléger la revue humaine sans suivi quotidien des incidents ni retour arrière rapide masque les régressions progressives."
+  },
+  "mentalModel": "La revue IA ne désengorge les dépôts que si des règles mesurées sur incidents réels dispensent les changements sûrs d’attente humaine.",
+  "sources": [
+    {
+      "name": "Hegazy, M. (2026, December 8). Our PRs doubled every 45 days. Here's how code review kept up. Anthropic.",
+      "type": "Télémétrie d’Ingénierie",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-315",
+  "translationKey": "anthropic-claude-approvals-pr-volume-vs-reverts",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-08",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Anthropic Engineering",
+    "Claude Code Telemetry"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "anthropic-lands-96-percent-of-changes-with-one-or-fewer-human-reviewers",
+  "gundemTitle": "anthropic lands 96% of changes with one human or fewer as reverts fall two thirds",
+  "title": "Anthropic Lands 96% of Changes With At Most One Human Reviewer",
+  "subtitle": "Outcome-trained risk classifiers and Claude Approvals helped cut code reverts by two thirds while merged changes grew more than sevenfold.",
+  "shift": {
+    "trigger": {
+      "headline": "Weekly merged changes at Anthropic grew 12x in 23 weeks",
+      "detail": "Merges rose from 3,099 to 38,876 per week across web, desktop, mobile, and CLI repos as PRs doubled every 45 days."
+    },
+    "commoditized": {
+      "headline": "Requiring two human sign-offs on every pull request",
+      "detail": "Adding AI code review alone failed in a 655-firm Harvard study because human approval queues remained the bottleneck."
+    },
+    "newValue": {
+      "headline": "Outcome-calibrated risk routing with Claude Approvals",
+      "detail": "By November, 96% of changes merged with at most one human reviewer, while reverts fell from 4.9 to 1.6 per 1,000."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic reported on December 8 that its [Claude Approvals](https://claude.dev/blog/our-prs-doubled-every-45-days/) system now lets 96% of code changes land with one human reviewer or fewer, including about a third with zero human review.",
+      "Between June and October 2026, monthly merges expanded more than sevenfold to 100,788 changes while revert rates dropped from 4.9 to 1.6 per 1,000."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Many engineering teams add AI bug finders yet still require manual sign-off on every pull request, which moves the bottleneck from writing code to waiting in Slack stamp channels. Anthropic built an evaluation set from 12 months of production incidents, trending GitHub issues, and canary blocks so its classifier learned what actually breaks users.",
+      "Instead of locking entire files, Claude Approvals evaluates the scope and intent of each diff and skips re-approval on trivial follow-up pushes. Security, billing, credential, and regulated paths still keep two human reviewers, while low-risk UI and feature edits ship with automated post-merge monitoring."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark reviewers against real incident history",
+        "detail": "Test your code-review pipeline against past reverts and production regressions rather than subjective review comments."
+      },
+      {
+        "timeframe": "CI Policy",
+        "title": "Split high-risk and low-risk merge paths",
+        "detail": "Reserve multi-human approvals for billing, auth, and security paths while automating safe low-blast-radius changes."
+      }
+    ],
+    "watchOut": "Removing human gates without daily post-merge revert tracking and fast automated rollbacks hides subtle UX regressions until users hit them."
+  },
+  "mentalModel": "Automated code review only clears PR backlogs when paired with outcome-tested risk policies that let safe changes skip extra sign-offs.",
+  "sources": [
+    {
+      "name": "Hegazy, M. (2026, December 8). Our PRs doubled every 45 days. Here's how code review kept up. Anthropic.",
+      "type": "Engineering Telemetry",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/"
+    }
+  ]
+}

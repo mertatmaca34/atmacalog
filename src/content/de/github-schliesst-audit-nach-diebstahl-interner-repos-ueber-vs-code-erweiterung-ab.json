@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-317",
+  "translationKey": "github-may-2026-supply-chain-incident-audit-update",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub Security Blog",
+    "Supply-Chain Post-Mortem"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "github-schliesst-audit-nach-diebstahl-interner-repos-ueber-vs-code-erweiterung-ab",
+  "gundemTitle": "github schliesst mai-vorfall nach datendiebstahl ueber vs-code-plugin ab",
+  "title": "GitHub Schließt Mai-Vorfall-Audit Nach Repo-Diebstahl Über Erweiterung Ab",
+  "subtitle": "Eine manipulierte VS-Code-Erweiterung stahl ein GitHub-CLI-Token und führt nun zu fälschungssicheren Workflow-Logs und Plugin-Allowlists.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub informiert betroffene Firmenkunden nach externer Forensik",
+      "detail": "Die kompromittierte Erweiterung Nx Console v18.95.0 entwendete ein CLI-OAuth-Token und kopierte rund 4.300 interne Repos."
+    },
+    "commoditized": {
+      "headline": "IDE-Plugins als harmlose Komfort-Tools auto-updaten lassen",
+      "detail": "Editor-Erweiterungen laufen mit vollen Entwicklerrechten; der Angreifer löschte Workflow-Runs in elf Repos zur Spurenverwischung."
+    },
+    "newValue": {
+      "headline": "Plugin-Allowlists, SHA-gepinnte Actions und unveränderliche Logs",
+      "detail": "GitHub band Slack-Tokens an Firmennetze, pinnte Actions in 1.950 Repos auf Commits und sperrt künftig das Löschen von Run-Logs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub-CISO Alexis Wales veröffentlichte am 10. Dezember den [Abschlussbericht](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) zum Mai-Vorfall und benachrichtigte Unternehmenskunden, deren Kontaktdaten in internen Repos lagen.",
+      "Ein manipuliertes Update der VS-Code-Erweiterung Nx Console (v18.95.0) stahl am 18. Mai ein Mitarbeiter-Token und kopierte rund 4.300 interne Repositories, ohne Kunden-Repos anzutasten."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die forensische Prüfung korrigierte die Zahl kopierter interner Repos von 3.800 auf 4.300 und zeigte das Tempo moderner Lieferkettenangriffe. Binnen Minuten startete der Angreifer unerlaubte GitHub-Actions-Läufe in elf internen Repos, las Secrets aus und löschte die Läufe sofort wieder.",
+      "GitHub nennt zwei unterschätzte Risiken: IDE-Plugins erben jedes lokale Token, und das Deaktivieren oder Neuinstallieren einer Slack-App erneuert kein OAuth-Token. Künftig gelten strikte Erweiterungs-Allowlists, Commit-SHA-Pinning über 1.950 Repos und löschsichere Workflow-Protokolle."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Heute",
+        "title": "Nx Console und IDE-Erweiterungen prüfen",
+        "detail": "Stelle sicher, dass v18.95.0 nirgends lief, und schränke automatische Plugin-Updates per Allowlist ein."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "Actions per SHA pinnen und Slack-Apps sauber trennen",
+        "detail": "Referenziere fremde Actions nur per Commit-Hash und deinstalliere Slack-Apps komplett, um Tokens zu rotieren."
+      }
+    ],
+    "watchOut": "Bis manipuliersichere Workflow-Protokolle breit greifen, kann das Löschen von Actions-Läufen unbefugte Secret-Abfragen verdecken."
+  },
+  "mentalModel": "Editor-Erweiterungen besitzen dieselben Zugriffsrechte wie der Entwickler-Rechner und brauchen strenge Lieferkettenregeln.",
+  "sources": [
+    {
+      "name": "Wales, A. (2026, December 10). Update on the May 2026 GitHub security incident. GitHub Security Blog.",
+      "type": "Sicherheits-Post-Mortem",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    }
+  ]
+}

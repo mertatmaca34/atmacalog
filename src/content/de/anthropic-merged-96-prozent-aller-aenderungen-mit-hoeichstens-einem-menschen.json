@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-315",
+  "translationKey": "anthropic-claude-approvals-pr-volume-vs-reverts",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-08",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Anthropic Engineering",
+    "Claude Code Telemetry"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "anthropic-merged-96-prozent-aller-aenderungen-mit-hoeichstens-einem-menschen",
+  "gundemTitle": "anthropic landet 96% der aenderungen mit hoechstens einem pruefer bei weniger reverts",
+  "title": "Anthropic Landet 96% Aller Änderungen Mit Höchstens Einem Menschlichen Prüfer",
+  "subtitle": "Risikoklassifikatoren aus realen Vorfällen und Claude Approvals senkten Reverts um zwei Drittel bei siebenfachem Merge-Volumen.",
+  "shift": {
+    "trigger": {
+      "headline": "Wöchentliche Merges bei Anthropic stiegen in 23 Wochen um das Zwölffache",
+      "detail": "Zusammengeführte Änderungen wuchsen von 3.099 auf 38.876 pro Woche, da sich Pull Requests alle 45 Tage verdoppelten."
+    },
+    "commoditized": {
+      "headline": "Zwei menschliche Freigaben für jeden einzelnen Pull Request",
+      "detail": "Eine Harvard-Studie in 655 Firmen zeigte, dass KI-Code-Review ohne Freigabereform Wartezeiten sogar verlängert."
+    },
+    "newValue": {
+      "headline": "Ergebnisgestützte Risikosteuerung durch Claude Approvals",
+      "detail": "Im November gingen 96% der Änderungen mit höchstens einem Prüfer live, während Reverts von 4,9 auf 1,6 je 1.000 sanken."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic berichtete am 8. Dezember, dass mit [Claude Approvals](https://claude.dev/blog/our-prs-doubled-every-45-days/) 96% aller Code-Änderungen mit höchstens einem menschlichen Prüfer landen und rund ein Drittel ganz ohne Freigabe durchgeht.",
+      "Von Juni bis Oktober 2026 versechsfachten sich die monatlichen Merges auf über 100.788 Änderungen, während die Revert-Rate von 4,9 auf 1,6 pro 1.000 fiel."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Viele Teams führen KI-Review ein, halten aber an manuellen Pflichtfreigaben fest und verschieben den Stau nur in informelle Durchwink-Kanäle. Anthropic kalibrierte seine Klassifikatoren direkt an 12 Monaten Produktionsvorfällen, GitHub-Fehlermeldungen und blockierten Canary-Releases.",
+      "Statt ganze Dateien pauschal zu sperren, bewertet Claude Approvals Zweck und Schadensradius eines Diffs und erspart erneute Freigaben bei kleinen Korrekturen. Abrechnung, Sicherheit und Compliance behalten zwei Prüfer, während risikoarme Änderungen unter täglicher Nachkontrolle automatisch landen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Review-Pipeline gegen alte Vorfälle testen",
+        "detail": "Prüfe mit historischen Reverts und Bugs, wie viele echte Produktionsfehler dein aktueller Check abfängt."
+      },
+      {
+        "timeframe": "CI-Regeln",
+        "title": "Freigabepflicht nach Ausfallrisiko staffeln",
+        "detail": "Behalte Vier-Augen-Prinzip für Auth und Abrechnung bei und automatisiere kleine, reversible Änderungen."
+      }
+    ],
+    "watchOut": "Ohne enges Post-Merge-Monitoring und schnelle Rollbacks bleiben schleichende Qualitätsverluste bei automatischen Merges unbemerkt."
+  },
+  "mentalModel": "KI-Code-Review löst den Stau erst, wenn datengeprüfte Risikoregeln harmlose Änderungen von manuellen Warteschlangen befreien.",
+  "sources": [
+    {
+      "name": "Hegazy, M. (2026, December 8). Our PRs doubled every 45 days. Here's how code review kept up. Anthropic.",
+      "type": "Engineering-Telemetrie",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-317",
+  "translationKey": "github-may-2026-supply-chain-incident-audit-update",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub Security Blog",
+    "Supply-Chain Post-Mortem"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "github-kotu-amacli-eklentiyle-calinan-ic-repolarin-mayis-ihlali-incelemesini-tamamladi",
+  "gundemTitle": "github 4.300 ic reponun calindigi eklenti saldirisinin denetimini tamamladi",
+  "title": "GitHub, Kötü Amaçlı Eklentiyle Çalınan İç Repoların İncelemesini Tamamladı",
+  "subtitle": "Sahte bir VS Code eklentisi GitHub CLI jetonunu sızdırınca şirket, silinemeyen workflow günlükleri ve katı eklenti izin listelerine geçti.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub üçüncü taraf adli incelemeyi bitirip kurumsal müşterileri uyardı",
+      "detail": "Kötü amaçlı Nx Console v18.95.0 eklentisi bir çalışanın CLI jetonunu çalarak yaklaşık 4.300 iç repoyu kopyaladı."
+    },
+    "commoditized": {
+      "headline": "Editör eklentilerini zararsız kişisel araçlar gibi otomatik güncellemek",
+      "detail": "IDE eklentileri geliştiricinin tüm yetkileriyle çalışıyor; saldırgan izini silmek için 11 repodaki Actions kayıtlarını temizledi."
+    },
+    "newValue": {
+      "headline": "Eklenti izin listesi, SHA sabitleme ve silinemeyen günlükler",
+      "detail": "GitHub 1.950 iç repoda Actions sürümlerini commit SHA’sına sabitledi ve workflow günlüklerinin silinmesini kapatıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub Güvenlik Direktörü Alexis Wales, 10 Aralık’ta [Mayıs 2026 güvenlik olayının](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) adli inceleme sonucunu yayımladı ve iç repolarda iletişim bilgisi yer alan kurumsal müşterilere bildirim gönderdi.",
+      "18 Mayıs’ta VS Code eklentisi Nx Console’un kötü amaçlı v18.95.0 sürümü bir çalışanın GitHub CLI OAuth jetonunu çalmış ve müşteri repolarına dokunmadan yaklaşık 4.300 iç repoyu kopyalamıştı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Detaylı inceleme kopyalanan iç repo sayısını 3.800’den 4.300’e çıkarırken geliştirici bilgisayarındaki tedarik zinciri riskinin hızını ortaya koydu. Saldırgan jetonu ele geçirdikten dakikalar sonra 11 iç repoda yetkisiz GitHub Actions işleri çalıştırıp gizli anahtarları okudu ve iz bırakmamak için kayıtları sildi.",
+      "GitHub iki gözden kaçan noktaya dikkat çekiyor: IDE eklentileri geliştiriciyle aynı yetkilere sahip ve bir Slack uygulamasını kapatıp yeniden kurmak OAuth jetonunu yenilemiyor. Şirket artık çalışan cihazlarında VS Code eklenti izin listesi uyguluyor, 1.950 repoda commit SHA sabitlemesi yapıyor ve workflow günlüklerini silinemez hale getiriyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": "Nx Console sürümünü ve IDE eklentilerini denetleyin",
+        "detail": "Ekipte v18.95.0 kurulumu olmadığından emin olun ve kontrolsüz otomatik eklenti güncellemelerini kapatın."
+      },
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Actions bağımlılıklarını tam SHA ile sabitleyin",
+        "detail": "Üçüncü taraf Actions adımlarını tam commit koduna bağlayın ve jeton yenilemek için Slack uygulamalarını tamamen kaldırıp kurun."
+      }
+    ],
+    "watchOut": "Silinemez workflow günlükleri tüm platforma yayılana kadar Actions kayıtlarının silinmesi yetkisiz gizli anahtar erişimlerini örtebilir."
+  },
+  "mentalModel": "Editör eklentileri geliştirici bilgisayarındaki tüm yetkileri paylaşır ve üretim kodundaki bağımlılıklar kadar sıkı denetlenmelidir.",
+  "sources": [
+    {
+      "name": "Wales, A. (2026, December 10). Update on the May 2026 GitHub security incident. GitHub Security Blog.",
+      "type": "Güvenlik İncelemesi",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    }
+  ]
+}

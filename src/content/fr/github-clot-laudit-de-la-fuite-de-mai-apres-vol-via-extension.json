@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-317",
+  "translationKey": "github-may-2026-supply-chain-incident-audit-update",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub Security Blog",
+    "Supply-Chain Post-Mortem"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "github-clot-laudit-de-la-fuite-de-mai-apres-vol-via-extension",
+  "gundemTitle": "github boucle laudit dune fuite via extension vs code sur 4 300 depots internes",
+  "title": "GitHub Clôt L’Audit De La Fuite De Mai Après Un Vol Via Extension",
+  "subtitle": "Une extension VS Code piégée a dérobé un jeton GitHub CLI, menant à des journaux Actions inviolables et des listes blanches strictes.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub avertit les entreprises touchées après audit forensique",
+      "detail": "L’extension piégée Nx Console v18.95.0 a volé un jeton OAuth CLI et copié environ 4 300 dépôts internes."
+    },
+    "commoditized": {
+      "headline": "Laisser les extensions d’éditeur se mettre à jour sans contrôle",
+      "detail": "Les greffons IDE héritent de tous les accès locaux ; l’attaquant a effacé des exécutions Actions dans 11 dépôts pour masquer ses traces."
+    },
+    "newValue": {
+      "headline": "Listes blanches, Actions figées par SHA et journaux protégés",
+      "detail": "GitHub restreint Slack aux réseaux de confiance, fige les Actions sur 1 950 dépôts et empêche d’effacer les logs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La RSSI de GitHub, Alexis Wales, a publié le 10 décembre le [bilan final](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) de l’incident de mai et prévenu les clients professionnels dont les coordonnées figuraient dans des dépôts internes.",
+      "Le 18 mai, une version piégée de l’extension VS Code Nx Console (v18.95.0) a volé le jeton OAuth CLI d’un employé et copié quelque 4 300 dépôts internes sans toucher aux dépôts clients."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "L’enquête a porté le bilan de 3 800 à 4 300 dépôts internes copiés et illustré la rapidité d’une attaque logicielle sur poste développeur. En quelques minutes, l’intrus a lancé des workflows GitHub Actions dans 11 dépôts pour afficher des secrets avant de supprimer les traces.",
+      "GitHub rappelle deux pièges courants : une extension IDE accède aux mêmes secrets que le développeur, et désactiver ou réinstaller une application Slack ne révoque pas son jeton OAuth. L’entreprise impose désormais des listes blanches d’extensions, le verrouillage par SHA sur 1 950 dépôts et des journaux infalsifiables."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Aujourd’hui",
+        "title": "Vérifier Nx Console et contrôler les greffons IDE",
+        "detail": "Confirme l’absence de Nx Console v18.95.0 sur les postes et active une liste blanche sans mise à jour aveugle."
+      },
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Figer les Actions par SHA et réinstaller Slack proprement",
+        "detail": "Épingle les Actions tierces sur un hash complet et désinstalle totalement l’application Slack pour renouveler son jeton."
+      }
+    ],
+    "watchOut": "Tant que les journaux Actions inviolables ne sont pas déployés partout, la suppression d’exécutions peut masquer un vol de secrets."
+  },
+  "mentalModel": "Une extension d’éditeur partage exactement le périmètre de droits du développeur et doit être contrôlée comme une dépendance critique.",
+  "sources": [
+    {
+      "name": "Wales, A. (2026, December 10). Update on the May 2026 GitHub security incident. GitHub Security Blog.",
+      "type": "Analyse Post-Mortem",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-318",
+  "translationKey": "nextjs-release-safety-net-canary-benchmarks-agent-evals",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Next.js Official Blog",
+    "Vercel Engineering"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "nextjs-fuehrt-taegliche-canary-gates-und-browser-evals-ein",
+  "gundemTitle": "nextjs baut taegliche 48-app-canary-gates nach ueber 51 sicherheitsmeldungen",
+  "title": "Next.js Führt Tägliche Canary-Gates Und Browser-Evals Bei Mehr Advisories Ein",
+  "subtitle": "Sicherheitsmeldungen verdreifachten sich 2026 auf über 51 und Menschen fanden noch 78% der Regressionen, was automatische Sandbox-Checks erzwingt.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js-Sicherheitsmeldungen stiegen von 6 in 2024 auf über 51 in 2026",
+      "detail": "KI-gestützte Bugsuche und +38% mehr Merges trafen auf eine Lücke, da Menschen rund 78% der Regressionen erst nach Release fanden."
+    },
+    "commoditized": {
+      "headline": "Isolierte API-Checks und späte Nutzermeldungen nach Release",
+      "detail": "Einfache Agenten-Benchmarks lagen nahe 100%, obwohl generierte Apps im Browser noch Layout-Sprünge und veraltete Caches zeigten."
+    },
+    "newValue": {
+      "headline": "Tägliche 48-App-Canary-Gates und Rust-Sandbox für Bildverarbeitung",
+      "detail": "Tests über 18 Millionen Codezeilen grenzen fehlerhafte PRs vor dem Stable-Release ein, ergänzt um imgOptSafeMode."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Vercel stellte am 10. Dezember sein [Next.js Release Safety Net](https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release) vor, nachdem veröffentlichte Sicherheitsmeldungen von 6 im Jahr 2024 auf 14 in 2025 und über 51 in 2026 stiegen.",
+      "Zwar erhöhten KI-Werkzeuge die Zahl gemergter PRs um 38%, doch rund 78% der Regressionen meldeten weiterhin Menschen im Betrieb, weshalb nun 48 App-Fixtures jedes Release bremsen können."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Schnellere Merges und automatisierte Bug-Funde machten reaktive Fehlerberichte nach dem Ausrollen zu langsam. Vor Next.js 16.5 prüfte das Canary-System täglich 48 Projekte mit etwa 18 Millionen Codezeilen und stoppte unter anderem einen Bundle-Zuwachs von 6,5% sowie eine um 9,5% langsamere Navigation.",
+      "Um Cloud-Schwankungen herauszurechnen, läuft die Vorversion zweimal in derselben Sandbox, bevor ein interner Agent den schuldigen PR lokalisiert. Zudem lösten vollwertige Browser-Tests die gesättigten Einzel-API-Prüfungen ab, während Bild-Decoder in speichersichere Rust-Sandboxes wandern."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "imgOptSafeMode in Next.js 16.5 testen",
+        "detail": "Prüfe experimental.imgOptSafeMode, um nicht vertrauenswürdige Bildverarbeitung in begrenzten Rust-Sandboxes zu kapseln."
+      },
+      {
+        "timeframe": "Release-QA",
+        "title": "Agenten-Apps im echten Browser prüfen",
+        "detail": "Ergänze API-Tests um echte Navigations- und Layout-Checks gegen veraltete Caches."
+      }
+    ],
+    "watchOut": "Der sichere Bildmodus ist in 16.5 noch experimentell, und reale Feldtelemetrie für Agenten-Evals bleibt freiwillig."
+  },
+  "mentalModel": "Beschleunigt KI Bug-Funde und Code-Merges zugleich, brauchen Frameworks tägliche App-Sandboxes und Browser-Checks vor dem Release.",
+  "sources": [
+    {
+      "name": "Scharff, A., & Choi, J. (2026, December 10). How Next.js makes your apps safer, faster, and better with every release. Next.js.",
+      "type": "Framework-Release-Engineering",
+      "url": "https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release"
+    }
+  ]
+}

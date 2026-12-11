@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-318",
+  "translationKey": "nextjs-release-safety-net-canary-benchmarks-agent-evals",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Next.js Official Blog",
+    "Vercel Engineering"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "nextjs-adota-barreiras-canary-diarias-e-testes-em-navegador",
+  "gundemTitle": "nextjs adota barreiras canary em 48 apps apos alertas passarem de 51",
+  "title": "Next.js Adota Barreiras Canary Diárias e Testes em Navegador Com Alta de Alertas",
+  "subtitle": "Avisos de segurança passaram de 51 em 2026 e humanos ainda achavam 78% das regressões, levando a bloqueios diários em 48 aplicações.",
+  "shift": {
+    "trigger": {
+      "headline": "Alertas do Next.js saltaram de 6 em 2024 para mais de 51 em 2026",
+      "detail": "O volume de PRs subiu 38% com apoio de IA, mas cerca de 78% das regressões ainda surgiam após o lançamento."
+    },
+    "commoditized": {
+      "headline": "Testes isolados de API e correção reativa após queixa de usuário",
+      "detail": "Agentes batiam quase 100% em testes curtos mesmo entregando falhas visuais e caches desatualizados no navegador."
+    },
+    "newValue": {
+      "headline": "Bancada diária com 48 apps e decodificação de imagens em Rust",
+      "detail": "Benchmarks sobre 18 milhões de linhas isolam o PR culpado antes da versão estável junto do modo imgOptSafeMode."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Vercel detalhou em 10 de dezembro a rede [Next.js Release Safety Net](https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release) após os boletins de segurança do framework subirem de 6 em 2024 para 14 em 2025 e mais de 51 em 2026.",
+      "Embora ferramentas de IA tenham elevado em 38% os PRs integrados, humanos ainda detectavam cerca de 78% das regressões em produção, motivando bloqueios baseados em 48 projetos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Com mais entregas e descoberta automática de falhas, depender de relatos pós-lançamento ficou lento demais. Antes do Next.js 16.5, a nova suíte rodou sobre 48 projetos somando 18 milhões de linhas de código e barrou problemas como aumento de 6,5% no pacote e queda de 9,5% na navegação.",
+      "Para separar ruído de servidor de lentidão real, a versão anterior roda duas vezes no mesmo ambiente antes de um agente apontar o PR causador. A equipe também migrou de testes unitários já saturados para avaliações completas em navegador e decodificadores Rust isolados."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Habilitar imgOptSafeMode no Next.js 16.5",
+        "detail": "Teste experimental.imgOptSafeMode para isolar imagens externas em sandboxes Rust com limite de tempo e memória."
+      },
+      {
+        "timeframe": "Qualidade",
+        "title": "Testar apps feitos por agentes no navegador real",
+        "detail": "Combine testes unitários com checagens de navegação e layout para capturar caches vencidos antes da publicação."
+      }
+    ],
+    "watchOut": "O modo seguro de imagens segue experimental na versão 16.5 e a telemetria de agentes depende de adesão opcional."
+  },
+  "mentalModel": "Quando a IA acelera tanto a busca por falhas quanto os merges, frameworks exigem barreiras diárias em apps reais e no navegador.",
+  "sources": [
+    {
+      "name": "Scharff, A., & Choi, J. (2026, December 10). How Next.js makes your apps safer, faster, and better with every release. Next.js.",
+      "type": "Engenharia de Lançamento",
+      "url": "https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-318",
+  "translationKey": "nextjs-release-safety-net-canary-benchmarks-agent-evals",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Next.js Official Blog",
+    "Vercel Engineering"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "nextjs-adds-daily-canary-gates-and-browser-evals-as-advisories-surge",
+  "gundemTitle": "nextjs adds 48-app canary gates and rust image sandboxes as advisories hit 51+",
+  "title": "Next.js Adds Daily Canary Gates and Browser Evals as Advisories Surge",
+  "subtitle": "Security advisories tripled to 51 in 2026 and humans still caught 78% of regressions, prompting automated 48-app sandbox gating.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js advisories jumped from 6 in 2024 to 51+ in 2026",
+      "detail": "AI bug discovery drove more patches and 38% more merged PRs, yet humans still caught ~78% of regressions post-release."
+    },
+    "commoditized": {
+      "headline": "Single-API agent checks and reactive user bug reports",
+      "detail": "Small Next.js API tests saturated near 100% even while coding agents still shipped layout shifts and stale caches in real browsers."
+    },
+    "newValue": {
+      "headline": "48-app daily canary gates and Rust-sandboxed image decoding",
+      "detail": "Isolated benchmarks across 18M lines of code auto-bisect PRs before stable ships, paired with experimental imgOptSafeMode."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Vercel detailed its [Next.js Release Safety Net](https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release) on December 10 after published framework security advisories climbed from 6 in 2024 to 14 in 2025 and over 51 in 2026.",
+      "Although AI tooling helped raise merged PRs by 38%, humans still flagged roughly 78% of regressions after release, pushing the team to gate builds on 48 daily app fixtures."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "AI-assisted vulnerability hunting and rapid feature merges created a verification gap where reactive bug reports arrived too late. Before Next.js 16.5 shipped, the new canary suite ran across 48 projects totaling roughly 18 million lines of code and blocked regressions including a 6.5% bundle jump and a 9.5% navigation slowdown.",
+      "Because cloud runners fluctuate, the suite executes the prior baseline twice in the same sandbox to separate real slowdowns from host noise before an internal agent bisects the offending PR. The team also moved beyond saturated API unit tests to full-app browser evals and sandboxed Rust image decoders."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Enable imgOptSafeMode on Next.js 16.5 image routes",
+        "detail": "Test experimental.imgOptSafeMode to isolate untrusted image decoding inside memory- and time-limited Rust sandboxes."
+      },
+      {
+        "timeframe": "Release QA",
+        "title": "Verify agent-built apps in a live browser",
+        "detail": "Pair unit checks with full-app navigation and layout-shift tests so stale caches and visual glitches do not slip past."
+      }
+    ],
+    "watchOut": "Safe mode for image optimization remains experimental in 16.5, and automated agent evals require opt-in field telemetry to mirror real apps."
+  },
+  "mentalModel": "When AI accelerates both bug discovery and PR merges, frameworks need real-app sandbox gates and browser checks before shipping.",
+  "sources": [
+    {
+      "name": "Scharff, A., & Choi, J. (2026, December 10). How Next.js makes your apps safer, faster, and better with every release. Next.js.",
+      "type": "Framework Release Engineering",
+      "url": "https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release"
+    }
+  ]
+}

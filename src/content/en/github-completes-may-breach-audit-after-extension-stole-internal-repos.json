@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-317",
+  "translationKey": "github-may-2026-supply-chain-incident-audit-update",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub Security Blog",
+    "Supply-Chain Post-Mortem"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "github-completes-may-breach-audit-after-extension-stole-internal-repos",
+  "gundemTitle": "github finishes may breach audit after malicious extension stole 4,300 internal repos",
+  "title": "GitHub Completes May Breach Audit After Extension Stole Internal Repos",
+  "subtitle": "A trojanized VS Code extension leaked a GitHub CLI token, prompting tamper-resistant workflow logs and strict extension allowlists.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub notifies affected enterprise customers after forensic audit",
+      "detail": "Malicious Nx Console v18.95.0 stole an employee GitHub CLI OAuth token and copied about 4,300 internal repositories."
+    },
+    "commoditized": {
+      "headline": "Treating editor extensions as low-risk personal utilities",
+      "detail": "Auto-updating IDE plugins run with full developer credentials, and the attacker deleted Actions runs in 11 repos to hide theft."
+    },
+    "newValue": {
+      "headline": "Extension allowlists, SHA-pinned Actions, and immutable logs",
+      "detail": "GitHub restricted Slack tokens to trusted networks, pinned Actions across 1,950 repos, and blocked log erasure."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub CISO Alexis Wales published a [forensic post-mortem](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) on December 10 and notified enterprise customers whose administrative contact data appeared in copied internal repos.",
+      "A malicious May 18 release of the VS Code extension Nx Console (v18.95.0) stole an employee GitHub CLI OAuth token, copying roughly 4,300 internal repositories without touching customer-hosted repos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Forensic tracking raised the count of copied internal repositories from 3,800 to 4,300 and revealed how quickly supply-chain compromise escalates on a developer workstation. Within minutes of exfiltrating the CLI token, the attacker pushed unauthorized GitHub Actions workflows across 11 internal repositories to print secrets and deleted the runs to erase logs.",
+      "GitHub warned teams of two overlooked traps: IDE extensions inherit every credential on a machine, and deactivating or clicking reinstall on a Slack app does not rotate its OAuth token. The company now enforces VS Code extension allowlists, pins Actions to full commit SHAs across 1,950 internal repos, and is making Actions logs tamper-resistant."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Today",
+        "title": "Audit installed Nx Console versions and IDE extensions",
+        "detail": "Verify no developer machine ran Nx Console v18.95.0, enforce extension allowlists, and disable blind auto-updates."
+      },
+      {
+        "timeframe": "This Week",
+        "title": "Pin third-party Actions and rotate Slack bot tokens",
+        "detail": "Pin GitHub Actions to full commit SHAs and completely uninstall rather than reinstall Slack apps when rotating credentials."
+      }
+    ],
+    "watchOut": "Deleting GitHub Actions workflow runs could mask secret extraction until GitHub finishes rolling out tamper-resistant audit logs globally."
+  },
+  "mentalModel": "Editor extensions share the exact privilege boundary of the developer laptop and must be governed like production dependencies.",
+  "sources": [
+    {
+      "name": "Wales, A. (2026, December 10). Update on the May 2026 GitHub security incident. GitHub Security Blog.",
+      "type": "Security Post-Mortem",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    }
+  ]
+}

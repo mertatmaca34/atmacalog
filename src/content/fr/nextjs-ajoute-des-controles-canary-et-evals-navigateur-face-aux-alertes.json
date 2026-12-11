@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-318",
+  "translationKey": "nextjs-release-safety-net-canary-benchmarks-agent-evals",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Next.js Official Blog",
+    "Vercel Engineering"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "nextjs-ajoute-des-controles-canary-et-evals-navigateur-face-aux-alertes",
+  "gundemTitle": "nextjs instaure des portes canary sur 48 apps apres plus de 51 avis de securite",
+  "title": "Next.js Ajoute Des Portes Canary Et Évaluations Navigateur Face Aux Alertes",
+  "subtitle": "Les avis de sécurité ont dépassé 51 en 2026 et les humains détectaient encore 78% des régressions, imposant un filtrage quotidien automatisé.",
+  "shift": {
+    "trigger": {
+      "headline": "Les avis de sécurité Next.js sont passés de 6 en 2024 à 51+ en 2026",
+      "detail": "L’IA a dopé les fusions de 38%, mais des humains signalaient encore environ 78% des régressions après publication."
+    },
+    "commoditized": {
+      "headline": "Tests API unitaires saturés et retours tardifs en production",
+      "detail": "Les agents réussissaient près de 100% des tests simples tout en générant des sauts de mise en page dans le navigateur."
+    },
+    "newValue": {
+      "headline": "Bancs canary sur 48 apps et décodage d’images isolé en Rust",
+      "detail": "Des mesures sur 18 millions de lignes bisectent automatiquement les PR avant la version stable, avec imgOptSafeMode."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Vercel a détaillé le 10 décembre son filet [Next.js Release Safety Net](https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release) alors que les avis de sécurité ont bondi de 6 en 2024 à 14 en 2025 puis plus de 51 en 2026.",
+      "Si les PR fusionnées ont progressé de 38% grâce à l’IA, près de 78% des régressions restaient repérées par des humains après sortie, menant à un blocage sur 48 applications témoins."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "L’essor des fusions et de la chasse aux failles assistée par IA rendait les retours terrain trop tardifs. Avant Next.js 16.5, cette batterie quotidienne sur 48 projets totalisant 18 millions de lignes a stoppé plusieurs dérives, dont une hausse de 6,5% d’un bundle et un ralentissement de 9,5% en navigation.",
+      "Pour neutraliser la variance des serveurs cloud, la version précédente tourne deux fois dans le même bac à sable avant qu’un agent ne remonte au PR coupable. L’équipe passe aussi à des tests complets dans le navigateur et isole le traitement d’images dans des décodeurs Rust bornés."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Tester imgOptSafeMode sur Next.js 16.5",
+        "detail": "Évalue experimental.imgOptSafeMode pour confiner le décodage d’images externes dans des bacs à sable Rust limités."
+      },
+      {
+        "timeframe": "Assurance Qualité",
+        "title": "Vérifier les apps générées dans un vrai navigateur",
+        "detail": "Ajoute des contrôles de navigation et de stabilité visuelle afin de repérer les caches périmés avant déploiement."
+      }
+    ],
+    "watchOut": "Le mode sûr pour les images reste expérimental en 16.5 et les retours terrain des agents dépendent d’une option volontaire."
+  },
+  "mentalModel": "Quand l’IA accélère failles et fusions, un framework doit valider chaque sortie sur de vraies applications et dans un navigateur.",
+  "sources": [
+    {
+      "name": "Scharff, A., & Choi, J. (2026, December 10). How Next.js makes your apps safer, faster, and better with every release. Next.js.",
+      "type": "Ingénierie de Publication",
+      "url": "https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release"
+    }
+  ]
+}

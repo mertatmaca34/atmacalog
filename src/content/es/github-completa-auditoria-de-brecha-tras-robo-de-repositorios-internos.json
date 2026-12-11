@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-317",
+  "translationKey": "github-may-2026-supply-chain-incident-audit-update",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub Security Blog",
+    "Supply-Chain Post-Mortem"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "github-completa-auditoria-de-brecha-tras-robo-de-repositorios-internos",
+  "gundemTitle": "github cierra auditoria de brecha tras extension maliciosa que copio 4.300 repos",
+  "title": "GitHub Completa Auditoría de Brecha Tras Extensión Que Robó Repositorios Internos",
+  "subtitle": "Una extensión comprometida de VS Code filtró un token de GitHub CLI, impulsando registros inmutables de Actions y listas blancas estrictas.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub notifica a clientes empresariales tras concluir su auditoría",
+      "detail": "La versión maliciosa Nx Console v18.95.0 robó un token OAuth de GitHub CLI y copió unos 4.300 repositorios internos."
+    },
+    "commoditized": {
+      "headline": "Tratar las extensiones del editor como utilidades inofensivas",
+      "detail": "Los complementos con actualización automática heredan credenciales locales y el atacante borró 11 flujos de Actions para ocultar el robo."
+    },
+    "newValue": {
+      "headline": "Listas permitidas, Actions fijadas por SHA y registros inalterables",
+      "detail": "GitHub restringió tokens de Slack por red, fijó Actions en 1.950 repositorios e impidió borrar historiales forenses."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La CISO de GitHub, Alexis Wales, publicó el 10 de diciembre el [informe final](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) del incidente de mayo y notificó a clientes empresariales cuyos datos de contacto estaban en repositorios internos.",
+      "Una versión maliciosa de Nx Console (v18.95.0) en VS Code robó un token OAuth de GitHub CLI el 18 de mayo y copió cerca de 4.300 repositorios internos sin comprometer repositorios de clientes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El análisis forense elevó de 3.800 a 4.300 los repositorios internos copiados y mostró la velocidad del ataque en cadena de suministro. En minutos, el intruso usó el token para lanzar flujos de GitHub Actions en 11 repositorios internos, imprimir secretos y borrar las ejecuciones para ocultar huellas.",
+      "GitHub destacó dos fallos frecuentes: las extensiones del IDE operan con todos los permisos del desarrollador, y desactivar o reinstalar una app de Slack no rota su token OAuth. Ahora exige listas blancas de extensiones, fija Actions por hash SHA en 1.950 repositorios y protege los registros contra borrado."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Revisa versiones de Nx Console y extensiones IDE",
+        "detail": "Confirma que ningún equipo instaló Nx Console v18.95.0 y restringe las actualizaciones automáticas sin control."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Fija Actions por SHA y desinstala apps al rotar tokens",
+        "detail": "Ancla cada acción externa a su commit completo y desinstala por completo las apps de Slack si necesitas nuevas credenciales."
+      }
+    ],
+    "watchOut": "Eliminar ejecuciones de GitHub Actions aún puede ocultar robos de secretos mientras los registros inmutables no lleguen a todas las cuentas."
+  },
+  "mentalModel": "Las extensiones del editor heredan todos los privilegios del equipo del desarrollador y exigen el mismo control que el código productivo.",
+  "sources": [
+    {
+      "name": "Wales, A. (2026, December 10). Update on the May 2026 GitHub security incident. GitHub Security Blog.",
+      "type": "Post-Mortem de Seguridad",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    }
+  ]
+}

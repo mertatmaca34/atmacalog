@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-317",
+  "translationKey": "github-may-2026-supply-chain-incident-audit-update",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub Security Blog",
+    "Supply-Chain Post-Mortem"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "github-conclui-auditoria-de-falha-apos-extensao-roubar-repositorios-internos",
+  "gundemTitle": "github conclui auditoria de invasao que copiou 4.300 repos via extensao",
+  "title": "GitHub Conclui Auditoria de Falha Após Extensão Roubar Repositórios Internos",
+  "subtitle": "Uma versão adulterada de extensão do VS Code vazou um token do GitHub CLI, gerando logs invioláveis de Actions e listas de permissão.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub notifica clientes corporativos após perícia externa",
+      "detail": "A extensão maliciosa Nx Console v18.95.0 roubou um token OAuth do CLI e copiou cerca de 4.300 repositórios internos."
+    },
+    "commoditized": {
+      "headline": "Tratar extensões do editor como utilitários sem risco",
+      "detail": "Plugins com atualização automática herdam credenciais da máquina e o invasor apagou fluxos do Actions em 11 repositórios."
+    },
+    "newValue": {
+      "headline": "Lista de extensões, Actions fixadas por SHA e logs imutáveis",
+      "detail": "O GitHub restringiu apps do Slack a redes seguras, fixou Actions em 1.950 repositórios e bloqueou a exclusão de logs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A CISO do GitHub, Alexis Wales, publicou em 10 de dezembro o [balanço final](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) do incidente de maio e avisou empresas cujos contatos operacionais estavam em repositórios internos.",
+      "Em 18 de maio, uma atualização maliciosa da extensão Nx Console (v18.95.0) para VS Code roubou um token OAuth do GitHub CLI e copiou cerca de 4.300 repositórios internos, sem atingir dados de clientes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "A perícia ampliou a estimativa de 3.800 para 4.300 repositórios internos copiados e mostrou como um ataque na cadeia de suprimentos escala depressa. Em minutos, o invasor disparou workflows do GitHub Actions em 11 repositórios para imprimir segredos e depois apagou os registros.",
+      "O GitHub destacou duas armadilhas comuns: plugins de IDE operam com os mesmos acessos do desenvolvedor, e desativar ou reinstalar um app do Slack não troca seu token OAuth. A empresa agora aplica listas permitidas no VS Code, trava Actions por commit SHA em 1.950 repositórios e torna logs à prova de adulteração."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Auditar o Nx Console e travar plugins do IDE",
+        "detail": "Verifique se nenhuma máquina rodou a versão v18.95.0 e controle extensões com lista de permissão."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Fixar Actions por SHA e remover apps ao girar tokens",
+        "detail": "Use hashes completos em Actions de terceiros e desinstale apps do Slack por completo para renovar tokens."
+      }
+    ],
+    "watchOut": "Enquanto logs imutáveis do Actions não cobrirem todo o ecossistema, apagar execuções ainda pode esconder extração de segredos."
+  },
+  "mentalModel": "Extensões de editor herdam todas as credenciais do computador e exigem o mesmo controle aplicado a dependências de produção.",
+  "sources": [
+    {
+      "name": "Wales, A. (2026, December 10). Update on the May 2026 GitHub security incident. GitHub Security Blog.",
+      "type": "Relatório Pós-Incidente",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    }
+  ]
+}

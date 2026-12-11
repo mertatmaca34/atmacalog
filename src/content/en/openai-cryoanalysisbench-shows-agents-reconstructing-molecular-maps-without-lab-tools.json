@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-319",
+  "translationKey": "openai-ligo-cryoanalysisbench-molecular-reconstruction",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "OpenAI Research",
+    "Ligo Biosciences"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "openai-cryoanalysisbench-shows-agents-reconstructing-molecular-maps-without-lab-tools",
+  "gundemTitle": "openai cryoanalysisbench tests autonomous agents on 100 cryo-em molecular tasks",
+  "title": "OpenAI CryoAnalysisBench Shows Agents Reconstructing Molecular Maps Without Lab Tools",
+  "subtitle": "GPT-6.2 Astra wrote custom GPU code to solve standard cryo-EM complexes in hours, though harder targets still trip early decisions.",
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI and Ligo Biosciences release 100-task CryoAnalysisBench",
+      "detail": "Covers map reconstruction, atomic model building, and end-to-end cryo-EM workflows across complexes from 40 kDa to 3.4 MDa."
+    },
+    "commoditized": {
+      "headline": "Requiring weeks of manual RELION and Coot tuning on routine complexes",
+      "detail": "Without specialized cryo-EM packages, Astra wrote its own GPU code and cut map reconstruction time roughly in half."
+    },
+    "newValue": {
+      "headline": "Autonomous raw-movie processing and structure verification in Codex",
+      "detail": "Astra matched deposited resolutions within 0.1 Å on standard targets and cleared 0.85 Cα lDDT on over 80% of atomic models."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenAI and Ligo Biosciences introduced [CryoAnalysisBench](https://openai.com/index/reconstructing-molecular-structures-with-ai) on December 10, testing AI agents across 100 cryo-electron microscopy tasks spanning proteins, viruses, ribosomes, and amyloid fibrils.",
+      "Running inside isolated containers without specialized tools like RELION or Coot, GPT-6.2 Astra wrote custom GPU reconstruction code in hours and matched expert resolution on standard specimens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Cryo-EM turns noisy raw microscope movies into 3D atomic maps, a pipeline that normally demands weeks of manual particle picking and refinement. On standard complexes like apoferritin (1.50 Å), beta-galactosidase (1.76 Å), and the 20S proteasome (2.03 Å), Astra landed within 0.1 Å of deposited expert structures.",
+      "Even on harder assemblies such as the 150 kDa influenza hemagglutinin trimer (3.17 Å) and 110 kDa nitrite reductase (3.09 Å), Astra built backbones matching expert geometry in over 80% of atomic-modeling tasks. When denied standard lab software, it averaged half the runtime by writing GPU-native code, though early branching mistakes still derailed difficult datasets."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Structural Labs",
+        "title": "Benchmark agents on routine cryo-EM refinement first",
+        "detail": "Evaluate automated pipelines on high-symmetry or well-characterized complexes before trusting unsupervised runs on novel targets."
+      },
+      {
+        "timeframe": "Workflow Design",
+        "title": "Add intermediate map checkpoints to agent loops",
+        "detail": "Require verification at particle picking and symmetry assignment so early errors do not cascade across full reconstructions."
+      }
+    ],
+    "watchOut": "Expert-level performance appeared mostly on simpler or well-behaved complexes, and poor early decisions hurt downstream accuracy when agents could not backtrack."
+  },
+  "mentalModel": "Frontier agents can write GPU pipelines to solve routine structural biology maps in hours, yet still need checkpoint oversight on hard complexes.",
+  "sources": [
+    {
+      "name": "OpenAI, & Ligo Biosciences. (2026, December 10). Reconstructing molecular structures with AI. OpenAI.",
+      "type": "Research Benchmark",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+    },
+    {
+      "name": "OpenAI, & Ligo Biosciences. (2026, December 10). CryoAnalysisBench preprint. OpenAI.",
+      "type": "Technical Preprint",
+      "url": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf"
+    }
+  ]
+}
