@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-324",
+  "translationKey": "anthropic-async-tools-messages-api-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Claude Platform Docs",
+    "Anthropic Release Notes"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "anthropic-lance-les-outils-asynchrones-sur-messages-api-pour-les-agents",
+  "gundemTitle": "anthropic lance les outils asynchrones sur messages api sans blocage",
+  "title": "Anthropic Lance les Outils Asynchrones sur Messages API pour les Agents",
+  "subtitle": "Les agents reçoivent un statut en cours sur les appels lents, répondent aussitôt et reprennent dès la fin du traitement.",
+  "shift": {
+    "trigger": {
+      "headline": "Outils asynchrones disponibles sur Messages API et Managed Agents",
+      "detail": "Déployés le 9 décembre pour Claude 5.5, Opus 4.8+ et Fable 5.2 avec statut running et outil wait."
+    },
+    "commoditized": {
+      "headline": "Geler toute la boucle d’agent pendant une compilation lente",
+      "detail": "Les appels synchrones bloquaient le dialogue et les actions parallèles dès qu’un test prenait plusieurs minutes."
+    },
+    "newValue": {
+      "headline": "Boucles sans blocage et garde-fous codés côté client",
+      "detail": "L’application suit les tâches longues, envoie des progrès et sécurise les actions critiques face aux injections différées."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic a lancé le 9 décembre les [outils asynchrones](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) sur Messages API et en bêta pour Managed Agents sur Claude API, Bedrock, Vertex et Foundry.",
+      "Votre application peut désormais répondre immédiatement avec un statut en cours afin que Claude poursuive l’échange ou appelle d’autres outils."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Auparavant, une suite de tests longue immobilisait toute la conversation jusqu’à son achèvement. En renvoyant un bloc running et en déclarant l’outil wait, le modèle répond aux questions intermédiaires ou patiente proprement sans connexion serveur persistante.",
+      "L’API ne conservant aucun état en arrière-plan, votre code suit les tâches et injecte le résultat final plus tard dans l’historique. Anthropic signale aussi un risque accru d’injection différée et exclut les traitements par lots et HIPAA."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Contrôler la prise en charge modèle avant activation",
+        "detail": "Vérifiez capabilities.async_tools.supported via l’API Models afin d’éviter des erreurs 400 sur lots ou modèles non compatibles."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Verrouiller les actions sensibles côté application",
+        "detail": "Validez paiements et mises en production par des règles applicatives déterministes après tout retour d’outil différé."
+      }
+    ],
+    "watchOut": "Les outils asynchrones sont exclus de Message Batches et de HIPAA, et élargissent la fenêtre d’injection indirecte."
+  },
+  "mentalModel": "Les boucles asynchrones suppriment les temps morts des agents tout en confiant suivi d’état et sécurité au code applicatif.",
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 9). Async tools and Claude Platform release notes. Claude Platform Documentation.",
+      "type": "Documentation API",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
+    },
+    {
+      "name": "Anthropic. (2026, December 9). Claude Platform release notes: December 9, 2026. Claude Platform Documentation.",
+      "type": "Notes de Version",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  ]
+}

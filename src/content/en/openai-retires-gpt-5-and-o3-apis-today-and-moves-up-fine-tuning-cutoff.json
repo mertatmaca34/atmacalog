@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-326",
+  "translationKey": "openai-gpt5-o3-shutdown-finetuning-cutoff-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "OpenAI Platform Docs",
+    "OpenAI Deprecations"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "openai-retires-gpt-5-and-o3-apis-today-and-moves-up-fine-tuning-cutoff",
+  "gundemTitle": "openai retires gpt-5 and o3 api models today and speeds fine-tuning cutoff",
+  "title": "OpenAI Retires GPT-5 and o3 APIs Today and Advances Fine-Tuning Cutoff",
+  "subtitle": "Six legacy models stop accepting standard requests on December 11, days before self-serve fine-tuning shuts down on December 15.",
+  "shift": {
+    "trigger": {
+      "headline": "December 11 API cutoff hits GPT-5 and o3 families",
+      "detail": "Standard requests to gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, and o3-pro retire today after six months’ notice."
+    },
+    "commoditized": {
+      "headline": "Pinning production routes to unmonitored legacy model strings",
+      "detail": "Hardcoded 2025 snapshots now fail, and self-serve fine-tuning closes December 15 instead of January 6."
+    },
+    "newValue": {
+      "headline": "GPT-6 migration and automated shutdown-date polling",
+      "detail": "Teams shift traffic to gpt-6.2-sol, gpt-6.1-terra, or gpt-6-luna and export fine-tune checkpoints immediately."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenAI’s [API deprecations schedule](https://platform.openai.com/docs/deprecations) hits its December 11 shutdown milestone today, retiring standard endpoints for gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, and o3-pro.",
+      "The same documentation accelerates the shutdown of self-serve fine-tuning jobs and dashboard tabs to December 15, leaving teams four days to export logs and checkpoints."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Following its June 11 deprecation notice, OpenAI directs remaining workloads to gpt-6.2-sol, gpt-6.1-terra, and gpt-6-luna, routing former pro models to the Responses API with pro reasoning mode. Applications still pinned to retired model identifiers risk immediate production failures unless fallback routes are active.",
+      "Even tighter is the fine-tuning change: OpenAI pulled forward its cutoff for new self-serve jobs and the Fine-tuning dashboard tab from January 6, 2027 to December 15. After that date, job creation, job lookups, checkpoint permissions, and standalone grader endpoints under the fine-tuning API shut down."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Today",
+        "title": "Switch any remaining gpt-5 and o3 model IDs to GPT-6",
+        "detail": "Update production configs to gpt-6.2-sol, gpt-6.1-terra, or gpt-6-luna and poll GET /v1/models shutdown_date fields in CI."
+      },
+      {
+        "timeframe": "Before Dec 15",
+        "title": "Export fine-tuning job logs and checkpoint metrics",
+        "detail": "Submit final self-serve fine-tuning runs and archive job status history before dashboard and API lookups close."
+      }
+    ],
+    "watchOut": "January 2027 already brings the next deprecation wave, starting with tts-1 on January 6 and GPT-4o and GPT-4.1 on January 14."
+  },
+  "mentalModel": "Hard API cutoffs turn static model strings into sudden outages unless migration checks run automatically.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, December 11). API deprecations and self-serve fine-tuning shutdown schedule. OpenAI Platform Documentation.",
+      "type": "API Documentation",
+      "url": "https://platform.openai.com/docs/deprecations"
+    }
+  ]
+}

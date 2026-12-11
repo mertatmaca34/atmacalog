@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-325",
+  "translationKey": "tong-2026-memctrl-agent-memory-control",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software",
+    "psychology"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 81,
+  "sourcePlatforms": [
+    "arXiv cs.CY & cs.AI",
+    "NUS & ETH Zürich"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "memctrl-revela-que-chatgpt-y-claude-ignoran-controles-de-memoria-hasta-64-por-ciento",
+  "gundemTitle": "memctrl revela fallos de memoria restringida de hasta 64,7% en chatgpt y claude",
+  "title": "MemCtrl Revela que ChatGPT y Claude Ignoran Controles de Memoria Hasta en 64,7%",
+  "subtitle": "Un benchmark de NUS y ETH Zúrich muestra que los asistentes fallan al olvidar o retener temporalmente datos privados tras pedirlo.",
+  "shift": {
+    "trigger": {
+      "headline": "MemCtrl evalúa ocho sistemas de memoria ante órdenes de olvido",
+      "detail": "En pruebas de Incógnito, Olvidar y Retener, ChatGPT y Claude expusieron datos restringidos en 39,4% a 64,7% de los casos."
+    },
+    "commoditized": {
+      "headline": "Confiar en frases conversacionales para borrar contexto privado",
+      "detail": "Los sistemas guardan historiales paralelos o bloquean de más y degradan la utilidad en preguntas permitidas."
+    },
+    "newValue": {
+      "headline": "Controles de alcance explícitos y edición visible en interfaz",
+      "detail": "Las interfaces requieren interruptores temporales claros, borrado por lotes y filtros al guardar."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de NUS y ETH Zúrich presentaron [MemCtrl](https://arxiv.org/abs/2612.16892v1) el 10 de diciembre tras hallar 131 peticiones reales donde usuarios pedían ignorar, olvidar u ocultar datos personales.",
+      "Al probar seis capas de memoria y ChatGPT y Claude, ningún sistema combinó utilidad y control, pues los chatbots expusieron datos restringidos en 39,4% a 64,7% de los casos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los bancos habituales premian cuánto recuerda un agente, aunque en la práctica las personas piden sesiones incógnito, borrado de hechos antiguos u ocultamiento temporal. De los tres modos, suspender un dato temporalmente sin borrarlo fue el que más falló en toda arquitectura evaluada.",
+      "El problema nace de dos fallos de diseño: se conserva el historial bruto fuera de la memoria guardada o falla el alcance cuando una orden abarca varios datos. Filtrar con fuerza al escribir protege mejor, pero recorta casi 40 puntos la utilidad general."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Separar controles de incógnito y borrado en la interfaz",
+        "detail": "Ofrezca botones dedicados para sesiones temporales y gestión visible de recuerdos en lugar de depender de órdenes en texto."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Verificar que el historial bruto no filtre datos borrados",
+        "detail": "Garantice que una orden de olvido elimine o enmascare tanto la memoria persistente como los registros entre sesiones."
+      }
+    ],
+    "watchOut": "MemCtrl es un preimpreso en arXiv cuyas pruebas sobre chatbots comerciales se realizaron en septiembre de 2026."
+  },
+  "mentalModel": "Pedir a un asistente que olvide fracasa mientras la interfaz y el almacenamiento no aíslen los alcances de memoria.",
+  "sources": [
+    {
+      "name": "Tong, Y., Zhang, J., Shafran, A., Tramèr, F., & Shokri, R. (2026, December 10). MemCtrl: Do users have control over their agent’s memory? arXiv.",
+      "type": "Preimpreso de Investigación",
+      "url": "https://arxiv.org/abs/2612.16892v1"
+    }
+  ]
+}

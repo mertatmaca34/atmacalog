@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-324",
+  "translationKey": "anthropic-async-tools-messages-api-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Claude Platform Docs",
+    "Anthropic Release Notes"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "anthropic-startet-asynchrone-tools-in-der-messages-api-fuer-agenten",
+  "gundemTitle": "anthropic startet asynchrone tools in der messages api ohne blockaden",
+  "title": "Anthropic Startet Asynchrone Tools in der Messages API für Agenten",
+  "subtitle": "Agenten erhalten bei langsamen Aufrufen sofort einen Laufstatus, antworten Nutzern direkt und setzen später nahtlos fort.",
+  "shift": {
+    "trigger": {
+      "headline": "Asynchrone Tools starten in Messages API und Managed Agents",
+      "detail": "Seit 9. Dezember für Claude 5.5, Opus 4.8+ und Fable 5.2 mit status running und integriertem wait-Tool verfügbar."
+    },
+    "commoditized": {
+      "headline": "Kompletten Agenten-Loop bei langsamen Builds anhalten",
+      "detail": "Synchrone Aufrufe blockierten Chat und Parallelaktionen, sobald Tests oder Datenbankjobs mehrere Minuten dauerten."
+    },
+    "newValue": {
+      "headline": "Zustandslose Agenten-Loops mit Schutzlogik im Anwendungscode",
+      "detail": "Anwendungen verfolgen lange Jobs selbst, melden Zwischenstände und sichern späte Ausgaben technisch ab."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic hat am 9. Dezember [asynchrone Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) in der Messages API sowie als Beta für Managed Agents auf Claude API, Bedrock, Vertex und Foundry freigegeben.",
+      "Anwendungen können langsame Tool-Aufrufe sofort als laufend melden, sodass Claude währenddessen weiter antwortet oder schnelle Tools nutzt."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Bisher fror ein mehrminütiger Testlauf den gesamten Dialog ein, bis das Endergebnis eintraf. Mit einem laufenden tool_result-Block und dem wait-Tool beantwortet Claude Zwischenfragen oder pausiert sauber, ohne dass die API offene Verbindungen halten muss.",
+      "Da die Schnittstelle keinen Hintergrundstatus speichert, verwaltet die eigene Anwendung laufende Jobs und reicht Resultate später nach. Anthropic warnt zudem vor größeren Zeitfenstern für Prompt-Injektionen und schließt Message Batches sowie HIPAA-Nutzung aus."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Modellunterstützung vorab per API prüfen",
+        "detail": "Lesen Sie capabilities.async_tools.supported aus der Models API aus, um 400-Fehler bei nicht unterstützten Modellen zu vermeiden."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Kritische Aktionen im Code deterministisch absichern",
+        "detail": "Prüfen Sie Zahlungen und Deployments nach späten Tool-Ausgaben über feste App-Regeln statt allein durch Modellurteile."
+      }
+    ],
+    "watchOut": "Asynchrone Tools sind von Message Batches und HIPAA ausgeschlossen und vergrößern bei späten Ausgaben das Injektionsrisiko."
+  },
+  "mentalModel": "Asynchrone Tool-Schleifen beseitigen Wartezeiten für Nutzer, verlagern Zustandsverwaltung und Sicherheitsprüfungen aber in den Client-Code.",
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 9). Async tools and Claude Platform release notes. Claude Platform Documentation.",
+      "type": "API-Dokumentation",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
+    },
+    {
+      "name": "Anthropic. (2026, December 9). Claude Platform release notes: December 9, 2026. Claude Platform Documentation.",
+      "type": "Release Notes",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  ]
+}

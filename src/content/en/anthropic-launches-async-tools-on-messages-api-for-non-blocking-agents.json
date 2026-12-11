@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-324",
+  "translationKey": "anthropic-async-tools-messages-api-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Claude Platform Docs",
+    "Anthropic Release Notes"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "anthropic-launches-async-tools-on-messages-api-for-non-blocking-agents",
+  "gundemTitle": "anthropic launches async tools on messages api for non-blocking agent loops",
+  "title": "Anthropic Launches Async Tools on Messages API for Non-Blocking Agent Runs",
+  "subtitle": "Agents can now receive a running status on slow tool calls, answer users immediately, and resume once background jobs finish.",
+  "shift": {
+    "trigger": {
+      "headline": "Async tools reach GA on Messages API and beta in Managed Agents",
+      "detail": "Released December 9 across Claude 5.5, Opus 4.8+, and Fable 5.2, adding status running results and the wait tool."
+    },
+    "commoditized": {
+      "headline": "Halting the entire agent loop for slow builds or queries",
+      "detail": "Synchronous tool loops previously froze user chat and parallel actions whenever tests or external APIs took minutes."
+    },
+    "newValue": {
+      "headline": "Stateless non-blocking loops with client-side security gates",
+      "detail": "Apps track long jobs themselves, stream progress updates, and enforce code-level checks against delayed prompt injection."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic launched [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) on December 9 across the Messages API and in beta for Claude Managed Agents across Claude API, Bedrock, Vertex, and Foundry.",
+      "Applications can now answer slow tool calls with a running status so Claude keeps chatting or invoking faster tools without blocking the session."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Under standard tool calling, a slow test suite or database export stalls the entire conversation until completion. By returning a running tool result block and declaring Anthropic’s wait tool, developers let the model continue handling user follow-ups or pause cleanly with zero open server connections.",
+      "Because the API keeps no background state, your application tracks running tasks and submits final outcomes later in the message thread. Anthropic also warns that delayed external results widen the window for indirect prompt injections, and excludes async tools from Message Batches and HIPAA-covered traffic."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Check model capabilities before enabling async calls",
+        "detail": "Query capabilities.async_tools.supported on the Models API so unsupported models or Batch jobs do not trigger 400 validation errors."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Add deterministic guards around risky delayed actions",
+        "detail": "Gate payments, deployments, and data mutations in application code rather than relying on model judgment after late tool outputs."
+      }
+    ],
+    "watchOut": "Async tools are ineligible for Message Batches and HIPAA compliance, and delayed outputs widen indirect prompt-injection risk."
+  },
+  "mentalModel": "Non-blocking agent loops free users from slow-tool stalls while shifting state tracking and injection defenses to app code.",
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 9). Async tools and Claude Platform release notes. Claude Platform Documentation.",
+      "type": "API Documentation",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
+    },
+    {
+      "name": "Anthropic. (2026, December 9). Claude Platform release notes: December 9, 2026. Claude Platform Documentation.",
+      "type": "Release Notes",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  ]
+}

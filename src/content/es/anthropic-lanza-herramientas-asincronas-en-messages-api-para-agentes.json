@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-324",
+  "translationKey": "anthropic-async-tools-messages-api-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Claude Platform Docs",
+    "Anthropic Release Notes"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "anthropic-lanza-herramientas-asincronas-en-messages-api-para-agentes",
+  "gundemTitle": "anthropic lanza herramientas asincronas en messages api para evitar bloqueos",
+  "title": "Anthropic Lanza Herramientas Asíncronas en Messages API para Agentes Sin Bloqueos",
+  "subtitle": "Los agentes ya pueden recibir un estado en ejecución ante llamadas lentas, responder al usuario y retomar el flujo al terminar.",
+  "shift": {
+    "trigger": {
+      "headline": "Herramientas asíncronas llegan a Messages API y Managed Agents",
+      "detail": "Disponibles desde el 9 de diciembre en Claude 5.5, Opus 4.8+ y Fable 5.2 mediante estado running y herramienta wait."
+    },
+    "commoditized": {
+      "headline": "Congelar todo el bucle del agente ante pruebas o consultas lentas",
+      "detail": "Las llamadas síncronas detenían el chat y otras herramientas cada vez que una compilación tardaba varios minutos."
+    },
+    "newValue": {
+      "headline": "Bucles sin estado ni bloqueo con guardas en código propio",
+      "detail": "La aplicación gestiona los procesos largos, envía avances parciales y protege acciones críticas frente a inyecciones tardías."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic lanzó el 9 de diciembre las [herramientas asíncronas](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) en Messages API y en beta para Managed Agents en Claude API, Bedrock, Vertex y Foundry.",
+      "Las aplicaciones ya pueden responder de inmediato con estado en ejecución para que Claude siga conversando o usando otras herramientas sin detener el turno."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Con el flujo tradicional, una batería de pruebas o una exportación pesada bloqueaba toda la sesión hasta finalizar. Al devolver un bloque en ejecución y declarar la herramienta wait, el modelo atiende preguntas paralelas o espera sin mantener conexiones abiertas en el servidor.",
+      "Como la API no guarda estado en segundo plano, el cliente debe rastrear cada tarea y entregar el resultado final más adelante. Anthropic advierte además que los retornos diferidos amplían el riesgo de inyección de instrucciones y excluye esta función de Message Batches y cargas HIPAA."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Verificar compatibilidad antes de activar llamadas asíncronas",
+        "detail": "Consulte capabilities.async_tools.supported en la API de modelos para evitar errores 400 en modelos incompatibles o lotes."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Validar acciones sensibles en código de aplicación",
+        "detail": "Proteja pagos y despliegues con reglas deterministas tras resultados tardíos en vez de confiar solo en el criterio del modelo."
+      }
+    ],
+    "watchOut": "Las herramientas asíncronas no admiten Message Batches ni cobertura HIPAA, y las respuestas tardías amplían la superficie de inyección."
+  },
+  "mentalModel": "Los bucles asíncronos eliminan esperas muertas en el agente, pero trasladan el control de estado y seguridad al código cliente.",
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 9). Async tools and Claude Platform release notes. Claude Platform Documentation.",
+      "type": "Documentación API",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
+    },
+    {
+      "name": "Anthropic. (2026, December 9). Claude Platform release notes: December 9, 2026. Claude Platform Documentation.",
+      "type": "Notas de Versión",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+  ]
+}

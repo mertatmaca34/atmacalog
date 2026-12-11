@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-325",
+  "translationKey": "tong-2026-memctrl-agent-memory-control",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software",
+    "psychology"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 81,
+  "sourcePlatforms": [
+    "arXiv cs.CY & cs.AI",
+    "NUS & ETH Zürich"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "memctrl-finds-chatgpt-and-claude-ignore-memory-controls-up-to-64-percent",
+  "gundemTitle": "memctrl shows chatgpt and claude leak restricted memory in up to 64.7% of cases",
+  "title": "MemCtrl Finds ChatGPT and Claude Ignore Memory Controls in Up to 64.7% of Cases",
+  "subtitle": "A benchmark from NUS and ETH Zürich shows personal AI assistants fail to forget or withhold private details on user command.",
+  "shift": {
+    "trigger": {
+      "headline": "MemCtrl tests eight memory systems on user-directed forgetting",
+      "detail": "Across Incognito, Forget, and Withhold tasks, ChatGPT and Claude surfaced restricted facts in 39.4% to 64.7% of cases."
+    },
+    "commoditized": {
+      "headline": "Assuming conversational \"forget this\" prompts enforce privacy",
+      "detail": "Systems either keep raw turn logs alongside memory or over-restrict allowed context and slash helpfulness."
+    },
+    "newValue": {
+      "headline": "Scoped memory controls and visible state-edit UI affordances",
+      "detail": "Interfaces need explicit write-time filters, multi-fact scope resolution, and reversible withhold toggles."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers from NUS and ETH Zürich introduced [MemCtrl](https://arxiv.org/abs/2612.16892v1) on December 10 after spotting 131 real user requests asking chatbots to ignore, forget, or temporarily hide personal details.",
+      "Testing six agent memory layers alongside ChatGPT and Claude showed no system balances accuracy with user memory control, as chatbots still surfaced restricted details in 39.4% to 64.7% of cases."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Memory benchmarks typically reward how much an agent remembers, yet users also ask assistants to skip saving sensitive chats, erase old facts, or pause context temporarily. When evaluated across those three modes, temporary withholding failed worst of all across every tested architecture.",
+      "Failures stem from two design flaws: memory layers either log raw history behind the scenes or fail to match a broad user request across multiple stored facts. Systems that filter aggressively at write time protect privacy better, yet lose nearly 40 points of useful recall on unrestricted questions."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Expose explicit incognito and memory-scope controls in UI",
+        "detail": "Give users dedicated toggles for temporary sessions and visible fact deletion instead of relying on natural-language chat commands."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Audit whether session logs bypass saved-memory deletions",
+        "detail": "Ensure forget actions purge or mask both long-term memory stores and raw cross-session history buffers simultaneously."
+      }
+    ],
+    "watchOut": "MemCtrl is an arXiv preprint whose production chatbot probes were collected in September 2026 and may shift after UI updates."
+  },
+  "mentalModel": "Asking an AI assistant to forget fails unless the interface and storage layer isolate memory scopes cleanly.",
+  "sources": [
+    {
+      "name": "Tong, Y., Zhang, J., Shafran, A., Tramèr, F., & Shokri, R. (2026, December 10). MemCtrl: Do users have control over their agent’s memory? arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.16892v1"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-326",
+  "translationKey": "openai-gpt5-o3-shutdown-finetuning-cutoff-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "OpenAI Platform Docs",
+    "OpenAI Deprecations"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "openai-desliga-hoje-apis-gpt-5-e-o3-e-antecipa-corte-de-fine-tuning",
+  "gundemTitle": "openai desliga hoje apis gpt-5 e o3 e antecipa fim do fine-tuning",
+  "title": "OpenAI Desliga Hoje APIs GPT-5 e o3 e Antecipa Corte de Fine-Tuning",
+  "subtitle": "Seis famílias antigas param de responder em 11 de dezembro, dias antes do encerramento do ajuste fino self-serve em 15 de dezembro.",
+  "shift": {
+    "trigger": {
+      "headline": "Desligamento de 11 de dezembro atinge linhas GPT-5 e o3",
+      "detail": "Os modelos gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 e o3-pro encerram hoje na API padrão após seis meses de aviso."
+    },
+    "commoditized": {
+      "headline": "Manter IDs antigos fixos no código sem checagem de validade",
+      "detail": "Chamadas legadas passam a falhar e o fine-tuning self-serve fecha em 15 de dezembro em vez de 6 de janeiro."
+    },
+    "newValue": {
+      "headline": "Migração para GPT-6 e consulta automática de shutdown_date",
+      "detail": "Equipes migram rotas para gpt-6.2-sol, gpt-6.1-terra ou gpt-6-luna e exportam logs de ajuste imediatamente."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A agenda de [descontinuações da API da OpenAI](https://platform.openai.com/docs/deprecations) chega hoje ao corte de 11 de dezembro e encerra chamadas padrão para gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 e o3-pro.",
+      "O mesmo documento antecipa para 15 de dezembro o fim dos jobs de fine-tuning self-serve, deixando quatro dias para salvar históricos e checkpoints."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Após o aviso de 11 de junho, a OpenAI orienta migrar cargas para gpt-6.2-sol, gpt-6.1-terra e gpt-6-luna, usando o modo pro na Responses API para substitutos avançados. Aplicações ainda presas aos nomes antigos ficam sujeitas a falhas imediatas sem rota de contingência.",
+      "O prazo de ajuste fino ficou ainda mais curto: o bloqueio a novos jobs e à aba do painel passou de 6 de janeiro de 2027 para 15 de dezembro. Depois disso, criação de tarefas, histórico, permissões de checkpoint e avaliadores da API param de funcionar."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Trocar identificadores gpt-5 e o3 remanescentes para GPT-6",
+        "detail": "Aponte seus serviços para gpt-6.2-sol, gpt-6.1-terra ou gpt-6-luna e monitore shutdown_date via GET /v1/models."
+      },
+      {
+        "timeframe": "Até 15 dez.",
+        "title": "Exportar logs e métricas de fine-tuning antes do bloqueio",
+        "detail": "Envie ajustes finais e baixe eventos de treino e checkpoints antes que o painel e os endpoints fechem."
+      }
+    ],
+    "watchOut": "Janeiro de 2027 já traz a próxima rodada de desligamentos, com tts-1 em 6 de janeiro e GPT-4o e GPT-4.1 em 14 de janeiro."
+  },
+  "mentalModel": "Datas rígidas de desligamento transformam nomes fixos de modelo em falhas imediatas quando o código não monitora expirações.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, December 11). API deprecations and self-serve fine-tuning shutdown schedule. OpenAI Platform Documentation.",
+      "type": "Documentação da API",
+      "url": "https://platform.openai.com/docs/deprecations"
+    }
+  ]
+}
