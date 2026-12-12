@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-341",
+  "translationKey": "stanford-shelf-life-of-llm-findings-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "Stanford University",
+    "arXiv"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "stanford-audit-finds-78-percent-of-llm-paper-findings-expired-or-weakened",
+  "gundemTitle": "stanford audit of 50 llm findings across 20 models shows 78% expired or weakened",
+  "title": "Stanford Audit Finds 78% of Published LLM Findings Have Expired or Weakened",
+  "subtitle": "Re-testing 50 empirical claims across 20 models reveals reasoning failures vanish in ~14.7 months while sycophancy biases endure.",
+  "shift": {
+    "trigger": {
+      "headline": "Stanford re-evaluates 50 LLM paper claims across 20 models (2024–2026)",
+      "detail": "44% of findings expired completely and 34% weakened, leaving only 22% intact or stronger."
+    },
+    "commoditized": {
+      "headline": "Basing production guardrails on frozen 2024–2025 failure papers",
+      "detail": "All nine tested reasoning failure claims faded as newer model generations shipped."
+    },
+    "newValue": {
+      "headline": "Continuous re-evaluation focused on persistent judgment biases",
+      "detail": "Teams should redirect eval budgets toward sycophancy, self-preference, and sampling skew."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 9 Stanford study re-evaluated [50 published LLM findings](https://arxiv.org/abs/2612.14811v1) across 20 models from eight labs and found that 44% have expired while another 34% have weakened.",
+      "Expired claims lasted roughly 14.7 months on average and included every tested reasoning failure, whereas sycophancy and evaluator self-preference persisted or grew stronger."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Engineering and policy teams routinely cite two-year-old papers to justify model restrictions or prompt workarounds. Owen Queen and James Zou built standardized tests across releases from July 2024 to September 2026, showing how quickly capability flaws disappear: fabricated citation rates fell from 59% on GPT-3.5 Turbo to 0% on GPT-6.1 Sol.",
+      "By contrast, only 16% of findings persisted and 6% strengthened, almost all tied to preference and judgment rather than raw reasoning. Because static evals decay within roughly a year, product teams need live regression checks instead of treating past academic warnings as permanent rules."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Retire stale model-failure assumptions in system prompts",
+        "detail": "Re-run legacy failure checks against your current 2026 model roster before keeping extra latency or wrapper rules."
+      },
+      {
+        "timeframe": "Ongoing",
+        "title": "Prioritize judgment and sycophancy evals in CI",
+        "detail": "Keep automated tests for sycophancy, LLM-as-judge self-bias, and sampling variance active across upgrades."
+      }
+    ],
+    "watchOut": "Removing outdated capability guardrails blindly is risky until verified on your own prompts, because newer models still diverge on specific edge tasks."
+  },
+  "mentalModel": "Most LLM reasoning flaws expire within 15 months, while sycophancy and judge biases stay sticky across generations.",
+  "sources": [
+    {
+      "name": "Queen, O., & Zou, J. (2026, December 9). The shelf life of LLM findings (arXiv:2612.14811v1). arXiv.",
+      "type": "Longitudinal Empirical Audit",
+      "url": "https://arxiv.org/abs/2612.14811v1"
+    }
+  ]
+}

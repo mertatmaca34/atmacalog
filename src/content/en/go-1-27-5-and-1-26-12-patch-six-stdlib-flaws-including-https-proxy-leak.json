@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-342",
+  "translationKey": "go-1-27-5-security-releases-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-08",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "Go Project",
+    "Go Vulnerability DB"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "go-1-27-5-and-1-26-12-patch-six-stdlib-flaws-including-https-proxy-leak",
+  "gundemTitle": "go 1.27.5 and 1.26.12 patch six standard library vulnerabilities including proxy leak",
+  "title": "Go 1.27.5 and 1.26.12 Patch Six Standard-Library Flaws Including HTTPS Proxy Leak",
+  "subtitle": "December 8 point releases fix HTTP/2 proxy connection pooling exposure alongside JSON, multipart, and ReverseProxy DoS bugs.",
+  "shift": {
+    "trigger": {
+      "headline": "Go team ships Go 1.27.5 and Go 1.26.12 security updates",
+      "detail": "Resolves six standard-library CVEs across net/http, encoding/json, mime/multipart, and httputil."
+    },
+    "commoditized": {
+      "headline": "Leaving production Go binaries compiled on pre-December toolchains",
+      "detail": "Statically linked stdlib packages keep proxy leaks and parser DoS vectors until binaries rebuild."
+    },
+    "newValue": {
+      "headline": "Patched HTTP/2 proxy pool isolation and bounded header parsing",
+      "detail": "Rebuilding on Go 1.27.5 or 1.26.12 closes CVE-2026-97053 through CVE-2026-97044."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "The Go team released [Go 1.27.5 and Go 1.26.12](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI) on December 8 to fix six standard-library security vulnerabilities across HTTP networking, JSON decoding, and multipart parsing.",
+      "Because Go compiles the standard library directly into application binaries, production teams must upgrade toolchains and rebuild deployed services."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The highest-confidentiality fix addresses [GO-2026-7049 (CVE-2026-97053)](https://pkg.go.dev/vuln/GO-2026-7049) in `net/http`. When a client used an `https://` forward proxy for plain HTTP traffic, the encrypted proxy connection could be pooled under the target host and expose subsequent HTTPS requests directly to that proxy.",
+      "Five denial-of-service fixes harden parsers against adversarial inputs, including two issues reported by Anthropic and Ada Logics. Updates cap DNS label lengths in IDNA conversions, deduplicate `ReverseProxy` trailers efficiently, bound `Content-Disposition` memory pinning, curb RFC 2231 allocations, and patch `encoding/json` legacy error bloat in [Go 1.27.5](https://go.dev/doc/devel/release#go1.27.5)."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Today",
+        "title": "Bump Go toolchain to 1.27.5 or 1.26.12 and rebuild",
+        "detail": "Update `go.mod`, CI base images, and container builds so statically linked binaries pick up all fixes."
+      },
+      {
+        "timeframe": "48 Hours",
+        "title": "Audit services using HTTPS forward proxies or public JSON/multipart APIs",
+        "detail": "Run `govulncheck ./...` across repositories handling untrusted HTTP headers or proxy routing."
+      }
+    ],
+    "watchOut": "Updating base host packages alone does not patch already compiled Go binaries; every service artifact must be rebuilt and redeployed."
+  },
+  "mentalModel": "Statically linked Go binaries carry stdlib proxy and parser bugs until rebuilt on Go 1.27.5 or 1.26.12.",
+  "sources": [
+    {
+      "name": "The Go Team. (2026, December 8). Go 1.27.5 and Go 1.26.12 are released [Security advisory]. golang-announce.",
+      "type": "Official Security Advisory",
+      "url": "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI"
+    },
+    {
+      "name": "Go Vulnerability Database. (2026, December 8). GO-2026-7049: HTTPS proxy connection pooling exposure in net/http (CVE-2026-97053). pkg.go.dev.",
+      "type": "Official Vulnerability Record",
+      "url": "https://pkg.go.dev/vuln/GO-2026-7049"
+    },
+    {
+      "name": "The Go Project. (2026, December 8). Go release history (go1.27.5). go.dev.",
+      "type": "Official Release Notes",
+      "url": "https://go.dev/doc/devel/release#go1.27.5"
+    }
+  ]
+}

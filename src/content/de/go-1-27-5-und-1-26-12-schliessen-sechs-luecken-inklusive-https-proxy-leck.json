@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-342",
+  "translationKey": "go-1-27-5-security-releases-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-08",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "Go Project",
+    "Go Vulnerability DB"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "go-1-27-5-und-1-26-12-schliessen-sechs-luecken-inklusive-https-proxy-leck",
+  "gundemTitle": "go 1.27.5 und 1.26.12 schliessen sechs standardbibliothek-luecken inklusive proxy-leck",
+  "title": "Go 1.27.5 Und 1.26.12 Schließen Sechs Lücken Inklusive HTTPS-Proxy-Leck",
+  "subtitle": "Die Releases vom 8. Dezember beheben HTTP/2-Proxy-Pooling sowie fünf DoS-Bugs in JSON, Multipart und ReverseProxy.",
+  "shift": {
+    "trigger": {
+      "headline": "Go-Team veröffentlicht Sicherheits-Updates Go 1.27.5 und Go 1.26.12",
+      "detail": "Behebt sechs CVEs in net/http, encoding/json, mime/multipart und httputil."
+    },
+    "commoditized": {
+      "headline": "Produktive Go-Binaries auf älteren Toolchains unverändert weiterlaufen zu lassen",
+      "detail": "Wegen statischer Verlinkung bleiben Proxy-Lecks und Parser-DoS bis zum Neu-Build aktiv."
+    },
+    "newValue": {
+      "headline": "Saubere HTTP/2-Proxy-Trennung und begrenzte Header-Verarbeitung",
+      "detail": "Ein Build mit Go 1.27.5 oder 1.26.12 schließt CVE-2026-97053 bis CVE-2026-97044."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Das Go-Team hat am 8. Dezember [Go 1.27.5 und Go 1.26.12](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI) veröffentlicht und damit sechs Sicherheitslücken in der Standardbibliothek geschlossen.",
+      "Da Go die Standardbibliothek direkt in Binaries einbettet, müssen Teams ihre Toolchain aktualisieren und Dienste neu kompilieren."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die kritischste Vertraulichkeitslücke betrifft [GO-2026-7049 (CVE-2026-97053)](https://pkg.go.dev/vuln/GO-2026-7049) in `net/http`. Lief unverschlüsselter HTTP-Verkehr über einen `https://`-Proxy, konnte dessen Verbindung unter dem Zielhost gepoolt werden und spätere HTTPS-Anfragen offenlegen.",
+      "Fünf DoS-Fixes, darunter zwei Meldungen von Anthropic und Ada Logics, härten Parser gegen manipulierte Eingaben. Behoben werden IDNA-Label-Limits, `ReverseProxy`-Trailer, `Content-Disposition`-Speicherbindung, RFC-2231-Allokationen sowie `encoding/json`-Fehlerfluten in [Go 1.27.5](https://go.dev/doc/devel/release#go1.27.5)."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Heute",
+        "title": "Go auf 1.27.5 oder 1.26.12 heben und neu bauen",
+        "detail": "`go.mod`, CI-Images und Container-Builds aktualisieren, um alle Fixes einzubinden."
+      },
+      {
+        "timeframe": "48 Stunden",
+        "title": "HTTPS-Proxies sowie offene JSON- und Multipart-APIs prüfen",
+        "detail": "In allen Diensten mit externen HTTP-Headern `govulncheck ./...` ausführen."
+      }
+    ],
+    "watchOut": "System-Updates allein patchen keine bereits gebauten Go-Binaries; jeder Dienst muss neu kompiliert und ausgerollt werden."
+  },
+  "mentalModel": "Statisch gelinkte Go-Binaries behalten Proxy- und Parser-Lücken bis zum Neubau mit Go 1.27.5 oder 1.26.12.",
+  "sources": [
+    {
+      "name": "The Go Team. (2026, December 8). Go 1.27.5 and Go 1.26.12 are released [Security advisory]. golang-announce.",
+      "type": "Offizielles Sicherheits-Advisory",
+      "url": "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI"
+    },
+    {
+      "name": "Go Vulnerability Database. (2026, December 8). GO-2026-7049: HTTPS proxy connection pooling exposure in net/http (CVE-2026-97053). pkg.go.dev.",
+      "type": "Offizieller CVE-Eintrag",
+      "url": "https://pkg.go.dev/vuln/GO-2026-7049"
+    },
+    {
+      "name": "The Go Project. (2026, December 8). Go release history (go1.27.5). go.dev.",
+      "type": "Offizielle Release Notes",
+      "url": "https://go.dev/doc/devel/release#go1.27.5"
+    }
+  ]
+}

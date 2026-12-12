@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-342",
+  "translationKey": "go-1-27-5-security-releases-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-08",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "Go Project",
+    "Go Vulnerability DB"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "go-1-27-5-ve-1-26-12-https-proxy-sizintisi-dahil-alti-guvenlik-acigini-kapatti",
+  "gundemTitle": "go 1.27.5 ve 1.26.12 https proxy sizintisi dahil alti standart kutuphane acigini kapatti",
+  "title": "Go 1.27.5 ve 1.26.12, HTTPS Proxy Sızıntısı Dahil Altı Güvenlik Açığını Kapattı",
+  "subtitle": "8 Aralık ara sürümleri HTTP/2 proxy bağlantı havuzu sızıntısı ile JSON, multipart ve ReverseProxy DoS hatalarını gideriyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Go ekibi Go 1.27.5 ve Go 1.26.12 güvenlik sürümlerini yayınladı",
+      "detail": "net/http, encoding/json, mime/multipart ve httputil paketlerindeki altı standart kütüphane açığını kapatıyor."
+    },
+    "commoditized": {
+      "headline": "Aralık öncesi Go derleyicisiyle üretilmiş ikili dosyaları canlıda tutmak",
+      "detail": "Statik derleme nedeniyle uygulamalar yeniden derlenmedikçe proxy sızıntısı ve DoS riskleri sürüyor."
+    },
+    "newValue": {
+      "headline": "İzole HTTP/2 proxy havuzu ve sınırlandırılmış başlık ayrıştırma",
+      "detail": "Go 1.27.5 veya 1.26.12 ile derleme almak CVE-2026-97053 ile 97044 arası tüm açıkları kapatıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Go ekibi 8 Aralık tarihinde HTTP ağ katmanı, JSON çözümleme ve multipart ayrıştırmadaki altı standart kütüphane açığını kapatan [Go 1.27.5 ve Go 1.26.12](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI) sürümlerini yayınladı.",
+      "Go standart kütüphaneyi doğrudan ikili dosyaya gömdüğü için üretim ekiplerinin derleyiciyi güncelleyip servisleri yeniden derlemesi gerekiyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Gizlilik açısından en kritik yama `net/http` içindeki [GO-2026-7049 (CVE-2026-97053)](https://pkg.go.dev/vuln/GO-2026-7049) açığını gideriyor. İstemci bir `https://` vekil sunucu üzerinden şifresiz HTTP isteği attığında, şifreli vekil bağlantısı hedef adres adına havuza alınarak sonraki HTTPS isteklerini vekile açık edebiliyordu.",
+      "Diğer beş servis dışı bırakma (DoS) yaması ise ikisi Anthropic ve Ada Logics tarafından bildirilen ayrıştırıcı açıklarını kapatıyor. Güncellemeler IDNA alan adı uzunluklarını sınırlıyor, `ReverseProxy` başlık altlıklarını verimli eliyor, `Content-Disposition` bellek kilitlemesini önlüyor ve [Go 1.27.5](https://go.dev/doc/devel/release#go1.27.5) içinde `encoding/json` hata şişmesini durduruyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": "Go aracını 1.27.5 veya 1.26.12 sürümüne çekip yeniden derleyin",
+        "detail": "`go.mod`, CI imajları ve konteyner derlemelerini güncelleyerek tüm statik ikilileri yenileyin."
+      },
+      {
+        "timeframe": "48 Saat",
+        "title": "HTTPS proxy ve açık JSON/multipart uçlarını tarayın",
+        "detail": "Dışarıdan gelen HTTP başlıklarını işleyen depolarda `govulncheck ./...` çalıştırın."
+      }
+    ],
+    "watchOut": "Yalnızca sunucu işletim sistemini güncellemek mevcut Go ikili dosyalarını yamalamaz; her servis yeniden derlenip dağıtılmalıdır."
+  },
+  "mentalModel": "Statik derlenen Go servisleri Go 1.27.5 veya 1.26.12 ile yeniden derlenene dek standart kütüphane açıklarını taşır.",
+  "sources": [
+    {
+      "name": "The Go Team. (2026, December 8). Go 1.27.5 and Go 1.26.12 are released [Security advisory]. golang-announce.",
+      "type": "Resmi Güvenlik Bülteni",
+      "url": "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI"
+    },
+    {
+      "name": "Go Vulnerability Database. (2026, December 8). GO-2026-7049: HTTPS proxy connection pooling exposure in net/http (CVE-2026-97053). pkg.go.dev.",
+      "type": "Resmi Güvenlik Kaydı",
+      "url": "https://pkg.go.dev/vuln/GO-2026-7049"
+    },
+    {
+      "name": "The Go Project. (2026, December 8). Go release history (go1.27.5). go.dev.",
+      "type": "Resmi Sürüm Notları",
+      "url": "https://go.dev/doc/devel/release#go1.27.5"
+    }
+  ]
+}

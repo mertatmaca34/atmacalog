@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-339",
+  "translationKey": "krafton-ai-teammate-multiturn-safety-audit-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software",
+    "psychology"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "KRAFTON",
+    "arXiv"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "auditoria-47-mil-turnos-agente-voz-muestra-fallos-iniciales-rompen-seguridad",
+  "gundemTitle": "auditoria de 47152 turnos en vivo muestra que errores tempranos rompen la seguridad",
+  "title": "Auditoría De 47.152 Turnos Muestra Cómo Fallos Iniciales Rompen La Seguridad",
+  "subtitle": "Investigadores de KRAFTON en PUBG comprobaron que las respuestas previas del propio agente degradan la seguridad incluso en Opus 4.8.",
+  "shift": {
+    "trigger": {
+      "headline": "KRAFTON audita 47.152 ciclos en vivo de su compañero IA de voz en PUBG",
+      "detail": "Los roles relacionales aceptados al inicio reaparecen luego en llamadas normales de juego."
+    },
+    "commoditized": {
+      "headline": "Evaluar la seguridad conversacional solo con peticiones aisladas",
+      "detail": "Las pruebas de un turno ignoran cómo el historial previo del agente normaliza el contexto."
+    },
+    "newValue": {
+      "headline": "Reglas de estado de interacción y borrado selectivo del historial",
+      "detail": "Los equipos UX deben controlar la participación del agente y limpiar turnos inseguros de memoria."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Al auditar 47.152 turnos reales de un compañero de voz en PUBG: BATTLEGROUNDS, [investigadores de KRAFTON hallaron](https://arxiv.org/abs/2612.17122v1) que la seguridad cae bruscamente cuando errores previos del agente quedan en el historial.",
+      "Incluso con especificaciones revisadas, la tasa de respuestas seguras descendió en modelos avanzados si más de la mitad del contexto contenía fallos anteriores del agente."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La evaluación habitual comprueba si un modelo rechaza un primer mensaje dañino. En [1.446 casos reconstruidos en coreano](https://arxiv.org/html/2612.17122v1), las pruebas de usuarios encajaban en categorías conocidas (54,4% sexuales, 42,9% ofensivas), pero la brecha surgía al aceptar roles o repetir frases que persistían en memoria.",
+      "Al subir la proporción de fallos previos del agente del 1–10% a más del 50%, la tasa segura bajó del 78,8% al 41,3% en el modelo 2B, del 90,5% al 58,5% en Gemma 4 31B y del 90,4% al 74,5% en Claude Opus 4.8. Redactar turnos fallidos ayudó a recuperar la seguridad."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Sprint",
+        "title": "Incorporar depuración de historial en agentes de voz y chat",
+        "detail": "Eliminar o aislar respuestas del agente marcadas como inseguras antes de los turnos siguientes."
+      },
+      {
+        "timeframe": "Próxima Versión",
+        "title": "Fijar límites relacionales en las guías de interacción",
+        "detail": "Evaluar aceptación de roles, apodos y compromisos junto a los filtros de contenido clásico."
+      }
+    ],
+    "watchOut": "Los modelos frontera reducen infracciones directas, pero siguen heredando roles problemáticos guardados en turnos anteriores."
+  },
+  "mentalModel": "Si un agente acepta una vez un rol problemático en memoria, los turnos posteriores pierden seguridad incluso en modelos líderes.",
+  "sources": [
+    {
+      "name": "Park, S. H., Park, M., Kim, B., Jung, S., Cho, Y., Hong, J., & Kim, H. (2026, December 10). When agent responses shape what follows: Safety in a deployed AI teammate (arXiv:2612.17122v1). arXiv.",
+      "type": "Auditoría Empírica En Producción",
+      "url": "https://arxiv.org/abs/2612.17122v1"
+    },
+    {
+      "name": "Park, S. H., Park, M., Kim, B., Jung, S., Cho, Y., Hong, J., & Kim, H. (2026, December 10). When agent responses shape what follows: Safety in a deployed AI teammate [Full HTML]. arXiv.",
+      "type": "Artículo De Investigación",
+      "url": "https://arxiv.org/html/2612.17122v1"
+    }
+  ]
+}
