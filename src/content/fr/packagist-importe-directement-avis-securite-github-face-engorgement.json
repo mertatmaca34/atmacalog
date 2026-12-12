@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-345",
+  "translationKey": "packagist-direct-github-repository-advisories-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Packagist.org",
+    "Laravel News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Witschi, Y. (2026, December 10). Packagist.org now imports security advisories directly from GitHub repositories. Packagist Blog.",
+      "type": "Official Infrastructure Release",
+      "url": "https://blog.packagist.com/packagist-org-now-imports-security-advisories-directly-from-github-repositories/"
+    },
+    {
+      "name": "Lyn Fatt, Y. (2026, December 11). Packagist imports GitHub security advisories. Laravel News.",
+      "type": "Ecosystem Incident Report",
+      "url": "https://laravel-news.com/packagist-github-security-advisories"
+    }
+  ],
+  "lang": "fr",
+  "slug": "packagist-importe-directement-avis-securite-github-face-engorgement",
+  "gundemTitle": "packagist importe directement les avis github apres un pic a 5000 signalements par semaine",
+  "title": "Packagist Importe Directement les Avis GitHub Face à l’Engorgement",
+  "subtitle": "Avec plus de 5 000 avis hebdomadaires en 2026, Packagist envoie les alertes des mainteneurs droit dans Composer sans délai.",
+  "shift": {
+    "trigger": {
+      "headline": "Synchronisation directe des avis GitHub sur Packagist (10 déc. 2026)",
+      "detail": "Les alertes atteignent composer audit et le blocage Composer 2.9+ en quelques instants sans validation centrale."
+    },
+    "commoditized": {
+      "headline": "Penser que Composer ne bloque que les CVE validés par GitHub",
+      "detail": "Des plages sans borne haute ont brièvement bloqué laravel/framework et laravel/mcp avant correction."
+    },
+    "newValue": {
+      "headline": "Bornes supérieures strictes sur chaque avis de dépôt mainteneur",
+      "detail": "Les équipes PHP doivent traiter les anciens avis et les auteurs préciser exactement les versions corrigées."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le 10 décembre, [Packagist.org](https://blog.packagist.com/packagist-org-now-imports-security-advisories-directly-from-github-repositories/) a activé l’importation directe des avis de sécurité depuis les dépôts GitHub des mainteneurs vers son API et composer audit.",
+      "Cette bascule contourne la file de relecture centrale de GitHub, où les signalements hebdomadaires ont bondi d’environ 650 début 2026 à plus de 5 000 en mai, créant des mois de retard."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Depuis que Composer 2.9 bloque par défaut les paquets vulnérables lors de la résolution, le flux Packagist conditionne directement la réussite des pipelines CI. Auparavant, des failles déjà corrigées restaient invisibles à Composer tant que l’équipe GitHub ne les avait pas validées ou ajoutées à FriendsOfPHP.",
+      "Le rattrapage rétroactif a aussitôt révélé des erreurs de bornes. Dès le premier jour, des [projets Laravel](https://laravel-news.com/packagist-github-security-advisories) ont échoué sur composer update parce que les avis de laravel/framework et laravel/mcp omettaient la version corrigée maximale."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Lancer composer audit et mettre à jour Laravel",
+        "detail": "Mettez à jour laravel/framework et laravel/mcp si vos déploiements ont bloqué lors de la bascule du 10 décembre."
+      },
+      {
+        "timeframe": "En Continu",
+        "title": "Fixer une borne haute exacte dans chaque avis GitHub",
+        "detail": "Les mainteneurs doivent renseigner le nom exact du paquet Composer et la version contenant le correctif."
+      }
+    ],
+    "watchOut": "La hausse soudaine d’alertes dans composer audit provient surtout d’anciens avis rattrapés et non d’une vague d’attaques neuves."
+  },
+  "mentalModel": "Packagist relie désormais les avis de dépôts droit à Composer, rendant les bornes de versions critiques pour la CI."
+}

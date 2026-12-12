@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-345",
+  "translationKey": "packagist-direct-github-repository-advisories-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Packagist.org",
+    "Laravel News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Witschi, Y. (2026, December 10). Packagist.org now imports security advisories directly from GitHub repositories. Packagist Blog.",
+      "type": "Official Infrastructure Release",
+      "url": "https://blog.packagist.com/packagist-org-now-imports-security-advisories-directly-from-github-repositories/"
+    },
+    {
+      "name": "Lyn Fatt, Y. (2026, December 11). Packagist imports GitHub security advisories. Laravel News.",
+      "type": "Ecosystem Incident Report",
+      "url": "https://laravel-news.com/packagist-github-security-advisories"
+    }
+  ],
+  "lang": "en",
+  "slug": "packagist-pulls-github-repo-advisories-directly-as-backlog-hits-5000-a-week",
+  "gundemTitle": "packagist imports github repo advisories directly after backlog hits 5,000 a week",
+  "title": "Packagist Pulls GitHub Repo Advisories Directly After Review Backlog Surges",
+  "subtitle": "Weekly repository advisories passed 5,000 in 2026, prompting Packagist to feed unreviewed maintainer alerts straight into Composer.",
+  "shift": {
+    "trigger": {
+      "headline": "Packagist enables direct GitHub repo advisory sync (Dec 10, 2026)",
+      "detail": "Maintainer advisories now hit composer audit and Composer 2.9+ blocking within moments without waiting months for GitHub review."
+    },
+    "commoditized": {
+      "headline": "Assuming Composer only blocks centrally reviewed CVEs",
+      "detail": "Unbounded version ranges immediately broke laravel/framework and laravel/mcp installs until maintainers patched metadata."
+    },
+    "newValue": {
+      "headline": "Strict upper-bound version ranges on every maintainer advisory",
+      "detail": "PHP teams must expect retrospective audit alerts and package authors must specify exact fixed versions."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "On December 10, [Packagist.org](https://blog.packagist.com/packagist-org-now-imports-security-advisories-directly-from-github-repositories/) began importing security advisories straight from package maintainers’ GitHub repositories into its API and composer audit.",
+      "The shift bypasses GitHub’s central curation queue, where weekly repository advisories jumped from roughly 650 early in 2026 to over 5,000 by May and left fixes invisible to Composer for months."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Since Composer 2.9 made security blocking the default during dependency resolution, Packagist’s advisory feed directly controls whether CI builds succeed. Until now, advisories stayed hidden from Composer until GitHub’s team manually reviewed them or maintainers submitted duplicates to FriendsOfPHP.",
+      "Turning on direct repository sync backfilled older disclosures and immediately surfaced metadata errors. On day one, [Laravel projects](https://laravel-news.com/packagist-github-security-advisories) saw composer update fail because advisories on laravel/framework and laravel/mcp lacked upper-bound fixed versions, flagging patched releases as vulnerable until Laravel corrected the GitHub ranges."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Run composer audit and pin patched Laravel versions",
+        "detail": "Update laravel/framework and laravel/mcp if Composer failed during the December 10 advisory backfill."
+      },
+      {
+        "timeframe": "Ongoing",
+        "title": "Add strict upper bounds to GitHub repository advisories",
+        "detail": "Package maintainers must list exact Composer package names and fixed ceiling versions to avoid breaking user installs."
+      }
+    ],
+    "watchOut": "A spike in composer audit warnings over the coming days mostly reflects older public disclosures syncing in rather than brand-new active attacks."
+  },
+  "mentalModel": "Packagist now routes maintainer security alerts straight into Composer, making exact version bounds critical for builds."
+}

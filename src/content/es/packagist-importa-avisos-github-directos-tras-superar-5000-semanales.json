@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-345",
+  "translationKey": "packagist-direct-github-repository-advisories-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Packagist.org",
+    "Laravel News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Witschi, Y. (2026, December 10). Packagist.org now imports security advisories directly from GitHub repositories. Packagist Blog.",
+      "type": "Official Infrastructure Release",
+      "url": "https://blog.packagist.com/packagist-org-now-imports-security-advisories-directly-from-github-repositories/"
+    },
+    {
+      "name": "Lyn Fatt, Y. (2026, December 11). Packagist imports GitHub security advisories. Laravel News.",
+      "type": "Ecosystem Incident Report",
+      "url": "https://laravel-news.com/packagist-github-security-advisories"
+    }
+  ],
+  "lang": "es",
+  "slug": "packagist-importa-avisos-github-directos-tras-superar-5000-semanales",
+  "gundemTitle": "packagist importa avisos directos de github tras superar los 5000 reportes semanales",
+  "title": "Packagist Importa Avisos Directos de GitHub Ante el Atascos de Revisiones",
+  "subtitle": "Al superar los 5.000 avisos semanales en 2026, Packagist envía alertas de mantenedores directamente a Composer sin esperar revisión central.",
+  "shift": {
+    "trigger": {
+      "headline": "Packagist activa sincronización directa desde repositorios GitHub (10 dic 2026)",
+      "detail": "Los avisos llegan en minutos a composer audit y al bloqueo por defecto de Composer 2.9+."
+    },
+    "commoditized": {
+      "headline": "Confiar en que Composer solo bloquea CVE revisados por GitHub",
+      "detail": "Rangos sin límite superior rompieron instalaciones de laravel/framework y laravel/mcp hasta corregir los metadatos."
+    },
+    "newValue": {
+      "headline": "Límites superiores estrictos de versión en cada aviso del mantenedor",
+      "detail": "Los equipos PHP verán alertas retrospectivas y los autores deben indicar con precisión la versión corregida."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 10 de diciembre, [Packagist.org](https://blog.packagist.com/packagist-org-now-imports-security-advisories-directly-from-github-repositories/) empezó a importar avisos de seguridad directamente desde los repositorios GitHub de los mantenedores hacia su API y composer audit.",
+      "El cambio evita la cola de revisión central de GitHub, donde los reportes semanales pasaron de unos 650 a inicios de 2026 a más de 5.000 en mayo y demoraban meses."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Como Composer 2.9 bloquea por defecto versiones vulnerables durante la resolución de dependencias, los datos de Packagist deciden si un despliegue compila. Hasta ahora, muchas vulnerabilidades ya corregidas quedaban ocultas a Composer mientras esperaban validación manual en GitHub o registro en FriendsOfPHP.",
+      "Activar la importación directa cargó avisos atrasados y expuso errores de rango en minutos. El primer día, [proyectos Laravel](https://laravel-news.com/packagist-github-security-advisories) sufrieron fallos en composer update porque los avisos de laravel/framework y laravel/mcp marcaban incluso versiones ya parcheadas hasta que el equipo ajustó los límites."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Ejecutar composer audit y actualizar paquetes Laravel",
+        "detail": "Actualice laravel/framework y laravel/mcp si su CI falló durante la sincronización inicial del 10 de diciembre."
+      },
+      {
+        "timeframe": "Continuo",
+        "title": "Incluir techo de versión fija en avisos de GitHub",
+        "detail": "Los mantenedores deben declarar el nombre exacto del paquete Composer y la versión corregida superior."
+      }
+    ],
+    "watchOut": "El aumento de alertas en composer audit refleja sobre todo avisos antiguos sincronizados y no una nueva oleada de ataques."
+  },
+  "mentalModel": "Packagist lleva los avisos de mantenedores directo a Composer, convirtiendo los rangos de versión exactos en clave de despliegue."
+}
