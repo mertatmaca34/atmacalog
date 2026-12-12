@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-332",
+  "translationKey": "nemesiis-cve-2026-142748-iis-exploitation-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "high",
+  "importanceScore": 91,
+  "sourcePlatforms": [
+    "OpenAI Security",
+    "Huntress SOC",
+    "Microsoft MSRC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "OpenAI. (2026, December 8). Scaling a coordinated response to critical vulnerabilities. OpenAI.",
+      "type": "Security Disclosure",
+      "url": "https://openai.com/index/vulnerability-response-with-ai"
+    },
+    {
+      "name": "Poenaru, C., Bernstein, B., O'Donnell-Welch, L., & Schwartz, A. (2026, December 10). Exploitation of NemesIIS (CVE-2026-142748) targets IIS servers running ASP.NET. Huntress.",
+      "type": "Threat Intelligence Telemetry",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    }
+  ],
+  "lang": "es",
+  "slug": "nemesiis-rce-iis-explotado-en-3374-servidores-descubierto-con-ia",
+  "gundemTitle": "fallo nemesiis en asp.net compromete 3.374 servidores tras hallazgo con ia",
+  "title": "El fallo NemesIIS hallado con IA golpea a 3.374 servidores IIS",
+  "subtitle": "Searchlight Cyber detectó la falla crítica en ASP.NET con Codex y los atacantes comprometieron miles de equipos.",
+  "shift": {
+    "trigger": {
+      "headline": "El fallo crítico CVE-2026-142748 afecta a ASP.NET en IIS",
+      "detail": "Una sola petición HTTP sin autenticar permite ejecutar código remoto en servidores con .NET Framework."
+    },
+    "commoditized": {
+      "headline": "Asumir que aplicar el parche basta para limpiar el servidor",
+      "detail": "Los atacantes instalaron shells web en casi un tercio de los equipos afectados antes de actualizar."
+    },
+    "newValue": {
+      "headline": "Triaje binario asistido y búsqueda de persistencia tras parchear",
+      "detail": "Los equipos combinan parches inmediatos, revisión de registros IIS y retiro de Server 2012 R2."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Searchlight Cyber descubrió la vulnerabilidad crítica [NemesIIS](https://openai.com/index/vulnerability-response-with-ai) en .NET para Windows usando Codex y Daybreak antes del parche de Microsoft del 8 de diciembre.",
+      "Para el 11 de diciembre, la [telemetría de Huntress](https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet) registró 3.374 servidores IIS comprometidos en 3.051 organizaciones, casi un tercio con acceso persistente."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El fallo CVE-2026-142748, con puntuación 9,8, reside en la compilación dinámica de ASP.NET. OpenAI usó Codex para comparar binarios y confirmó ejecución remota sin clave en Exchange Server, mientras SharePoint exigía permisos de edición.",
+      "Los nuevos ataques cayeron un 98 por ciento tras el pico del 9 de diciembre. Sin embargo, Huntress advirtió que el parche solo cierra la puerta, pues muchos equipos conservan puertas traseras y Server 2012 R2 carece de corrección."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Actualizar .NET Framework en servidores IIS y reiniciar",
+        "detail": "Aplicar los parches de Microsoft del 8 de diciembre y verificar la versión cargada de System.Web."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Buscar shells web antes de restaurar el servicio",
+        "detail": "Revisar procesos hijos sospechosos en IIS y migrar servidores Windows Server 2012 R2 sin soporte."
+      }
+    ],
+    "watchOut": "Parchear no borra las puertas traseras ya instaladas, y Windows Server 2012 R2 ya no recibe actualizaciones de seguridad."
+  },
+  "mentalModel": "La IA acelera tanto la detección como el ataque, exigiendo caza de intrusiones junto con cada parche."
+}

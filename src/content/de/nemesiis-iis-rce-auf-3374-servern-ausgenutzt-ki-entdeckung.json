@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-332",
+  "translationKey": "nemesiis-cve-2026-142748-iis-exploitation-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "high",
+  "importanceScore": 91,
+  "sourcePlatforms": [
+    "OpenAI Security",
+    "Huntress SOC",
+    "Microsoft MSRC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "OpenAI. (2026, December 8). Scaling a coordinated response to critical vulnerabilities. OpenAI.",
+      "type": "Security Disclosure",
+      "url": "https://openai.com/index/vulnerability-response-with-ai"
+    },
+    {
+      "name": "Poenaru, C., Bernstein, B., O'Donnell-Welch, L., & Schwartz, A. (2026, December 10). Exploitation of NemesIIS (CVE-2026-142748) targets IIS servers running ASP.NET. Huntress.",
+      "type": "Threat Intelligence Telemetry",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    }
+  ],
+  "lang": "de",
+  "slug": "nemesiis-iis-rce-auf-3374-servern-ausgenutzt-ki-entdeckung",
+  "gundemTitle": "ki-entdeckte nemesiis-luecke trifft 3.374 iis-server nach patch-day",
+  "title": "KI-entdeckte NemesIIS-Lücke trifft 3.374 IIS-Server in wenigen Tagen",
+  "subtitle": "Searchlight Cyber fand den kritischen ASP.NET-Fehler per Codex, doch Angreifer nutzten ungeschützte Server sofort aus.",
+  "shift": {
+    "trigger": {
+      "headline": "Kritische CVE-2026-142748 trifft ASP.NET unter IIS",
+      "detail": "Eine einzelne HTTP-Anfrage ohne Anmeldung führt auf .NET-Framework-Servern beliebigen Code aus."
+    },
+    "commoditized": {
+      "headline": "Patches ohne nachträgliche Kompromittierungsprüfung ausrollen",
+      "detail": "Auf fast jedem dritten betroffenen Server blieben Webshells trotz späterer Updates zurück."
+    },
+    "newValue": {
+      "headline": "KI-Binäranalyse kombiniert mit aktiver Persistenzsuche",
+      "detail": "Teams verbinden sofortige Updates mit Log-Analysen und dem Austausch von Windows Server 2012 R2."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Searchlight Cyber entdeckte die kritische [NemesIIS-Schwachstelle](https://openai.com/index/vulnerability-response-with-ai) in Windows .NET mithilfe von Codex und Daybreak vor dem Microsoft-Update am 8. Dezember.",
+      "Bis zum 11. Dezember zählte [Huntress](https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet) bereits 3.374 kompromittierte IIS-Server in 3.051 Organisationen, fast ein Drittel mit dauerhaften Hintertüren."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Der Fehler CVE-2026-142748 mit Wert 9,8 steckt in der dynamischen ASP.NET-Kompilierung. OpenAI prüfte Binärdateien mit Codex und belegte für Exchange Server eine Ausführung ohne Login, während SharePoint Schreibrechte voraussetzte.",
+      "Nach dem Höchststand am 9. Dezember sanken Neuinfektionen um 98 Prozent. Dennoch warnt Huntress vor Scheinsicherheit, da bestehende Webshells aktiv bleiben und Server 2012 R2 keinen Patch erhält."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Heute",
+        "title": ".NET Framework auf allen IIS-Servern patchen und neu starten",
+        "detail": "Microsoft-Sicherheitsupdates vom 8. Dezember einspielen und die aktive System.Web-Version prüfen."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "IIS-Hosts vor Freigabe auf Webshells durchsuchen",
+        "detail": "Prozessstarts unter dem Webserver prüfen und ungeschützte Server-2012-R2-Systeme ablösen."
+      }
+    ],
+    "watchOut": "Das Sicherheitsupdate entfernt keine zuvor abgelegten Webshells, und Windows Server 2012 R2 bleibt dauerhaft verwundbar."
+  },
+  "mentalModel": "Wenn KI Lücken schneller offenlegt, gehört zur schnellen Patch-Pflicht zwingend die Suche nach vorhandenen Hintertüren."
+}
