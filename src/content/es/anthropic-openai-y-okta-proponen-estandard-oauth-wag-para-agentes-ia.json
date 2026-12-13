@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-373",
+  "translationKey": "anthropic-openai-okta-workload-authorization-grant-oauth-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-08",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "Anthropic",
+    "IETF Draft"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 8). Workload Authorization Grant: An open standard for secure agent access. Claude Resources.",
+      "type": "Protocol Standard Announcement",
+      "url": "https://claude.com/resources/articles/workload-authorization-grant"
+    }
+  ],
+  "lang": "es",
+  "slug": "anthropic-openai-y-okta-proponen-estandard-oauth-wag-para-agentes-ia",
+  "gundemTitle": "anthropic openai y okta proponen estandar oauth wag para credenciales de agentes",
+  "title": "Anthropic, OpenAI y Okta Proponen Estándar OAuth para Credenciales de Agentes IA",
+  "subtitle": "Presentado como borrador IETF, Workload Authorization Grant sustituye claves API compartidas por tokens efímeros por agente.",
+  "shift": {
+    "trigger": {
+      "headline": "Cinco empresas presentan el borrador IETF WAG el 8 de diciembre",
+      "detail": "En beta dentro de Claude Tag, Managed Agents, Datadog, PostHog y la arquitectura MCP de CVS Health."
+    },
+    "commoditized": {
+      "headline": "Claves API estáticas compartidas y cuentas de servicio amplias",
+      "detail": "Las claves comunes ocultan qué agente llama, otorgan permisos sobrantes y obligan a rotar todo al revocar una."
+    },
+    "newValue": {
+      "headline": "Tokens OAuth de corta duración por agente mediante proveedor de identidad",
+      "detail": "Los servidores MCP confían en Okta o Defakto una sola vez en vez de validar cada plataforma de agentes aparte."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic presentó el 8 de diciembre [Workload Authorization Grant (WAG)](https://claude.com/resources/articles/workload-authorization-grant), un borrador IETF basado en OAuth coescrito con OpenAI, Okta, Defakto y Ping Identity para emitir credenciales por agente.",
+      "Ya en beta dentro de Claude Tag, Managed Agents, Datadog, PostHog y CVS Health, reemplaza claves compartidas por tokens trazables y revocables."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La autorización tradicional falla cuando los agentes trabajan para canales completos o equipos en lugar de una sola persona conectada. Usar claves compartidas impide saber qué agente actuó, amplía de más los permisos y obliga a cortar todos los despliegues si una credencial queda expuesta.",
+      "WAG amplía OAuth situando al proveedor de identidad corporativo entre las plataformas de agentes y los servidores MCP. Así, los equipos de seguridad obtienen trazabilidad por agente y revocación aislada sin crear integraciones a medida por proveedor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mes",
+        "title": "Inventariar agentes autónomos que aún usan claves API compartidas",
+        "detail": "Identifique bots de equipo y tareas MCP programadas con tokens estáticos sin trazabilidad individual."
+      },
+      {
+        "timeframe": "Primer Trimestre 2027",
+        "title": "Alinear servidores MCP internos con el soporte OAuth WAG",
+        "detail": "Consulte los plazos de su proveedor de identidad para emitir tokens efímeros por carga de trabajo."
+      }
+    ],
+    "watchOut": "WAG sigue siendo un borrador IETF en fase beta, por lo que su adopción entre distintos proveedores de identidad avanza de forma gradual."
+  },
+  "mentalModel": "Los agentes compartidos por equipos no escalan con seguridad sobre claves API comunes y requieren identidad OAuth propia y revocable."
+}

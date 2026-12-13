@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-369",
+  "translationKey": "cloudflare-open-sources-infire-rust-llm-inference-engine-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Cloudflare Blog",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sauleau, S. (2026, December 11). Open-sourcing Infire: Lessons from building an inference engine in Rust. Cloudflare Blog.",
+      "type": "Engineering Post-Mortem",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/"
+    }
+  ],
+  "lang": "pt",
+  "slug": "cloudflare-abre-codigo-do-infire-motor-llm-em-rust-44-por-cento-mais-rapido",
+  "gundemTitle": "cloudflare abre codigo do motor rust infire 44% mais rapido em prefill",
+  "title": "Cloudflare Abre Código do Motor LLM em Rust Infire Após Prefill 44% Mais Rápido",
+  "subtitle": "Com kernels CUDA próprios e separação via RDMA em clusters H200, o Infire superou o SGLang 0.5.18 antes de virar referência.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare libera o Infire sob licença Apache 2.0 em 11 de dezembro",
+      "detail": "Em testes 8x H200 no Kimi K2.7 Code, entregou prefill até 44% mais rápido e decode 14% superior ao SGLang 0.5.18."
+    },
+    "commoditized": {
+      "headline": "Rodar prefill e decode disputando as mesmas GPUs",
+      "detail": "Prompts longos travam a resposta; separar as fases no Workers AI reduziu a latência p90 por token em cerca de 3x."
+    },
+    "newValue": {
+      "headline": "Código de referência em Rust com lição prática de manutenção",
+      "detail": "Mostra o ganho de desempenho em Rust enquanto explica por que SGLang e vLLM vencem na adoção de novos modelos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Cloudflare abriu em 11 de dezembro o código do [Infire](https://blog.cloudflare.com/open-sourcing-infire/), um motor de inferência LLM em Rust com kernels CUDA próprios e separação de prefill e decode por RDMA.",
+      "Em servidores 8x H200, o Infire superou o SGLang 0.5.18 em até 44% no prefill, mas a empresa apontou que a troca acelerada de arquiteturas levou o foco produtivo para SGLang e vLLM."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O Infire atacou dois gargalos caros: manter GPUs ocupadas em atenção latente multi-cabeça e impedir que prompts pesados atrasem a geração de tokens. Separar prefill (TP4/PP2) e decode (TP8/PP1) sobre RDMA cortou a latência p90 em cerca de três vezes no Workers AI.",
+      "Para líderes de engenharia, vale tanto o alerta estratégico quanto os números. Mesmo usando agentes de IA para ajustar kernels, adaptar um motor próprio a cada novo modelo aberto custa mais do que evoluir sobre projetos compartilhados."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Testar separação prefill-decode para prompts extensos",
+        "detail": "Avalie quanto isolar cálculo de entrada e banda de saída reduz a latência p90 no seu parque de GPUs."
+      },
+      {
+        "timeframe": "Neste Trimestre",
+        "title": "Orçar manutenção de arquiteturas antes de criar motor próprio",
+        "detail": "Adote vLLM ou SGLang como padrão, salvo casos em que controle exclusivo de hardware pague o time de kernels."
+      }
+    ],
+    "watchOut": "A troca via RDMA do Infire não tem autenticação na camada de aplicação, exige rede privada isolada e está uma geração atrás nos modelos novos."
+  },
+  "mentalModel": "Motores próprios em Rust vencem benchmarks isolados, mas a velocidade dos novos modelos favorece motores mantidos em comunidade."
+}

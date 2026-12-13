@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-369",
+  "translationKey": "cloudflare-open-sources-infire-rust-llm-inference-engine-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Cloudflare Blog",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sauleau, S. (2026, December 11). Open-sourcing Infire: Lessons from building an inference engine in Rust. Cloudflare Blog.",
+      "type": "Engineering Post-Mortem",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/"
+    }
+  ],
+  "lang": "de",
+  "slug": "cloudflare-oeffnet-rust-llm-engine-infire-nach-44-prozent-schnellerem-prefill",
+  "gundemTitle": "cloudflare oeffnet rust-inferenz-engine infire mit 44% schnellerem prefill",
+  "title": "Cloudflare Öffnet Rust-Inferenz-Engine Infire Nach 44% Schnellerem Prefill",
+  "subtitle": "Mit eigenen CUDA-Kernels und RDMA-Trennung schlug Infire auf H200-Clustern SGLang 0.5.18, blieb aber hinter neuen Modellen zurück.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare veröffentlicht Infire am 11. Dezember unter Apache 2.0",
+      "detail": "Erzielte auf 8x-H200-Knoten bis zu 44% schnelleren Prefill und 14% schnelleren Decode als SGLang 0.5.18."
+    },
+    "commoditized": {
+      "headline": "Gemeinsamer GPU-Betrieb für Prompt-Prefill und Token-Decode",
+      "detail": "Lange Prompts bremsen den Output; getrenntes Serving senkte die p90-Token-Latenz bei Workers AI rund dreifach."
+    },
+    "newValue": {
+      "headline": "Rust-Referenzcode plus klares Urteil zu Eigenentwicklungen",
+      "detail": "Zeigt die Stärken typsicherer Kernels, erklärt aber auch den Wechsel zurück zu SGLang und vLLM."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Cloudflare hat am 11. Dezember [Infire](https://blog.cloudflare.com/open-sourcing-infire/) als Open-Source-Referenz freigegeben, eine in Rust gebaute LLM-Inferenz-Engine mit eigenen CUDA-Kernels und RDMA-Disaggregation.",
+      "Auf 8x-H200-Systemen lief Infire beim Prefill bis zu 44% schneller als SGLang 0.5.18, doch durch rasche Modellwechsel verlagert Cloudflare neue Workloads auf SGLang und vLLM."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Infire löste zwei zentrale Engpässe moderner Inferenz: hohe GPU-Auslastung bei Multi-head Latent Attention und blockierte Token-Ausgabe unter langen Prompts. Die Aufteilung in eigene Prefill- (TP4/PP2) und Decode-Server (TP8/PP1) per RDMA halbierte und drittelte die p90-Wartezeiten im Produktivbetrieb.",
+      "Genauso wertvoll ist das offene Fazit für Plattformteams. Selbst mit KI-Agenten zur Kernel-Optimierung kostet die Anpassung an monatlich neue Open-Weight-Architekturen mehr Aufwand, als auf etablierte Community-Engines aufzusetzen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Getrennten Prefill und Decode für lange Prompts prüfen",
+        "detail": "Testen Sie an Ihren GPU-Clustern, wie stark die Entkopplung beider Phasen die p90-Latenz drückt."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Modell-Wartungskosten vor eigener Engine einkalkulieren",
+        "detail": "Nutzen Sie vLLM oder SGLang als Standardbasis, sofern keine zwingende Spezialhardware eigene Kernels verlangt."
+      }
+    ],
+    "watchOut": "Die RDMA-Kopplung von Infire bietet keine Anwendungsschicht-Authentifizierung, setzt ein privates Netz voraus und unterstützt nicht die neuesten Modelle."
+  },
+  "mentalModel": "Eigene Rust-Engines gewinnen zwar einzelne GPU-Benchmarks, doch rascher Architekturwandel spricht weiter für gemeinsame Community-Stacks."
+}

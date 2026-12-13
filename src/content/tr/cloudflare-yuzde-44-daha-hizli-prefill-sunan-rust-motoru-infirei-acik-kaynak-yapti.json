@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-369",
+  "translationKey": "cloudflare-open-sources-infire-rust-llm-inference-engine-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Cloudflare Blog",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sauleau, S. (2026, December 11). Open-sourcing Infire: Lessons from building an inference engine in Rust. Cloudflare Blog.",
+      "type": "Engineering Post-Mortem",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/"
+    }
+  ],
+  "lang": "tr",
+  "slug": "cloudflare-yuzde-44-daha-hizli-prefill-sunan-rust-motoru-infirei-acik-kaynak-yapti",
+  "gundemTitle": "cloudflare sglang karsisinda %44 hizli prefill sunan rust motoru infirei acti",
+  "title": "Cloudflare %44 Daha Hızlı Prefill Ölçtüğü Rust LLM Motoru Infire’ı Açık Kaynak Yaptı",
+  "subtitle": "Özel CUDA çekirdekleri ve RDMA ayrıştırmasıyla H200 kümelerinde SGLang 0.5.18’i geçen Infire, hızlı model değişimi nedeniyle referans koda dönüştü.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare 11 Aralıkta Infire motorunu Apache 2.0 ile yayınladı",
+      "detail": "8x H200 testlerinde Kimi K2.7 Code üzerinde SGLang 0.5.18’e kıyasla %44 daha hızlı prefill ve %14 hızlı decode ölçtü."
+    },
+    "commoditized": {
+      "headline": "Aynı GPU üzerinde hem prompt okuma hem token üretme düzeni",
+      "detail": "Uzun promptlar üretimi geciktiriyordu; Workers AI ayrık mimariye geçince p90 token gecikmesi yaklaşık 3 kat düştü."
+    },
+    "newValue": {
+      "headline": "Özel Rust referans kodu ve ana akım motorlara geri dönüş dersi",
+      "detail": "Ham GPU hızında özel motor öne çıksa da yeni model mimarilerine yetişmek SGLang ve vLLM gibi ortak motorları avantajlı kılıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Cloudflare, 11 Aralıkta özel CUDA çekirdekleri ve RDMA tabanlı ayrık prefill-decode mimarisiyle yazdığı Rust tabanlı LLM çıkarım motoru [Infire’ı](https://blog.cloudflare.com/open-sourcing-infire/) açık kaynak olarak yayınladı.",
+      "8x H200 sunucularda Infire, SGLang 0.5.18’e göre %44’e varan daha hızlı prefill sundu ancak şirket yeni model mimarilerine yetişme maliyeti yüzünden üretimde SGLang ve vLLM’e ağırlık verdiğini açıkladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Infire, hem Multi-head Latent Attention gibi yeni bellek düzenlerini hızlandırmak hem de uzun girişlerin token üretimini kilitlemesini önlemek için tasarlandı. Prefill (TP4/PP2) ile decode (TP8/PP1) aşamalarını RDMA ağı üzerinden ayırmak, Workers AI üretiminde p90 token süresini yaklaşık üç kat düşürdü.",
+      "Mühendislik ekipleri için asıl değer ise açık sözlü mimari dersinde yatıyor. Yapay zeka ajanlarıyla çekirdek optimizasyonu yapmak hızlı sonuç verse de her ay değişen açık ağırlıklı modelleri sıfırdan bir motorda takip etmek yerine ortak topluluk motorlarına katkıda bulunmak daha verimli çıktı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Uzun prompt yükleri için ayrık prefill-decode mimarisini test edin",
+        "detail": "Hesaplama yoğun prefill ile bellek bant genişliği yoğun decode aşamalarını ayırmanın p90 gecikmeye etkisini ölçün."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Özel çıkarım motoru yazmadan önce model bakım maliyetini hesaplayın",
+        "detail": "Çok sık değişen açık model mimarileri için sıfırdan motor yerine vLLM veya SGLang tabanını tercih edin."
+      }
+    ],
+    "watchOut": "Infire’ın RDMA aktarımı uygulama katmanı kimlik doğrulaması içermediğinden yalnızca izole özel ağlarda kullanılmalı ve en güncel modelleri kapsamıyor."
+  },
+  "mentalModel": "Özel çıkarım motoru GPU testlerini kazanabilir ancak haftalık model mimarisi değişimleri ortak topluluk motorlarını öne çıkarıyor."
+}

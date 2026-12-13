@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-369",
+  "translationKey": "cloudflare-open-sources-infire-rust-llm-inference-engine-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Cloudflare Blog",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sauleau, S. (2026, December 11). Open-sourcing Infire: Lessons from building an inference engine in Rust. Cloudflare Blog.",
+      "type": "Engineering Post-Mortem",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/"
+    }
+  ],
+  "lang": "en",
+  "slug": "cloudflare-open-sources-infire-rust-llm-inference-engine",
+  "gundemTitle": "cloudflare open-sources rust llm engine infire with 44% faster prefill",
+  "title": "Cloudflare Open-Sources Rust LLM Engine Infire After Benchmarking 44% Faster Prefill",
+  "subtitle": "Built in Rust with custom CUDA kernels and RDMA disaggregation, Infire beat SGLang 0.5.18 on H200 clusters before model churn shifted production.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare open-sources Infire inference engine under Apache 2.0",
+      "detail": "Posted Dec 11 with benchmarks showing 44% faster prefill and 14% faster decode over SGLang 0.5.18 on 8x H200 nodes."
+    },
+    "commoditized": {
+      "headline": "Co-locating prompt prefill and token decoding on identical GPUs",
+      "detail": "Mixed GPUs stall decode latency under heavy prompts; splitting phases cut Workers AI p90 time per token roughly 3x."
+    },
+    "newValue": {
+      "headline": "Reference Rust plus RDMA serving code while leaning on shared engines",
+      "detail": "Shows how fast custom inference can run and why keeping pace with new architectures favors SGLang and vLLM."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Cloudflare open-sourced [Infire](https://blog.cloudflare.com/open-sourcing-infire/) on December 11 as an Apache 2.0 Rust LLM inference engine featuring custom CUDA kernels and RDMA-based disaggregated prefill and decode.",
+      "On 8x H200 benchmarks running Kimi K2.7 Code, Infire outpaced SGLang 0.5.18 by up to 44% in prefill, yet Cloudflare candidly noted that model churn pushed production back toward SGLang and vLLM."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Infire tackled two expensive inference bottlenecks: keeping GPU utilization high during Multi-head Latent Attention workloads and stopping heavy prompts from stalling token generation. Separating prefill (TP4/PP2) and decode (TP8/PP1) over RDMA transfers cut Workers AI production p90 token latency roughly threefold.",
+      "Equally useful for engineering leaders is the build-versus-buy verdict. Writing in Rust delivered strict memory safety and fast kernels guided by AI tuning agents, but maintaining parity with weekly open-weight architecture changes proved harder than optimizing existing engines."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Evaluate disaggregated prefill/decode for prompt-heavy workloads",
+        "detail": "Measure whether separating compute-bound prefill from bandwidth-bound decode cuts p90 tail latency on your GPU pools."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Price model-churn maintenance before writing a custom engine",
+        "detail": "Adopt mature engines like vLLM or SGLang unless bespoke hardware control justifies full-time kernel maintenance."
+      }
+    ],
+    "watchOut": "Infire’s RDMA disaggregation assumes a private network with no application-layer authentication and lags the newest model architectures."
+  },
+  "mentalModel": "Custom inference engines can win raw GPU benchmarks, yet rapid open-weight model churn still rewards shared community engines."
+}
