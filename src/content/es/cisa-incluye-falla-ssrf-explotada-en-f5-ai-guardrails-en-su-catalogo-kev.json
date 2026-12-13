@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-362",
+  "translationKey": "cisa-kev-f5-ai-guardrails-ssrf-cve-2026-144435",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "CISA KEV",
+    "F5 Security Advisory"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 9). CISA adds six known exploited vulnerabilities to catalog. U.S. Department of Homeland Security.",
+      "type": "Federal Security Advisory",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 9). Known exploited vulnerabilities catalog (CVE-2026-144435). U.S. Department of Homeland Security.",
+      "type": "Vulnerability Catalog Entry",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "lang": "es",
+  "slug": "cisa-incluye-falla-ssrf-explotada-en-f5-ai-guardrails-en-su-catalogo-kev",
+  "gundemTitle": "cisa alerta sobre ataques activos a f5 ai guardrails con plazo al 23 de diciembre",
+  "title": "CISA Añade una Falla SSRF Explotada en F5 AI Guardrails al Catálogo KEV",
+  "subtitle": "Las agencias federales tienen hasta el 23 de diciembre para mitigar un fallo en F5 AI Guardrails y Red Team que ya registra explotación activa.",
+  "shift": {
+    "trigger": {
+      "headline": "CISA incorpora CVE-2026-144435 al catálogo KEV (9 dic 2026)",
+      "detail": "Confirma ataques reales contra un fallo SSRF (CWE-918) en F5 AI Guardrails y Red Team."
+    },
+    "commoditized": {
+      "headline": "Tratar los filtros de seguridad de IA como capas pasivas sin riesgo de pivote",
+      "detail": "Una opción no predeterminada permite usar la consola para sondear servicios internos."
+    },
+    "newValue": {
+      "headline": "Gestionar puertas de enlace y guardrails de IA bajo disciplina de parcheo crítico",
+      "detail": "La directiva BOD 26-04 fija el 23 de diciembre como fecha límite federal de remediación."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La agencia estadounidense CISA incluyó el 9 de diciembre la vulnerabilidad [CVE-2026-144435](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog) en F5 AI Guardrails y F5 AI Red Team dentro de su catálogo KEV tras confirmar ataques activos.",
+      "Bajo la directiva vinculante BOD 26-04, los organismos civiles federales deben aplicar parches o mitigar esta falla de falsificación de solicitudes del lado del servidor antes del 23 de diciembre."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchos equipos despliegan capas de control para modelos sin auditar la superficie web de esas herramientas como un punto de acceso interno. El aviso de CISA sitúa a las consolas de gobierno de IA en el mismo plano operativo que los cortafuegos y servidores perimetrales.",
+      "El fallo se activa cuando la opción no predeterminada CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL está habilitada. En ese escenario, un usuario autenticado con privilegios administrativos elevados puede forzar solicitudes HTTP hacia servicios de la red local.",
+      "La inclusión simultánea de otros cinco fallos críticos demuestra que los atacantes combinan fallos clásicos de red con configuraciones permisivas en plataformas de seguridad de IA."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Antes del 23 dic",
+        "title": "Revisar la configuración de URLs privadas y aplicar el parche de F5",
+        "detail": "Desactive CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL si no es imprescindible y despliegue las actualizaciones recomendadas bajo BOD 26-04."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Aislar la consola administrativa de AI Guardrails y Red Team",
+        "detail": "Limite el acceso administrativo a redes de gestión seguras y vigile peticiones salientes hacia rangos de direcciones privadas."
+      }
+    ],
+    "watchOut": "Aunque requiere permisos administrativos y un ajuste no predeterminado, una credencial filtrada convierte el proxy de seguridad en puente hacia la red interna."
+  },
+  "mentalModel": "Las herramientas de control para IA forman parte de la superficie de red y exigen el mismo aislamiento que un gateway."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-367",
+  "translationKey": "agentopt-v02-cc-gittins-multi-agent-optimization-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv (cs.LG)",
+    "AgentOpt"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "He, Y., Weng, H., Kapoor, A., Wu, E., Cao, N., & Xie, Q. (2026, December 10). AgentOpt v0.2 technical report: Cost-efficient multi-objective client-side optimization for LLM agent systems (arXiv:2612.17228). arXiv.",
+      "type": "Technical Report",
+      "url": "https://arxiv.org/abs/2612.17228"
+    }
+  ],
+  "lang": "en",
+  "slug": "agentopt-v02-cuts-multi-agent-model-search-cost-by-70-percent-on-pareto-frontier",
+  "gundemTitle": "agentopt v0.2 finds multi-agent model mixes at 30% of full evaluation cost",
+  "title": "AgentOpt v0.2 Cuts Multi-Agent Model Search Cost by 70% While Holding Pareto Precision",
+  "subtitle": "Cost-Coupled Gittins search reaches 82% to 100% Pareto precision across eight benchmarks spanning up to 1,681 model-role combinations.",
+  "shift": {
+    "trigger": {
+      "headline": "AgentOpt v0.2 technical report published (Dec 10, 2026)",
+      "detail": "Introduces CC-Gittins multi-objective search across 8 benchmarks and up to 1,681 assignments."
+    },
+    "commoditized": {
+      "headline": "Exhaustively benchmarking every model pairing across multi-agent roles",
+      "detail": "Grid sweeps become cost-prohibitive once workflows grow from two to five distinct roles."
+    },
+    "newValue": {
+      "headline": "Jointly pricing evaluation cost and runtime cost during model routing",
+      "detail": "Achieves 82% to 100% Pareto precision and 65% to 100% recall at 30% evaluation budget."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers released the [AgentOpt v0.2 technical report](https://arxiv.org/abs/2612.17228) on December 10, adding Cost-Coupled Gittins (CC-Gittins) search to map quality-versus-cost Pareto tradeoffs across multi-agent LLM roles.",
+      "In offline replays over eight benchmarks spanning two to five roles and up to 1,681 assignments, CC-Gittins hit 82% to 100% Pareto precision using just 30% of exhaustive evaluation cost."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Multi-agent systems force teams to pick a separate model for planning, coding, critique, and execution, causing candidate combinations to explode combinatorially. Testing every assignment quickly burns API budgets before production even starts.",
+      "AgentOpt v0.2 models the coupling between how expensive a configuration is to test and how expensive it will be in deployment. Using CC-Gittins, the client-side tool tracks usage, cost, and latency live while steering trials toward configurations likely to sit on the quality-cost frontier.",
+      "Averaged over 20 random search seeds per benchmark matrix, the 30% cost checkpoint retained 65% to 100% recall against the full reference frontier and shipped with reproducible replay scripts."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Replace full-grid role sweeps with budgeted Pareto search",
+        "detail": "Evaluate multi-agent model mixes using adaptive cost-coupled trials instead of running every role permutation."
+      },
+      {
+        "timeframe": "Ongoing",
+        "title": "Log token cost and latency alongside accuracy during offline evals",
+        "detail": "Track per-role deployment cost in benchmark runs so routing choices reflect production budgets as well as scores."
+      }
+    ],
+    "watchOut": "Current results come from offline benchmark matrix replays rather than live shifting production traffic with changing prompt distributions."
+  },
+  "mentalModel": "Multi-agent routing stays affordable when model selection prices both evaluation trials and deployment budgets together."
+}

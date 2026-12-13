@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-362",
+  "translationKey": "cisa-kev-f5-ai-guardrails-ssrf-cve-2026-144435",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "CISA KEV",
+    "F5 Security Advisory"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 9). CISA adds six known exploited vulnerabilities to catalog. U.S. Department of Homeland Security.",
+      "type": "Federal Security Advisory",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 9). Known exploited vulnerabilities catalog (CVE-2026-144435). U.S. Department of Homeland Security.",
+      "type": "Vulnerability Catalog Entry",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "lang": "de",
+  "slug": "cisa-nimmt-aktiv-ausgenutzte-ssrf-luecke-in-f5-ai-guardrails-in-kev-katalog-auf",
+  "gundemTitle": "cisa meldet aktive angriffe auf f5 ai guardrails und setzt frist bis 23. dezember",
+  "title": "CISA Setzt Aktiv Ausgenutzte F5 AI Guardrails SSRF-Lücke auf KEV-Liste",
+  "subtitle": "US-Bundesbehörden müssen bis zum 23. Dezember eine SSRF-Schwachstelle in F5 AI Guardrails und Red Team beheben, nachdem reale Angriffe bestätigt wurden.",
+  "shift": {
+    "trigger": {
+      "headline": "CISA listet CVE-2026-144435 im KEV-Katalog (9. Dez. 2026)",
+      "detail": "Bestätigt aktive Angriffe auf eine SSRF-Lücke (CWE-918) in F5 AI Guardrails und Red Team."
+    },
+    "commoditized": {
+      "headline": "KI-Schutzschichten außerhalb der regulären Infrastruktur-Härtung betreiben",
+      "detail": "Eine nicht standardmäßige URL-Option öffnet Admin-Konsolen für Zugriffe auf lokale Netze."
+    },
+    "newValue": {
+      "headline": "KI-Guardrail-Gateways wie kritische Netzwerk-Appliances patchen",
+      "detail": "Die verbindliche Richtlinie BOD 26-04 setzt den 23. Dezember als Umsetzungsfrist."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Die US-Cybersicherheitsbehörde CISA hat [CVE-2026-144435](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog) in F5 AI Guardrails und F5 AI Red Team am 9. Dezember wegen nachgewiesener aktiver Ausnutzung in ihren KEV-Katalog aufgenommen.",
+      "Gemäß der verbindlichen Direktive BOD 26-04 müssen zivile US-Bundesbehörden die Server-Side-Request-Forgery-Lücke bis spätestens 23. Dezember absichern."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Sicherheitsteams betrachten KI-Schutzproxys häufig als reine Prüfinstanz, vernachlässigen aber die Angriffsfläche ihrer Verwaltungsoberflächen. Mit der KEV-Einstufung behandelt die CISA solche KI-Kontrollsysteme nun gleichrangig mit klassischen Netzwerkkomponenten.",
+      "Ausgelöst wird das Problem, wenn die nicht standardmäßige Einstellung CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL aktiviert ist. Ein authentifizierter Angreifer mit hohen Admin-Rechten kann die Oberfläche dann zu HTTP-Anfragen an interne Netzwerkdienste zwingen.",
+      "Zusammen mit fünf weiteren am selben Tag gemeldeten Lücken zeigt der Vorfall, dass Angreifer gezielt Fehlkonfigurationen in neuen KI-Sicherheitswerkzeugen mitnutzen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Vor dem 23. Dez.",
+        "title": "Private-URL-Flag prüfen und F5-Updates einspielen",
+        "detail": "Deaktivieren Sie CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL wo möglich und setzen Sie die Hersteller-Mitigationen gemäß BOD 26-04 um."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "Admin-Zugänge zu Guardrails-Konsolen strikt segmentieren",
+        "detail": "Beschränken Sie Weboberflächen auf isolierte Management-Netze und protokollieren Sie ausgehende Anfragen an interne IP-Bereiche."
+      }
+    ],
+    "watchOut": "Obwohl hohe Admin-Rechte und ein Spezial-Flag nötig sind, machen kompromittierte Zugangsdaten die Sicherheitskonsole zum internen Einfallstor."
+  },
+  "mentalModel": "KI-Guardrail-Plattformen liegen innerhalb der Vertrauenszone und tragen dasselbe Risiko wie klassische Netzwerk-Gateways."
+}
