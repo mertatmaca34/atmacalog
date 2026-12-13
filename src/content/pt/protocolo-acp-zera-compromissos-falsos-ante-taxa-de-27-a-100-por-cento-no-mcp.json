@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-350",
+  "translationKey": "acp-vs-mcp-stateless-tool-false-commitments-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv (cs.AI / cs.SE)",
+    "Agent Contract Protocol"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Narayan, V., Wajid, F., & Agrawala, A. (2026, December 10). Reliability must be a protocol-level requirement of the agentic web (arXiv:2612.16953v1). arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.16953v1"
+    }
+  ],
+  "lang": "pt",
+  "slug": "protocolo-acp-zera-compromissos-falsos-ante-taxa-de-27-a-100-por-cento-no-mcp",
+  "gundemTitle": "mcp tem 27 a 100 por cento de falsos acertos enquanto protocolo acp zera falhas",
+  "title": "Chamadas MCP Sem Estado Geram Até 100% de Falsos Acertos Enquanto ACP Zera Falhas",
+  "subtitle": "Benchmark de 10 de dezembro em quatro suítes e três famílias de modelos mostra que validar apenas o formato JSON deixa erros passarem.",
+  "shift": {
+    "trigger": {
+      "headline": "Benchmark Agent Contract Protocol vs. MCP (10 dez 2026)",
+      "detail": "Em APPS, InterCode-Spider, SWE-bench Verified e TravelPlanner, o MCP falha entre 0,27 e 1,00 mesmo sem ruído injetado."
+    },
+    "commoditized": {
+      "headline": "Tratar respostas JSON válidas de ferramentas MCP como execução confiável",
+      "detail": "Protocolos sem estado validam o transporte e deixam dados semanticamente corrompidos seguirem adiante."
+    },
+    "newValue": {
+      "headline": "Contratos de sessão com contexto persistente, erros tipados e limites fixos",
+      "detail": "O ACP manteve a taxa de falsos compromissos em 0,000 com GPT-4o-mini, Haiku 4.5 e Gemini 2.5 Flash."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em um [estudo no arXiv](https://arxiv.org/abs/2612.16953v1) de 10 de dezembro, pesquisadores compararam protocolos sem estado como o MCP ao novo Agent Contract Protocol (ACP) em APPS, InterCode-Spider, SWE-bench Verified e TravelPlanner.",
+      "No MCP, GPT-4o-mini, Claude Haiku 4.5 e Gemini 2.5 Flash confirmaram respostas erradas em 27% a 100% dos casos mesmo sem ruído, enquanto o ACP cravou 0,000."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Conectores como MCP e A2A usam chamadas sem estado. Quando uma ferramenta devolve conteúdo corrompido dentro de um JSON válido, o protocolo não acusa erro e o agente assume a saída incorreta como certa.",
+      "O ACP cria uma camada de sessão com três elementos: identificadores persistentes de contexto, sinalização estruturada de erro e limites deterministas de tarefa. Mesmo com ruído semântico até 0,6, nenhuma resposta aceita pelo ACP falhou no oráculo.",
+      "Os testes provam que a lacuna é estrutural no protocolo e independe do porte do modelo. Modelos mais capazes apenas concluíram mais tarefas válidas dentro das travas do ACP."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Adicionar checagens deterministas nas respostas MCP",
+        "detail": "Valide regras de negócio e devolva códigos de erro tipados antes que o agente grave dados ou responda ao usuário."
+      },
+      {
+        "timeframe": "Próximo trimestre",
+        "title": "Adotar contratos de sessão com limites claros",
+        "detail": "Troque chamadas isoladas por fluxos com estado persistente e condições explícitas de parada."
+      }
+    ],
+    "watchOut": "O ACP ainda é um protocolo experimental e depende de oráculos de verificação específicos para cada sistema em produção."
+  },
+  "mentalModel": "JSON válido no MCP ainda pode carregar erros de conteúdo, por isso a confiabilidade precisa morar no contrato do protocolo."
+}

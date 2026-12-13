@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-350",
+  "translationKey": "acp-vs-mcp-stateless-tool-false-commitments-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv (cs.AI / cs.SE)",
+    "Agent Contract Protocol"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Narayan, V., Wajid, F., & Agrawala, A. (2026, December 10). Reliability must be a protocol-level requirement of the agentic web (arXiv:2612.16953v1). arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.16953v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "agent-contract-protocol-cuts-mcp-false-commitments-from-27-100-percent-to-zero",
+  "gundemTitle": "mcp leaks 27 to 100 percent false commitments while acp cuts rate to zero",
+  "title": "Stateless MCP Calls Drive 27%–100% False Commitments While Contract Protocol Hits Zero",
+  "subtitle": "A December 10 benchmark across four suites and three model families shows stateless request-response tool protocols miss corrupted responses.",
+  "shift": {
+    "trigger": {
+      "headline": "Agent Contract Protocol vs. MCP benchmark (Dec 10, 2026)",
+      "detail": "Across APPS, InterCode-Spider, SWE-bench Verified, and TravelPlanner, MCP hits 0.27–1.00 false commitments even without noise."
+    },
+    "commoditized": {
+      "headline": "Assuming schema-valid JSON responses from MCP tools mean accurate execution",
+      "detail": "Stateless request-response protocols only check transport shape, letting semantically broken tool outputs trigger bad final actions."
+    },
+    "newValue": {
+      "headline": "Session-layer contracts with context handles, typed errors, and task bounds",
+      "detail": "ACP enforces deterministic bounds at the protocol layer, holding false commitments at 0.000 across GPT-4o-mini, Haiku 4.5, and Gemini 2.5 Flash."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In a December 10 [arXiv study](https://arxiv.org/abs/2612.16953v1), researchers compared stateless agent protocols like MCP against a new Agent Contract Protocol (ACP) across APPS, InterCode-Spider, SWE-bench Verified, and TravelPlanner.",
+      "Under MCP, GPT-4o-mini, Claude Haiku 4.5, and Gemini 2.5 Flash committed false answers 27% to 100% of the time even at zero injected noise, while ACP held false commitments at 0.000."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Prevailing connectors like MCP and A2A rely on stateless request-response calls. When a tool returns a semantically corrupted payload that still passes JSON transport validation, the calling model lacks a protocol signal to reject it and confidently commits an invalid output.",
+      "ACP adds a session layer built on three primitives: persistent context handles, structured error signaling, and deterministic task bounds. Across semantic noise rates from 0.0 to 0.6, zero ACP runs committed an answer that failed the execution oracle.",
+      "The authors show the reliability gap is structural across model tiers rather than fixed by stronger base weights. Stronger models simply completed more valid tasks inside ACP bounds."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Wrap MCP tool responses in deterministic post-checks",
+        "detail": "Add schema-plus-invariant assertions and typed retry codes around MCP tool results before agents write state or commit replies."
+      },
+      {
+        "timeframe": "Next Quarter",
+        "title": "Adopt persistent context handles and task bounds",
+        "detail": "Move multi-step agent connectors from one-shot RPC calls toward session contracts with explicit state hashes and stop conditions."
+      }
+    ],
+    "watchOut": "ACP acts as a proof-of-concept session wrapper in research evaluations and does not replace domain-specific execution oracles."
+  },
+  "mentalModel": "Transport-valid MCP responses can still be semantically wrong, so reliability has to live in the protocol contract."
+}

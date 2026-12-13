@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-350",
+  "translationKey": "acp-vs-mcp-stateless-tool-false-commitments-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv (cs.AI / cs.SE)",
+    "Agent Contract Protocol"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Narayan, V., Wajid, F., & Agrawala, A. (2026, December 10). Reliability must be a protocol-level requirement of the agentic web (arXiv:2612.16953v1). arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.16953v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "protocolo-acp-reduce-a-cero-compromisos-falsos-frente-al-27-100-por-ciento-en-mcp",
+  "gundemTitle": "mcp registra entre 27 y 100 por ciento de fallos silenciosos frente a cero en acp",
+  "title": "Llamadas MCP Sin Estado Producen Hasta 100% de Fallos Silenciosos Frente a Cero en ACP",
+  "subtitle": "Una evaluación del 10 de diciembre en cuatro pruebas y tres familias de modelos demuestra que validar el transporte no basta.",
+  "shift": {
+    "trigger": {
+      "headline": "Comparativa Agent Contract Protocol frente a MCP (10 dic 2026)",
+      "detail": "En cuatro conjuntos de pruebas, MCP comete entre 0,27 y 1,00 compromisos falsos incluso sin ruido inyectado."
+    },
+    "commoditized": {
+      "headline": "Confiar en respuestas JSON válidas de herramientas MCP sin contrato de sesión",
+      "detail": "Los protocolos sin estado solo validan el formato y dejan pasar salidas corruptas en su significado."
+    },
+    "newValue": {
+      "headline": "Contratos de sesión con identificadores persistentes y límites deterministas",
+      "detail": "ACP mantiene la tasa de compromisos falsos en 0,000 con GPT-4o-mini, Haiku 4.5 y Gemini 2.5 Flash."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "En un [estudio de arXiv](https://arxiv.org/abs/2612.16953v1) publicado el 10 de diciembre, investigadores compararon protocolos sin estado como MCP con el nuevo Agent Contract Protocol (ACP) en APPS, InterCode-Spider, SWE-bench Verified y TravelPlanner.",
+      "Con MCP, GPT-4o-mini, Claude Haiku 4.5 y Gemini 2.5 Flash emitieron respuestas falsas entre el 27% y el 100% de las veces incluso sin ruido añadido, mientras ACP mantuvo esa tasa en 0,000."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Conectores extendidos como MCP y A2A operan mediante peticiones sin estado. Cuando una herramienta devuelve datos con errores de fondo pero formato JSON válido, el protocolo no emite alerta y el agente consolida la respuesta incorrecta.",
+      "ACP introduce una capa de sesión con tres piezas: identificadores de contexto persistentes, señales de error estructuradas y límites deterministas de tarea. Incluso con ruido semántico de hasta 0,6, ninguna ejecución bajo ACP superó un fallo al oráculo.",
+      "El trabajo confirma que el problema nace del diseño sin estado y no solo de la capacidad del modelo. Los modelos más capaces simplemente completaron más tareas válidas dentro de los límites de ACP."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Añadir comprobaciones deterministas tras cada llamada MCP",
+        "detail": "Valide invariantes de negocio y devuelva errores tipados antes de permitir que el agente guarde estado o responda."
+      },
+      {
+        "timeframe": "Próximo trimestre",
+        "title": "Migrar conectores críticos a contratos de sesión",
+        "detail": "Sustituya llamadas RPC aisladas por sesiones con contexto persistente y condiciones de parada verificables."
+      }
+    ],
+    "watchOut": "ACP es un protocolo de prueba académica que exige oráculos de ejecución propios del dominio para bloquear salidas erróneas."
+  },
+  "mentalModel": "Un JSON válido en MCP puede esconder datos erróneos, por eso la fiabilidad exige contratos a nivel de protocolo."
+}

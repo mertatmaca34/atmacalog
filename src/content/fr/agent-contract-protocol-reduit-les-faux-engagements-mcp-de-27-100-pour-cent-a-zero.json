@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-350",
+  "translationKey": "acp-vs-mcp-stateless-tool-false-commitments-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv (cs.AI / cs.SE)",
+    "Agent Contract Protocol"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Narayan, V., Wajid, F., & Agrawala, A. (2026, December 10). Reliability must be a protocol-level requirement of the agentic web (arXiv:2612.16953v1). arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.16953v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "agent-contract-protocol-reduit-les-faux-engagements-mcp-de-27-100-pour-cent-a-zero",
+  "gundemTitle": "mcp produit 27 a 100 pour cent de faux engagements contre zero avec acp",
+  "title": "Les Appels MCP Sans État Génèrent 27% à 100% de Faux Engagements Contre Zéro pour ACP",
+  "subtitle": "Un banc d’essai du 10 décembre sur quatre benchmarks et trois familles de modèles révèle la faille des protocoles sans état.",
+  "shift": {
+    "trigger": {
+      "headline": "Comparatif Agent Contract Protocol face à MCP (10 déc. 2026)",
+      "detail": "Sur APPS, InterCode-Spider, SWE-bench Verified et TravelPlanner, MCP atteint 0,27 à 1,00 faux engagement même sans bruit."
+    },
+    "commoditized": {
+      "headline": "Croire qu’une réponse JSON valide d’un outil MCP garantit un résultat exact",
+      "detail": "Les protocoles sans état vérifient le transport, laissant passer des sorties sémantiquement corrompues."
+    },
+    "newValue": {
+      "headline": "Contrats de session avec jetons persistants, erreurs typées et bornes strictes",
+      "detail": "ACP maintient les faux engagements à 0,000 sur GPT-4o-mini, Haiku 4.5 et Gemini 2.5 Flash."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Dans une [étude arXiv](https://arxiv.org/abs/2612.16953v1) du 10 décembre, des chercheurs ont comparé des protocoles sans état comme MCP au nouvel Agent Contract Protocol (ACP) sur APPS, InterCode-Spider, SWE-bench Verified et TravelPlanner.",
+      "Avec MCP, GPT-4o-mini, Claude Haiku 4.5 et Gemini 2.5 Flash ont validé de fausses réponses dans 27% à 100% des cas même sans bruit ajouté, tandis qu’ACP est resté à 0,000."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Des connecteurs courants comme MCP et A2A fonctionnent en requête-réponse sans état. Lorsqu’un outil renvoie une charge sémantiquement fausse mais conforme au schéma JSON, le protocole ne signale rien et l’agent valide l’erreur avec assurance.",
+      "ACP ajoute une couche session fondée sur trois primitives : des poignées de contexte persistantes, des erreurs structurées et des bornes déterministes. Même sous un bruit sémantique allant jusqu’à 0,6, aucune sortie validée par ACP n’a échoué à l’oracle.",
+      "L’écart provient de l’architecture du protocole plutôt que de la taille du modèle. Les modèles plus performants accomplissent simplement davantage de tâches valides dans ce cadre."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Vérifier les retours MCP par des contrôles déterministes",
+        "detail": "Ajoutez des assertions métier et des codes d’erreur typés avant toute écriture d’état ou réponse finale de l’agent."
+      },
+      {
+        "timeframe": "Prochain trimestre",
+        "title": "Passer à des contrats de session bornés",
+        "detail": "Remplacez les appels isolés par des contextes persistants dotés de conditions d’arrêt explicites."
+      }
+    ],
+    "watchOut": "ACP reste un prototype de recherche qui exige toujours des oracles de vérification adaptés à chaque domaine métier."
+  },
+  "mentalModel": "Une réponse MCP bien formée peut rester fausse sur le fond, la fiabilité doit donc vivre dans le contrat du protocole."
+}

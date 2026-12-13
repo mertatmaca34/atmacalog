@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-353",
+  "translationKey": "vibe-coding-to-verified-coding-verus-moe-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv (cs.AI / NeurIPS 2026)",
+    "Verus / nano-vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Yang, J., Zhang, W., Pei, K., & Ramji, S. (2026, December 10). From vibe-coding to verified-coding: A case study in human-architected, AI-assisted, human-audited verification of MoE-inference support in nano-vLLM (arXiv:2612.16993v1). arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.16993v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "from-vibe-coding-to-verified-coding-verus-proofs-certify-moe-inference",
+  "gundemTitle": "verus proofs certify ai-assembled moe inference with 1.43x speedup",
+  "title": "AI-Drafted Verus Proofs Certify MoE Inference Speedups Beyond Vibe-Coding",
+  "subtitle": "A NeurIPS workshop case study splits work across human architects, AI proof writers, and machine-checked contracts inside nano-vLLM.",
+  "shift": {
+    "trigger": {
+      "headline": "Verified-Coding MoE case study published (Dec 10, 2026)",
+      "detail": "Nine subcomponents with AI-drafted Verus contracts and a composition theorem certify Qwen3-30B-A3B inference at 1.43x speedup."
+    },
+    "commoditized": {
+      "headline": "Shipping unverified AI-generated kernel rewrites backed only by unit tests",
+      "detail": "Parallel distributed inference code hides subtle tensor-sharding and deadlock bugs that basic tests miss."
+    },
+    "newValue": {
+      "headline": "Human-architected invariants paired with AI-drafted formal verification",
+      "detail": "Machine-checked Verus contracts let coding agents integrate fused Triton kernels and communication swaps safely."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In a December 10 NeurIPS workshop [case study](https://arxiv.org/abs/2612.16993v1), researchers added Qwen3-30B-A3B Mixture-of-Experts inference to nano-vLLM using machine-checked Verus proofs instead of relying on unit tests alone.",
+      "Humans designed nine subcomponents and audited a global composition theorem for race and deadlock freedom while AI agents drafted the contracts and wired the integration, delivering up to 1.43x speedup at matched GSM8K accuracy."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Adding Mixture-of-Experts inference requires coordinating grouped-query attention alongside tensor, expert, and data parallelism. Rather than letting an agent improvise end to end, the authors stated shape, dtype, and routing invariants upfront and let AI draft Verus contracts verified by machine.",
+      "A human-audited composition theorem then certified two aggressive rewrites: swapping the per-expert feed-forward loop for a fused Triton kernel (1.24x gain) and collapsing three all-to-alls into one all-reduce (1.15x gain).",
+      "Production vLLM hand-tuned kernels still run 1.5x to 2.6x faster, showing verified coding currently trades peak raw tuning for provable parallel safety."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Specify module invariants before agent implementation",
+        "detail": "Write explicit shape, concurrency, and routing preconditions upfront so coding agents target provable boundaries."
+      },
+      {
+        "timeframe": "Next Quarter",
+        "title": "Pilot AI-assisted Verus or Lean checks on critical paths",
+        "detail": "Test formal proof drafting on concurrency schedulers or tensor-sharding helpers where silent bugs survive CI tests."
+      }
+    ],
+    "watchOut": "The verified nano-vLLM pipeline trails hand-tuned production vLLM by 1.5x to 2.6x in speed and still requires skilled human architects and auditors."
+  },
+  "mentalModel": "Formal coding moves from human spec to AI-drafted proofs and human audits, turning critical inference refactors into checked guarantees."
+}
