@@ -46,7 +46,8 @@ function extractAtomLink(block) {
 
 function toIsoDate(rawDate) {
   if (!rawDate) return '';
-  const ts = Date.parse(rawDate);
+  const normalized = !/[:T]/.test(rawDate) ? `${rawDate.trim()} UTC` : rawDate;
+  const ts = Date.parse(normalized);
   if (Number.isNaN(ts)) return '';
   return new Date(ts).toISOString().slice(0, 10);
 }
@@ -217,6 +218,65 @@ export function prioritizeFreshItems(items, freshDays = 7) {
   return { fresh, older, combined: [...fresh, ...older] };
 }
 
+function parseClaudeArticles(html, source) {
+  const items = [];
+  const rx = /<a[^>]+href="(\/resources\/articles\/[a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  const seen = new Set();
+  for (const m of html.matchAll(rx)) {
+    const slug = m[1];
+    if (seen.has(slug)) continue;
+    const raw = stripXmlTags(m[2]);
+    if (raw.length < 15) continue;
+    seen.add(slug);
+    const dateMatch = raw.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},\s+\d{4}\b/);
+    const publishedDate = dateMatch ? toIsoDate(dateMatch[0]) : '';
+    const cleaned = dateMatch
+      ? raw.slice(raw.indexOf(dateMatch[0]) + dateMatch[0].length).trim()
+      : raw.replace(/^Article\s+/i, '').trim();
+    const title = cleaned.slice(0, 140);
+    if (!title) continue;
+    items.push({
+      sourceId: source.id,
+      sourceName: source.name,
+      professionHint: source.professionHint,
+      title,
+      url: `https://claude.com${slug}`,
+      publishedDate,
+      summary: cleaned.slice(0, 420),
+    });
+    if (items.length >= 25) break;
+  }
+  return items;
+}
+
+function parseAnthropicSitemap(xml, source, maxAgeDays = 180) {
+  const items = [];
+  const matches = xml.match(/<url>[\s\S]*?<\/url>/gi) || [];
+  for (const block of matches) {
+    const url = extractTag(block, 'loc');
+    if (!/^https:\/\/www\.anthropic\.com\/(?:news|research)\/[a-z0-9-]+$/i.test(url)) continue;
+    const publishedDate = toIsoDate(extractTag(block, 'lastmod'));
+    if (!publishedDate || !isRecentEnough(publishedDate, maxAgeDays)) continue;
+    const slugPart = url.split('/').pop() || '';
+    const title = slugPart
+      .split('-')
+      .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+      .join(' ');
+    if (!title) continue;
+    items.push({
+      sourceId: source.id,
+      sourceName: source.name,
+      professionHint: source.professionHint,
+      title,
+      url,
+      publishedDate,
+      summary: `${source.name}: ${title}`,
+    });
+  }
+  items.sort((a, b) => (b.publishedDate || '').localeCompare(a.publishedDate || ''));
+  return items.slice(0, 30);
+}
+
 export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {}) {
   const results = await Promise.allSettled(
     PRIMARY_FEED_SOURCES.map(async (source) => {
@@ -225,8 +285,10 @@ export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {})
         if (source.type === 'hn-algolia' || source.type === 'hn-algolia-6m') {
           return await fetchHnPrimaryItems(source, maxAgeDays);
         }
-        const xml = await fetchText(source.url);
-        return source.type === 'atom' ? parseAtomEntries(xml, source) : parseRssItems(xml, source);
+        const text = await fetchText(source.url);
+        if (source.type === 'claude-articles') return parseClaudeArticles(text, source);
+        if (source.type === 'anthropic-sitemap') return parseAnthropicSitemap(text, source, maxAgeDays);
+        return source.type === 'atom' ? parseAtomEntries(text, source) : parseRssItems(text, source);
       } catch (err) {
         console.warn(`[01 SCOUT] Feed skipped (${source.id}): ${err.message}`);
         return [];
