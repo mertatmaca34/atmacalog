@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-357",
+  "translationKey": "laravel-december-2026-proxy-query-dos-security-patches",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "GitHub Security Advisories",
+    "Laravel Framework"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Laravel Framework Security Team. (2026, December 9). Unvalidated X-Forwarded-Prefix from trusted proxies allows URL injection (GHSA-584h-q53v-xhgf). GitHub.",
+      "type": "Security Advisory",
+      "url": "https://github.com/laravel/framework/security/advisories/GHSA-584h-q53v-xhgf"
+    },
+    {
+      "name": "Laravel Framework Security Team. (2026, December 9). Operator injection in two-argument whereRelation, wherePivot, and whereNot (GHSA-4829-mfp9-g3rr). GitHub.",
+      "type": "Security Advisory",
+      "url": "https://github.com/laravel/framework/security/advisories/GHSA-4829-mfp9-g3rr"
+    },
+    {
+      "name": "Laravel Framework Security Team. (2026, December 9). Memory exhaustion in validation message formatting (GHSA-95r9-r7qm-3h5q). GitHub.",
+      "type": "Security Advisory",
+      "url": "https://github.com/laravel/framework/security/advisories/GHSA-95r9-r7qm-3h5q"
+    },
+    {
+      "name": "Laravel Framework. (2026, December 10). Laravel framework v13.46.0 and v12.77.0 releases. GitHub.",
+      "type": "Official Release Notes",
+      "url": "https://github.com/laravel/framework/releases"
+    }
+  ],
+  "lang": "pt",
+  "slug": "laravel-corrige-injecao-de-proxy-desvio-de-consulta-e-dos-em-validacao",
+  "gundemTitle": "laravel corrige injecao de proxy e dos de validacao nas versoes 12 e 13",
+  "title": "Laravel Corrige Injeção de Proxy, Desvio em Consultas e DoS nas Versões 12 e 13",
+  "subtitle": "Cinco alertas de segurança de dezembro corrigem vazamento de tokens em e-mails de senha, injeção de operadores no Eloquent e exaustão de memória.",
+  "shift": {
+    "trigger": {
+      "headline": "Cinco alertas de segurança no Laravel (9–10 dez 2026)",
+      "detail": "Correções em v13.46.0 e v12.76.0/v12.77.0 protegem cabeçalhos, consultas e validação."
+    },
+    "commoditized": {
+      "headline": "Manter proxies curinga padrão e filtros curtos do Eloquent sem correção",
+      "detail": "Cabeçalhos forjados alteram links de e-mail e entradas viram operadores SQL inesperados."
+    },
+    "newValue": {
+      "headline": "Checagem estrita de prefixos, mensagens em passada única e operadores seguros",
+      "detail": "Equipes em Laravel 12 ou 13 devem atualizar via Composer e revisar filtros curtos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "O Laravel publicou em 9 de dezembro cinco alertas corrigidos em `v13.46.0` e `v12.76.0`–`v12.77.0`, fechando [injeção via proxy](https://github.com/laravel/framework/security/advisories/GHSA-584h-q53v-xhgf), [injeção de operador](https://github.com/laravel/framework/security/advisories/GHSA-4829-mfp9-g3rr) e falha de memória.",
+      "Aplicações com `TrustProxies` aberto, validação com curingas ou filtros de relação com dois argumentos ficam sujeitas a roubo de token, desvio de lógica e quedas sem login."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Na falha `GHSA-584h-q53v-xhgf` (CVSS 6.8), um cabeçalho `X-Forwarded-Prefix` não validado permitia trocar o domínio ou inserir Markdown em links gerados. Em e-mails de redefinição de senha, o link podia virar uma imagem externa que vazava o token ao abrir a mensagem.",
+      "Outras duas brechas atingem rotas comuns. Enviar entrada do usuário como segundo argumento de `whereRelation()`, `wherePivot()` ou `whereNot()` a colocava na posição de operador SQL (`GHSA-4829-mfp9-g3rr`), enquanto chaves de array manipuladas causavam consumo quadrático de memória (`GHSA-95r9-r7qm-3h5q`)."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Atualizar para Laravel v13.46.0 ou v12.77.0 via Composer",
+        "detail": "Rodar composer update em laravel/framework e conferir o arquivo lock em todos os ambientes ativos."
+      },
+      {
+        "timeframe": "Esta semana",
+        "title": "Revisar filtros curtos do Eloquent e cabeçalhos TrustProxies",
+        "detail": "Passar o operador \"=\" explicitamente e restringir cabeçalhos confiáveis enquanto a atualização não vai ao ar."
+      }
+    ],
+    "watchOut": "A confiança ampla de proxies em nuvens gerenciadas expõe a falha de prefixo mesmo sem alterações no código do app."
+  },
+  "mentalModel": "Proxies permissivos por padrão e atalhos de consulta convertem entradas comuns em comandos de controle."
+}
