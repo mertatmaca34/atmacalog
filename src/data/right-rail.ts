@@ -29,11 +29,11 @@ export interface RightRailCopy {
 export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
   en: {
     miniRanking: {
-      eyebrow: 'OVERALL RANKING',
+      eyebrow: 'BEST AI MODELS',
       title: 'Top 5 AI Models',
     },
     models: {
-      title: 'AI Models',
+      title: 'Latest Model Releases',
     },
     assistant: {
       title: 'Recommended',
@@ -47,11 +47,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
   },
   es: {
     miniRanking: {
-      eyebrow: 'RANKING GENERAL',
+      eyebrow: 'MEJORES MODELOS',
       title: 'Top 5 Modelos IA',
     },
     models: {
-      title: 'Modelos de IA',
+      title: 'Últimos Modelos',
     },
     assistant: {
       title: 'Recomendados',
@@ -65,11 +65,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
   },
   de: {
     miniRanking: {
-      eyebrow: 'GESAMTRANGLISTE',
+      eyebrow: 'BESTE KI-MODELLE',
       title: 'Top 5 KI-Modelle',
     },
     models: {
-      title: 'KI-Modelle',
+      title: 'Neueste KI-Modelle',
     },
     assistant: {
       title: 'Empfohlen',
@@ -83,11 +83,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
   },
   fr: {
     miniRanking: {
-      eyebrow: 'CLASSEMENT GÉNÉRAL',
+      eyebrow: 'MEILLEURS MODÈLES',
       title: 'Top 5 Modèles IA',
     },
     models: {
-      title: 'Modèles IA',
+      title: 'Derniers Modèles',
     },
     assistant: {
       title: 'Recommandés',
@@ -101,11 +101,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
   },
   pt: {
     miniRanking: {
-      eyebrow: 'RANKING GERAL',
+      eyebrow: 'MELHORES MODELOS',
       title: 'Top 5 Modelos IA',
     },
     models: {
-      title: 'Modelos de IA',
+      title: 'Modelos Recentes',
     },
     assistant: {
       title: 'Recomendados',
@@ -119,11 +119,11 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
   },
   tr: {
     miniRanking: {
-      eyebrow: 'GENEL SIRALAMA',
+      eyebrow: 'EN İYİ MODELLER',
       title: 'Güncel Top 5 Model',
     },
     models: {
-      title: 'Yapay Zeka Modelleri',
+      title: 'Son Çıkan Modeller',
     },
     assistant: {
       title: 'Tavsiye Edilenler',
