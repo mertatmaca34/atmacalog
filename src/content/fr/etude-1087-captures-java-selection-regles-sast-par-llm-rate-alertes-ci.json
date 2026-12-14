@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-393",
+  "translationKey": "selective-sast-llm-selectors-ci-cost-study-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "BRAC University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "etude-1087-captures-java-selection-regles-sast-par-llm-rate-alertes-ci",
+  "gundemTitle": "etude sur 1087 instantanes java: filtrer les regles sast par llm rate des alertes",
+  "title": "Étude sur 1 087 Captures Java : Filtrer les Règles SAST par LLM Rate des Alertes",
+  "subtitle": "Le démarrage fixe pèse 47,5% du scan CI, si bien qu activer ou ignorer l outil entier bat le tri de règles par LLM à chaque commit.",
+  "shift": {
+    "trigger": {
+      "headline": "Évaluation de 249 règles Semgrep et CodeQL en intégration continue",
+      "detail": "L étude a mesuré durée, coût et alertes manquées sur 1 087 instantanés de 111 projets Java."
+    },
+    "commoditized": {
+      "headline": "Appeler un LLM à chaque commit pour trier des règles unitaires",
+      "detail": "Avec Claude Opus, le tri fin a manqué 205 commits à alertes sur 350 sans réduire le coût fixe."
+    },
+    "newValue": {
+      "headline": "Politiques statiques hors ligne décidant d activer chaque outil",
+      "detail": "Une règle générée une fois par groupe économise 74 à 101 secondes par commit sans appel LLM."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une [étude parue sur arXiv](https://arxiv.org/abs/2612.17523v1) le 10 décembre a testé 249 vérifications Semgrep et CodeQL sur 1 087 instantanés de 111 projets Java en environnement CI.",
+      "Comme le démarrage fixe absorbe 47,5% d un scan médian de 1,8 minute, décider de lancer ou non chaque outil entier économise plus de temps et rate moins d alertes que le tri par règle."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Un sélecteur idéal par règle réduit le temps de 49,7%, contre 87,1% en coupant l outil complet. Lorsque des LLM choisissaient des règles à chaque commit, Claude Opus a manqué 205 des 350 commits à alertes contre 125 en pilotant l outil entier.",
+      "Sortir le modèle du chemin critique améliore encore le bilan : une petite politique générée hors ligne par Opus économise 74 à 101 secondes par commit, sans latence de modèle, tout en ramenant les oublis entre 66 et 92 sur 350."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce Sprint",
+        "title": "Mesurer la part fixe au lancement des analyseurs CI",
+        "detail": "Vérifiez le temps d initialisation de Semgrep et CodeQL avant d investir dans un filtrage par règle."
+      },
+      {
+        "timeframe": "Architecture CI",
+        "title": "Déplacer la génération de politiques LLM hors des commits",
+        "detail": "Utilisez des règles statiques par groupe de dépôts et gardez les scans complets en tâche nocturne."
+      }
+    ],
+    "watchOut": "Même la politique hors ligne oublie 66 à 92 commits à alertes sur 350 en Java, imposant de maintenir des analyses complètes planifiées."
+  },
+  "mentalModel": "En CI, décider par règle hors ligne s il faut lancer l outil entier bat le tri de règles au commit par LLM.",
+  "sources": [
+    {
+      "name": "Aothoi, M. S., Ahsan, S., & Hossain, M. I. (2026, December 10). Decide whether to scan, not which rules: A cost study of selective static security analysis and LLM selectors in CI (arXiv:2612.17523v1). arXiv.",
+      "type": "Étude Empirique Sécurité CI",
+      "url": "https://arxiv.org/abs/2612.17523v1"
+    }
+  ]
+}

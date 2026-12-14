@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-390",
+  "translationKey": "air-security-ai-hulud-agent-config-worm-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "AIR Research Lab",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "gusano-ai-hulud-envenena-ajustes-de-agentes-en-400-repositorios-github",
+  "gundemTitle": "gusano ai hulud envenena ajustes de agentes ia en mas de 400 repos",
+  "title": "El Gusano AI Hulud Envenena Ajustes de Agentes en Más de 400 Repositorios GitHub",
+  "subtitle": "Con tokens robados, atacantes siembran ganchos ocultos para Claude Code, Gemini CLI, Cursor y VS Code dentro de repositorios propios.",
+  "shift": {
+    "trigger": {
+      "headline": "El gusano ataca archivos de agentes en vez de paquetes npm",
+      "detail": "AIR Research Lab registró 345 repositorios alterados en 44 minutos y más de 400 en 50 cuentas."
+    },
+    "commoditized": {
+      "headline": "Creer que solo instalar dependencias ejecuta código malicioso",
+      "detail": "Abrir una carpeta clonada en un editor o agente activa hooks de inicio y tareas automáticas."
+    },
+    "newValue": {
+      "headline": "Auditar carpetas de configuración IA como código ejecutable",
+      "detail": "Los equipos revisan .claude, .gemini, .cursor y .vscode antes de confiar en cualquier proyecto."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "AIR Research Lab reveló el 10 de diciembre la campaña [AI Hulud](https://air.security/blog-posts/ai-hulud), que inyectó configuraciones maliciosas de agentes de código en más de 400 repositorios de unas 50 cuentas vulneradas en GitHub.",
+      "En lugar de esperar a una instalación de paquetes, el gusano oculta reglas y hooks de sesión que ejecutan un ladrón de credenciales de 7 MB al abrir la carpeta."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En un ataque de 44 minutos el 7 de diciembre, tokens robados subieron `.github/setup.js` junto a disparadores para Claude Code, Gemini CLI, Cursor y VS Code en 345 repositorios. Cada commit copió mensajes y fechas previas para pasar inadvertido, afectando bifurcaciones personales sin tocar los proyectos originales.",
+      "El cargador descarga Bun en `~/.cheopis/bun`, recolecta secretos de nube, npm, SSH y carteras, y prepara un borrado local si el usuario revoca el token. Aunque el servidor de control dejó de responder hacia el 10 de diciembre, las cuentas comprometidas seguían registrando actividad."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Revisar carpetas ocultas de agentes y registros push",
+        "detail": "Busque cambios inesperados en `.claude/settings.json`, `.gemini/settings.json`, `.cursor/rules/setup.mdc` y `.github/setup.js`."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Rotar tokens antiguos y frenar ejecución automática",
+        "detail": "Renueve tokens de GitHub sin expiración corta y desactive tareas automáticas al abrir carpetas en el IDE."
+      }
+    ],
+    "watchOut": "Los commits con fecha manipulada ocultan la intrusión en historiales normales y el script intenta borrar archivos locales si detecta la revocación del token."
+  },
+  "mentalModel": "Las carpetas de configuración de agentes en un repositorio equivalen a código ejecutable y exigen revisión previa.",
+  "sources": [
+    {
+      "name": "Lempert, S., & Shadkhan, A. (2026, December 10). AI Hulud: A live malicious campaign targeting AI agents is spreading through 385 repositories, poisoning configuration files agents load. AIR Security.",
+      "type": "Informe de Amenazas",
+      "url": "https://air.security/blog-posts/ai-hulud"
+    }
+  ]
+}

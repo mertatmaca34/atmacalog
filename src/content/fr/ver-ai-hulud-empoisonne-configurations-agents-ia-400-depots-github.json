@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-390",
+  "translationKey": "air-security-ai-hulud-agent-config-worm-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "AIR Research Lab",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "ver-ai-hulud-empoisonne-configurations-agents-ia-400-depots-github",
+  "gundemTitle": "ver ai hulud empoisonne les configs d agents dans 400 depots github",
+  "title": "Le Ver AI Hulud Empoisonne les Configs d Agents dans Plus de 400 Dépôts GitHub",
+  "subtitle": "Avec des jetons volés, des attaquants injectent des hooks pour Claude Code, Gemini CLI, Cursor et VS Code dans des dépôts fiables.",
+  "shift": {
+    "trigger": {
+      "headline": "Le ver cible les fichiers d agents plutôt que npm",
+      "detail": "AIR Research Lab a relevé 345 dépôts touchés en 44 minutes, puis plus de 400 sur 50 comptes."
+    },
+    "commoditized": {
+      "headline": "Penser que seule l installation de paquets exécute du code",
+      "detail": "Ouvrir un dossier cloné déclenche désormais des hooks de session, règles Cursor et tâches d éditeur."
+    },
+    "newValue": {
+      "headline": "Auditer les dossiers cachés d agents comme du code exécutable",
+      "detail": "Les équipes inspectent .claude, .gemini, .cursor et .vscode avant de lancer tout assistant."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "AIR Research Lab a révélé le 10 décembre la campagne [AI Hulud](https://air.security/blog-posts/ai-hulud), qui a injecté des réglages piégés pour agents de code dans plus de 400 dépôts GitHub issus d environ 50 comptes piratés.",
+      "Au lieu d attendre une installation de dépendance, le ver dépose des hooks et règles qui lancent un voleur de secrets de 7 Mo dès l ouverture du dossier."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En 44 minutes le 7 décembre, des jetons dérobés ont ajouté `.github/setup.js` et des déclencheurs visant Claude Code, Gemini CLI, Cursor et VS Code dans 345 dépôts. Les commits reprenaient d anciens messages et d anciennes dates pour se fondre dans l historique, touchant des forks personnels sans atteindre les projets d origine.",
+      "La charge télécharge Bun dans `~/.cheopis/bun`, collecte clés cloud, GitHub, npm, SSH et portefeuilles, et arme un effacement local en cas de révocation. Le serveur de commande ne répondait plus au 10 décembre, mais l exploitation des jetons continuait."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Aujourd hui",
+        "title": "Inspecter les dossiers d agents et journaux de push",
+        "detail": "Traquez tout ajout suspect dans `.claude/settings.json`, `.gemini/settings.json`, `.cursor/rules/setup.mdc` ou `.github/setup.js`."
+      },
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Révoquer les jetons exposés et bloquer l exécution auto",
+        "detail": "Renouvelez les clés GitHub persistantes et désactivez les tâches automatiques à l ouverture d espace de travail."
+      }
+    ],
+    "watchOut": "Les dates de commit falsifiées masquent l intrusion dans l historique classique, et la charge déclenche un effacement local si un jeton est révoqué."
+  },
+  "mentalModel": "Les fichiers de configuration d agents dans un dépôt constituent du code exécutable à contrôler avant ouverture.",
+  "sources": [
+    {
+      "name": "Lempert, S., & Shadkhan, A. (2026, December 10). AI Hulud: A live malicious campaign targeting AI agents is spreading through 385 repositories, poisoning configuration files agents load. AIR Security.",
+      "type": "Rapport de Menace",
+      "url": "https://air.security/blog-posts/ai-hulud"
+    }
+  ]
+}

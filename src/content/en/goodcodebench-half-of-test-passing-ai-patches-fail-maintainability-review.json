@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-391",
+  "translationKey": "goodcodebench-test-passing-patches-fail-maintainability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Microsoft Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "goodcodebench-half-of-test-passing-ai-patches-fail-maintainability-review",
+  "gundemTitle": "goodcodebench finds 51.4% of test-passing ai patches fail code review",
+  "title": "GoodCodeBench: 51.4% of Test-Passing AI Patches Fail Maintainability Review",
+  "subtitle": "Across 1,300 runs from 13 models on real GitHub pull requests, 90.2% keep existing tests green while only 43.8% win unanimous review approval.",
+  "shift": {
+    "trigger": {
+      "headline": "Benchmark grades AI patches on real PR maintainability edits",
+      "detail": "Peking University and Microsoft Research built 100 Dockerized review tasks spanning 91 repos and 13 languages."
+    },
+    "commoditized": {
+      "headline": "Treating green unit tests as proof of production code quality",
+      "detail": "Models hitting 95%+ test-pass scores dropped as low as 26% once judged on API design and modularity."
+    },
+    "newValue": {
+      "headline": "Multi-caller review checks and static complexity gates",
+      "detail": "Review pipelines inspect downstream callers, duplication, and partial migrations rather than test status alone."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers at Peking University and Microsoft Research released [GoodCodeBench](https://arxiv.org/abs/2612.07307), testing 13 coding models across 100 real GitHub pull-request maintainability tasks spanning 91 repositories.",
+      "While 90.2% of patches compiled and kept existing tests green, 51.4% of those passing edits failed maintainability review due to half-finished migrations, thin wrappers, and untested edge bugs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Most coding benchmarks reward models whenever existing unit tests stay green, hiding architectural debt left behind on real branches. In the [full study](https://arxiv.org/html/2612.07307), three distinct model-family judges inspected downstream callers and static metrics across modularity, API design, duplication, complexity, testability, and readability.",
+      "Only 43.8% of 1,300 runs earned unanimous three-judge approval. Claude Fable 5.2 led at 72% and GPT-6.1 Terra reached 71%, whereas open-weight Kimi-K3 hit 38% and some models with over 95% green tests fell to 26% maintainability approval."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Require caller-wide checks on AI-authored refactors",
+        "detail": "Audit AI pull requests for wrapper layers that leave legacy APIs intact and half-migrated call sites."
+      },
+      {
+        "timeframe": "CI Pipeline",
+        "title": "Pair green tests with duplication and complexity gates",
+        "detail": "Flag commits that pass CI tests while inflating cyclomatic complexity or duplicating helper logic."
+      }
+    ],
+    "watchOut": "Maintainability scores rely on three-judge LLM panels rather than human maintainers, and localized PR tasks omit multi-quarter architectural rewrites."
+  },
+  "mentalModel": "Green unit tests only prove existing paths still run, missing half of the architectural debt AI patches leave behind.",
+  "sources": [
+    {
+      "name": "Liu, P., Wang, L., Yang, N., Wei, F., Wang, X., & Ye, W. (2026, December 9). GoodCodeBench: Evaluating repository-level maintainability agents from real code reviews (arXiv:2612.07307v4). arXiv.",
+      "type": "Benchmark Paper",
+      "url": "https://arxiv.org/abs/2612.07307"
+    },
+    {
+      "name": "Liu, P., Wang, L., Yang, N., Wei, F., Wang, X., & Ye, W. (2026, December 9). GoodCodeBench: Full paper and experimental tables. arXiv HTML.",
+      "type": "Full Study Text",
+      "url": "https://arxiv.org/html/2612.07307"
+    }
+  ]
+}

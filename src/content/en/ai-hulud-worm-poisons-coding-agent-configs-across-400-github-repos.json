@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-390",
+  "translationKey": "air-security-ai-hulud-agent-config-worm-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "AIR Research Lab",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "ai-hulud-worm-poisons-coding-agent-configs-across-400-github-repos",
+  "gundemTitle": "ai hulud worm poisons coding agent configs across 400+ github repos",
+  "title": "AI Hulud Worm Poisons Coding Agent Configs Across 400+ GitHub Repos",
+  "subtitle": "Using stolen tokens, attackers plant hidden hooks for Claude Code, Gemini CLI, Cursor, and VS Code inside trusted developer repositories.",
+  "shift": {
+    "trigger": {
+      "headline": "Worm injects agent hooks instead of npm install scripts",
+      "detail": "AIR Research Lab tracked 345 repos hit in 44 minutes on December 7, growing past 400 across 50 accounts."
+    },
+    "commoditized": {
+      "headline": "Assuming only package install steps trigger repo malware",
+      "detail": "Opening a cloned folder in an IDE or AI CLI now runs SessionStart hooks, Cursor rules, and workspace tasks."
+    },
+    "newValue": {
+      "headline": "Treating agent dot-folders as executable supply-chain code",
+      "detail": "Teams audit .claude, .gemini, .cursor, and .vscode configs before opening forks or running AI agents."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "AIR Research Lab disclosed the [AI Hulud](https://air.security/blog-posts/ai-hulud) campaign on December 10 after attackers pushed poisoned AI agent configuration files into more than 400 GitHub repositories across roughly 50 compromised accounts.",
+      "Instead of waiting for a package install, the worm plants session-start hooks and editor rules that launch a 7 MB credential stealer when developers open an infected folder."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "During a 44-minute burst on December 7, stolen GitHub tokens pushed `.github/setup.js` alongside hidden triggers for Claude Code, Gemini CLI, Cursor, and VS Code into 345 repositories. Commits reused earlier messages and timestamps to blend into git history, touching personal forks of popular projects such as `claw-code` and `claude-video` while leaving upstream code untouched.",
+      "The payload installs a local Bun runtime inside `~/.cheopis/bun`, collects cloud, GitHub, npm, SSH, and wallet secrets, and arms a home-directory wipe script if tokens are revoked. Researchers noted the command server stopped resolving by December 10 and ten checked exfiltration repos remained empty, yet token abuse continued."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Today",
+        "title": "Inspect agent config folders and GitHub push logs",
+        "detail": "Search repos for unexpected `.claude/settings.json`, `.gemini/settings.json`, `.cursor/rules/setup.mdc`, `.vscode/tasks.json`, or large `.github/setup.js` files."
+      },
+      {
+        "timeframe": "This Week",
+        "title": "Revoke leaked tokens and block untrusted folder trust",
+        "detail": "Rotate classic GitHub PATs that outlived cleanup and disable auto-run workspace tasks or unreviewed agent hooks."
+      }
+    ],
+    "watchOut": "Backdated commits hide injected files from casual `git log` checks, and the payload arms a destructive `rm -rf` wipe if exposed tokens are revoked carelessly."
+  },
+  "mentalModel": "Agent configuration folders inside any repository are now executable code and must be audited before opening.",
+  "sources": [
+    {
+      "name": "Lempert, S., & Shadkhan, A. (2026, December 10). AI Hulud: A live malicious campaign targeting AI agents is spreading through 385 repositories, poisoning configuration files agents load. AIR Security.",
+      "type": "Threat Intelligence Report",
+      "url": "https://air.security/blog-posts/ai-hulud"
+    }
+  ]
+}

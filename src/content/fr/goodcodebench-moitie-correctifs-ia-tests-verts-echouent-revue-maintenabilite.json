@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-391",
+  "translationKey": "goodcodebench-test-passing-patches-fail-maintainability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Microsoft Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "goodcodebench-moitie-correctifs-ia-tests-verts-echouent-revue-maintenabilite",
+  "gundemTitle": "goodcodebench: 51.4% des correctifs ia aux tests verts echouent en revue",
+  "title": "GoodCodeBench : 51,4% des Correctifs IA Aux Tests Verts Échouent en Revue",
+  "subtitle": "Sur 1 300 exécutions de 13 modèles sur de vraies pull requests, 90,2% passent les tests mais seuls 43,8% obtiennent l accord unanime.",
+  "shift": {
+    "trigger": {
+      "headline": "Un benchmark juge la maintenabilité sur de vraies revues GitHub",
+      "detail": "Pékin et Microsoft Research ont réuni 100 tâches Docker sur 91 dépôts et 13 langages."
+    },
+    "commoditized": {
+      "headline": "Prendre des tests unitaires verts pour du code propre",
+      "detail": "Des modèles dépassant 95% aux tests tombent jusqu à 26% dès qu on juge API et modularité."
+    },
+    "newValue": {
+      "headline": "Vérification des appelants et seuils de complexité statique",
+      "detail": "Les revues traquent migrations partielles, surcouches inutiles et défauts sur chemins non testés."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "L Université de Pékin et Microsoft Research ont publié [GoodCodeBench](https://arxiv.org/abs/2612.07307), évaluant 13 modèles sur 100 tâches de maintenabilité issues de 91 dépôts GitHub.",
+      "Si 90,2% des correctifs compilent avec des tests au vert, 51,4% échouent en revue de code à cause de migrations inachevées, de wrappers superflus et de bugs silencieux."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les bancs habituels récompensent un correctif dès que les tests existants restent verts, masquant la dette technique ajoutée. Dans l [étude complète](https://arxiv.org/html/2612.07307), trois modèles juges de familles distinctes ont inspecté les appelants et des mesures statiques sur six axes de qualité.",
+      "Seuls 43,8% des 1 300 essais recueillent un accord unanime. Claude Fable 5.2 domine à 72% devant GPT-6.1 Terra à 71%, tandis que Kimi-K3 atteint 38% et certains modèles très performants aux tests chutent à 26%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Contrôler tous les appelants lors des refontes par IA",
+        "detail": "Repérez les façades conservant l ancien couplage et les migrations arrêtées à mi-chemin."
+      },
+      {
+        "timeframe": "Pipeline CI",
+        "title": "Coupler les tests verts à des seuils de complexité",
+        "detail": "Bloquez les commits qui passent les tests tout en dupliquant des fonctions ou en alourdissant les modules."
+      }
+    ],
+    "watchOut": "La notation repose sur un jury de trois LLM plutôt que sur des mainteneurs humains et ignore les refontes d architecture au long cours."
+  },
+  "mentalModel": "Des tests au vert prouvent seulement que l existant tourne encore et cachent la moitié de la dette laissée par l IA.",
+  "sources": [
+    {
+      "name": "Liu, P., Wang, L., Yang, N., Wei, F., Wang, X., & Ye, W. (2026, December 9). GoodCodeBench: Evaluating repository-level maintainability agents from real code reviews (arXiv:2612.07307v4). arXiv.",
+      "type": "Étude de Benchmark",
+      "url": "https://arxiv.org/abs/2612.07307"
+    },
+    {
+      "name": "Liu, P., Wang, L., Yang, N., Wei, F., Wang, X., & Ye, W. (2026, December 9). GoodCodeBench: Full paper and experimental tables. arXiv HTML.",
+      "type": "Texte Intégral de l Étude",
+      "url": "https://arxiv.org/html/2612.07307"
+    }
+  ]
+}

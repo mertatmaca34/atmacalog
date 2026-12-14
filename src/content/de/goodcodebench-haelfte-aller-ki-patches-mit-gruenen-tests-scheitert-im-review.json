@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-391",
+  "translationKey": "goodcodebench-test-passing-patches-fail-maintainability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Microsoft Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "goodcodebench-haelfte-aller-ki-patches-mit-gruenen-tests-scheitert-im-review",
+  "gundemTitle": "goodcodebench: 51.4% der ki-patches mit gruenen tests fallen im review durch",
+  "title": "GoodCodeBench: 51,4% der KI-Patches Mit Grünen Tests Scheitern im Review",
+  "subtitle": "In 1.300 Läufen von 13 Modellen auf echten Pull Requests bestehen 90,2% die Tests, aber nur 43,8% erhalten einstimmige Review-Freigabe.",
+  "shift": {
+    "trigger": {
+      "headline": "Benchmark misst Wartbarkeit statt reiner Test-Treffer",
+      "detail": "Peking University und Microsoft Research bauten 100 Docker-Aufgaben aus 91 Repos und 13 Sprachen."
+    },
+    "commoditized": {
+      "headline": "Grüne Unit-Tests als alleiniges Zeichen für guten Code",
+      "detail": "Modelle mit über 95% Testquote fielen bei API-Design und Modularität teils auf 26% ab."
+    },
+    "newValue": {
+      "headline": "Prüfung auf vollständige Aufrufer-Migration und Komplexität",
+      "detail": "Teams achten gezielt auf halbe Umbauten, dünne Wrapper und Duplikate trotz grüner Pipeline."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende der Peking University und von Microsoft Research prüften mit [GoodCodeBench](https://arxiv.org/abs/2612.07307) 13 Sprachmodelle an 100 echten Code-Review-Aufgaben aus 91 GitHub-Projekten.",
+      "Zwar kompilierten 90,2% der Patches mit grünen Tests, doch 51,4% dieser scheinbar funktionierenden Änderungen fielen wegen halber Migrationen und versteckter Randfehler im Wartbarkeits-Review durch."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Klassische Coding-Benchmarks belohnen jede Änderung, solange bestehende Tests grün bleiben, und übersehen dabei strukturelle Schulden. In der [vollständigen Studie](https://arxiv.org/html/2612.07307) prüften drei unabhängige Richter-Modelle inklusive nachgelagerter Aufrufer die Kategorien Modularität, API-Design, Duplikation, Komplexität, Testbarkeit und Lesbarkeit.",
+      "Nur 43,8% der 1.300 Läufe bekamen ein einstimmiges Urteil. Claude Fable 5.2 führte mit 72% vor GPT-6.1 Terra mit 71%, während Kimi-K3 auf 38% kam und hochtestende Modelle auf bis zu 26% abrutschten."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Nachgelagerte Aufrufer bei KI-Refactorings gezielt prüfen",
+        "detail": "Suchen Sie in Pull Requests nach dünnen Wrappern, die alte Schnittstellen unbereinigt weiter mitschleifen."
+      },
+      {
+        "timeframe": "CI-Pipeline",
+        "title": "Statische Komplexitäts- und Duplikats-Gates ergänzen",
+        "detail": "Fangen Sie grüne Patches ab, die zyklomatische Komplexität oder kopierte Helferfunktionen aufblähen."
+      }
+    ],
+    "watchOut": "Die Bewertung stützt sich auf drei LLM-Richter statt auf menschliche Maintainer und deckt keine mehrquartaligen Architekturumbauten ab."
+  },
+  "mentalModel": "Grüne Unit-Tests belegen nur funktionierende Altfälle und verdecken die Hälfte der strukturellen Schulden von KI-Code.",
+  "sources": [
+    {
+      "name": "Liu, P., Wang, L., Yang, N., Wei, F., Wang, X., & Ye, W. (2026, December 9). GoodCodeBench: Evaluating repository-level maintainability agents from real code reviews (arXiv:2612.07307v4). arXiv.",
+      "type": "Benchmark-Studie",
+      "url": "https://arxiv.org/abs/2612.07307"
+    },
+    {
+      "name": "Liu, P., Wang, L., Yang, N., Wei, F., Wang, X., & Ye, W. (2026, December 9). GoodCodeBench: Full paper and experimental tables. arXiv HTML.",
+      "type": "Volltext der Studie",
+      "url": "https://arxiv.org/html/2612.07307"
+    }
+  ]
+}

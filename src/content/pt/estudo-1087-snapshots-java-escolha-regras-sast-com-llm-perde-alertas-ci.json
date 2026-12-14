@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-393",
+  "translationKey": "selective-sast-llm-selectors-ci-cost-study-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "BRAC University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "estudo-1087-snapshots-java-escolha-regras-sast-com-llm-perde-alertas-ci",
+  "gundemTitle": "estudo com 1087 snapshots java: filtro de regras sast via llm perde alertas",
+  "title": "Estudo em 1.087 Snapshots Java: Filtro de Regras SAST por LLM Perde Alertas",
+  "subtitle": "Como o início fixo consome 47,5% do tempo em CI, decidir se roda a ferramenta inteira vence a triagem por regra em velocidade e cobertura.",
+  "shift": {
+    "trigger": {
+      "headline": "Pesquisa mede 249 checagens Semgrep e CodeQL em pipelines CI",
+      "detail": "O estudo avaliou tempo, custo e alertas perdidos em 1.087 snapshots de 111 repositórios Java."
+    },
+    "commoditized": {
+      "headline": "Chamar um LLM em cada commit para escolher regras isoladas",
+      "detail": "Na escolha por regra com Claude Opus, passaram sem aviso 205 de 350 commits vulneráveis."
+    },
+    "newValue": {
+      "headline": "Políticas estáticas offline que ligam ou desligam cada scanner",
+      "detail": "Uma regra gerada uma vez por grupo poupou 74 a 101 segundos por commit sem chamadas de modelo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um [estudo de custo no arXiv](https://arxiv.org/abs/2612.17523v1) publicado em 10 de dezembro testou 249 verificações do Semgrep e CodeQL em 1.087 snapshots de 111 projetos Java em máquinas de CI.",
+      "Como a inicialização fixa consome 47,5% da mediana de 1,8 minuto por commit, decidir se cada ferramenta roda inteira poupa mais tempo e perde menos alertas do que filtrar regras via LLM."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mesmo um seletor ideal por regra corta o tempo em 49,7%, ante 87,1% ao decidir pela ferramenta inteira. Quando LLMs selecionaram regras a cada commit, Claude Opus deixou passar 205 de 350 commits com alertas contra 125 ao ligar ou desligar o scanner inteiro.",
+      "Tirar o modelo do caminho do commit rendeu ainda mais: uma pequena política offline criada uma vez por grupo pelo Opus economizou 74 a 101 segundos por commit sem custo em execução, perdendo de 66 a 92 avisos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Neste Sprint",
+        "title": "Medir o custo fixo de arranque dos scanners no CI",
+        "detail": "Veja quanto tempo Semgrep e CodeQL gastam para iniciar antes de adotar filtros granulares de regras."
+      },
+      {
+        "timeframe": "Arquitetura CI",
+        "title": "Mover políticas geradas por LLM para fora do commit",
+        "detail": "Aplique filtros estáticos por grupo de repositórios e mantenha varreduras completas em rotina noturna."
+      }
+    ],
+    "watchOut": "Mesmo a política offline deixou passar de 66 a 92 dos 350 commits com alertas em Java, exigindo varreduras completas periódicas."
+  },
+  "mentalModel": "Em segurança de CI, decidir com regras offline se o scanner inteiro deve rodar vence a escolha de regras por commit via LLM.",
+  "sources": [
+    {
+      "name": "Aothoi, M. S., Ahsan, S., & Hossain, M. I. (2026, December 10). Decide whether to scan, not which rules: A cost study of selective static security analysis and LLM selectors in CI (arXiv:2612.17523v1). arXiv.",
+      "type": "Estudo Empírico de Segurança em CI",
+      "url": "https://arxiv.org/abs/2612.17523v1"
+    }
+  ]
+}

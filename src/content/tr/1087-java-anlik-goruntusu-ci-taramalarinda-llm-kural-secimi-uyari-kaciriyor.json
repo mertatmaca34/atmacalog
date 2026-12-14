@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-393",
+  "translationKey": "selective-sast-llm-selectors-ci-cost-study-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "BRAC University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "1087-java-anlik-goruntusu-ci-taramalarinda-llm-kural-secimi-uyari-kaciriyor",
+  "gundemTitle": "1087 java projesinde llm ile tekil kural secimi ci guvenlik uyarilarini kacirdi",
+  "title": "1.087 Java Anlık Görüntüsü: CI Güvenliğinde LLM Kural Seçimi Uyarı Kaçırıyor",
+  "subtitle": "Sabit tarama başlangıcı CI süresinin yüzde 47,5 kadarını yediği için tekil kural elemek yerine aracın tamamını açıp kapatmak daha kazançlı.",
+  "shift": {
+    "trigger": {
+      "headline": "249 Semgrep ve CodeQL kuralı CI maliyet çalışmasında sınandı",
+      "detail": "Araştırma 111 Java projesinin 1.087 anlık görüntüsünde süre, token ve kaçan uyarıları ölçtü."
+    },
+    "commoditized": {
+      "headline": "Her commit sırasında LLM çağırarak hangi kuralın çalışacağını seçmek",
+      "detail": "Tekil kural seçimi sabit başlangıç süresini eritemedi ve Claude Opus ile 350 uyarılı commitin 205 tanesini kaçırdı."
+    },
+    "newValue": {
+      "headline": "Aracı bütünüyle çalıştırıp çalıştırmayacağına karar veren çevrimdışı kurallar",
+      "detail": "Proje grubu başına bir kez üretilen statik politika commit başına 74 ile 101 saniye arası zaman kazandırdı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "10 Aralık tarihli bir [arXiv maliyet çalışması](https://arxiv.org/abs/2612.17523v1), CI donanımında 111 Java projesinin 1.087 anlık görüntüsü üzerinde 249 Semgrep ve CodeQL güvenlik kontrolünü inceledi.",
+      "Ortanca 1,8 dakikalık taramanın yüzde 47,5 kadarı sabit açılış maliyetine gittiği için hangi kuralların çalışacağını LLM ile seçmek yerine aracı bütünüyle açıp kapatmak çok daha verimli çıkıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mükemmel bir kural seçici bile tarama süresini yüzde 49,7 azaltabilirken aracın tamamını çalıştırıp çalıştırmama kararı yüzde 87,1 tasarruf sağladı. Her commit için tekil kural seçen Claude Opus 350 uyarılı commitin 205 tanesini atlarken, aynı çıktı yalnızca aracı açıp kapattığında kaçan sayı 125 düzeyine indi.",
+      "Modeli commit yolunun dışına çıkarmak en iyi sonucu verdi. Proje grubu başına Opus ile bir kez hazırlanan küçük tarama politikası canlı model çağrısı olmadan commit başına 74 ile 101 saniye arasında tasarruf sağladı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Sprint",
+        "title": "CI koşucularında tarayıcı açılış sabit süresini ölçün",
+        "detail": "Kural filtreleme kurmadan önce Semgrep ve CodeQL araçlarının başlangıçta kaç saniye tükettiğini çıkarın."
+      },
+      {
+        "timeframe": "CI Mimarisi",
+        "title": "LLM kararını commit anından çevrimdışı politikaya taşıyın",
+        "detail": "Depo grupları için hafif statik yol kuralları üretin ve tam kapsamlı taramaları gece takvimine bırakın."
+      }
+    ],
+    "watchOut": "Çevrimdışı araç düzeyi politika bile Java depolarında 350 uyarılı commitin 66 ile 92 kadarını atladığı için periyodik tam taramalar zorunlu kalıyor."
+  },
+  "mentalModel": "CI güvenliğinde canlı modele kural seçtirmek yerine çevrimdışı politikayla bütün tarayıcıyı atlamak daha hızlı ve güvenli.",
+  "sources": [
+    {
+      "name": "Aothoi, M. S., Ahsan, S., & Hossain, M. I. (2026, December 10). Decide whether to scan, not which rules: A cost study of selective static security analysis and LLM selectors in CI (arXiv:2612.17523v1). arXiv.",
+      "type": "Ampirik CI Güvenlik Çalışması",
+      "url": "https://arxiv.org/abs/2612.17523v1"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-391",
+  "translationKey": "goodcodebench-test-passing-patches-fail-maintainability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-09",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Microsoft Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "goodcodebench-metade-patches-ia-com-testes-verdes-falha-na-revisao",
+  "gundemTitle": "goodcodebench: 51.4% dos patches de ia com testes verdes falham na revisao",
+  "title": "GoodCodeBench: 51,4% dos Patches de IA Com Testes Verdes Falham na Revisão",
+  "subtitle": "Em 1.300 execuções de 13 modelos em pull requests reais, 90,2% passam nos testes, mas só 43,8% têm aprovação unânime de manutenibilidade.",
+  "shift": {
+    "trigger": {
+      "headline": "Benchmark avalia manutenibilidade real em revisões de PR",
+      "detail": "Universidade de Pequim e Microsoft Research criaram 100 tarefas em Docker em 91 repositórios e 13 linguagens."
+    },
+    "commoditized": {
+      "headline": "Tratar testes unitários verdes como prova de código limpo",
+      "detail": "Modelos acima de 95% nos testes caíram até 26% quando julgados por design de API e modularidade."
+    },
+    "newValue": {
+      "headline": "Checagem de chamadores e travas estáticas de complexidade",
+      "detail": "A revisão busca migrações pela metade, wrappers finos e falhas em caminhos sem cobertura."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores da Universidade de Pequim e da Microsoft Research lançaram o [GoodCodeBench](https://arxiv.org/abs/2612.07307), testando 13 modelos em 100 pedidos reais de melhoria extraídos de 91 repositórios do GitHub.",
+      "Embora 90,2% dos patches tenham compilado com testes aprovados, 51,4% reprovaram na revisão de manutenibilidade por migrações incompletas, wrappers artificiais e erros ocultos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Os benchmarks tradicionais premiam mudanças apenas por manter testes existentes em verde, escondendo dívida técnica acumulada. No [artigo completo](https://arxiv.org/html/2612.07307), três juízes de famílias distintas analisaram chamadores e métricas estáticas em modularidade, API, duplicação e complexidade.",
+      "Apenas 43,8% das 1.300 rodadas receberam aprovação unânime. Claude Fable 5.2 liderou com 72% e GPT-6.1 Terra marcou 71%, enquanto Kimi-K3 ficou em 38% e modelos com mais de 95% de testes verdes caíram para 26%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Auditar chamadores em refatorações geradas por IA",
+        "detail": "Procure camadas finas que mantêm acoplamento antigo ou migrações interrompidas antes de concluir todos os arquivos."
+      },
+      {
+        "timeframe": "Pipeline CI",
+        "title": "Exigir métricas de duplicação e complexidade no PR",
+        "detail": "Bloqueie alterações que passam nos testes unitários enquanto inflam complexidade ou repetem lógica."
+      }
+    ],
+    "watchOut": "A nota usa três juízes LLM em vez de mantenedores humanos e não mede reescritas arquiteturais de longo prazo."
+  },
+  "mentalModel": "Testes verdes só garantem que o antigo continua rodando e escondem metade da dívida técnica criada por agentes.",
+  "sources": [
+    {
+      "name": "Liu, P., Wang, L., Yang, N., Wei, F., Wang, X., & Ye, W. (2026, December 9). GoodCodeBench: Evaluating repository-level maintainability agents from real code reviews (arXiv:2612.07307v4). arXiv.",
+      "type": "Estudo de Benchmark",
+      "url": "https://arxiv.org/abs/2612.07307"
+    },
+    {
+      "name": "Liu, P., Wang, L., Yang, N., Wei, F., Wang, X., & Ye, W. (2026, December 9). GoodCodeBench: Full paper and experimental tables. arXiv HTML.",
+      "type": "Texto Integral do Estudo",
+      "url": "https://arxiv.org/html/2612.07307"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-393",
+  "translationKey": "selective-sast-llm-selectors-ci-cost-study-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "BRAC University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "decide-whether-to-scan-not-which-rules-llm-sast-ci-study",
+  "gundemTitle": "study of 1087 java snapshots shows llm rule pickers miss warnings in ci",
+  "title": "Study of 1,087 Java Snapshots: LLM Rule Pickers Miss SAST Warnings in CI",
+  "subtitle": "Fixed scanner startup eats 47.5% of CI time, so skipping whole tools beats per-commit LLM rule filtering on speed and missed alerts.",
+  "shift": {
+    "trigger": {
+      "headline": "Cost study benchmarks 249 Semgrep and CodeQL checks in CI",
+      "detail": "Researchers measured scan time, token cost, and missed warnings across 1,087 snapshots from 111 Java repositories."
+    },
+    "commoditized": {
+      "headline": "Paying an LLM on every commit to pick individual SAST rules",
+      "detail": "Fine-grained rule picking left fixed startup intact and missed 205 of 350 warning commits under Claude Opus."
+    },
+    "newValue": {
+      "headline": "Offline scan policies that toggle whole security tools on or off",
+      "detail": "A static policy generated once per project group saved 74 to 101 seconds per commit with zero runtime LLM calls."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 10 [arXiv cost study](https://arxiv.org/abs/2612.17523v1) tested 249 Semgrep and CodeQL security checks across 1,087 snapshots of 111 Java projects to evaluate selective CI scanning.",
+      "Because fixed scanner startup accounts for 47.5% of the median 1.8-minute scan, deciding whether to run a whole tool saves far more time and misses fewer warnings than per-rule LLM filtering."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Even an ideal zero-cost rule picker trimmed scan time by only 49.7%, whereas toggling whole tools saved 87.1%. When commercial LLMs selected individual rules on each commit, they skipped far more valid alerts than when toggling entire scanners, with Claude Opus missing 205 versus 125 of 350 warning-bearing commits.",
+      "Moving the model out of the commit path proved more practical. A small offline scan policy authored once per project group by Opus saved 74 to 101 seconds per commit, missed 66 to 92 warning commits, and incurred zero per-commit model latency."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Sprint",
+        "title": "Audit SAST startup overhead in CI runners",
+        "detail": "Measure how much of each pull-request scan is fixed initialization before investing in fine-grained rule filtering."
+      },
+      {
+        "timeframe": "CI Architecture",
+        "title": "Move LLM policy authoring offline outside commit hooks",
+        "detail": "Generate lightweight static path filters per repo group and keep full Semgrep or CodeQL sweeps on nightly schedules."
+      }
+    ],
+    "watchOut": "Even the offline tool-level policy still missed 66 to 92 of 350 warning commits in Java repos, so critical branches still need scheduled full scans."
+  },
+  "mentalModel": "In CI security scanning, skipping whole tools via offline policies beats asking an LLM which individual rules to run.",
+  "sources": [
+    {
+      "name": "Aothoi, M. S., Ahsan, S., & Hossain, M. I. (2026, December 10). Decide whether to scan, not which rules: A cost study of selective static security analysis and LLM selectors in CI (arXiv:2612.17523v1). arXiv.",
+      "type": "Empirical CI Security Study",
+      "url": "https://arxiv.org/abs/2612.17523v1"
+    }
+  ]
+}

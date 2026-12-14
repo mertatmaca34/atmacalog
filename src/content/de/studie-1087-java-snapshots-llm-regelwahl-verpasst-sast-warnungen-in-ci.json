@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-393",
+  "translationKey": "selective-sast-llm-selectors-ci-cost-study-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "BRAC University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "studie-1087-java-snapshots-llm-regelwahl-verpasst-sast-warnungen-in-ci",
+  "gundemTitle": "studie ueber 1087 java-snapshots: llm-regelwahl verpasst ci-warnungen",
+  "title": "Studie über 1.087 Java-Snapshots: LLM-Regelwahl Verpasst SAST-Warnungen in CI",
+  "subtitle": "Da 47,5% der Scanzeit fester Startaufwand sind, spart das Zu- oder Abschalten ganzer Tools mehr Zeit und fängt mehr Lücken.",
+  "shift": {
+    "trigger": {
+      "headline": "Kostenstudie prüft 249 Semgrep- und CodeQL-Regeln im CI-Lauf",
+      "detail": "Gemessen wurden Laufzeit, Modellkosten und übersehene Funde über 1.087 Snapshots aus 111 Java-Repos."
+    },
+    "commoditized": {
+      "headline": "Einzelne Sicherheitsregeln pro Commit per LLM auswählen lassen",
+      "detail": "Bei feiner Regelwahl mit Claude Opus gingen 205 von 350 warnenden Commits verloren."
+    },
+    "newValue": {
+      "headline": "Offline erstellte Scan-Regeln pro Werkzeug statt Live-LLM",
+      "detail": "Eine einmalige Gruppenrichtlinie sparte 74 bis 101 Sekunden pro Commit ganz ohne Modellaufruf."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine am 10. Dezember veröffentlichte [arXiv-Kostenstudie](https://arxiv.org/abs/2612.17523v1) testete 249 Semgrep- und CodeQL-Prüfungen über 1.087 Snapshots von 111 Java-Projekten auf CI-Hardware.",
+      "Weil 47,5% des im Median 1,8-minütigen Scans auf festen Startaufwand entfallen, übertrifft das Schalten ganzer Scanner die Einzelregel-Auswahl per LLM deutlich."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Selbst ein idealer Regelfilter verkürzt den Lauf nur um 49,7%, das komplette Auslassen unnötiger Scanner dagegen um 87,1%. Wählten LLMs pro Commit einzelne Regeln aus, übersahen sie weit mehr Funde als bei Tool-Entscheidungen: Claude Opus verfehlte 205 statt 125 von 350 betroffenen Commits.",
+      "Noch stärker schnitt ein Offline-Ansatz ab. Eine einmalig von Opus je Projektgruppe erzeugte kleine Prüfregel sparte ohne Commit-Latenz 74 bis 101 Sekunden und verpasste noch 66 bis 92 der 350 Commits."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Dieser Sprint",
+        "title": "Fixkosten beim Start von Semgrep und CodeQL messen",
+        "detail": "Prüfen Sie vor jeder Regeloptimierung, wie viel Zeit allein für Initialisierung und Indexaufbau draufgeht."
+      },
+      {
+        "timeframe": "CI-Architektur",
+        "title": "LLM-Auswahl aus dem Commit-Pfad herausnehmen",
+        "detail": "Generieren Sie statische Pfadregeln vorab pro Projektgruppe und behalten Sie volle Nacht-Scans bei."
+      }
+    ],
+    "watchOut": "Selbst die Offline-Richtlinie übersah noch 66 bis 92 von 350 warnenden Java-Commits, weshalb periodische Vollscans Pflicht bleiben."
+  },
+  "mentalModel": "Bei CI-Sicherheitsscans lohnt es sich eher, ganze Scanner per Offline-Regel auszusparen, als pro Commit Einzelregeln per LLM zu wählen.",
+  "sources": [
+    {
+      "name": "Aothoi, M. S., Ahsan, S., & Hossain, M. I. (2026, December 10). Decide whether to scan, not which rules: A cost study of selective static security analysis and LLM selectors in CI (arXiv:2612.17523v1). arXiv.",
+      "type": "Empirische CI-Sicherheitsstudie",
+      "url": "https://arxiv.org/abs/2612.17523v1"
+    }
+  ]
+}
