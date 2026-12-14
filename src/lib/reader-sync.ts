@@ -358,9 +358,7 @@ function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[], reso
       localStorage.setItem(STORAGE_KEYS.profession, row.profession);
     }
 
-    if (supportsCloudInterests || resolvedInterests.length > 0) {
-      writeJsonArray(STORAGE_KEYS.interests, resolvedInterests);
-    }
+    writeJsonArray(STORAGE_KEYS.interests, resolvedInterests);
 
     if (row.theme === 'dark' || row.theme === 'light') {
       localStorage.setItem(STORAGE_KEYS.theme, row.theme);
@@ -373,6 +371,11 @@ function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[], reso
 
     if (typeof row.morning_brief_opt_in === 'boolean') {
       localStorage.setItem(STORAGE_KEYS.morningBrief, row.morning_brief_opt_in ? 'true' : 'false');
+    } else if (typeof (activeUser?.user_metadata as Record<string, unknown> | undefined)?.atmacalog_morning_brief === 'boolean') {
+      localStorage.setItem(
+        STORAGE_KEYS.morningBrief,
+        (activeUser?.user_metadata as Record<string, unknown>).atmacalog_morning_brief ? 'true' : 'false'
+      );
     }
 
     const syncFn = (window as unknown as Record<string, unknown>).__atmacalogSyncDom;
@@ -449,8 +452,39 @@ async function executePushPreferencesToCloud(overrides?: { displayName?: string 
     return false;
   }
 
+  let interestsPersistedToCloud = supportsCloudInterests === true;
+
+  if (supportsCloudInterests !== true || supportsCloudMorningBrief !== true) {
+    const userMeta = (activeUser.user_metadata ?? {}) as Record<string, unknown>;
+    const metaPatch: Record<string, unknown> = {};
+    if (
+      supportsCloudInterests !== true &&
+      JSON.stringify(userMeta.atmacalog_interests ?? null) !== JSON.stringify(local.interests)
+    ) {
+      metaPatch.atmacalog_interests = local.interests;
+    }
+    if (
+      supportsCloudMorningBrief !== true &&
+      userMeta.atmacalog_morning_brief !== local.morning_brief_opt_in
+    ) {
+      metaPatch.atmacalog_morning_brief = local.morning_brief_opt_in;
+    }
+
+    if (Object.keys(metaPatch).length > 0) {
+      const { data: authUpdate, error: authErr } = await supabase.auth.updateUser({ data: metaPatch });
+      if (!authErr) {
+        if (authUpdate?.user) activeUser = authUpdate.user;
+        interestsPersistedToCloud = true;
+      }
+    } else {
+      interestsPersistedToCloud = true;
+    }
+  }
+
   clearPendingProfession(payload.profession);
-  clearPendingInterests();
+  if (interestsPersistedToCloud) {
+    clearPendingInterests();
+  }
   setSyncStatus('synced', data?.updated_at ?? new Date().toISOString());
   return true;
 }
@@ -525,20 +559,42 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
     const mergedSaves = Array.from(new Set([...cloudSaves, ...localBefore.saves]));
     const hasNewLocalSaves = mergedSaves.length > cloudSaves.length;
 
+    const userMeta = (user.user_metadata ?? {}) as Record<string, unknown>;
+    const hasMetaInterests = Array.isArray(userMeta.atmacalog_interests);
+    const metaInterests = hasMetaInterests ? sanitizeInterests(userMeta.atmacalog_interests) : [];
+    const hasLocalInterestsKey = (() => {
+      try {
+        return localStorage.getItem(STORAGE_KEYS.interests) !== null;
+      } catch (_) {
+        return false;
+      }
+    })();
+
     const cloudInterests = supportsCloudInterests
       ? sanitizeInterests(data.interests)
-      : data.profession && data.profession !== 'all'
-        ? [data.profession]
-        : [];
+      : hasMetaInterests
+        ? metaInterests
+        : !hasLocalInterestsKey && data.profession && data.profession !== 'all'
+          ? [data.profession]
+          : localBefore.interests;
     const effectivePendingInterests = latestLocalInterests || pendingInterests;
     const hasPendingInterestsOverride =
       !!effectivePendingInterests &&
       JSON.stringify(effectivePendingInterests) !== JSON.stringify(cloudInterests);
     const resolvedInterests = hasPendingInterestsOverride
       ? effectivePendingInterests
-      : cloudInterests.length > 0
+      : supportsCloudInterests || hasMetaInterests
         ? cloudInterests
-        : localBefore.interests;
+        : hasLocalInterestsKey
+          ? localBefore.interests
+          : cloudInterests;
+
+    const effectiveMorningBrief =
+      supportsCloudMorningBrief && typeof data.morning_brief_opt_in === 'boolean'
+        ? data.morning_brief_opt_in
+        : typeof userMeta.atmacalog_morning_brief === 'boolean'
+          ? userMeta.atmacalog_morning_brief
+          : localBefore.morning_brief_opt_in;
 
     // Preserve a just-selected profile default or manual language switch across navigation
     const effectivePendingProf = latestLocalProf || pendingProf;
@@ -546,6 +602,7 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
     const hasPendingLangOverride = !!pendingLang && pendingLang !== data.preferred_lang;
     const effectiveRow: CloudPreferencesRow = {
       ...data,
+      morning_brief_opt_in: effectiveMorningBrief,
       ...(hasPendingProfOverride ? { profession: effectivePendingProf } : {}),
       ...(hasPendingLangOverride ? { preferred_lang: pendingLang } : {}),
     };
@@ -558,7 +615,8 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
       hasPendingProfOverride ||
       hasPendingInterestsOverride ||
       hasPendingLangOverride ||
-      (!supportsCloudInterests && localBefore.interests.length > 0)
+      (!supportsCloudInterests && !hasMetaInterests && localBefore.interests.length > 0) ||
+      (!supportsCloudMorningBrief && typeof userMeta.atmacalog_morning_brief !== 'boolean' && localBefore.morning_brief_opt_in)
     ) {
       await pushPreferencesToCloud();
       clearPendingLang();
