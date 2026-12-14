@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-381",
+  "translationKey": "cyberplayground-agentic-vuln-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Tsinghua & NTU",
+    "CyberPlayground Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "cyberplayground-exposes-early-stopping-in-ai-security-auditing-agents",
+  "gundemTitle": "cyberplayground exposes early stopping in ai security auditing agents",
+  "title": "CyberPlayground Exposes Early Stopping in AI Security Auditing Agents",
+  "subtitle": "Across 501 synthesized flaws in 90 real repositories, top frontier agents verify at most 61.7% and quit early after initial finds.",
+  "shift": {
+    "trigger": {
+      "headline": "Contamination-free benchmark tests nine frontier coding agents",
+      "detail": "Tsinghua and NTU researchers evaluated 178 audit tasks and 501 novel vulnerabilities across 90 open-source repositories."
+    },
+    "commoditized": {
+      "headline": "Running single-pass AI repo audits until the agent stops",
+      "detail": "Agents inspect only 3.7% of large codebases and halt voluntarily in 93.4% of runs before exhausting budgets."
+    },
+    "newValue": {
+      "headline": "Splitting security audits into targeted single-bug passes",
+      "detail": "Decomposing multi-bug tasks raises pooled recall from 27.7% to 35.2%, while subagents expand coverage at 2.6x cost."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A new benchmark called [CyberPlayground](https://arxiv.org/abs/2612.18102v1) tested nine frontier coding agents across 501 fresh vulnerabilities in 90 open-source projects, finding top recall capped at 61.7%.",
+      "Agents rarely hit time or turn limits; instead, they stop auditing early once they log a few solid bugs, leaving deeper flaws untouched."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Researchers at Tsinghua University and Nanyang Technological University built 178 contamination-free audit tasks spanning 415 memory-safety and 86 web-application bugs. Across nine models, Claude Opus 5.5 led at 61.7% verified recall while Qwen4-Max reached 29.9%, and 20.2% of flaws were missed by every agent.",
+      "Telemetry in the [full benchmark analysis](https://arxiv.org/html/2612.18102v1) reveals why: agents read roughly a fixed amount of code regardless of repository size, covering just 3.7% of projects above 300,000 lines. Furthermore, 93.4% of runs ended voluntarily before the two-hour cap, and recall fell from 63.7% on sparse tasks to 35.9% when seven or more bugs coexisted.",
+      "Web vulnerabilities proved far harder than memory crashes, with recall dropping to between 8.1% and 37.2%. Subagent delegation raised coverage from 72.0% to 89.9% at 2.6x higher cost, while splitting multi-bug tasks lifted recall noticeably."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Split AI security audits by module or bug class",
+        "detail": "Run separate focused passes for memory safety, auth logic, and web sinks instead of asking one agent session to audit a full repository."
+      },
+      {
+        "timeframe": "CI Guardrails",
+        "title": "Treat agent completion as partial coverage, not sign-off",
+        "detail": "Track files actually read by auditing agents on repositories over 100k lines and keep deterministic DAST and SAST rules in CI."
+      }
+    ],
+    "watchOut": "Once an agent confirms three or four bugs, it frequently concludes the audit early, even when explicit instructions warn it not to stop."
+  },
+  "mentalModel": "Security auditing agents quit after early wins rather than exhausting large codebases, so broad single-pass audits miss hidden flaws.",
+  "sources": [
+    {
+      "name": "Chen, Y., Chen, L., Li, J., Wang, Z., Luo, K., Wang, J., Wang, L., Wang, X., & Zhang, C. (2026, December 11). CyberPlayground: A controllable benchmark for repository-level agentic vulnerability discovery. arXiv.",
+      "type": "Benchmark Paper",
+      "url": "https://arxiv.org/abs/2612.18102v1"
+    },
+    {
+      "name": "Chen, Y., et al. (2026, December 11). CyberPlayground main results and audit exhaustiveness telemetry. arXiv HTML.",
+      "type": "Experimental Telemetry",
+      "url": "https://arxiv.org/html/2612.18102v1"
+    }
+  ]
+}

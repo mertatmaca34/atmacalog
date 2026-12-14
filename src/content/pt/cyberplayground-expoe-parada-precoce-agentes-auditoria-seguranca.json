@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-381",
+  "translationKey": "cyberplayground-agentic-vuln-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Tsinghua & NTU",
+    "CyberPlayground Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "cyberplayground-expoe-parada-precoce-agentes-auditoria-seguranca",
+  "gundemTitle": "cyberplayground expoe parada precoce de agentes de ia em auditorias",
+  "title": "CyberPlayground Expõe Parada Precoce de Agentes de Auditoria IA",
+  "subtitle": "Em 501 falhas inéditas em 90 repositórios reais, o melhor agente verifica só 61,7% e para após os primeiros achados.",
+  "shift": {
+    "trigger": {
+      "headline": "Benchmark sem vazamento testa nove agentes de fronteira",
+      "detail": "Pesquisadores da Tsinghua e da NTU avaliaram 178 tarefas e 501 falhas novas em 90 projetos open source."
+    },
+    "commoditized": {
+      "headline": "Rodar uma auditoria única de IA até o agente encerrar",
+      "detail": "Agentes leem só 3,7% de códigos extensos e 93,4% param voluntariamente antes de esgotar o tempo limite."
+    },
+    "newValue": {
+      "headline": "Dividir auditorias por módulo e classe de vulnerabilidade",
+      "detail": "Separar metas eleva o recall de 27,7% para 35,2%, enquanto subagentes ampliam cobertura a custo 2,6x maior."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "O benchmark [CyberPlayground](https://arxiv.org/abs/2612.18102v1) avaliou nove modelos de fronteira em 501 falhas inéditas de 90 projetos reais, com teto de 61,7% de recall verificado.",
+      "Os agentes raramente estouram tempo ou turnos; após achar alguns erros iniciais, encerram a busca e ignoram falhas profundas."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Equipes da Tsinghua e da NTU criaram 178 auditorias com 415 falhas de memória e 86 falhas web. Claude Opus 5.5 liderou com 61,7% contra 29,9% do Qwen4-Max, enquanto 20,2% das falhas passaram despercebidas por todos.",
+      "Segundo os [dados completos](https://arxiv.org/html/2612.18102v1), os agentes leem volume fixo de código, cobrindo apenas 3,7% de bases com mais de 300 mil linhas. Além disso, 93,4% das sessões pararam antes de duas horas, e o recall caiu de 63,7% para 35,9% quando havia sete ou mais falhas.",
+      "Falhas web tiveram desempenho bem menor, entre 8,1% e 37,2%. Delegar a subagentes subiu a cobertura de 72,0% para 89,9%, multiplicando o custo por 2,6."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Fatiar auditorias de IA por módulo e tipo de risco",
+        "detail": "Execute sessões separadas para memória, autenticação e rotas web em vez de uma revisão única do repositório."
+      },
+      {
+        "timeframe": "Esteira CI",
+        "title": "Rastrear arquivos lidos pelo agente antes de aprovar",
+        "detail": "Em repositórios acima de 100 mil linhas, confira a cobertura real e mantenha ferramentas SAST e DAST."
+      }
+    ],
+    "watchOut": "Depois de confirmar três ou quatro erros, os agentes costumam finalizar a auditoria mesmo quando instruídos a continuar."
+  },
+  "mentalModel": "Agentes de segurança param após os primeiros achados e deixam grande parte de repositórios extensos sem leitura.",
+  "sources": [
+    {
+      "name": "Chen, Y., Chen, L., Li, J., Wang, Z., Luo, K., Wang, J., Wang, L., Wang, X., & Zhang, C. (2026, 11 de dezembro). CyberPlayground: A controllable benchmark for repository-level agentic vulnerability discovery. arXiv.",
+      "type": "Estudo de Benchmark",
+      "url": "https://arxiv.org/abs/2612.18102v1"
+    },
+    {
+      "name": "Chen, Y., et al. (2026, 11 de dezembro). CyberPlayground main results and audit exhaustiveness telemetry. arXiv HTML.",
+      "type": "Telemetria Experimental",
+      "url": "https://arxiv.org/html/2612.18102v1"
+    }
+  ]
+}

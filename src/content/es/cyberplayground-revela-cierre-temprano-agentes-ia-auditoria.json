@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-381",
+  "translationKey": "cyberplayground-agentic-vuln-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Tsinghua & NTU",
+    "CyberPlayground Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "cyberplayground-revela-cierre-temprano-agentes-ia-auditoria",
+  "gundemTitle": "cyberplayground revela que agentes de seguridad paran antes de tiempo",
+  "title": "CyberPlayground Expone el Cierre Temprano en Agentes de Seguridad IA",
+  "subtitle": "En 501 fallos inéditos sobre 90 repositorios reales, el mejor agente verifica solo el 61,7 % y se detiene tras los primeros hallazgos.",
+  "shift": {
+    "trigger": {
+      "headline": "Benchmark limpio evalúa nueve agentes frontera en 90 repos",
+      "detail": "Investigadores de Tsinghua y NTU probaron 178 auditorías y 501 vulnerabilidades nuevas sin contaminación previa."
+    },
+    "commoditized": {
+      "headline": "Confiar en una sola auditoría autónoma de repositorio completo",
+      "detail": "Los agentes leen apenas el 3,7 % de bases grandes y el 93,4 % se detiene voluntariamente antes de agotar el presupuesto."
+    },
+    "newValue": {
+      "headline": "Dividir auditorías por objetivo y módulo de riesgo",
+      "detail": "Separar tareas eleva la recuperación del 27,7 % al 35,2 % y usar subagentes amplía la cobertura a 2,6x de costo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El nuevo benchmark [CyberPlayground](https://arxiv.org/abs/2612.18102v1) evaluó nueve modelos frontera frente a 501 vulnerabilidades inéditas en 90 proyectos reales, con un máximo de 61,7 % verificado.",
+      "Los agentes casi nunca agotan el tiempo; suelen conformarse tras hallar algunos fallos iniciales y dejan errores más profundos sin revisar."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Científicos de Tsinghua y la Universidad Tecnológica de Nanyang diseñaron 178 tareas con 415 fallos de memoria y 86 de aplicaciones web. Claude Opus 5.5 lideró con 61,7 % de verificación frente al 29,9 % de Qwen4-Max, mientras ningún modelo encontró el 20,2 % de los fallos.",
+      "Según el [análisis completo](https://arxiv.org/html/2612.18102v1), los agentes leen un volumen casi fijo de código y solo cubren el 3,7 % de repositorios de más de 300.000 líneas. El 93,4 % de las sesiones terminó antes del límite de dos horas, cayendo del 63,7 % al 35,9 % cuando había siete o más fallos.",
+      "En aplicaciones web la tasa cayó a entre 8,1 % y 37,2 %. Delegar en subagentes subió la cobertura del 72,0 % al 89,9 %, aunque multiplicó el costo por 2,6."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Dividir las auditorías de IA por módulo y tipo de fallo",
+        "detail": "Ejecute sesiones separadas para memoria, autenticación y rutas web en lugar de pedir una auditoría general única."
+      },
+      {
+        "timeframe": "CI y Seguridad",
+        "title": "Medir cobertura real de archivos tras cada auditoría",
+        "detail": "Verifique qué archivos leyó el agente en repositorios extensos y mantenga análisis estáticos y dinámicos deterministas."
+      }
+    ],
+    "watchOut": "Tras confirmar tres o cuatro fallos, los agentes suelen cerrar la revisión voluntariamente aunque las instrucciones exijan no detenerse."
+  },
+  "mentalModel": "Los agentes de seguridad se detienen tras sus primeros hallazgos y cubren una fracción mínima de repositorios grandes.",
+  "sources": [
+    {
+      "name": "Chen, Y., Chen, L., Li, J., Wang, Z., Luo, K., Wang, J., Wang, L., Wang, X., & Zhang, C. (2026, 11 de diciembre). CyberPlayground: A controllable benchmark for repository-level agentic vulnerability discovery. arXiv.",
+      "type": "Artículo de Benchmark",
+      "url": "https://arxiv.org/abs/2612.18102v1"
+    },
+    {
+      "name": "Chen, Y., et al. (2026, 11 de diciembre). CyberPlayground main results and audit exhaustiveness telemetry. arXiv HTML.",
+      "type": "Telemetría Experimental",
+      "url": "https://arxiv.org/html/2612.18102v1"
+    }
+  ]
+}

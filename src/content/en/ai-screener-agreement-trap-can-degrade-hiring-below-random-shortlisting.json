@@ -1,0 +1,82 @@
+{
+  "id": "SIG-2026-380",
+  "translationKey": "agreement-trap-human-ai-screening-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Lean 4 Proofs",
+    "U.S. Tech ATS Dataset"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "ai-screener-agreement-trap-can-degrade-hiring-below-random-shortlisting",
+  "gundemTitle": "ai screener agreement trap can degrade hiring below random shortlisting",
+  "title": "AI Screener Agreement Trap Can Degrade Hiring Below Random Shortlisting",
+  "subtitle": "Training candidate-screening models to mirror human reviewers can reduce final selection quality below random shortlists when both share errors.",
+  "shift": {
+    "trigger": {
+      "headline": "Formal proofs and 799,000 records expose the agreement trap",
+      "detail": "A December 10 paper pairs Lean 4 proofs with hiring data across 3,608 job postings at eight U.S. technology firms."
+    },
+    "commoditized": {
+      "headline": "Validating AI screeners by high human-agreement scores",
+      "detail": "Matching historical recruiter picks can amplify shared blind spots while filtering out strong candidates the human would have advanced."
+    },
+    "newValue": {
+      "headline": "Auditing inter-stage correlation and training on outcome signals",
+      "detail": "Teams need independent quality benchmarks, feature separation across stages, and blind human evaluation without screener anchors."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A new study on [human-AI selection pipelines](https://arxiv.org/abs/2612.17588v1) shows that excessive agreement between an AI screener and a human reviewer can lower final hiring quality below random shortlisting.",
+      "Even when both stages predict candidate quality well on their own, companies that train screeners to mimic human decisions risk reinforcing shared errors."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Researchers Prasanna Parasurama and Panos Ipeirotis modeled two-stage selection using machine-checked Lean 4 proofs and verified their boundary across 799,000 applications from 3,608 job postings. In 355 held-out postings, average screener-reviewer agreement reached 0.44, and algorithmic screening lowered expected quality in 25.6% of feasible scenarios.",
+      "The trap emerges because teams routinely lack direct outcome labels and train screeners on past reviewer choices instead. When both stages rely on overlapping resume keywords or when reviewers anchor on the AI score shown first, the shortlist removes candidates who could have balanced the human judge.",
+      "A [companion peer-review test](https://arxiv.org/html/2612.17588v1) across 2,730 ICLR submissions confirmed the same pattern: raising screener agreement without raising accuracy pushes expected quality downward. Auditing correlation against a break-even ratio prevents silent filtering losses."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Measure correlation between AI scores and human reviewers",
+        "detail": "Compute rank correlation across held-out applications and flag pipelines where screener-reviewer agreement exceeds your accuracy break-even threshold."
+      },
+      {
+        "timeframe": "Pipeline Design",
+        "title": "Hide screener scores during final human review",
+        "detail": "Remove AI shortlist rankings from assessor screens and train screening models on post-hire or downstream outcome proxies when available."
+      }
+    ],
+    "watchOut": "Because ground-truth quality for rejected applicants is rarely observed, teams cannot detect harmful over-agreement using shortlist acceptance metrics alone."
+  },
+  "mentalModel": "Training an AI screener to imitate human judges duplicates blind spots instead of adding independent signal.",
+  "sources": [
+    {
+      "name": "Parasurama, P., & Ipeirotis, P. (2026, December 10). The agreement trap in human-AI decision-making. arXiv.",
+      "type": "Research Preprint & Formal Proofs",
+      "url": "https://arxiv.org/abs/2612.17588v1"
+    },
+    {
+      "name": "Parasurama, P., & Ipeirotis, P. (2026, December 10). Empirical case study in hiring (799,000 application records). arXiv HTML.",
+      "type": "Empirical Dataset Analysis",
+      "url": "https://arxiv.org/html/2612.17588v1"
+    }
+  ]
+}

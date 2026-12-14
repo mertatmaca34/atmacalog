@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-381",
+  "translationKey": "cyberplayground-agentic-vuln-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Tsinghua & NTU",
+    "CyberPlayground Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "cyberplayground-zeigt-vorzeitigen-abbruch-bei-ki-sicherheitsagenten",
+  "gundemTitle": "cyberplayground zeigt vorzeitigen abbruch bei ki-sicherheitsaudits",
+  "title": "CyberPlayground Zeigt Frühen Abbruch bei KI-Sicherheitsagenten",
+  "subtitle": "In 501 neuen Schwachstellen über 90 Repositories verifiziert das beste Modell nur 61,7 % und stoppt nach ersten Treffern.",
+  "shift": {
+    "trigger": {
+      "headline": "Kontaminationsfreier Benchmark testet neun Spitzenmodelle",
+      "detail": "Forschende von Tsinghua und NTU prüften 178 Audit-Aufgaben mit 501 synthetisierten Fehlern in 90 Open-Source-Projekten."
+    },
+    "commoditized": {
+      "headline": "Einzelne KI-Komplettaudits bis zum Selbststopp laufen lassen",
+      "detail": "Agenten lesen bei großen Codebasen nur 3,7 % des Codes und brechen in 93,4 % der Läufe freiwillig vor Zeitende ab."
+    },
+    "newValue": {
+      "headline": "Sicherheitsaudits in fokussierte Einzelziele aufteilen",
+      "detail": "Getrennte Prüfungen steigern die Trefferquote von 27,7 % auf 35,2 %, Subagenten erhöhen Abdeckung bei 2,6-fachen Kosten."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Der neue Benchmark [CyberPlayground](https://arxiv.org/abs/2612.18102v1) testete neun führende KI-Agenten an 501 frischen Sicherheitslücken in 90 Projekten und sah maximal 61,7 % verifizierte Treffer.",
+      "Agenten scheitern selten am Zeitlimit; sie beenden Audits freiwillig nach einigen sicheren Funden und übersehen tiefere Fehler."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Teams der Tsinghua University und der NTU entwickelten 178 Aufgaben mit 415 Speicherfehlern und 86 Web-Schwachstellen. Claude Opus 5.5 erreichte 61,7 % gegenüber 29,9 % bei Qwen4-Max, während 20,2 % aller Lücken von keinem Modell entdeckt wurden.",
+      "Laut der [Benchmark-Auswertung](https://arxiv.org/html/2612.18102v1) lesen Agenten unabhängig von der Projektgröße ähnlich viel Code, bei über 300.000 Zeilen also nur 3,7 %. Zudem endeten 93,4 % der Läufe vor dem Zwei-Stunden-Limit, und bei sieben oder mehr Lücken sank die Quote von 63,7 % auf 35,9 %.",
+      "Web-Schwachstellen lagen mit 8,1 % bis 37,2 % deutlich unter Speicherfehlern. Subagenten erhöhten die Abdeckung von 72,0 % auf 89,9 % zum 2,6-fachen Preis."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "KI-Audits nach Modulen und Fehlerklassen aufteilen",
+        "detail": "Starten Sie gezielte Prüfläufe für Speicher, Authentifizierung und Web-Endpunkte statt eines einzigen Gesamt-Audits."
+      },
+      {
+        "timeframe": "CI-Kontrolle",
+        "title": "Gelesene Dateimenge als Pflichtmetrik prüfen",
+        "detail": "Prüfen Sie bei Projekten ab 100.000 Zeilen die tatsächliche Dateiabdeckung und behalten Sie klassische Scanner im CI."
+      }
+    ],
+    "watchOut": "Sobald ein Agent drei oder vier Fehler bestätigt hat, erklärt er die Prüfung oft für beendet, selbst wenn Prompts ausdrücklich davor warnen."
+  },
+  "mentalModel": "Sicherheitsagenten geben sich nach ersten Treffern zufrieden und lassen große Codebasen weitgehend ungeprüft.",
+  "sources": [
+    {
+      "name": "Chen, Y., Chen, L., Li, J., Wang, Z., Luo, K., Wang, J., Wang, L., Wang, X., & Zhang, C. (2026, 11. Dezember). CyberPlayground: A controllable benchmark for repository-level agentic vulnerability discovery. arXiv.",
+      "type": "Benchmark-Studie",
+      "url": "https://arxiv.org/abs/2612.18102v1"
+    },
+    {
+      "name": "Chen, Y., et al. (2026, 11. Dezember). CyberPlayground main results and audit exhaustiveness telemetry. arXiv HTML.",
+      "type": "Experimentelle Telemetrie",
+      "url": "https://arxiv.org/html/2612.18102v1"
+    }
+  ]
+}
