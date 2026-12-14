@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShiftCard from '../../../components/ShiftCard.astro';
+import {
+  PROFESSION_ORDER,
+  SUPPORTED_LANGS,
+  UI,
+  type Lang,
+  type SignalProfession,
+} from '../../../i18n/ui';
+import { buildTopicJsonLd } from '../../../lib/seo';
+import {
+  buildStaticLangLinks,
+  getAllSignals,
+  getSignalsByLang,
+  getSubtopicsByTranslationKey,
+} from '../../../lib/signals';
+
+const SIGNAL_PROFESSIONS = PROFESSION_ORDER.filter((p): p is SignalProfession => p !== 'all');
+
+export function getStaticPaths() {
+  const signalProfessions = PROFESSION_ORDER.filter((p): p is SignalProfession => p !== 'all');
+  const paths: Array<{ params: { lang: Lang; profession: SignalProfession } }> = [];
+  for (const lang of SUPPORTED_LANGS) {
+    for (const profession of signalProfessions) {
+      paths.push({ params: { lang, profession } });
+    }
+  }
+  return paths;
+}
+
+const lang = Astro.params.lang as Lang;
+const profession = Astro.params.profession as SignalProfession;
+const t = UI[lang];
+const profLabel = t.professions[profession];
+
+const allSignals = await getAllSignals();
+const langSignals = await getSignalsByLang(lang);
+const subtopicsMap = getSubtopicsByTranslationKey(allSignals);
+const matchingSignals = langSignals.filter(
+  (s) => s.profession === profession || (s.secondaryProfessions ?? []).includes(profession)
+);
+const topSignals = matchingSignals.slice(0, 30);
+
+const langLinks = buildStaticLangLinks(`topic/${profession}`);
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog.com';
+const pageTitle = `${profLabel} — AtmacaLog`;
+const pageDescription = `${profLabel}: ${t.metaDescription}`;
+const topicJsonLd = buildTopicJsonLd(siteBase, lang, profession, profLabel, pageDescription);
+---
+
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={pageDescription}
+  langLinks={langLinks}
+  gundemSignals={langSignals}
+  ogImage={`/og-${profession}.png`}
+  jsonLd={topicJsonLd}
+>
+  <main class="mx-auto w-full max-w-[720px] px-4 py-6 sm:px-8 sm:py-7">
+    <div class="mb-4">
+      <a
+        href={`/${lang}/`}
+        class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{t.backToFeed}</span>
+      </a>
+    </div>
+
+    <header class="border-b border-[#E6E6E6] pb-4 dark:border-[#202020]">
+      <h1 class="text-[22px] font-bold tracking-[-0.02em] text-[#111111] dark:text-[#F5F5F5]">
+        {profLabel}
+      </h1>
+      <p class="mt-1.5 text-[13.5px] leading-relaxed text-[#666666] dark:text-[#8E8E8E]">
+        {t.metaDescription}
+      </p>
+
+      <nav aria-label={profLabel} class="mt-3.5 flex flex-wrap gap-1.5">
+        {
+          SIGNAL_PROFESSIONS.map((profKey) => {
+            const active = profKey === profession;
+            return (
+              <a
+                href={`/${lang}/topic/${profKey}/`}
+                class:list={[
+                  'rounded-full border px-3 py-1 text-[12px] font-medium transition-colors',
+                  active
+                    ? 'border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] text-[var(--al-accent)]'
+                    : 'border-[#E2E2E2] text-[#666666] hover:border-[#BDBDBD] hover:text-[#141414] dark:border-[#262626] dark:text-[#969696] dark:hover:text-[#F2F2F2]',
+                ]}
+              >
+                {t.professions[profKey]}
+              </a>
+            );
+          })
+        }
+      </nav>
+    </header>
+
+    <div>
+      {
+        topSignals.map((signal) => (
+          <ShiftCard
+            signal={signal}
+            lang={lang}
+            variant="feed"
+            subtopics={subtopicsMap.get(signal.translationKey)}
+          />
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

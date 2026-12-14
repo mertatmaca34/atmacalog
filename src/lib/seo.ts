@@ -14,7 +14,9 @@ export function buildSiteJsonLd(siteBase: string, lang: Lang): Record<string, un
         url: siteBase,
         logo: {
           '@type': 'ImageObject',
-          url: `${siteBase}/logo-mark.svg`,
+          url: `${siteBase}/logo-mark.png`,
+          width: 512,
+          height: 512,
         },
         founder: {
           '@type': 'Person',
@@ -59,6 +61,14 @@ export function buildSignalJsonLd(
           '@type': 'WebPage',
           '@id': articleUrl,
         },
+        image: [
+          {
+            '@type': 'ImageObject',
+            url: `${siteBase}/og-${signal.profession}.png`,
+            width: 1200,
+            height: 630,
+          },
+        ],
         headline: signal.title,
         description: signal.subtitle,
         inLanguage: lang,
@@ -82,7 +92,9 @@ export function buildSignalJsonLd(
           url: siteBase,
           logo: {
             '@type': 'ImageObject',
-            url: `${siteBase}/logo-mark.svg`,
+            url: `${siteBase}/logo-mark.png`,
+            width: 512,
+            height: 512,
           },
         },
         citation: signal.sources.map((src) => ({
@@ -104,13 +116,56 @@ export function buildSignalJsonLd(
             '@type': 'ListItem',
             position: 2,
             name: t.professions[signal.profession],
-            item: `${siteBase}/${lang}/?profession=${signal.profession}`,
+            item: `${siteBase}/${lang}/topic/${signal.profession}/`,
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: signal.title,
             item: articleUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildTopicJsonLd(
+  siteBase: string,
+  lang: Lang,
+  profession: string,
+  profLabel: string,
+  description: string
+): Record<string, unknown> {
+  const topicUrl = `${siteBase}/${lang}/topic/${profession}/`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${topicUrl}#collection`,
+        url: topicUrl,
+        name: `${profLabel} — ${SITE_LEGAL_META.siteName}`,
+        description,
+        inLanguage: lang,
+        isPartOf: {
+          '@id': `${siteBase}/${lang}/#website`,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: SITE_LEGAL_META.siteName,
+            item: `${siteBase}/${lang}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: profLabel,
+            item: topicUrl,
           },
         ],
       },

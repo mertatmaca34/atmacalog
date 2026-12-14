@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { LEGAL_PAGE_KEYS, SITE_LEGAL_META } from '../data/legal';
-import { SUPPORTED_LANGS, type Lang } from '../i18n/ui';
+import { PROFESSION_ORDER, SUPPORTED_LANGS, type Lang } from '../i18n/ui';
 import { buildLanguageSwitchMap, buildStaticLangLinks, getAllSignals } from '../lib/signals';
 
 function escapeXml(str: string): string {
@@ -69,6 +69,20 @@ export const GET: APIRoute = async ({ site }) => {
       priority: '0.8',
       alternates: rankingsAlternates,
     });
+  }
+
+  // 1c. Localized topic / profession hub pages
+  for (const prof of PROFESSION_ORDER.filter((p) => p !== 'all')) {
+    const topicAlternates = buildStaticLangLinks(`topic/${prof}`);
+    for (const lang of SUPPORTED_LANGS) {
+      entries.push({
+        loc: topicAlternates[lang],
+        lastmod: latestDate,
+        changefreq: 'daily',
+        priority: '0.85',
+        alternates: topicAlternates,
+      });
+    }
   }
 
   // 2. All signal articles across 6 languages with translationKey hreflang parity

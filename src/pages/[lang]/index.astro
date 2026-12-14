@@ -2,11 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProfessionBar from '../../components/ProfessionBar.astro';
 import ShiftCard from '../../components/ShiftCard.astro';
-import { SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
+import { PROFESSION_ORDER, SUPPORTED_LANGS, UI, type Lang, type SignalProfession } from '../../i18n/ui';
 import {
   buildLanguageSwitchMap,
   getAllSignals,
-  getGundemSignals,
+  getSignalsByLang,
   getSubtopicsByTranslationKey,
 } from '../../lib/signals';
 
@@ -18,15 +18,15 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const t = UI[lang];
+const TOPIC_PROFESSIONS = PROFESSION_ORDER.filter((p): p is SignalProfession => p !== 'all');
 
 const allSignals = await getAllSignals();
-const signals = allSignals.filter((signal) => signal.lang === lang);
-const gundemSignals = getGundemSignals(signals);
+const signals = await getSignalsByLang(lang);
 const subtopicsMap = getSubtopicsByTranslationKey(allSignals);
 const langLinks = buildLanguageSwitchMap(allSignals);
-const INITIAL_FEED_SIZE = 15;
+const INITIAL_FEED_SIZE = 24;
 const initialSignals = signals.slice(0, INITIAL_FEED_SIZE);
-const overflowSignals = signals.slice(INITIAL_FEED_SIZE);
+const hasMoreSignals = signals.length > INITIAL_FEED_SIZE;
 ---
 
 <BaseLayout
@@ -34,13 +34,30 @@ const overflowSignals = signals.slice(INITIAL_FEED_SIZE);
   title={`AtmacaLog — ${t.siteTagline}`}
   description={t.metaDescription}
   langLinks={langLinks}
-  gundemSignals={gundemSignals}
+  gundemSignals={signals}
 >
   <!-- Center Medium-proportioned Main Feed -->
   <main class="mx-auto w-full max-w-[720px] px-4 py-6 sm:px-8 sm:py-7">
     <ProfessionBar lang={lang} />
 
-    <div id="feed-posts-list" class="mt-2">
+    <nav aria-label={t.professions.all} class="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1">
+      {
+        TOPIC_PROFESSIONS.map((prof) => (
+          <a
+            href={`/${lang}/topic/${prof}/`}
+            class="shrink-0 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-2.5 py-0.5 text-[11.5px] font-medium text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#242424] dark:bg-[#161616] dark:text-[#969696] dark:hover:text-[var(--al-accent)]"
+          >
+            {t.professions[prof]}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div
+      id="feed-posts-list"
+      data-feed-data-url={hasMoreSignals ? `/${lang}/feed-data.json` : ''}
+      class="mt-2"
+    >
       {
         initialSignals.map((signal) => (
           <ShiftCard
@@ -52,23 +69,6 @@ const overflowSignals = signals.slice(INITIAL_FEED_SIZE);
         ))
       }
     </div>
-
-    {
-      overflowSignals.length > 0 && (
-        <template id="feed-overflow-pool">
-          {
-            overflowSignals.map((signal) => (
-              <ShiftCard
-                signal={signal}
-                lang={lang}
-                variant="feed"
-                subtopics={subtopicsMap.get(signal.translationKey)}
-              />
-            ))
-          }
-        </template>
-      )
-    }
 
     <div id="feed-scroll-sentinel" class="h-4 w-full" aria-hidden="true"></div>
 

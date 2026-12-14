@@ -157,7 +157,7 @@ const t = UI[lang];
       if (!feedList || feedList.dataset.feedBound === 'true') return;
       feedList.dataset.feedBound = 'true';
 
-      const overflowPool = document.getElementById('feed-overflow-pool');
+      const feedDataUrl = feedList.getAttribute('data-feed-data-url') || '';
       const sentinel = document.getElementById('feed-scroll-sentinel');
       const centerPane = document.getElementById('center-scroll-pane');
       const tabButtons = Array.from(document.querySelectorAll('[data-feed-tab]'));
@@ -168,11 +168,241 @@ const t = UI[lang];
       const emptyState = document.getElementById('profession-empty-state');
       const resetBtn = document.getElementById('profession-reset-btn');
 
-      // Extract initial + template cards once into memory so hidden pagination mounts only 15 at a time
+      // Start with the 24 SSR cards and lazily hydrate the rest from /{lang}/feed-data.json when needed
       const allCards = Array.from(feedList.querySelectorAll('[data-signal-card]'));
+      const overflowPool = document.getElementById('feed-overflow-pool');
       if (overflowPool && overflowPool.content) {
         allCards.push(...Array.from(overflowPool.content.querySelectorAll('[data-signal-card]')));
         overflowPool.remove();
+      }
+      const loadedKeys = new Set(allCards.map((c) => c.getAttribute('data-tkey') || '').filter(Boolean));
+      let fullFeedLoaded = !feedDataUrl;
+      let feedLoadingPromise = null;
+
+      function buildOverflowCard(it, labels, pageLang) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const art = document.createElement('article');
+        art.id = 'signal-card-' + it.s;
+        art.setAttribute('data-signal-card', '');
+        art.setAttribute('data-tkey', it.k);
+        art.setAttribute('data-published', it.dt);
+        art.setAttribute('data-importance-score', String(it.sc));
+        art.setAttribute('data-strength-rank', String(it.srRank || 1));
+        art.setAttribute('data-profession', it.p);
+        art.setAttribute('data-secondary-professions', (it.sp || []).join(','));
+        art.setAttribute('data-subtopics', (it.st || []).join(','));
+        art.setAttribute('data-read', 'false');
+        art.className = 'border-b border-[#E6E6E6] py-5 transition-opacity duration-150 first:pt-4 dark:border-[#1E1E1E]';
+
+        // 1. Byline row
+        const topRow = document.createElement('div');
+        topRow.className = 'mb-2 flex items-center justify-between gap-2 text-[12.5px] text-[#7A7A7A] dark:text-[#787878]';
+        const leftMeta = document.createElement('div');
+        leftMeta.className = 'flex min-w-0 flex-wrap items-center gap-1.5';
+
+        const aiLink = document.createElement('a');
+        aiLink.href = labels.transparencyHref;
+        aiLink.className = 'rounded border border-[#DCDCDC] bg-[#F3F3F3] px-1.5 py-0 font-mono text-[10px] font-medium uppercase tracking-wide text-[#525252] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2B2B2B] dark:bg-[#191919] dark:text-[#A3A3A3]';
+        aiLink.textContent = labels.aiEditorBadge;
+        leftMeta.appendChild(aiLink);
+
+        const dot1 = document.createElement('span');
+        dot1.setAttribute('aria-hidden', 'true');
+        dot1.textContent = '·';
+        leftMeta.appendChild(dot1);
+
+        const bylineSpan = document.createElement('span');
+        bylineSpan.textContent = it.bl;
+        leftMeta.appendChild(bylineSpan);
+
+        const dot2 = document.createElement('span');
+        dot2.setAttribute('aria-hidden', 'true');
+        dot2.textContent = '·';
+        leftMeta.appendChild(dot2);
+
+        const timeEl = document.createElement('time');
+        timeEl.setAttribute('datetime', it.dt);
+        timeEl.textContent = it.d;
+        leftMeta.appendChild(timeEl);
+
+        const readBadge = document.createElement('span');
+        readBadge.setAttribute('data-read-badge', '');
+        readBadge.className = 'inline-flex items-center gap-1 rounded-full border border-[#E0E0E0] bg-[#F2F2F2] px-1.5 py-0 font-mono text-[10px] font-medium text-[#666666] dark:border-[#2A2A2A] dark:bg-[#191919] dark:text-[#8A8A8A]';
+        const checkSvg = document.createElementNS(ns, 'svg');
+        checkSvg.setAttribute('class', 'h-2.5 w-2.5 shrink-0');
+        checkSvg.setAttribute('viewBox', '0 0 24 24');
+        checkSvg.setAttribute('fill', 'none');
+        checkSvg.setAttribute('stroke', 'currentColor');
+        checkSvg.setAttribute('stroke-width', '2.6');
+        checkSvg.setAttribute('stroke-linecap', 'round');
+        checkSvg.setAttribute('stroke-linejoin', 'round');
+        checkSvg.setAttribute('aria-hidden', 'true');
+        const checkPoly = document.createElementNS(ns, 'polyline');
+        checkPoly.setAttribute('points', '20 6 9 17 4 12');
+        checkSvg.appendChild(checkPoly);
+        readBadge.appendChild(checkSvg);
+        const readBadgeTxt = document.createElement('span');
+        readBadgeTxt.textContent = labels.readBadge;
+        readBadge.appendChild(readBadgeTxt);
+        leftMeta.appendChild(readBadge);
+        topRow.appendChild(leftMeta);
+
+        // Score badge
+        const score = Math.min(100, Math.max(0, Math.round(it.sc || 0)));
+        const isHigh = score >= 90 || it.sr === 'high';
+        const isStructural = !isHigh && (score >= 82 || it.sr === 'structural');
+        const ariaLabel = labels.importanceLabel + ': ' + score + '/100 · ' + (it.srLbl || it.sr);
+        const scoreWrap = document.createElement('span');
+        scoreWrap.setAttribute('role', 'img');
+        scoreWrap.setAttribute('aria-label', ariaLabel);
+        scoreWrap.title = ariaLabel;
+        scoreWrap.setAttribute('data-signal-score', String(score));
+        scoreWrap.setAttribute('data-signal-strength', it.sr);
+        scoreWrap.className = 'inline-flex shrink-0 items-center align-middle whitespace-nowrap leading-none gap-1.5 text-[11px]';
+        const scoreLbl = document.createElement('span');
+        scoreLbl.className = 'font-medium text-[#7A7A7A] dark:text-[#787878]';
+        scoreLbl.textContent = labels.importanceLabel + ':';
+        scoreWrap.appendChild(scoreLbl);
+        const barTrack = document.createElement('span');
+        barTrack.setAttribute('aria-hidden', 'true');
+        barTrack.className = 'relative overflow-hidden rounded-full bg-[#E5E5E5] dark:bg-[#262626] h-[4px] w-11';
+        const barFill = document.createElement('span');
+        barFill.className = 'block h-full rounded-full ' + (isHigh ? 'bg-[var(--al-accent)]' : isStructural ? 'bg-[#4A4A4A] dark:bg-[#B8B8B8]' : 'bg-[#9A9A9A] dark:bg-[#707070]');
+        barFill.style.width = score + '%';
+        barTrack.appendChild(barFill);
+        scoreWrap.appendChild(barTrack);
+        const scoreNum = document.createElement('span');
+        scoreNum.className = 'font-mono tabular-nums text-[10.5px] ' + (isHigh ? 'font-semibold text-[var(--al-accent)]' : isStructural ? 'font-medium text-[#525252] dark:text-[#B0B0B0]' : 'text-[#8A8A8A] dark:text-[#707070]');
+        scoreNum.textContent = score + '/100';
+        scoreWrap.appendChild(scoreNum);
+        topRow.appendChild(scoreWrap);
+        art.appendChild(topRow);
+
+        // 2. Headline
+        const detailHref = '/' + pageLang + '/' + it.s + '/';
+        const h2 = document.createElement('h2');
+        h2.className = 'text-[19.5px] leading-[1.3] font-bold tracking-[-0.016em] text-[#111111] sm:text-[20.5px] dark:text-[#F5F5F5]';
+        const titleA = document.createElement('a');
+        titleA.href = detailHref;
+        titleA.setAttribute('data-read-link', it.k);
+        titleA.className = 'al-card-title block transition-colors transition-opacity hover:opacity-85';
+        titleA.textContent = it.t;
+        h2.appendChild(titleA);
+        art.appendChild(h2);
+
+        // 3. Subtitle
+        const p = document.createElement('p');
+        p.className = 'al-card-excerpt mt-1.5 line-clamp-2 text-[14px] leading-[1.52] font-normal text-[#666666] dark:text-[#8E8E8E]';
+        p.textContent = it.sub;
+        art.appendChild(p);
+
+        // 4. Bottom actions bar
+        const bottomRow = document.createElement('div');
+        bottomRow.className = 'mt-3 flex items-center justify-between gap-3 text-[12px] text-[#7A7A7A] dark:text-[#6E6E6E]';
+        const metaSpan = document.createElement('span');
+        metaSpan.className = 'text-[11.5px] text-[#8A8A8A] dark:text-[#636363]';
+        metaSpan.textContent = it.meta;
+        bottomRow.appendChild(metaSpan);
+
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'flex items-center gap-1';
+
+        const rBtn = document.createElement('button');
+        rBtn.type = 'button';
+        rBtn.setAttribute('data-read-toggle', it.k);
+        rBtn.setAttribute('data-active', 'false');
+        rBtn.setAttribute('data-label-mark-read', labels.markRead);
+        rBtn.setAttribute('data-label-mark-unread', labels.markUnread);
+        rBtn.setAttribute('aria-pressed', 'false');
+        rBtn.setAttribute('aria-label', labels.markRead);
+        rBtn.title = labels.markRead;
+        rBtn.className = 'group inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E0E0E0]';
+        const rSvg = document.createElementNS(ns, 'svg');
+        rSvg.setAttribute('class', 'h-3.5 w-3.5');
+        rSvg.setAttribute('viewBox', '0 0 24 24');
+        rSvg.setAttribute('fill', 'none');
+        rSvg.setAttribute('stroke', 'currentColor');
+        rSvg.setAttribute('stroke-width', '1.8');
+        rSvg.setAttribute('stroke-linecap', 'round');
+        rSvg.setAttribute('stroke-linejoin', 'round');
+        rSvg.setAttribute('aria-hidden', 'true');
+        const rCir = document.createElementNS(ns, 'circle');
+        rCir.setAttribute('cx', '12'); rCir.setAttribute('cy', '12'); rCir.setAttribute('r', '9');
+        const rPoly = document.createElementNS(ns, 'polyline');
+        rPoly.setAttribute('points', '9 12 11.2 14.2 15.5 9.8');
+        rSvg.appendChild(rCir); rSvg.appendChild(rPoly); rBtn.appendChild(rSvg);
+        actionsWrap.appendChild(rBtn);
+
+        const sBtn = document.createElement('button');
+        sBtn.type = 'button';
+        sBtn.setAttribute('data-save-btn', it.k);
+        sBtn.setAttribute('data-active', 'false');
+        sBtn.setAttribute('aria-label', labels.save);
+        sBtn.title = labels.save;
+        sBtn.className = 'group inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E0E0E0]';
+        const sSvg = document.createElementNS(ns, 'svg');
+        sSvg.setAttribute('class', 'h-3.5 w-3.5 group-data-[active=true]:fill-current');
+        sSvg.setAttribute('viewBox', '0 0 24 24');
+        sSvg.setAttribute('fill', 'none');
+        sSvg.setAttribute('stroke', 'currentColor');
+        sSvg.setAttribute('stroke-width', '1.8');
+        const sPath = document.createElementNS(ns, 'path');
+        sPath.setAttribute('d', 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z');
+        sSvg.appendChild(sPath); sBtn.appendChild(sSvg);
+        actionsWrap.appendChild(sBtn);
+
+        const shBtn = document.createElement('button');
+        shBtn.type = 'button';
+        shBtn.setAttribute('data-share-url', detailHref);
+        shBtn.setAttribute('data-share-title', it.t);
+        shBtn.setAttribute('data-copied-label', labels.copied);
+        shBtn.setAttribute('aria-label', labels.share);
+        shBtn.title = labels.share;
+        shBtn.className = 'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:bg-[#F2F2F2] hover:text-[#141414] data-[copied=true]:text-[var(--al-accent)] dark:text-[#666666] dark:hover:bg-[#1B1B1B] dark:hover:text-[#E0E0E0]';
+        const shSvg = document.createElementNS(ns, 'svg');
+        shSvg.setAttribute('class', 'h-3.5 w-3.5');
+        shSvg.setAttribute('viewBox', '0 0 24 24');
+        shSvg.setAttribute('fill', 'none');
+        shSvg.setAttribute('stroke', 'currentColor');
+        shSvg.setAttribute('stroke-width', '1.8');
+        shSvg.setAttribute('stroke-linecap', 'round');
+        shSvg.setAttribute('stroke-linejoin', 'round');
+        shSvg.setAttribute('aria-hidden', 'true');
+        const shP = document.createElementNS(ns, 'path'); shP.setAttribute('d', 'M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7');
+        const shPl = document.createElementNS(ns, 'polyline'); shPl.setAttribute('points', '16 6 12 2 8 6');
+        const shL = document.createElementNS(ns, 'line'); shL.setAttribute('x1', '12'); shL.setAttribute('y1', '2'); shL.setAttribute('x2', '12'); shL.setAttribute('y2', '15');
+        shSvg.appendChild(shP); shSvg.appendChild(shPl); shSvg.appendChild(shL); shBtn.appendChild(shSvg);
+        actionsWrap.appendChild(shBtn);
+
+        bottomRow.appendChild(actionsWrap);
+        art.appendChild(bottomRow);
+        return art;
+      }
+
+      function ensureFullFeedLoaded() {
+        if (fullFeedLoaded || !feedDataUrl) return Promise.resolve();
+        if (feedLoadingPromise) return feedLoadingPromise;
+        feedLoadingPromise = fetch(feedDataUrl)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!data || !Array.isArray(data.items)) {
+              fullFeedLoaded = true;
+              return;
+            }
+            const labels = data.labels || {};
+            const pageLang = data.lang || 'tr';
+            data.items.forEach((it) => {
+              if (!it || !it.k || loadedKeys.has(it.k)) return;
+              loadedKeys.add(it.k);
+              allCards.push(buildOverflowCard(it, labels, pageLang));
+            });
+            fullFeedLoaded = true;
+            applyAll(true);
+          })
+          .catch(() => {
+            fullFeedLoaded = true;
+          });
+        return feedLoadingPromise;
       }
 
       let activeTab = 'foryou';
@@ -224,6 +454,7 @@ const t = UI[lang];
       }
 
       function appendNextBatch() {
+        if (!fullFeedLoaded) ensureFullFeedLoaded();
         if (renderedCount >= filteredCards.length) {
           if (sentinel) sentinel.hidden = true;
           return;
@@ -281,6 +512,16 @@ const t = UI[lang];
         const saves = readStoredSet('atmacalog-saves-v2', []);
         const reads = readStoredSet('atmacalog-read-v1', []);
         const q = query.trim().toLowerCase();
+
+        const needsFullArchive =
+          activeTab !== 'foryou' ||
+          unreadOnly ||
+          activeSort === 'oldest' ||
+          q.length > 0 ||
+          (activeInterests && activeInterests.length > 0);
+        if (!fullFeedLoaded && needsFullArchive) {
+          ensureFullFeedLoaded();
+        }
 
         if (savedDynamicTab) {
           savedDynamicTab.hidden = activeTab !== 'saved';
