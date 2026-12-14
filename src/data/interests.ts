@@ -504,12 +504,36 @@ export interface ClassifiableSignalFields {
   sourcePlatforms?: string[];
 }
 
+function scoreSubTopics<T extends SubInterestId>(
+  titleLower: string,
+  restLower: string,
+  specs: Array<{ id: T; re: RegExp }>,
+  fallbackId?: T
+): T[] {
+  let bestId: T | null = null;
+  let bestScore = 0;
+
+  for (const spec of specs) {
+    const titleMatches = (titleLower.match(spec.re) ?? []).length;
+    const restMatches = (restLower.match(spec.re) ?? []).length;
+    const score = titleMatches * 3 + restMatches;
+    if (score > bestScore) {
+      bestScore = score;
+      bestId = spec.id;
+    }
+  }
+
+  if (bestId) return [bestId];
+  return fallbackId ? [fallbackId] : [];
+}
+
 /**
- * Deterministically assigns granular sub-interest tags from signal metadata
- * (preferring English fields so every translation shares identical sub-interest tags).
+ * Deterministically assigns the dominant sub-interest tag per profession from English
+ * signal metadata so unrelated safety/security posts do not leak into model/agent feeds.
  */
 export function classifySignalSubInterests(signal: ClassifiableSignalFields): SubInterestId[] {
-  const txt = `${signal.title} ${signal.subtitle} ${(signal.sourcePlatforms ?? []).join(' ')}`.toLowerCase();
+  const titleLower = signal.title.toLowerCase();
+  const restLower = `${signal.subtitle} ${(signal.sourcePlatforms ?? []).join(' ')}`.toLowerCase();
   const profs = new Set<SignalProfession>([
     signal.profession,
     ...(signal.secondaryProfessions ?? []),
@@ -517,249 +541,195 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
   const subs: SubInterestId[] = [];
 
   if (profs.has('software')) {
-    if (
-      /(\bergo\b|launch|unveil|release|ship|announce|benchmark|context|\bmoe\b|gemini|gpt-|claude|qwen|deepseek|grok|glm-|llama|kimi|pricing|intelligence index|humaneval|arc-agi|reasoning model|fable|mythos|opus)/.test(
-        txt
+    subs.push(
+      ...scoreSubTopics(
+        titleLower,
+        restLower,
+        [
+          {
+            id: 'software:security',
+            re: /\b(security|safety|cyber|cybersecurity|cve|ebpf|patch|patches|vulnerability|flaw|flaws|bug|bugs|exploit|exploited|jailbreak|containment|cheating|hazard|hazards|cryptograph|cryptographers|breach|timing|leak|zero-day|rce|ransom|malware|safeguard|safeguards|audit|auditing|deception|attack|attackers|defensive)\b/g,
+          },
+          {
+            id: 'software:models',
+            re: /\b(launches|launch|unveils|unveil|releases|release|ships|ship|pricing|context|moe|open-weights|open-weight|intelligence index|humaneval|arc-agi|paperbench|osworld|reasoning model|frontier model|gpt-6|gpt-5|qwen[0-9]|deepseek|grok|glm-[0-9]|llama|kimi|ergo|fable|mythos|opus|gemini [0-9]|transcribe|nano banana|muse ember|minimax)\b/g,
+          },
+          {
+            id: 'software:infra',
+            re: /\b(inference|gpu|gpus|cuda|vllm|kernel|kernels|latency|tok\/s|tokens\/sec|distillation|kv|cache|ssd|memory|infire|compiler|compilers|h200|chip|chips|ascend|cluster|prefill|sglang|rdma|throughput|parallel|tensor|quantization)\b/g,
+          },
+          {
+            id: 'software:agents',
+            re: /\b(agent|agents|agentic|coding|code review|copilot|cursor|swe-bench|swe-cowork|terminal-bench|skill\.md|harness|ide|ides|pr|prs|commit|developer|developers|programming|mcp|reproboundary|subagent|duet|sdk|cli|workflow|workflows|pull request)\b/g,
+          },
+          {
+            id: 'software:open',
+            re: /\b(open-source|open source|apache 2|mit license|rust|laravel|typescript|lean|wikipedia|quantum|grid|huggingface|hugging face|manuscripts|math|archive)\b/g,
+          },
+        ],
+        signal.profession === 'software' ? 'software:agents' : undefined
       )
-    ) {
-      subs.push('software:models');
-    }
-    if (
-      /(agent|coding|code review|copilot|cursor|swe-|terminal-bench|skill\.md|harness|\bide\b|\bides\b|\bpr\b|\bprs\b|commit|developer|programming|\bmcp\b|reproboundary|subagent|duet|codex)/.test(
-        txt
-      )
-    ) {
-      subs.push('software:agents');
-    }
-    if (
-      /(security|cyber|cve|ebpf|patch|vulnerability|exploit|jailbreak|containment|cheating|hazard|audit|cryptograph|breach|timing|leak|zero-day|rce|ransom|malware)/.test(
-        txt
-      )
-    ) {
-      subs.push('software:security');
-    }
-    if (
-      /(inference|gpu|cuda|vllm|kernel|latency|tok\/s|tokens\/sec|distillation|\bkv\b|cache|ssd|memory|infire|compiler|\bgo\b|chip|ascend|cluster|cost|optimization)/.test(
-        txt
-      )
-    ) {
-      subs.push('software:infra');
-    }
-    if (
-      /(open-weight|open weight|open-source|open source|apache 2|mit license|github|rust|laravel|typescript|lean|math|wikipedia|quantum|grid|huggingface|hugging face)/.test(
-        txt
-      )
-    ) {
-      subs.push('software:open');
-    }
-    if (signal.profession === 'software' && !subs.some((x) => x.startsWith('software:'))) {
-      subs.push('software:agents');
-    }
+    );
   }
 
   if (profs.has('medicine')) {
-    if (
-      /(hospital|clinic|patient|trial|rct|nejm|jama|lancet|triage|diagnos|urgent|cancer|coronary|autoimmune|renal|radiolog|specialist|1,)/.test(
-        txt
+    subs.push(
+      ...scoreSubTopics(
+        titleLower,
+        restLower,
+        [
+          {
+            id: 'medicine:biotech',
+            re: /\b(protein|proteins|genome|genomics|alphafold|alphagenome|cellgemma|kinome|drug|drugs|biotech|tumor|tumors|car t|variant|variants|molecular|pharma)\b/g,
+          },
+          {
+            id: 'medicine:devices',
+            re: /\b(implant|implants|braingate|neuralink|device|devices|mri|ct|mammography|retinal|screening|skin cancer|app|apps|imaging|sensor|wearable|ultrasound)\b/g,
+          },
+          {
+            id: 'medicine:policy',
+            re: /\b(fda|nice|cms|medicare|mhra|clearance|approval|reimbursement|outcome|policy|guideline|envelope|privacy law|ab 1979)\b/g,
+          },
+          {
+            id: 'medicine:workflow',
+            re: /\b(scribe|scribes|ehr|consultation|clinician load|outpatient|discharge|previsit|minutes|revenue|ambient|workflow)\b/g,
+          },
+          {
+            id: 'medicine:clinical',
+            re: /\b(hospital|hospitals|clinic|clinical|patient|patients|trial|trials|rct|nejm|jama|lancet|triage|diagnosis|diagnostic|urgent care|cancer|coronary|autoimmune|renal|radiologist|radiologists)\b/g,
+          },
+        ],
+        signal.profession === 'medicine' ? 'medicine:clinical' : undefined
       )
-    ) {
-      subs.push('medicine:clinical');
-    }
-    if (
-      /(protein|genome|alphafold|alphagenome|cellgemma|kinome|drug|biotech|tumor|car t|cell|variant|molecular|pharma)/.test(
-        txt
-      )
-    ) {
-      subs.push('medicine:biotech');
-    }
-    if (
-      /(implant|braingate|neuralink|device|mri|ct |mammog|retinal|screening|skin|app|imaging|sensor|wearable|ultrasound)/.test(
-        txt
-      )
-    ) {
-      subs.push('medicine:devices');
-    }
-    if (
-      /(fda|nice|cms|medicare|mhra|clearance|approval|reimburs|outcome|policy|guideline|envelope|pay |privacy law|ab 1979)/.test(
-        txt
-      )
-    ) {
-      subs.push('medicine:policy');
-    }
-    if (
-      /(scribe|ehr|consultation|clinician load|outpatient|discharge|previsit|minutes|revenue|ambient|workflow|doctor|physician)/.test(
-        txt
-      )
-    ) {
-      subs.push('medicine:workflow');
-    }
-    if (signal.profession === 'medicine' && !subs.some((x) => x.startsWith('medicine:'))) {
-      subs.push('medicine:clinical');
-    }
+    );
   }
 
   if (profs.has('law')) {
-    if (
-      /(ai act|colorado|sandbox|compliance|doj|labeling|high-risk|statute|bill|directive|rule|regulator|audit|guidance)/.test(
-        txt
+    subs.push(
+      ...scoreSubTopics(
+        titleLower,
+        restLower,
+        [
+          {
+            id: 'law:copyright',
+            re: /\b(copyright|bartz|fair use|gema|suno|cjeu|tdm|rag|book|books|author|music|register|thomson reuters|ross)\b/g,
+          },
+          {
+            id: 'law:courts',
+            re: /\b(court|courts|judge|judges|sanction|sanctions|hallucinated|citation|citations|echr|bia|suspension|ban|attorney|lawyer|bar|law firm|lawsuit|sue|privilege)\b/g,
+          },
+          {
+            id: 'law:privacy',
+            re: /\b(dsa|tiktok|meta|whatsapp|cma|privacy|gdpr|cookie|medical privacy|ab 1979|consumer protection|state ags)\b/g,
+          },
+          {
+            id: 'law:security_export',
+            re: /\b(bis|export|compute|license|nspm-19|nspm|white house|cyber|emergency|federal|national guard|remote access)\b/g,
+          },
+          {
+            id: 'law:ai_laws',
+            re: /\b(ai act|colorado|sandbox|compliance|doj|labeling|high-risk|statute|bill|directive|rule|rules|regulator|guidance)\b/g,
+          },
+        ],
+        signal.profession === 'law' ? 'law:ai_laws' : undefined
       )
-    ) {
-      subs.push('law:ai_laws');
-    }
-    if (
-      /(copyright|bartz|fair use|gema|suno|cj|cjeu|tdm|rag|book|author|music|register|thomson reuters|ross)/.test(
-        txt
-      )
-    ) {
-      subs.push('law:copyright');
-    }
-    if (
-      /(court|judge|sanction|hallucinat|citation|echr|bia|suspension|ban|attorney|lawyer|bar |firm|lawsuit|sue|privilege)/.test(
-        txt
-      )
-    ) {
-      subs.push('law:courts');
-    }
-    if (
-      /(dsa|tiktok|meta|whatsapp|cma|privacy|gdpr|cookie|medical privacy|ab 1979|consumer protection|state ag)/.test(
-        txt
-      )
-    ) {
-      subs.push('law:privacy');
-    }
-    if (
-      /(bis|export|compute|license|nspm|white house|cyber|emergency|federal|national guard|remote access)/.test(
-        txt
-      )
-    ) {
-      subs.push('law:security_export');
-    }
-    if (signal.profession === 'law' && !subs.some((x) => x.startsWith('law:'))) {
-      subs.push('law:ai_laws');
-    }
+    );
   }
 
   if (profs.has('design')) {
-    if (
-      /(ux|baymard|shopper|survey|trust|dark pattern|audit|human taste|usability|nngroup|nn\/g|persuasion)/.test(
-        txt
+    subs.push(
+      ...scoreSubTopics(
+        titleLower,
+        restLower,
+        [
+          {
+            id: 'design:accessibility',
+            re: /\b(accessibility|wcag|screen-reader|screen reader|blind|a11y|contrast|landmark|landmarks|disability|cookie notice|cookie notices)\b/g,
+          },
+          {
+            id: 'design:systems',
+            re: /\b(figma|design system|svg|layout|layouts|creativity|completeness|frontend|prototype|nano banana|component|ui brief)\b/g,
+          },
+          {
+            id: 'design:agent_ux',
+            re: /\b(agent|agents|copilot|undo|control|preference picker|bounded ui|autonomy|interaction|steer|chat|chats|prompt|prompts|interface|interfaces)\b/g,
+          },
+          {
+            id: 'design:multimodal',
+            re: /\b(photo|photos|image|images|voice|video|canva|multimodal|visual|audio|3d|media|cora)\b/g,
+          },
+          {
+            id: 'design:ux_research',
+            re: /\b(ux|baymard|shopper|shoppers|survey|trust|dark pattern|dark-pattern|audit|human taste|usability|nngroup|persuasion)\b/g,
+          },
+        ],
+        signal.profession === 'design' ? 'design:ux_research' : undefined
       )
-    ) {
-      subs.push('design:ux_research');
-    }
-    if (
-      /(figma|design system|svg|layout|creativity|completeness|frontend|prototype|nano banana|component|ui brief)/.test(
-        txt
-      )
-    ) {
-      subs.push('design:systems');
-    }
-    if (
-      /(accessibility|wcag|screen-reader|screen reader|blind|a11y|contrast|landmark|disability|cookie notice)/.test(
-        txt
-      )
-    ) {
-      subs.push('design:accessibility');
-    }
-    if (
-      /(agent|copilot|undo|control|preference picker|bounded ui|autonomy|interaction|steer|chat|prompt|interface)/.test(
-        txt
-      )
-    ) {
-      subs.push('design:agent_ux');
-    }
-    if (
-      /(photo|image|voice|video|canva|multimodal|visual|audio|3d|media|cora)/.test(
-        txt
-      )
-    ) {
-      subs.push('design:multimodal');
-    }
-    if (signal.profession === 'design' && !subs.some((x) => x.startsWith('design:'))) {
-      subs.push('design:ux_research');
-    }
+    );
   }
 
   if (profs.has('psychology')) {
-    if (
-      /(therapy|cbt|therapist|psychiatr|counsel|clinical|apa bar|phi|psychotherap|mental health)/.test(
-        txt
+    subs.push(
+      ...scoreSubTopics(
+        titleLower,
+        restLower,
+        [
+          {
+            id: 'psychology:crisis',
+            re: /\b(crisis|suicide|eating-disorder|distress|inpatient|safeguard|safeguards|depression|self-harm|stereotype|drops by)\b/g,
+          },
+          {
+            id: 'psychology:therapy',
+            re: /\b(therapy|cbt|therapist|psychiatrists|psychiatry|counseling|clinical|apa|phi|psychotherapy|mental health)\b/g,
+          },
+          {
+            id: 'psychology:youth',
+            re: /\b(teen|teens|minor|minors|youth|loneliness|companion|break|screen time|child|adolescent|18–24)\b/g,
+          },
+          {
+            id: 'psychology:cognition',
+            re: /\b(confidence|deliberate|cognitive|cognition|trust|dsm|personality|emotion|habit|habits|attitude|burden|autonomy)\b/g,
+          },
+          {
+            id: 'psychology:society',
+            re: /\b(490,074|interview|interviews|survey|countries|yougov|society|public|workers|people across)\b/g,
+          },
+        ],
+        signal.profession === 'psychology' ? 'psychology:cognition' : undefined
       )
-    ) {
-      subs.push('psychology:therapy');
-    }
-    if (
-      /(teen|minor|youth|loneliness|companion|break|screen time|child|adolescent|18–24|student)/.test(
-        txt
-      )
-    ) {
-      subs.push('psychology:youth');
-    }
-    if (
-      /(crisis|suicide|eating-disorder|distress|inpatient|safeguard|depression|self-harm|stereotype|drops by)/.test(
-        txt
-      )
-    ) {
-      subs.push('psychology:crisis');
-    }
-    if (
-      /(confidence|deliberate|cognit|trust|dsm|personality|emotion|habit|attitude|burden|autonomy)/.test(
-        txt
-      )
-    ) {
-      subs.push('psychology:cognition');
-    }
-    if (
-      /(490,074|interview|survey|countries|apa launches|yougov|society|public|workers|people across)/.test(
-        txt
-      )
-    ) {
-      subs.push('psychology:society');
-    }
-    if (signal.profession === 'psychology' && !subs.some((x) => x.startsWith('psychology:'))) {
-      subs.push('psychology:cognition');
-    }
+    );
   }
 
   if (profs.has('student')) {
-    if (
-      /(exam|essay|assessment|math|llm-proof|grading|homework|toefl|cumath|test|plagiarism|score)/.test(
-        txt
+    subs.push(
+      ...scoreSubTopics(
+        titleLower,
+        restLower,
+        [
+          {
+            id: 'student:exams',
+            re: /\b(exam|exams|essay|essays|assessment|math|llm-proof|grading|homework|toefl|cumath|plagiarism|score)\b/g,
+          },
+          {
+            id: 'student:hiring',
+            re: /\b(résumé|résumés|resume|hiring|job applications|screener|salary|applicant|employer|monoculture|shortlisting|bias)\b/g,
+          },
+          {
+            id: 'student:tools',
+            re: /\b(tutor|tutors|student use|coding agent|simulation|medical students|learning|study|khanmigo|edtech|classroom)\b/g,
+          },
+          {
+            id: 'student:universities',
+            re: /\b(university|universities|faculty|aaup|mit|phd|iclr|peer review|dissertation|college|principal|principals|k-12|school|schools|teacher|teachers|breach)\b/g,
+          },
+          {
+            id: 'student:early_career',
+            re: /\b(entry-level|junior|grad|grads|dallas fed|workforce|burning glass|career|wage|earn|master|labor)\b/g,
+          },
+        ],
+        signal.profession === 'student' ? 'student:early_career' : undefined
       )
-    ) {
-      subs.push('student:exams');
-    }
-    if (
-      /(university|faculty|aaup|mit|phd|iclr|peer review|dissertation|college|principal|k-12|school|teacher|breach)/.test(
-        txt
-      )
-    ) {
-      subs.push('student:universities');
-    }
-    if (
-      /(tutor|student use|coding agent|simulation|medical student|learning|study|khanmigo|edtech|classroom)/.test(
-        txt
-      )
-    ) {
-      subs.push('student:tools');
-    }
-    if (
-      /(résumé|resume|hiring|job application|screener|salary|applicant|employer|monoculture|shortlist|bias)/.test(
-        txt
-      )
-    ) {
-      subs.push('student:hiring');
-    }
-    if (
-      /(entry-level|junior|grad|dallas fed|workforce|burning glass|career|wage|earn|master|labor)/.test(
-        txt
-      )
-    ) {
-      subs.push('student:early_career');
-    }
-    if (signal.profession === 'student' && !subs.some((x) => x.startsWith('student:'))) {
-      subs.push('student:early_career');
-    }
+    );
   }
 
   return subs;
