@@ -1,0 +1,75 @@
+name: Daily Morning Brief Dispatch
+
+on:
+  schedule:
+    # Runs daily at 05:30 UTC (08:30 Istanbul time)
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: 'Edition language for social/Telegram dispatch'
+        required: false
+        default: 'tr'
+        type: choice
+        options:
+          - tr
+          - en
+      min_score:
+        description: 'Minimum importanceScore threshold'
+        required: false
+        default: '85'
+        type: string
+      max_items:
+        description: 'Maximum number of signals in brief'
+        required: false
+        default: '5'
+        type: string
+      dry_run:
+        description: 'Preview digest in logs without sending'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-morning-brief
+  cancel-in-progress: false
+
+jobs:
+  send-morning-brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Dispatch AtmacaLog Morning Brief ("Sabah Özeti")
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM_EMAIL: ${{ vars.RESEND_FROM_EMAIL }}
+          SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          DIGEST_WEBHOOK_URL: ${{ secrets.DIGEST_WEBHOOK_URL }}
+          INPUT_LANG: ${{ inputs.lang || 'tr' }}
+          INPUT_MIN_SCORE: ${{ inputs.min_score || '85' }}
+          INPUT_MAX_ITEMS: ${{ inputs.max_items || '5' }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=("--lang=$INPUT_LANG" "--min-score=$INPUT_MIN_SCORE" "--max-items=$INPUT_MAX_ITEMS")
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          fi
+          node agents/pipeline/morning-brief.mjs "${ARGS[@]}"

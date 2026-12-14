@@ -16,6 +16,7 @@ create table if not exists public.user_preferences (
     check (preferred_lang in ('en', 'es', 'de', 'fr', 'pt', 'tr')),
   theme text not null default 'dark'
     check (theme in ('dark', 'light')),
+  morning_brief_opt_in boolean not null default false,
   updated_at timestamptz not null default now()
 );
 

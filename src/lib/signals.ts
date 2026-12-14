@@ -158,6 +158,49 @@ export function buildLanguageSwitchMap(
   return map;
 }
 
+export function getRelatedSignals(
+  signal: SignalData,
+  langSignals: SignalData[],
+  allSignals: SignalData[],
+  limit = 3
+): SignalData[] {
+  const subtopicsMap = getSubtopicsByTranslationKey(allSignals);
+  const currentSubs = new Set(subtopicsMap.get(signal.translationKey) ?? []);
+  const currentProfs = new Set([signal.profession, ...(signal.secondaryProfessions ?? [])]);
+
+  const scored = langSignals
+    .filter((candidate) => candidate.translationKey !== signal.translationKey)
+    .map((candidate) => {
+      const candidateSubs = subtopicsMap.get(candidate.translationKey) ?? [];
+      let overlap = 0;
+      for (const sub of candidateSubs) {
+        if (currentSubs.has(sub)) overlap += 1;
+      }
+
+      let matchScore = overlap * 10;
+      if (candidate.profession === signal.profession) {
+        matchScore += 5;
+      } else if (
+        currentProfs.has(candidate.profession) ||
+        (candidate.secondaryProfessions ?? []).some((p) => currentProfs.has(p))
+      ) {
+        matchScore += 2;
+      }
+
+      return { candidate, matchScore };
+    })
+    .filter((entry) => entry.matchScore > 0)
+    .sort(
+      (a, b) =>
+        b.matchScore - a.matchScore ||
+        b.candidate.publishedAt.localeCompare(a.candidate.publishedAt) ||
+        b.candidate.importanceScore - a.candidate.importanceScore ||
+        a.candidate.id.localeCompare(b.candidate.id)
+    );
+
+  return scored.slice(0, limit).map((entry) => entry.candidate);
+}
+
 export function countSignalsByProfession(
   signals: SignalData[]
 ): Record<ProfessionKey, number> {

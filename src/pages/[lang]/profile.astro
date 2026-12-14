@@ -276,6 +276,29 @@ const signalIndex = langSignals.map((s) => ({
     </section>
 
     <div data-auth-user hidden class="mt-6 space-y-6">
+      <!-- 2b. Daily Morning Brief Email Opt-In -->
+      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
+            {a.profilePage.morningBriefTitle}
+          </h2>
+          <span id="profile-brief-toast" hidden class="font-mono text-xs text-[var(--al-accent)]">
+            {a.profilePage.morningBriefSavedToast}
+          </span>
+        </div>
+        <p class="mt-1 text-[13px] text-[#737373]">{a.profilePage.morningBriefHint}</p>
+        <label class="mt-4 inline-flex cursor-pointer items-center gap-2.5 select-none">
+          <input
+            id="profile-brief-toggle"
+            type="checkbox"
+            class="h-4 w-4 rounded border-[#CCCCCC] accent-[var(--al-accent)] dark:border-[#3A3A3A]"
+          />
+          <span class="text-[13.5px] font-medium text-[#1F1F1F] dark:text-[#EAEAEA]">
+            {a.profilePage.morningBriefToggleLabel}
+          </span>
+        </label>
+      </section>
+
       <!-- 3. Synced Saved Reading List -->
       <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
         <div class="flex items-center justify-between gap-2">
@@ -390,6 +413,12 @@ const signalIndex = langSignals.map((s) => ({
       function renderProfileLists() {
         const saves = readJson('atmacalog-saves-v2', []);
         const interests = readInterests();
+        const briefEl = document.getElementById('profile-brief-toggle');
+        if (briefEl) {
+          try {
+            briefEl.checked = localStorage.getItem('atmacalog-morning-brief') === 'true';
+          } catch (_) {}
+        }
         const selectedSet = new Set(interests);
         const activeParents = new Set(interests.map(function (id) { return id.split(':')[0]; }));
         const hasAny = selectedSet.size > 0;
@@ -606,6 +635,23 @@ const signalIndex = langSignals.map((s) => ({
           if (ok && toast) {
             toast.hidden = false;
             setTimeout(function () { toast.hidden = true; }, 2000);
+          }
+        });
+      }
+
+      // Daily Morning Brief opt-in toggle
+      const briefToggle = document.getElementById('profile-brief-toggle');
+      const briefToast = document.getElementById('profile-brief-toast');
+      if (briefToggle) {
+        try {
+          briefToggle.checked = localStorage.getItem('atmacalog-morning-brief') === 'true';
+        } catch (_) {}
+        briefToggle.addEventListener('change', async function () {
+          if (!window.__atmacalogAuth) return;
+          const ok = await window.__atmacalogAuth.setMorningBriefPreference(!!briefToggle.checked);
+          if (ok && briefToast) {
+            briefToast.hidden = false;
+            setTimeout(function () { briefToast.hidden = true; }, 2000);
           }
         });
       }

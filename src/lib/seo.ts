@@ -64,7 +64,7 @@ export function buildSignalJsonLd(
         image: [
           {
             '@type': 'ImageObject',
-            url: `${siteBase}/og-${signal.profession}.png`,
+            url: `${siteBase}/og/${lang}/${signal.slug}.png`,
             width: 1200,
             height: 630,
           },

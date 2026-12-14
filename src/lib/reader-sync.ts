@@ -20,6 +20,7 @@ export const STORAGE_KEYS = {
   interests: INTEREST_STORAGE_KEY,
   theme: 'atmacalog-theme',
   lang: 'atmacalog-lang',
+  morningBrief: 'atmacalog-morning-brief',
 } as const;
 
 export const DEFAULT_FOLLOWS: string[] = [];
@@ -142,6 +143,7 @@ export interface CloudPreferencesRow {
   muted_editors: string[];
   preferred_lang: string;
   theme: string;
+  morning_brief_opt_in?: boolean;
   updated_at?: string;
 }
 
@@ -172,6 +174,7 @@ let hydratingPromise: Promise<void> | null = null;
 let localProfSeq = 0;
 let localInterestsSeq = 0;
 let supportsCloudInterests: boolean | null = null;
+let supportsCloudMorningBrief: boolean | null = null;
 let pushQueue: Promise<boolean> = Promise.resolve(true);
 let initialized = false;
 
@@ -223,6 +226,14 @@ export function readLocalPreferences() {
     }
   })();
 
+  const storedMorningBrief = (() => {
+    try {
+      return localStorage.getItem(STORAGE_KEYS.morningBrief) === 'true';
+    } catch (_) {
+      return false;
+    }
+  })();
+
   return {
     saves: readJsonArray(STORAGE_KEYS.saves, []),
     follows: readJsonArray(STORAGE_KEYS.follows, DEFAULT_FOLLOWS),
@@ -231,6 +242,7 @@ export function readLocalPreferences() {
     interests: storedInterests,
     preferred_lang: VALID_LANGS.has(storedLang) ? storedLang : 'tr',
     theme: storedTheme === 'light' ? 'light' : 'dark',
+    morning_brief_opt_in: storedMorningBrief,
   };
 }
 
@@ -359,6 +371,10 @@ function applyCloudToLocal(row: CloudPreferencesRow, mergedSaves: string[], reso
       localStorage.setItem(STORAGE_KEYS.lang, row.preferred_lang);
     }
 
+    if (typeof row.morning_brief_opt_in === 'boolean') {
+      localStorage.setItem(STORAGE_KEYS.morningBrief, row.morning_brief_opt_in ? 'true' : 'false');
+    }
+
     const syncFn = (window as unknown as Record<string, unknown>).__atmacalogSyncDom;
     if (typeof syncFn === 'function') {
       (syncFn as () => void)();
@@ -419,6 +435,7 @@ async function executePushPreferencesToCloud(overrides?: { displayName?: string 
     muted_editors: local.mutes,
     preferred_lang: local.preferred_lang,
     theme: local.theme,
+    ...(supportsCloudMorningBrief === true ? { morning_brief_opt_in: local.morning_brief_opt_in } : {}),
   };
 
   const { data, error } = await supabase
@@ -500,6 +517,7 @@ export async function hydrateUserFromCloud(user: User): Promise<void> {
     }
 
     supportsCloudInterests = 'interests' in data;
+    supportsCloudMorningBrief = 'morning_brief_opt_in' in data;
     activeProfileMeta = deriveUserMeta(user, data);
 
     // Merge guest saves with cloud saves so nothing saved pre-login is lost
@@ -638,6 +656,19 @@ export async function setProfessionPreference(profession: string): Promise<boole
   return pushPreferencesToCloud();
 }
 
+export async function setMorningBriefPreference(enabled: boolean): Promise<boolean> {
+  try {
+    localStorage.setItem(STORAGE_KEYS.morningBrief, enabled ? 'true' : 'false');
+  } catch (_) {}
+  window.dispatchEvent(new CustomEvent('atmacalog:pref-change'));
+  if (!supabase) return false;
+  if (hydratingPromise) {
+    await hydratingPromise;
+  }
+  if (!activeUser) return false;
+  return pushPreferencesToCloud();
+}
+
 export function initReaderAuthSync() {
   if (initialized) return;
   initialized = true;
@@ -679,6 +710,7 @@ export function initReaderAuthSync() {
     scheduleCloudPush,
     setProfessionPreference,
     setInterestsPreference,
+    setMorningBriefPreference,
     hydrateCurrentSession: async () => {
       if (!supabase) return null;
       const { data } = await supabase.auth.getSession();

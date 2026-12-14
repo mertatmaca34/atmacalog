@@ -17,6 +17,7 @@ export default defineConfig({
   },
   build: {
     format: 'directory',
+    concurrency: 4,
   },
   devToolbar: {
     enabled: false,

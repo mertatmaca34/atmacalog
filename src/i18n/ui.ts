@@ -135,6 +135,7 @@ export interface UIDictionary {
   openFullAnalysis: string;
   backToFeed: string;
   sourcesLabel: string;
+  relatedSignalsLabel: string;
   rssLabel: string;
   disclaimer: {
     badge: string;
@@ -279,6 +280,7 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Open post',
     backToFeed: 'Back to feed',
     sourcesLabel: 'Sources',
+    relatedSignalsLabel: 'Related in This Field',
     rssLabel: 'RSS',
     disclaimer: {
       badge: 'Disclaimer',
@@ -422,6 +424,7 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Abrir análisis',
     backToFeed: 'Volver al inicio',
     sourcesLabel: 'Fuentes',
+    relatedSignalsLabel: 'Relacionados en esta área',
     rssLabel: 'RSS',
     disclaimer: {
       badge: 'Aviso Legal',
@@ -565,6 +568,7 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Beitrag öffnen',
     backToFeed: 'Zurück zur Übersicht',
     sourcesLabel: 'Quellen',
+    relatedSignalsLabel: 'Verwandt in diesem Bereich',
     rssLabel: 'RSS',
     disclaimer: {
       badge: 'Hinweis',
@@ -708,6 +712,7 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Ouvrir l’article',
     backToFeed: 'Retour au fil',
     sourcesLabel: 'Sources',
+    relatedSignalsLabel: 'À lire dans ce domaine',
     rssLabel: 'RSS',
     disclaimer: {
       badge: 'Avertissement',
@@ -851,6 +856,7 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Abrir análise',
     backToFeed: 'Voltar ao feed',
     sourcesLabel: 'Fontes',
+    relatedSignalsLabel: 'Relacionados nesta área',
     rssLabel: 'RSS',
     disclaimer: {
       badge: 'Aviso Legal',
@@ -994,6 +1000,7 @@ export const UI: Record<Lang, UIDictionary> = {
     openFullAnalysis: 'Yazıyı aç',
     backToFeed: 'Ana akışa dön',
     sourcesLabel: 'Kaynaklar',
+    relatedSignalsLabel: 'Aynı Alandan İlgili Analizler',
     rssLabel: 'RSS',
     disclaimer: {
       badge: 'Yasal Uyarı',

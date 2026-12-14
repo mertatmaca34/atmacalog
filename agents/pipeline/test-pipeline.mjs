@@ -21,6 +21,7 @@ import {
   tokenizeTitle,
 } from './dedupe.mjs';
 import { resolveProviderConfig } from './llm-client.mjs';
+import { formatMorningBrief, selectMorningBriefSignals } from './morning-brief.mjs';
 import { findAaModelMatch, parseAaLeaderboardText } from './aa-benchmarks.mjs';
 import {
   looksLikeModelLaunchSignal,
@@ -391,7 +392,22 @@ assert.ok(
   'New mert-models launch >= 2026-12-04 without verdict benchmark table must fail validation'
 );
 
-// 12. Full 6-language content validation parity + ai-models-registry.json
+// 12. Morning Brief selection & formatting tests
+const briefSampleSignals = [
+  { id: '1', slug: 's1', title: 'High Signal One', subtitle: 'First summary', publishedAt: '2026-12-14', importanceScore: 91, sourcePlatforms: ['Anthropic'] },
+  { id: '2', slug: 's2', title: 'High Signal Two', subtitle: 'Second summary', publishedAt: '2026-12-13', importanceScore: 86, sourcePlatforms: ['OpenAI'] },
+  { id: '3', slug: 's3', title: 'High Signal Three', subtitle: 'Third summary', publishedAt: '2026-12-13', importanceScore: 88, sourcePlatforms: ['Nature'] },
+  { id: '4', slug: 's4', title: 'Older Signal', subtitle: 'Too old', publishedAt: '2026-12-01', importanceScore: 95, sourcePlatforms: ['NIST'] },
+];
+const briefPicked = selectMorningBriefSignals(briefSampleSignals, { dateIso: '2026-12-14', minScore: 85, maxItems: 5, minItems: 3, windowDays: 2 });
+assert.equal(briefPicked.length, 3, 'Should pick top recent >=85 signals inside 2-day window');
+assert.equal(briefPicked[0].slug, 's1', 'Should prioritize newest and highest score');
+const briefFormatted = formatMorningBrief(briefPicked, { lang: 'tr', dateIso: '2026-12-14' });
+assert.ok(briefFormatted.telegramHtml.includes('<b>☀️ Sabah Özeti'), 'Telegram HTML should have Sabah Özeti header');
+assert.ok(briefFormatted.xText.length <= 280, 'X digest tweet must stay within 280 characters');
+assert.ok(briefFormatted.emailHtml.includes('https://atmacalog.com/tr/s1/'), 'Email HTML should link canonical signal URL');
+
+// 13. Full 6-language content validation parity + ai-models-registry.json
 const validation = validateAllContent();
 assert.equal(validation.ok, true, `Content validation failed: ${validation.errors.join('; ')}`);
 assert.equal(validation.fileCount, validation.signalCount * 6, 'Every signal must exist in all 6 languages');

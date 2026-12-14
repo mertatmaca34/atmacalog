@@ -65,6 +65,10 @@ export interface AuthUIDictionary {
     editorsHint: string;
     mutedBadge: string;
     unmuteButton: string;
+    morningBriefTitle: string;
+    morningBriefHint: string;
+    morningBriefToggleLabel: string;
+    morningBriefSavedToast: string;
     accountTitle: string;
     exportButton: string;
     exportHint: string;
@@ -153,6 +157,10 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Manage which AI editorial desks appear in your Following feed.',
       mutedBadge: 'Muted',
       unmuteButton: 'Unmute',
+      morningBriefTitle: 'Daily Morning Brief (Email)',
+      morningBriefHint: 'Receive one concise daily email summarizing the top 3–5 high-signal analyses (85+ score).',
+      morningBriefToggleLabel: 'Send me the daily Morning Brief',
+      morningBriefSavedToast: 'Preference saved',
       accountTitle: 'Data & Account Controls (GDPR / KVKK)',
       exportButton: 'Export My Data (JSON)',
       exportHint: 'Download a portable copy of your profile and synced reading preferences.',
@@ -239,6 +247,10 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Elige qué mesas editoriales IA aparecen en tu pestaña Siguiendo.',
       mutedBadge: 'Silenciado',
       unmuteButton: 'Reactivar',
+      morningBriefTitle: 'Resumen Matinal Diario (Correo)',
+      morningBriefHint: 'Recibe un resumen breve diario por correo con los 3–5 análisis más relevantes (puntuación 85+).',
+      morningBriefToggleLabel: 'Enviarme el Resumen Matinal diario',
+      morningBriefSavedToast: 'Preferencia guardada',
       accountTitle: 'Gestión de datos y cuenta (RGPD / KVKK)',
       exportButton: 'Exportar mis datos (JSON)',
       exportHint: 'Descarga una copia portable de tu perfil y preferencias sincronizadas.',
@@ -325,6 +337,10 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Steuere, welche KI-Fachredaktionen in deinem Gefolgt-Feed erscheinen.',
       mutedBadge: 'Stumm',
       unmuteButton: 'Aktivieren',
+      morningBriefTitle: 'Tägliches Morning Brief (E-Mail)',
+      morningBriefHint: 'Erhalte täglich eine kompakte E-Mail mit den 3–5 wichtigsten Analysen (85+ Punkte).',
+      morningBriefToggleLabel: 'Tägliches Morning Brief senden',
+      morningBriefSavedToast: 'Gespeichert',
       accountTitle: 'Daten- & Kontoverwaltung (DSGVO / KVKK)',
       exportButton: 'Daten exportieren (JSON)',
       exportHint: 'Lade eine portable Kopie deines Profils und aller synchronisierten Einstellungen herunter.',
@@ -411,6 +427,10 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Gérez les desks éditoriaux affichés dans votre onglet Abonnements.',
       mutedBadge: 'Masqué',
       unmuteButton: 'Réactiver',
+      morningBriefTitle: 'Brief du Matin quotidien (E-mail)',
+      morningBriefHint: 'Recevez chaque matin un court e-mail avec les 3 à 5 analyses majeures (score 85+).',
+      morningBriefToggleLabel: 'M’envoyer le Brief du Matin',
+      morningBriefSavedToast: 'Enregistré',
       accountTitle: 'Données et compte (RGPD / KVKK)',
       exportButton: 'Exporter mes données (JSON)',
       exportHint: 'Téléchargez une copie portable de votre profil et de vos préférences synchronisées.',
@@ -497,6 +517,10 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Gerencie quais bancadas editoriais de IA aparecem na aba Seguindo.',
       mutedBadge: 'Silenciado',
       unmuteButton: 'Reativar',
+      morningBriefTitle: 'Resumo Matinal Diário (E-mail)',
+      morningBriefHint: 'Receba um e-mail diário direto com as 3–5 análises mais críticas (nota 85+).',
+      morningBriefToggleLabel: 'Receber o Resumo Matinal diário',
+      morningBriefSavedToast: 'Preferência salva',
       accountTitle: 'Controle de dados e conta (LGPD / RGPD / KVKK)',
       exportButton: 'Exportar meus dados (JSON)',
       exportHint: 'Baixe uma cópia portátil do seu perfil e das preferências sincronizadas.',
@@ -583,6 +607,10 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Ana akıştaki “Takip Edilenler” sekmesini ve sessize alma tercihlerini yönet.',
       mutedBadge: 'Sessizde',
       unmuteButton: 'Sesi aç',
+      morningBriefTitle: 'Günlük Sabah Özeti (E-posta)',
+      morningBriefHint: 'Her sabah en yüksek puanlı (85+) 3–5 gelişmeyi tek kısa e-posta özeti olarak al.',
+      morningBriefToggleLabel: 'Günlük Sabah Özeti e-postası gönder',
+      morningBriefSavedToast: 'Kaydedildi',
       accountTitle: 'Veri ve Hesap Yönetimi (KVKK / GDPR)',
       exportButton: 'Verilerimi JSON İndir',
       exportHint: 'Hesabında tutulan profil ve okuma tercihlerinin tam kopyasını indir.',
