@@ -518,14 +518,14 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
 
   if (profs.has('software')) {
     if (
-      /(launch|unveil|release|ship|announce|benchmark|context|moe|gemini|gpt-|claude|qwen|deepseek|grok|glm-|llama|kimi|ergo|pricing|intelligence index|humaneval|arc-agi|reasoning model|fable|mythos|opus)/.test(
+      /(\bergo\b|launch|unveil|release|ship|announce|benchmark|context|\bmoe\b|gemini|gpt-|claude|qwen|deepseek|grok|glm-|llama|kimi|pricing|intelligence index|humaneval|arc-agi|reasoning model|fable|mythos|opus)/.test(
         txt
       )
     ) {
       subs.push('software:models');
     }
     if (
-      /(agent|coding|code review|copilot|cursor|swe-|terminal-bench|skill\.md|harness|ide|pr |prs|commit|developer|programming|mcp|reproboundary|subagent|duet|codex)/.test(
+      /(agent|coding|code review|copilot|cursor|swe-|terminal-bench|skill\.md|harness|\bide\b|\bides\b|\bpr\b|\bprs\b|commit|developer|programming|\bmcp\b|reproboundary|subagent|duet|codex)/.test(
         txt
       )
     ) {
@@ -539,7 +539,7 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
       subs.push('software:security');
     }
     if (
-      /(inference|gpu|cuda|vllm|kernel|latency|tok\/s|tokens\/sec|distillation|kv|cache|ssd|memory|infire|compiler|go |build|chip|ascend|cluster|cost|optimization)/.test(
+      /(inference|gpu|cuda|vllm|kernel|latency|tok\/s|tokens\/sec|distillation|\bkv\b|cache|ssd|memory|infire|compiler|\bgo\b|chip|ascend|cluster|cost|optimization)/.test(
         txt
       )
     ) {
@@ -552,7 +552,7 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
     ) {
       subs.push('software:open');
     }
-    if (!subs.some((x) => x.startsWith('software:'))) {
+    if (signal.profession === 'software' && !subs.some((x) => x.startsWith('software:'))) {
       subs.push('software:agents');
     }
   }
@@ -593,7 +593,7 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
     ) {
       subs.push('medicine:workflow');
     }
-    if (!subs.some((x) => x.startsWith('medicine:'))) {
+    if (signal.profession === 'medicine' && !subs.some((x) => x.startsWith('medicine:'))) {
       subs.push('medicine:clinical');
     }
   }
@@ -634,7 +634,7 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
     ) {
       subs.push('law:security_export');
     }
-    if (!subs.some((x) => x.startsWith('law:'))) {
+    if (signal.profession === 'law' && !subs.some((x) => x.startsWith('law:'))) {
       subs.push('law:ai_laws');
     }
   }
@@ -675,7 +675,7 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
     ) {
       subs.push('design:multimodal');
     }
-    if (!subs.some((x) => x.startsWith('design:'))) {
+    if (signal.profession === 'design' && !subs.some((x) => x.startsWith('design:'))) {
       subs.push('design:ux_research');
     }
   }
@@ -716,7 +716,7 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
     ) {
       subs.push('psychology:society');
     }
-    if (!subs.some((x) => x.startsWith('psychology:'))) {
+    if (signal.profession === 'psychology' && !subs.some((x) => x.startsWith('psychology:'))) {
       subs.push('psychology:cognition');
     }
   }
@@ -757,7 +757,7 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
     ) {
       subs.push('student:early_career');
     }
-    if (!subs.some((x) => x.startsWith('student:'))) {
+    if (signal.profession === 'student' && !subs.some((x) => x.startsWith('student:'))) {
       subs.push('student:early_career');
     }
   }
