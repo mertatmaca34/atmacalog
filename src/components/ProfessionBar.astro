@@ -9,83 +9,16 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI[lang];
 
-const PICKER_COPY: Record<
-  Lang,
-  {
-    allTopics: string;
-    subAllLabel: string;
-    removeCat: string;
-    closeDrawer: string;
-    archiveLink: string;
-    clearAll: string;
-    activePrefix: string;
-  }
-> = {
-  en: {
-    allTopics: 'All',
-    subAllLabel: 'All in this field',
-    removeCat: 'Remove field',
-    closeDrawer: 'Done',
-    archiveLink: 'Topic page',
-    clearAll: 'Clear all',
-    activePrefix: 'Active:',
-  },
-  es: {
-    allTopics: 'Todo',
-    subAllLabel: 'Todo en esta área',
-    removeCat: 'Quitar área',
-    closeDrawer: 'Listo',
-    archiveLink: 'Ver archivo',
-    clearAll: 'Limpiar',
-    activePrefix: 'Activo:',
-  },
-  de: {
-    allTopics: 'Alle',
-    subAllLabel: 'Alles im Bereich',
-    removeCat: 'Entfernen',
-    closeDrawer: 'Fertig',
-    archiveLink: 'Themenseite',
-    clearAll: 'Zurücksetzen',
-    activePrefix: 'Aktiv:',
-  },
-  fr: {
-    allTopics: 'Tout',
-    subAllLabel: 'Tout ce domaine',
-    removeCat: 'Retirer',
-    closeDrawer: 'Fermer',
-    archiveLink: 'Page dédiée',
-    clearAll: 'Effacer',
-    activePrefix: 'Actif :',
-  },
-  pt: {
-    allTopics: 'Tudo',
-    subAllLabel: 'Tudo nesta área',
-    removeCat: 'Remover',
-    closeDrawer: 'Fechar',
-    archiveLink: 'Ver arquivo',
-    clearAll: 'Limpar',
-    activePrefix: 'Ativo:',
-  },
-  tr: {
-    allTopics: 'Tümü',
-    subAllLabel: 'Bu alandaki tümü',
-    removeCat: 'Alanı kaldır',
-    closeDrawer: 'Kapat',
-    archiveLink: 'Alan arşivi',
-    clearAll: 'Temizle',
-    activePrefix: 'Seçili:',
-  },
+const PICKER_COPY: Record<Lang, { allTopics: string; subAllLabel: string }> = {
+  en: { allTopics: 'All', subAllLabel: 'All in this field' },
+  es: { allTopics: 'Todo', subAllLabel: 'Todo en esta área' },
+  de: { allTopics: 'Alle', subAllLabel: 'Alles im Bereich' },
+  fr: { allTopics: 'Tout', subAllLabel: 'Tout ce domaine' },
+  pt: { allTopics: 'Tudo', subAllLabel: 'Tudo nesta área' },
+  tr: { allTopics: 'Tümü', subAllLabel: 'Bu alandaki tümü' },
 };
 
 const picker = PICKER_COPY[lang];
-const subLabelMap = Object.fromEntries(
-  INTEREST_CATEGORIES.flatMap((cat) =>
-    cat.subInterests.map((sub) => [sub.id, `${t.professions[cat.id]}: ${sub.labels[lang]}`])
-  )
-);
-const catLabelMap = Object.fromEntries(
-  INTEREST_CATEGORIES.map((cat) => [cat.id, t.professions[cat.id]])
-);
 ---
 
 <div class="space-y-3">
@@ -137,9 +70,9 @@ const catLabelMap = Object.fromEntries(
     </div>
   </div>
 
-  <!-- Interactive Multi-Select Category & Expandable 5-Subtopic Interest Bar -->
-  <section id="home-interest-picker" aria-label={t.professionFilterAria} class="space-y-2.5">
-    <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+  <!-- Interactive Multi-Select Category Bar with Anchored 5-Subtopic Dropdowns -->
+  <section id="home-interest-picker" aria-label={t.professionFilterAria}>
+    <div class="flex flex-wrap items-center gap-1.5">
       <button
         type="button"
         data-home-interest-all
@@ -151,83 +84,54 @@ const catLabelMap = Object.fromEntries(
 
       {
         INTEREST_CATEGORIES.map((cat) => (
-          <button
-            type="button"
-            data-home-cat={cat.id}
-            data-active="false"
-            data-expanded="false"
-            aria-expanded="false"
-            class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E2E2] bg-white px-3 py-1 text-[12px] text-[#5C5C5C] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#161616] dark:text-[#969696] dark:hover:border-[#3E3E3E] dark:hover:text-[#F0F0F0]"
-          >
-            <span>{t.professions[cat.id]}</span>
-            <span
-              data-home-cat-badge={cat.id}
-              hidden
-              class="rounded-full bg-[var(--al-accent)]/15 px-1.5 py-0 font-mono text-[10px] leading-4 tabular-nums text-[var(--al-accent)]"
-            />
-            <svg
-              viewBox="0 0 24 24"
-              data-home-cat-chevron
-              class="h-3 w-3 opacity-65 transition-transform duration-150"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+          <div class="relative" data-home-cat-wrap={cat.id}>
+            <button
+              type="button"
+              data-home-cat={cat.id}
+              data-active="false"
+              data-expanded="false"
+              aria-expanded="false"
+              class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E2E2] bg-white px-3 py-1 text-[12px] text-[#5C5C5C] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#161616] dark:text-[#969696] dark:hover:border-[#3E3E3E] dark:hover:text-[#F0F0F0]"
             >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-        ))
-      }
-    </div>
+              <span>{t.professions[cat.id]}</span>
+              <span
+                data-home-cat-badge={cat.id}
+                hidden
+                class="rounded-full bg-[var(--al-accent)]/15 px-1.5 py-0 font-mono text-[10px] leading-4 tabular-nums text-[var(--al-accent)]"
+              />
+              <svg
+                viewBox="0 0 24 24"
+                data-home-cat-chevron
+                class="h-3 w-3 opacity-65 transition-transform duration-150"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
 
-    <!-- Expandable Sub-Topic Drawer (5 branching sub-headings per category) -->
-    <div id="home-subtopic-drawer" hidden class="rounded-xl border border-[#E6E6E6] bg-[#FCFCFC] p-3.5 dark:border-[#222222] dark:bg-[#141414]">
-      {
-        INTEREST_CATEGORIES.map((cat) => (
-          <div data-home-sub-group={cat.id} hidden>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[var(--al-accent)]">
-                  {cat.labels[lang]}
-                </span>
-                <a
-                  href={`/${lang}/topic/${cat.id}/`}
-                  class="font-mono text-[10.5px] text-[#7A7A7A] underline decoration-current/40 underline-offset-2 transition-colors hover:text-[#141414] dark:hover:text-[#E5E5E5]"
-                >
-                  {picker.archiveLink} ↗
-                </a>
-              </div>
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  data-home-cat-remove={cat.id}
-                  class="cursor-pointer font-mono text-[10.5px] text-[#7A7A7A] transition-colors hover:text-red-500"
-                >
-                  {picker.removeCat}
-                </button>
-                <span class="text-[#D4D4D4] dark:text-[#333333]" aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  data-home-drawer-close
-                  class="cursor-pointer font-mono text-[10.5px] font-medium text-[#5C5C5C] transition-colors hover:text-[#141414] dark:text-[#A3A3A3] dark:hover:text-[#F0F0F0]"
-                >
-                  {picker.closeDrawer} ✕
-                </button>
-              </div>
-            </div>
-
-            <div class="mt-2.5 flex flex-wrap gap-1.5">
+            <div
+              data-home-dropdown={cat.id}
+              hidden
+              class="absolute top-full left-0 z-40 mt-1.5 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-[#E2E2E2] bg-white p-1.5 shadow-xl dark:border-[#2A2A2A] dark:bg-[#171717]"
+            >
               <button
                 type="button"
                 data-home-sub-all={cat.id}
-                data-active="true"
-                class="cursor-pointer rounded-full border border-[#DCDCDC] bg-white px-2.5 py-1 text-[11.5px] text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2C2C2C] dark:bg-[#191919] dark:text-[#9A9A9A] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
+                data-active="false"
+                aria-pressed="false"
+                class="group flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[12px] text-[#404040] transition-colors hover:bg-[#F5F5F5] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:text-[#C8C8C8] dark:hover:bg-[#222222]"
               >
-                {picker.subAllLabel}
+                <span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-[#CCCCCC] text-[10px] leading-none text-transparent group-data-[active=true]:border-[var(--al-accent)] group-data-[active=true]:bg-[var(--al-accent)] group-data-[active=true]:text-[#111111] dark:border-[#3A3A3A]" aria-hidden="true">✓</span>
+                <span class="truncate">{picker.subAllLabel}</span>
               </button>
+
+              <div class="my-1 border-t border-[#EEEEEE] dark:border-[#252525]" aria-hidden="true"></div>
+
               {
                 cat.subInterests.map((sub) => (
                   <button
@@ -236,9 +140,10 @@ const catLabelMap = Object.fromEntries(
                     data-home-parent={cat.id}
                     data-active="false"
                     aria-pressed="false"
-                    class="cursor-pointer rounded-full border border-[#DCDCDC] bg-white px-2.5 py-1 text-[11.5px] text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2C2C2C] dark:bg-[#191919] dark:text-[#9A9A9A] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
+                    class="group flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[12px] text-[#404040] transition-colors hover:bg-[#F5F5F5] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:text-[#C8C8C8] dark:hover:bg-[#222222]"
                   >
-                    {sub.labels[lang]}
+                    <span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-[#CCCCCC] text-[10px] leading-none text-transparent group-data-[active=true]:border-[var(--al-accent)] group-data-[active=true]:bg-[var(--al-accent)] group-data-[active=true]:text-[#111111] dark:border-[#3A3A3A]" aria-hidden="true">✓</span>
+                    <span class="truncate">{sub.labels[lang]}</span>
                   </button>
                 ))
               }
@@ -247,23 +152,10 @@ const catLabelMap = Object.fromEntries(
         ))
       }
     </div>
-
-    <!-- Active Selection Chips Summary (visible when 1+ selections active) -->
-    <div id="home-active-chips-row" hidden class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
-      <span class="font-mono text-[10.5px] text-[#7A7A7A]">{picker.activePrefix}</span>
-      <div id="home-active-chips" class="flex flex-wrap items-center gap-1.5"></div>
-      <button
-        type="button"
-        id="home-clear-all-btn"
-        class="cursor-pointer px-1.5 py-0.5 font-mono text-[10.5px] text-[#7A7A7A] underline decoration-current/40 underline-offset-2 transition-colors hover:text-[#141414] dark:hover:text-[#EAEAEA]"
-      >
-        {picker.clearAll}
-      </button>
-    </div>
   </section>
 </div>
 
-<script is:inline define:vars={{ interestStorageKey: INTEREST_STORAGE_KEY, subLabelMap, catLabelMap }}>
+<script is:inline define:vars={{ interestStorageKey: INTEREST_STORAGE_KEY }}>
   (function () {
     const STORAGE_PROF = 'atmacalog-profession';
     const DIRTY_PROF_KEY = 'atmacalog-profession-dirty';
@@ -371,16 +263,11 @@ const catLabelMap = Object.fromEntries(
       const emptyState = document.getElementById('profession-empty-state');
       const resetBtn = document.getElementById('profession-reset-btn');
       const allInterestBtn = document.querySelector('[data-home-interest-all]');
+      const pickerRoot = document.getElementById('home-interest-picker');
       const catButtons = Array.from(document.querySelectorAll('[data-home-cat]'));
-      const subDrawer = document.getElementById('home-subtopic-drawer');
-      const subGroups = Array.from(document.querySelectorAll('[data-home-sub-group]'));
+      const catDropdowns = Array.from(document.querySelectorAll('[data-home-dropdown]'));
       const subAllButtons = Array.from(document.querySelectorAll('[data-home-sub-all]'));
       const subButtons = Array.from(document.querySelectorAll('[data-home-sub]'));
-      const catRemoveButtons = Array.from(document.querySelectorAll('[data-home-cat-remove]'));
-      const drawerCloseButtons = Array.from(document.querySelectorAll('[data-home-drawer-close]'));
-      const activeChipsRow = document.getElementById('home-active-chips-row');
-      const activeChipsContainer = document.getElementById('home-active-chips');
-      const clearAllBtn = document.getElementById('home-clear-all-btn');
       let expandedCatId = null;
 
       // Start with the 24 SSR cards and lazily hydrate the rest from /{lang}/feed-data.json when needed
@@ -892,21 +779,27 @@ const catLabelMap = Object.fromEntries(
           }
         });
 
-        if (subDrawer) {
-          subDrawer.hidden = !expandedCatId;
-        }
-
-        subGroups.forEach((group) => {
-          const catId = group.getAttribute('data-home-sub-group') || '';
+        catDropdowns.forEach((dd) => {
+          const catId = dd.getAttribute('data-home-dropdown') || '';
           const isOpen = expandedCatId === catId;
-          group.hidden = !isOpen;
+          dd.hidden = !isOpen;
           if (!isOpen) return;
 
-          const groupSubBtns = Array.from(group.querySelectorAll('[data-home-sub]'));
-          const anySubSelected = groupSubBtns.some((b) => selectedSet.has(b.getAttribute('data-home-sub') || ''));
-          const subAll = group.querySelector('[data-home-sub-all]');
+          // Keep dropdown inside viewport horizontally
+          const wrap = dd.parentElement;
+          if (wrap) {
+            const rect = wrap.getBoundingClientRect();
+            const alignRight = rect.left + 260 > window.innerWidth - 16;
+            dd.classList.toggle('right-0', alignRight);
+            dd.classList.toggle('left-0', !alignRight);
+          }
+
+          const groupSubBtns = Array.from(dd.querySelectorAll('[data-home-sub]'));
+          const subAll = dd.querySelector('[data-home-sub-all]');
+          const allCatSelected = selectedSet.has(catId);
           if (subAll) {
-            subAll.dataset.active = activeParents.has(catId) && !anySubSelected ? 'true' : 'false';
+            subAll.dataset.active = allCatSelected ? 'true' : 'false';
+            subAll.setAttribute('aria-pressed', allCatSelected ? 'true' : 'false');
           }
           groupSubBtns.forEach((b) => {
             const subId = b.getAttribute('data-home-sub') || '';
@@ -915,26 +808,6 @@ const catLabelMap = Object.fromEntries(
             b.setAttribute('aria-pressed', active ? 'true' : 'false');
           });
         });
-
-        if (activeChipsRow && activeChipsContainer) {
-          activeChipsContainer.textContent = '';
-          activeChipsRow.hidden = activeInterests.length === 0;
-          activeInterests.forEach((id) => {
-            const label = subLabelMap[id] || catLabelMap[id] || id;
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.setAttribute('data-home-remove-id', id);
-            chip.className = 'inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--al-accent)] transition-opacity hover:opacity-80';
-            const txtSpan = document.createElement('span');
-            txtSpan.textContent = label;
-            const xSpan = document.createElement('span');
-            xSpan.setAttribute('aria-hidden', 'true');
-            xSpan.textContent = '×';
-            chip.appendChild(txtSpan);
-            chip.appendChild(xSpan);
-            activeChipsContainer.appendChild(chip);
-          });
-        }
       }
 
       function persistAndApplyInterests(nextInterests) {
@@ -968,45 +841,12 @@ const catLabelMap = Object.fromEntries(
         });
       }
 
-      if (clearAllBtn) {
-        clearAllBtn.addEventListener('click', function () {
-          expandedCatId = null;
-          persistAndApplyInterests([]);
-        });
-      }
-
       catButtons.forEach((btn) => {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
           const catId = btn.getAttribute('data-home-cat') || '';
           if (!catId) return;
-          const activeParents = new Set(activeInterests.map((id) => id.split(':')[0]));
-
-          if (!activeParents.has(catId)) {
-            expandedCatId = catId;
-            persistAndApplyInterests([...activeInterests, catId]);
-          } else if (expandedCatId !== catId) {
-            expandedCatId = catId;
-            syncInterestPickerUI();
-          } else {
-            expandedCatId = null;
-            syncInterestPickerUI();
-          }
-        });
-      });
-
-      catRemoveButtons.forEach((btn) => {
-        btn.addEventListener('click', function () {
-          const catId = btn.getAttribute('data-home-cat-remove') || '';
-          if (!catId) return;
-          if (expandedCatId === catId) expandedCatId = null;
-          const next = activeInterests.filter((id) => id !== catId && !id.startsWith(catId + ':'));
-          persistAndApplyInterests(next);
-        });
-      });
-
-      drawerCloseButtons.forEach((btn) => {
-        btn.addEventListener('click', function () {
-          expandedCatId = null;
+          expandedCatId = expandedCatId === catId ? null : catId;
           syncInterestPickerUI();
         });
       });
@@ -1015,9 +855,13 @@ const catLabelMap = Object.fromEntries(
         btn.addEventListener('click', function () {
           const catId = btn.getAttribute('data-home-sub-all') || '';
           if (!catId) return;
-          const withoutSub = activeInterests.filter((id) => !id.startsWith(catId + ':'));
-          if (!withoutSub.includes(catId)) withoutSub.push(catId);
-          persistAndApplyInterests(withoutSub);
+          let next = activeInterests.filter((id) => !id.startsWith(catId + ':'));
+          if (next.includes(catId)) {
+            next = next.filter((id) => id !== catId);
+          } else {
+            next.push(catId);
+          }
+          persistAndApplyInterests(next);
         });
       });
 
@@ -1037,19 +881,21 @@ const catLabelMap = Object.fromEntries(
         });
       });
 
-      if (activeChipsContainer) {
-        activeChipsContainer.addEventListener('click', function (ev) {
-          const target = ev.target && ev.target.closest ? ev.target.closest('[data-home-remove-id]') : null;
-          if (!target) return;
-          const id = target.getAttribute('data-home-remove-id') || '';
-          if (!id) return;
-          const next = activeInterests.filter((item) => item !== id);
-          if (expandedCatId === id && !next.some((item) => item.startsWith(id + ':'))) {
-            expandedCatId = null;
-          }
-          persistAndApplyInterests(next);
-        });
-      }
+      document.addEventListener('click', function (ev) {
+        if (!expandedCatId) return;
+        const target = ev.target;
+        if (pickerRoot && target instanceof Node && !pickerRoot.contains(target)) {
+          expandedCatId = null;
+          syncInterestPickerUI();
+        }
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && expandedCatId) {
+          expandedCatId = null;
+          syncInterestPickerUI();
+        }
+      });
 
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
