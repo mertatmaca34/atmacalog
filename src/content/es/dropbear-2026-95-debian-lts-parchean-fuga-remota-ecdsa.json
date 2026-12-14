@@ -1,0 +1,91 @@
+{
+  "id": "SIG-2026-374",
+  "translationKey": "dropbear-2026-95-debian-lts-cve-2026-146431-ecdsa-timing",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-13",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Dropbear SSH",
+    "Debian LTS",
+    "NVD"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "dropbear-2026-95-debian-lts-parchean-fuga-remota-ecdsa",
+  "gundemTitle": "dropbear ssh 2026.95 y debian lts corrigen fuga remota de claves ecdsa",
+  "title": "Dropbear SSH 2026.95 y Debian LTS Parchean Fuga Remota ECDSA",
+  "subtitle": "Un fallo de temporización en libtomcrypt permite extraer claves privadas ECDSA en red salvo que se actualicen ambos paquetes.",
+  "shift": {
+    "trigger": {
+      "headline": "Dropbear 2026.95 y Debian LTS lanzan parches para CVE-2026-146431",
+      "detail": "Debian LTS publicó los avisos DLA-4985-1 y DLA-4986-1 el 13 de diciembre tras el parche de firma ECDSA en Dropbear."
+    },
+    "commoditized": {
+      "headline": "Actualizar solo el binario SSH sin tocar la librería criptográfica",
+      "detail": "Los paquetes enlazados a la versión del sistema de libtomcrypt siguen vulnerables aunque se actualice Dropbear."
+    },
+    "newValue": {
+      "headline": "Parches coordinados de libtomcrypt y claves P-384 por defecto",
+      "detail": "Los equipos deben actualizar ambos paquetes, mientras 2026.95 cambia las nuevas claves de servidor a ECDSA P-384."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Dropbear SSH 2026.95 y los [avisos de Debian LTS](https://lists.debian.org/debian-lts-announce/2026/12/msg00029.html) del 13 de diciembre corrigieron CVE-2026-146431, una fuga temporal ECDSA con CVSS 8.7 en [NVD](https://nvd.nist.gov/vuln/detail/cve-2026-146431).",
+      "Un atacante puede recuperar claves privadas P-256 en red tras unas 1.300 a 2.000 conexiones en equipos de 32 bits, exponiendo routers y flotas embebidas."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El investigador Lukas Gerlach descubrió que la firma ECDSA en libtomcrypt filtra diferencias de tiempo entre saludos SSH repetidos. En servidores de 64 bits hacen falta entre 1,3 y 2 millones de firmas para P-256, pero en sistemas de 32 bits bastan cerca de 1.500 conexiones.",
+      "Debian advirtió en [DLA-4985-1](https://lists.debian.org/debian-lts-announce/2026/12/msg00028.html) que actualizar Dropbear por separado no basta si usa la librería libtomcrypt del sistema. Dropbear 2026.95 también cambia la clave por defecto de Ed25519 a ECDSA P-384 y prioriza P-384 o P-521 en el cliente."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Actualizar tanto Dropbear como libtomcrypt del sistema",
+        "detail": "Comprueba si tus contenedores, servidores Debian o imágenes OpenWrt enlazan libtomcrypt compartida antes de cerrar el parche."
+      },
+      {
+        "timeframe": "Higiene de Claves",
+        "title": "Rotar claves ECDSA expuestas en equipos de 32 bits",
+        "detail": "Regenera las claves P-256 en dispositivos embebidos expuestos a internet que ejecutaban versiones previas a 2026.95."
+      }
+    ],
+    "watchOut": "Dropbear señala advertencias recientes sobre curvas de 256 bits, pero incluso P-384 exige actualizar libtomcrypt en toda la flota."
+  },
+  "mentalModel": "Cuando el demonio SSH comparte librerías criptográficas del sistema, actualizar solo el servidor deja las claves expuestas.",
+  "sources": [
+    {
+      "name": "Johnston, M. (2026, 9 de diciembre). Dropbear SSH 2026.95 changelog. Dropbear SSH Project.",
+      "type": "Notas Oficiales de Versión",
+      "url": "https://matt.ucc.asn.au/dropbear/CHANGES"
+    },
+    {
+      "name": "Moulin, G. (2026, 13 de diciembre). [DLA 4986-1] dropbear security update. Debian LTS.",
+      "type": "Aviso de Seguridad",
+      "url": "https://lists.debian.org/debian-lts-announce/2026/12/msg00029.html"
+    },
+    {
+      "name": "Moulin, G. (2026, 13 de diciembre). [DLA 4985-1] libtomcrypt security update. Debian LTS.",
+      "type": "Aviso de Seguridad",
+      "url": "https://lists.debian.org/debian-lts-announce/2026/12/msg00028.html"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2026, 13 de diciembre). CVE-2026-146431 detail. National Vulnerability Database.",
+      "type": "Base de Vulnerabilidades",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431"
+    }
+  ]
+}

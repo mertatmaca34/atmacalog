@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-376",
+  "translationKey": "github-copilot-decision-models-sdk-cli-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-12",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "GitHub Changelog",
+    "GitHub Copilot SDK"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "github-copilot-incorpora-modelos-decision-pase-unico-sdk-cli",
+  "gundemTitle": "github copilot suma modelos de decisión de un solo paso al sdk y cli",
+  "title": "GitHub Copilot Suma Modelos de Decisión al SDK y CLI",
+  "subtitle": "Los agentes ya pueden evaluar hasta 32 preguntas de enrutamiento o puntuación en un solo pase probabilístico sin turnos de chat.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub lanza Decision Models en vista previa el 12 de diciembre",
+      "detail": "El SDK añade el RPC decisions.ask y el CLI ofrece copilot -p --decision para scripts sin interfaz y flujos de CI."
+    },
+    "commoditized": {
+      "headline": "Gastar turnos completos de generación para clasificaciones binarias",
+      "detail": "Los turnos conversacionales añaden latencia y consumo de tokens cuando el flujo solo pide sí, no o una puntuación."
+    },
+    "newValue": {
+      "headline": "Endpoints de decisión con probabilidades sobre contexto compartido",
+      "detail": "Modelos como gpt-6-luna-decisions y microsoft-decision-1-1 resuelven hasta 32 consultas estructuradas en una sola petición."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub abrió el 12 de diciembre la vista previa pública de [Decision Models](https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/) en Copilot SDK y CLI para ejecutar clasificación y puntuación estructuradas en un solo pase.",
+      "En lugar de gastar un turno completo de chat, los agentes envían hasta 32 preguntas binarias, de opción múltiple o puntuación sobre un contexto común y reciben probabilidades."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Con el nuevo método RPC `decisions.ask` del SDK, los equipos consultan modelos específicos como `gpt-6-luna-decisions` y `microsoft-decision-1-1` mediante `models.list`. En consola, `copilot -p --decision` acepta entrada estándar y devuelve texto conciso o JSONL.",
+      "Al quedar fuera de los selectores interactivos de chat, encajan directo en triaje de incidencias, filtros de seguridad y selección de herramientas. GitHub aún no publica métricas independientes de latencia ni calibración."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mes",
+        "title": "Migrar clasificaciones binarias y triaje a decisions.ask",
+        "detail": "Sustituye prompts largos de chat en scripts de CI por comprobaciones estructuradas de un solo pase."
+      },
+      {
+        "timeframe": "Evaluación",
+        "title": "Calibrar umbrales de probabilidad con incidencias reales",
+        "detail": "Mide precisión y falsas escaladas antes de automatizar enrutamiento de pull requests o tickets con estas puntuaciones."
+      }
+    ],
+    "watchOut": "El servicio sigue en vista previa pública sin tablas publicadas de latencia, tarifas por llamada ni precisión comparada."
+  },
+  "mentalModel": "Los bucles de agentes ganan velocidad cuando el enrutamiento abandona el texto libre y pasa a probabilidades directas.",
+  "sources": [
+    {
+      "name": "GitHub. (2026, 12 de diciembre). Decision models in GitHub Copilot. GitHub Changelog.",
+      "type": "Registro Oficial de Producto",
+      "url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+    }
+  ]
+}

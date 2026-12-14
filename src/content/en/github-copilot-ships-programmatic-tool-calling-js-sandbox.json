@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-379",
+  "translationKey": "github-copilot-programmatic-tool-calling-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "GitHub Changelog",
+    "Visual Studio Code",
+    "GitHub Copilot CLI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "github-copilot-ships-programmatic-tool-calling-js-sandbox",
+  "gundemTitle": "github copilot ships programmatic tool calling inside local js sandbox",
+  "title": "GitHub Copilot Ships Programmatic Tool Calling in a Local JS Sandbox",
+  "subtitle": "Models can now chain tools, loop over items, and filter bulky outputs inside run_program before returning a compact final result.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub adds opt-in run_program tool calling on December 10",
+      "detail": "Available across Copilot CLI 1.0.123+, Copilot app 1.7.0+, VS Code 1.150.0+, and Copilot SDK 2.0.11+."
+    },
+    "commoditized": {
+      "headline": "Returning to the LLM after every single tool invocation",
+      "detail": "Step-by-step tool chatter inflates context windows, adds round-trip latency, and burns tokens on routine loops."
+    },
+    "newValue": {
+      "headline": "Restricted client-side JavaScript chaining with full sandbox hooks",
+      "detail": "Agents execute short scripts locally while preserving existing permission prompts, hooks, and sandbox boundaries."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub enabled opt-in [programmatic tool calling](https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/) on December 10 across Copilot CLI, VS Code, the desktop app, and the Copilot SDK.",
+      "Instead of bouncing back to the model after every tool call, agents write short JavaScript snippets executed locally via `run_program` to loop, filter results, and cut token waste."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Multi-file coding tasks often stall because agents inspect dozens of matches or chain predictable tool calls one round trip at a time. Through `run_program`, Copilot runs a restricted JavaScript sandbox inside its runtime with zero direct filesystem, network, or shell access beyond existing tools.",
+      "Every underlying tool invocation triggered by the script still passes through user permission prompts, hooks, and workspace sandbox rules. Teams can opt in today across CLI v1.0.123+, VS Code v1.150.0+, Copilot app v1.7.0+, and SDK v2.0.11+."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Enable programmaticToolCalling on repetitive multi-step tasks",
+        "detail": "Turn on the setting in Copilot CLI or VS Code 1.150+ to batch file filtering and batch inspections into one turn."
+      },
+      {
+        "timeframe": "Security Check",
+        "title": "Audit approval hooks around batched tool invocations",
+        "detail": "Confirm your repository permission hooks handle loops cleanly so scripts cannot trigger unexpected bursts of writes."
+      }
+    ],
+    "watchOut": "The feature starts off by default during public preview, and GitHub has not published quantitative token or speed benchmarks yet."
+  },
+  "mentalModel": "Letting coding agents batch predictable tool loops in local JavaScript saves context windows and round trips without dropping permission gates.",
+  "sources": [
+    {
+      "name": "GitHub. (2026, December 10). Programmatic tool calling in GitHub Copilot. GitHub Changelog.",
+      "type": "Official Product Changelog",
+      "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+    }
+  ]
+}

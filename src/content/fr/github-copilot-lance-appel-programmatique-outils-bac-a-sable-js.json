@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-379",
+  "translationKey": "github-copilot-programmatic-tool-calling-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "GitHub Changelog",
+    "Visual Studio Code",
+    "GitHub Copilot CLI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "github-copilot-lance-appel-programmatique-outils-bac-a-sable-js",
+  "gundemTitle": "github copilot lance les appels d’outils programmatiques en bac à sable js",
+  "title": "GitHub Copilot Lance les Appels d’Outils Programmatiques en JS",
+  "subtitle": "Les modèles enchaînent les outils, bouclent sur les éléments et filtrent les sorties lourdes via run_program avant de répondre.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub active run_program en option publique le 10 décembre",
+      "detail": "Disponible sur Copilot CLI 1.0.123+, l’application Copilot 1.7.0+, VS Code 1.150.0+ et le SDK 2.0.11+."
+    },
+    "commoditized": {
+      "headline": "Revenir vers le modèle après chaque appel d’outil isolé",
+      "detail": "Les allers-retours unitaires encombrent le contexte, allongent les délais et consomment des jetons sur des boucles simples."
+    },
+    "newValue": {
+      "headline": "Chaînage JavaScript local restreint sous contrôle des permissions",
+      "detail": "Les scripts s’exécutent localement tout en conservant invites d’autorisation, hooks et limites du bac à sable."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub a lancé le 10 décembre l’[appel d’outils programmatique](https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/) en option sur Copilot CLI, VS Code, l’application bureau et le Copilot SDK.",
+      "Au lieu de repasser par le modèle après chaque outil, l’agent écrit un court script JavaScript exécuté via `run_program` pour filtrer et boucler localement."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les tâches multi-fichiers ralentissent souvent lorsque l’agent enchaîne des vérifications prévisibles tour par tour. Grâce à `run_program`, Copilot exécute un environnement JavaScript restreint dépourvu d’accès direct au disque, au réseau ou au shell hors outils autorisés.",
+      "Chaque outil déclenché par le script reste soumis aux demandes d’accord, hooks et règles d’isolation habituels. L’option s’active dès CLI v1.0.123+, VS Code v1.150.0+, Copilot app v1.7.0+ et SDK v2.0.11+."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Activer programmaticToolCalling sur les tâches répétitives",
+        "detail": "Testez le paramètre dans Copilot CLI ou VS Code 1.150+ pour regrouper tris et inspections en un seul tour."
+      },
+      {
+        "timeframe": "Sécurité",
+        "title": "Vérifier les hooks d’approbation sur les boucles d’outils",
+        "detail": "Assurez-vous que vos règles de dépôt encadrent proprement les rafales d’appels en écriture générées en boucle."
+      }
+    ],
+    "watchOut": "Désactivée par défaut durant l’aperçu public, la fonction ne s’accompagne pas encore de mesures chiffrées de gains de jetons."
+  },
+  "mentalModel": "Regrouper les boucles d’outils prévisibles en JavaScript local allège le contexte sans affaiblir les barrières de permission.",
+  "sources": [
+    {
+      "name": "GitHub. (2026, 10 décembre). Programmatic tool calling in GitHub Copilot. GitHub Changelog.",
+      "type": "Journal Produit Officiel",
+      "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+    }
+  ]
+}

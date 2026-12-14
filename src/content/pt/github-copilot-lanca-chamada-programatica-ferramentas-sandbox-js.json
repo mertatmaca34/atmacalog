@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-379",
+  "translationKey": "github-copilot-programmatic-tool-calling-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "GitHub Changelog",
+    "Visual Studio Code",
+    "GitHub Copilot CLI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "github-copilot-lanca-chamada-programatica-ferramentas-sandbox-js",
+  "gundemTitle": "github copilot lança chamada programática de ferramentas em sandbox js",
+  "title": "GitHub Copilot Lança Chamada Programática em Sandbox JS Local",
+  "subtitle": "Modelos agora encadeiam ferramentas, percorrem itens e filtram saídas extensas via run_program antes de devolver o resultado final.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub libera run_program opcional em 10 de dezembro",
+      "detail": "Disponível no Copilot CLI 1.0.123+, app Copilot 1.7.0+, VS Code 1.150.0+ e Copilot SDK 2.0.11+."
+    },
+    "commoditized": {
+      "headline": "Voltar ao modelo após cada chamada individual de ferramenta",
+      "detail": "Idas e vindas passo a passo inflam a janela de contexto, somam latência e gastam tokens em laços previsíveis."
+    },
+    "newValue": {
+      "headline": "Encadeamento em JavaScript restrito mantendo travas de permissão",
+      "detail": "Scripts rodam localmente preservando confirmações do usuário, hooks e regras de isolamento do ambiente."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "O GitHub liberou em 10 de dezembro a [chamada programática de ferramentas](https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/) opcional no Copilot CLI, VS Code, app desktop e Copilot SDK.",
+      "Em vez de retornar ao modelo a cada passo, o agente escreve um breve JavaScript executado via `run_program` para iterar, filtrar saídas e poupar tokens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Tarefas em vários arquivos costumam travar quando o agente confere resultados ou encadeia comandos um turno por vez. Pelo `run_program`, o Copilot executa um runtime JavaScript restrito sem acesso direto a disco, rede ou shell além das ferramentas já existentes.",
+      "Toda ferramenta acionada pelo script continua passando por pedidos de permissão, hooks e limites da sandbox. O recurso já pode ser ativado no CLI v1.0.123+, VS Code v1.150.0+, Copilot app v1.7.0+ e SDK v2.0.11+."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Ativar programmaticToolCalling em tarefas repetitivas",
+        "detail": "Habilite o ajuste no Copilot CLI ou VS Code 1.150+ para agrupar filtros e leituras múltiplas em um único turno."
+      },
+      {
+        "timeframe": "Segurança",
+        "title": "Revisar hooks de aprovação para chamadas em lote",
+        "detail": "Confirme que as travas do repositório lidam bem com repetições para impedir rajadas imprevistas de escrita."
+      }
+    ],
+    "watchOut": "O recurso vem desligado por padrão na prévia pública e ainda não traz medições oficiais de ganho em velocidade ou tokens."
+  },
+  "mentalModel": "Agrupar laços previsíveis de ferramentas em JavaScript local reduz idas ao modelo sem abrir mão das permissões.",
+  "sources": [
+    {
+      "name": "GitHub. (2026, 10 de dezembro). Programmatic tool calling in GitHub Copilot. GitHub Changelog.",
+      "type": "Registro Oficial de Produto",
+      "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-376",
+  "translationKey": "github-copilot-decision-models-sdk-cli-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-12",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "GitHub Changelog",
+    "GitHub Copilot SDK"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "github-copilot-adds-single-pass-decision-models-sdk-cli",
+  "gundemTitle": "github copilot adds single-pass decision models to sdk and cli",
+  "title": "GitHub Copilot Adds Single-Pass Decision Models to SDK and CLI",
+  "subtitle": "Agents can now evaluate up to 32 structured routing, escalation, or scoring checks in one probabilistic pass without chat-turn overhead.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub launches Decision Models in public preview on December 12",
+      "detail": "Copilot SDK adds the decisions.ask RPC while CLI exposes copilot -p --decision for headless scripts and CI checks."
+    },
+    "commoditized": {
+      "headline": "Spending full conversational LLM turns on binary routing checks",
+      "detail": "Standard text-generation turns waste latency and tokens when workflows only need structured yes-no or scoring outputs."
+    },
+    "newValue": {
+      "headline": "Dedicated decision endpoints returning probabilities over shared context",
+      "detail": "Models like gpt-6-luna-decisions and microsoft-decision-1-1 batch 32 structured questions in one pass."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub opened a public preview of [Decision Models](https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/) across the Copilot SDK and CLI on December 12, letting automation workflows run structured classification and scoring in one pass.",
+      "Instead of paying for a full generative chat turn, agents can ask up to 32 yes-no, multiple-choice, or rating questions over shared context with probability scores."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Through the new `decisions.ask` RPC in the Copilot SDK, developers discover dedicated decision endpoints like `gpt-6-luna-decisions` and `microsoft-decision-1-1` via `models.list`. Headless scripts can also pipe standard input into `copilot -p --decision` to get clean text or JSONL verdicts.",
+      "Because these models omit interactive model pickers and conversational prose, they fit issue triage, guardrails, and tool selection loops cleanly. GitHub has not yet published independent latency or calibration benchmarks across all Copilot plans."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Move binary routing and triage prompts to decisions.ask",
+        "detail": "Replace verbose JSON-prompted chat calls in CI scripts with single-pass boolean or multiple-choice decision checks."
+      },
+      {
+        "timeframe": "Evaluation",
+        "title": "Calibrate probability thresholds on held-out repo tickets",
+        "detail": "Measure precision and false-escalation rates locally before wiring automatic PR or issue routing to decision scores."
+      }
+    ],
+    "watchOut": "Decision models remain in public preview without published per-call pricing, latency, or benchmark accuracy sheets yet."
+  },
+  "mentalModel": "Agent control loops work faster when classification and routing skip prose generation for single-pass probabilities.",
+  "sources": [
+    {
+      "name": "GitHub. (2026, December 12). Decision models in GitHub Copilot. GitHub Changelog.",
+      "type": "Official Product Changelog",
+      "url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-379",
+  "translationKey": "github-copilot-programmatic-tool-calling-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-10",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "GitHub Changelog",
+    "Visual Studio Code",
+    "GitHub Copilot CLI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "github-copilot-startet-programmatic-tool-calling-in-lokaler-js-sandbox",
+  "gundemTitle": "github copilot startet programmatic tool calling in lokaler js-sandbox",
+  "title": "GitHub Copilot Startet Programmatic Tool Calling in JS-Sandbox",
+  "subtitle": "Modelle verketten Tools, durchlaufen Listen und filtern große Ausgaben über run_program lokal, bevor das Endergebnis zurückgeht.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub schaltet run_program am 10. Dezember als Opt-in frei",
+      "detail": "Verfügbar für Copilot CLI 1.0.123+, Copilot App 1.7.0+, VS Code 1.150.0+ und Copilot SDK 2.0.11+."
+    },
+    "commoditized": {
+      "headline": "Nach jedem einzelnen Tool-Aufruf ins Sprachmodell zurückspringen",
+      "detail": "Schrittweises Hin und Her bläht Kontextfenster auf, kostet Latenz und verbrennt Token bei klaren Schleifen."
+    },
+    "newValue": {
+      "headline": "Eingeschränkte lokale JS-Ausführung mit vollen Sandbox-Regeln",
+      "detail": "Skripte bündeln Tool-Ketten lokal, während bestehende Freigaben, Hooks und Sandbox-Grenzen vollständig greifen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub hat am 10. Dezember [Programmatic Tool Calling](https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/) als Opt-in für Copilot CLI, VS Code, die Desktop-App und das Copilot SDK freigegeben.",
+      "Statt nach jedem Tool-Schritt neu anzufragen, schreibt das Modell kurzes JavaScript für `run_program`, filtert Daten lokal und spart Kontext sowie Token."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Komplexe Code-Aufgaben stocken häufig, weil Agenten dutzende Treffer oder abhängige Prüfungen Turn für Turn abarbeiten. Mit `run_program` startet Copilot eine isolierte JavaScript-Umgebung ohne eigenen Zugriff auf Dateisystem, Netzwerk oder Shell außerhalb bestehender Tools.",
+      "Jeder ausgelöste Tool-Aufruf durchläuft weiterhin die gewohnten Bestätigungen, Hooks und Sandbox-Vorgaben. Die Funktion lässt sich ab CLI v1.0.123+, VS Code v1.150.0+, Copilot App v1.7.0+ und SDK v2.0.11+ einschalten."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "programmaticToolCalling bei wiederkehrenden Suchen testen",
+        "detail": "Aktivieren Sie die Option in Copilot CLI oder VS Code 1.150+, um Dateifilter und Schleifen in einem Turn zu bündeln."
+      },
+      {
+        "timeframe": "Sicherheit",
+        "title": "Freigabe-Hooks auf gebündelte Tool-Schleifen prüfen",
+        "detail": "Stellen Sie sicher, dass Repository-Hooks auch bei Schleifen unerwünschte Schreibserien zuverlässig abfangen."
+      }
+    ],
+    "watchOut": "In der Public Preview ist das Feature standardmäßig aus, und belastbare Benchmark-Werte zu Token-Einsparungen fehlen noch."
+  },
+  "mentalModel": "Wenn Coding-Agenten planbare Tool-Schleifen in lokalem JavaScript bündeln, sinkt der Token-Bedarf bei gleichen Sicherheitsgrenzen.",
+  "sources": [
+    {
+      "name": "GitHub. (2026, 10. Dezember). Programmatic tool calling in GitHub Copilot. GitHub Changelog.",
+      "type": "Offizielles Produkt-Changelog",
+      "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+    }
+  ]
+}
