@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProfessionBar from '../../components/ProfessionBar.astro';
 import ShiftCard from '../../components/ShiftCard.astro';
-import { PROFESSION_ORDER, SUPPORTED_LANGS, UI, type Lang, type SignalProfession } from '../../i18n/ui';
+import { SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
 import {
   buildLanguageSwitchMap,
   getAllSignals,
@@ -18,7 +18,6 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const t = UI[lang];
-const TOPIC_PROFESSIONS = PROFESSION_ORDER.filter((p): p is SignalProfession => p !== 'all');
 
 const allSignals = await getAllSignals();
 const signals = await getSignalsByLang(lang);
@@ -39,19 +38,6 @@ const hasMoreSignals = signals.length > INITIAL_FEED_SIZE;
   <!-- Center Medium-proportioned Main Feed -->
   <main class="mx-auto w-full max-w-[720px] px-4 py-6 sm:px-8 sm:py-7">
     <ProfessionBar lang={lang} />
-
-    <nav aria-label={t.professions.all} class="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1">
-      {
-        TOPIC_PROFESSIONS.map((prof) => (
-          <a
-            href={`/${lang}/topic/${prof}/`}
-            class="shrink-0 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-2.5 py-0.5 text-[11.5px] font-medium text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#242424] dark:bg-[#161616] dark:text-[#969696] dark:hover:text-[var(--al-accent)]"
-          >
-            {t.professions[prof]}
-          </a>
-        ))
-      }
-    </nav>
 
     <div
       id="feed-posts-list"
