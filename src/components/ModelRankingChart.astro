@@ -6,6 +6,7 @@ import {
   MODEL_RELEASES,
   RANKING_BENCHMARK_META,
   RANKING_COPY,
+  TRACKED_PENDING_MODELS,
 } from '../data/model-rankings';
 import type { SignalData } from '../lib/signals';
 
@@ -14,9 +15,13 @@ interface Props {
   signals: SignalData[];
   variant?: 'post' | 'full';
   focusStep?: number | null;
+  pendingTranslationKey?: string;
 }
 
-const { lang, signals, variant = 'post', focusStep = null } = Astro.props;
+const { lang, signals, variant = 'post', focusStep = null, pendingTranslationKey } = Astro.props;
+const pendingModel = pendingTranslationKey
+  ? TRACKED_PENDING_MODELS.find((m) => m.translationKey === pendingTranslationKey) ?? null
+  : null;
 const copy = RANKING_COPY[lang];
 const isPost = variant === 'post';
 
@@ -286,6 +291,22 @@ const initialHref = hrefByModelId.get(finalSnapshot.releasedModel.id) ?? null;
       <p class="mt-0.5 text-[12.5px] leading-snug text-[#666666] dark:text-[#8E8E8E]">
         {headingSubtitle}
       </p>
+      {
+        pendingModel && (
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 rounded-lg border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-3 py-1.5 text-[11.5px] text-[#222222] dark:text-[#EAEAEA]">
+            <span
+              class="h-2 w-2 shrink-0 rounded-full"
+              style={`background-color: ${pendingModel.labColor};`}
+            />
+            <span class="font-semibold">{pendingModel.name}</span>
+            <span class="font-mono text-[10.5px] opacity-75">{formatSignalDate(pendingModel.releaseDate, lang)}</span>
+            <span class="rounded-full border border-[var(--al-accent-border)] px-2 py-0 font-mono text-[10px] font-medium text-[var(--al-accent)]">
+              {copy.pendingSection.badge}
+            </span>
+            <span class="text-[#5C5C5C] dark:text-[#B5B5B5]">{pendingModel.highlight[lang]}</span>
+          </div>
+        )
+      }
     </div>
 
     <!-- Header Controls: Mode Switch + Full Timeline Link -->

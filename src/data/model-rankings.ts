@@ -164,13 +164,13 @@ export function computeRankingSnapshots(releases: ModelReleaseEntry[]): RankingS
 
 export const RANKING_COPY: Record<Lang, RankingCopy> = {
   en: {
-    pageTitle: 'AI Model Overall Ranking Evolution (2026) — AtmacaLog',
+    pageTitle: 'Best AI Models Ranking Evolution (2026) — AtmacaLog',
     metaDescription:
-      'Interactive timeline chart tracking how overall AI leaderboard standings shifted after every major model release between August and November 2026.',
-    eyebrow: 'OVERALL LEADERBOARD TIMELINE',
-    title: 'How Each New Release Shifted the Overall Ranking',
+      'Interactive timeline chart tracking how the Best AI Models leaderboard shifted after every major model release in 2026.',
+    eyebrow: 'BEST AI MODELS TIMELINE',
+    title: 'How Each Release Shifted the Best AI Models Ranking',
     subtitle: `Unified Artificial Analysis Intelligence Index v5 trajectory across ${TRACKED_COUNT} scored launches`,
-    navLabel: 'Model Rankings',
+    navLabel: 'Best AI Models',
     fullViewLink: 'Full view',
     collapseAria: 'Collapse ranking chart',
     expandAria: 'Expand ranking chart',
@@ -198,7 +198,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       score: 'AA Index v5',
     },
     methodology: {
-      title: 'How the Overall Ranking Is Constructed',
+      title: 'How Best AI Models Is Ranked',
       body: 'Each step isolates only the frontier models already shipped up to that release date, ranking them by highest published top-effort composite score on the Artificial Analysis Intelligence Index v5 / v5.0.1.',
       pillars: [
         '25% Knowledge Work (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
@@ -215,13 +215,13 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   es: {
-    pageTitle: 'Evolución del Ranking General de Modelos IA (2026) — AtmacaLog',
+    pageTitle: 'Evolución de los Mejores Modelos IA (2026) — AtmacaLog',
     metaDescription:
-      'Gráfico cronológico interactivo que muestra cómo cambió la clasificación general de IA tras cada lanzamiento principal.',
-    eyebrow: 'CRONOLOGÍA DEL RANKING GENERAL',
-    title: 'Cómo Cada Lanzamiento Cambió la Clasificación General',
+      'Gráfico cronológico interactivo que muestra cómo cambió la clasificación de Mejores Modelos IA tras cada lanzamiento principal.',
+    eyebrow: 'CRONOLOGÍA DE MEJORES MODELOS',
+    title: 'Cómo Cada Lanzamiento Cambió los Mejores Modelos',
     subtitle: `Trayectoria unificada en Artificial Analysis Intelligence Index v5 entre ${TRACKED_COUNT} lanzamientos evaluados`,
-    navLabel: 'Ranking de Modelos',
+    navLabel: 'Mejores Modelos',
     fullViewLink: 'Vista completa',
     collapseAria: 'Contraer gráfico de ranking',
     expandAria: 'Expandir gráfico de ranking',
@@ -249,7 +249,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       score: 'AA Index v5',
     },
     methodology: {
-      title: 'Cómo Se Calcula la Clasificación General',
+      title: 'Cómo Se Calcula el Ranking de Mejores Modelos',
       body: 'Cada paso incluye únicamente los modelos publicados hasta esa fecha y los ordena según la puntuación compuesta de máximo esfuerzo verificada en Artificial Analysis Intelligence Index v5 / v5.0.1.',
       pillars: [
         '25% Trabajo de Conocimiento (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
@@ -266,13 +266,13 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   de: {
-    pageTitle: 'Entwicklung der KI-Gesamtrangliste (2026) — AtmacaLog',
+    pageTitle: 'Entwicklung der Beste KI-Modelle Rangliste (2026) — AtmacaLog',
     metaDescription:
-      'Interaktive Zeitleiste zur Verschiebung der KI-Gesamtrangliste nach jeder großen Modellveröffentlichung.',
-    eyebrow: 'ZEITLEISTE DER GESAMTRANGLISTE',
-    title: 'Wie Jeder Modellstart das Gesamtranking Verändert Hat',
+      'Interaktive Zeitleiste zur Verschiebung der Beste-KI-Modelle-Rangliste nach jeder großen Modellveröffentlichung.',
+    eyebrow: 'ZEITLEISTE · BESTE KI-MODELLE',
+    title: 'Wie Jeder Start die Beste-KI-Modelle-Liste Verändert Hat',
     subtitle: `Einheitliche Entwicklung im Artificial Analysis Intelligence Index v5 über ${TRACKED_COUNT} bewertete Starts`,
-    navLabel: 'Modell-Ranking',
+    navLabel: 'Beste KI-Modelle',
     fullViewLink: 'Vollansicht',
     collapseAria: 'Ranking-Diagramm einklappen',
     expandAria: 'Ranking-Diagramm ausklappen',
@@ -300,7 +300,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       score: 'AA Index v5',
     },
     methodology: {
-      title: 'Aufbau der Gesamtrangliste',
+      title: 'Aufbau der Beste-KI-Modelle-Rangliste',
       body: 'Jeder Zeitschritt berücksichtigt ausschließlich die bis zu diesem Datum veröffentlichten Modelle und sortiert sie nach ihrem Top-Effort-Wert im Artificial Analysis Intelligence Index v5 / v5.0.1.',
       pillars: [
         '25 % Wissensarbeit (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
@@ -317,13 +317,13 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   fr: {
-    pageTitle: 'Évolution du Classement Général des Modèles IA (2026) — AtmacaLog',
+    pageTitle: 'Évolution des Meilleurs Modèles IA (2026) — AtmacaLog',
     metaDescription:
-      'Graphique chronologique interactif montrant comment le classement général de l’IA a évolué après chaque sortie majeure.',
-    eyebrow: 'CHRONOLOGIE DU CLASSEMENT GÉNÉRAL',
-    title: 'Comment Chaque Sortie a Redessiné le Classement Général',
+      'Graphique chronologique interactif montrant comment le classement des Meilleurs Modèles IA a évolué après chaque sortie majeure.',
+    eyebrow: 'CHRONOLOGIE · MEILLEURS MODÈLES',
+    title: 'Comment Chaque Sortie a Redessiné les Meilleurs Modèles',
     subtitle: `Trajectoire unifiée sur l’Artificial Analysis Intelligence Index v5 sur ${TRACKED_COUNT} lancements évalués`,
-    navLabel: 'Classement IA',
+    navLabel: 'Meilleurs Modèles',
     fullViewLink: 'Vue complète',
     collapseAria: 'Réduire le graphique',
     expandAria: 'Déplier le graphique',
@@ -351,7 +351,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       score: 'AA Index v5',
     },
     methodology: {
-      title: 'Méthodologie du Classement Général',
+      title: 'Méthodologie des Meilleurs Modèles',
       body: 'Chaque étape ne retient que les modèles déjà disponibles à cette date et les classe selon leur score composite maximal publié sur l’Artificial Analysis Intelligence Index v5 / v5.0.1.',
       pillars: [
         '25 % Travail de connaissance (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
@@ -368,13 +368,13 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   pt: {
-    pageTitle: 'Evolução do Ranking Geral de Modelos de IA (2026) — AtmacaLog',
+    pageTitle: 'Evolução dos Melhores Modelos de IA (2026) — AtmacaLog',
     metaDescription:
-      'Linha do tempo interativa mostrando como a classificação geral da IA mudou após cada grande lançamento.',
-    eyebrow: 'LINHA DO TEMPO DO RANKING GERAL',
-    title: 'Como Cada Lançamento Mudou a Classificação Geral',
+      'Linha do tempo interativa mostrando como a classificação dos Melhores Modelos de IA mudou após cada grande lançamento.',
+    eyebrow: 'LINHA DO TEMPO · MELHORES MODELOS',
+    title: 'Como Cada Lançamento Mudou os Melhores Modelos',
     subtitle: `Trajetória unificada no Artificial Analysis Intelligence Index v5 nos ${TRACKED_COUNT} lançamentos avaliados`,
-    navLabel: 'Ranking de Modelos',
+    navLabel: 'Melhores Modelos',
     fullViewLink: 'Visão completa',
     collapseAria: 'Recolher gráfico de ranking',
     expandAria: 'Expandir gráfico de ranking',
@@ -402,7 +402,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       score: 'AA Index v5',
     },
     methodology: {
-      title: 'Como o Ranking Geral É Calculado',
+      title: 'Como o Ranking de Melhores Modelos É Calculado',
       body: 'Cada etapa considera apenas os modelos já lançados até aquela data, ordenando pela pontuação composta de esforço máximo no Artificial Analysis Intelligence Index v5 / v5.0.1.',
       pillars: [
         '25% Trabalho de Conhecimento (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
@@ -419,13 +419,13 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   tr: {
-    pageTitle: 'Yapay Zeka Modelleri Genel Sıralama Evrimi (2026) — AtmacaLog',
+    pageTitle: 'En İyi Yapay Zeka Modelleri Sıralama Evrimi (2026) — AtmacaLog',
     metaDescription:
-      'Her yeni model çıktığında genel yapay zeka sıralamasının nasıl değiştiğini gösteren etkileşimli zaman çizelgesi grafiği.',
-    eyebrow: 'GENEL SIRALAMA ZAMAN ÇİZELGESİ',
-    title: 'Her Yeni Model Çıktığında Genel Sıralama Nasıl Değişti?',
-    subtitle: `Puanlanan ${TRACKED_COUNT} model çıkışının Artificial Analysis Intelligence Index v5 genel sıralama yolculuğu`,
-    navLabel: 'Model Sıralaması',
+      'Her yeni model çıktığında En İyi Modeller sıralamasının nasıl değiştiğini gösteren etkileşimli zaman çizelgesi grafiği.',
+    eyebrow: 'EN İYİ MODELLER ZAMAN ÇİZELGESİ',
+    title: 'Her Yeni Model Çıktığında En İyi Modeller Sıralaması Nasıl Değişti?',
+    subtitle: `Puanlanan ${TRACKED_COUNT} model çıkışının Artificial Analysis Intelligence Index v5 sıralama yolculuğu`,
+    navLabel: 'En İyi Modeller',
     fullViewLink: 'Tam görünüm',
     collapseAria: 'Sıralama grafiğini daralt',
     expandAria: 'Sıralama grafiğini genişlet',
@@ -453,7 +453,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       score: 'AA Index v5',
     },
     methodology: {
-      title: 'Genel Sıralama Nasıl Hesaplandı?',
+      title: 'En İyi Modeller Sıralaması Nasıl Hesaplandı?',
       body: 'Her zaman adımında yalnızca o tarihe kadar piyasaya çıkmış modeller dahil edilir ve Artificial Analysis Intelligence Index v5 / v5.0.1 en yüksek akıl yürütme (max/xhigh/high) bileşik puanına göre sıralanır.',
       pillars: [
         '%25 Bilgi İşi (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
@@ -506,33 +506,33 @@ export function formatFocusedRankingHeadline(
   switch (lang) {
     case 'tr':
       return {
-        title: `${modelName} Çıkışıyla Genel Sıralama (#${rank} · ${score} puan)`,
-        subtitle: `${dateLabel} itibarıyla o güne kadar çıkan ${activeModelCount} model arasındaki genel konum ve değişim`,
+        title: `${modelName} Çıkışıyla En İyi Modeller Sıralaması (#${rank} · ${score} puan)`,
+        subtitle: `${dateLabel} itibarıyla o güne kadar çıkan ${activeModelCount} model arasındaki konum ve değişim`,
       };
     case 'es':
       return {
-        title: `Ranking General tras el Lanzamiento de ${modelName} (#${rank} · ${score} pts)`,
-        subtitle: `Posición general y variación entre los ${activeModelCount} modelos lanzados hasta el ${dateLabel}`,
+        title: `Mejores Modelos tras el Lanzamiento de ${modelName} (#${rank} · ${score} pts)`,
+        subtitle: `Posición y variación entre los ${activeModelCount} modelos lanzados hasta el ${dateLabel}`,
       };
     case 'de':
       return {
-        title: `Gesamtrangliste zum Start von ${modelName} (Platz #${rank} · ${score} Pkt.)`,
+        title: `Beste KI-Modelle zum Start von ${modelName} (Platz #${rank} · ${score} Pkt.)`,
         subtitle: `Positionierung und Verschiebung unter den ${activeModelCount} bis ${dateLabel} gestarteten Modellen`,
       };
     case 'fr':
       return {
-        title: `Classement Général à la Sortie de ${modelName} (#${rank} · ${score} pts)`,
+        title: `Meilleurs Modèles à la Sortie de ${modelName} (#${rank} · ${score} pts)`,
         subtitle: `Positionnement et évolution parmi les ${activeModelCount} modèles lancés jusqu’au ${dateLabel}`,
       };
     case 'pt':
       return {
-        title: `Ranking Geral no Lançamento do ${modelName} (#${rank} · ${score} pts)`,
-        subtitle: `Posição geral e variação entre os ${activeModelCount} modelos lançados até ${dateLabel}`,
+        title: `Melhores Modelos no Lançamento do ${modelName} (#${rank} · ${score} pts)`,
+        subtitle: `Posição e variação entre os ${activeModelCount} modelos lançados até ${dateLabel}`,
       };
     case 'en':
     default:
       return {
-        title: `Overall Ranking on ${modelName} Launch (#${rank} · ${score} pts)`,
+        title: `Best AI Models Ranking on ${modelName} Launch (#${rank} · ${score} pts)`,
         subtitle: `Standing and rank shifts across all ${activeModelCount} tracked models shipped by ${dateLabel}`,
       };
   }
