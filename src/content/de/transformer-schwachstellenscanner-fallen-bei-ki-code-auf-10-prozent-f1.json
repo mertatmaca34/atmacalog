@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-397",
+  "translationKey": "ai-attributed-code-vulnerability-detectors-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (cs.CR)",
+    "AAAI 2027 AICS"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "transformer-schwachstellenscanner-fallen-bei-ki-code-auf-10-prozent-f1",
+  "gundemTitle": "schwachstellenscanner stuerzen bei ki-code von 91% auf 10% f1 ab",
+  "title": "Schwachstellenscanner Stürzen Bei KI-Code von 91% auf 10% F1 Ab",
+  "subtitle": "Eine AAAI-2027-Studie über 18.751 KI-Funktionen zeigt, dass LineVul und VulBERTa außerhalb alter Benchmarks fast wie Zufall arbeiten.",
+  "shift": {
+    "trigger": {
+      "headline": "LLMVul prüft gelernte Scanner an 18.751 KI-Commit-Funktionen",
+      "detail": "Die für AAAI 2027 angenommene Studie verglich KI-zugeschriebene Open-Source-Commits mit 24.788 menschlichen Funktionen."
+    },
+    "commoditized": {
+      "headline": "Vertrauen auf 90%-Benchmarkwerte für ML-Sicherheitsprüfungen",
+      "detail": "LineVul fiel von 91,42% auf 10,49% F1 und VulBERTa von 56,99% auf 14,26%, sobald realer KI-Code geprüft wurde."
+    },
+    "newValue": {
+      "headline": "Domänenfremde Tests und deterministische Statik-Prüfungen",
+      "detail": "Sicherheitsteams müssen regelbasierte Analysen und Laufzeittests fest im CI verankern statt auf alte ML-Filter zu bauen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ein für AAAI 2027 akzeptiertes Paper [testete LineVul und VulBERTa](https://arxiv.org/abs/2612.19494v1) anhand von LLMVul mit 18.751 Funktionen aus KI-zugeordneten Open-Source-Commits.",
+      "Beide Transformer-Detektoren fielen auf nahezu zufällige Trefferquoten zurück und zeigen, wie trügerisch klassische Sicherheits-Benchmarks geworden sind."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Gelernte Schwachstellenscanner erzielen auf Standarddatensätzen wie BigVul und Devign oft hohe Werte, doch Coding-Assistenten verändern Codestruktur und Commit-Muster spürbar. Die Autoren prüften vortrainierte Modelle auf 18.751 KI-Funktionen sowie 24.788 menschlichen Funktionen aus PrimeVul.",
+      "Auf LLMVul sank der F1-Wert von LineVul von 91,42% auf 10,49% bei einer ROC-AUC von 0,597, während VulBERTa von 56,99% auf 14,26% bei 0,553 ROC-AUC fiel. Abgeglichene Vergleichsgruppen belegten den starken Generalisierungsverlust.",
+      "Obwohl nur zwei akademische Transformer-Modelle statt kommerzieller Regel-Engines untersucht wurden, warnt der Befund vor stummen Lücken in ML-gestützten AppSec-Pipelines."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "ML-Sicherheitsfilter auf aktuellen KI-Commits gegenprüfen",
+        "detail": "Messen Sie reale Erkennungsraten auf Agenten-Pull-Requests, bevor gelernte Modelle als Merge-Sperre dienen."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "CI auf deterministische SAST-Regeln und Fuzzing stützen",
+        "detail": "Halten Sie klassische Datenflussanalysen und automatisierte Tests unabhängig von ML-Werten verpflichtend."
+      }
+    ],
+    "watchOut": "Untersucht wurden zwei akademische Transformer-Klassifikatoren und keine deterministischen kommerziellen SAST-Regelwerke."
+  },
+  "mentalModel": "Auf alten menschlichen Commits trainierte Sicherheitsmodelle verlieren ihre Aussagekraft, sobald KI-Code die Codebasis prägt.",
+  "sources": [
+    {
+      "name": "Farhad, M., Quinn, J., & Dass, S. (2026, December 11). Evaluating vulnerability detector generalization to AI-attributed code in open-source software. arXiv:2612.19494.",
+      "type": "Peer-Review-Sicherheitsstudie (AAAI 2027 AICS)",
+      "url": "https://arxiv.org/abs/2612.19494v1"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-397",
+  "translationKey": "ai-attributed-code-vulnerability-detectors-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (cs.CR)",
+    "AAAI 2027 AICS"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "detectores-de-vulnerabilidades-caem-de-91-para-10-por-cento-em-codigo-ia",
+  "gundemTitle": "detectores de vulnerabilidades caem de 91% para 10% f1 em codigo atribuido a ia",
+  "title": "Detectores de Vulnerabilidades Caem de 91% para 10% F1 em Código Atribuído à IA",
+  "subtitle": "Estudo da AAAI 2027 com 18.751 funções mostra que LineVul e VulBERTa operam perto do acaso fora dos benchmarks clássicos.",
+  "shift": {
+    "trigger": {
+      "headline": "LLMVul avalia detectores treinados em 18.751 funções com IA",
+      "detail": "Aceito na AAAI 2027, o trabalho comparou commits de código aberto atribuídos à IA contra 24.788 funções humanas."
+    },
+    "commoditized": {
+      "headline": "Confiar em notas F1 de 90% medidas em bases antigas",
+      "detail": "O LineVul caiu de 91,42% para 10,49% F1 e o VulBERTa recuou de 56,99% para 14,26% sobre commits reais com IA."
+    },
+    "newValue": {
+      "headline": "Validação fora do domínio e análise estática determinística",
+      "detail": "Times de AppSec precisam manter regras estáticas e testes dinâmicos em vez de depender só de classificadores neurais."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um estudo aceito na AAAI 2027 [testou LineVul e VulBERTa](https://arxiv.org/abs/2612.19494v1) no LLMVul, conjunto com 18.751 funções de commits open source atribuídos à IA.",
+      "Os dois detectores baseados em transformers caíram para perto do acaso, mostrando o risco de confiar em métricas de segurança de benchmarks antigos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Detectores aprendidos exibem ótimo desempenho em bases clássicas como BigVul e Devign, mas assistentes de código alteram padrões estruturais e estilo dos commits. Os autores avaliaram modelos pré-treinados em 18.751 funções com IA e 24.788 funções humanas do PrimeVul.",
+      "No LLMVul, o F1 do LineVul despencou de 91,42% para 10,49% com ROC-AUC de 0,597, enquanto o VulBERTa caiu de 56,99% para 14,26% com ROC-AUC de 0,553. Comparações pareadas confirmaram que mudanças de distribuição e sobreposição prévia explicam a queda.",
+      "Embora o teste cubra dois modelos acadêmicos e não motores comerciais por regras, ele evidencia falhas silenciosas de filtros ML em repositórios com IA."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Auditar filtros ML em pull requests assistidos por IA",
+        "detail": "Meça a taxa real de captura em commits recentes de agentes antes de usar classificadores para bloquear merges."
+      },
+      {
+        "timeframe": "Este Mês",
+        "title": "Basear a CI em SAST determinístico e fuzzing",
+        "detail": "Mantenha regras explícitas e testes de execução obrigatórios junto a qualquer pontuação automática de risco."
+      }
+    ],
+    "watchOut": "O estudo avaliou dois classificadores acadêmicos com transformers e não analisadores SAST comerciais baseados em regras."
+  },
+  "mentalModel": "Modelos de segurança treinados em commits humanos antigos perdem eficácia quando agentes alteram o padrão do código.",
+  "sources": [
+    {
+      "name": "Farhad, M., Quinn, J., & Dass, S. (2026, December 11). Evaluating vulnerability detector generalization to AI-attributed code in open-source software. arXiv:2612.19494.",
+      "type": "Artigo de Segurança (AAAI 2027 AICS)",
+      "url": "https://arxiv.org/abs/2612.19494v1"
+    }
+  ]
+}

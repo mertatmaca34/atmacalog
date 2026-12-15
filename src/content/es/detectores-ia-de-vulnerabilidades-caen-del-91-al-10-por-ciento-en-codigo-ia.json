@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-397",
+  "translationKey": "ai-attributed-code-vulnerability-detectors-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (cs.CR)",
+    "AAAI 2027 AICS"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "detectores-ia-de-vulnerabilidades-caen-del-91-al-10-por-ciento-en-codigo-ia",
+  "gundemTitle": "detectores de vulnerabilidades caen del 91% al 10% f1 en codigo atribuido a ia",
+  "title": "Detectores de Vulnerabilidades Caen del 91% al 10% F1 en Código Atribuido a IA",
+  "subtitle": "Un estudio de AAAI 2027 sobre 18.751 funciones muestra que LineVul y VulBERTa rinden casi al azar fuera de benchmarks clásicos.",
+  "shift": {
+    "trigger": {
+      "headline": "LLMVul evalúa escáneres aprendidos en 18.751 funciones con IA",
+      "detail": "El trabajo aceptado en AAAI 2027 comparó commits de código abierto atribuidos a IA frente a 24.788 funciones humanas."
+    },
+    "commoditized": {
+      "headline": "Confiar en puntuaciones F1 del 90% obtenidas en corpus clásicos",
+      "detail": "LineVul cayó del 91,42% al 10,49% F1 y VulBERTa del 56,99% al 14,26% al analizar commits reales atribuidos a asistentes."
+    },
+    "newValue": {
+      "headline": "Validación fuera de dominio y análisis estático determinista",
+      "detail": "Los equipos AppSec deben combinar reglas deterministas y pruebas dinámicas con validación propia sobre código asistido por IA."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un artículo aceptado para AAAI 2027 [evaluó LineVul y VulBERTa](https://arxiv.org/abs/2612.19494v1) sobre LLMVul, una colección de 18.751 funciones procedentes de commits de código abierto atribuidos a IA.",
+      "Ambos detectores basados en transformers cayeron hasta niveles cercanos al azar, alertando sobre el riesgo de usar modelos entrenados en repositorios clásicos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los detectores automáticos de fallos suelen brillar en conjuntos históricos como BigVul y Devign, pero los asistentes alteran el estilo, la estructura y los patrones de commit. Los autores contrastaron 18.751 funciones atribuidas a IA frente a 24.788 funciones humanas de PrimeVul.",
+      "En LLMVul, la métrica F1 de LineVul cayó del 91,42% al 10,49% con un ROC-AUC de 0,597, mientras VulBERTa bajó del 56,99% al 14,26% con un ROC-AUC de 0,553. Comparaciones emparejadas confirmaron que el cambio de distribución y el solapamiento previo explican el desplome.",
+      "Aunque la prueba cubre dos modelos académicos y no analizadores comerciales por reglas, demuestra que los filtros AppSec aprendidos fallan en silencio sobre código generado por IA."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir filtros de seguridad ML sobre código asistido por IA",
+        "detail": "Comprueba la tasa real de detección en commits recientes de agentes antes de delegar bloqueos de fusión."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Mantener análisis estático determinista y fuzzing en CI",
+        "detail": "Asegura reglas explícitas y pruebas en ejecución como barrera principal junto a cualquier clasificador neuronal."
+      }
+    ],
+    "watchOut": "La evaluación analizó dos clasificadores académicos basados en transformers y no motores SAST comerciales basados en reglas."
+  },
+  "mentalModel": "Los clasificadores de seguridad entrenados en commits humanos antiguos pierden su capacidad predictiva cuando la IA escribe el código.",
+  "sources": [
+    {
+      "name": "Farhad, M., Quinn, J., & Dass, S. (2026, December 11). Evaluating vulnerability detector generalization to AI-attributed code in open-source software. arXiv:2612.19494.",
+      "type": "Artículo de Seguridad (AAAI 2027 AICS)",
+      "url": "https://arxiv.org/abs/2612.19494v1"
+    }
+  ]
+}
