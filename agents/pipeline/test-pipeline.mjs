@@ -29,8 +29,11 @@ import {
   upsertModelRegistryEntry,
 } from './model-registry.mjs';
 import {
+  filterHfTrendingModels,
   interleaveSourceItems,
   matchesSourceTopicFilter,
+  parseRunwareModels,
+  parseSitemapUrls,
   resolvePubMedDate,
   selectBalancedFeedSlice,
 } from '../01_scout/index.mjs';
@@ -444,6 +447,40 @@ assert.equal(
   '2026-12-15',
   'PubMed ahead-of-print issue without epubdate should clamp to today'
 );
+
+const hfFiltered = filterHfTrendingModels(
+  [
+    { id: 'ideogram-ai/Ideogram-4.6-dev', pipeline_tag: 'image-to-image', likes: 1160, downloads: 5000, createdAt: '2026-12-10T00:00:00Z' },
+    { id: 'unsloth/Qwen4-35B-A3B-GGUF', pipeline_tag: 'image-text-to-text', likes: 3945, downloads: 9000, createdAt: '2026-12-10T00:00:00Z' },
+    { id: 'ACE-Music/ACE-Music-V1-Flash', pipeline_tag: 'text-to-audio', likes: 803, downloads: 2100, createdAt: '2026-12-11T00:00:00Z' },
+  ],
+  { id: 'hf-trending-models', name: 'HF Trending', professionHint: 'software' },
+  180
+);
+assert.equal(hfFiltered.length, 2, 'Should keep official multimodal models and drop GGUF/quantized mirrors');
+assert.equal(hfFiltered[0].professionHint, 'design', 'Image/video trending models should hint design');
+assert.equal(hfFiltered[1].professionHint, 'software', 'Audio/LLM trending models should keep software hint');
+
+const sitemapParsed = parseSitemapUrls(
+  `<urlset><url><loc>https://bfl.ai/blog/flux-3-1</loc><lastmod>2026-12-02T14:33:00Z</lastmod></url><url><loc>https://bfl.ai/about</loc><lastmod>2026-12-14T00:00:00Z</lastmod></url></urlset>`,
+  {
+    id: 'bfl-sitemap',
+    name: 'BFL',
+    professionHint: 'design',
+    urlPattern: '^https://bfl\\.ai/(?:blog|research)/[a-z0-9-]+$',
+  },
+  180
+);
+assert.equal(sitemapParsed.length, 1);
+assert.equal(sitemapParsed[0].url, 'https://bfl.ai/blog/flux-3-1');
+
+const runwareParsed = parseRunwareModels(
+  '<a href="/docs/models/klingai-video-4-5-preview">Kling 4.5 Preview</a><a href="/docs/models/pixverse-v7">PixVerse V7</a>',
+  { id: 'runware-models', name: 'Runware', professionHint: 'software' },
+  '2026-12-15'
+);
+assert.equal(runwareParsed.length, 2);
+assert.equal(runwareParsed[0].url, 'https://runware.ai/docs/models/klingai-video-4-5-preview/guides');
 
 // 14. Full 6-language content validation parity + ai-models-registry.json
 const validation = validateAllContent();

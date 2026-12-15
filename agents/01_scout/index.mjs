@@ -21,7 +21,23 @@ const USER_AGENT = 'AtmacaLog-Scout/2.0 (+https://atmacalog.com/en/legal/ai-tran
 
 // Broad newsrooms/agencies publish non-tech items (e.g. food recalls, campus sports); keep only AI/tech/policy/scientific shifts.
 const TOPIC_RELEVANCE_RE =
-  /\b(ai|artificial intelligence|llm|language model|generative|machine learning|deep learning|neural|foundation model|chatbot|copilot|agent|agents|autonomous|automation|algorithm|algorithmic|compute|gpu|cuda|tensor|inference|quantization|robotics|software|cyber|ransomware|vulnerability|encryption|biotech|genomic|gene|crispr|radiology|pathology|diagnostic|wearable|digital health|ehr|telehealth|gdpr|privacy|data protection|biometric|copyright|intellectual property|licensing|deepfake|antitrust|workforce|hiring|job market|labor|assessment|exam|cheating|plagiarism|literacy|wcag|accessibility|design system|ui|ux|interface|multimodal|voice|mental health|therapy|psychotherapy|suicide|youth|adolescent|cognitive|cognition|benchmark)\b/i;
+  /\b(ai|artificial intelligence|llm|language model|generative|machine learning|deep learning|neural|foundation model|chatbot|copilot|agent|agents|autonomous|automation|algorithm|algorithmic|compute|gpu|cuda|tensor|inference|quantization|robotics|software|cyber|ransomware|vulnerability|encryption|biotech|genomic|gene|crispr|radiology|pathology|diagnostic|wearable|digital health|ehr|telehealth|gdpr|privacy|data protection|biometric|copyright|intellectual property|licensing|deepfake|antitrust|workforce|hiring|job market|labor|assessment|exam|cheating|plagiarism|literacy|wcag|accessibility|design system|ui|ux|interface|multimodal|voice|speech|audio|dubbing|video generation|text-to-video|image-to-video|image generation|text-to-image|text-to-audio|text-to-speech|diffusion|flux|kling|runway|elevenlabs|mental health|therapy|psychotherapy|suicide|youth|adolescent|cognitive|cognition|benchmark)\b/i;
+
+const HF_TRENDING_TAGS = new Set([
+  'text-to-video',
+  'image-to-video',
+  'text-to-image',
+  'image-to-image',
+  'text-to-audio',
+  'text-to-speech',
+  'automatic-speech-recognition',
+  'image-text-to-text',
+  'video-text-to-text',
+  'any-to-any',
+  'text-generation',
+]);
+
+const HF_QUANT_MIRROR_RE = /-(?:gguf|fp8|awq|gptq|exl2|bnb|int4|int8|mlx|uncensored|abliterated)\b/i;
 
 function stripXmlTags(str) {
   return String(str || '')
@@ -228,6 +244,38 @@ async function fetchMedRxivItems(source) {
   return items;
 }
 
+export function filterHfTrendingModels(rows, source, maxAgeDays = 180) {
+  if (!Array.isArray(rows)) return [];
+  const items = [];
+  for (const row of rows) {
+    const id = String(row?.id || '').trim();
+    const tag = String(row?.pipeline_tag || '').trim();
+    const likes = Number(row?.likes || 0);
+    if (!id || !HF_TRENDING_TAGS.has(tag) || likes < 150) continue;
+    if (HF_QUANT_MIRROR_RE.test(id) || /^unsloth\//i.test(id)) continue;
+    const publishedDate = toIsoDate(row?.createdAt);
+    if (!publishedDate || !isRecentEnough(publishedDate, maxAgeDays)) continue;
+    items.push({
+      sourceId: source.id,
+      sourceName: `${source.name} (${tag})`,
+      professionHint: /^(?:text-to-video|image-to-video|text-to-image|image-to-image)$/.test(tag)
+        ? 'design'
+        : source.professionHint || 'software',
+      title: `Open Weights Trending: ${id} (${tag}, ${likes} likes)`,
+      url: `https://huggingface.co/${id}`,
+      publishedDate,
+      summary: `Official Hugging Face Hub trending ${tag} release: ${id} · ${likes} likes · ${Number(row?.downloads || 0)} downloads.`,
+    });
+    if (items.length >= 10) break;
+  }
+  return items;
+}
+
+async function fetchHfTrendingModels(source, maxAgeDays = 180) {
+  const raw = await fetchText(source.url);
+  return filterHfTrendingModels(JSON.parse(raw), source, maxAgeDays);
+}
+
 async function fetchFederalRegisterItems(source) {
   const raw = await fetchText(source.url);
   const json = JSON.parse(raw);
@@ -414,15 +462,44 @@ function parseClaudeArticles(html, source) {
   return items;
 }
 
-function parseAnthropicSitemap(xml, source, maxAgeDays = 180) {
+export function parseRunwareModels(html, source, todayIso = new Date().toISOString().slice(0, 10)) {
   const items = [];
+  const seen = new Set();
+  const rx = /href="(\/docs\/models\/[a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  for (const m of html.matchAll(rx)) {
+    const slug = m[1];
+    if (seen.has(slug)) continue;
+    const name = stripXmlTags(m[2]).slice(0, 100);
+    if (!name || name.length < 3) continue;
+    seen.add(slug);
+    items.push({
+      sourceId: source.id,
+      sourceName: source.name,
+      professionHint: source.professionHint || 'software',
+      title: `New AI Model Release: ${name}`,
+      url: `https://runware.ai${slug}/guides`,
+      publishedDate: todayIso,
+      summary: `Newly indexed multimodal/foundation model on Runware: ${name}. Verify primary release date and multimodal capabilities in the model guide.`,
+    });
+    if (items.length >= 12) break;
+  }
+  return items;
+}
+
+export function parseSitemapUrls(xml, source, maxAgeDays = 180) {
+  const pattern = source?.urlPattern
+    ? new RegExp(source.urlPattern, 'i')
+    : /^https:\/\/www\.anthropic\.com\/(?:news|research)\/[a-z0-9-]+$/i;
+  const items = [];
+  const seen = new Set();
   const matches = xml.match(/<url>[\s\S]*?<\/url>/gi) || [];
   for (const block of matches) {
     const url = extractTag(block, 'loc');
-    if (!/^https:\/\/www\.anthropic\.com\/(?:news|research)\/[a-z0-9-]+$/i.test(url)) continue;
+    if (!url || !pattern.test(url) || seen.has(url)) continue;
+    seen.add(url);
     const publishedDate = toIsoDate(extractTag(block, 'lastmod'));
     if (!publishedDate || !isRecentEnough(publishedDate, maxAgeDays)) continue;
-    const slugPart = url.split('/').pop() || '';
+    const slugPart = url.replace(/\/+$/, '').split('/').pop() || '';
     const title = slugPart
       .split('-')
       .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
@@ -451,6 +528,7 @@ export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {})
       let fetched = [];
       if (source.type === 'pubmed') fetched = await fetchPubMedItems(source);
       else if (source.type === 'hf-papers') fetched = await fetchHfDailyPapers(source);
+      else if (source.type === 'hf-models') fetched = await fetchHfTrendingModels(source, maxAgeDays);
       else if (source.type === 'medrxiv') fetched = await fetchMedRxivItems(source);
       else if (source.type === 'federalregister') fetched = await fetchFederalRegisterItems(source);
       else if (source.type === 'aa-leaderboard') fetched = await fetchAaDiscoveryItems(source);
@@ -459,7 +537,10 @@ export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {})
       } else {
         const text = await fetchText(source.url);
         if (source.type === 'claude-articles') fetched = parseClaudeArticles(text, source);
-        else if (source.type === 'anthropic-sitemap') fetched = parseAnthropicSitemap(text, source, maxAgeDays);
+        else if (source.type === 'runware-models') fetched = parseRunwareModels(text, source);
+        else if (source.type === 'anthropic-sitemap' || source.type === 'xml-sitemap') {
+          fetched = parseSitemapUrls(text, source, maxAgeDays);
+        }
         else fetched = source.type === 'atom' ? parseAtomEntries(text, source) : parseRssItems(text, source);
       }
       return fetched.filter((item) => matchesSourceTopicFilter(item, source));

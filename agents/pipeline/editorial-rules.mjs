@@ -30,6 +30,7 @@ export const PROFESSION_EDITOR_MAP = {
 export const PRIMARY_RADAR_BY_PROFESSION = {
   software: [
     'OpenAI, Anthropic, and Google DeepMind official releases & API pricing changes',
+    'Major multimodal video, audio/speech, and image model releases & APIs (Kling/Kuaishou, Runway, Black Forest Labs/FLUX, ElevenLabs, fal, Replicate, Ideogram, Hugging Face)',
     'GitHub Engineering, DORA research, METR evaluations, arXiv cs.SE / cs.AI controlled studies',
     'Major language, runtime, and full-stack framework launches designed for AI coding agents and compile-time guardrails (Laravel, Rust, Go, Next.js, Node.js, TypeScript)',
     'Production post-mortems and verifiable enterprise engineering datasets',
@@ -44,6 +45,7 @@ export const PRIMARY_RADAR_BY_PROFESSION = {
   ],
   design: [
     'Controlled design workflow experiments (arXiv HCI, MeasuringU, Figma Research)',
+    'Major video, image, and voice generation releases for creative production (Black Forest Labs/FLUX, Runway, Kling, ElevenLabs)',
     'Major design-system / prototyping platform architectural releases backed by empirical usage data',
   ],
   psychology: [
@@ -125,6 +127,42 @@ export const PRIMARY_FEED_SOURCES = [
     professionHint: 'software',
     type: 'hf-papers',
     url: 'https://huggingface.co/api/daily_papers?limit=25',
+  },
+  {
+    id: 'hf-trending-models',
+    name: 'Hugging Face Trending Open & Multimodal Models',
+    professionHint: 'software',
+    type: 'hf-models',
+    url: 'https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=30',
+  },
+  {
+    id: 'elevenlabs-rss',
+    name: 'ElevenLabs Voice & Audio AI Blog',
+    professionHint: 'software',
+    type: 'rss',
+    url: 'https://elevenlabs.io/blog/rss.xml',
+  },
+  {
+    id: 'fal-blog-rss',
+    name: 'fal.ai Multimodal Video & Image Inference Blog',
+    professionHint: 'software',
+    type: 'rss',
+    url: 'https://blog.fal.ai/rss/',
+  },
+  {
+    id: 'replicate-blog-rss',
+    name: 'Replicate Video, Image & Audio Model Releases',
+    professionHint: 'software',
+    type: 'rss',
+    topicFilter: true,
+    url: 'https://replicate.com/blog/rss',
+  },
+  {
+    id: 'runware-models',
+    name: 'Runware Multimodal & Video/Image/Audio Model Releases',
+    professionHint: 'software',
+    type: 'runware-models',
+    url: 'https://runware.ai/docs/models',
   },
   {
     id: 'nvidia-dev',
@@ -390,6 +428,29 @@ export const PRIMARY_FEED_SOURCES = [
     type: 'atom',
     url: 'https://export.arxiv.org/api/query?search_query=cat:cs.HC+AND+(ti:AI+OR+ti:LLM+OR+ti:agent+OR+ti:design+OR+ti:interface+OR+ti:accessibility+OR+ti:UI)&sortBy=submittedDate&sortOrder=descending&max_results=25',
   },
+  {
+    id: 'bfl-sitemap',
+    name: 'Black Forest Labs (FLUX Image & Video)',
+    professionHint: 'design',
+    type: 'xml-sitemap',
+    urlPattern: '^https://bfl\\.ai/(?:blog|research)/[a-z0-9-]+$',
+    url: 'https://bfl.ai/sitemap.xml',
+  },
+  {
+    id: 'runway-sitemap',
+    name: 'Runway Video & World Models Research',
+    professionHint: 'design',
+    type: 'xml-sitemap',
+    urlPattern: '^https://runway\\.com/(?:news|research)/(?!customers$|company-news$|safety$|research$|publications$|people$)[a-z0-9-]+$',
+    url: 'https://runwayml.com/sitemap.xml',
+  },
+  {
+    id: 'arxiv-cs-cv-mm',
+    name: 'arXiv Video, Image & Audio Synthesis',
+    professionHint: 'design',
+    type: 'atom',
+    url: 'https://export.arxiv.org/api/query?search_query=(cat:cs.CV+OR+cat:cs.SD+OR+cat:cs.MM)+AND+(ti:video+OR+ti:image+OR+ti:audio+OR+ti:speech+OR+ti:diffusion+OR+ti:multimodal+OR+ti:synthesis)&sortBy=submittedDate&sortOrder=descending&max_results=20',
+  },
 
   // ── PSYCHOLOGY: Clinical Therapy, Cognition, Youth & Crisis ──
   {
@@ -591,6 +652,28 @@ export const TRUSTED_PRIMARY_DOMAINS = [
   'news.mit.edu',
   'insidehighered.com',
   'hechingerreport.org',
+  'kling.ai',
+  'klingai.com',
+  'app.klingai.com',
+  'kuaishou.com',
+  'ir.kuaishou.com',
+  'runwayml.com',
+  'runway.com',
+  'elevenlabs.io',
+  'fal.ai',
+  'blog.fal.ai',
+  'replicate.com',
+  'runware.ai',
+  'bfl.ai',
+  'lumalabs.ai',
+  'suno.com',
+  'ideogram.ai',
+  'cartesia.ai',
+  'deepgram.com',
+  'assemblyai.com',
+  'recraft.ai',
+  'hailuoai.com',
+  'midjourney.com',
 ];
 
 export const GOLD_STANDARD_TR_EXAMPLE = `
