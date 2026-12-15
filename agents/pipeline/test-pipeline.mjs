@@ -28,7 +28,12 @@ import {
   syncExistingPendingModelsWithAa,
   upsertModelRegistryEntry,
 } from './model-registry.mjs';
-import { interleaveSourceItems } from '../01_scout/index.mjs';
+import {
+  interleaveSourceItems,
+  matchesSourceTopicFilter,
+  resolvePubMedDate,
+  selectBalancedFeedSlice,
+} from '../01_scout/index.mjs';
 import { evaluateSkepticVerdict, selectPassingWinners } from '../02_skeptic/index.mjs';
 import { validateAllContent, validateSignalObject } from './validate-content.mjs';
 
@@ -407,7 +412,40 @@ assert.ok(briefFormatted.telegramHtml.includes('<b>☀️ Sabah Özeti'), 'Teleg
 assert.ok(briefFormatted.xText.length <= 280, 'X digest tweet must stay within 280 characters');
 assert.ok(briefFormatted.emailHtml.includes('https://atmacalog.com/tr/s1/'), 'Email HTML should link canonical signal URL');
 
-// 13. Full 6-language content validation parity + ai-models-registry.json
+// 13. Balanced profession slicing, topic relevance filtering, and PubMed epubdate handling
+const skewedFeed = [
+  ...Array.from({ length: 40 }, (_, i) => ({ title: `Software ${i}`, professionHint: 'software' })),
+  ...Array.from({ length: 5 }, (_, i) => ({ title: `Design ${i}`, professionHint: 'design' })),
+  ...Array.from({ length: 5 }, (_, i) => ({ title: `Psychology ${i}`, professionHint: 'psychology' })),
+  ...Array.from({ length: 5 }, (_, i) => ({ title: `Student ${i}`, professionHint: 'student' })),
+];
+const balancedSlice = selectBalancedFeedSlice(skewedFeed, { maxFeedItems: 25, minPerProfession: 5 });
+assert.equal(balancedSlice.length, 25);
+assert.equal(balancedSlice.filter((x) => x.professionHint === 'design').length, 5, 'Design must not be starved by software items');
+assert.equal(balancedSlice.filter((x) => x.professionHint === 'psychology').length, 5, 'Psychology must not be starved');
+assert.equal(balancedSlice.filter((x) => x.professionHint === 'student').length, 5, 'Student must not be starved');
+assert.equal(
+  matchesSourceTopicFilter({ title: 'FDA Recalls Ice Cream Over Undeclared Peanuts', summary: '' }, { topicFilter: true }),
+  false,
+  'Topic filter should drop unrelated food recalls'
+);
+assert.equal(
+  matchesSourceTopicFilter({ title: 'FDA Clears Autonomous AI Radiology Workflow Tool', summary: '' }, { topicFilter: true }),
+  true,
+  'Topic filter should retain AI clinical/workflow announcements'
+);
+assert.equal(
+  resolvePubMedDate({ pubdate: '2027 Apr', epubdate: '2026 Nov 10' }, '2026-12-15'),
+  '2026-11-10',
+  'PubMed must prefer epubdate over future print issue pubdate'
+);
+assert.equal(
+  resolvePubMedDate({ pubdate: '2027 Feb', epubdate: '' }, '2026-12-15'),
+  '2026-12-15',
+  'PubMed ahead-of-print issue without epubdate should clamp to today'
+);
+
+// 14. Full 6-language content validation parity + ai-models-registry.json
 const validation = validateAllContent();
 assert.equal(validation.ok, true, `Content validation failed: ${validation.errors.join('; ')}`);
 assert.equal(validation.fileCount, validation.signalCount * 6, 'Every signal must exist in all 6 languages');

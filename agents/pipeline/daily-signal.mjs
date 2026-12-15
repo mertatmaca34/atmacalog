@@ -42,7 +42,7 @@ function parseArgs(argv) {
     maxPerDay: Number(process.env.ATMACALOG_MAX_SIGNALS_PER_DAY || 24),
     maxPerRun: Number(process.env.ATMACALOG_MAX_POSTS_PER_RUN || 6),
     maxCandidates: Number(process.env.ATMACALOG_MAX_CANDIDATES || 12),
-    maxFeedItems: Number(process.env.ATMACALOG_SCOUT_FEED_LIMIT || 90),
+    maxFeedItems: Number(process.env.ATMACALOG_SCOUT_FEED_LIMIT || 120),
     cooldownHours: Number(process.env.ATMACALOG_COOLDOWN_HOURS ?? 0),
   };
 

@@ -13,9 +13,15 @@ import {
   PROFESSIONS,
   TRUSTED_PRIMARY_DOMAINS,
 } from '../pipeline/editorial-rules.mjs';
-import { isDuplicateCandidate, normalizeUrl } from '../pipeline/dedupe.mjs';
+import { fetchAaLeaderboard, findAaModelMatch } from '../pipeline/aa-benchmarks.mjs';
+import { loadModelRegistry } from '../pipeline/model-registry.mjs';
+import { isDuplicateCandidate, normalizeUrl, slugifyAscii } from '../pipeline/dedupe.mjs';
 
 const USER_AGENT = 'AtmacaLog-Scout/2.0 (+https://atmacalog.com/en/legal/ai-transparency/)';
+
+// Broad newsrooms/agencies publish non-tech items (e.g. food recalls, campus sports); keep only AI/tech/policy/scientific shifts.
+const TOPIC_RELEVANCE_RE =
+  /\b(ai|artificial intelligence|llm|language model|generative|machine learning|deep learning|neural|foundation model|chatbot|copilot|agent|agents|autonomous|automation|algorithm|algorithmic|compute|gpu|cuda|tensor|inference|quantization|robotics|software|cyber|ransomware|vulnerability|encryption|biotech|genomic|gene|crispr|radiology|pathology|diagnostic|wearable|digital health|ehr|telehealth|gdpr|privacy|data protection|biometric|copyright|intellectual property|licensing|deepfake|antitrust|workforce|hiring|job market|labor|assessment|exam|cheating|plagiarism|literacy|wcag|accessibility|design system|ui|ux|interface|multimodal|voice|mental health|therapy|psychotherapy|suicide|youth|adolescent|cognitive|cognition|benchmark)\b/i;
 
 function stripXmlTags(str) {
   return String(str || '')
@@ -130,6 +136,19 @@ function parseAtomEntries(xml, source) {
   return items;
 }
 
+export function resolvePubMedDate(doc, todayIso = new Date().toISOString().slice(0, 10)) {
+  const epub = toIsoDate(doc?.epubdate);
+  if (epub && epub <= todayIso) return epub;
+  const pub = toIsoDate(doc?.pubdate);
+  if (pub) {
+    // Medical journals set print issue dates months ahead (e.g. "2027 Feb"); clamp near-future print dates to today.
+    const diffDays = (Date.parse(`${pub}T00:00:00Z`) - Date.parse(`${todayIso}T00:00:00Z`)) / 86400000;
+    if (diffDays > 0 && diffDays <= 365) return todayIso;
+    return pub;
+  }
+  return todayIso;
+}
+
 async function fetchPubMedItems(source) {
   const raw = await fetchText(source.url);
   const search = JSON.parse(raw);
@@ -149,15 +168,161 @@ async function fetchPubMedItems(source) {
     items.push({
       sourceId: source.id,
       sourceName: `${source.name} (${doc.fulljournalname || doc.source || 'PubMed'})`,
-      professionHint: 'medicine',
+      professionHint: source.professionHint || 'medicine',
       title: stripXmlTags(doc.title),
       url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
-      publishedDate: toIsoDate(doc.pubdate) || new Date().toISOString().slice(0, 10),
+      publishedDate: resolvePubMedDate(doc),
       authors,
-      summary: `${doc.fulljournalname || doc.source || 'PubMed'} · PubDate: ${doc.pubdate || ''}`,
+      summary: `${doc.fulljournalname || doc.source || 'PubMed'} · PubDate: ${doc.epubdate || doc.pubdate || ''}`,
     });
   }
   return items;
+}
+
+async function fetchHfDailyPapers(source) {
+  const raw = await fetchText(source.url);
+  const rows = JSON.parse(raw);
+  if (!Array.isArray(rows)) return [];
+  const items = [];
+  for (const row of rows.slice(0, 25)) {
+    const paper = row?.paper || row;
+    const id = paper?.id;
+    const title = stripXmlTags(row?.title || paper?.title || '');
+    if (!id || !title) continue;
+    const authors = (paper?.authors || []).map((a) => a?.name).filter(Boolean).slice(0, 5).join(', ');
+    items.push({
+      sourceId: source.id,
+      sourceName: source.name,
+      professionHint: source.professionHint || 'software',
+      title,
+      url: `https://arxiv.org/abs/${id}`,
+      publishedDate: toIsoDate(row?.publishedAt || paper?.publishedAt),
+      authors,
+      summary: stripXmlTags(row?.summary || paper?.summary || '').slice(0, 420),
+    });
+  }
+  return items;
+}
+
+async function fetchMedRxivItems(source) {
+  const end = new Date();
+  const start = new Date(end.getTime() - 21 * 86400 * 1000);
+  const url = `${source.url.replace(/\/+$/, '')}/${start.toISOString().slice(0, 10)}/${end.toISOString().slice(0, 10)}/0/json`;
+  const raw = await fetchText(url);
+  const json = JSON.parse(raw);
+  const docs = Array.isArray(json?.collection) ? json.collection : [];
+  const items = [];
+  for (const doc of docs.slice(0, 80)) {
+    if (!doc?.doi || !doc?.title) continue;
+    items.push({
+      sourceId: source.id,
+      sourceName: `${source.name} (${doc.category || 'medRxiv'})`,
+      professionHint: source.professionHint || 'medicine',
+      title: stripXmlTags(doc.title),
+      url: `https://www.medrxiv.org/content/${doc.doi}v${doc.version || 1}`,
+      publishedDate: toIsoDate(doc.date),
+      authors: stripXmlTags(doc.authors || '').slice(0, 120),
+      summary: stripXmlTags(doc.abstract || '').slice(0, 420),
+    });
+  }
+  return items;
+}
+
+async function fetchFederalRegisterItems(source) {
+  const raw = await fetchText(source.url);
+  const json = JSON.parse(raw);
+  const docs = Array.isArray(json?.results) ? json.results : [];
+  const items = [];
+  for (const doc of docs) {
+    if (!doc?.title || !doc?.html_url) continue;
+    const agencies = (doc.agencies || []).map((a) => a?.name).filter(Boolean).slice(0, 3).join(', ');
+    items.push({
+      sourceId: source.id,
+      sourceName: agencies ? `${source.name} (${agencies})` : source.name,
+      professionHint: source.professionHint || 'law',
+      title: stripXmlTags(doc.title),
+      url: doc.html_url,
+      publishedDate: toIsoDate(doc.publication_date),
+      summary: stripXmlTags(doc.abstract || doc.title).slice(0, 420),
+    });
+  }
+  return items;
+}
+
+async function fetchAaDiscoveryItems(source) {
+  const entries = await fetchAaLeaderboard();
+  if (!entries.length) return [];
+  let existingModels = [];
+  try {
+    existingModels = loadModelRegistry()?.models || [];
+  } catch {
+    existingModels = [];
+  }
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const uncovered = [];
+  for (const entry of entries) {
+    if (entry.indexScore < 45) continue;
+    const covered = existingModels.some(
+      (m) => findAaModelMatch([entry], m.name) || findAaModelMatch([entry], m.shortName)
+    );
+    if (covered) continue;
+    uncovered.push({
+      sourceId: source.id,
+      sourceName: source.name,
+      professionHint: 'software',
+      title: `AI Model Benchmark Release: ${entry.name} scores ${entry.indexScore} on Artificial Analysis Index v5`,
+      url: `https://artificialanalysis.ai/leaderboards/models?model=${slugifyAscii(entry.name)}`,
+      publishedDate: todayIso,
+      summary: `Live Artificial Analysis v5 leaderboard entry: ${entry.rawName} · AA Index ${entry.indexScore}${entry.blendedPriceUsd ? ` · Blended $${entry.blendedPriceUsd}/1M` : ''}${entry.tokensPerSec ? ` · ${entry.tokensPerSec} tok/s` : ''}${entry.contextWindow ? ` · ${entry.contextWindow} context` : ''}.`,
+    });
+    if (uncovered.length >= 6) break;
+  }
+  return uncovered;
+}
+
+export function matchesSourceTopicFilter(item, source) {
+  if (!source?.topicFilter) return true;
+  const text = `${item?.title || ''} ${item?.summary || ''}`;
+  return TOPIC_RELEVANCE_RE.test(text);
+}
+
+export function selectBalancedFeedSlice(
+  rawItems,
+  { maxFeedItems = 120, minPerProfession = 15, focusProfession = null } = {}
+) {
+  if (!Array.isArray(rawItems) || !rawItems.length) return [];
+  const selected = [];
+  const pickedSet = new Set();
+
+  if (focusProfession) {
+    for (const item of rawItems) {
+      if (selected.length >= maxFeedItems) break;
+      if (item.professionHint === focusProfession) {
+        selected.push(item);
+        pickedSet.add(item);
+      }
+    }
+  } else {
+    const takenPerProf = Object.fromEntries(PROFESSIONS.map((p) => [p, 0]));
+    for (const item of rawItems) {
+      if (selected.length >= maxFeedItems) break;
+      const prof = item.professionHint || 'software';
+      if ((takenPerProf[prof] || 0) < minPerProfession) {
+        selected.push(item);
+        pickedSet.add(item);
+        takenPerProf[prof] = (takenPerProf[prof] || 0) + 1;
+      }
+    }
+  }
+
+  for (const item of rawItems) {
+    if (selected.length >= maxFeedItems) break;
+    if (!pickedSet.has(item)) {
+      selected.push(item);
+      pickedSet.add(item);
+    }
+  }
+  return selected;
 }
 
 async function fetchHnPrimaryItems(source, maxAgeDays = 180) {
@@ -278,23 +443,47 @@ function parseAnthropicSitemap(xml, source, maxAgeDays = 180) {
 }
 
 export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {}) {
-  const results = await Promise.allSettled(
-    PRIMARY_FEED_SOURCES.map(async (source) => {
-      try {
-        if (source.type === 'pubmed') return await fetchPubMedItems(source);
-        if (source.type === 'hn-algolia' || source.type === 'hn-algolia-6m') {
-          return await fetchHnPrimaryItems(source, maxAgeDays);
-        }
+  const pubmedSources = PRIMARY_FEED_SOURCES.filter((s) => s.type === 'pubmed');
+  const parallelSources = PRIMARY_FEED_SOURCES.filter((s) => s.type !== 'pubmed');
+
+  const pollSingleSource = async (source) => {
+    try {
+      let fetched = [];
+      if (source.type === 'pubmed') fetched = await fetchPubMedItems(source);
+      else if (source.type === 'hf-papers') fetched = await fetchHfDailyPapers(source);
+      else if (source.type === 'medrxiv') fetched = await fetchMedRxivItems(source);
+      else if (source.type === 'federalregister') fetched = await fetchFederalRegisterItems(source);
+      else if (source.type === 'aa-leaderboard') fetched = await fetchAaDiscoveryItems(source);
+      else if (source.type === 'hn-algolia' || source.type === 'hn-algolia-6m') {
+        fetched = await fetchHnPrimaryItems(source, maxAgeDays);
+      } else {
         const text = await fetchText(source.url);
-        if (source.type === 'claude-articles') return parseClaudeArticles(text, source);
-        if (source.type === 'anthropic-sitemap') return parseAnthropicSitemap(text, source, maxAgeDays);
-        return source.type === 'atom' ? parseAtomEntries(text, source) : parseRssItems(text, source);
-      } catch (err) {
-        console.warn(`[01 SCOUT] Feed skipped (${source.id}): ${err.message}`);
-        return [];
+        if (source.type === 'claude-articles') fetched = parseClaudeArticles(text, source);
+        else if (source.type === 'anthropic-sitemap') fetched = parseAnthropicSitemap(text, source, maxAgeDays);
+        else fetched = source.type === 'atom' ? parseAtomEntries(text, source) : parseRssItems(text, source);
       }
-    })
-  );
+      return fetched.filter((item) => matchesSourceTopicFilter(item, source));
+    } catch (err) {
+      console.warn(`[01 SCOUT] Feed skipped (${source.id}): ${err.message}`);
+      return [];
+    }
+  };
+
+  // NCBI E-utilities enforces 3 req/s without an API key; serialize PubMed calls to avoid HTTP 429.
+  const pubmedPromise = (async () => {
+    const out = [];
+    for (let i = 0; i < pubmedSources.length; i += 1) {
+      if (i > 0) await new Promise((r) => setTimeout(r, 450));
+      out.push({ status: 'fulfilled', value: await pollSingleSource(pubmedSources[i]) });
+    }
+    return out;
+  })();
+
+  const [parallelResults, pubmedResults] = await Promise.all([
+    Promise.allSettled(parallelSources.map(pollSingleSource)),
+    pubmedPromise,
+  ]);
+  const results = [...parallelResults, ...pubmedResults];
 
   const seenUrls = new Set();
   const freshBuckets = [];
@@ -331,7 +520,7 @@ export async function fetchAllPrimaryFeeds(inventory, { maxAgeDays = 180 } = {})
 
 export async function runScout(llm, inventory, opts = {}) {
   const maxAgeDays = Number(opts.lookbackDays || process.env.ATMACALOG_LOOKBACK_DAYS || 180);
-  const maxFeedItems = Number(opts.maxFeedItems || process.env.ATMACALOG_SCOUT_FEED_LIMIT || 90);
+  const maxFeedItems = Number(opts.maxFeedItems || process.env.ATMACALOG_SCOUT_FEED_LIMIT || 120);
   const maxCandidates = Number(opts.maxCandidates || process.env.ATMACALOG_MAX_CANDIDATES || 12);
   console.log(`\n[01 SCOUT] Polling primary sources (6h fresh-first sweep | lookback: ${maxAgeDays}d | maxFeedItems: ${maxFeedItems} | maxCandidates: ${maxCandidates})...`);
 
@@ -342,7 +531,12 @@ export async function runScout(llm, inventory, opts = {}) {
     return [];
   }
 
-  const allowedUrlSet = new Set(rawItems.map((i) => normalizeUrl(i.url)));
+  const slicedFeedItems = selectBalancedFeedSlice(rawItems, {
+    maxFeedItems,
+    minPerProfession: 15,
+    focusProfession: opts.profession || null,
+  });
+  const allowedUrlSet = new Set(slicedFeedItems.map((i) => normalizeUrl(i.url)));
 
   const focusBlock = opts.topic
     ? `Manual topic override requested: "${opts.topic}". Prefer matching primary items from the feed list below if relevant.`
@@ -369,7 +563,7 @@ ALREADY PUBLISHED IN ATMACALOG (MUST NOT DUPLICATE):
 ${inventory.existingTitles.map((t) => `- ${t}`).join('\n')}
 
 FETCHED PRIMARY-SOURCE ITEMS:
-${JSON.stringify(rawItems.slice(0, maxFeedItems), null, 2)}
+${JSON.stringify(slicedFeedItems, null, 2)}
 `.trim();
 
   const parsed = await llm.generateJson({
