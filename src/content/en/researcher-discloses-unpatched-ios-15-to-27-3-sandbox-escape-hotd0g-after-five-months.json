@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-417",
+  "translationKey": "hotd0g-ios-sandbox-escape-zero-day-2026",
+  "lang": "en",
+  "slug": "researcher-discloses-unpatched-ios-15-to-27-3-sandbox-escape-hotd0g-after-five-months",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "gundemTitle": "researcher drops unpatched ios 15 to 27.3 sandbox escape hotd0g after 5 months",
+  "title": "Researcher Discloses Unpatched iOS 15–27.3 Sandbox Escape Hotd0g After Five Months",
+  "subtitle": "Public proof-of-concept chains missing bookmark checks in siriactionsd with path traversal to read and write mobile app containers.",
+  "sourcePlatforms": [
+    "GitHub",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "GitHub repo publishes Hotd0g zero-day PoC for iOS 15.0–27.3 RC",
+      "detail": "Author disclosed the chain five months after reporting it on July 24, 2026 with no Apple fix."
+    },
+    "commoditized": {
+      "headline": "Assuming app sandbox isolation holds across XPC bookmark handlers",
+      "detail": "resolveBookmarkData skips allowFileBookmarksAccess and signature checks, letting forged bookmarks resolve other containers."
+    },
+    "newValue": {
+      "headline": "Audit XPC entitlements and isolate sensitive app container secrets",
+      "detail": "Mobile teams keep sensitive tokens strictly in Keychain and monitor anomalous Shortcuts or FileProvider calls."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Security researcher lostfnm published [Hotd0g](https://github.com/lostfnm/hotd0g) on GitHub after reporting the vulnerability to Apple on July 24, 2026 with no patch issued after five months.",
+      "The unpatched sandbox escape affects iOS 15.0 through 27.3 RC, letting a local app read and write mobile-owned files under app Containers, Media, and Library."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The bug stems from an unchecked XPC method in siriactionsd, which coordinates Shortcuts tasks as the mobile user. While neighboring methods enforce allowFileBookmarksAccess, resolveBookmarkData accepts caller-supplied bookmark blobs without checking entitlements or verifying the HMAC-SHA256 blob across providers.",
+      "By pairing that bypass with a PhotosFileProvider path traversal and LocalStorage inode resolution, an app can escape its container into other apps’ data directories and mobile media libraries. Keychain, TCC permissions, and live Health databases remain outside reach."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "iOS Developers",
+        "title": "Verify no sensitive credentials sit in Container files",
+        "detail": "Audit app storage so tokens and private keys live exclusively in protected Keychain items rather than plain app directories."
+      },
+      {
+        "timeframe": "Enterprise Security",
+        "title": "Restrict sideloaded or untrusted apps on managed fleets",
+        "detail": "Tighten MDM app allowlists and watch Apple release notes for a siriactionsd and PhotosFileProvider patch."
+      }
+    ],
+    "watchOut": "Exploitation requires local code execution via an installed app and cannot directly read Keychain, TCC, or live Health data, though Apple has not yet shipped a fix."
+  },
+  "mentalModel": "One missing entitlement check in a privileged XPC service can undo app container isolation even while Keychain holds.",
+  "sources": [
+    {
+      "name": "lostfnm. (2026, December 11). hotd0g: iOS 15.0 to 27.3 RC sandbox escape zero-day proof of concept. GitHub.",
+      "type": "Security Vulnerability Disclosure",
+      "url": "https://github.com/lostfnm/hotd0g"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "SIG-2026-412",
+  "translationKey": "nvidia-nemotron-3-5-decision-launch-2026",
+  "lang": "tr",
+  "slug": "nvidia-ajanlar-icin-acik-8b-nemotron-3-5-decision-modelini-yayinladi",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "gundemTitle": "nvidia ajan yonlendirme icin 18 ms gecikmeli acik 8b nemotron 3.5 decision modelini cikardi",
+  "title": "NVIDIA, Hızlı Ajan Kontrolü İçin Açık 8B Nemotron 3.5 Decision Modelini Yayınladı",
+  "subtitle": "Metin üretmeden tek geçişte karar veren 8,5B model, 18 milisaniyelik gecikmeyle Hugging Face liderlik tablosunun zirvesine yerleşti.",
+  "sourcePlatforms": [
+    "NVIDIA",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "verdict": {
+    "score": "18 ms · 8B Açık",
+    "label": "5B–10B Karar Hızı Lideri",
+    "summary": "RTX PRO 6000 üzerinde 18 ms ortanca gecikmeye ulaşıyor ve 0,48 saniyede daha fazla sızıntı yakalıyor; AA Index v5 ölçümü bekleniyor.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index (Decision Index ~66)",
+        "baseline": "Metin üretmeyen sınıflandırıcı mimari"
+      },
+      {
+        "metric": "Karar Gecikmesi (RTX PRO 6000)",
+        "candidate": "18 ms ortanca (5B–10B en hızlı)",
+        "baseline": "Thoughtworks Nemotron 3.5 Lightning: 14,2 sn/mesaj"
+      },
+      {
+        "metric": "Thoughtworks Güvenlik Testi",
+        "candidate": "59/66 enjeksiyon · 72/72 veri (0,48 sn)",
+        "baseline": "Lightning modelini 29 kat hızla geride bıraktı"
+      },
+      {
+        "metric": "SAP Fatura Ayrıştırma",
+        "candidate": "%98,7 doğruluk (4.062 karar)",
+        "baseline": "Mükerrer fatura yakalamada %100'e yakın başarı"
+      },
+      {
+        "metric": "Ağırlıklar ve Bağlam Penceresi",
+        "candidate": "8,49B param · 128K bağlam (BF16/NVFP4)",
+        "baseline": "OpenMDW-1.1 lisansı · vLLM, SGLang, llama.cpp"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NVIDIA açık ağırlıklı Nemotron 3.5 Decision 8B sürümünü yayınladı",
+      "detail": "128K bağlamla durum, soru ve seçenekleri hızlı veya hassas modda tek geçişte puanlıyor."
+    },
+    "commoditized": {
+      "headline": "Evet/hayır ajan kontrollerinde yavaş metin modelleri çalıştırmak",
+      "detail": "Karar çağrıları şimdiden OpenRouter trafiğinin yüzde 20'sini aştı ve metin ayrıştırma katmanlarının yerini alıyor."
+    },
+    "newValue": {
+      "headline": "Düşük güven puanlı adımları büyük modele aktaran olasılık katmanı",
+      "detail": "Ekipler NeMo AutoModel ile birkaç saatte ince ayar yapıp yalnızca belirsiz kararları üst modele yönlendiriyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "NVIDIA, 15 Aralık'ta ajan yönlendirme, güvenlik kontrolü ve belge ayrıştırma için geliştirilen açık ağırlıklı 8B modeli [Nemotron 3.5 Decision](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/) sürümünü yayınladı.",
+      "Model yanıt yazmak yerine durumu, soruyu ve seçenekleri tek seferde okuyarak bir iş istasyonu GPU üzerinde 18 milisaniyede kesin olasılık puanları üretiyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Çok adımlı ajanlar araç seçimi, istem enjeksiyonu taraması ve politika kontrolü gibi küçük kararlarda büyük zaman kaybediyor. NVIDIA tarafından paylaşılan OpenRouter verilerine göre özel karar çağrıları Eylül sonrasında toplam trafiğin yüzde 20'sini geçti.",
+      "Çift yönlü 8,49B mimarisiyle [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) üzerinde BF16 ve NVFP4 biçimlerinde açılan model, Thoughtworks, SAP, CrowdStrike ve Docusign testlerinde yüksek hız ve kolay LoRA uyumu gösterdi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "İkili politika kontrollerini sohbet modellerinden ayırın",
+        "detail": "Metin ayrıştırmanın gecikme yarattığı enjeksiyon taraması ve araç seçimi adımlarında 8B NVFP4 sürümünü ölçün."
+      },
+      {
+        "timeframe": "Eşik Ayarı",
+        "title": "Üst modele devir için güven eşikleri belirleyin",
+        "detail": "Aynı durumdaki çoklu sorular için hızlı modu kullanın ve düşük olasılık skorlarını büyük muhakeme modellerine aktarın."
+      }
+    ],
+    "watchOut": "Model yalnızca tanımlı seçeneklere puan verdiği için açık uçlu karmaşık muhakeme gerektiren adımlarda üst modele devir şart ve AA Intelligence Index v5 puanı burada geçerli değil."
+  },
+  "mentalModel": "Ajan adımlarındaki metin üretimini tek geçişli olasılık puanlamasıyla değiştirmek en büyük gecikme yükünü ortadan kaldırıyor.",
+  "sources": [
+    {
+      "name": "Karpas, U., Maghoumi, M., & Motamedi, M. (2026, December 15). NVIDIA Nemotron 3.5 Decision brings fast, accurate decisions to AI agents. NVIDIA Technical Blog.",
+      "type": "Official Model Release",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+    },
+    {
+      "name": "NVIDIA. (2026, December 15). nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 model card [OpenMDW-1.1 license]. Hugging Face.",
+      "type": "Open-Weight Release",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+    }
+  ]
+}

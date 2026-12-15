@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-417",
+  "translationKey": "hotd0g-ios-sandbox-escape-zero-day-2026",
+  "lang": "tr",
+  "slug": "arastirmaci-bes-aydir-yamanmayan-ios-15-27-3-sandbox-kacisi-hotd0g-acigini-yayinladi",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "gundemTitle": "arastirmaci bes aydir yamanmayan ios 15-27.3 sandbox kacisi hotd0g acigini paylasti",
+  "title": "Araştırmacı Beş Aydır Yamanmayan iOS 15–27.3 Sandbox Kaçışı Hotd0g Açığını Yayınladı",
+  "subtitle": "Paylaşılan PoC kodu siriactionsd içindeki eksik yetki kontrolünü dizin aşımıyla birleştirerek diğer uygulamaların klasörlerine erişiyor.",
+  "sourcePlatforms": [
+    "GitHub",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "GitHub üzerinde iOS 15.0–27.3 RC için Hotd0g zero-day PoC açıldı",
+      "detail": "24 Temmuz 2026 bildiriminden beş ay sonra Apple yaması gelmeyince kamuya açıklandı."
+    },
+    "commoditized": {
+      "headline": "XPC yer imi işleyicilerinin uygulama yalıtımını otomatik koruduğunu varsaymak",
+      "detail": "resolveBookmarkData yöntemi allowFileBookmarksAccess ve HMAC doğrulamasını atlayarak başka klasörleri çözüyor."
+    },
+    "newValue": {
+      "headline": "Hassas verileri yalnızca Keychain içinde tutup MDM listelerini sıkılaştırmak",
+      "detail": "Mobil ekipler gizli anahtarları dosya sisteminden çıkarıyor ve güvenilmeyen uygulamaları kurumsal cihazlarda engelliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Güvenlik araştırmacısı lostfnm, 24 Temmuz 2026'da Apple'a bildirdiği açığın beş ay boyunca yamanmaması üzerine [Hotd0g](https://github.com/lostfnm/hotd0g) kavram kanıtını GitHub üzerinde yayımladı.",
+      "iOS 15.0 ile 27.3 RC arasındaki sürümleri etkileyen açık, yerel bir uygulamanın Containers, Media ve Library altındaki dosyalara okuma ve yazma erişimi almasını sağlıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Sorun, Kestirmeler servisini mobile kullanıcısıyla yöneten siriactionsd içindeki denetimsiz bir XPC çağrısından doğuyor. Benzer yöntemler allowFileBookmarksAccess iznini kontrol ederken resolveBookmarkData dışarıdan verilen yer imini yetki ve sağlayıcı arası HMAC imzası doğrulamadan çözüyor.",
+      "Bu açık PhotosFileProvider dizin aşımı ve LocalStorage inode çözümüyle birleştiğinde yerel bir uygulama diğer uygulamaların veri klasörlerine ulaşabiliyor. Keychain, TCC izinleri ve canlı Sağlık verileri ise bu erişimin dışında kalıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "iOS Ekipleri",
+        "title": "Uygulama klasörlerinde hassas anahtar tutmadığınızı doğrulayın",
+        "detail": "Oturum jetonları ve özel anahtarların düz dosya yerine yalnızca korumalı Keychain alanında durduğundan emin olun."
+      },
+      {
+        "timeframe": "Kurumsal Güvenlik",
+        "title": "Yönetilen cihazlarda dış kaynaklı uygulama yüklemelerini kısıtlayın",
+        "detail": "MDM izin listelerini daraltın ve siriactionsd ile PhotosFileProvider yamaları için Apple güvenlik notlarını izleyin."
+      }
+    ],
+    "watchOut": "Sömürü için cihazda çalışan yerel bir uygulama gerekiyor ve Keychain ile TCC verilerine ulaşılamıyor ancak henüz resmi bir Apple yaması yok."
+  },
+  "mentalModel": "Ayrıcalıklı bir XPC servisindeki tek eksik yetki kontrolü, Keychain sağlam kalsa bile uygulama klasörü yalıtımını bozabiliyor.",
+  "sources": [
+    {
+      "name": "lostfnm. (2026, December 11). hotd0g: iOS 15.0 to 27.3 RC sandbox escape zero-day proof of concept. GitHub.",
+      "type": "Security Vulnerability Disclosure",
+      "url": "https://github.com/lostfnm/hotd0g"
+    }
+  ]
+}

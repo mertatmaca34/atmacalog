@@ -1,0 +1,112 @@
+{
+  "id": "SIG-2026-412",
+  "translationKey": "nvidia-nemotron-3-5-decision-launch-2026",
+  "lang": "de",
+  "slug": "nvidia-veroeffentlicht-offenes-8b-modell-nemotron-3-5-decision",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "gundemTitle": "nvidia startet offenes 8b-modell nemotron 3.5 decision mit 18 ms latenz",
+  "title": "NVIDIA startet offenes 8B-Modell Nemotron 3.5 Decision für Agenten-Routing",
+  "subtitle": "Das nicht-generative 8,5B-Modell bewertet feste Agenten-Optionen in 18 Millisekunden ohne Textausgabe und führt auf Hugging Face.",
+  "sourcePlatforms": [
+    "NVIDIA",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "verdict": {
+    "score": "18 ms · 8B Offen",
+    "label": "Schnellstes 5B–10B Entscheidungsmodell",
+    "summary": "Erreicht 18 ms Medianlatenz auf RTX PRO 6000 und erkennt mehr Injections in 0,48 s als Reasoning-Modelle in 14,2 s; AA Index v5 offen.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index (Decision Index ~66)",
+        "baseline": "Nicht-generative Klassifikationsarchitektur"
+      },
+      {
+        "metric": "Entscheidungslatenz (RTX PRO 6000)",
+        "candidate": "18 ms Median (schnellstes 5B–10B)",
+        "baseline": "Thoughtworks Nemotron 3.5 Lightning: 14,2 s/Nachricht"
+      },
+      {
+        "metric": "Thoughtworks Sicherheits-Check",
+        "candidate": "59/66 Injections · 72/72 PII (0,48 s)",
+        "baseline": "Übertrifft Lightning bei 29-fach höherer Geschwindigkeit"
+      },
+      {
+        "metric": "SAP Rechnungs-Triage",
+        "candidate": "98,7% Genauigkeit (4.062 Fälle)",
+        "baseline": "Nahezu 100% Erkennung doppelter Rechnungen"
+      },
+      {
+        "metric": "Gewichte & Kontextfenster",
+        "candidate": "8,49B Param. · 128K Kontext (BF16/NVFP4)",
+        "baseline": "OpenMDW-1.1 Lizenz · vLLM, SGLang, llama.cpp"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NVIDIA öffnet Gewichte von Nemotron 3.5 Decision 8B",
+      "detail": "Bewertet Zustand, Frage und Optionen in einem Durchlauf mit 128K Kontext im Fast- oder Accurate-Modus."
+    },
+    "commoditized": {
+      "headline": "Teure Text-Tokens für einfache Ja/Nein-Prüfungen in Agenten",
+      "detail": "Entscheidungsaufrufe machen bereits über 20% des OpenRouter-Traffics aus und verdrängen langsame Parser-Schleifen."
+    },
+    "newValue": {
+      "headline": "Kalibrierte Wahrscheinlichkeiten für gezielte Eskalation",
+      "detail": "Teams trainieren eigene Regeln in Stunden per NeMo AutoModel nach und leiten unsichere Fälle weiter."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "NVIDIA hat am 15. Dezember [Nemotron 3.5 Decision](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/) als offenes 8B-Modell für schnelles Werkzeug-Routing, Sicherheitsprüfungen und Dokumenten-Triage veröffentlicht.",
+      "Statt Text zu generieren, liest das Modell Zustand, Frage und Antwortoptionen gleichzeitig und liefert in 18 Millisekunden auf einer Workstation-GPU exakte Wahrscheinlichkeiten."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mehrstufige Agenten verlieren viel Zeit durch wiederkehrende Prüfungen wie Tool-Auswahl, Prompt-Injection-Filter oder Freigabelogik. Laut von NVIDIA zitierten OpenRouter-Daten überschreiten spezielle Entscheidungsaufrufe bereits 20% aller Anfragen.",
+      "Das bidirektionale 8,49B-Modell steht auf [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) in BF16 und NVFP4 bereit. Praxistests von Thoughtworks, SAP, CrowdStrike und Docusign zeigen hohe Trefferquoten und schnelles LoRA-Feintuning."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Binäre Policy-Gates von Chat-Modellen abziehen",
+        "detail": "Teste den 8B-NVFP4-Checkpoint für Injection-Checks und Tool-Routing dort, wo Text-Parsing Latenz kostet."
+      },
+      {
+        "timeframe": "Kalibrierung",
+        "title": "Schwellenwerte für Eskalation definieren",
+        "detail": "Nutze den Fast-Modus für parallele Fragen und reiche knappe Wahrscheinlichkeiten an große Reasoning-Modelle weiter."
+      }
+    ],
+    "watchOut": "Da nur vordefinierte Optionen bewertet werden, brauchen offene Problemstellungen weiterhin größere Modelle; der klassische AA Intelligence Index v5 greift hier nicht."
+  },
+  "mentalModel": "Einzelpass-Wahrscheinlichkeiten ersetzen teure Textschleifen und beseitigen den größten Latenzengpass in Agenten.",
+  "sources": [
+    {
+      "name": "Karpas, U., Maghoumi, M., & Motamedi, M. (2026, December 15). NVIDIA Nemotron 3.5 Decision brings fast, accurate decisions to AI agents. NVIDIA Technical Blog.",
+      "type": "Official Model Release",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+    },
+    {
+      "name": "NVIDIA. (2026, December 15). nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 model card [OpenMDW-1.1 license]. Hugging Face.",
+      "type": "Open-Weight Release",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+    }
+  ]
+}

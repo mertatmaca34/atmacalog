@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-417",
+  "translationKey": "hotd0g-ios-sandbox-escape-zero-day-2026",
+  "lang": "es",
+  "slug": "investigador-publica-hotd0g-escape-de-sandbox-sin-parche-en-ios-15-a-27-3",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-11",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "gundemTitle": "investigador publica el zero-day hotd0g de escape de sandbox en ios 15 a 27.3",
+  "title": "Investigador publica Hotd0g, un escape de sandbox sin parche en iOS 15 a 27.3",
+  "subtitle": "La prueba de concepto encadena un fallo en siriactionsd con salto de ruta para leer y escribir contenedores de otras apps.",
+  "sourcePlatforms": [
+    "GitHub",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "GitHub publica PoC del zero-day Hotd0g para iOS 15.0–27.3 RC",
+      "detail": "El autor divulgó la cadena cinco meses después de reportarla el 24 de julio de 2026 sin parche de Apple."
+    },
+    "commoditized": {
+      "headline": "Dar por garantizado el aislamiento del sandbox en servicios XPC",
+      "detail": "resolveBookmarkData omite allowFileBookmarksAccess y la validación HMAC, abriendo acceso a otros contenedores."
+    },
+    "newValue": {
+      "headline": "Mover secretos fuera de Containers y endurecer listas MDM",
+      "detail": "Los equipos mantienen credenciales en Keychain y restringen apps no confiables mientras esperan el parche."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El investigador lostfnm publicó [Hotd0g](https://github.com/lostfnm/hotd0g) en GitHub cinco meses después de reportar el fallo a Apple el 24 de julio de 2026 sin recibir corrección.",
+      "El escape de sandbox sin parche afecta desde iOS 15.0 hasta 27.3 RC y permite a una app local leer y escribir archivos bajo Containers, Media y Library."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La vulnerabilidad nace en siriactionsd, el servicio XPC de Atajos que corre bajo el usuario mobile. Mientras otros métodos verifican allowFileBookmarksAccess, resolveBookmarkData acepta marcadores del cliente sin comprobar permisos ni validar la firma HMAC al cambiar el proveedor.",
+      "Al encadenar ese desvío con un salto de ruta en PhotosFileProvider y resolución de inodos en LocalStorage, una app accede a directorios de otras aplicaciones. Keychain, los permisos TCC y la base activa de Salud quedan fuera del alcance."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Desarrolladores iOS",
+        "title": "Confirmar que no queden secretos en archivos de Container",
+        "detail": "Audita el almacenamiento local para que tokens y claves vivan solo en Keychain y nunca en carpetas planas."
+      },
+      {
+        "timeframe": "Seguridad MDM",
+        "title": "Limitar aplicaciones externas en flotas corporativas",
+        "detail": "Restringe instalaciones no aprobadas y vigila los avisos de Apple para parches en siriactionsd y PhotosFileProvider."
+      }
+    ],
+    "watchOut": "Exige ejecución local mediante una app instalada y no alcanza Keychain, TCC ni Salud activa, pero sigue sin parche oficial."
+  },
+  "mentalModel": "Una sola comprobación omitida en un servicio XPC basta para romper el aislamiento entre carpetas de aplicaciones.",
+  "sources": [
+    {
+      "name": "lostfnm. (2026, December 11). hotd0g: iOS 15.0 to 27.3 RC sandbox escape zero-day proof of concept. GitHub.",
+      "type": "Security Vulnerability Disclosure",
+      "url": "https://github.com/lostfnm/hotd0g"
+    }
+  ]
+}
