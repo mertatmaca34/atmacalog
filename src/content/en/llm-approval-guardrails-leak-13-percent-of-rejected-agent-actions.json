@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-402",
+  "translationKey": "llm-guardrail-human-approvals-production-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv (cs.HC)",
+    "AAAI-27 Workshop"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "llm-approval-guardrails-leak-13-percent-of-rejected-agent-actions",
+  "gundemTitle": "llm guardrails skip 33% of agent approvals yet let through 13.1% of rejected actions",
+  "title": "LLM Guardrails Save a Third of Approvals While Passing 13% of Rejected Calls",
+  "subtitle": "Across 1,540 production agent requests, the strongest LLM reviewer skipped 33.2% of human checks yet leaked 13.1% of human-declined actions.",
+  "shift": {
+    "trigger": {
+      "headline": "AAAI-27 study audits nine LLMs on 1,540 production approval logs",
+      "detail": "Researchers replayed real human decisions across 24 agent task types, where operators had rejected 21.8% of tool calls."
+    },
+    "commoditized": {
+      "headline": "Replacing deterministic approval rules with generic risk prompts",
+      "detail": "Even the top model held routine daily client reports (96.8% human-approved) because prompts flagged external messages."
+    },
+    "newValue": {
+      "headline": "Task-specific allowlists instead of zero-leak LLM gatekeepers",
+      "detail": "Enforcing zero false negatives saved almost no reviews (best AUC 0.73), proving teams must price leakage risk explicitly."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "An [AAAI-27 workshop study](https://arxiv.org/abs/2612.21585v1) evaluated nine LLMs and LlamaFirewall across 1,540 production agent approval requests spanning 24 workflow types.",
+      "The best guardrail cut human reviews by 33.2% yet auto-approved 13.1% of calls humans had rejected, while zero-error thresholds saved almost no effort."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agent platforms pause tool calls with external side effects so humans can approve them, creating heavy review queues. Many engineering teams insert an LLM judge to auto-clear low-risk calls.",
+      "Testing [live operational logs](https://arxiv.org/html/2612.21585v1) across Claude 4.5 and 4.6, Gemma 3, Qwen3, and gpt-oss models exposed sharp limits. Human rejection rates swung from 2% to 89% across tasks, yet generic risk prompts separated approved from rejected calls at just 0.73 AUC.",
+      "Nearly half of the valid calls blocked by the strongest model were routine daily client reports, which humans approved 96.8% of the time. Task-level policy rules work far better than blanket LLM risk scoring."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Auto-approve low-risk workflows via deterministic policies",
+        "detail": "Use historical rejection rates per task type to whitelist routine reports instead of burning LLM tokens on generic risk prompts."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Set an explicit false-negative budget before enabling AI triage",
+        "detail": "Measure how many harmful tool calls your team can tolerate bypassing review, since zero-leak thresholds eliminate automation gains."
+      }
+    ],
+    "watchOut": "The dataset reflects one ad-operations platform across 24 task types and used past human choices rather than independent safety ground truth."
+  },
+  "mentalModel": "LLM approval filters save human clicks only when teams accept missed rejections, so routine tasks belong on explicit allowlists.",
+  "sources": [
+    {
+      "name": "Miyamoto, R., & Watanabe, I. (2026, December 14). How many human approvals can an LLM guardrail save? A case study on production agent logs. arXiv:2612.21585 (accepted at AAAI-27 Workshop on Human-AI Collaboration).",
+      "type": "Production Log Case Study",
+      "url": "https://arxiv.org/abs/2612.21585v1"
+    }
+  ]
+}

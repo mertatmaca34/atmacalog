@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-404",
+  "translationKey": "swe-agent-critic-disagreement-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (cs.SE)",
+    "Pre-Registered SWE Benchmark Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "coklu-elestirmen-uyumsuzlugu-kodlama-ajanlarinin-sessiz-hatalarini-yakalayamiyor",
+  "gundemTitle": "elestirmen uyumsuzlugu ajan yamalarindaki yuzde 35 ila 45 sessiz hatada yazi tura atti",
+  "title": "Çoklu eleştirmen uyumsuzluğu ajanların sessiz kod hatalarını yakalayamıyor",
+  "subtitle": "Ön kayıtlı SWE-bench denetimi, seçilen ajan yamalarının %35 ve %45 oranında gerçek testlerden kaldığını ve model uyuşmazlığının etkisiz olduğunu gösterdi.",
+  "shift": {
+    "trigger": {
+      "headline": "Ön kayıtlı denetim SWE-bench üzerinde dört eleştirmeni ölçtü",
+      "detail": "Seçici modelin onayladığı kodlama ajanı çıktıları, Verified ve Multilingual kıyaslamalarındaki gerçek test paketleriyle karşılaştırıldı."
+    },
+    "commoditized": {
+      "headline": "Ödül modelleri arasındaki görüş ayrılığını hata alarmı saymak",
+      "detail": "Dört bağımsız modelin uyumsuzluğu 0,508 ve 0,565 AUROC ile yazı turaya yakın kaldı ve seçiciye eklendiğinde tespiti düşürdü."
+    },
+    "newValue": {
+      "headline": "Küme ayrışması yerine gerçek test çalıştırma veya tek güçlü hakem",
+      "detail": "Tek bir güçlü hakemin puanı hata tespitini 0,17 AUROC artırırken, buna uyumsuzluk ölçütü eklemek başarıyı geriletti."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "14 Aralık tarihli [ön kayıtlı kıyaslama denetimi](https://arxiv.org/abs/2612.22849v1), iki SWE test setinde seçici modelin onayladığı kodlama ajanı yamalarını gerçek testlerle kontrol etti.",
+      "Onaylanan yamaların %35 ile %45’i proje testlerinden geçemedi ve dört eleştirmen model arasındaki görüş ayrılığı bu hataları rastgele tahminden iyi ayırt edemedi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Kodlama ajanları aynı hatayı çözmek için birden fazla deneme yaptığında, aradaki seçici model en iyi yamayı seçer. Birçok ekip ikincil eleştirmen modelleri arasındaki anlaşmazlığın hatalı seçimleri ele vereceğini umuyor.",
+      "SWE-bench Verified ve Multilingual üzerinde gerçek test çalıştırması bu kısayolu boşa çıkardı. Dört bağımsız ödül modelinin uyumsuzluğu tek başına 0,508 ve 0,565 AUROC puanında kaldı; seçiciye eklendiğinde ise tespiti eksi 0,076 ve eksi 0,022 geriletti.",
+      "Sonradan yapılan incelemede tek bir güçlü hakem hata tespitini 0,17 AUROC yükseltti, fakat uyumsuzluk eklenince bu artış düştü. Gerçek test çalıştırmak ve tek güçlü denetçi kullanmak çok daha verimli."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Ajan yönlendiricilerden model uyumsuzluk alarmlarını kaldırın",
+        "detail": "Birincil seçiciyi geçemeyen çoklu ödül modeli varyans kontrollerini devreden çıkarıp gereksiz gecikmeyi azaltın."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "Gerçek test çalıştırmayı tek güçlü hakemle birleştirin",
+        "detail": "Ajan yamalarını kabul etmeden önce proje testlerini çalıştırın ve ek inceleme bütçesini tek bir güçlü modele ayırın."
+      }
+    ],
+    "watchOut": "Araştırma ön kayıtlı tasarımda anlamlı bir kazanç saptanamamasını (+0,12 AUROC üst sınırı) raporluyor; tüm ortamlarda sıfır etkiyi kesinlemiyor."
+  },
+  "mentalModel": "Eleştirmen modelleri arasındaki uyumsuzluk kodun doğruluğunu değil model gürültüsünü ölçer; gerçek testlere güvenin.",
+  "sources": [
+    {
+      "name": "Morante, J. (2026, December 14). Auditing the winner: An upper bound on what critic disagreement adds beyond the selector on SWE-agent trajectories. arXiv:2612.22849.",
+      "type": "Ön Kayıtlı Kıyaslama Denetimi",
+      "url": "https://arxiv.org/abs/2612.22849v1"
+    }
+  ]
+}

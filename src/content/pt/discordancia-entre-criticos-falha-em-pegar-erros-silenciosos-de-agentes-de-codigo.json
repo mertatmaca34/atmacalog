@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-404",
+  "translationKey": "swe-agent-critic-disagreement-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (cs.SE)",
+    "Pre-Registered SWE Benchmark Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "discordancia-entre-criticos-falha-em-pegar-erros-silenciosos-de-agentes-de-codigo",
+  "gundemTitle": "discordancia entre criticos falha diante de 35% a 45% de erros silenciosos em agentes",
+  "title": "Discordância entre críticos falha ao detectar erros silenciosos de agentes de código",
+  "subtitle": "Auditoria pré-registrada no SWE-bench revela que 35% e 45% dos patches escolhidos falham nos testes reais enquanto o desacordo beira o acaso.",
+  "shift": {
+    "trigger": {
+      "headline": "Auditoria pré-registrada testa quatro críticos no SWE-bench",
+      "detail": "Pesquisa confrontou trajetórias escolhidas pelo seletor contra suítes reais de testes nos conjuntos Verified e Multilingual."
+    },
+    "commoditized": {
+      "headline": "Sinalizar patches ruins pela divergência entre modelos avaliadores",
+      "detail": "O desacordo entre quatro críticos marcou 0,508 e 0,565 de AUROC e piorou a detecção quando somado ao seletor."
+    },
+    "newValue": {
+      "headline": "Execução real de testes ou um único juiz forte sobre variância",
+      "detail": "Um único juiz robusto elevou a detecção em 0,17 AUROC, enquanto somar discordância derrubou o resultado."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Uma [auditoria pré-registrada de 14 de dezembro](https://arxiv.org/abs/2612.22849v1) testou patches de agentes aprovados pelo seletor em dois benchmarks SWE.",
+      "Entre 35% e 45% das correções escolhidas falharam nos testes reais do projeto, e a discordância entre quatro críticos acertou quase como cara ou coroa."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quando um agente tenta corrigir um bug várias vezes, um modelo seletor escolhe a melhor tentativa. Muitas equipes esperam que a divergência entre críticos extras denuncie escolhas ruins.",
+      "Testes executados no SWE-bench Verified e Multilingual desmontaram esse atalho. A discordância entre quatro modelos de recompensa obteve apenas 0,508 e 0,565 de AUROC isolada e alterou a detecção em menos 0,076 e menos 0,022 junto ao seletor.",
+      "Em análise posterior, um único juiz forte adicionou 0,17 AUROC à detecção conjunta, mas somar desacordo reduziu esse ganho. Testes executáveis continuam essenciais."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Remover filtros baseados em variância entre críticos",
+        "detail": "Desative painéis extras que apenas medem discordância entre avaliadores sem superar o seletor principal."
+      },
+      {
+        "timeframe": "Este mês",
+        "title": "Unir execução de testes a um único juiz forte",
+        "detail": "Valide patches na suíte real antes do aceite e direcione o orçamento de revisão para um único modelo forte."
+      }
+    ],
+    "watchOut": "O resultado mostra falha em detectar ganho sob o protocolo pré-registrado (teto de +0,12 AUROC), sem descartar outros cenários."
+  },
+  "mentalModel": "Discordância entre críticos mede ruído entre avaliadores e não correção do código; confie nos testes reais.",
+  "sources": [
+    {
+      "name": "Morante, J. (2026, December 14). Auditing the winner: An upper bound on what critic disagreement adds beyond the selector on SWE-agent trajectories. arXiv:2612.22849.",
+      "type": "Auditoria pré-registrada de benchmark",
+      "url": "https://arxiv.org/abs/2612.22849v1"
+    }
+  ]
+}

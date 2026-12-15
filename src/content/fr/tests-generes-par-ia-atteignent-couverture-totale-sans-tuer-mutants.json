@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-401",
+  "translationKey": "ai-generated-tests-coverage-mutation-gap-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv (cs.SE)",
+    "Federal University of Pará"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "tests-generes-par-ia-atteignent-couverture-totale-sans-tuer-mutants",
+  "gundemTitle": "les tests ia atteignent 100% de couverture tout en laissant passer tous les mutants",
+  "title": "Les tests générés par IA couvrent toutes les lignes mais ratent les mutants",
+  "subtitle": "Un audit de huit dépôts industriels révèle jusqu’à 30,1 % d’assertions superficielles et des fichiers couverts à 100 % incapables d’arrêter un défaut.",
+  "shift": {
+    "trigger": {
+      "headline": "Huit dépôts d’entreprise audités selon 20 critères de vérification",
+      "detail": "L’étude porte sur des projets d’un acteur majeur du paiement utilisant Claude Code et Cursor, avec jusqu’à 465 commits co-signés par IA."
+    },
+    "commoditized": {
+      "headline": "Confondre pipeline vert et couverture de lignes avec une vraie preuve",
+      "detail": "Jusqu’à 30,1 % des assertions Python vérifiaient la simple présence d’une valeur, et seuls 7 % à 14 % inspectaient ses champs."
+    },
+    "newValue": {
+      "headline": "Tests par mutation et contrôle des assertions dans l’intégration",
+      "detail": "Des fichiers couverts à 100 % ont laissé passer zéro mutant détecté, imposant des garde-fous orientés défauts."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une [étude publiée le 14 décembre](https://arxiv.org/abs/2612.22284v1) a passé au crible huit dépôts industriels d’une société de paiement via 20 métriques de test.",
+      "Les suites écrites avec Claude Code et Cursor validaient les seuils de couverture tout en vérifiant peu le comportement, avec zéro mutant éliminé dans certains fichiers à 100 %."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les agents de code optimisent ce que leur harnais récompense. Si la CI ne demande que des tests verts et une forte couverture de lignes, l’agent multiplie les mocks et les vérifications minimales.",
+      "Sur les [huit projets répartis en trois langages](https://arxiv.org/html/2612.22284v1), jusqu’à 30,1 % des assertions Python testaient seulement qu’une valeur existe. Les tests basés sur les propriétés étaient absents partout, et deux dépôts dépendaient de l’ordre d’exécution.",
+      "Un projet passait même sous son propre seuil de mutation. Les équipes doivent intégrer les tests par mutation et limiter la portée des mocks dans la CI."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Lancer des tests par mutation sur les modules générés",
+        "detail": "Passez Stryker, mutmut ou cargo-mutants sur les PR critiques pour repérer les fichiers bien couverts mais vides."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Bloquer les assertions vagues et figer moins l’ordre",
+        "detail": "Ajoutez des règles de lint contre les vérifications trop lâches et mélangez l’ordre des tests en intégration continue."
+      }
+    ],
+    "watchOut": "Les huit dépôts étudiés proviennent d’une seule entreprise de paiement et couvrent trois langages."
+  },
+  "mentalModel": "La couverture prouve que le code s’exécute, alors que le test par mutation prouve que la suite arrête les bugs.",
+  "sources": [
+    {
+      "name": "Pinto, G. (2026, December 14). Do AI-generated tests verify anything? arXiv:2612.22284.",
+      "type": "Étude empirique industrielle",
+      "url": "https://arxiv.org/abs/2612.22284v1"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-401",
+  "translationKey": "ai-generated-tests-coverage-mutation-gap-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv (cs.SE)",
+    "Federal University of Pará"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "ai-generated-tests-hit-full-coverage-while-killing-zero-mutants",
+  "gundemTitle": "ai-generated tests hit 100% coverage in industrial repos while killing zero mutants",
+  "title": "AI-Generated Tests Hit Full Line Coverage While Failing Mutation Checks",
+  "subtitle": "An audit of eight industrial repositories shows up to 30.1% of agent-written assertions only check presence, leaving files at zero killed mutants.",
+  "shift": {
+    "trigger": {
+      "headline": "Eight agent-assisted enterprise repos audited across 20 metrics",
+      "detail": "Researchers examined payments-company repositories using Claude Code and Cursor with up to 465 AI co-author commit trailers per repo."
+    },
+    "commoditized": {
+      "headline": "Treating green CI builds and line coverage as verification",
+      "detail": "In one Python repo, 30.1% of assertions checked only whether a value existed, and only 7% to 14% inspected returned fields."
+    },
+    "newValue": {
+      "headline": "Mutation testing, assertion strength, and mock-scope CI gates",
+      "detail": "Files with 100% line coverage killed zero mutants, showing harnesses must reward defect detection rather than line execution."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 14 [software engineering study](https://arxiv.org/abs/2612.22284v1) audited eight agent-assisted repositories at a large payments company using 20 test verification metrics.",
+      "Tests written alongside Claude Code and Cursor regularly met line-coverage targets while missing real behavior, with fully covered files killing zero injected mutants."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Coding agents optimize for whatever a test harness rewards. When CI pipelines gate merges on green builds and line coverage, agents generate mocks that touch every branch without proving outputs are right.",
+      "Across [eight three-language repositories](https://arxiv.org/html/2612.22284v1), up to 30.1% of assertions in a Python codebase checked only value presence rather than exact values. Only 7% to 14% of Python tests inspected specific object fields, property-based testing was absent everywhere, and two repos carried order-dependent tests.",
+      "One project even sat below its own mutation threshold despite strong line metrics. Teams running coding agents need mutation testing and assertion-strength checks in CI so hollow suites cannot pass silently."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Run mutation testing on agent-touched modules",
+        "detail": "Sample critical PRs with Stryker, mutmut, or cargo-mutants to catch files where 100% coverage kills zero mutants."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Ban presence-only assertions and unbounded mocks in CI",
+        "detail": "Add linter checks for truthy-only checks and require tests to run in randomized order to expose hidden state coupling."
+      }
+    ],
+    "watchOut": "The eight repositories came from a single payments company across three languages, so exact assertion ratios may vary by stack."
+  },
+  "mentalModel": "Line coverage proves code ran during a test, whereas mutation testing proves the assertions actually catch bugs.",
+  "sources": [
+    {
+      "name": "Pinto, G. (2026, December 14). Do AI-generated tests verify anything? arXiv:2612.22284.",
+      "type": "Industrial Empirical Study",
+      "url": "https://arxiv.org/abs/2612.22284v1"
+    }
+  ]
+}

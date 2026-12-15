@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-402",
+  "translationKey": "llm-guardrail-human-approvals-production-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv (cs.HC)",
+    "AAAI-27 Workshop"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "guardarrailes-llm-ahorran-tercio-aprobaciones-pero-dejan-pasar-13-por-ciento-rechazadas",
+  "gundemTitle": "guardarrailes llm saltan 33% de aprobaciones pero dejan pasar 13,1% de acciones rechazadas",
+  "title": "Los filtros LLM ahorran un tercio de aprobaciones pero filtran el 13% de rechazos",
+  "subtitle": "Sobre 1.540 solicitudes reales en producción, el mejor revisor LLM evitó el 33,2% de revisiones humanas pero dejó pasar el 13,1% de peticiones denegadas.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudio de AAAI-27 prueba nueve LLM en 1.540 logs reales",
+      "detail": "Se evaluaron decisiones humanas de 24 tipos de tareas en producción, donde los operadores habían rechazado el 21,8% de llamadas."
+    },
+    "commoditized": {
+      "headline": "Sustituir reglas deterministas de permisos por prompts genéricos",
+      "detail": "El mejor modelo retuvo informes diarios rutinarios aprobados en un 96,8% solo por implicar envío externo."
+    },
+    "newValue": {
+      "headline": "Listas blancas por tipo de tarea en lugar de filtros LLM globales",
+      "detail": "Exigir cero falsos negativos no ahorró casi ninguna revisión (AUC máximo 0,73), obligando a definir umbrales explícitos de riesgo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [estudio aceptado en AAAI-27](https://arxiv.org/abs/2612.21585v1) evaluó nueve modelos LLM y LlamaFirewall sobre 1.540 solicitudes reales de aprobación en 24 flujos.",
+      "El mejor filtro redujo un 33,2% la carga humana pero dejó pasar un 13,1% de acciones rechazadas, y exigir cero fallos anuló casi todo ahorro."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Las plataformas de agentes frenan acciones con efectos externos para pedir permiso humano, lo que satura a los equipos. Muchos ingenieros añaden un LLM supervisor para liberar llamadas de bajo riesgo.",
+      "Al revisar [registros reales de producción](https://arxiv.org/html/2612.21585v1) con familias como Claude 4.5 y 4.6, Gemma 3, Qwen3 y gpt-oss, la separación fue débil. Aunque el rechazo humano varió del 2% al 89% según la tarea, el mejor AUC llegó apenas a 0,73.",
+      "Casi la mitad de las peticiones válidas retenidas eran informes diarios aprobados al 96,8%. Las reglas deterministas por tarea superan con creces al juicio genérico de un LLM."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Automatizar tareas rutinarias con listas blancas fijas",
+        "detail": "Usa la tasa histórica de rechazo por flujo para eximir informes diarios en vez de evaluarlos con prompts genéricos."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Fijar un margen tolerable de riesgo antes de activar filtros IA",
+        "detail": "Calcula cuántos falsos negativos asume el negocio, pues el umbral de cero errores elimina el ahorro operativo."
+      }
+    ],
+    "watchOut": "Los registros provienen de una sola plataforma publicitaria y toman decisiones humanas previas como referencia y no una verdad absoluta de seguridad."
+  },
+  "mentalModel": "Los filtros LLM solo ahorran revisiones si aceptas errores puntuales; las tareas rutinarias requieren reglas fijas.",
+  "sources": [
+    {
+      "name": "Miyamoto, R., & Watanabe, I. (2026, December 14). How many human approvals can an LLM guardrail save? A case study on production agent logs. arXiv:2612.21585 (accepted at AAAI-27 Workshop on Human-AI Collaboration).",
+      "type": "Estudio de registros en producción",
+      "url": "https://arxiv.org/abs/2612.21585v1"
+    }
+  ]
+}

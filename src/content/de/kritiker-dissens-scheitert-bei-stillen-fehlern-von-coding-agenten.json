@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-404",
+  "translationKey": "swe-agent-critic-disagreement-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (cs.SE)",
+    "Pre-Registered SWE Benchmark Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "kritiker-dissens-scheitert-bei-stillen-fehlern-von-coding-agenten",
+  "gundemTitle": "kritiker-dissens erkennt stille fehler bei 35% bis 45% der agenten-patches kaum",
+  "title": "Kritiker-Dissens erkennt stille Fehler von Coding-Agenten nicht zuverlässig",
+  "subtitle": "Ein vorregistrierter SWE-bench-Audit zeigt, dass 35 % bis 45 % ausgewählter Agenten-Patches reale Tests verfehlen und Modell-Dissens wie Münzwurf wirkt.",
+  "shift": {
+    "trigger": {
+      "headline": "Vorregistrierter Audit prüft vier Kritiker-Modelle auf SWE-bench",
+      "detail": "Geprüft wurden ausgewählte Agenten-Läufe gegen echte Testsuiten auf den Benchmarks Verified und Multilingual."
+    },
+    "commoditized": {
+      "headline": "Fehlerhafte Patches über Uneinigkeit mehrerer Bewertungsmodelle erkennen",
+      "detail": "Der Dissens von vier Modellen erreichte nur 0,508 und 0,565 AUROC und verschlechterte die Erkennung neben dem Selektor."
+    },
+    "newValue": {
+      "headline": "Echte Testausführung oder ein starker Einzelrichter statt Modell-Streuung",
+      "detail": "Ein einzelnes starkes Modell steigerte die Erkennung um 0,17 AUROC, während zusätzlicher Dissens die Güte senkte."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ein [vorregistrierter Audit vom 14. Dezember](https://arxiv.org/abs/2612.22849v1) hat Coding-Agenten-Patches geprüft, die vom internen Auswahlsystem auf zwei SWE-Benchmarks akzeptiert wurden.",
+      "35 % beziehungsweise 45 % dieser Patches scheiterten an echten Projekttests, während Uneinigkeit zwischen vier Kritikern Fehler kaum besser als Zufall erkannte."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lässt ein Harness einen Agenten mehrfach antreten, wählt ein Scoring-Modell den besten Patch aus. Viele Teams hoffen, dass starke Abweichungen unter zusätzlichen Kritiker-Modellen stille Fehlgriffe abfangen.",
+      "Der Abgleich mit ausgeführten Tests auf SWE-bench Verified und Multilingual widerlegt diese Annahme. Dissens zwischen vier Belohnungsmodellen erreichte allein nur 0,508 und 0,565 AUROC und verschob die Erkennung um minus 0,076 sowie minus 0,022.",
+      "Ein einzelner starker Richter verbesserte die Fehlererkennung im Nachgang um 0,17 AUROC, doch zusätzlicher Dissens drückte den Wert wieder. Testausführung und ein starkes Einzelmodell schlagen Ensemble-Streuung."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Dissens-Signale aus Agenten-Freigaben entfernen",
+        "detail": "Verzichten Sie auf teure Mehrfach-Kritiker zur Varianzmessung, wenn sie das primäre Auswahlmodell nicht verbessern."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Testausführung mit einem starken Einzelprüfer koppeln",
+        "detail": "Lassen Sie echte Testsuiten vor jedem Commit laufen und bündeln Sie Review-Budget auf ein einzelnes Spitzenmodell."
+      }
+    ],
+    "watchOut": "Die Studie belegt ein Ausbleiben messbarer Gewinne im vorregistrierten Design (Obergrenze +0,12 AUROC), schließt Sonderfälle aber nicht absolut aus."
+  },
+  "mentalModel": "Uneinigkeit unter Kritikern misst Modellrauschen statt Codequalität; verlassen Sie sich auf echte Tests.",
+  "sources": [
+    {
+      "name": "Morante, J. (2026, December 14). Auditing the winner: An upper bound on what critic disagreement adds beyond the selector on SWE-agent trajectories. arXiv:2612.22849.",
+      "type": "Vorregistrierter Benchmark-Audit",
+      "url": "https://arxiv.org/abs/2612.22849v1"
+    }
+  ]
+}

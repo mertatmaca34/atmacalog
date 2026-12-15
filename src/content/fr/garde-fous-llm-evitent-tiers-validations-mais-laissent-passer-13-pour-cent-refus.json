@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-402",
+  "translationKey": "llm-guardrail-human-approvals-production-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv (cs.HC)",
+    "AAAI-27 Workshop"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "garde-fous-llm-evitent-tiers-validations-mais-laissent-passer-13-pour-cent-refus",
+  "gundemTitle": "garde-fous llm evitent 33% de validations mais laissent passer 13,1% dactions refusees",
+  "title": "Les garde-fous LLM évitent un tiers des validations mais laissent passer 13 % des refus",
+  "subtitle": "Sur 1 540 demandes en production, le meilleur filtre LLM a supprimé 33,2 % des revues humaines tout en validant 13,1 % d’appels rejetés.",
+  "shift": {
+    "trigger": {
+      "headline": "Une étude AAAI-27 audite neuf LLM sur 1 540 journaux réels",
+      "detail": "Les chercheurs ont rejoué des validations issues de 24 types de tâches où les opérateurs avaient rejeté 21,8 % des appels."
+    },
+    "commoditized": {
+      "headline": "Remplacer des règles d’accès fixes par un prompt de risque générique",
+      "detail": "Le meilleur modèle a bloqué des rapports clients quotidiens (approuvés à 96,8 %) dès qu’ils sortaient en externe."
+    },
+    "newValue": {
+      "headline": "Listes blanches par tâche plutôt qu’un filtre LLM généraliste",
+      "detail": "Exiger zéro faux négatif n’économisait presque aucune validation (AUC max 0,73), imposant d’arbitrer le risque explicitement."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une [étude présentée à AAAI-27](https://arxiv.org/abs/2612.21585v1) a évalué neuf LLM et LlamaFirewall sur 1 540 demandes d’approbation réelles couvrant 24 tâches d’agents.",
+      "Le meilleur modèle a réduit les validations de 33,2 % mais a laissé passer 13,1 % des actions refusées par des humains, et zéro erreur annulait le gain."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les plateformes d’agents mettent en pause les appels à effets externes pour obtenir un accord humain, ce qui engorge les files d’attente. Beaucoup d’équipes ajoutent un juge LLM pour laisser passer les opérations anodines.",
+      "L’analyse des [journaux de production](https://arxiv.org/html/2612.21585v1) sur Claude 4.5 et 4.6, Gemma 3, Qwen3 et gpt-oss montre des limites nettes. Même avec des taux de refus variant de 2 % à 89 %, l’AUC plafonnait à 0,73.",
+      "Près de la moitié des requêtes valides bloquées étaient des rapports quotidiens approuvés à 96,8 %. Des règles déterministes par tâche restent bien plus fiables qu’un score de risque générique."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Mettre les tâches routinières sur liste blanche fixe",
+        "detail": "Appuyez-vous sur les taux historiques de refus par tâche pour exempter les rapports courants sans appel LLM."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Fixer un budget d’erreur avant de filtrer par IA",
+        "detail": "Chiffrez le taux acceptable d’appels non bloqués, car viser zéro faux négatif supprime tout gain de temps."
+      }
+    ],
+    "watchOut": "Le jeu de données provient d’une seule plateforme publicitaire sur 24 tâches et utilise les choix humains passés comme référence."
+  },
+  "mentalModel": "Un filtre LLM n’allège les validations qu’en tolérant des ratés, d’où l’intérêt de listes blanches par tâche.",
+  "sources": [
+    {
+      "name": "Miyamoto, R., & Watanabe, I. (2026, December 14). How many human approvals can an LLM guardrail save? A case study on production agent logs. arXiv:2612.21585 (accepted at AAAI-27 Workshop on Human-AI Collaboration).",
+      "type": "Étude sur journaux de production",
+      "url": "https://arxiv.org/abs/2612.21585v1"
+    }
+  ]
+}

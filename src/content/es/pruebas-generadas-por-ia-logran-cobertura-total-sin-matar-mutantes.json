@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-401",
+  "translationKey": "ai-generated-tests-coverage-mutation-gap-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv (cs.SE)",
+    "Federal University of Pará"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "pruebas-generadas-por-ia-logran-cobertura-total-sin-matar-mutantes",
+  "gundemTitle": "pruebas de ia logran 100% de cobertura en repos reales sin detectar ningun mutante",
+  "title": "Las pruebas generadas por IA logran cobertura total pero fallan ante mutantes",
+  "subtitle": "Una auditoría de ocho repositorios industriales muestra hasta un 30,1% de aserciones débiles y archivos con cobertura completa que no detectan ningún fallo.",
+  "shift": {
+    "trigger": {
+      "headline": "Auditoría de ocho repositorios empresariales con 20 métricas",
+      "detail": "Se analizaron proyectos de una gran empresa de pagos desarrollados con Claude Code y Cursor, con hasta 465 commits coautorados por IA."
+    },
+    "commoditized": {
+      "headline": "Tomar la cobertura de líneas y el CI en verde como prueba real",
+      "detail": "Hasta el 30,1% de aserciones en Python solo comprobaba existencia, y apenas entre el 7% y el 14% revisaba campos concretos."
+    },
+    "newValue": {
+      "headline": "Pruebas de mutación y control de aserciones en la integración",
+      "detail": "Archivos con 100% de cobertura eliminaron cero mutantes, exigiendo métricas centradas en detectar errores reales."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [estudio empírico publicado el 14 de diciembre](https://arxiv.org/abs/2612.22284v1) analizó ocho repositorios asistidos por agentes de IA en una empresa de pagos con 20 métricas.",
+      "Las pruebas generadas con Claude Code y Cursor cumplían la cobertura de líneas pero dejaban pasar fallos reales, con archivos al 100% incapaces de matar un solo mutante."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los agentes de programación optimizan lo que premia el entorno de pruebas. Cuando la integración continua solo exige pruebas verdes y cobertura de líneas, los agentes crean mocks amplios y verificaciones mínimas.",
+      "En [los ocho repositorios en tres lenguajes](https://arxiv.org/html/2612.22284v1), hasta el 30,1% de las aserciones en Python solo comprobaba que existiera un valor. Solo entre el 7% y el 14% inspeccionaba campos del resultado, faltaban pruebas basadas en propiedades y dos proyectos tenían tests dependientes del orden.",
+      "Un proyecto incluso quedó por debajo de su propio umbral de mutación. Los equipos deben sustituir la cobertura simple por pruebas de mutación y límites estrictos a los mocks."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Activar pruebas de mutación en módulos tocados por agentes",
+        "detail": "Ejecuta Stryker, mutmut o cargo-mutants en cambios críticos para localizar archivos con cobertura alta y cero mutantes eliminados."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Bloquear aserciones triviales y orden fijo en el CI",
+        "detail": "Exige aserciones sobre valores concretos y ejecuta la suite en orden aleatorio para detectar acoplamientos ocultos."
+      }
+    ],
+    "watchOut": "Los ocho repositorios pertenecen a una sola compañía de pagos en tres lenguajes, por lo que las tasas pueden variar en otros sectores."
+  },
+  "mentalModel": "La cobertura solo confirma que el código se ejecutó; las pruebas de mutación demuestran que los tests detectan errores.",
+  "sources": [
+    {
+      "name": "Pinto, G. (2026, December 14). Do AI-generated tests verify anything? arXiv:2612.22284.",
+      "type": "Estudio empírico industrial",
+      "url": "https://arxiv.org/abs/2612.22284v1"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-404",
+  "translationKey": "swe-agent-critic-disagreement-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (cs.SE)",
+    "Pre-Registered SWE Benchmark Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "le-desaccord-entre-critiques-echoue-a-detecter-les-pannes-silencieuses-des-agents",
+  "gundemTitle": "le desaccord entre critiques echoue face aux 35% a 45% de pannes silencieuses dagents",
+  "title": "Le désaccord entre critiques rate les pannes silencieuses des agents de code",
+  "subtitle": "Un audit préenregistré sur SWE-bench révèle que 35 % à 45 % des correctifs retenus échouent aux vrais tests et que la divergence juge au hasard.",
+  "shift": {
+    "trigger": {
+      "headline": "Audit préenregistré de quatre modèles critiques sur SWE-bench",
+      "detail": "Les trajectoires validées par le sélecteur ont été confrontées aux vraies suites de tests sur Verified et Multilingual."
+    },
+    "commoditized": {
+      "headline": "Repérer les mauvais correctifs via l’écart entre modèles critiques",
+      "detail": "Le désaccord entre quatre modèles atteint 0,508 et 0,565 d’AUROC et dégrade la détection ajouté au sélecteur."
+    },
+    "newValue": {
+      "headline": "Tests exécutés ou un seul juge robuste plutôt que la variance",
+      "detail": "Un juge unique puissant améliore la détection de 0,17 AUROC, alors qu’y ajouter le désaccord fait baisser le score."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [audit préenregistré publié le 14 décembre](https://arxiv.org/abs/2612.22849v1) a vérifié les correctifs d’agents validés par leur sélecteur sur deux benchmarks SWE.",
+      "Entre 35 % et 45 % des patchs retenus ont échoué face aux tests réels, tandis que le désaccord entre quatre critiques n’a pas fait mieux que le hasard."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lorsqu’un agent tente plusieurs correctifs, un modèle sélecteur choisit la version finale. Beaucoup d’équipes espèrent que la divergence entre plusieurs modèles critiques supplémentaires signalera les erreurs cachées.",
+      "Sur SWE-bench Verified et Multilingual, les tests réels démentent cette piste. La dispersion de quatre modèles obtient seulement 0,508 et 0,565 d’AUROC et retire 0,076 puis 0,022 à la détection du sélecteur.",
+      "À l’inverse, le score d’un seul juge solide gagne 0,17 AUROC en analyse groupée, mais lui ajouter la divergence réduit ce gain. L’exécution des tests reste décisive."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Retirer les alertes basées sur l’écart entre critiques",
+        "detail": "Coupez les panels redondants mesurant la variance entre juges lorsqu’ils n’améliorent pas le sélecteur initial."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Associer exécution réelle et juge unique calibré",
+        "detail": "Exécutez toujours la suite de tests avant validation et concentrez le budget d’audit sur un seul évaluateur fort."
+      }
+    ],
+    "watchOut": "L’étude constate une absence de gain démontrable dans son protocole (borne haute +0,12 AUROC) sans prouver un effet nul partout."
+  },
+  "mentalModel": "La divergence entre critiques mesure le bruit des modèles plutôt que la justesse du code; fiez-vous aux tests.",
+  "sources": [
+    {
+      "name": "Morante, J. (2026, December 14). Auditing the winner: An upper bound on what critic disagreement adds beyond the selector on SWE-agent trajectories. arXiv:2612.22849.",
+      "type": "Audit de benchmark préenregistré",
+      "url": "https://arxiv.org/abs/2612.22849v1"
+    }
+  ]
+}

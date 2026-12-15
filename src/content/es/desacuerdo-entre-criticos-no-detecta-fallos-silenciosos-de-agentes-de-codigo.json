@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-404",
+  "translationKey": "swe-agent-critic-disagreement-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (cs.SE)",
+    "Pre-Registered SWE Benchmark Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "desacuerdo-entre-criticos-no-detecta-fallos-silenciosos-de-agentes-de-codigo",
+  "gundemTitle": "el desacuerdo entre criticos no detecta el 35% a 45% de fallos silenciosos en agentes",
+  "title": "El desacuerdo entre críticos no detecta fallos silenciosos en agentes de código",
+  "subtitle": "Una auditoría prerregistrada en SWE-bench muestra que entre el 35% y el 45% de los parches aceptados fallan las pruebas reales sin alerta fiable.",
+  "shift": {
+    "trigger": {
+      "headline": "Auditoría prerregistrada evalúa cuatro críticos en SWE-bench",
+      "detail": "Se contrastaron parches elegidos por el selector principal contra las suites de prueba reales en Verified y Multilingual."
+    },
+    "commoditized": {
+      "headline": "Detectar parches defectuosos midiendo discrepancia entre modelos",
+      "detail": "El desacuerdo de cuatro modelos independientes obtuvo 0,508 y 0,565 de AUROC y empeoró la detección al sumarse al selector."
+    },
+    "newValue": {
+      "headline": "Pruebas ejecutadas o un único juez sólido frente a paneles ruidosos",
+      "detail": "Un solo juez potente elevó la detección en 0,17 AUROC acumulado, mientras añadir desacuerdo redujo esa mejora."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [estudio prerregistrado del 14 de diciembre](https://arxiv.org/abs/2612.22849v1) auditó trayectorias de agentes de código aprobadas por su selector en dos benchmarks SWE.",
+      "El 35% y el 45% de los parches aceptados fallaron los tests reales, y el desacuerdo entre cuatro modelos críticos predijo esos fallos casi al azar."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Cuando un agente intenta resolver un fallo varias veces, un modelo evaluador elige la mejor trayectoria. Muchos equipos confían en que la discrepancia entre varios críticos adicionales delate las selecciones erróneas.",
+      "Al contrastar los parches elegidos en SWE-bench Verified y Multilingual con pruebas reales, ese atajo falló. La dispersión entre cuatro modelos de recompensa logró apenas 0,508 y 0,565 de AUROC por sí sola, y restó 0,076 y 0,022 al añadirse al selector.",
+      "Un análisis posterior mostró que un único juez sólido mejoró la detección acumulada en 0,17 AUROC, mientras sumarle discrepancia la bajaba. Ejecutar pruebas reales sigue siendo irremplazable."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Retirar alertas basadas en desacuerdo entre críticos",
+        "detail": "Evita gastar cómputo extra midiendo varianza entre modelos evaluadores si no supera al selector principal."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Combinar ejecución de pruebas con un único juez fuerte",
+        "detail": "Prioriza suites ejecutables reales antes de confirmar parches y reserva la revisión adicional para un solo evaluador calibrado."
+      }
+    ],
+    "watchOut": "El trabajo documenta la ausencia de ganancia observable en la prueba prerregistrada (techo de +0,12 AUROC) y no descarta efectos en otros entornos."
+  },
+  "mentalModel": "La discrepancia entre críticos mide ruido entre evaluadores y no corrección del código; confía en pruebas reales.",
+  "sources": [
+    {
+      "name": "Morante, J. (2026, December 14). Auditing the winner: An upper bound on what critic disagreement adds beyond the selector on SWE-agent trajectories. arXiv:2612.22849.",
+      "type": "Auditoría de benchmark prerregistrada",
+      "url": "https://arxiv.org/abs/2612.22849v1"
+    }
+  ]
+}

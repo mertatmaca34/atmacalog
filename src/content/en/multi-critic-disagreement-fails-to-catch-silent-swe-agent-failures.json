@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-404",
+  "translationKey": "swe-agent-critic-disagreement-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv (cs.SE)",
+    "Pre-Registered SWE Benchmark Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "multi-critic-disagreement-fails-to-catch-silent-swe-agent-failures",
+  "gundemTitle": "critic disagreement scores near coin flip on 35% to 45% silent swe-agent failures",
+  "title": "Multi-Critic Disagreement Fails to Catch Silent Coding-Agent Failures",
+  "subtitle": "A pre-registered SWE-bench audit shows 35% and 45% of committed agent patches failed real tests while critic disagreement ranked at coin-flip odds.",
+  "shift": {
+    "trigger": {
+      "headline": "Pre-registered audit tests four-critic panels on SWE-bench picks",
+      "detail": "Researchers checked selector-approved coding-agent trajectories against real test suites on Verified and Multilingual benchmarks."
+    },
+    "commoditized": {
+      "headline": "Flagging risky AI patches by measuring reward-model disagreement",
+      "detail": "Disagreement across four independent critics ranked failures at 0.508 and 0.565 AUROC and hurt detection when added to the selector."
+    },
+    "newValue": {
+      "headline": "Executed test suites or single strong judges over ensemble spread",
+      "detail": "Adding a single strong judge raised detection by 0.17 AUROC pooled, whereas combining disagreement with that judge lowered accuracy."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 14 [pre-registered benchmark study](https://arxiv.org/abs/2612.22849v1) audited coding-agent trajectories that passed internal scoring selectors on two SWE benchmarks.",
+      "Between 35% and 45% of committed patches failed real project test suites, and disagreement across four critic models predicted those failures no better than a coin flip."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "When coding agents attempt a bug fix multiple times, harnesses rely on a scoring model to pick the winning patch. Many teams hope a panel of secondary critic models will expose bad picks whenever their scores diverge.",
+      "Checking committed trajectories on SWE-bench Verified and Multilingual against actual test execution shattered that shortcut. Disagreement across four independent reward models yielded 0.508 and 0.565 AUROC alone, and shifted detection by minus 0.076 and minus 0.022 when added to the selector.",
+      "Post-hoc analysis showed a single strong judge lifted pooled failure detection by 0.17 AUROC, while adding disagreement reduced it. Execution tests and strong single reviewers beat ensemble variance heuristics."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Drop critic-disagreement heuristics from agent routers",
+        "detail": "Stop routing coding-agent PRs to review based on reward-model variance, which adds latency without beating the primary scorer."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Pair real test execution with one calibrated judge",
+        "detail": "Run project test suites before accepting agent trajectories and reserve extra LLM review budget for a single high-signal judge."
+      }
+    ],
+    "watchOut": "The study reports a pre-registered failure to find gain (pooled upper bound +0.12 AUROC) rather than proving zero benefit in every harness."
+  },
+  "mentalModel": "Critic disagreement measures noise between reviewers rather than code correctness, so rely on tests or one strong judge.",
+  "sources": [
+    {
+      "name": "Morante, J. (2026, December 14). Auditing the winner: An upper bound on what critic disagreement adds beyond the selector on SWE-agent trajectories. arXiv:2612.22849.",
+      "type": "Pre-Registered Benchmark Audit",
+      "url": "https://arxiv.org/abs/2612.22849v1"
+    }
+  ]
+}

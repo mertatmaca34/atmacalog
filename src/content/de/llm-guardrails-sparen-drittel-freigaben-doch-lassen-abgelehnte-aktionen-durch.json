@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-402",
+  "translationKey": "llm-guardrail-human-approvals-production-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv (cs.HC)",
+    "AAAI-27 Workshop"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "llm-guardrails-sparen-drittel-freigaben-doch-lassen-abgelehnte-aktionen-durch",
+  "gundemTitle": "llm-guardrails sparen 33% freigaben doch lassen 13,1% abgelehnter aktionen durch",
+  "title": "LLM-Guardrails sparen ein Drittel der Freigaben, lassen aber 13% Ablehnungen durch",
+  "subtitle": "Bei 1.540 realen Agenten-Anfragen sparte der beste LLM-Prüfer 33,2 % menschliche Kontrollen, genehmigte jedoch 13,1 % abgelehnter Aufrufe.",
+  "shift": {
+    "trigger": {
+      "headline": "AAAI-27-Studie testet neun LLMs auf 1.540 Produktiv-Protokollen",
+      "detail": "Analysiert wurden reale Freigaben aus 24 Aufgabentypen, bei denen Menschen zuvor 21,8 % der Tool-Aufrufe abgelehnt hatten."
+    },
+    "commoditized": {
+      "headline": "Feste Freigaberegeln durch allgemeine Risiko-Prompts ersetzen",
+      "detail": "Das stärkste Modell blockierte routinemäßige Tagesberichte (96,8 % Freigaberate), weil sie als externe Kommunikation galten."
+    },
+    "newValue": {
+      "headline": "Aufgabenspezifische Freigabelisten statt pauschaler LLM-Filter",
+      "detail": "Null Fehlfreigaben sparten fast keine Klicks (beste AUC 0,73); Teams müssen Restrisiken pro Workflow explizit festlegen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine [AAAI-27-Workshop-Studie](https://arxiv.org/abs/2612.21585v1) hat neun Sprachmodelle sowie LlamaFirewall an 1.540 realen Freigabeanfragen aus 24 Agenten-Workflows geprüft.",
+      "Der beste Guardrail sparte 33,2 % der Prüfungen, winkte aber 13,1 % zuvor abgelehnter Aktionen durch; ohne Fehlfreigaben sank die Entlastung nahe null."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agenten-Plattformen stoppen Tool-Aufrufe mit Außenwirkung vor der Ausführung für menschliche Freigaben, was Teams überlastet. Viele Entwickler schalten ein LLM vor, um harmlose Anfragen direkt freizugeben.",
+      "Die Auswertung der [Produktiv-Logs](https://arxiv.org/html/2612.21585v1) über Claude 4.5 und 4.6, Gemma 3, Qwen3 und gpt-oss zeigt enge Grenzen. Obwohl menschliche Ablehnungen je nach Aufgabe zwischen 2 % und 89 % schwankten, erreichte die Trennschärfe maximal 0,73 AUC.",
+      "Fast die Hälfte der fälschlich gestoppten Routineanfragen waren tägliche Kundenberichte mit 96,8 % Freigabequote. Klare Aufgabenregeln schlagen allgemeine Risiko-Prompts deutlich."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Routineaufgaben per fester Regel direkt freigeben",
+        "detail": "Nutzen Sie historische Ablehnungsraten je Aufgabentyp für Whitelists, statt Tagesberichte teuer vom LLM prüfen zu lassen."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Fehlertoleranz vor dem Einsatz von KI-Filtern festlegen",
+        "detail": "Definieren Sie verbindlich, wie viele Fehlfreigaben vertretbar sind, da strenge Null-Fehler-Grenzen jede Zeitersparnis aufheben."
+      }
+    ],
+    "watchOut": "Die Daten stammen von einer einzigen Plattform mit 24 Aufgabentypen und messen historische Teamentscheidungen statt objektiver Sicherheit."
+  },
+  "mentalModel": "LLM-Freigabefilter sparen nur bei bewusster Fehlertoleranz Zeit; Routineprozesse gehören auf feste Whitelists.",
+  "sources": [
+    {
+      "name": "Miyamoto, R., & Watanabe, I. (2026, December 14). How many human approvals can an LLM guardrail save? A case study on production agent logs. arXiv:2612.21585 (accepted at AAAI-27 Workshop on Human-AI Collaboration).",
+      "type": "Produktiv-Log-Fallstudie",
+      "url": "https://arxiv.org/abs/2612.21585v1"
+    }
+  ]
+}

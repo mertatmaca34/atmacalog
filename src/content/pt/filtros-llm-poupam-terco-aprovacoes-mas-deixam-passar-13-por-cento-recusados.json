@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-402",
+  "translationKey": "llm-guardrail-human-approvals-production-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv (cs.HC)",
+    "AAAI-27 Workshop"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "filtros-llm-poupam-terco-aprovacoes-mas-deixam-passar-13-por-cento-recusados",
+  "gundemTitle": "filtros llm poupam 33% das aprovacoes mas deixam passar 13,1% das acoes recusadas",
+  "title": "Filtros LLM poupam um terço das aprovações, mas liberam 13% dos recusados",
+  "subtitle": "Em 1.540 pedidos reais de produção, o melhor revisor LLM pulou 33,2% das checagens humanas, porém deixou passar 13,1% das ações rejeitadas.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudo da AAAI-27 audita nove LLMs em 1.540 logs reais",
+      "detail": "Pesquisa testou decisões humanas em 24 tipos de tarefa, nos quais operadores haviam barrado 21,8% das chamadas de ferramentas."
+    },
+    "commoditized": {
+      "headline": "Trocar regras determinísticas por prompts genéricos de risco",
+      "detail": "O melhor modelo reteve relatórios diários aprovados em 96,8% das vezes apenas por envolverem envio externo."
+    },
+    "newValue": {
+      "headline": "Listas de liberação por tarefa no lugar de filtros LLM gerais",
+      "detail": "Exigir zero falsos negativos quase não poupou revisões (AUC máximo 0,73), exigindo orçamento claro de risco."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um [estudo aceito na AAAI-27](https://arxiv.org/abs/2612.21585v1) avaliou nove modelos LLM e o LlamaFirewall em 1.540 pedidos reais de aprovação distribuídos em 24 fluxos.",
+      "O filtro mais forte cortou 33,2% das revisões humanas, mas aprovou 13,1% das chamadas recusadas; zerar erros eliminou quase todo o ganho."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Plataformas de agentes pausam chamadas com efeitos externos para aprovação humana, gerando filas longas. Muitas equipes inserem um LLM avaliador para liberar ações simples automaticamente.",
+      "Ao testar [logs reais de produção](https://arxiv.org/html/2612.21585v1) com Claude 4.5 e 4.6, Gemma 3, Qwen3 e gpt-oss, os limites ficaram claros. Mesmo com recusas humanas variando de 2% a 89% por tarefa, a melhor separação atingiu só 0,73 de AUC.",
+      "Quase metade das ações válidas retidas era composta por relatórios diários aprovados em 96,8% dos casos. Regras fixas por tarefa superam prompts genéricos de risco."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Liberar fluxos rotineiros via regras determinísticas",
+        "detail": "Use taxas históricas de recusa por tarefa para criar listas seguras em vez de gastar tokens avaliando relatórios diários."
+      },
+      {
+        "timeframe": "Este mês",
+        "title": "Definir meta aceitável de erro antes da triagem por IA",
+        "detail": "Alinhe quantas chamadas indevidas podem passar sem revisão, pois buscar erro zero anula a automação."
+      }
+    ],
+    "watchOut": "Os dados vêm de uma única plataforma de anúncios com 24 tarefas e usam decisões humanas históricas como referência."
+  },
+  "mentalModel": "Filtros LLM só reduzem aprovações se a equipe aceitar margem de erro; fluxos rotineiros pedem regras fixas.",
+  "sources": [
+    {
+      "name": "Miyamoto, R., & Watanabe, I. (2026, December 14). How many human approvals can an LLM guardrail save? A case study on production agent logs. arXiv:2612.21585 (accepted at AAAI-27 Workshop on Human-AI Collaboration).",
+      "type": "Estudo de caso em produção",
+      "url": "https://arxiv.org/abs/2612.21585v1"
+    }
+  ]
+}
