@@ -110,6 +110,8 @@ export interface RankingCopy {
     rank: string;
     delta: string;
     model: string;
+    developer: string;
+    platform: string;
     date: string;
     score: string;
   };
@@ -223,9 +225,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     showAllRows: 'Show all',
     showTopRows: 'Top 5',
     table: {
-      rank: 'Rank',
+      rank: '#',
       delta: 'Shift',
       model: 'Model',
+      developer: 'Developer',
+      platform: 'Provider',
       date: 'Released',
       score: 'AA Index v5',
     },
@@ -274,9 +278,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     showAllRows: 'Ver todos',
     showTopRows: 'Top 5',
     table: {
-      rank: 'Puesto',
+      rank: '#',
       delta: 'Cambio',
       model: 'Modelo',
+      developer: 'Desarrollador',
+      platform: 'Proveedor',
       date: 'Salida',
       score: 'AA Index v5',
     },
@@ -325,9 +331,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     showAllRows: 'Alle zeigen',
     showTopRows: 'Top 5',
     table: {
-      rank: 'Rang',
+      rank: '#',
       delta: 'Trend',
       model: 'Modell',
+      developer: 'Anbieter',
+      platform: 'Plattform',
       date: 'Start',
       score: 'AA Index v5',
     },
@@ -376,9 +384,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     showAllRows: 'Tout afficher',
     showTopRows: 'Top 5',
     table: {
-      rank: 'Rang',
+      rank: '#',
       delta: 'Écart',
       model: 'Modèle',
+      developer: 'Éditeur',
+      platform: 'Fournisseur',
       date: 'Sortie',
       score: 'AA Index v5',
     },
@@ -427,9 +437,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     showAllRows: 'Mostrar tudo',
     showTopRows: 'Top 5',
     table: {
-      rank: 'Pos.',
+      rank: '#',
       delta: 'Variação',
       model: 'Modelo',
+      developer: 'Desenvolvedor',
+      platform: 'Provedor',
       date: 'Data',
       score: 'AA Index v5',
     },
@@ -478,9 +490,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     showAllRows: 'Tümünü göster',
     showTopRows: 'İlk 5',
     table: {
-      rank: 'Sıra',
+      rank: '#',
       delta: 'Değişim',
       model: 'Model',
+      developer: 'Geliştirici',
+      platform: 'Sağlayıcı',
       date: 'Çıkış',
       score: 'AA Index v5',
     },

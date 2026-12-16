@@ -449,31 +449,24 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
             <details class="group mt-5 rounded-xl border border-[#E6E6E6] bg-[#FCFCFC] transition-colors open:border-[var(--al-accent-border)]/70 dark:border-[#222222] dark:bg-[#151515]">
               <summary
                 aria-label={t.verdictTitle}
-                class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 select-none [&::-webkit-details-marker]:hidden"
+                class="flex cursor-pointer list-none items-center justify-between gap-3 bg-[#F6F7F8] px-3.5 py-2 select-none dark:bg-[#181818] [&::-webkit-details-marker]:hidden"
               >
                 <div class="flex min-w-0 flex-wrap items-center gap-2">
-                  <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[var(--al-accent)]">
+                  <span class="text-[12px] font-semibold tracking-tight text-[#222222] dark:text-[#E5E5E5]">
                     {t.verdictTitle}
                   </span>
-                  <span class="text-[#CCCCCC] dark:text-[#333333]" aria-hidden="true">·</span>
-                  <span class="truncate text-[12px] font-medium text-[#222222] dark:text-[#E5E5E5]">
+                  <span class="text-[#CCCCCC] dark:text-[#3A3A3A]" aria-hidden="true">·</span>
+                  <span class="truncate text-[12px] font-normal text-[#666666] dark:text-[#9A9A9A]">
                     {signal.verdict.label}
                   </span>
                 </div>
                 <div class="flex shrink-0 items-center gap-2">
-                  <span class="rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-[var(--al-accent)]">
+                  <span class="rounded border border-[#D8D8D8] bg-[#FFFFFF] px-2 py-0.5 text-[11.5px] font-semibold tabular-nums text-[#141414] dark:border-[#2E2E2E] dark:bg-[#121212] dark:text-[#EAEAEA]">
                     {signal.verdict.score}
                   </span>
-                  {
-                    signal.verdict.comparisons && signal.verdict.comparisons.length > 0 && (
-                      <span class="hidden font-mono text-[10.5px] tabular-nums text-[#787878] sm:inline">
-                        {signal.verdict.comparisons.length}
-                      </span>
-                    )
-                  }
                   <svg
                     viewBox="0 0 24 24"
-                    class="h-4 w-4 shrink-0 text-[#787878] transition-transform duration-150 group-open:rotate-180"
+                    class="h-4 w-4 shrink-0 text-[#737373] transition-transform duration-150 group-open:rotate-180"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
@@ -486,33 +479,29 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
                 </div>
               </summary>
 
-              <div class="border-t border-[#EAEAEA] px-4 pt-3 pb-4 dark:border-[#222222]">
-                <p class="text-[12.5px] leading-[1.6] text-[#4A4A4A] dark:text-[#BDBDBD]">
-                  {signal.verdict.summary}
-                </p>
-
+              <div class="border-t border-[#DCDCDC] bg-[#FFFFFF] dark:border-[#2A2A2A] dark:bg-[#121212]">
                 {
                   signal.verdict.comparisons && signal.verdict.comparisons.length > 0 && (
-                    <div class="mt-3 overflow-x-auto rounded-lg border border-[#E8E8E8] bg-[#FFFFFF] dark:border-[#242424] dark:bg-[#121212]">
-                      <table class="w-full min-w-[480px] border-collapse text-left text-[12px]">
+                    <div class="overflow-x-auto">
+                      <table class="w-full min-w-[480px] border-collapse text-left text-[13.5px]">
                         <thead>
-                          <tr class="border-b border-[#EAEAEA] font-mono text-[10px] uppercase tracking-wider text-[#7A7A7A] dark:border-[#242424] dark:text-[#787878]">
-                            <th class="w-[34%] px-3 py-2 font-medium">{t.benchmarkColumns.metric}</th>
-                            <th class="w-[26%] px-3 py-2 font-medium text-[var(--al-accent)]">{t.benchmarkColumns.candidate}</th>
-                            <th class="w-[40%] px-3 py-2 font-medium">{t.benchmarkColumns.baseline}</th>
+                          <tr class="divide-x divide-[#E0E0E0] border-b border-[#DCDCDC] bg-[#F1F3F5] text-[11.5px] font-semibold text-[#525252] dark:divide-[#282828] dark:border-[#2A2A2A] dark:bg-[#1B1B1B] dark:text-[#A3A3A3]">
+                            <th class="w-[32%] px-3.5 py-2">{t.benchmarkColumns.metric}</th>
+                            <th class="w-[32%] px-3.5 py-2 text-[#141414] dark:text-[#F0F0F0]">{t.benchmarkColumns.candidate}</th>
+                            <th class="w-[36%] px-3.5 py-2">{t.benchmarkColumns.baseline}</th>
                           </tr>
                         </thead>
-                        <tbody class="divide-y divide-[#F0F0F0] dark:divide-[#1E1E1E]">
+                        <tbody class="divide-y divide-[#E5E5E5] dark:divide-[#242424]">
                           {
                             signal.verdict.comparisons.map((row) => (
-                              <tr class="transition-colors hover:bg-[#FAFAFA] dark:hover:bg-[#181818]">
-                                <td class="px-3 py-1.5 font-medium text-[#222222] dark:text-[#E5E5E5]">
+                              <tr class="divide-x divide-[#EAEAEA] even:bg-[#FAFAFA] hover:bg-[#F3F6FA] dark:divide-[#242424] dark:even:bg-[#161616] dark:hover:bg-[#1D1D1D]">
+                                <td class="px-3.5 py-2 font-medium text-[#2A2A2A] dark:text-[#E2E2E2]">
                                   {row.metric}
                                 </td>
-                                <td class="px-3 py-1.5 font-mono font-semibold tabular-nums text-[#111111] dark:text-[#F5F5F5]">
+                                <td class="px-3.5 py-2 font-semibold tabular-nums text-[#111111] dark:text-[#F5F5F5]">
                                   {row.candidate}
                                 </td>
-                                <td class="px-3 py-1.5 font-mono text-[11px] tabular-nums text-[#666666] dark:text-[#969696]">
+                                <td class="px-3.5 py-2 tabular-nums text-[#4A4A4A] dark:text-[#BDBDBD]">
                                   {row.baseline}
                                 </td>
                               </tr>
@@ -521,6 +510,13 @@ const platformLinks = signal.sourcePlatforms.map((plat) => {
                         </tbody>
                       </table>
                     </div>
+                  )
+                }
+                {
+                  signal.verdict.summary && (
+                    <p class="border-t border-[#EAEAEA] bg-[#FAFAFA] px-3.5 py-2 text-[12px] leading-[1.5] text-[#666666] dark:border-[#242424] dark:bg-[#151515] dark:text-[#969696]">
+                      {signal.verdict.summary}
+                    </p>
                   )
                 }
               </div>

@@ -752,7 +752,7 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
      * \`verdict.score\`: concise headline metric (e.g. \`"AA Index 54 · $1.50/$7.50"\` or \`"$0.80/$3.10 · 1M ctx"\`).
      * \`verdict.label\`: short label (e.g. \`"Frontier Coding & Cost Snapshot"\`).
      * \`verdict.summary\`: 1 clear sentence summarizing benchmark standing and key tradeoff.
-     * \`verdict.comparisons\`: 3 to 6 verified rows (\`{ metric, candidate, baseline }\`) comparing this model against leading baseline/rival models on standardized benchmarks (e.g., Artificial Analysis Intelligence Index v5, SWE-bench / DeepSWE / Terminal-Bench, GPQA / HLE / AIME, throughput/latency, context window, and API pricing). Never invent missing benchmark numbers; state \`"Pending AA Index"\` or cite the exact vendor/paper scope honestly.
+     * \`verdict.comparisons\`: 3 to 5 crisp Excel-cell rows (\`{ metric, candidate, baseline }\`). Keep EVERY cell terse and formal (2 to 6 words or exact numeric figures—NEVER write full prose sentences or parentheses explanations inside cells). Compare standardized metrics (AA Intelligence Index v5, AA Decision Index, AA Video/Image/Voice Elo, SWE-bench / Terminal-Bench, latency, context window, pricing). Never invent missing numbers.
 `.trim();
 
 export const CANDIDATES_RESPONSE_SCHEMA = {
