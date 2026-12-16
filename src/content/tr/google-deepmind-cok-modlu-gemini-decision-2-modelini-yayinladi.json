@@ -41,32 +41,32 @@
   "verdict": {
     "score": "AA Decision 79 · $0,10",
     "label": "Öncü Çok Modlu Karar Modeli",
-    "summary": "Artificial Analysis Decision Index puanını 79 seviyesine (+13) ve hızını 120–170 ms aralığına taşıyor; üretici olmayan mimari için AA Index v5 uygulanmıyor.",
+    "summary": "Artificial Analysis Decision Index v2.1 tablosunda 79 puanla zirveyi paylaşıyor; 120–170 ms gecikme sunarken çıktı ücreti almıyor.",
     "comparisons": [
       {
-        "metric": "AA Decision Index",
-        "candidate": "79 (ortak #1, v1 üstüne +13)",
-        "baseline": "Gemini Decision 1: 66"
+        "metric": "AA Decision Index v2.1",
+        "candidate": "79 (#1–2 / 34 model, +13 artış)",
+        "baseline": "Gemini Decision 1: 66 · Nemotron 3.5 Decision: 66"
       },
       {
-        "metric": "AA Intelligence Index v5",
-        "candidate": "Pending AA Index (üretici değil)",
-        "baseline": "Sohbet ve muhakeme odaklı LLM modelleri"
+        "metric": "API Erişimi ve SDK Çağrısı",
+        "candidate": "google-genai (v1beta) · client.decisions.create()",
+        "baseline": "Sohbet tabanlı generateContent yanıtı üretme"
+      },
+      {
+        "metric": "Soru Şemaları ve Çıktı",
+        "candidate": "noul (olasılık), choice (seçenek), score (rubrik)",
+        "baseline": "Düz metin parse etme veya JSON şema bekleme"
       },
       {
         "metric": "API Gecikmesi ve Hız",
-        "candidate": "120–170 ms · 100 PDF < 1 sn",
+        "candidate": "120–170 ms · 100 PDF < 1 sn · 2.330 video kontrolü 9,7 sn",
         "baseline": "Çok adımlı metin üreten sınıflandırıcılar"
       },
       {
-        "metric": "Bağlam ve Girdi Türleri",
-        "candidate": "256K bağlam · Metin, ses, video, PDF",
-        "baseline": "Yalnızca metin veya ayrı STT boru hatları"
-      },
-      {
-        "metric": "API Fiyatlandırması",
-        "candidate": "1M girdi $0,10 · Çıktı $0",
-        "baseline": "Girdi artı değişken çıktı/düşünme ücreti"
+        "metric": "Fiyatlandırma ve Bağlam",
+        "candidate": "1M girdi $0,10 · Çıktı $0 · AI Studio ücretsiz deneme",
+        "baseline": "256K çok modlu bağlam (metin, görsel, ses, video, PDF)"
       }
     ]
   },
@@ -92,19 +92,20 @@
   },
   "deepDive": {
     "analysis": [
-      "Geçen ay açılan [Gemini Decisions API](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) üzerinden şimdiye kadar 30 milyardan fazla karar puanlandı. YouTube içerik kalitesi sinyallerini bu yapıyla ölçerken, Google Shopping satıcı güvenilirliği ve fiyat tekliflerini tek geçişte sıralıyor.",
-      "Yeni sürüm uçtan uca gecikmeyi 120–170 milisaniyeye düşürüyor ve 256K bağlam penceresi sunuyor. Ortak girdi bir milyon token başına 0,10 dolardan tek kez ücretlendirildiği için toplu sözleşme taraması ve çağrı merkezi ses yönlendirmesi çok daha ucuz hale geliyor."
+      "Geçen ay açılan [Gemini Decisions API](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) üzerinden şimdiye kadar 30 milyardan fazla karar puanlandı. YouTube içerik kalitesi sinyallerini bu yapıyla ölçerken, Google Shopping satıcı güvenilirliğini tek geçişte sıralıyor.",
+      "Nasıl kullanılır? Geliştiriciler standart sohbet uç noktası yerine `google-genai` SDK (`api_version: v1beta`) içinden `client.decisions.create(model='gemini-decision-2')` metodunu çağırıyor. İsteğe tek bir ortak dosya veya metin (`input`) ile bir soru sözlüğü (`questions`) veriliyor; her soru `noul` (evet/hayır olasılığı), `choice` (sabit kategori seçimi) veya `score` (rubrik puanı ve güven skoru) tipinde tanımlanıyor.",
+      "Model aynı isteği 120–170 milisaniyede yanıtlayıp `result.answers` içinde kalibre edilmiş skorları dönüyor. Google AI Studio üzerinde ücretsiz prototip katmanı açık; ortak 256K bağlam bir milyon girdi başına 0,10 dolara tek kez faturalandığından 100 PDF sözleşmeyi 1 saniyenin altında imzaya göre ayıklamak veya sesli destek çağrısını deşifre etmeden yönlendirmek mümkün oluyor."
     ],
     "actionItems": [
       {
-        "timeframe": "Bu Hafta",
-        "title": "Sohbet tabanlı sınıflandırıcıları tek geçişe taşıyın",
-        "detail": "Araç yönlendirme, RAG yeniden sıralama ve PDF uyum kontrollerinde gemini-decision-2 gecikmesini ölçün."
+        "timeframe": "Hemen Dene",
+        "title": "Google AI Studio'dan api_version='v1beta' ile test başlatın",
+        "detail": "google-genai SDK üzerinden client.decisions.create(model='gemini-decision-2') çağrısına örnek bir PDF veya ses kaydıyla 3–5 noul/choice kuralı verin."
       },
       {
         "timeframe": "Mimari",
-        "title": "Ses ve video kontrollerini deşifre etmeden puanlayın",
-        "detail": "Destek kayıtlarını ve video karelerini tek çağrıda değerlendirip yalnızca düşük güvenli vakaları üst modele aktarın."
+        "title": "Düşük güvenli vakaları sohbet modellerine yönlendirin",
+        "detail": "Çağrı yönlendirme, RAG sıralama ve toplu belge denetimini Decisions API'ye alıp yalnızca sınırda kalan düşük güven skorlu kayıtları tam Gemini'ye devredin."
       }
     ],
     "watchOut": "Üretici olmayan karar modelleri yalnızca sabit seçenekleri puanlar; açık uçlu metin yazımı veya derin muhakeme için standart Gemini modellerine devir gerekir."

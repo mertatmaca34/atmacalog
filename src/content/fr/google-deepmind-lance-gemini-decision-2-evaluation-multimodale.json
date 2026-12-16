@@ -41,32 +41,32 @@
   "verdict": {
     "score": "AA Decision 79 · $0.10",
     "label": "Modèle Multimodal de Décision",
-    "summary": "Atteint 79 sur l’Artificial Analysis Decision Index (+13 vs v1) avec une latence de 120–170 ms ; l’AA Intelligence Index v5 est Pending AA Index.",
+    "summary": "Atteint 79 (#1–2 / 34 modèles) sur l’Artificial Analysis Decision Index v2.1 (+13 vs v1) avec 120–170 ms de latence et $0 en sortie.",
     "comparisons": [
       {
-        "metric": "AA Decision Index",
-        "candidate": "79 (1er ex aequo, +13 vs v1)",
-        "baseline": "Gemini Decision 1 : 66"
+        "metric": "AA Decision Index v2.1",
+        "candidate": "79 (#1–2 / 34 modèles, +13 vs v1)",
+        "baseline": "Gemini Decision 1 : 66 · Nemotron 3.5 Decision : 66"
       },
       {
-        "metric": "AA Intelligence Index v5",
-        "candidate": "Pending AA Index (non génératif)",
-        "baseline": "LLM génératifs de chat et raisonnement"
+        "metric": "Accès API & Méthode SDK",
+        "candidate": "google-genai (v1beta) · client.decisions.create()",
+        "baseline": "Appels conversationnels avec JSON"
       },
       {
-        "metric": "Latence API",
-        "candidate": "120–170 ms · 100 PDF < 1 s",
+        "metric": "Schémas & Sortie",
+        "candidate": "noul (oui/non), choice (classes), score (grille)",
+        "baseline": "Jetons de texte et de réflexion variables"
+      },
+      {
+        "metric": "Latence & Débit API",
+        "candidate": "120–170 ms · 100 PDF < 1 s · 2 330 checks en 9,7 s",
         "baseline": "Appels génératifs multi-tours"
       },
       {
-        "metric": "Contexte et Modalités",
-        "candidate": "256K ctx · Texte, image, audio, vidéo, PDF",
-        "baseline": "Routeurs texte ou transcription séparée"
-      },
-      {
-        "metric": "Tarification API",
-        "candidate": "$0,10 / 1M entrée · $0 sortie",
-        "baseline": "Jetons d’entrée plus sortie et réflexion"
+        "metric": "Tarifs & Fenêtre Contexte",
+        "candidate": "$0,10 / 1M entrée · $0 sortie · Essai gratuit AI Studio",
+        "baseline": "256K ctx (texte, image, audio, vidéo, PDF)"
       }
     ]
   },
@@ -93,18 +93,19 @@
   "deepDive": {
     "analysis": [
       "Depuis le lancement de l’[API Gemini Decisions](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) le mois dernier, plus de 30 milliards de décisions ont été traitées. YouTube s’en sert pour évaluer la qualité des contenus et Google Shopping pour classer la fiabilité des offres.",
-      "Cette version abaisse la latence à 120–170 ms avec une fenêtre de 256K jetons. Comme l’entrée partagée coûte 0,10 dollar par million de jetons quel que soit le nombre de critères, les audits de contrats et le routage audio deviennent nettement moins coûteux."
+      "Comment l’utiliser concrètement : via le SDK `google-genai` (`api_version='v1beta'`), appelez `client.decisions.create(model='gemini-decision-2', input=[...], questions={...})` plutôt qu’une génération de texte. Vous passez un contexte partagé (texte, vidéo, audio, image ou PDF) et des règles typées en `noul` (probabilité oui/non), `choice` (classes fixes) ou `score` (grille avec indice de confiance).",
+      "L’API renvoie les scores calibrés dans `result.answers` en 120–170 ms, avec un palier gratuit disponible dans Google AI Studio. Comme l’entrée partagée de 256K jetons est facturée une seule fois $0,10 par million, on peut trier 100 contrats PDF en moins d’une seconde ou router des appels audio sans transcription préalable."
     ],
     "actionItems": [
       {
-        "timeframe": "Cette Semaine",
-        "title": "Basculer les classifieurs conversationnels vers la passe unique",
-        "detail": "Testez gemini-decision-2 sur le routage d’outils, le reclassement RAG et la vérification conforme de PDF."
+        "timeframe": "Démarrage",
+        "title": "Tester client.decisions.create sur Google AI Studio (v1beta)",
+        "detail": "Envoyez un PDF ou fichier audio à gemini-decision-2 via google-genai avec 3 à 5 questions noul et choice."
       },
       {
         "timeframe": "Architecture",
-        "title": "Scorer l’audio et la vidéo sans transcription préalable",
-        "detail": "Analysez les appels de support directement par API et ne transférez que les scores incertains aux modèles de raisonnement."
+        "title": "N’escalader que les faibles scores de confiance",
+        "detail": "Exécutez routage d’outils, reclassement RAG et tri PDF en une passe, puis transférez seulement les cas limites aux LLM complets."
       }
     ],
     "watchOut": "Les modèles non génératifs n’évaluent que des options prédéfinies ; toute rédaction libre nécessite toujours un modèle Gemini standard."

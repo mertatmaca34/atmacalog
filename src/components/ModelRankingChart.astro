@@ -69,8 +69,14 @@ if (isMedia) {
   const bucket = MEDIA_LEADERBOARDS[category];
   sourceUrl = bucket.sourceUrl;
   sourceName = bucket.name;
-  const maxElo = Math.max(1250, ...bucket.models.map((m) => m.elo));
-  const minElo = Math.max(900, Math.min(...bucket.models.map((m) => m.elo)) - 60);
+  const maxScore =
+    category === 'decision'
+      ? Math.max(85, ...bucket.models.map((m) => m.elo))
+      : Math.max(1250, ...bucket.models.map((m) => m.elo));
+  const minScore =
+    category === 'decision'
+      ? 0
+      : Math.max(900, Math.min(...bucket.models.map((m) => m.elo)) - 60);
 
   const pendingMatch = pendingTranslationKey
     ? bucket.pending.find((p) => p.translationKey === pendingTranslationKey) ?? null
@@ -87,7 +93,7 @@ if (isMedia) {
   rows = bucket.models.map((m) => {
     const slug = m.translationKey ? slugByTranslationKey.get(m.translationKey) : undefined;
     const isHighlighted = Boolean(pendingTranslationKey && m.translationKey === pendingTranslationKey);
-    const pct = Math.min(100, Math.max(12, Math.round(((m.elo - minElo) / Math.max(1, maxElo - minElo)) * 100)));
+    const pct = Math.min(100, Math.max(12, Math.round(((m.elo - minScore) / Math.max(1, maxScore - minScore)) * 100)));
     return {
       rank: m.rank,
       id: m.id,

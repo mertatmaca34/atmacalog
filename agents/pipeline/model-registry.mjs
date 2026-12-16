@@ -147,7 +147,7 @@ export function detectModelModality(enSignal) {
     return 'image';
   }
   if (/\b(decision index|non-generative router|guardrail|decision model|nemotron.*decision|gemini decision)\b/i.test(titleSub)) {
-    return 'classifier';
+    return 'decision';
   }
   return 'llm';
 }
@@ -287,7 +287,7 @@ export function syncMediaRegistriesWithAa(mediaArenas, mediaRegistryPath = DEFAU
   const reg = loadModelRegistry(mediaRegistryPath);
   const updatedCategories = [];
 
-  for (const modality of ['video', 'image', 'audio']) {
+  for (const modality of ['video', 'image', 'audio', 'decision']) {
     const live = mediaArenas[modality];
     const bucket = reg[modality];
     if (!bucket || !live || !Array.isArray(live.rows) || !live.rows.length) continue;
@@ -302,13 +302,13 @@ export function syncMediaRegistriesWithAa(mediaArenas, mediaRegistryPath = DEFAU
     bucket.name = live.name;
     bucket.sourceUrl = live.sourceUrl;
     bucket.models = live.rows.map((r) => {
-      const lab = inferLabFromModelName(r.name);
+      const lab = r.lab || inferLabFromModelName(r.name);
       return {
         rank: r.rank,
         id: slugifyAscii(r.name),
         name: r.name,
         lab,
-        labColor: inferLabColor(lab),
+        labColor: r.labColor || inferLabColor(lab),
         elo: r.elo,
         released: r.released,
         pricing: r.pricing,

@@ -3,7 +3,7 @@ import registryData from './ai-models-registry.json';
 import mediaRegistryData from './media-models-registry.json';
 
 export type EffortLabel = 'high' | 'xhigh' | 'max';
-export type MediaCategory = 'video' | 'image' | 'audio';
+export type MediaCategory = 'video' | 'image' | 'audio' | 'decision';
 export type ModelRankingCategory = 'llm' | MediaCategory;
 
 export interface MediaModelEntry {
@@ -511,6 +511,7 @@ export const MEDIA_LEADERBOARDS: Record<MediaCategory, MediaLeaderboardData> = {
   video: mediaRegistryData.video as MediaLeaderboardData,
   image: mediaRegistryData.image as MediaLeaderboardData,
   audio: mediaRegistryData.audio as MediaLeaderboardData,
+  decision: mediaRegistryData.decision as MediaLeaderboardData,
 };
 
 export interface CategoryMetaCopy {
@@ -551,6 +552,13 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Quality Elo leaderboard on Artificial Analysis Provider Voice Arena',
       scoreLabel: 'Elo',
     },
+    decision: {
+      tabLabel: 'Decision & Routing',
+      eyebrow: 'BEST DECISION MODELS',
+      title: 'Best AI Decision & Routing Models',
+      subtitle: 'Accuracy & calibration standings on Artificial Analysis Decision Index v2.1',
+      scoreLabel: 'Decision Index',
+    },
   },
   es: {
     llm: {
@@ -580,6 +588,13 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       title: 'Mejores Modelos de Voz y Audio',
       subtitle: 'Clasificación Elo de calidad en Artificial Analysis Provider Voice Arena',
       scoreLabel: 'Elo',
+    },
+    decision: {
+      tabLabel: 'Decisión y Enrutado',
+      eyebrow: 'MEJORES MODELOS DE DECISIÓN',
+      title: 'Mejores Modelos de Decisión y Enrutamiento',
+      subtitle: 'Clasificación en Artificial Analysis Decision Index v2.1',
+      scoreLabel: 'Decision Index',
     },
   },
   de: {
@@ -611,6 +626,13 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Qualitäts-Elo-Rangliste in der Artificial Analysis Voice Arena',
       scoreLabel: 'Elo',
     },
+    decision: {
+      tabLabel: 'Decision & Routing',
+      eyebrow: 'BESTE DECISION-MODELLE',
+      title: 'Beste KI-Entscheidungs- & Routing-Modelle',
+      subtitle: 'Rangliste nach dem Artificial Analysis Decision Index v2.1',
+      scoreLabel: 'Decision Index',
+    },
   },
   fr: {
     llm: {
@@ -640,6 +662,13 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       title: 'Meilleurs Modèles Voix & Audio IA',
       subtitle: 'Classement Elo de qualité sur Artificial Analysis Voice Arena',
       scoreLabel: 'Elo',
+    },
+    decision: {
+      tabLabel: 'Décision & Routage',
+      eyebrow: 'MEILLEURS MODÈLES DÉCISIONNELS',
+      title: 'Meilleurs Modèles de Décision et Routage',
+      subtitle: 'Classement sur l’Artificial Analysis Decision Index v2.1',
+      scoreLabel: 'Decision Index',
     },
   },
   pt: {
@@ -671,6 +700,13 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Ranking Elo de qualidade na Artificial Analysis Voice Arena',
       scoreLabel: 'Elo',
     },
+    decision: {
+      tabLabel: 'Decisão e Roteamento',
+      eyebrow: 'MELHORES MODELOS DE DECISÃO',
+      title: 'Melhores Modelos de Decisão e Roteamento',
+      subtitle: 'Classificação no Artificial Analysis Decision Index v2.1',
+      scoreLabel: 'Decision Index',
+    },
   },
   tr: {
     llm: {
@@ -701,6 +737,13 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Artificial Analysis Provider Voice Arena kalite Elo sıralaması',
       scoreLabel: 'Elo',
     },
+    decision: {
+      tabLabel: 'Karar Modelleri',
+      eyebrow: 'EN İYİ KARAR MODELLERİ',
+      title: 'En İyi Yapay Zeka Karar ve Yönlendirme Modelleri',
+      subtitle: 'Artificial Analysis Decision Index v2.1 doğruluk ve kalibrasyon sıralaması',
+      scoreLabel: 'Decision Index',
+    },
   },
 };
 
@@ -718,8 +761,8 @@ export function getRankingChartContext(translationKey: string): RankingChartCont
   if (GENERAL_LLM_CHART_KEYS.has(translationKey)) {
     return { shouldShow: true, category: 'llm', focusStep: null };
   }
-  // Only render a Video/Image/Audio leaderboard on an article page when that article's model actually appears in the ranked table.
-  for (const cat of ['video', 'image', 'audio'] as MediaCategory[]) {
+  // Only render a Video/Image/Audio/Decision leaderboard on an article page when that article's model actually appears in the ranked table.
+  for (const cat of ['video', 'image', 'audio', 'decision'] as MediaCategory[]) {
     const bucket = MEDIA_LEADERBOARDS[cat];
     if (bucket.models.some((m) => m.translationKey === translationKey)) {
       return { shouldShow: true, category: cat, focusStep: null };

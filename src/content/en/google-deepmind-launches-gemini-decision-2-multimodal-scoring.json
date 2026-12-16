@@ -41,32 +41,32 @@
   "verdict": {
     "score": "AA Decision 79 · $0.10",
     "label": "Frontier Multimodal Decision Model",
-    "summary": "Reaches 79 on the Artificial Analysis Decision Index (+13 over Decision 1) at 120 to 170 ms latency; AA Intelligence Index v5 is Pending AA Index for non-generative routers.",
+    "summary": "Ties for #1 on the Artificial Analysis Decision Index v2.1 at 79 (+13 over v1) with 120 to 170 ms latency and $0 output fees.",
     "comparisons": [
       {
-        "metric": "AA Decision Index",
-        "candidate": "79 (tied #1, +13 vs v1)",
-        "baseline": "Gemini Decision 1: 66"
+        "metric": "AA Decision Index v2.1",
+        "candidate": "79 (#1–2 / 34 models, +13 vs v1)",
+        "baseline": "Gemini Decision 1: 66 · Nemotron 3.5 Decision: 66"
       },
       {
-        "metric": "AA Intelligence Index v5",
-        "candidate": "Pending AA Index (non-generative)",
-        "baseline": "Generative chat and reasoning LLMs"
+        "metric": "API Access & SDK Method",
+        "candidate": "google-genai (v1beta) · client.decisions.create()",
+        "baseline": "Generative chat completions and JSON parsing"
+      },
+      {
+        "metric": "Question Schemas & Output",
+        "candidate": "noul (yes/no prob), choice (classes), score (rubric)",
+        "baseline": "Open-ended text tokens with thinking fees"
       },
       {
         "metric": "API Latency & Throughput",
-        "candidate": "120–170 ms · 100 PDFs under 1s",
+        "candidate": "120–170 ms · 100 PDFs < 1s · 2,330 video checks in 9.7s",
         "baseline": "Multi-turn generative classification calls"
       },
       {
-        "metric": "Context & Modalities",
-        "candidate": "256K ctx · Text, image, audio, video, PDF",
-        "baseline": "Text-only routers or separate STT pipelines"
-      },
-      {
-        "metric": "API Pricing",
-        "candidate": "$0.10 / 1M input · $0 output",
-        "baseline": "Input plus variable output/thinking tokens"
+        "metric": "Pricing & Context Window",
+        "candidate": "$0.10 / 1M input · $0 output · Free AI Studio tier",
+        "baseline": "256K context (text, image, audio, video, PDF)"
       }
     ]
   },
@@ -92,19 +92,20 @@
   },
   "deepDive": {
     "analysis": [
-      "Since the [Gemini Decisions API](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) debuted last month, internal teams and developers have scored over 30 billion decisions. YouTube uses it for content quality signals, while Google Shopping scores merchant reliability and total offer competitiveness in one pass.",
-      "Gemini Decision 2 cuts end-to-end latency to 120–170 ms and handles 256K-token inputs. Shared context is billed once at $0.10 per million input tokens regardless of how many questions run in parallel, making batch contract checks and direct audio call routing far cheaper than generative chains."
+      "Since the [Gemini Decisions API](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) debuted last month, Google teams and developers have scored over 30 billion decisions. YouTube uses it for content quality signals, while Google Shopping scores merchant reliability in one pass.",
+      "How you actually call it: instead of text generation, developers use the `google-genai` SDK (`api_version='v1beta'`) and call `client.decisions.create(model='gemini-decision-2', input=[...], questions={...})`. You attach one shared context (text, MP4 video, audio file, image, or PDF) plus a dictionary of checks typed as `noul` (yes/no probability), `choice` (fixed categories), or `score` (rubric score with confidence).",
+      "The API returns calibrated scores inside `result.answers` in 120–170 ms, with a free prototyping tier live in Google AI Studio and Enterprise preview in Gemini for Business. Because the shared 256K context is billed once at $0.10 per million input tokens, benchmarks show it scanning 100 PDF contracts under 1 second or routing raw call audio directly without speech-to-text."
     ],
     "actionItems": [
       {
-        "timeframe": "This Week",
-        "title": "Replace chat-based classifiers with single-pass scoring",
-        "detail": "Test gemini-decision-2 on tool routing, RAG reranking, and PDF compliance checklists where output parsing adds latency."
+        "timeframe": "Quickstart",
+        "title": "Test client.decisions.create in Google AI Studio (v1beta)",
+        "detail": "Pass a sample PDF or audio clip to gemini-decision-2 via google-genai with 3–5 noul and choice checks to measure latency."
       },
       {
         "timeframe": "Architecture",
-        "title": "Route audio and video checks directly without transcription",
-        "detail": "Evaluate support call recordings and frame safety in one API call, escalating only low-confidence scores to reasoning models."
+        "title": "Escalate only low-confidence decisions to standard LLMs",
+        "detail": "Run call routing, RAG reranking, and PDF triage in one pass and route only borderline confidence scores to reasoning models."
       }
     ],
     "watchOut": "Non-generative decision models only score fixed rubrics and choices, so open-ended drafting or complex reasoning still needs escalation to standard Gemini models."

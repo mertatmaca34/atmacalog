@@ -22,7 +22,7 @@ import {
 } from './dedupe.mjs';
 import { resolveProviderConfig } from './llm-client.mjs';
 import { formatMorningBrief, selectMorningBriefSignals } from './morning-brief.mjs';
-import { findAaModelMatch, parseAaArenaTable, parseAaLeaderboardText } from './aa-benchmarks.mjs';
+import { findAaModelMatch, parseAaArenaTable, parseAaDecisionRsc, parseAaLeaderboardText } from './aa-benchmarks.mjs';
 import {
   detectModelModality,
   looksLikeModelLaunchSignal,
@@ -506,6 +506,17 @@ assert.equal(
   detectModelModality({ translationKey: 'openai-gpt-6-3-astra-launch-2026', title: 'OpenAI Releases GPT-6.3 Astra' }),
   'llm'
 );
+assert.equal(
+  detectModelModality({ translationKey: 'google-deepmind-gemini-decision-2-launch-2026', title: 'Google DeepMind Launches Gemini Decision 2' }),
+  'decision'
+);
+
+const decisionRscParsed = parseAaDecisionRsc(
+  `<script>self.__next_f.push([1,"{\\"kind\\":\\"decisionModel\\",\\"modelSlug\\":\\"gemini-decision-2\\",\\"isDefault\\":true,\\"name\\":\\"Gemini Decision 2\\",\\"hostName\\":\\"Google AI Studio\\",\\"creatorName\\":\\"Google\\",\\"creatorColor\\":\\"#34A853\\",\\"indexScore\\":78.6}"])</script>`
+);
+assert.equal(decisionRscParsed.length, 1);
+assert.equal(decisionRscParsed[0].elo, 79);
+assert.equal(decisionRscParsed[0].name, 'Gemini Decision 2');
 
 // 14. Full 6-language content validation parity + ai-models-registry.json
 const validation = validateAllContent();

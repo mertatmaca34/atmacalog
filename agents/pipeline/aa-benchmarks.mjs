@@ -18,6 +18,10 @@ const AA_MEDIA_ARENA_URLS = {
     name: 'AA Provider Voice Arena (Elo)',
     sourceUrl: 'https://artificialanalysis.ai/text-to-speech/leaderboard',
   },
+  decision: {
+    name: 'AA Decision Index v2.1',
+    sourceUrl: 'https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index',
+  },
 };
 const USER_AGENT = 'AtmacaLog-Scout/2.0 (+https://atmacalog.com/en/legal/ai-transparency/)';
 
@@ -123,6 +127,32 @@ export function parseAaArenaTable(plainText, limit = 15) {
   return rows;
 }
 
+export function parseAaDecisionRsc(html, limit = 25) {
+  const chunks = [...String(html || '').matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g)].map((m) => m[1]);
+  const combined = chunks.join('\n').replace(/\\"/g, '"');
+  if (!combined) return [];
+  const rx = /"kind":"decisionModel","modelSlug":"([^"]+)","isDefault":true,"name":"([^"]+)","hostName":"([^"]*)","creatorName":"([^"]*)","creatorColor":"([^"]*)"/g;
+  const bySlug = new Map();
+  for (const m of combined.matchAll(rx)) {
+    const chunk = combined.slice(m.index, m.index + 1600);
+    const idxM = chunk.match(/"indexScore":([0-9.]+)/);
+    if (!idxM || bySlug.has(m[1])) continue;
+    bySlug.set(m[1], {
+      name: m[2],
+      host: m[3],
+      lab: m[4] || 'AI Lab',
+      labColor: m[5] || '#64748B',
+      elo: Math.round(Number(idxM[1])),
+      released: m[3] ? `via ${m[3]}` : 'Dec 2026',
+      pricing: '--',
+    });
+  }
+  return [...bySlug.values()]
+    .sort((a, b) => b.elo - a.elo || a.name.localeCompare(b.name))
+    .slice(0, limit)
+    .map((row, idx) => ({ rank: idx + 1, ...row }));
+}
+
 export async function fetchAaMediaLeaderboards({ timeoutMs = 12_000, limit = 15 } = {}) {
   const entries = await Promise.all(
     Object.entries(AA_MEDIA_ARENA_URLS).map(async ([category, meta]) => {
@@ -135,7 +165,10 @@ export async function fetchAaMediaLeaderboards({ timeoutMs = 12_000, limit = 15 
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const html = await res.text();
-        const rows = parseAaArenaTable(stripHtmlToPlain(html), limit);
+        const rows =
+          category === 'decision'
+            ? parseAaDecisionRsc(html, Math.max(limit, 21))
+            : parseAaArenaTable(stripHtmlToPlain(html), limit);
         return [category, { ...meta, rows }];
       } catch {
         return [category, { ...meta, rows: [] }];

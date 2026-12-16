@@ -25,6 +25,7 @@ function stripHtmlToText(html) {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
     .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<(?:nav|header|footer|aside)\b[^>]*>[\s\S]*?<\/(?:nav|header|footer|aside)>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
@@ -48,7 +49,7 @@ async function fetchPrimarySourceExcerpt(url) {
       return `[Binary content-type: ${ct}]`;
     }
     const raw = await res.text();
-    return stripHtmlToText(raw).slice(0, 6000);
+    return stripHtmlToText(raw).slice(0, 11000);
   } catch (err) {
     return `[Fetch error: ${err.message}]`;
   } finally {
@@ -113,9 +114,10 @@ Write cleanly and directly like a sharp daily morning briefing — never overwhe
 - title: Short, clean editorial headline (8-13 words). Do NOT stuff slash-separated stats into the title.
 - subtitle: ONE crisp executive sentence (14-24 words) capturing the core development cleanly.
 - fieldPulse.summary: EXACTLY 2 crisp bullets (~20-36 words each). Bullet 1 = what happened cleanly with the primary [Source/Term](https://verified-url) link; Bullet 2 = why it matters in practice. Keep detailed model benchmarks inside \`verdict\` rather than drowning the prose.
-- deepDive.analysis MUST contain 2 to 3 tight, natural paragraphs (~75-125 words total):
+- deepDive.analysis MUST contain 2 to 3 tight, natural paragraphs (~95-150 words total):
   * NEVER use numbered template labels or formulaic prefixes like "1. What people get wrong:", "2. The real story:", "3. What they have to do:", "4. The takeaway:".
   * Explain the practical significance cleanly without repeating stats already listed in \`shift\` or \`verdict\`.
+  * PRACTICAL USAGE REQUIREMENT (CRITICAL FOR MODEL/TOOL RELEASES): Do NOT leave launches feeling abstract or raw. Clearly explain WHERE you access it (API, Google AI Studio, Hugging Face, CLI/SDK) and HOW it is actually called/used in practice (method/workflow, input & output shape, concrete real-world task) grounded strictly in the primary source.
 - mentalModel MUST be ONE genuinely short, clean, direct sentence (~10-18 words, max 150 chars) with NO boilerplate prefix ("Bottom line:", "Yani özetle:") and NO preachy slang.
 - AUDIENCE SCOPE: If the news is about companies, address companies; if it affects everyone, address everyone; if it affects a specific role/team, address that exact group.
 - NEVER use "Not X, but Y" / "It's not about X, it's about Y" contrast templates.

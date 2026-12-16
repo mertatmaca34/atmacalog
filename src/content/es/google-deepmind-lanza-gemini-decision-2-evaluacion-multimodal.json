@@ -41,32 +41,32 @@
   "verdict": {
     "score": "AA Decision 79 · $0.10",
     "label": "Modelo Multimodal de Decisión",
-    "summary": "Alcanza 79 puntos en el Artificial Analysis Decision Index (+13 frente a v1) con latencia de 120 a 170 ms; AA Index v5 figura como Pending AA Index al no generar texto.",
+    "summary": "Empata en #1 del Artificial Analysis Decision Index v2.1 con 79 puntos (+13 sobre v1), 120–170 ms de latencia y $0 por salida.",
     "comparisons": [
       {
-        "metric": "AA Decision Index",
-        "candidate": "79 (empate #1, +13 vs v1)",
-        "baseline": "Gemini Decision 1: 66"
+        "metric": "AA Decision Index v2.1",
+        "candidate": "79 (#1–2 / 34 modelos, +13 vs v1)",
+        "baseline": "Gemini Decision 1: 66 · Nemotron 3.5 Decision: 66"
       },
       {
-        "metric": "AA Intelligence Index v5",
-        "candidate": "Pending AA Index (no generativo)",
-        "baseline": "LLM generativos de chat y razonamiento"
+        "metric": "Acceso API y Método SDK",
+        "candidate": "google-genai (v1beta) · client.decisions.create()",
+        "baseline": "Llamadas de chat generativas con JSON"
       },
       {
-        "metric": "Latencia API",
-        "candidate": "120–170 ms · 100 PDFs < 1s",
+        "metric": "Esquemas de Preguntas",
+        "candidate": "noul (sí/no), choice (clases), score (rúbrica)",
+        "baseline": "Tokens generativos variables"
+      },
+      {
+        "metric": "Latencia y Rendimiento",
+        "candidate": "120–170 ms · 100 PDFs < 1s · 2.330 controles en 9,7s",
         "baseline": "Clasificadores generativos multiturno"
       },
       {
-        "metric": "Contexto y Modalidades",
-        "candidate": "256K ctx · Texto, imagen, audio, video, PDF",
-        "baseline": "Modelos solo texto o STT separado"
-      },
-      {
-        "metric": "Precio API",
-        "candidate": "$0.10 / 1M entrada · $0 salida",
-        "baseline": "Cobro por entrada y tokens de salida"
+        "metric": "Precio y Contexto",
+        "candidate": "$0,10 / 1M entrada · $0 salida · Prueba gratis AI Studio",
+        "baseline": "256K ctx (texto, imagen, audio, video, PDF)"
       }
     ]
   },
@@ -92,19 +92,20 @@
   },
   "deepDive": {
     "analysis": [
-      "Desde el estreno de la [API Gemini Decisions](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) el mes pasado, desarrolladores y equipos internos han procesado más de 30.000 millones de decisiones. YouTube la emplea para señales de calidad y Google Shopping para clasificar ofertas confiables en una sola llamada.",
-      "Esta versión reduce la latencia a 120–170 ms con soporte de 256K tokens. Como la entrada compartida cuesta $0,10 por millón de tokens sin importar cuántas preguntas evalúe, las auditorías de contratos y el enrutamiento directo de llamadas de audio resultan mucho más económicos."
+      "Desde el estreno de la [API Gemini Decisions](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) el mes pasado, desarrolladores y equipos internos han procesado más de 30.000 millones de decisiones. YouTube la emplea para señales de calidad y Google Shopping para clasificar ofertas confiables.",
+      "Cómo se utiliza en la práctica: en lugar de pedir texto generado, se llama a `client.decisions.create(model='gemini-decision-2', input=[...], questions={...})` con el SDK `google-genai` (`api_version='v1beta'`). Se adjunta una entrada compartida (PDF, audio, video, imagen o texto) y preguntas de tipo `noul` (probabilidad sí/no), `choice` (clases fijas) o `score` (rúbrica y confianza).",
+      "La API responde puntuaciones calibradas en `result.answers` en 120–170 ms y ofrece capa gratuita en Google AI Studio. Como los 256K tokens de entrada se cobran una sola vez a $0,10 por millón, es posible revisar 100 contratos PDF en menos de 1 segundo o enrutar llamadas de voz sin transcripción previa."
     ],
     "actionItems": [
       {
-        "timeframe": "Esta Semana",
-        "title": "Migre clasificadores de chat hacia evaluación en un paso",
-        "detail": "Pruebe gemini-decision-2 en selección de herramientas, reordenamiento RAG y revisión de PDF donde el texto añade latencia."
+        "timeframe": "Inicio Rápido",
+        "title": "Probar client.decisions.create en Google AI Studio (v1beta)",
+        "detail": "Envíe un PDF o audio de prueba con google-genai y defina 3–5 reglas noul y choice sobre gemini-decision-2."
       },
       {
         "timeframe": "Arquitectura",
-        "title": "Evalúe audio y video sin transcripción previa",
-        "detail": "Califique llamadas de soporte y fotogramas en una sola petición y escale solo los casos de baja confianza."
+        "title": "Escalar solo puntuaciones de baja confianza al LLM estándar",
+        "detail": "Ejecute enrutamiento, RAG y revisión masiva de PDF en una sola llamada y derive únicamente casos dudosos."
       }
     ],
     "watchOut": "Al no generar texto libre, estos modelos solo puntúan opciones cerradas; el razonamiento complejo sigue requiriendo modelos Gemini estándar."
