@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-420",
+  "translationKey": "nextjs-december-2026-security-release-proxy-policy-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Next.js",
+    "Vercel Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Imm, A., Mohammad, J., & Uryga, J. (2026, December 15). December 2026 security release. Next.js Blog.",
+      "type": "Official Security Advisory",
+      "url": "https://nextjs.org/blog/december-2026-security-release"
+    }
+  ],
+  "lang": "pt",
+  "slug": "nextjs-corrige-oito-falhas-de-seguranca-e-reclassifica-bypasses-de-proxy",
+  "gundemTitle": "nextjs corrige 8 falhas na 16.5.2 e 15.5.31 e deixa de tratar proxy como barreira",
+  "title": "Next.js Corrige Oito Falhas de Segurança e Reclassifica Bypasses de Proxy",
+  "subtitle": "As versões v16.5.2 e v15.5.31 corrigem cinco falhas graves e encerram a classificação de contorno do middleware como vulnerabilidade.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js libera pacotes de segurança v16.5.2 e v15.5.31",
+      "detail": "Resolve cinco falhas altas e três médias em Server Actions, rotas de streaming e Image Optimization."
+    },
+    "commoditized": {
+      "headline": "Tratar o middleware Proxy do Next.js como barreira de autorização",
+      "detail": "O projeto passa a tratar contornos de Proxy como erros comuns fora dos boletins de segurança."
+    },
+    "newValue": {
+      "headline": "Checagem de permissões dentro de Server Actions e camada de dados",
+      "detail": "Equipes validam sessões diretamente em Server Components, Route Handlers e camadas de acesso a dados."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "O Next.js publicou em 15 de dezembro seu [boletim de segurança de dezembro](https://nextjs.org/blog/december-2026-security-release), liberando correções nas versões v16.5.2 (Active LTS) e v15.5.31 (Maintenance LTS).",
+      "O pacote resolve cinco falhas de gravidade alta, incluindo vazamento de credenciais em redirecionamentos de Server Actions, DoS via HEAD em rotas streaming e travamentos no otimizador de imagens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Entre os avisos críticos, `GHSA-4f2j-f7g9-g3gf` podia vazar cabeçalhos sensíveis quando uma Server Action redirecionava por rota local para outra origem, enquanto `GHSA-88fg-wmqf-r2vf` causava alocação ilimitada de memória via requisições HEAD sem autenticação.",
+      "A mudança estrutural está na política do Proxy: contornos no middleware deixam de ser classificados como falhas de segurança e serão tratados como bugs comuns. Aplicações que ainda protegem rotas só no middleware devem mover a autorização para Server Components, Server Actions e camada de dados."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Imediato",
+        "title": "Atualize o Next.js para v16.5.2 ou v15.5.31",
+        "detail": "Aplique as versões LTS corrigidas em produção e confira se pastas personalizadas em `distDir` não expõem arquivos estáticos."
+      },
+      {
+        "timeframe": "Neste Sprint",
+        "title": "Mova a autorização do middleware para a camada de dados",
+        "detail": "Valide sessão e permissões dentro de cada Server Action, Route Handler e consulta no servidor."
+      }
+    ],
+    "watchOut": "Sistemas que mantiverem controle de acesso apenas no Proxy não receberão mais avisos de segurança caso surjam novas técnicas de contorno."
+  },
+  "mentalModel": "O middleware do Next.js serve para rotear requisições, enquanto a autorização precisa morar ao lado dos dados que protege."
+}

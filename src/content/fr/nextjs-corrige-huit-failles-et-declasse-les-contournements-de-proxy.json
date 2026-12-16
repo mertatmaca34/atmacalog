@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-420",
+  "translationKey": "nextjs-december-2026-security-release-proxy-policy-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Next.js",
+    "Vercel Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Imm, A., Mohammad, J., & Uryga, J. (2026, December 15). December 2026 security release. Next.js Blog.",
+      "type": "Official Security Advisory",
+      "url": "https://nextjs.org/blog/december-2026-security-release"
+    }
+  ],
+  "lang": "fr",
+  "slug": "nextjs-corrige-huit-failles-et-declasse-les-contournements-de-proxy",
+  "gundemTitle": "nextjs corrige 8 failles dans 16.5.2 et 15.5.31 et retire au proxy son statut securitaire",
+  "title": "Next.js Corrige Huit Failles et Déclasse les Contournements de Proxy",
+  "subtitle": "Les versions v16.5.2 et v15.5.31 résolvent cinq failles critiques et ne classent plus le contournement du middleware comme vulnérabilité.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js publie les correctifs de sécurité v16.5.2 et v15.5.31",
+      "detail": "Corrige cinq failles élevées et trois moyennes touchant Server Actions, routes streaming et optimisation d’images."
+    },
+    "commoditized": {
+      "headline": "Utiliser le middleware Proxy de Next.js comme barrière d’accès",
+      "detail": "L’équipe déclasse officiellement les contournements de Proxy en simples bogues hors périmètre CVE."
+    },
+    "newValue": {
+      "headline": "Contrôles d’autorisation au plus près des Server Actions et données",
+      "detail": "Les équipes valident les sessions dans les Server Components, Route Handlers et couches d’accès aux données."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Next.js a publié le 15 décembre son [bulletin de sécurité de décembre](https://nextjs.org/blog/december-2026-security-release) avec les correctifs v16.5.2 (Active LTS) et v15.5.31 (Maintenance LTS).",
+      "La mise à jour corrige cinq failles élevées, dont des fuites d’identifiants via redirections Server Action, un déni de service HEAD sur routes streaming et des blocages sur images TIFF et PNG."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Parmi les failles majeures, `GHSA-4f2j-f7g9-g3gf` pouvait exposer des en-têtes sensibles lors de chaînes de redirection dans une Server Action, tandis que `GHSA-88fg-wmqf-r2vf` déclenchait une allocation mémoire illimitée sur une route GET streaming via une requête HEAD non authentifiée.",
+      "Sur le plan architectural, Next.js cesse de considérer les contournements du Proxy (middleware) comme des failles de sécurité et les traite désormais comme de simples anomalies. Les équipes doivent placer les contrôles d’accès dans les Server Components, Server Actions, Route Handlers ou la couche de données."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Immédiat",
+        "title": "Mettre à jour Next.js vers v16.5.2 ou v15.5.31",
+        "detail": "Déployez les versions LTS corrigées et vérifiez qu’un dossier `distDir` personnalisé ne chevauche aucun répertoire statique public."
+      },
+      {
+        "timeframe": "Ce Sprint",
+        "title": "Déplacer l’autorisation du middleware vers la couche données",
+        "detail": "Ajoutez la vérification des droits et sessions au sein de chaque Server Action, Route Handler et requête serveur."
+      }
+    ],
+    "watchOut": "Les applications s’appuyant uniquement sur Proxy pour filtrer les accès ne recevront plus d’avis de sécurité lors de futurs contournements."
+  },
+  "mentalModel": "Le middleware Next.js gère l’aiguillage réseau, si bien que l’autorisation doit vivre directement au contact des données protégées."
+}

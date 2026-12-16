@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-420",
+  "translationKey": "nextjs-december-2026-security-release-proxy-policy-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Next.js",
+    "Vercel Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Imm, A., Mohammad, J., & Uryga, J. (2026, December 15). December 2026 security release. Next.js Blog.",
+      "type": "Official Security Advisory",
+      "url": "https://nextjs.org/blog/december-2026-security-release"
+    }
+  ],
+  "lang": "en",
+  "slug": "nextjs-security-release-patches-eight-flaws-reclassifies-proxy-bypasses",
+  "gundemTitle": "nextjs patches 8 flaws in 16.5.2 and 15.5.31 and drops proxy security boundary",
+  "title": "Next.js Security Release Patches Eight Flaws and Reclassifies Proxy Bypasses",
+  "subtitle": "Updates in v16.5.2 and v15.5.31 resolve five high-severity issues while ending CVE classification for middleware bypass bugs.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js ships v16.5.2 and v15.5.31 security patches",
+      "detail": "Fixes five high-severity and three medium-severity flaws across Server Actions, streaming routes, and Image Optimization."
+    },
+    "commoditized": {
+      "headline": "Treating Next.js Proxy middleware as an authentication wall",
+      "detail": "The framework officially reclassifies Proxy bypasses as ordinary bugs rather than security vulnerabilities."
+    },
+    "newValue": {
+      "headline": "Data-layer authorization next to Server Actions and routes",
+      "detail": "Teams enforce session checks inside Server Components, Route Handlers, and Data Access Layers."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Next.js published its [December 2026 Security Release](https://nextjs.org/blog/december-2026-security-release) on December 15, shipping patches in v16.5.2 (Active LTS) and v15.5.31 (Maintenance LTS).",
+      "The update resolves five high-severity flaws, including credential leaks via Server Action redirect chains, unauthenticated streaming HEAD DoS, and image optimization exhaustion."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Among the high-severity advisories, `GHSA-4f2j-f7g9-g3gf` can leak platform credentials when a Server Action redirects through a local route to an attacker origin, while `GHSA-88fg-wmqf-r2vf` triggers unbounded memory allocation on streaming GET routes via HEAD requests. Crafted TIFF and extreme PNG aspect-ratio uploads also risk Image Optimization denial of service.",
+      "Just as consequential is a formal policy shift: Next.js no longer classifies Proxy (middleware) bypasses as security vulnerabilities and excluded two teaser issues as regular bugs. Teams relying on middleware for authorization must move checks directly into Server Components, Server Actions, Route Handlers, or a dedicated data access layer."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Immediate",
+        "title": "Upgrade Next.js to v16.5.2 or v15.5.31",
+        "detail": "Run `npm install next@16.5.2` or `next@15.5.31` across production repositories and verify custom `distDir` settings do not overlap static roots."
+      },
+      {
+        "timeframe": "This Sprint",
+        "title": "Audit auth checks out of middleware into data layers",
+        "detail": "Move session and role enforcement inside every Server Action, Route Handler, and Server Component query."
+      }
+    ],
+    "watchOut": "Applications that keep authorization exclusively inside Proxy middleware will no longer receive security advisories when new bypass techniques appear."
+  },
+  "mentalModel": "Next.js middleware is a routing convenience layer, so authorization has to live right next to the data it protects."
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-423",
+  "translationKey": "evidence-bottleneck-agent-psychiatric-diagnosis-self-label-bias-2026",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "psychology",
+  "secondaryProfessions": [
+    "medicine",
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "MentalBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sun, J., Hu, M., Zang, Z., Wang, Y., Chen, J., Yang, Z., Zhang, E., & Wang, B. (2026, December 15). Evidence-Bottleneck Agent for psychiatric diagnosis: Measuring and restricting what moves the decision. arXiv.",
+      "type": "Preprint Audit & Agent Architecture",
+      "url": "https://arxiv.org/abs/2612.23655v1"
+    }
+  ],
+  "lang": "pt",
+  "slug": "agente-gargalo-evidencia-reduz-vies-autodiagnostico-llms-psiquiatricos",
+  "gundemTitle": "agente de gargalo de evidencia reduz vies de autodiagnostico em llms psiquiatricos",
+  "title": "Agente de Gargalo de Evidência Reduz Viés de Autodiagnóstico em LLMs Psiquiátricos",
+  "subtitle": "Auditoria com controle placebo em 10 modelos revela que autorrótulos pesam mais que critérios clínicos quando o modelo decisor lê o relato bruto.",
+  "shift": {
+    "trigger": {
+      "headline": "Pesquisadores publicam estudo do Evidence-Bottleneck Agent no arXiv",
+      "detail": "Avalia 10 modelos no MentalBench, LingxiDiag e E-DAIC usando edições pareadas com placebo."
+    },
+    "commoditized": {
+      "headline": "Instruções no prompt pedindo para ignorar autodiagnósticos",
+      "detail": "Regras e listas de critérios falharam enquanto o modelo final continuou lendo a narrativa completa."
+    },
+    "newValue": {
+      "headline": "Registros estruturados ligados à fonte antes da pontuação clínica",
+      "detail": "O efeito de rótulos errados caiu de 1,62–3,60 para 0,00–0,18 log-odds, com mais de 91% de aval de dois psiquiatras."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um estudo de 15 de dezembro de Sun et al. (2026) no [arXiv](https://arxiv.org/abs/2612.23655v1) auditou 10 modelos de linguagem com controle placebo para medir o que realmente move suas avaliações psiquiátricas.",
+      "Entre os modelos, um diagnóstico citado pela própria pessoa foi a influência não clínica mais forte, superando com frequência critérios diagnósticos individuais."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Relatos em saúde mental misturam sintomas e duração com suposições próprias e detalhes fora do quadro clínico. Ao aplicar edições pareadas com controle, nem prompts de sistema nem listas de critérios eliminaram o viés enquanto o modelo decisor continuava lendo o texto original.",
+      "O Evidence-Bottleneck Agent divide o fluxo: extrai notas tipadas ligadas a cada frase e entrega ao modelo decisor apenas esse registro enxuto. No MentalBench, o peso de autorrótulos incorretos caiu de 1,62–3,60 para 0,00–0,18 log-odds e dois psiquiatras aprovaram mais de 91% das notas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Protótipo",
+        "title": "Separe a extração clínica da etapa de decisão",
+        "detail": "Evite enviar relatos crus ao classificador final; passe apenas notas de sintomas e tempo vinculadas às frases originais."
+      },
+      {
+        "timeframe": "Validação",
+        "title": "Audite a sensibilidade à duração dos sintomas",
+        "detail": "Teste pipelines de triagem com edições pareadas para garantir que a cronologia pese mais que o rótulo do usuário."
+      }
+    ],
+    "watchOut": "Trata-se de um preprint no arXiv testado em bancos de referência com dois psiquiatras, ainda sem ensaio clínico prospectivo com pacientes reais."
+  },
+  "mentalModel": "Pedir no prompt para um LLM clínico ignorar pistas enviesadas falha enquanto a arquitetura não ocultar autorrótulos na decisão final."
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-423",
+  "translationKey": "evidence-bottleneck-agent-psychiatric-diagnosis-self-label-bias-2026",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "psychology",
+  "secondaryProfessions": [
+    "medicine",
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "MentalBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sun, J., Hu, M., Zang, Z., Wang, Y., Chen, J., Yang, Z., Zhang, E., & Wang, B. (2026, December 15). Evidence-Bottleneck Agent for psychiatric diagnosis: Measuring and restricting what moves the decision. arXiv.",
+      "type": "Preprint Audit & Agent Architecture",
+      "url": "https://arxiv.org/abs/2612.23655v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "evidence-bottleneck-agent-senkt-selbstdiagnose-verzerrung-bei-psychiatrie-llms",
+  "gundemTitle": "evidence-bottleneck-agent senkt selbstdiagnose-bias in psychiatrischen ki-audits",
+  "title": "Evidence-Bottleneck-Agent Senkt Selbstdiagnose-Bias in Psychiatrie-LLMs",
+  "subtitle": "Ein placebokontrolliertes Audit von zehn Modellen zeigt, dass Eigendiagnosen klinische Kriterien überlagern, solange das Entscheidungsmodell den Rohtext liest.",
+  "shift": {
+    "trigger": {
+      "headline": "Forschungsteam veröffentlicht Evidence-Bottleneck-Agent auf arXiv",
+      "detail": "Prüft zehn Sprachmodelle auf MentalBench, LingxiDiag und E-DAIC mit kontrollierten Texteingriffen."
+    },
+    "commoditized": {
+      "headline": "Prompt-Hinweise zum Ignorieren von Patienten-Selbstdiagnosen",
+      "detail": "Regeln und Kriterienlisten blieben wirkungslos, solange das entscheidende Modell die komplette Schilderung las."
+    },
+    "newValue": {
+      "headline": "Quellenverknüpfte Evidenznotizen vor der klinischen Bewertung",
+      "detail": "Der Effekt falscher Eigenlabels sank von 1,62–3,60 auf 0,00–0,18 Log-Odds bei über 91% Zustimmung zweier Psychiater."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine Studie vom 15. Dezember von Sun et al. (2026) auf [arXiv](https://arxiv.org/abs/2612.23655v1) hat zehn Sprachmodelle placebokontrolliert geprüft, um die tatsächlichen Treiber psychiatrischer Einschätzungen zu messen.",
+      "Dabei erwies sich eine vom Betroffenen selbst genannte Diagnose als stärkster nicht-klinischer Einflussfaktor und wog oft schwerer als einzelne Diagnosekriterien."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Schilderungen im psychologischen Erstkontakt vermischen Symptome und Zeitverläufe mit eigenen Diagnosevermutungen und Nebendetails. In paarweisen Texttests verhinderten weder System-Prompts noch Kriterienlisten diesen Bias, weil das entscheidende Modell weiterhin den gesamten Rohbericht sah.",
+      "Der Evidence-Bottleneck-Agent trennt Erfassung und Urteil: Satzweise extrahierte, quellenverknüpfte Symptom- und Verlaufsnotizen bilden die einzige Grundlage für den Entscheider. Auf MentalBench fiel der Einfluss falscher Eigenlabels von 1,62–3,60 auf 0,00–0,18 Log-Odds; zwei Psychiater bewerteten über 91% der Notizen als akkurat."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Prototyp",
+        "title": "Anamnese-Extraktion von der Bewertungsschicht entkoppeln",
+        "detail": "Übergeben Sie dem Entscheidungsmodell ausschließlich belegte Symptom- und Verlaufsnotizen statt ungefilterter Freitexte."
+      },
+      {
+        "timeframe": "Prüfung",
+        "title": "Zeitverlaufs-Sensitivität gegen Eigenlabels testen",
+        "detail": "Kontrollieren Sie Triage-Pipelines mit gezielten Textvariationen, damit Symptomdauer Vorrang vor Laien-Etiketten behält."
+      }
+    ],
+    "watchOut": "Die Arbeit liegt als arXiv-Preprint auf Benchmark-Daten mit zwei prüfenden Psychiatern vor und ersetzt keine prospektive klinische Studie."
+  },
+  "mentalModel": "Einem klinischen LLM das Ignorieren verzerrter Hinweise per Prompt zu befehlen scheitert, sofern die Architektur unbestätigte Eigenlabels nicht physisch ausblendet."
+}

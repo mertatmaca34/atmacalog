@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-423",
+  "translationKey": "evidence-bottleneck-agent-psychiatric-diagnosis-self-label-bias-2026",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "psychology",
+  "secondaryProfessions": [
+    "medicine",
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "MentalBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sun, J., Hu, M., Zang, Z., Wang, Y., Chen, J., Yang, Z., Zhang, E., & Wang, B. (2026, December 15). Evidence-Bottleneck Agent for psychiatric diagnosis: Measuring and restricting what moves the decision. arXiv.",
+      "type": "Preprint Audit & Agent Architecture",
+      "url": "https://arxiv.org/abs/2612.23655v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "evidence-bottleneck-agent-cuts-self-diagnosis-bias-in-psychiatric-llms",
+  "gundemTitle": "evidence-bottleneck agent cuts self-diagnosis bias in psychiatric llm audits",
+  "title": "Evidence-Bottleneck Agent Cuts Self-Diagnosis Bias in Psychiatric LLM Audits",
+  "subtitle": "A placebo-controlled audit of 10 models finds patient self-labels skew outputs more than clinical criteria unless the deciding LLM only sees extracted notes.",
+  "shift": {
+    "trigger": {
+      "headline": "Researchers publish Evidence-Bottleneck Agent audit on arXiv",
+      "detail": "Tests 10 LLMs across MentalBench, LingxiDiag, and E-DAIC using placebo-controlled narrative edits."
+    },
+    "commoditized": {
+      "headline": "Prompt warnings telling clinical LLMs to ignore patient self-labels",
+      "detail": "Instructions and diagnostic criteria checklists failed whenever the deciding model could read the raw account."
+    },
+    "newValue": {
+      "headline": "Source-linked structured evidence records before clinical scoring",
+      "detail": "Restricting the deciding model to extracted clinical notes dropped wrong self-label influence from 1.62–3.60 to 0.00–0.18 log-odds."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 15 study from Sun et al. (2026) on [arXiv](https://arxiv.org/abs/2612.23655v1) tested 10 language models in a placebo-controlled audit to see what actually drives psychiatric assessment outputs.",
+      "Across models, a self-reported diagnosis in a patient’s story exerted the strongest non-clinical pull, often outweighing individual clinical criteria."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "People seeking mental health care often describe symptoms alongside assumptions they picked up online, emotional distress, and unrelated context. When the researchers edited narratives with matched placebo controls, system prompts and criteria checklists failed to neutralize wrong self-labels because the deciding model still saw the raw text.",
+      "Their Evidence-Bottleneck Agent splits intake in two: an extractor converts each sentence into typed symptom and time-course notes linked back to source lines, and the deciding model reads only that structured record. Wrong self-label influence plunged from 1.62–3.60 to 0.00–0.18 log-odds across four readers on MentalBench, while two psychiatrists rated over 91% of extracted notes accurate."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Prototype",
+        "title": "Separate intake extraction from clinical decision scoring",
+        "detail": "Avoid feeding raw patient messages directly to classification prompts; strip unverified diagnostic labels into provenance-linked symptom notes."
+      },
+      {
+        "timeframe": "Validation",
+        "title": "Audit sensitivity to symptom duration and timeline",
+        "detail": "Test clinical triage pipelines with matched narrative edits to ensure duration criteria carry proper weight over user framing."
+      }
+    ],
+    "watchOut": "This remains an arXiv preprint evaluated on benchmark datasets with two reviewing psychiatrists rather than a prospective trial in live clinical care."
+  },
+  "mentalModel": "Prompting a clinical LLM to ignore biased cues fails unless the architecture physically hides unverified self-labels from the final decision step."
+}

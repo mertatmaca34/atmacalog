@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-420",
+  "translationKey": "nextjs-december-2026-security-release-proxy-policy-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Next.js",
+    "Vercel Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Imm, A., Mohammad, J., & Uryga, J. (2026, December 15). December 2026 security release. Next.js Blog.",
+      "type": "Official Security Advisory",
+      "url": "https://nextjs.org/blog/december-2026-security-release"
+    }
+  ],
+  "lang": "tr",
+  "slug": "nextjs-aralik-guvenlik-guncellemesi-sekiz-acigi-kapatti-proxy-politikasi-degisti",
+  "gundemTitle": "nextjs 16.5.2 ve 15.5.31 ile 8 acigi kapatti ve proxy ihlallerini zafiyet saymayi birakti",
+  "title": "Next.js Güvenlik Güncellemesi Sekiz Açığı Kapattı ve Proxy Politikasını Değiştirdi",
+  "subtitle": "v16.5.2 ve v15.5.31 sürümleri beş yüksek riskli açığı giderirken, ara katman atlama hatalarını güvenlik açığı sınıfından çıkarıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js v16.5.2 ve v15.5.31 güvenlik yamaları yayımlandı",
+      "detail": "Server Actions, akış uçları ve görsel optimizasyonundaki beş yüksek ve üç orta riskli açığı kapatıyor."
+    },
+    "commoditized": {
+      "headline": "Next.js Proxy ara katmanını yetki duvarı gibi kullanmak",
+      "detail": "Ekip, Proxy atlama hatalarını artık güvenlik açığı olarak sınıflandırmayacağını resmen duyurdu."
+    },
+    "newValue": {
+      "headline": "Veri erişim katmanında ve Server Action içinde yetki kontrolü",
+      "detail": "Mühendisler oturum ve rol denetimlerini doğrudan Server Components, Route Handlers ve veri katmanına taşıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Next.js ekibi 15 Aralık tarihinde [Aralık 2026 Güvenlik Güncellemesi](https://nextjs.org/blog/december-2026-security-release) ile v16.5.2 (Active LTS) ve v15.5.31 (Maintenance LTS) yamalarını yayımladı.",
+      "Güncelleme Server Action yönlendirmelerinde kimlik sızıntısı, kimliksiz HEAD istekleriyle bellek tüketimi ve TIFF/PNG görsel optimizasyonu kesintileri dahil beş yüksek riskli açığı kapatıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Yüksek riskli kayıtlardan `GHSA-4f2j-f7g9-g3gf`, yerel yönlendirme zinciri kullanan Server Action çağrılarında platform başlıklarının sızmasına yol açabiliyordu. `GHSA-88fg-wmqf-r2vf` ise akış üreten GET uçlarına gelen HEAD istekleriyle sınırsız bellek tüketimi tetikliyordu.",
+      "Asıl mimari kırılma politika tarafında yaşandı: Next.js artık Proxy (middleware) atlama sorunlarını güvenlik açığı saymayıp normal hata olarak düzeltecek. Yalnızca ara katmanda yetki kontrolü yapan projelerin doğrulamayı Server Components, Server Actions ve veri katmanına taşıması şart."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hemen",
+        "title": "Next.js bağımlılığını v16.5.2 veya v15.5.31 sürümüne yükseltin",
+        "detail": "Üretim depolarında `next@16.5.2` veya `next@15.5.31` paketine geçin ve özel `distDir` dizinlerinin statik kökle çakışmadığını doğrulayın."
+      },
+      {
+        "timeframe": "Bu Sprint",
+        "title": "Yetki kontrollerini ara katmandan veri katmanına taşıyın",
+        "detail": "Her Server Action ve Route Handler içinde oturum ve yetki denetimini doğrudan veri erişim katmanında uygulayın."
+      }
+    ],
+    "watchOut": "Yetki kontrolünü yalnızca Proxy ara katmanında bırakan uygulamalar, yeni atlama yöntemleri çıktığında artık güvenlik uyarısı almayacak."
+  },
+  "mentalModel": "Next.js ara katmanı bir yönlendirme aracıdır, bu yüzden yetki denetiminin doğrudan koruduğu verinin yanında çalışması gerekir."
+}

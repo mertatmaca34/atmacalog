@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-423",
+  "translationKey": "evidence-bottleneck-agent-psychiatric-diagnosis-self-label-bias-2026",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "psychology",
+  "secondaryProfessions": [
+    "medicine",
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "MentalBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sun, J., Hu, M., Zang, Z., Wang, Y., Chen, J., Yang, Z., Zhang, E., & Wang, B. (2026, December 15). Evidence-Bottleneck Agent for psychiatric diagnosis: Measuring and restricting what moves the decision. arXiv.",
+      "type": "Preprint Audit & Agent Architecture",
+      "url": "https://arxiv.org/abs/2612.23655v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "agent-goulot-de-preuve-reduit-biais-autodiagnostic-llm-psychiatrie",
+  "gundemTitle": "un agent a goulot de preuve reduit le biais d autodiagnostic des llm psychiatriques",
+  "title": "Un Agent à Goulot de Preuve Réduit le Biais d’Autodiagnostic des LLM Psychiatriques",
+  "subtitle": "Un audit contrôlé par placebo sur dix modèles montre que les auto-étiquettes pèsent plus que les critères cliniques si le modèle lit le récit brut.",
+  "shift": {
+    "trigger": {
+      "headline": "Publication de l’audit Evidence-Bottleneck Agent sur arXiv",
+      "detail": "Évalue dix LLM sur MentalBench, LingxiDiag et E-DAIC via des modifications textuelles contrôlées."
+    },
+    "commoditized": {
+      "headline": "Consignes demandant au LLM d’ignorer les autodiagnostics",
+      "detail": "Instructions et grilles de critères ont échoué tant que le modèle décisionnel conservait l’accès au récit entier."
+    },
+    "newValue": {
+      "headline": "Dossiers factuels liés aux sources avant la notation clinique",
+      "detail": "L’impact d’une fausse étiquette chute de 1,62–3,60 à 0,00–0,18 log-odds, avec plus de 91% d’accord de deux psychiatres."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une étude du 15 décembre de Sun et al. (2026) sur [arXiv](https://arxiv.org/abs/2612.23655v1) a soumis dix modèles de langage à un audit avec témoin placebo pour mesurer ce qui oriente leurs évaluations psychiatriques.",
+      "Dans l’ensemble des modèles, un diagnostic formulé par la personne constituait le facteur non clinique le plus fort, dépassant souvent un critère médical pris isolément."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les récits de santé mentale mêlent symptômes et chronologie à des hypothèses personnelles et détails annexes. En testant des retouches appariées par placebo, les chercheurs ont constaté que consignes et listes de critères restent inefficaces lorsque le modèle final lit le texte brut.",
+      "L’agent à goulot de preuve sépare l’extraction de la décision : il transforme chaque phrase en note typée reliée à sa source et ne transmet que ce relevé au modèle final. Sur MentalBench, le poids d’un faux autodiagnostic tombe de 1,62–3,60 à 0,00–0,18 log-odds et deux psychiatres jugent plus de 91% des notes exactes."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Prototype",
+        "title": "Isoler l’extraction des symptômes du score final",
+        "detail": "Ne transmettez au module de décision que des notes horodatées reliées aux phrases sources plutôt que le récit brut."
+      },
+      {
+        "timeframe": "Validation",
+        "title": "Auditer la prise en compte de la durée des symptômes",
+        "detail": "Testez vos outils de tri avec des variantes textuelles appariées afin que la chronologie prime sur l’étiquette déclarée."
+      }
+    ],
+    "watchOut": "Ce travail reste une prépublication arXiv évaluée sur corpus avec deux psychiatres, sans essai clinique prospectif en soins réels."
+  },
+  "mentalModel": "Demander à un LLM clinique d’ignorer des indices biaisés échoue tant que l’architecture ne masque pas les autodiagnostics avant l’étape finale."
+}

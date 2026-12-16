@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-423",
+  "translationKey": "evidence-bottleneck-agent-psychiatric-diagnosis-self-label-bias-2026",
+  "editorId": "ece-edu",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "psychology",
+  "secondaryProfessions": [
+    "medicine",
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "MentalBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sun, J., Hu, M., Zang, Z., Wang, Y., Chen, J., Yang, Z., Zhang, E., & Wang, B. (2026, December 15). Evidence-Bottleneck Agent for psychiatric diagnosis: Measuring and restricting what moves the decision. arXiv.",
+      "type": "Preprint Audit & Agent Architecture",
+      "url": "https://arxiv.org/abs/2612.23655v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "agente-cuello-botella-evidencia-reduce-sesgo-autodiagnostico-llm-psiquiatricos",
+  "gundemTitle": "agente de cuello de botella de evidencia reduce sesgo de autodiagnostico en ia psiquiatrica",
+  "title": "Agente de Cuello de Botella Reduce Sesgo de Autodiagnóstico en LLM Psiquiátricos",
+  "subtitle": "Una auditoría con control placebo en 10 modelos muestra que las autoetiquetas pesan más que los criterios clínicos salvo que la decisión use solo notas extraídas.",
+  "shift": {
+    "trigger": {
+      "headline": "Investigadores publican el estudio Evidence-Bottleneck Agent en arXiv",
+      "detail": "Evalúa 10 modelos en MentalBench, LingxiDiag y E-DAIC mediante ediciones controladas con placebo."
+    },
+    "commoditized": {
+      "headline": "Advertir en el prompt que el modelo ignore el autodiagnóstico",
+      "detail": "Las instrucciones y listas de criterios fallaron mientras el modelo decisor siguió leyendo el relato completo."
+    },
+    "newValue": {
+      "headline": "Registros clínicos estructurados y vinculados antes de decidir",
+      "detail": "Limitar el acceso a notas extraídas redujo el sesgo de 1,62–3,60 a 0,00–0,18 log-odds con más del 91% de aval psiquiátrico."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio del 15 de diciembre de Sun et al. (2026) en [arXiv](https://arxiv.org/abs/2612.23655v1) auditó 10 modelos de lenguaje con controles placebo para medir qué mueve realmente sus evaluaciones psiquiátricas.",
+      "En todos los modelos, un diagnóstico mencionado por la propia persona fue el factor no clínico más influyente, superando a criterios diagnósticos individuales."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quienes consultan por salud mental mezclan síntomas y evolución temporal con diagnósticos propios y detalles ajenos al cuadro. Al comparar ediciones emparejadas, ni las instrucciones ni las listas de criterios eliminaron el peso de esas autoetiquetas porque el modelo decisor seguía leyendo todo el texto.",
+      "El Evidence-Bottleneck Agent divide el proceso: extrae notas tipadas ligadas a cada oración y entrega al modelo decisor únicamente ese registro. En MentalBench, la influencia de autoetiquetas erróneas cayó de 1,62–3,60 a 0,00–0,18 unidades log-odds y dos psiquiatras validaron más del 91% de las notas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Prototipo",
+        "title": "Separe la extracción narrativa de la puntuación clínica",
+        "detail": "Evite pasar relatos crudos al evaluador final; filtre primero síntomas y duración vinculados a citas exactas."
+      },
+      {
+        "timeframe": "Validación",
+        "title": "Audite sensibilidad temporal frente a etiquetas previas",
+        "detail": "Pruebe flujos de triaje con ediciones emparejadas para confirmar que la duración clínica pese más que el encuadre del usuario."
+      }
+    ],
+    "watchOut": "Se trata de un preimpreso en arXiv evaluado sobre conjuntos de prueba con dos psiquiatras y sin ensayo clínico prospectivo con pacientes reales."
+  },
+  "mentalModel": "Pedir por instrucción que un LLM clínico ignore etiquetas sesgadas falla salvo que la arquitectura oculte esos autodiagnósticos en la decisión final."
+}
