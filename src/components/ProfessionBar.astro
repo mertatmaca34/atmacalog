@@ -46,16 +46,74 @@ const t = UI[lang];
         <span class="h-1.5 w-1.5 rounded-full bg-current opacity-80" aria-hidden="true"></span>
         <span>{t.readState.unreadOnly}</span>
       </button>
-      <button
-        id="feed-sort-toggle"
-        type="button"
-        data-sort="newest"
-        data-label-newest={t.sortLabels.newest}
-        data-label-oldest={t.sortLabels.oldest}
-        class="cursor-pointer rounded-full border border-[#E2E2E2] px-2.5 py-0.5 font-mono text-[11px] text-[#737373] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] dark:border-[#262626] dark:text-[#6E6E6E] dark:hover:border-[#3A3A3A] dark:hover:text-[#C8C8C8]"
-      >
-        ↓ {t.sortLabels.newest}
-      </button>
+      <div class="relative" id="feed-sort-dropdown">
+        <button
+          id="feed-sort-toggle"
+          type="button"
+          data-sort="newest"
+          data-open="false"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="feed-sort-menu"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E2E2] px-2.5 py-0.5 font-mono text-[11px] text-[#737373] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[open=true]:border-[#BDBDBD] data-[open=true]:text-[#141414] dark:border-[#262626] dark:text-[#6E6E6E] dark:hover:border-[#3A3A3A] dark:hover:text-[#C8C8C8] dark:data-[open=true]:border-[#3A3A3A] dark:data-[open=true]:text-[#E0E0E0]"
+        >
+          <span data-sort-active-label>↓ {t.sortLabels.newest}</span>
+          <svg
+            viewBox="0 0 24 24"
+            data-sort-chevron
+            class="h-3 w-3 shrink-0 opacity-75 transition-transform duration-150"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <div
+          id="feed-sort-menu"
+          role="menu"
+          hidden
+          class="absolute right-0 top-full z-30 mt-1.5 min-w-[152px] rounded-md border border-[#E2E2E2] bg-[#FFFFFF] p-1 shadow-xl dark:border-[#2E2E2E] dark:bg-[#141414]"
+        >
+          {
+            [
+              { value: 'newest', prefix: '↓', label: t.sortLabels.newest },
+              { value: 'oldest', prefix: '↑', label: t.sortLabels.oldest },
+              { value: 'importance', prefix: '★', label: t.sortLabels.importance },
+            ].map((opt) => (
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={opt.value === 'newest' ? 'true' : 'false'}
+                data-sort-option={opt.value}
+                data-sort-display={`${opt.prefix} ${opt.label}`}
+                class="flex w-full cursor-pointer items-center justify-between gap-2 rounded px-2.5 py-1.5 text-left font-mono text-[11.5px] text-[#404040] transition-colors hover:bg-[#F5F5F5] hover:text-[#111111] aria-checked:bg-[#F0F0F0] aria-checked:font-medium aria-checked:text-[#111111] dark:text-[#BDBDBD] dark:hover:bg-[#1F1F1F] dark:hover:text-[#F5F5F5] dark:aria-checked:bg-[#242424] dark:aria-checked:text-[#F5F5F5]"
+              >
+                <span>{`${opt.prefix} ${opt.label}`}</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  data-sort-check
+                  class:list={[
+                    'h-3 w-3 shrink-0 text-[var(--al-accent)]',
+                    opt.value !== 'newest' && 'hidden',
+                  ]}
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -163,7 +221,12 @@ const t = UI[lang];
       const tabButtons = Array.from(document.querySelectorAll('[data-feed-tab]'));
       const savedDynamicTab = document.getElementById('feed-tab-saved-dynamic');
       const unreadBtn = document.getElementById('feed-unread-toggle');
+      const sortDropdown = document.getElementById('feed-sort-dropdown');
       const sortBtn = document.getElementById('feed-sort-toggle');
+      const sortMenu = document.getElementById('feed-sort-menu');
+      const sortActiveLabel = sortBtn ? sortBtn.querySelector('[data-sort-active-label]') : null;
+      const sortChevron = sortBtn ? sortBtn.querySelector('[data-sort-chevron]') : null;
+      const sortOptions = sortMenu ? Array.from(sortMenu.querySelectorAll('[data-sort-option]')) : [];
       const searchInput = document.getElementById('global-search-input');
       const emptyState = document.getElementById('profession-empty-state');
       const resetBtn = document.getElementById('profession-reset-btn');
@@ -516,7 +579,7 @@ const t = UI[lang];
         const needsFullArchive =
           activeTab !== 'foryou' ||
           unreadOnly ||
-          activeSort === 'oldest' ||
+          activeSort !== 'newest' ||
           q.length > 0 ||
           (activeInterests && activeInterests.length > 0);
         if (!fullFeedLoaded && needsFullArchive) {
@@ -538,13 +601,21 @@ const t = UI[lang];
         allCards.sort((a, b) => {
           const da = a.getAttribute('data-published') || '';
           const db = b.getAttribute('data-published') || '';
-          const dateDiff = activeSort === 'newest' ? db.localeCompare(da) : da.localeCompare(db);
-          if (dateDiff !== 0) return dateDiff;
           const sca = Number(a.getAttribute('data-importance-score') || 0);
           const scb = Number(b.getAttribute('data-importance-score') || 0);
-          if (scb !== sca) return scb - sca;
           const sa = Number(a.getAttribute('data-strength-rank') || 0);
           const sb = Number(b.getAttribute('data-strength-rank') || 0);
+
+          if (activeSort === 'importance') {
+            if (scb !== sca) return scb - sca;
+            const dateDesc = db.localeCompare(da);
+            if (dateDesc !== 0) return dateDesc;
+            return sb - sa;
+          }
+
+          const dateDiff = activeSort === 'newest' ? db.localeCompare(da) : da.localeCompare(db);
+          if (dateDiff !== 0) return dateDiff;
+          if (scb !== sca) return scb - sca;
           return sb - sa;
         });
 
@@ -612,15 +683,54 @@ const t = UI[lang];
         });
       }
 
-      if (sortBtn) {
-        sortBtn.addEventListener('click', function () {
-          activeSort = activeSort === 'newest' ? 'oldest' : 'newest';
-          const lbl =
-            activeSort === 'newest'
-              ? '↓ ' + (sortBtn.getAttribute('data-label-newest') || 'En Yeni')
-              : '↑ ' + (sortBtn.getAttribute('data-label-oldest') || 'En Eski');
-          sortBtn.textContent = lbl;
-          applyAll(false);
+      function setSortMenuOpen(open) {
+        if (!sortBtn || !sortMenu) return;
+        sortMenu.hidden = !open;
+        sortBtn.dataset.open = open ? 'true' : 'false';
+        sortBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (sortChevron) {
+          sortChevron.classList.toggle('rotate-180', open);
+        }
+      }
+
+      if (sortBtn && sortMenu) {
+        sortBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          setSortMenuOpen(sortMenu.hidden);
+        });
+
+        sortOptions.forEach((opt) => {
+          opt.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            const nextSort = opt.getAttribute('data-sort-option') || 'newest';
+            const displayText = opt.getAttribute('data-sort-display') || opt.textContent || '↓ En Yeni';
+            activeSort = nextSort;
+            sortBtn.dataset.sort = nextSort;
+            if (sortActiveLabel) {
+              sortActiveLabel.textContent = displayText;
+            }
+            sortOptions.forEach((item) => {
+              const isSelected = item === opt;
+              item.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+              const checkIcon = item.querySelector('[data-sort-check]');
+              if (checkIcon) checkIcon.classList.toggle('hidden', !isSelected);
+            });
+            setSortMenuOpen(false);
+            applyAll(false);
+          });
+        });
+
+        document.addEventListener('click', function (ev) {
+          if (!sortMenu.hidden && sortDropdown && !sortDropdown.contains(ev.target)) {
+            setSortMenuOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && !sortMenu.hidden) {
+            setSortMenuOpen(false);
+            sortBtn.focus();
+          }
         });
       }
 

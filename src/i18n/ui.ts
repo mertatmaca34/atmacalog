@@ -58,6 +58,7 @@ export interface UIDictionary {
   sortLabels: {
     newest: string;
     oldest: string;
+    importance: string;
   };
   notifications: {
     title: string;
@@ -199,6 +200,7 @@ export const UI: Record<Lang, UIDictionary> = {
     sortLabels: {
       newest: 'Newest',
       oldest: 'Oldest',
+      importance: 'By Importance',
     },
     notifications: {
       title: 'Latest Published',
@@ -343,6 +345,7 @@ export const UI: Record<Lang, UIDictionary> = {
     sortLabels: {
       newest: 'Más recientes',
       oldest: 'Más antiguos',
+      importance: 'Por importancia',
     },
     notifications: {
       title: 'Últimas publicaciones',
@@ -487,6 +490,7 @@ export const UI: Record<Lang, UIDictionary> = {
     sortLabels: {
       newest: 'Neueste',
       oldest: 'Älteste',
+      importance: 'Nach Relevanz',
     },
     notifications: {
       title: 'Neueste Analysen',
@@ -631,6 +635,7 @@ export const UI: Record<Lang, UIDictionary> = {
     sortLabels: {
       newest: 'Plus récents',
       oldest: 'Plus anciens',
+      importance: 'Par importance',
     },
     notifications: {
       title: 'Dernières publications',
@@ -775,6 +780,7 @@ export const UI: Record<Lang, UIDictionary> = {
     sortLabels: {
       newest: 'Mais recentes',
       oldest: 'Mais antigos',
+      importance: 'Por importância',
     },
     notifications: {
       title: 'Últimas publicações',
@@ -919,6 +925,7 @@ export const UI: Record<Lang, UIDictionary> = {
     sortLabels: {
       newest: 'En Yeni',
       oldest: 'En Eski',
+      importance: 'Öneme Göre',
     },
     notifications: {
       title: 'Son Yayınlananlar',
