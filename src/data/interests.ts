@@ -508,7 +508,8 @@ function scoreSubTopics<T extends SubInterestId>(
   titleLower: string,
   restLower: string,
   specs: Array<{ id: T; re: RegExp }>,
-  fallbackId?: T
+  fallbackId?: T,
+  minScore = 1
 ): T[] {
   let bestId: T | null = null;
   let bestScore = 0;
@@ -523,7 +524,7 @@ function scoreSubTopics<T extends SubInterestId>(
     }
   }
 
-  if (bestId) return [bestId];
+  if (bestId && bestScore >= minScore) return [bestId];
   return fallbackId ? [fallbackId] : [];
 }
 
@@ -541,6 +542,19 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
   const subs: SubInterestId[] = [];
 
   if (profs.has('software')) {
+    const isPrimarySoftware = signal.profession === 'software';
+    const isTechnicalDomain =
+      isPrimarySoftware || signal.profession === 'design';
+    const modelReleasePattern = isPrimarySoftware
+      ? /\b(launches|launch|unveils|unveil|releases|release|ships|ship|pricing|context|moe|intelligence index|aa index|humaneval|arc-agi|paperbench|osworld|gpqa|aime|benchmark|benchmarks|reasoning model|frontier model|foundation model|open-weights|open-weight|api pricing|gpt-6|gpt-5|qwen[0-9]|deepseek|grok|glm-[0-9]|llama|kimi|ergo|fable|mythos|opus|sonnet|haiku|gemini [0-9]|gemini decision|nemotron|transcribe|nano banana|muse ember|muse wonder|minimax|step 5|mistral large|kling|pixverse|lyria|elevenlabs|flux)\b/g
+      : /\b(intelligence index|frontier model|open-weights|open-weight|api pricing|video model|audio model|image model|nano banana|muse ember|kling [0-9]|pixverse|lyria|elevenlabs|flux [0-9])\b/g;
+    const agentPattern = isPrimarySoftware
+      ? /\b(agent|agents|agentic|coding|code review|copilot|cursor|windsurf|claude code|codex|devin|opencode|swe-bench|swe-cowork|terminal-bench|skill\.md|harness|ide|ides|pr|prs|commit|developer|developers|programming|mcp|reproboundary|subagent|duet|sdk|cli|workflow|workflows|pull request)\b/g
+      : /\b(coding agent|coding agents|code agent|code agents|developer|developers|programming|swe-bench|terminal-bench|copilot|cursor|claude code|codex|skill\.md|ide|ides|code layers|figma-to-code|sdk|cli|mcp)\b/g;
+
+    // Require clear software evidence when classifying secondaryProfessions; clinical/policy/psych studies never leak into Coding Agents.
+    const minSecondaryScore = isPrimarySoftware ? 1 : isTechnicalDomain ? 3 : 6;
+
     subs.push(
       ...scoreSubTopics(
         titleLower,
@@ -552,7 +566,7 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
           },
           {
             id: 'software:models',
-            re: /\b(launches|launch|unveils|unveil|releases|release|ships|ship|pricing|context|moe|open-weights|open-weight|intelligence index|humaneval|arc-agi|paperbench|osworld|reasoning model|frontier model|gpt-6|gpt-5|qwen[0-9]|deepseek|grok|glm-[0-9]|llama|kimi|ergo|fable|mythos|opus|gemini [0-9]|transcribe|nano banana|muse ember|minimax)\b/g,
+            re: modelReleasePattern,
           },
           {
             id: 'software:infra',
@@ -560,14 +574,15 @@ export function classifySignalSubInterests(signal: ClassifiableSignalFields): Su
           },
           {
             id: 'software:agents',
-            re: /\b(agent|agents|agentic|coding|code review|copilot|cursor|swe-bench|swe-cowork|terminal-bench|skill\.md|harness|ide|ides|pr|prs|commit|developer|developers|programming|mcp|reproboundary|subagent|duet|sdk|cli|workflow|workflows|pull request)\b/g,
+            re: agentPattern,
           },
           {
             id: 'software:open',
             re: /\b(open-source|open source|apache 2|mit license|rust|laravel|typescript|lean|wikipedia|quantum|grid|huggingface|hugging face|manuscripts|math|archive)\b/g,
           },
         ],
-        signal.profession === 'software' ? 'software:agents' : undefined
+        isPrimarySoftware ? 'software:agents' : undefined,
+        minSecondaryScore
       )
     );
   }
