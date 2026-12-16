@@ -22,8 +22,9 @@ import {
 } from './dedupe.mjs';
 import { resolveProviderConfig } from './llm-client.mjs';
 import { formatMorningBrief, selectMorningBriefSignals } from './morning-brief.mjs';
-import { findAaModelMatch, parseAaLeaderboardText } from './aa-benchmarks.mjs';
+import { findAaModelMatch, parseAaArenaTable, parseAaLeaderboardText } from './aa-benchmarks.mjs';
 import {
+  detectModelModality,
   looksLikeModelLaunchSignal,
   syncExistingPendingModelsWithAa,
   upsertModelRegistryEntry,
@@ -481,6 +482,30 @@ const runwareParsed = parseRunwareModels(
 );
 assert.equal(runwareParsed.length, 2);
 assert.equal(runwareParsed[0].url, 'https://runware.ai/docs/models/klingai-video-4-5-preview/guides');
+
+const videoArenaParsed = parseAaArenaTable(
+  'Range Model Elo Samples Released Pricing 1 1 1-2 PixVerse V7 1209 ±13 95% interval 1196 to 1222 5,755 Dec 2026 $8.45 /min 2 1-2 HappyWan 1197 ±14 95% interval 1183 to 1211 4,154 Dec 2026 $12.00 /min'
+);
+assert.equal(videoArenaParsed.length, 2, 'Should parse multi-row AA Video/Image/Voice Elo arena tables');
+assert.equal(videoArenaParsed[0].elo, 1209);
+assert.equal(videoArenaParsed[1].name, 'HappyWan');
+
+assert.equal(
+  detectModelModality({ translationKey: 'pixverse-v7-60s-video-timeline-launch-2026', title: 'PixVerse V7 Launches With 60-Second Video' }),
+  'video'
+);
+assert.equal(
+  detectModelModality({ translationKey: 'elevenlabs-dubbing-v2-5-singing-90-languages-2026', title: 'ElevenLabs Launches Dubbing v2.5 With Singing Localization' }),
+  'audio'
+);
+assert.equal(
+  detectModelModality({ translationKey: 'google-deepmind-nano-banana-3-layered-svg-image-editing', title: 'Google DeepMind Launches Nano Banana 3 With SVG Layers' }),
+  'image'
+);
+assert.equal(
+  detectModelModality({ translationKey: 'openai-gpt-6-3-astra-launch-2026', title: 'OpenAI Releases GPT-6.3 Astra' }),
+  'llm'
+);
 
 // 14. Full 6-language content validation parity + ai-models-registry.json
 const validation = validateAllContent();

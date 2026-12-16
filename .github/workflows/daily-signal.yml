@@ -108,7 +108,7 @@ jobs:
       - name: Check for newly generated 6-language signal files
         id: changes
         run: |
-          CHANGED="$(git status --porcelain src/content src/data/ai-models-registry.json)"
+          CHANGED="$(git status --porcelain src/content src/data/ai-models-registry.json src/data/media-models-registry.json)"
           if [ -n "$CHANGED" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
             echo "New 6-language content / model registry files:"
@@ -135,7 +135,7 @@ jobs:
         run: |
           git config user.name "AtmacaLog AI Desk"
           git config user.email "bot@atmacalog.com"
-          git add src/content/en src/content/es src/content/de src/content/fr src/content/pt src/content/tr src/data/ai-models-registry.json
+          git add src/content/en src/content/es src/content/de src/content/fr src/content/pt src/content/tr src/data/ai-models-registry.json src/data/media-models-registry.json
           NEW_TITLE="$(node -e "const fs=require('fs'),cp=require('child_process'); const files=cp.execSync('git diff --cached --name-only src/content/en').toString().trim().split(/\r?\n/).filter(Boolean); if(files.length===1){ const j=JSON.parse(fs.readFileSync(files[0],'utf8')); console.log(j.id + ': ' + j.title.slice(0,72)); } else if(files.length>1){ const ids=files.map(f=>JSON.parse(fs.readFileSync(f,'utf8')).id); console.log(ids.length + ' signals (' + ids[0] + '..' + ids[ids.length-1] + ')'); } else { console.log('ai models registry sync'); }")"
           git commit -m "content: publish ${NEW_TITLE}"
           git pull --rebase origin main

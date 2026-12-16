@@ -18,10 +18,14 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { LANGS, PROFESSIONS } from './editorial-rules.mjs';
-import { fetchAaLeaderboard } from './aa-benchmarks.mjs';
+import { fetchAaLeaderboard, fetchAaMediaLeaderboards } from './aa-benchmarks.mjs';
 import { checkCadenceGate, isDuplicateCandidate, loadInventory, recordSignalInInventory } from './dedupe.mjs';
 import { LlmClient, resolveProviderConfig } from './llm-client.mjs';
-import { syncExistingPendingModelsWithAa, syncModelRegistryFromBundle } from './model-registry.mjs';
+import {
+  syncExistingPendingModelsWithAa,
+  syncMediaRegistriesWithAa,
+  syncModelRegistryFromBundle,
+} from './model-registry.mjs';
 import { runScout } from '../01_scout/index.mjs';
 import { runSkepticBatch, SKEPTIC_THRESHOLDS } from '../02_skeptic/index.mjs';
 import { runSynthesizer } from '../03_synthesizer/index.mjs';
@@ -189,13 +193,13 @@ async function main() {
       console.log(
         `\n[PUBLISHED ${publishedCount}] ${bundle.en.id} (${bundle.en.title}) across ${LANGS.join('/').toUpperCase()}. Total signals: ${globalCheck.signalCount} (${globalCheck.fileCount} files).`
       );
-      if (bundle.en.editorId === 'mert-models') {
+      if (bundle.en.editorId === 'mert-models' || bundle.en.editorId === 'defne-design') {
         try {
           const aaRows = await fetchAaLeaderboard().catch(() => []);
           const regRes = await syncModelRegistryFromBundle(llm, bundle, { aaEntries: aaRows });
           if (regRes.added) {
             console.log(
-              `[MODEL REGISTRY] Synced "${regRes.entry.name}" (AA Index: ${regRes.entry.indexScore ?? 'pending'}) to src/data/ai-models-registry.json.`
+              `[MODEL REGISTRY] Synced "${regRes.entry.name}" (${regRes.modality || 'llm'}) to registry.`
             );
           }
         } catch (regErr) {
@@ -215,6 +219,10 @@ async function main() {
       const syncRes = syncExistingPendingModelsWithAa(aaRows);
       if (syncRes.updated.length > 0) {
         console.log('[MODEL REGISTRY] Updated pending AA Index scores:', syncRes.updated);
+      }
+      const mediaArenas = await fetchAaMediaLeaderboards().catch(() => null);
+      if (mediaArenas) {
+        syncMediaRegistriesWithAa(mediaArenas);
       }
     } catch {
       // ignore non-fatal AA sync failures

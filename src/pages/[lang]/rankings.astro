@@ -2,9 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelRankingChart from '../../components/ModelRankingChart.astro';
 import {
+  MEDIA_LEADERBOARDS,
+  MODEL_CATEGORY_COPY,
   RANKING_BENCHMARK_META,
   RANKING_COPY,
   TRACKED_PENDING_MODELS,
+  type ModelRankingCategory,
 } from '../../data/model-rankings';
 import { formatSignalDate, SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
 import {
@@ -36,6 +39,8 @@ const langLinks = buildStaticLangLinks('rankings');
 const slugByTranslationKey = new Map<string, string>(
   langSignals.map((s) => [s.translationKey, s.slug])
 );
+const categoryOrder: ModelRankingCategory[] = ['llm', 'video', 'image', 'audio'];
+const catCopy = MODEL_CATEGORY_COPY[lang];
 ---
 
 <BaseLayout
@@ -47,7 +52,7 @@ const slugByTranslationKey = new Map<string, string>(
   showRightRail={false}
 >
   <main class="mx-auto w-full max-w-[820px] px-4 py-6 sm:px-8 sm:py-8">
-    <div class="mb-5">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
       <a
         href={`/${lang}/`}
         class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
@@ -55,114 +60,161 @@ const slugByTranslationKey = new Map<string, string>(
         <span aria-hidden="true">←</span>
         <span>{t.backToFeed}</span>
       </a>
-    </div>
 
-    <ModelRankingChart lang={lang} signals={langSignals} variant="full" />
-
-    {
-      TRACKED_PENDING_MODELS.length > 0 && (
-        <section class="mt-6 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <h2 class="text-[15px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
-                {copy.pendingSection.title}
-              </h2>
-              <p class="mt-1 text-[12.5px] leading-snug text-[#666666] dark:text-[#8E8E8E]">
-                {copy.pendingSection.subtitle}
-              </p>
-            </div>
-            <span class="rounded-full border border-[#E2E2E2] bg-[#F7F7F7] px-2.5 py-0.5 font-mono text-[10.5px] text-[#525252] dark:border-[#2A2A2A] dark:bg-[#1B1B1B] dark:text-[#A3A3A3]">
-              {TRACKED_PENDING_MODELS.length}
-            </span>
-          </div>
-
-          <ul class="mt-4 divide-y divide-[#EFEFEF] dark:divide-[#202020]">
-            {
-              TRACKED_PENDING_MODELS.map((model) => {
-                const slug = slugByTranslationKey.get(model.translationKey);
-                const href = slug ? `/${lang}/${slug}/` : null;
-                return (
-                  <li class="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-1 last:pb-0">
-                    <div class="min-w-0 flex-1">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span
-                          class="h-2 w-2 shrink-0 rounded-full"
-                          style={`background-color: ${model.labColor};`}
-                        />
-                        {href ? (
-                          <a
-                            href={href}
-                            class="text-[13.5px] font-semibold text-[#141414] transition-colors hover:text-[var(--al-accent)] dark:text-[#F0F0F0]"
-                          >
-                            {model.name}
-                          </a>
-                        ) : (
-                          <span class="text-[13.5px] font-semibold text-[#141414] dark:text-[#F0F0F0]">
-                            {model.name}
-                          </span>
-                        )}
-                        <span class="font-mono text-[11px] text-[#737373] dark:text-[#888888]">
-                          {model.lab}
-                        </span>
-                        <span class="rounded-full border border-[#E2E2E2] bg-[#F6F6F6] px-2 py-0.5 font-mono text-[10px] text-[#666666] dark:border-[#2C2C2C] dark:bg-[#1B1B1B] dark:text-[#9A9A9A]">
-                          {copy.pendingSection.badge}
-                        </span>
-                      </div>
-                      <p class="mt-1 text-[12.5px] leading-snug text-[#525252] dark:text-[#A3A3A3]">
-                        {model.highlight[lang]}
-                      </p>
-                    </div>
-                    <time
-                      datetime={model.releaseDate}
-                      class="shrink-0 font-mono text-[11px] tabular-nums text-[#7A7A7A] dark:text-[#787878]"
-                    >
-                      {formatSignalDate(model.releaseDate, lang)}
-                    </time>
-                  </li>
-                );
-              })
-            }
-          </ul>
-        </section>
-      )
-    }
-
-    <!-- Methodology & Source Card -->
-    <section class="mt-6 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-      <h2 class="text-[15px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
-        {copy.methodology.title}
-      </h2>
-      <p class="mt-2 text-[13.5px] leading-[1.68] text-[#404040] dark:text-[#BDBDBD]">
-        {copy.methodology.body}
-      </p>
-
-      <ul class="mt-4 grid gap-2 text-[13px] text-[#333333] sm:grid-cols-2 dark:text-[#C8C8C8]">
+      <nav class="flex flex-wrap items-center gap-1.5" aria-label={copy.navLabel}>
         {
-          copy.methodology.pillars.map((pillar) => (
-            <li class="flex items-start gap-2 rounded-lg border border-[#ECECEC] bg-[#FAFAFA] px-3 py-2 dark:border-[#242424] dark:bg-[#191919]">
-              <span
-                aria-hidden="true"
-                class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--al-accent)]"
-              />
-              <span>{pillar}</span>
-            </li>
+          categoryOrder.map((cat) => (
+            <button
+              type="button"
+              data-rankings-tab={cat}
+              data-active={cat === 'llm' ? 'true' : 'false'}
+              class="cursor-pointer rounded-full border border-[#E2E2E2] bg-[#FFFFFF] px-3 py-1 text-[12px] font-medium text-[#525252] transition-colors hover:border-[#C4C4C4] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#161616] dark:text-[#A3A3A3]"
+            >
+              {catCopy[cat].tabLabel}
+            </button>
           ))
         }
-      </ul>
+      </nav>
+    </div>
 
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECECEC] pt-3.5 text-[12px] dark:border-[#222222]">
-        <a
-          href={RANKING_BENCHMARK_META.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-medium text-[var(--al-accent)] transition-opacity hover:opacity-80"
-        >
-          {copy.methodology.sourceCta}
-        </a>
-        <span class="font-mono text-[11px] text-[#808080]">
-          {RANKING_BENCHMARK_META.updatedAt}
-        </span>
-      </div>
-    </section>
+    {
+      categoryOrder.map((cat) => {
+        const panelPending =
+          cat === 'llm' ? TRACKED_PENDING_MODELS : MEDIA_LEADERBOARDS[cat].pending;
+        return (
+          <div data-rankings-panel={cat} hidden={cat !== 'llm'}>
+            <ModelRankingChart lang={lang} signals={langSignals} category={cat} variant="full" />
+
+            {panelPending.length > 0 && (
+              <section class="mt-6 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <h2 class="text-[15px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
+                      {copy.pendingSection.title}
+                    </h2>
+                    <p class="mt-1 text-[12.5px] leading-snug text-[#666666] dark:text-[#8E8E8E]">
+                      {copy.pendingSection.subtitle}
+                    </p>
+                  </div>
+                  <span class="rounded-full border border-[#E2E2E2] bg-[#F7F7F7] px-2.5 py-0.5 font-mono text-[10.5px] text-[#525252] dark:border-[#2A2A2A] dark:bg-[#1B1B1B] dark:text-[#A3A3A3]">
+                    {panelPending.length}
+                  </span>
+                </div>
+
+                <ul class="mt-4 divide-y divide-[#EFEFEF] dark:divide-[#202020]">
+                  {panelPending.map((model) => {
+                    const slug = slugByTranslationKey.get(model.translationKey);
+                    const href = slug ? `/${lang}/${slug}/` : null;
+                    return (
+                      <li class="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-1 last:pb-0">
+                        <div class="min-w-0 flex-1">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span
+                              class="h-2 w-2 shrink-0 rounded-full"
+                              style={`background-color: ${model.labColor};`}
+                            />
+                            {href ? (
+                              <a
+                                href={href}
+                                class="text-[13.5px] font-semibold text-[#141414] transition-colors hover:text-[var(--al-accent)] dark:text-[#F0F0F0]"
+                              >
+                                {model.name}
+                              </a>
+                            ) : (
+                              <span class="text-[13.5px] font-semibold text-[#141414] dark:text-[#F0F0F0]">
+                                {model.name}
+                              </span>
+                            )}
+                            <span class="font-mono text-[11px] text-[#737373] dark:text-[#888888]">
+                              {model.lab}
+                            </span>
+                            <span class="rounded-full border border-[#E2E2E2] bg-[#F6F6F6] px-2 py-0.5 font-mono text-[10px] text-[#666666] dark:border-[#2C2C2C] dark:bg-[#1B1B1B] dark:text-[#9A9A9A]">
+                              {copy.pendingSection.badge}
+                            </span>
+                          </div>
+                          <p class="mt-1 text-[12.5px] leading-snug text-[#525252] dark:text-[#A3A3A3]">
+                            {model.highlight[lang]}
+                          </p>
+                        </div>
+                        <time
+                          datetime={model.releaseDate}
+                          class="shrink-0 font-mono text-[11px] tabular-nums text-[#7A7A7A] dark:text-[#787878]"
+                        >
+                          {formatSignalDate(model.releaseDate, lang)}
+                        </time>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+
+            {cat === 'llm' && (
+              <section class="mt-6 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
+                <h2 class="text-[15px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
+                  {copy.methodology.title}
+                </h2>
+                <p class="mt-2 text-[13.5px] leading-[1.68] text-[#404040] dark:text-[#BDBDBD]">
+                  {copy.methodology.body}
+                </p>
+
+                <ul class="mt-4 grid gap-2 text-[13px] text-[#333333] sm:grid-cols-2 dark:text-[#C8C8C8]">
+                  {copy.methodology.pillars.map((pillar) => (
+                    <li class="flex items-start gap-2 rounded-lg border border-[#ECECEC] bg-[#FAFAFA] px-3 py-2 dark:border-[#242424] dark:bg-[#191919]">
+                      <span
+                        aria-hidden="true"
+                        class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--al-accent)]"
+                      />
+                      <span>{pillar}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECECEC] pt-3.5 text-[12px] dark:border-[#222222]">
+                  <a
+                    href={RANKING_BENCHMARK_META.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-medium text-[var(--al-accent)] transition-opacity hover:opacity-80"
+                  >
+                    {copy.methodology.sourceCta}
+                  </a>
+                  <span class="font-mono text-[11px] text-[#808080]">
+                    {RANKING_BENCHMARK_META.updatedAt}
+                  </span>
+                </div>
+              </section>
+            )}
+          </div>
+        );
+      })
+    }
+
+    <script is:inline>
+      (function () {
+        function activateTab(tab) {
+          var valid = ['llm', 'video', 'image', 'audio'];
+          if (valid.indexOf(tab) === -1) tab = 'llm';
+          document.querySelectorAll('[data-rankings-tab]').forEach(function (btn) {
+            btn.setAttribute('data-active', btn.getAttribute('data-rankings-tab') === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-rankings-panel]').forEach(function (panel) {
+            panel.hidden = panel.getAttribute('data-rankings-panel') !== tab;
+          });
+        }
+        var initial = new URLSearchParams(window.location.search).get('tab') || 'llm';
+        activateTab(initial);
+        document.querySelectorAll('[data-rankings-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var nextTab = btn.getAttribute('data-rankings-tab') || 'llm';
+            activateTab(nextTab);
+            var url = new URL(window.location.href);
+            if (nextTab === 'llm') url.searchParams.delete('tab');
+            else url.searchParams.set('tab', nextTab);
+            window.history.replaceState({}, '', url.pathname + url.search);
+          });
+        });
+      })();
+    </script>
   </main>
 </BaseLayout>

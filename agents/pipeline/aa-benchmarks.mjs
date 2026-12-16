@@ -5,7 +5,32 @@
  */
 
 const AA_LEADERBOARD_URL = 'https://artificialanalysis.ai/leaderboards/models';
+const AA_MEDIA_ARENA_URLS = {
+  video: {
+    name: 'AA-Video-T2V v2.1 (Elo)',
+    sourceUrl: 'https://artificialanalysis.ai/video/leaderboard/text-to-video',
+  },
+  image: {
+    name: 'AA-Image-T2I v2.1 (Elo)',
+    sourceUrl: 'https://artificialanalysis.ai/image/leaderboard/text-to-image',
+  },
+  audio: {
+    name: 'AA Provider Voice Arena (Elo)',
+    sourceUrl: 'https://artificialanalysis.ai/text-to-speech/leaderboard',
+  },
+};
 const USER_AGENT = 'AtmacaLog-Scout/2.0 (+https://atmacalog.com/en/legal/ai-transparency/)';
+
+export function stripHtmlToPlain(html) {
+  return String(html || '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export function parseAaLeaderboardText(plainText) {
   const rows = [];
@@ -71,17 +96,55 @@ export async function fetchAaLeaderboard({ timeoutMs = 12_000 } = {}) {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const html = await res.text();
-    const plain = html
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&amp;/g, '&')
-      .replace(/\s+/g, ' ')
-      .trim();
-    return parseAaLeaderboardText(plain);
+    return parseAaLeaderboardText(stripHtmlToPlain(html));
   } finally {
     clearTimeout(timer);
   }
+}
+
+export function parseAaArenaTable(plainText, limit = 15) {
+  const m = String(plainText || '').match(
+    /Range Model Elo Samples (?:Arena Voices )?Released Pricing\s+([\s\S]*)/
+  );
+  if (!m) return [];
+  const rows = [];
+  const rowRx =
+    /\b(\d{1,2})\s+(?:\d{1,2}\s+)?\d{1,2}(?:-\d{1,2})?\s+([A-Za-z0-9][A-Za-z0-9 .\-+/()]{1,48}?)\s+(\d{3,4})\s+±\d+\s+95% interval\s+\d+\s+to\s+\d+\s+[\d,]+(?:\s+\d+\s+voices?)?\s+([A-Z][a-z]{2,3}\s+\d{4})\s+(\$[\d.,]+\s*\/(?:min|1k imgs|1M chars)|No API available|--)/g;
+  for (const r of m[1].matchAll(rowRx)) {
+    rows.push({
+      rank: Number(r[1]),
+      name: r[2].trim(),
+      elo: Number(r[3]),
+      released: r[4].trim(),
+      pricing: r[5].trim(),
+    });
+    if (rows.length >= limit) break;
+  }
+  return rows;
+}
+
+export async function fetchAaMediaLeaderboards({ timeoutMs = 12_000, limit = 15 } = {}) {
+  const entries = await Promise.all(
+    Object.entries(AA_MEDIA_ARENA_URLS).map(async ([category, meta]) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(meta.sourceUrl, {
+          headers: { 'User-Agent': USER_AGENT, Accept: 'text/html,application/xhtml+xml,*/*' },
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const html = await res.text();
+        const rows = parseAaArenaTable(stripHtmlToPlain(html), limit);
+        return [category, { ...meta, rows }];
+      } catch {
+        return [category, { ...meta, rows: [] }];
+      } finally {
+        clearTimeout(timer);
+      }
+    })
+  );
+  return Object.fromEntries(entries);
 }
 
 export function normalizeModelKey(name) {

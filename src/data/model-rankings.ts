@@ -1,7 +1,39 @@
 import type { Lang } from '../i18n/ui';
 import registryData from './ai-models-registry.json';
+import mediaRegistryData from './media-models-registry.json';
 
 export type EffortLabel = 'high' | 'xhigh' | 'max';
+export type MediaCategory = 'video' | 'image' | 'audio';
+export type ModelRankingCategory = 'llm' | MediaCategory;
+
+export interface MediaModelEntry {
+  rank: number;
+  id: string;
+  name: string;
+  lab: string;
+  labColor: string;
+  elo: number;
+  released: string;
+  pricing: string;
+  translationKey: string | null;
+}
+
+export interface MediaPendingEntry {
+  id: string;
+  name: string;
+  lab: string;
+  labColor: string;
+  releaseDate: string;
+  translationKey: string;
+  highlight: Record<Lang, string>;
+}
+
+export interface MediaLeaderboardData {
+  name: string;
+  sourceUrl: string;
+  models: MediaModelEntry[];
+  pending: MediaPendingEntry[];
+}
 
 export interface RegistryModelRecord {
   id: string;
@@ -475,24 +507,231 @@ export const GENERAL_LLM_CHART_KEYS = new Set<string>([
   'november-2026-frontier-pricing-routing',
 ]);
 
+export const MEDIA_LEADERBOARDS: Record<MediaCategory, MediaLeaderboardData> = {
+  video: mediaRegistryData.video as MediaLeaderboardData,
+  image: mediaRegistryData.image as MediaLeaderboardData,
+  audio: mediaRegistryData.audio as MediaLeaderboardData,
+};
+
+export interface CategoryMetaCopy {
+  tabLabel: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  scoreLabel: string;
+}
+
+export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, CategoryMetaCopy>> = {
+  en: {
+    llm: {
+      tabLabel: 'Text & Reasoning (LLM)',
+      eyebrow: 'BEST AI MODELS · LLM',
+      title: 'Best Text & Reasoning AI Models',
+      subtitle: 'Composite capability leaderboard on Artificial Analysis Intelligence Index v5',
+      scoreLabel: 'AA Index v5',
+    },
+    video: {
+      tabLabel: 'Video',
+      eyebrow: 'BEST VIDEO MODELS',
+      title: 'Best AI Video Generation Models',
+      subtitle: 'Pairwise human-preference Elo leaderboard on Artificial Analysis Video Arena',
+      scoreLabel: 'Elo',
+    },
+    image: {
+      tabLabel: 'Image',
+      eyebrow: 'BEST IMAGE MODELS',
+      title: 'Best AI Image Generation Models',
+      subtitle: 'Pairwise human-preference Elo leaderboard on Artificial Analysis Image Arena',
+      scoreLabel: 'Elo',
+    },
+    audio: {
+      tabLabel: 'Audio & Voice',
+      eyebrow: 'BEST AUDIO & VOICE MODELS',
+      title: 'Best AI Speech & Voice Models',
+      subtitle: 'Quality Elo leaderboard on Artificial Analysis Provider Voice Arena',
+      scoreLabel: 'Elo',
+    },
+  },
+  es: {
+    llm: {
+      tabLabel: 'Texto y Razonamiento (LLM)',
+      eyebrow: 'MEJORES MODELOS · LLM',
+      title: 'Mejores Modelos de Texto y Razonamiento',
+      subtitle: 'Clasificación compuesta en Artificial Analysis Intelligence Index v5',
+      scoreLabel: 'AA Index v5',
+    },
+    video: {
+      tabLabel: 'Video',
+      eyebrow: 'MEJORES MODELOS DE VIDEO',
+      title: 'Mejores Modelos de Generación de Video',
+      subtitle: 'Clasificación Elo por preferencia humana en Artificial Analysis Video Arena',
+      scoreLabel: 'Elo',
+    },
+    image: {
+      tabLabel: 'Imagen',
+      eyebrow: 'MEJORES MODELOS DE IMAGEN',
+      title: 'Mejores Modelos de Generación de Imagen',
+      subtitle: 'Clasificación Elo por preferencia humana en Artificial Analysis Image Arena',
+      scoreLabel: 'Elo',
+    },
+    audio: {
+      tabLabel: 'Audio y Voz',
+      eyebrow: 'MEJORES MODELOS DE VOZ Y AUDIO',
+      title: 'Mejores Modelos de Voz y Audio',
+      subtitle: 'Clasificación Elo de calidad en Artificial Analysis Provider Voice Arena',
+      scoreLabel: 'Elo',
+    },
+  },
+  de: {
+    llm: {
+      tabLabel: 'Text & Reasoning (LLM)',
+      eyebrow: 'BESTE KI-MODELLE · LLM',
+      title: 'Beste Text- & Reasoning-KI-Modelle',
+      subtitle: 'Gesamtrangliste nach Artificial Analysis Intelligence Index v5',
+      scoreLabel: 'AA Index v5',
+    },
+    video: {
+      tabLabel: 'Video',
+      eyebrow: 'BESTE VIDEO-MODELLE',
+      title: 'Beste KI-Videomodelle',
+      subtitle: 'Elo-Rangliste nach menschlicher Präferenz in der Artificial Analysis Video Arena',
+      scoreLabel: 'Elo',
+    },
+    image: {
+      tabLabel: 'Bild',
+      eyebrow: 'BESTE BILD-MODELLE',
+      title: 'Beste KI-Bildmodelle',
+      subtitle: 'Elo-Rangliste nach menschlicher Präferenz in der Artificial Analysis Image Arena',
+      scoreLabel: 'Elo',
+    },
+    audio: {
+      tabLabel: 'Audio & Sprache',
+      eyebrow: 'BESTE AUDIO- & SPRACHMODELLE',
+      title: 'Beste KI-Sprach- & Audiomodelle',
+      subtitle: 'Qualitäts-Elo-Rangliste in der Artificial Analysis Voice Arena',
+      scoreLabel: 'Elo',
+    },
+  },
+  fr: {
+    llm: {
+      tabLabel: 'Texte & Raisonnement (LLM)',
+      eyebrow: 'MEILLEURS MODÈLES · LLM',
+      title: 'Meilleurs Modèles Texte & Raisonnement',
+      subtitle: 'Classement composite sur Artificial Analysis Intelligence Index v5',
+      scoreLabel: 'AA Index v5',
+    },
+    video: {
+      tabLabel: 'Vidéo',
+      eyebrow: 'MEILLEURS MODÈLES VIDÉO',
+      title: 'Meilleurs Modèles de Génération Vidéo',
+      subtitle: 'Classement Elo par préférence humaine sur Artificial Analysis Video Arena',
+      scoreLabel: 'Elo',
+    },
+    image: {
+      tabLabel: 'Image',
+      eyebrow: 'MEILLEURS MODÈLES IMAGE',
+      title: 'Meilleurs Modèles de Génération d’Image',
+      subtitle: 'Classement Elo par préférence humaine sur Artificial Analysis Image Arena',
+      scoreLabel: 'Elo',
+    },
+    audio: {
+      tabLabel: 'Audio & Voix',
+      eyebrow: 'MEILLEURS MODÈLES AUDIO & VOIX',
+      title: 'Meilleurs Modèles Voix & Audio IA',
+      subtitle: 'Classement Elo de qualité sur Artificial Analysis Voice Arena',
+      scoreLabel: 'Elo',
+    },
+  },
+  pt: {
+    llm: {
+      tabLabel: 'Texto e Raciocínio (LLM)',
+      eyebrow: 'MELHORES MODELOS · LLM',
+      title: 'Melhores Modelos de Texto e Raciocínio',
+      subtitle: 'Ranking composto no Artificial Analysis Intelligence Index v5',
+      scoreLabel: 'AA Index v5',
+    },
+    video: {
+      tabLabel: 'Vídeo',
+      eyebrow: 'MELHORES MODELOS DE VÍDEO',
+      title: 'Melhores Modelos de Geração de Vídeo',
+      subtitle: 'Ranking Elo por preferência humana na Artificial Analysis Video Arena',
+      scoreLabel: 'Elo',
+    },
+    image: {
+      tabLabel: 'Imagem',
+      eyebrow: 'MELHORES MODELOS DE IMAGEM',
+      title: 'Melhores Modelos de Geração de Imagem',
+      subtitle: 'Ranking Elo por preferência humana na Artificial Analysis Image Arena',
+      scoreLabel: 'Elo',
+    },
+    audio: {
+      tabLabel: 'Áudio e Voz',
+      eyebrow: 'MELHORES MODELOS DE VOZ E ÁUDIO',
+      title: 'Melhores Modelos de Voz e Áudio IA',
+      subtitle: 'Ranking Elo de qualidade na Artificial Analysis Voice Arena',
+      scoreLabel: 'Elo',
+    },
+  },
+  tr: {
+    llm: {
+      tabLabel: 'Dil Modelleri (LLM)',
+      eyebrow: 'EN İYİ MODELLER · LLM',
+      title: 'En İyi Dil ve Akıl Yürütme Modelleri',
+      subtitle: 'Artificial Analysis Intelligence Index v5 sonuçlarına göre güncel LLM sıralaması',
+      scoreLabel: 'AA Index v5',
+    },
+    video: {
+      tabLabel: 'Video Modelleri',
+      eyebrow: 'EN İYİ VİDEO MODELLERİ',
+      title: 'En İyi Yapay Zeka Video Modelleri',
+      subtitle: 'Artificial Analysis Video Arena insan tercihi Elo sıralaması',
+      scoreLabel: 'Elo',
+    },
+    image: {
+      tabLabel: 'Görsel Modelleri',
+      eyebrow: 'EN İYİ GÖRSEL MODELLERİ',
+      title: 'En İyi Yapay Zeka Görsel Modelleri',
+      subtitle: 'Artificial Analysis Image Arena insan tercihi Elo sıralaması',
+      scoreLabel: 'Elo',
+    },
+    audio: {
+      tabLabel: 'Ses & Konuşma',
+      eyebrow: 'EN İYİ SES & KONUŞMA MODELLERİ',
+      title: 'En İyi Ses ve Konuşma Modelleri',
+      subtitle: 'Artificial Analysis Provider Voice Arena kalite Elo sıralaması',
+      scoreLabel: 'Elo',
+    },
+  },
+};
+
 const PENDING_CHART_KEYS = new Set<string>(
   TRACKED_PENDING_MODELS.map((m) => m.translationKey)
 );
 
 export interface RankingChartContext {
   shouldShow: boolean;
+  category: ModelRankingCategory;
   focusStep: number | null;
 }
 
 export function getRankingChartContext(translationKey: string): RankingChartContext {
   const stepIdx = MODEL_RELEASES.findIndex((m) => m.translationKey === translationKey);
   if (stepIdx >= 0) {
-    return { shouldShow: true, focusStep: stepIdx };
+    return { shouldShow: true, category: 'llm', focusStep: stepIdx };
   }
   if (GENERAL_LLM_CHART_KEYS.has(translationKey) || PENDING_CHART_KEYS.has(translationKey)) {
-    return { shouldShow: true, focusStep: null };
+    return { shouldShow: true, category: 'llm', focusStep: null };
   }
-  return { shouldShow: false, focusStep: null };
+  for (const cat of ['video', 'image', 'audio'] as MediaCategory[]) {
+    const bucket = MEDIA_LEADERBOARDS[cat];
+    if (
+      bucket.models.some((m) => m.translationKey === translationKey) ||
+      bucket.pending.some((m) => m.translationKey === translationKey)
+    ) {
+      return { shouldShow: true, category: cat, focusStep: null };
+    }
+  }
+  return { shouldShow: false, category: 'llm', focusStep: null };
 }
 
 export function formatFocusedRankingHeadline(

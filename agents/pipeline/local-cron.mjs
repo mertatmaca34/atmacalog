@@ -71,7 +71,7 @@ function gitOut(args) {
 }
 
 function getNewContentFiles() {
-  const out = gitOut(['status', '--porcelain', 'src/content', 'src/data/ai-models-registry.json']);
+  const out = gitOut(['status', '--porcelain', 'src/content', 'src/data/ai-models-registry.json', 'src/data/media-models-registry.json']);
   if (!out) return [];
   return out
     .split(/\r?\n/)
@@ -81,7 +81,7 @@ function getNewContentFiles() {
 
 function rollbackContent(files) {
   for (const rel of files) {
-    if (rel === 'src/data/ai-models-registry.json') continue;
+    if (rel === 'src/data/ai-models-registry.json' || rel === 'src/data/media-models-registry.json') continue;
     const abs = path.join(ROOT, rel);
     if (fs.existsSync(abs)) {
       try {
@@ -91,7 +91,7 @@ function rollbackContent(files) {
       }
     }
   }
-  runCmd('git', ['checkout', '--', 'src/content', 'src/data/ai-models-registry.json'], { allowFail: true });
+  runCmd('git', ['checkout', '--', 'src/content', 'src/data/ai-models-registry.json', 'src/data/media-models-registry.json'], { allowFail: true });
 }
 
 function runCycle(opts) {
@@ -166,7 +166,7 @@ function runCycle(opts) {
       const ids = enFiles.map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).id);
       commitSummary = `publish ${enFiles.length} signals (${ids[0]}..${ids[ids.length - 1]}) across 6 languages`;
     }
-    runCmd('git', ['add', 'src/content', 'src/data/ai-models-registry.json']);
+    runCmd('git', ['add', 'src/content', 'src/data/ai-models-registry.json', 'src/data/media-models-registry.json']);
     runCmd('git', ['commit', '-m', `content(autonomous): ${commitSummary}`]);
     runCmd('git', ['push', 'origin', 'main']);
     console.log(`[CRON ${nowStamp()}] SUCCESS: Pushed ${commitSummary} to origin/main.`);

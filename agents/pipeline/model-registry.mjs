@@ -14,13 +14,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchAaLeaderboard, findAaModelMatch } from './aa-benchmarks.mjs';
+import {
+  fetchAaLeaderboard,
+  fetchAaMediaLeaderboards,
+  findAaModelMatch,
+  normalizeModelKey,
+} from './aa-benchmarks.mjs';
 import { LANGS } from './editorial-rules.mjs';
 import { slugifyAscii } from './dedupe.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const DEFAULT_REGISTRY_PATH = path.join(ROOT, 'src/data/ai-models-registry.json');
+const DEFAULT_MEDIA_REGISTRY_PATH = path.join(ROOT, 'src/data/media-models-registry.json');
 const DEFAULT_CONTENT_DIR = path.join(ROOT, 'src/content');
 
 const LAB_COLOR_MAP = {
@@ -41,6 +47,14 @@ const LAB_COLOR_MAP = {
   zai: '#0EA5E9',
   amazon: '#FF9900',
   minimax: '#EC4899',
+  pixverse: '#8B5CF6',
+  kling: '#14B8A6',
+  kuaishou: '#14B8A6',
+  elevenlabs: '#F43F5E',
+  bfl: '#0EA5E9',
+  'black forest labs': '#0EA5E9',
+  runway: '#6366F1',
+  fish: '#38BDF8',
 };
 
 export function inferLabColor(labName) {
@@ -101,14 +115,61 @@ export function syncExistingPendingModelsWithAa(aaEntries, registryPath = DEFAUL
 }
 
 export function looksLikeModelLaunchSignal(signal) {
-  if (!signal || signal.editorId !== 'mert-models') return false;
+  if (!signal || (signal.editorId !== 'mert-models' && signal.editorId !== 'defne-design')) return false;
   const text = `${signal.translationKey || ''} ${signal.title || ''}`.toLowerCase();
-  if (/\b(survey|study|audit|census|research|alignment|eval escape|report|usage|pricing-routing)\b/i.test(text) &&
-      !/\b(launch|release|launches|releases|ships|unveils|introduces|introducing|debuts)\b/i.test(text)) {
+  if (
+    /\b(survey|study|audit|census|research|alignment|eval escape|report|usage|pricing-routing)\b/i.test(text) &&
+    !/\b(launch|release|launches|releases|ships|unveils|introduces|introducing|debuts)\b/i.test(text)
+  ) {
     return false;
   }
-  return /\b(launch|release|launches|releases|ships|unveils|introduces|introducing|debuts)\b/i.test(text) ||
-    /\b(gpt-|claude|gemini|deepseek|qwen|glm-|grok|kimi|llama|mistral|minimax|ergo)\b/i.test(text);
+  return (
+    /\b(launch|release|launches|releases|ships|unveils|introduces|introducing|debuts)\b/i.test(text) ||
+    /\b(gpt-|claude|gemini|deepseek|qwen|glm-|grok|kimi|llama|mistral|minimax|ergo|kling|pixverse|elevenlabs|lyria|nano banana|flux|ideogram|wan)\b/i.test(text)
+  );
+}
+
+/**
+ * Classifies an AI model launch strictly into its benchmark modality so text LLM
+ * rankings never mix with Video, Image, Audio/Voice models or routing classifiers.
+ */
+export function detectModelModality(enSignal) {
+  const titleSub = `${enSignal?.translationKey || ''} ${enSignal?.title || ''} ${enSignal?.subtitle || ''} ${enSignal?.verdict?.label || ''}`.toLowerCase();
+  if (/\b(video|text-to-video|t2v|aa-video|pixverse|kling\s+\d|seedance|happywan|wan\s+\d|runway)\b/i.test(titleSub) &&
+      !/\b(live video desktop control|macos|computer use)\b/i.test(titleSub)) {
+    return 'video';
+  }
+  if (/\b(speech|voice|audio|tts|speech-to-text|transcribe|dubbing|singing|music|lyria|elevenlabs|aa-wer)\b/i.test(titleSub) &&
+      !/\b(gpt-6|gemini 4 neon|fable|deepseek)\b/i.test(titleSub)) {
+    return 'audio';
+  }
+  if (/\b(image-to-image|text-to-image|t2i|image generation|svg layers|nano banana|gpt image|flux \d+\.\d+ image|ideogram|mai-image)\b/i.test(titleSub)) {
+    return 'image';
+  }
+  if (/\b(decision index|non-generative router|guardrail|decision model|nemotron.*decision|gemini decision)\b/i.test(titleSub)) {
+    return 'classifier';
+  }
+  return 'llm';
+}
+
+export function inferLabFromModelName(name) {
+  const n = String(name || '');
+  if (/pixverse/i.test(n)) return 'PixVerse';
+  if (/kling/i.test(n)) return 'Kuaishou';
+  if (/wan\b|qwen/i.test(n)) return 'Alibaba';
+  if (/flux/i.test(n)) return 'Black Forest Labs';
+  if (/minimax|hailuo/i.test(n)) return 'MiniMax';
+  if (/seedance|seedream|magi/i.test(n)) return 'ByteDance';
+  if (/nano banana|gemini|lyria/i.test(n)) return 'Google DeepMind';
+  if (/gpt/i.test(n)) return 'OpenAI';
+  if (/eleven/i.test(n)) return 'ElevenLabs';
+  if (/fish/i.test(n)) return 'Fish Audio';
+  if (/stepaudio/i.test(n)) return 'StepFun';
+  if (/sonic/i.test(n)) return 'Cartesia';
+  if (/grok/i.test(n)) return 'xAI';
+  if (/mai-/i.test(n)) return 'Microsoft';
+  if (/heygen/i.test(n)) return 'HeyGen';
+  return 'AI Lab';
 }
 
 function inferModelMetaFromEnSignal(enSignal) {
@@ -197,14 +258,109 @@ const REGISTRY_EXTRACTION_SCHEMA = {
   required: ['isNewModelLaunch', 'name', 'shortName', 'lab', 'aaIndexScore', 'effortLabel', 'highlightEn'],
 };
 
+function upsertMediaModelEntry(modality, entry, mediaRegistryPath = DEFAULT_MEDIA_REGISTRY_PATH) {
+  const reg = loadModelRegistry(mediaRegistryPath);
+  const bucket = reg[modality];
+  if (!bucket) return reg;
+  const pending = Array.isArray(bucket.pending) ? bucket.pending : [];
+  const models = Array.isArray(bucket.models) ? bucket.models : [];
+
+  // Link translationKey onto existing live AA Arena row if present
+  const targetNorm = normalizeModelKey(entry.name);
+  const arenaHit = models.find((m) => normalizeModelKey(m.name) === targetNorm);
+  if (arenaHit) {
+    arenaHit.translationKey = entry.translationKey;
+    arenaHit.releaseDate = arenaHit.releaseDate || entry.releaseDate;
+    bucket.pending = pending.filter((p) => p.translationKey !== entry.translationKey && normalizeModelKey(p.name) !== targetNorm);
+  } else {
+    const pIdx = pending.findIndex((p) => p.translationKey === entry.translationKey || p.id === entry.id);
+    if (pIdx >= 0) pending[pIdx] = { ...pending[pIdx], ...entry };
+    else pending.push(entry);
+    bucket.pending = pending.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
+  }
+  saveModelRegistry(reg, mediaRegistryPath);
+  return reg;
+}
+
+export function syncMediaRegistriesWithAa(mediaArenas, mediaRegistryPath = DEFAULT_MEDIA_REGISTRY_PATH) {
+  if (!mediaArenas || !fs.existsSync(mediaRegistryPath)) return { updatedCategories: [] };
+  const reg = loadModelRegistry(mediaRegistryPath);
+  const updatedCategories = [];
+
+  for (const modality of ['video', 'image', 'audio']) {
+    const live = mediaArenas[modality];
+    const bucket = reg[modality];
+    if (!bucket || !live || !Array.isArray(live.rows) || !live.rows.length) continue;
+
+    const existingLinks = new Map();
+    for (const m of [...(bucket.models || []), ...(bucket.pending || [])]) {
+      if (m?.translationKey && m?.name) {
+        existingLinks.set(normalizeModelKey(m.name), m.translationKey);
+      }
+    }
+
+    bucket.name = live.name;
+    bucket.sourceUrl = live.sourceUrl;
+    bucket.models = live.rows.map((r) => {
+      const lab = inferLabFromModelName(r.name);
+      return {
+        rank: r.rank,
+        id: slugifyAscii(r.name),
+        name: r.name,
+        lab,
+        labColor: inferLabColor(lab),
+        elo: r.elo,
+        released: r.released,
+        pricing: r.pricing,
+        translationKey: existingLinks.get(normalizeModelKey(r.name)) || null,
+      };
+    });
+
+    const rankedNorms = new Set(bucket.models.map((m) => normalizeModelKey(m.name)));
+    bucket.pending = (bucket.pending || []).filter((p) => !rankedNorms.has(normalizeModelKey(p.name)));
+    updatedCategories.push(modality);
+  }
+
+  if (updatedCategories.length > 0) {
+    saveModelRegistry(reg, mediaRegistryPath);
+  }
+  return { updatedCategories };
+}
+
 export async function syncModelRegistryFromBundle(
   llm,
   bundle,
-  { aaEntries = null, registryPath = DEFAULT_REGISTRY_PATH } = {}
+  { aaEntries = null, registryPath = DEFAULT_REGISTRY_PATH, mediaRegistryPath = DEFAULT_MEDIA_REGISTRY_PATH } = {}
 ) {
   const enSignal = bundle?.en;
-  if (!enSignal || enSignal.editorId !== 'mert-models') {
-    return { added: false, reason: 'Not a mert-models signal.' };
+  if (!enSignal || (enSignal.editorId !== 'mert-models' && enSignal.editorId !== 'defne-design')) {
+    return { added: false, reason: 'Not a model signal.' };
+  }
+
+  const modality = detectModelModality(enSignal);
+  if (modality === 'classifier') {
+    return { added: false, reason: 'Non-generative router/classifier skipped from Intelligence Index v5.' };
+  }
+
+  if (modality !== 'llm') {
+    if (!looksLikeModelLaunchSignal(enSignal)) {
+      return { added: false, reason: `Non-launch ${modality} analysis skipped.` };
+    }
+    const meta = inferModelMetaFromEnSignal(enSignal);
+    upsertMediaModelEntry(
+      modality,
+      {
+        id: meta.id,
+        name: meta.name,
+        lab: meta.lab,
+        labColor: meta.labColor,
+        releaseDate: enSignal.publishedAt,
+        translationKey: enSignal.translationKey,
+        highlight: buildHighlightMapFromBundle(bundle),
+      },
+      mediaRegistryPath
+    );
+    return { added: true, modality, entry: { ...meta, releaseDate: enSignal.publishedAt } };
   }
 
   let liveAa = aaEntries;
@@ -313,6 +469,13 @@ async function runCli() {
   if (syncAa) {
     const res = syncExistingPendingModelsWithAa(aaEntries);
     console.log(`[MODEL REGISTRY] Pending AA sync updated ${res.updated.length} model(s):`, res.updated);
+    try {
+      const mediaArenas = await fetchAaMediaLeaderboards();
+      const mediaRes = syncMediaRegistriesWithAa(mediaArenas);
+      console.log(`[MEDIA REGISTRY] Synced live AA Arena categories:`, mediaRes.updatedCategories);
+    } catch (err) {
+      console.warn(`[MEDIA REGISTRY] Non-fatal media arena sync error: ${err.message}`);
+    }
   }
 }
 
