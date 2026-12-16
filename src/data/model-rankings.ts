@@ -704,10 +704,6 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
   },
 };
 
-const PENDING_CHART_KEYS = new Set<string>(
-  TRACKED_PENDING_MODELS.map((m) => m.translationKey)
-);
-
 export interface RankingChartContext {
   shouldShow: boolean;
   category: ModelRankingCategory;
@@ -719,15 +715,13 @@ export function getRankingChartContext(translationKey: string): RankingChartCont
   if (stepIdx >= 0) {
     return { shouldShow: true, category: 'llm', focusStep: stepIdx };
   }
-  if (GENERAL_LLM_CHART_KEYS.has(translationKey) || PENDING_CHART_KEYS.has(translationKey)) {
+  if (GENERAL_LLM_CHART_KEYS.has(translationKey)) {
     return { shouldShow: true, category: 'llm', focusStep: null };
   }
+  // Only render a Video/Image/Audio leaderboard on an article page when that article's model actually appears in the ranked table.
   for (const cat of ['video', 'image', 'audio'] as MediaCategory[]) {
     const bucket = MEDIA_LEADERBOARDS[cat];
-    if (
-      bucket.models.some((m) => m.translationKey === translationKey) ||
-      bucket.pending.some((m) => m.translationKey === translationKey)
-    ) {
+    if (bucket.models.some((m) => m.translationKey === translationKey)) {
       return { shouldShow: true, category: cat, focusStep: null };
     }
   }
