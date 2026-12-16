@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-425",
+  "translationKey": "hugging-face-diffusers-js-browser-webgpu-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "WebGPU",
+    "npm"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "hugging-face-tarayicida-yerel-diffusers-js-kutuphanesini-yayimladi",
+  "gundemTitle": "hugging face gorsel video ve muzik modellerini tarayicida calistiran diffusers.jsi tanitti",
+  "title": "Hugging Face Tarayıcıda Çalışan Diffusers.js Kütüphanesini Yayımladı",
+  "subtitle": "Yeni WebGPU kütüphanesi sekiz görsel, video ve müzik modeli ailesini ek dönüşüm ve sunucu olmadan doğrudan kullanıcı cihazında çalıştırıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Hugging Face 15 Aralıkta @huggingface/diffusers önizlemesini açtı",
+      "detail": "Qwen-Image 2.1, FLUX.3 Klein, Wan 2.1 ve ACE-Step 1.5 yerel WebGPU üzerinde çalışıyor."
+    },
+    "commoditized": {
+      "headline": "Tarayıcı prototipleri için model dönüştürme ve bulut GPU faturası ödeme",
+      "detail": "İstemci uygulamaları şimdiye dek ayrı format ihracı veya uzak API çağrısı gerektiriyordu."
+    },
+    "newValue": {
+      "headline": "Doğrudan Hub dosyalarını açan sunucusuz ve gizlilik dostu yerel üretim",
+      "detail": "M4 Max üzerinde 257 WebGPU çekirdeğiyle PyTorch 2.14 MPS hızını yakalayıp geçiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Hugging Face, 15 Aralıkta sekiz görsel, video ve müzik difüzyon ailesini doğrudan tarayıcıda çalıştıran açık kaynaklı [Diffusers.js](https://huggingface.co/blog/diffusersjs) kütüphanesini yayımladı.",
+      "Modeller kullanıcı GPU’sunda sunucu ve API anahtarı olmadan çalıştığı için hem çıkarım maliyetini sıfırlıyor hem de istemleri cihaz içinde tutuyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Daha önce yayımlanan 257 `@huggingface/kernels` WebGPU çekirdeği üzerine kurulan kütüphane, Python tarafındaki `from_pretrained`, LoRA ve CPU bellek boşaltma yapısını JavaScript’e taşıyor. Safetensors, GGUF, MLX ve NF4 dosyalarını dönüştürme gerektirmeden doğrudan Hub üzerinden yüklüyor.",
+      "Chromium’un deneysel WebGPU alt grup matrisleriyle MacBook Pro M4 Max üzerinde yapılan testlerde tek adım hızı FLUX.3 Klein’da PyTorch 2.14 MPS’yi 1,18 kat (3,56s karşı 4,20s) geçti, Qwen-Image 2.1 Turbo’da 1,14 kat hızlandı ve Wan 2.1’de başa baş kaldı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Önizleme sürümünü sabitleyip GPU kontrolü ekleyin",
+        "detail": "Gigabaytlık ağırlıkları indirmeden önce `DiffusionPipeline.checkAvailability()` ile cihaz uyumunu doğrulayın."
+      },
+      {
+        "timeframe": "Mimari",
+        "title": "Hızlı taslak ve düzenlemeyi kullanıcı tarayıcısına taşıyın",
+        "detail": "Etkileşimli önizlemeleri yerel WebGPU’da çalıştırıp bulut GPU bütçesini ağır toplu işlere saklayın."
+      }
+    ],
+    "watchOut": "İlk açılışta 3,6 GB ile 13,1 GB arası model indiriliyor; en yüksek hız ise Chromium’da deneysel `enable-unsafe-webgpu` bayrağına bağlı."
+  },
+  "mentalModel": "Optimize WebGPU çekirdekleri ham difüzyon ağırlıklarını sunucu maliyeti olmadan masaüstü PyTorch hızında tarayıcıya taşıyor.",
+  "sources": [
+    {
+      "name": "Xenova, J. (2026, December 15). Introducing Diffusers.js: local image, video and music generation in your browser. Hugging Face.",
+      "type": "Resmi Mühendislik Sürümü",
+      "url": "https://huggingface.co/blog/diffusersjs"
+    }
+  ]
+}

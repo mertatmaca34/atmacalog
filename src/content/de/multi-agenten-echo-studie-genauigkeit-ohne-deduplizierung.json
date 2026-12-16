@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-427",
+  "translationKey": "more-agents-more-echo-hidden-profile-trap-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv",
+    "Gemma",
+    "Qwen"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "multi-agenten-echo-studie-genauigkeit-ohne-deduplizierung",
+  "gundemTitle": "multi-agenten-studie zeigt abfall auf 10% durch echoeffekte ohne fingerabdruecke",
+  "title": "Multi-Agenten-Studie: Mehr Agenten senken Genauigkeit ohne Fakten-Deduplizierung",
+  "subtitle": "Wiederholtes geteiltes Wissen drückt 17-Agenten-Teams auf 10,2%, während ein 8-Byte-Fingerabdruck-Kanal über 93% erreicht.",
+  "shift": {
+    "trigger": {
+      "headline": "Huang et al. veröffentlichen Echo-Analyse für Multi-Agenten-Systeme",
+      "detail": "Getestet über vier Modelle, zehn Baselines und Orchestrator-Worker-Pipelines."
+    },
+    "commoditized": {
+      "headline": "Mehr Agenten als pauschales Mittel für verlässliche Gruppenentscheidungen",
+      "detail": "Jeder neue Agent wiederholt gemeinsame Fakten und drückt Gemma bei 17 Agenten auf 10,2%."
+    },
+    "newValue": {
+      "headline": "Trainingsfreier 8-Byte-Rückkanal sendet nur fehlende Einzelfakten",
+      "detail": "Steigert Gemma von 30,0% auf 93,8% und Qwen3.6-Plus von 20,7% auf 96,6% bei weniger Tokens."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine [arXiv-Studie vom 15. Dezember](https://arxiv.org/abs/2612.24280) zeigt, dass zusätzliche LLM-Agenten die Trefferquote senken, sobald entscheidende Fakten verteilt liegen und geteilte Hinweise in die Irre führen.",
+      "Ein trainingsfreier Rückkanal mit 8-Byte-Faktenhashes verhindert Wiederholungen und hebt die Genauigkeit über 93%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die Autoren übertragen die Hidden-Profile-Falle der Sozialpsychologie auf Agentennetzwerke. Weil Sender nicht sehen, was Empfänger bereits wissen, wiederholt jeder zusätzliche Agent dieselben Allgemeinfakten; bei 17 Gemma-Agenten fällt die Genauigkeit dadurch auf 10,2%.",
+      "Senden Agenten vorab 8-Byte-Fingerabdrücke ihrer Fakten, übertragen sie nur noch Wissenslücken anderer Knoten. Ohne Nachtraining stieg Gemma von 30,0% auf 93,8% (über 91% bei 17 Agenten) und Qwen3.6-Plus von 20,7% auf 96,6% bei geringerem Tokenverbrauch."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Agenten-Prompts auf redundantes Hintergrundwissen prüfen",
+        "detail": "Kontrollieren, ob Gruppen-Zusammenfassungen seltene Einzelbefunde einzelner Worker überdecken."
+      },
+      {
+        "timeframe": "Architektur",
+        "title": "Zustands-Hashes im Orchestrator einführen",
+        "detail": "Bekannte Fakten pro Knoten protokollieren und ausschließlich fehlende Deltas weiterleiten."
+      }
+    ],
+    "watchOut": "Die Tests nutzen definierte Hidden-Profile- und Web-Aufgaben; unstrukturierte Produktionslogs erfordern vorab eine saubere Faktenzerlegung."
+  },
+  "mentalModel": "Mehr Agenten verstärken Echoeffekte, solange der Orchestrator nicht nachhält, wer welches Faktum bereits kennt.",
+  "sources": [
+    {
+      "name": "Huang, E., Zhou, N., Li, Y., Hong, M., Tan, B., Qin, Z., & Ren, K. (2026, 15. Dezember). More agents, more echo: Why LLM multi-agent systems overlook what only one agent knows. arXiv.",
+      "type": "Forschungspapier",
+      "url": "https://arxiv.org/abs/2612.24280"
+    }
+  ]
+}

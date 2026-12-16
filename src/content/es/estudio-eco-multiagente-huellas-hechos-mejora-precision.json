@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-427",
+  "translationKey": "more-agents-more-echo-hidden-profile-trap-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv",
+    "Gemma",
+    "Qwen"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "estudio-eco-multiagente-huellas-hechos-mejora-precision",
+  "gundemTitle": "estudio multiagente revela caida al 10% por eco de datos compartidos",
+  "title": "Estudio multiagente muestra caída de precisión al escalar sin deduplicar hechos",
+  "subtitle": "Cuando la pista clave está aislada en un agente, sumar más agentes amplifica el ruido compartido salvo usando huellas de 8 bytes.",
+  "shift": {
+    "trigger": {
+      "headline": "Huang et al. publican en arXiv el estudio sobre efecto eco multiagente",
+      "detail": "Evalúa cuatro modelos y diez líneas base en sistemas orquestador-trabajador."
+    },
+    "commoditized": {
+      "headline": "Sumar más agentes buscando mejor consenso con contexto repetido",
+      "detail": "Cada agente repite hechos comunes y hunde a 17 agentes Gemma hasta el 10,2%."
+    },
+    "newValue": {
+      "headline": "Canal paralelo con huellas de 8 bytes que solo reenvía datos ausentes",
+      "detail": "Eleva Gemma del 30,0% al 93,8% y Qwen3.6-Plus del 20,7% al 96,6% con menos tokens."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [estudio publicado en arXiv](https://arxiv.org/abs/2612.24280) el 15 de diciembre demuestra que añadir agentes LLM empeora las decisiones cuando los datos clave están repartidos y los hechos compartidos apuntan al error.",
+      "Sin reentrenar los modelos, un canal inverso con huellas de 8 bytes evita repetir información conocida y dispara la precisión por encima del 93%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Inspirados en la trampa del perfil oculto de la psicología social, los autores comprobaron que los agentes gastan mensajes repitiendo lo que todos ya saben. Cuantos más agentes se añaden, mayor peso ganan los hechos compartidos, llevando a 17 agentes Gemma hasta el 10,2%.",
+      "Al difundir huellas de 8 bytes de cada hecho, cada agente solo envía datos que faltan en el receptor. La técnica superó a diez alternativas, subiendo de 30,0% a 93,8% en Gemma (más de 91% con 17 agentes) y de 20,7% a 96,6% en Qwen3.6-Plus."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Revisar si sus agentes repiten contexto ya compartido",
+        "detail": "Detectar casos donde el resumen del grupo tapa un hallazgo único de un solo trabajador."
+      },
+      {
+        "timeframe": "Arquitectura",
+        "title": "Implementar deduplicación por huella en el orquestador",
+        "detail": "Registrar qué evidencias vio cada nodo para transmitir únicamente deltas nuevos."
+      }
+    ],
+    "watchOut": "La evaluación parte de perfiles ocultos y documentos web controlados; en trazas ruidosas exige segmentar bien cada hecho antes de calcular su huella."
+  },
+  "mentalModel": "Sumar agentes amplifica el eco si el orquestador no rastrea qué sabe cada nodo para compartir solo datos nuevos.",
+  "sources": [
+    {
+      "name": "Huang, E., Zhou, N., Li, Y., Hong, M., Tan, B., Qin, Z., & Ren, K. (2026, 15 de diciembre). More agents, more echo: Why LLM multi-agent systems overlook what only one agent knows. arXiv.",
+      "type": "Artículo de Investigación",
+      "url": "https://arxiv.org/abs/2612.24280"
+    }
+  ]
+}

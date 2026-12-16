@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-425",
+  "translationKey": "hugging-face-diffusers-js-browser-webgpu-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "WebGPU",
+    "npm"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "hugging-face-lanza-diffusers-js-modelos-locales-navegador",
+  "gundemTitle": "hugging face lanza diffusers.js para ejecutar modelos de difusion en el navegador",
+  "title": "Hugging Face lanza Diffusers.js para ejecutar modelos locales en el navegador",
+  "subtitle": "La librería WebGPU abierta ejecuta ocho familias de imagen, vídeo y música directamente desde Hugging Face Hub sin servidores.",
+  "shift": {
+    "trigger": {
+      "headline": "Hugging Face publica la vista previa de @huggingface/diffusers",
+      "detail": "Ejecuta Qwen-Image 2.1, FLUX.3 Klein, Wan 2.1 y ACE-Step 1.5 localmente con WebGPU."
+    },
+    "commoditized": {
+      "headline": "Convertir pesos y pagar GPU en la nube para pruebas interactivas",
+      "detail": "Las aplicaciones web dependían de exportaciones complejas o APIs remotas de inferencia."
+    },
+    "newValue": {
+      "headline": "Apps locales sin servidor que cargan safetensors y GGUF nativos",
+      "detail": "Iguala o supera a PyTorch 2.14 MPS en M4 Max gracias a 257 kernels WebGPU."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Hugging Face lanzó el 15 de diciembre [Diffusers.js](https://huggingface.co/blog/diffusersjs), una librería JavaScript que ejecuta ocho familias de difusión de imagen, vídeo y música directamente en el navegador mediante WebGPU.",
+      "Al cargar pesos originales sin conversión en la GPU del usuario, elimina el coste de servidores de inferencia y evita que los prompts salgan del dispositivo."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Apoyada en 257 kernels de `@huggingface/kernels`, la API replica el flujo de Python con `from_pretrained`, LoRAs, descarga a CPU y semillas reproducibles. Lee archivos safetensors, GGUF, MLX y NF4 tal como los publican sus autores en el Hub.",
+      "En un MacBook Pro M4 Max con matrices de subgrupo activadas en Chromium, cada paso fue 1,18x más rápido que PyTorch 2.14 MPS en FLUX.3 Klein (3,56s frente a 4,20s) y 1,14x en Qwen-Image 2.1 Turbo, igualando a Wan 2.1 en 6,63s."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Fijar la versión exacta y validar la GPU local",
+        "detail": "Llamar a `DiffusionPipeline.checkAvailability()` antes de descargar pesos de varios gigabytes."
+      },
+      {
+        "timeframe": "Arquitectura",
+        "title": "Mover borradores y edición ligera al cliente",
+        "detail": "Trasladar generaciones interactivas al navegador y reservar las GPU en la nube para lotes pesados."
+      }
+    ],
+    "watchOut": "La primera carga descarga entre 3,6 GB y 13,1 GB, y el máximo rendimiento exige la bandera experimental `enable-unsafe-webgpu` en Chromium."
+  },
+  "mentalModel": "Los kernels nativos en WebGPU permiten ejecutar modelos de difusión del Hub en el navegador a velocidad de escritorio.",
+  "sources": [
+    {
+      "name": "Xenova, J. (2026, 15 de diciembre). Introducing Diffusers.js: local image, video and music generation in your browser. Hugging Face.",
+      "type": "Lanzamiento Técnico Oficial",
+      "url": "https://huggingface.co/blog/diffusersjs"
+    }
+  ]
+}
