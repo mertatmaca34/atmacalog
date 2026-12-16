@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-439",
+  "translationKey": "openai-dynamic-weird-machine-programming-nginx-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "OpenAI Security",
+    "NGINX / F5",
+    "Ikotas Labs"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Aitel, D. (2026, December 15). Dynamic weird machine programming. OpenAI.",
+      "type": "Resmi Güvenlik Araştırması",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming"
+    }
+  ],
+  "lang": "tr",
+  "slug": "openai-gpt-6-cyber-ile-canli-nginx-bellek-istismarlarini-uyarladigini-kanitladi",
+  "gundemTitle": "openai gpt-6 cyber in hata veren nginx bellek istismarlarini canli calistirdigini gosterdi",
+  "title": "OpenAI, Modellerin Canlı Bellek İstismarlarını Anında Uyarladığını Gösterdi",
+  "subtitle": "Dinamik istismar tekniğiyle GPT-6 Cyber, sabit kodların durduğu yoğun NGINX sunucularında her denemede kod çalıştırmayı başardı.",
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI, NGINX CVE-2026-123007 için canlı ajan istismarını açıkladı",
+      "detail": "GPT-6 Cyber sızan yığın belleğini ve kaynak kodu okuyarak trafik altında değişen düzene uyum sağladı."
+    },
+    "commoditized": {
+      "headline": "Üretim trafiğindeki bellek gürültüsünün istismarı durduracağını sanmak",
+      "detail": "Sabit yazılmış kodlar beklenmedik bir bayt gördüğünde duruyor ve güvenlik ekiplerini yanıltıyordu."
+    },
+    "newValue": {
+      "headline": "Açık önceliklendirmede çalışma zamanı model uyumunu hesaba katmak",
+      "detail": "Ekiplerin NGINX 1.31.9 veya 1.30.7 yamasını geçip CVSS risk puanlarını güncellemesi gerekiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenAI güvenlik araştırmacısı Dave Aitel, 15 Aralık’ta yayımladığı [dinamik istismar çalışmasında](https://openai.com/index/dynamic-weird-machine-programming) GPT-6 Cyber’ın yoğun yük altındaki NGINX sunucularında bir HTTP/2 bellek taşmasını (`CVE-2026-123007`) her denemede istismar ettiğini gösterdi.",
+      "Geleneksel sabit kodun Rocky Linux üzerinde her seferinde durduğu ortamda model canlı bellek verisine bakarak saldırıyı güncelledi; F5 ise 1.31.9 ve 1.30.7 yamalarını yayınladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Yığın belleği (heap) taşmaları işletim sistemi sürümüne ve anlık sunucu trafiğine göre kolayca bozulur. OpenAI, Ikotas Labs’ın Codex ile bulduğu açığı test ederken GPT-6 Cyber’a canlı bellek okuma aracı ve NGINX kaynak kodunu verdi.",
+      "Model önceden yazılmış katı adımları izlemek yerine dönen bellek baytlarını okuyup başka bir hedef nesne buldu ve AVX-512 desteğini kendi tespit etti. İşletim sistemini bilmeden tüm denemelerde uzaktan kod çalıştırmaya ulaştı.",
+      "Savunma ekipleri artık sabit istismar kodları kararsız görünüyor diye bellek açıklarının riskini düşük puanlayamaz."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "NGINX Open Source sürümlerini 1.31.9 veya 1.30.7’ye yükseltin",
+        "detail": "İnternete açık HTTP/2 vekil sunucuları ve yük dengeleyicileri CVE-2026-123007 riskine karşı hemen güncelleyin."
+      },
+      {
+        "timeframe": "AppSec Önceliği",
+        "title": "Kararsız görünen bellek açıklarını yeniden puanlayın",
+        "detail": "Bellek sızıntısı ile taşmayı birleştiren açıkları doğrudan güvenilir uzaktan kod çalıştırma adayı sayın."
+      }
+    ],
+    "watchOut": "Testlerde modele yerel NGINX kaynak kodu ve Rocky Linux üzerinde araştırmacı gözetimli bir düzenek sağlandı; kapalı kaynak hedefler daha zorlu kalıyor."
+  },
+  "mentalModel": "Bir model canlı bellek çıktısına göre saldırıyı anında yenilediğinde, kırılgan görünen bellek açıkları güvenilir riske dönüşür."
+}
