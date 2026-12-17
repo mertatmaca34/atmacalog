@@ -1,4 +1,5 @@
-import type { Lang } from '../i18n/ui';
+import { formatSignalDate, type Lang } from '../i18n/ui';
+import type { SignalData } from '../lib/signals';
 import registryData from './ai-models-registry.json';
 import mediaRegistryData from './media-models-registry.json';
 
@@ -103,6 +104,7 @@ export interface RankingCopy {
   newBadge: string;
   newLeaderBadge: string;
   readPost: string;
+  postBadge: string;
   crownHistoryTitle: string;
   showAllRows: string;
   showTopRows: string;
@@ -221,6 +223,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     newBadge: 'NEW',
     newLeaderBadge: 'NEW #1',
     readPost: 'Read brief',
+    postBadge: 'Brief',
     crownHistoryTitle: '#1 Leadership Handoffs',
     showAllRows: 'Show all',
     showTopRows: 'Top 5',
@@ -245,9 +248,9 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       sourceCta: 'Verify live index at Artificial Analysis →',
     },
     pendingSection: {
-      title: 'Recently Tracked & Specialized Releases',
-      subtitle: 'Models covered by AtmacaLog whose composite Artificial Analysis Intelligence Index v5 score is pending or domain-specific.',
-      badge: 'Tracked',
+      title: 'Models awaiting benchmark scores',
+      subtitle: 'Recently covered models whose composite benchmark rating has not been published yet.',
+      badge: 'Pending',
     },
   },
   es: {
@@ -274,6 +277,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     newBadge: 'NUEVO',
     newLeaderBadge: 'NUEVO #1',
     readPost: 'Leer análisis',
+    postBadge: 'Nota',
     crownHistoryTitle: 'Relevos en el #1',
     showAllRows: 'Ver todos',
     showTopRows: 'Top 5',
@@ -298,9 +302,9 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       sourceCta: 'Verificar índice en Artificial Analysis →',
     },
     pendingSection: {
-      title: 'Lanzamientos Recientes y Especializados',
-      subtitle: 'Modelos cubiertos por AtmacaLog cuyo índice compuesto Artificial Analysis Intelligence Index v5 aún está pendiente o es de nicho.',
-      badge: 'En seguimiento',
+      title: 'Modelos aún sin puntuación',
+      subtitle: 'Modelos recientes cuya evaluación oficial aún no ha sido publicada.',
+      badge: 'Pendiente',
     },
   },
   de: {
@@ -327,6 +331,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     newBadge: 'NEU',
     newLeaderBadge: 'NEUE #1',
     readPost: 'Briefing lesen',
+    postBadge: 'Bericht',
     crownHistoryTitle: '#1-Führungswechsel',
     showAllRows: 'Alle zeigen',
     showTopRows: 'Top 5',
@@ -351,9 +356,9 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       sourceCta: 'Live-Index bei Artificial Analysis ansehen →',
     },
     pendingSection: {
-      title: 'Weitere Verfolgte & Spezialisierte Modelle',
-      subtitle: 'Von AtmacaLog erfasste Modelle, deren zusammengesetzter Artificial Analysis Intelligence Index v5 noch aussteht oder domänenspezifisch ist.',
-      badge: 'Verfolgt',
+      title: 'Noch unbewertete Modelle',
+      subtitle: 'Aktuelle Modelle, für die noch kein offizieller Benchmark-Wert vorliegt.',
+      badge: 'Ausstehend',
     },
   },
   fr: {
@@ -380,6 +385,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     newBadge: 'NOUVEAU',
     newLeaderBadge: 'NOUVEAU #1',
     readPost: 'Lire la fiche',
+    postBadge: 'Note',
     crownHistoryTitle: 'Passages de relais au #1',
     showAllRows: 'Tout afficher',
     showTopRows: 'Top 5',
@@ -404,9 +410,9 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       sourceCta: 'Vérifier l’index sur Artificial Analysis →',
     },
     pendingSection: {
-      title: 'Sorties Récentes & Modèles Spécialisés',
-      subtitle: 'Modèles suivis par AtmacaLog dont le score composite Artificial Analysis Intelligence Index v5 est en attente ou spécialisé.',
-      badge: 'Suivi',
+      title: 'Modèles pas encore notés',
+      subtitle: 'Modèles récents dont le score officiel n’a pas encore été publié.',
+      badge: 'En attente',
     },
   },
   pt: {
@@ -433,6 +439,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     newBadge: 'NOVO',
     newLeaderBadge: 'NOVO #1',
     readPost: 'Ler resumo',
+    postBadge: 'Nota',
     crownHistoryTitle: 'Trocas de Liderança (#1)',
     showAllRows: 'Mostrar tudo',
     showTopRows: 'Top 5',
@@ -457,9 +464,9 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       sourceCta: 'Conferir índice ao vivo na Artificial Analysis →',
     },
     pendingSection: {
-      title: 'Lançamentos Recentes e Especializados',
-      subtitle: 'Modelos acompanhados pelo AtmacaLog cuja pontuação composta no Artificial Analysis Intelligence Index v5 ainda está pendente ou é especializada.',
-      badge: 'Monitorado',
+      title: 'Modelos ainda sem pontuação',
+      subtitle: 'Modelos recentes cuja avaliação oficial ainda não foi publicada.',
+      badge: 'Pendente',
     },
   },
   tr: {
@@ -486,6 +493,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     newBadge: 'YENİ',
     newLeaderBadge: 'YENİ #1',
     readPost: 'Habere git',
+    postBadge: 'Özet',
     crownHistoryTitle: '#1 Liderlik El Değiştirmeleri',
     showAllRows: 'Tümünü göster',
     showTopRows: 'İlk 5',
@@ -510,9 +518,9 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       sourceCta: 'Canlı indeksi Artificial Analysis üzerinde incele →',
     },
     pendingSection: {
-      title: 'Takip Edilen Yeni & Özelleşmiş Modeller',
-      subtitle: 'AtmacaLog tarafından incelenen, Artificial Analysis Intelligence Index v5 bileşik puanı henüz yayınlanmamış veya ses/görüntü odaklı yeni model çıkışları.',
-      badge: 'Takipte',
+      title: 'Henüz puanı belirlenmemiş modeller',
+      subtitle: 'AtmacaLog tarafından incelenen, henüz resmi sıralama puanı yayımlanmamış yeni modeller.',
+      badge: 'Bekleniyor',
     },
   },
 };
@@ -826,4 +834,349 @@ export function formatFocusedRankingHeadline(
         subtitle: `Standing and rank shifts across all ${activeModelCount} tracked models shipped by ${dateLabel}`,
       };
   }
+}
+
+export const MODEL_PUBLISHER_URLS: Record<string, string> = {
+  'hyperflow-h3': 'https://huggingface.co/VideoRebirthAI/hyperflow',
+  'magi-2': 'https://sand.ai/blog/magi-2',
+  'minimax-h3-768p': 'https://huggingface.co/MiniMaxAI/MiniMax-H3',
+  'minimax-h3-max': 'https://huggingface.co/MiniMaxAI/MiniMax-H3',
+  'mai-image-2-7': 'https://microsoft.ai/models/mai-image-2-7',
+  'mai-image-2-7-flash': 'https://microsoft.ai/models/mai-image-2-7',
+  'mai-image-2-6': 'https://microsoft.ai/introducing-mai-image-2-for-limitless-creativity/',
+  'fish-audio-drama-3': 'https://huggingface.co/fishaudio/drama-3',
+  'fish-audio-drama-3-preview': 'https://huggingface.co/fishaudio/drama-3',
+};
+
+export const LAB_PUBLISHER_URLS: Record<string, string> = {
+  OpenAI: 'https://openai.com/',
+  Anthropic: 'https://www.anthropic.com/',
+  'Google DeepMind': 'https://deepmind.google/',
+  Google: 'https://ai.google/',
+  Alibaba: 'https://qwen.ai/',
+  ByteDance: 'https://seed.bytedance.com/en/',
+  Kuaishou: 'https://kling.ai/',
+  'Black Forest Labs': 'https://bfl.ai/',
+  PixVerse: 'https://pixverse.ai/',
+  MiniMax: 'https://www.minimax.io/',
+  HeyGen: 'https://www.heygen.com/',
+  ElevenLabs: 'https://elevenlabs.io/',
+  Cartesia: 'https://cartesia.ai/',
+  'Fish Audio': 'https://fish.audio/',
+  StepFun: 'https://platform.stepfun.ai/',
+  Microsoft: 'https://microsoft.ai/',
+  NVIDIA: 'https://developer.nvidia.com/',
+  Meta: 'https://ai.meta.com/',
+  Mistral: 'https://mistral.ai/',
+  DeepSeek: 'https://www.deepseek.com/',
+  'Moonshot AI': 'https://www.kimi.ai/',
+  xAI: 'https://x.ai/',
+  'Z.ai': 'https://chat.z.ai/',
+  Amazon: 'https://aws.amazon.com/bedrock/',
+  Cloudflare: 'https://developers.cloudflare.com/workers-ai/',
+  Perplexity: 'https://www.perplexity.ai/',
+  'Liquid AI': 'https://www.liquid.ai/',
+  Inception: 'https://www.inceptionlabs.ai/',
+  'Agnes AI': 'https://agnes-ai.com/',
+  'Utopai Studios': 'https://www.utopaistudios.com/en',
+  'Video Rebirth': 'https://huggingface.co/VideoRebirthAI/hyperflow',
+  'Sand.ai': 'https://sand.ai/blog/magi-2',
+  Canva: 'https://www.canva.com/',
+  Fastino: 'https://fastino.ai/',
+  'Nace.AI': 'https://nace.ai/',
+  Subquadratic: 'https://subq.ai/',
+  'Base Labs': 'https://labs.baseten.co/',
+  Sciforium: 'https://www.sciforium.ai/',
+  TypeSafe: 'https://typesafe.ai/',
+  Celeris: 'https://celeris.ai/',
+  Speechify: 'https://speechify.com/',
+  'Smallest AI': 'https://smallest.ai/',
+  'Inworld AI': 'https://inworld.ai/',
+};
+
+export function buildSignalSourceUrlMap(signals: SignalData[]): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const s of signals) {
+    const primary = s.sources?.[0]?.url;
+    if (s.translationKey && primary) {
+      map.set(s.translationKey, primary);
+    }
+  }
+  return map;
+}
+
+export function resolveModelPublisherUrl(
+  modelId: string,
+  lab: string,
+  translationKey?: string | null,
+  signalSourceUrlByKey?: Map<string, string>,
+  fallbackUrl?: string
+): string {
+  if (translationKey && signalSourceUrlByKey?.has(translationKey)) {
+    return signalSourceUrlByKey.get(translationKey)!;
+  }
+  if (MODEL_PUBLISHER_URLS[modelId]) {
+    return MODEL_PUBLISHER_URLS[modelId];
+  }
+  if (LAB_PUBLISHER_URLS[lab]) {
+    return LAB_PUBLISHER_URLS[lab];
+  }
+  return fallbackUrl ?? RANKING_BENCHMARK_META.sourceUrl;
+}
+
+export interface LatestModelReleaseItem {
+  id: string;
+  name: string;
+  developer: string;
+  category: ModelRankingCategory;
+  releaseDate: string;
+  dateLabel: string;
+  scoreLabel: string;
+  publisherUrl: string;
+  articleHref: string | null;
+}
+
+export interface LatestModelsPageCopy {
+  pageTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  title: string;
+  navLabel: string;
+  allTab: string;
+  pendingBadge: string;
+  table: {
+    index: string;
+    model: string;
+    developer: string;
+    category: string;
+    date: string;
+    score: string;
+  };
+  categories: Record<ModelRankingCategory, string>;
+}
+
+export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
+  en: {
+    pageTitle: 'Latest AI Model Releases (2026) — AtmacaLog',
+    metaDescription:
+      'Chronological catalog of the newest text, video, image, audio, and decision AI model releases with official publisher links.',
+    eyebrow: 'NEW RELEASES',
+    title: 'Latest AI Model Releases',
+    navLabel: 'Latest Releases',
+    allTab: 'All',
+    pendingBadge: 'Pending AA',
+    table: {
+      index: '#',
+      model: 'Model',
+      developer: 'Developer',
+      category: 'Type',
+      date: 'Released',
+      score: 'Score',
+    },
+    categories: {
+      llm: 'LLM',
+      video: 'Video',
+      image: 'Image',
+      audio: 'Audio',
+      decision: 'Decision',
+    },
+  },
+  es: {
+    pageTitle: 'Últimos Modelos de IA (2026) — AtmacaLog',
+    metaDescription:
+      'Listado cronológico de los últimos lanzamientos de IA en texto, video, imagen, voz y decisión con enlace al publicador oficial.',
+    eyebrow: 'ÚLTIMOS LANZAMIENTOS',
+    title: 'Últimos Modelos de IA',
+    navLabel: 'Últimos Modelos',
+    allTab: 'Todos',
+    pendingBadge: 'Pendiente AA',
+    table: {
+      index: '#',
+      model: 'Modelo',
+      developer: 'Desarrollador',
+      category: 'Tipo',
+      date: 'Salida',
+      score: 'Puntuación',
+    },
+    categories: {
+      llm: 'LLM',
+      video: 'Video',
+      image: 'Imagen',
+      audio: 'Audio',
+      decision: 'Decisión',
+    },
+  },
+  de: {
+    pageTitle: 'Neueste KI-Modelle (2026) — AtmacaLog',
+    metaDescription:
+      'Chronologische Übersicht der neuesten Text-, Video-, Bild-, Audio- und Decision-KI-Modelle mit offiziellen Hersteller-Links.',
+    eyebrow: 'NEUE RELEASES',
+    title: 'Neueste KI-Modelle',
+    navLabel: 'Neueste Modelle',
+    allTab: 'Alle',
+    pendingBadge: 'AA offen',
+    table: {
+      index: '#',
+      model: 'Modell',
+      developer: 'Anbieter',
+      category: 'Typ',
+      date: 'Start',
+      score: 'Wert',
+    },
+    categories: {
+      llm: 'LLM',
+      video: 'Video',
+      image: 'Bild',
+      audio: 'Audio',
+      decision: 'Decision',
+    },
+  },
+  fr: {
+    pageTitle: 'Derniers Modèles IA (2026) — AtmacaLog',
+    metaDescription:
+      'Liste chronologique des dernières sorties de modèles IA (texte, vidéo, image, audio, décision) avec liens éditeurs officiels.',
+    eyebrow: 'DERNIÈRES SORTIES',
+    title: 'Derniers Modèles IA',
+    navLabel: 'Derniers Modèles',
+    allTab: 'Tous',
+    pendingBadge: 'En attente',
+    table: {
+      index: '#',
+      model: 'Modèle',
+      developer: 'Éditeur',
+      category: 'Type',
+      date: 'Sortie',
+      score: 'Score',
+    },
+    categories: {
+      llm: 'LLM',
+      video: 'Vidéo',
+      image: 'Image',
+      audio: 'Audio',
+      decision: 'Décision',
+    },
+  },
+  pt: {
+    pageTitle: 'Modelos de IA Recentes (2026) — AtmacaLog',
+    metaDescription:
+      'Lista cronológica dos lançamentos mais recentes de IA em texto, vídeo, imagem, áudio e decisão com links oficiais dos editores.',
+    eyebrow: 'LANÇAMENTOS',
+    title: 'Modelos de IA Recentes',
+    navLabel: 'Modelos Recentes',
+    allTab: 'Todos',
+    pendingBadge: 'Aguardando AA',
+    table: {
+      index: '#',
+      model: 'Modelo',
+      developer: 'Desenvolvedor',
+      category: 'Tipo',
+      date: 'Data',
+      score: 'Nota',
+    },
+    categories: {
+      llm: 'LLM',
+      video: 'Vídeo',
+      image: 'Imagem',
+      audio: 'Áudio',
+      decision: 'Decisão',
+    },
+  },
+  tr: {
+    pageTitle: 'Son Çıkan Yapay Zeka Modelleri (2026) — AtmacaLog',
+    metaDescription:
+      'En son çıkan dil, video, görsel, ses ve karar modellerinin çıkış sırasına göre listesi ve resmi yayıncı bağlantıları.',
+    eyebrow: 'SON ÇIKANLAR',
+    title: 'Son Çıkan Modeller',
+    navLabel: 'Son Çıkan Modeller',
+    allTab: 'Tümü',
+    pendingBadge: 'Puan bekleniyor',
+    table: {
+      index: '#',
+      model: 'Model',
+      developer: 'Geliştirici',
+      category: 'Tür',
+      date: 'Çıkış',
+      score: 'Puan',
+    },
+    categories: {
+      llm: 'Dil (LLM)',
+      video: 'Video',
+      image: 'Görsel',
+      audio: 'Ses',
+      decision: 'Karar',
+    },
+  },
+};
+
+export function getLatestModelReleases(
+  lang: Lang,
+  signals: SignalData[]
+): LatestModelReleaseItem[] {
+  const copy = LATEST_MODELS_PAGE_COPY[lang];
+  const slugByTkey = new Map<string, string>(
+    signals.filter((s) => s.lang === lang).map((s) => [s.translationKey, s.slug])
+  );
+  const dateByTkey = new Map<string, string>(
+    signals.map((s) => [s.translationKey, s.publishedAt])
+  );
+  const sourceByTkey = buildSignalSourceUrlMap(signals);
+  const seenIds = new Set<string>();
+  const items: LatestModelReleaseItem[] = [];
+
+  for (const m of ALL_TRACKED_MODELS) {
+    if (seenIds.has(m.id)) continue;
+    seenIds.add(m.id);
+    const slug = slugByTkey.get(m.translationKey);
+    items.push({
+      id: m.id,
+      name: m.name,
+      developer: m.lab,
+      category: 'llm',
+      releaseDate: m.releaseDate,
+      dateLabel: formatSignalDate(m.releaseDate, lang),
+      scoreLabel: typeof m.indexScore === 'number' ? `${m.indexScore}` : copy.pendingBadge,
+      publisherUrl: resolveModelPublisherUrl(m.id, m.lab, m.translationKey, sourceByTkey),
+      articleHref: slug ? `/${lang}/${slug}/` : null,
+    });
+  }
+
+  for (const cat of ['video', 'image', 'audio', 'decision'] as MediaCategory[]) {
+    const bucket = MEDIA_LEADERBOARDS[cat];
+    for (const p of bucket.pending) {
+      if (seenIds.has(p.id)) continue;
+      seenIds.add(p.id);
+      const slug = slugByTkey.get(p.translationKey);
+      items.push({
+        id: p.id,
+        name: p.name,
+        developer: p.lab,
+        category: cat,
+        releaseDate: p.releaseDate,
+        dateLabel: formatSignalDate(p.releaseDate, lang),
+        scoreLabel: copy.pendingBadge,
+        publisherUrl: resolveModelPublisherUrl(p.id, p.lab, p.translationKey, sourceByTkey, bucket.sourceUrl),
+        articleHref: slug ? `/${lang}/${slug}/` : null,
+      });
+    }
+    for (const r of bucket.models) {
+      if (!r.translationKey || seenIds.has(r.id)) continue;
+      seenIds.add(r.id);
+      const relDate = dateByTkey.get(r.translationKey) ?? mediaRegistryData.updatedAt;
+      const slug = slugByTkey.get(r.translationKey);
+      items.push({
+        id: r.id,
+        name: r.name,
+        developer: r.lab,
+        category: cat,
+        releaseDate: relDate,
+        dateLabel: formatSignalDate(relDate, lang),
+        scoreLabel: cat === 'decision' ? `${r.elo}` : `${r.elo} Elo`,
+        publisherUrl: resolveModelPublisherUrl(r.id, r.lab, r.translationKey, sourceByTkey, bucket.sourceUrl),
+        articleHref: slug ? `/${lang}/${slug}/` : null,
+      });
+    }
+  }
+
+  items.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.name.localeCompare(b.name));
+  return items;
 }

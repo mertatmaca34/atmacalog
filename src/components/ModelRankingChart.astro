@@ -1,6 +1,7 @@
 ---
 import { formatSignalDate, type Lang } from '../i18n/ui';
 import {
+  buildSignalSourceUrlMap,
   computeRankingSnapshots,
   formatFocusedRankingHeadline,
   MEDIA_LEADERBOARDS,
@@ -8,6 +9,7 @@ import {
   MODEL_RELEASES,
   RANKING_BENCHMARK_META,
   RANKING_COPY,
+  resolveModelPublisherUrl,
   TRACKED_PENDING_MODELS,
   type ModelRankingCategory,
 } from '../data/model-rankings';
@@ -40,6 +42,7 @@ const isDecision = category === 'decision';
 const slugByTranslationKey = new Map<string, string>(
   signals.filter((s) => s.lang === lang).map((s) => [s.translationKey, s.slug])
 );
+const sourceUrlByKey = buildSignalSourceUrlMap(signals);
 
 interface UnifiedRow {
   rank: number;
@@ -49,7 +52,8 @@ interface UnifiedRow {
   metaCol: string;
   score: number;
   isHighlighted: boolean;
-  href: string | null;
+  publisherUrl: string;
+  articleHref: string | null;
 }
 
 let sourceUrl: string = RANKING_BENCHMARK_META.sourceUrl;
@@ -94,7 +98,8 @@ if (isMedia) {
       metaCol,
       score: m.elo,
       isHighlighted,
-      href: slug ? `/${lang}/${slug}/` : null,
+      publisherUrl: resolveModelPublisherUrl(m.id, m.lab, m.translationKey, sourceUrlByKey, bucket.sourceUrl),
+      articleHref: slug ? `/${lang}/${slug}/` : null,
     };
   });
 } else {
@@ -139,7 +144,13 @@ if (isMedia) {
       metaCol: formatSignalDate(row.model.releaseDate, lang),
       score: row.model.indexScore,
       isHighlighted: row.isNew,
-      href: slug ? `/${lang}/${slug}/` : null,
+      publisherUrl: resolveModelPublisherUrl(
+        row.model.id,
+        row.model.lab,
+        row.model.translationKey,
+        sourceUrlByKey
+      ),
+      articleHref: slug ? `/${lang}/${slug}/` : null,
     };
   });
 }
@@ -229,16 +240,26 @@ const fourthColLabel = isDecision ? copy.table.platform : copy.table.date;
                   {row.rank}
                 </td>
                 <td class="px-3.5 py-2 font-medium text-[#141414] dark:text-[#F0F0F0]">
-                  {row.href ? (
+                  <div class="flex items-center justify-between gap-2">
                     <a
-                      href={row.href}
-                      class="transition-colors hover:text-[var(--al-accent)] hover:underline"
+                      href={row.publisherUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 transition-colors hover:text-[var(--al-accent)] hover:underline"
                     >
-                      {row.name}
+                      <span>{row.name}</span>
+                      <span class="text-[10.5px] opacity-55" aria-hidden="true">↗</span>
                     </a>
-                  ) : (
-                    <span>{row.name}</span>
-                  )}
+                    {row.articleHref && (
+                      <a
+                        href={row.articleHref}
+                        title={copy.readPost}
+                        class="shrink-0 rounded border border-[#DCDCDC] bg-[#FAFAFA] px-1.5 py-0 font-mono text-[10px] font-medium text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2C2C2C] dark:bg-[#181818] dark:text-[#8E8E8E]"
+                      >
+                        {copy.postBadge} →
+                      </a>
+                    )}
+                  </div>
                 </td>
                 <td class="px-3.5 py-2 text-[#4A4A4A] dark:text-[#BDBDBD]">
                   {row.developer}

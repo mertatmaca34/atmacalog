@@ -1,6 +1,7 @@
 import {
-  ALL_TRACKED_MODELS,
   computeRankingSnapshots,
+  getLatestModelReleases,
+  LATEST_MODELS_PAGE_COPY,
   MODEL_RELEASES,
   type RankedModelRow,
 } from './model-rankings';
@@ -13,6 +14,7 @@ export interface RightRailCopy {
     title: string;
   };
   models: {
+    eyebrow: string;
     title: string;
   };
   assistant: {
@@ -33,6 +35,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       title: 'Top 5 AI Models',
     },
     models: {
+      eyebrow: 'NEW RELEASES',
       title: 'Latest Model Releases',
     },
     assistant: {
@@ -51,6 +54,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       title: 'Top 5 Modelos IA',
     },
     models: {
+      eyebrow: 'ÚLTIMOS LANZAMIENTOS',
       title: 'Últimos Modelos',
     },
     assistant: {
@@ -69,6 +73,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       title: 'Top 5 KI-Modelle',
     },
     models: {
+      eyebrow: 'NEUE RELEASES',
       title: 'Neueste KI-Modelle',
     },
     assistant: {
@@ -87,6 +92,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       title: 'Top 5 Modèles IA',
     },
     models: {
+      eyebrow: 'DERNIÈRES SORTIES',
       title: 'Derniers Modèles',
     },
     assistant: {
@@ -105,6 +111,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       title: 'Top 5 Modelos IA',
     },
     models: {
+      eyebrow: 'LANÇAMENTOS',
       title: 'Modelos Recentes',
     },
     assistant: {
@@ -123,6 +130,7 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       title: 'Güncel Top 5 Model',
     },
     models: {
+      eyebrow: 'SON ÇIKANLAR',
       title: 'Son Çıkan Modeller',
     },
     assistant: {
@@ -143,12 +151,6 @@ export interface RightRailModelDateItem {
   dateLabel: string;
   href: string;
 }
-
-const AI_MODEL_DATE_ENTRIES = ALL_TRACKED_MODELS.map((m) => ({
-  name: m.name,
-  releaseDate: m.releaseDate,
-  translationKey: m.translationKey,
-}));
 
 function formatModelReleaseDate(isoDate: string, lang: Lang): string {
   const [year, month, day] = isoDate.split('-').map(Number);
@@ -206,15 +208,14 @@ export function getPreparedRightRailData(
     };
   });
 
-  const modelTimeline: RightRailModelDateItem[] = AI_MODEL_DATE_ENTRIES.map((entry) => {
-    const slug = slugByTranslationKey.get(entry.translationKey);
-    return {
-      name: entry.name,
-      releaseDate: entry.releaseDate,
-      dateLabel: formatModelReleaseDate(entry.releaseDate, lang),
-      href: slug ? `/${lang}/${slug}/` : `/${lang}/rankings/`,
-    };
-  });
+  const modelTimeline: RightRailModelDateItem[] = getLatestModelReleases(lang, signals)
+    .slice(0, 14)
+    .map((item) => ({
+      name: item.name,
+      releaseDate: item.releaseDate,
+      dateLabel: formatModelReleaseDate(item.releaseDate, lang),
+      href: item.publisherUrl || `/${lang}/${LATEST_MODELS_PAGE_COPY[lang] ? 'models' : 'rankings'}/`,
+    }));
 
   const formattedDates = signals.map((s) => formatSignalDate(s.publishedAt, lang));
   const highSignals = signals

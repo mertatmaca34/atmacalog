@@ -26,6 +26,8 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Türkçe Sürüm](${siteBase}/tr/): Canonical Turkish research stream`,
     `- [AI Model Benchmarks & Rankings (EN)](${siteBase}/en/rankings/): Latest frontier and open-weight AI model rankings, pricing, and benchmark index`,
     `- [En İyi Yapay Zeka Modelleri Sıralaması (TR)](${siteBase}/tr/rankings/): Güncel yapay zeka modelleri benchmark sıralaması ve fiyat karşılaştırması`,
+    `- [Latest AI Model Releases (EN)](${siteBase}/en/models/): Chronological release directory of frontier text, video, image, audio, and decision models`,
+    `- [Son Çıkan Yapay Zeka Modelleri (TR)](${siteBase}/tr/models/): En son çıkan dil, video, görsel, ses ve karar modelleri`,
     `- [Primary RSS Feed (EN)](${siteBase}/rss.xml): Full English RSS 2.0 feed`,
     ...SUPPORTED_LANGS.map(
       (lang) => `- [RSS Feed (${LANG_META[lang].nativeName})](${siteBase}/${lang}/rss.xml): ${LANG_META[lang].nativeName} signal stream`

@@ -2,10 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelRankingChart from '../../components/ModelRankingChart.astro';
 import {
+  buildSignalSourceUrlMap,
   MEDIA_LEADERBOARDS,
   MODEL_CATEGORY_COPY,
   RANKING_BENCHMARK_META,
   RANKING_COPY,
+  resolveModelPublisherUrl,
   TRACKED_PENDING_MODELS,
   type ModelRankingCategory,
 } from '../../data/model-rankings';
@@ -39,6 +41,7 @@ const langLinks = buildStaticLangLinks('rankings');
 const slugByTranslationKey = new Map<string, string>(
   langSignals.map((s) => [s.translationKey, s.slug])
 );
+const sourceUrlByKey = buildSignalSourceUrlMap(langSignals);
 const categoryOrder: ModelRankingCategory[] = ['llm', 'video', 'image', 'audio', 'decision'];
 const catCopy = MODEL_CATEGORY_COPY[lang];
 ---
@@ -86,66 +89,82 @@ const catCopy = MODEL_CATEGORY_COPY[lang];
             <ModelRankingChart lang={lang} signals={langSignals} category={cat} variant="full" />
 
             {panelPending.length > 0 && (
-              <section class="mt-6 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <h2 class="text-[15px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
-                      {copy.pendingSection.title}
-                    </h2>
-                    <p class="mt-1 text-[12.5px] leading-snug text-[#666666] dark:text-[#8E8E8E]">
-                      {copy.pendingSection.subtitle}
-                    </p>
-                  </div>
-                  <span class="rounded-full border border-[#E2E2E2] bg-[#F7F7F7] px-2.5 py-0.5 font-mono text-[10.5px] text-[#525252] dark:border-[#2A2A2A] dark:bg-[#1B1B1B] dark:text-[#A3A3A3]">
+              <section class="mt-6 overflow-hidden rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] dark:border-[#2C2C2C] dark:bg-[#121212]">
+                <div class="flex items-center justify-between gap-2 border-b border-[#DCDCDC] bg-[#F6F7F8] px-3.5 py-2 dark:border-[#2A2A2A] dark:bg-[#181818]">
+                  <h2 class="text-[12.5px] font-semibold tracking-tight text-[#1A1A1A] dark:text-[#EAEAEA]">
+                    {copy.pendingSection.title}
+                  </h2>
+                  <span class="font-mono text-[11px] font-medium text-[#666666] dark:text-[#8E8E8E]">
                     {panelPending.length}
                   </span>
                 </div>
 
-                <ul class="mt-4 divide-y divide-[#EFEFEF] dark:divide-[#202020]">
-                  {panelPending.map((model) => {
-                    const slug = slugByTranslationKey.get(model.translationKey);
-                    const href = slug ? `/${lang}/${slug}/` : null;
-                    return (
-                      <li class="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-1 last:pb-0">
-                        <div class="min-w-0 flex-1">
-                          <div class="flex flex-wrap items-center gap-2">
-                            <span
-                              class="h-2 w-2 shrink-0 rounded-full"
-                              style={`background-color: ${model.labColor};`}
-                            />
-                            {href ? (
-                              <a
-                                href={href}
-                                class="text-[13.5px] font-semibold text-[#141414] transition-colors hover:text-[var(--al-accent)] dark:text-[#F0F0F0]"
-                              >
-                                {model.name}
-                              </a>
-                            ) : (
-                              <span class="text-[13.5px] font-semibold text-[#141414] dark:text-[#F0F0F0]">
-                                {model.name}
-                              </span>
-                            )}
-                            <span class="font-mono text-[11px] text-[#737373] dark:text-[#888888]">
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[440px] border-collapse text-left text-[13.5px]">
+                    <thead>
+                      <tr class="divide-x divide-[#E0E0E0] border-b border-[#DCDCDC] bg-[#F1F3F5] text-[11.5px] font-semibold text-[#525252] dark:divide-[#282828] dark:border-[#2A2A2A] dark:bg-[#1B1B1B] dark:text-[#A3A3A3]">
+                        <th class="w-12 px-3 py-2 text-center">{copy.table.rank}</th>
+                        <th class="px-3.5 py-2">{copy.table.model}</th>
+                        <th class="px-3.5 py-2">{copy.table.developer}</th>
+                        <th class="w-28 px-3.5 py-2 text-right">{copy.table.date}</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#E5E5E5] dark:divide-[#242424]">
+                      {panelPending.map((model, idx) => {
+                        const slug = model.translationKey
+                          ? slugByTranslationKey.get(model.translationKey)
+                          : undefined;
+                        const articleHref = slug ? `/${lang}/${slug}/` : null;
+                        const fallbackSource =
+                          cat === 'llm'
+                            ? RANKING_BENCHMARK_META.sourceUrl
+                            : MEDIA_LEADERBOARDS[cat].sourceUrl;
+                        const publisherUrl = resolveModelPublisherUrl(
+                          model.id,
+                          model.lab,
+                          model.translationKey,
+                          sourceUrlByKey,
+                          fallbackSource
+                        );
+                        return (
+                          <tr class="divide-x divide-[#EAEAEA] even:bg-[#FAFAFA] hover:bg-[#F3F6FA] dark:divide-[#242424] dark:even:bg-[#161616] dark:hover:bg-[#1D1D1D]">
+                            <td class="px-3 py-2 text-center font-medium tabular-nums text-[#787878] dark:text-[#787878]">
+                              {idx + 1}
+                            </td>
+                            <td class="px-3.5 py-2 font-medium text-[#141414] dark:text-[#F0F0F0]">
+                              <div class="flex items-center justify-between gap-2">
+                                <a
+                                  href={publisherUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="inline-flex items-center gap-1 transition-colors hover:text-[var(--al-accent)] hover:underline"
+                                >
+                                  <span>{model.name}</span>
+                                  <span class="text-[10.5px] opacity-55" aria-hidden="true">↗</span>
+                                </a>
+                                {articleHref && (
+                                  <a
+                                    href={articleHref}
+                                    title={copy.readPost}
+                                    class="shrink-0 rounded border border-[#DCDCDC] bg-[#FAFAFA] px-1.5 py-0 font-mono text-[10px] font-medium text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2C2C2C] dark:bg-[#181818] dark:text-[#8E8E8E]"
+                                  >
+                                    {copy.postBadge} →
+                                  </a>
+                                )}
+                              </div>
+                            </td>
+                            <td class="px-3.5 py-2 text-[#4A4A4A] dark:text-[#BDBDBD]">
                               {model.lab}
-                            </span>
-                            <span class="rounded-full border border-[#E2E2E2] bg-[#F6F6F6] px-2 py-0.5 font-mono text-[10px] text-[#666666] dark:border-[#2C2C2C] dark:bg-[#1B1B1B] dark:text-[#9A9A9A]">
-                              {copy.pendingSection.badge}
-                            </span>
-                          </div>
-                          <p class="mt-1 text-[12.5px] leading-snug text-[#525252] dark:text-[#A3A3A3]">
-                            {model.highlight[lang]}
-                          </p>
-                        </div>
-                        <time
-                          datetime={model.releaseDate}
-                          class="shrink-0 font-mono text-[11px] tabular-nums text-[#7A7A7A] dark:text-[#787878]"
-                        >
-                          {formatSignalDate(model.releaseDate, lang)}
-                        </time>
-                      </li>
-                    );
-                  })}
-                </ul>
+                            </td>
+                            <td class="px-3.5 py-2 text-right font-mono text-[12px] tabular-nums text-[#5C5C5C] dark:text-[#A0A0A0]">
+                              {formatSignalDate(model.releaseDate, lang)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
               </section>
             )}
 

@@ -80,11 +80,20 @@ const {
       </ul>
     </section>
 
-    <!-- Module 2: AI Models & Release Dates -->
+    <!-- Module 2: AI Models & Release Dates (Clickable Header -> Full List Screen) -->
     <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-3.5 dark:border-[#222222] dark:bg-[#151515]">
-      <h2 class="truncate text-[13px] font-semibold tracking-tight text-[#141414] dark:text-[#F2F2F2]">
-        {copy.models.title}
-      </h2>
+      <a
+        href={`/${lang}/models/`}
+        class="group block rounded-md transition-opacity hover:opacity-85"
+      >
+        <p class="flex items-center justify-between font-mono text-[9.5px] font-medium whitespace-nowrap uppercase tracking-[0.09em] text-[var(--al-accent)]">
+          <span>{copy.models.eyebrow}</span>
+          <span aria-hidden="true" class="text-[10px] opacity-70 transition-transform group-hover:translate-x-0.5">↗</span>
+        </p>
+        <h2 class="mt-0.5 truncate text-[12.5px] font-semibold whitespace-nowrap tracking-tight text-[#141414] dark:text-[#F2F2F2]">
+          {copy.models.title}
+        </h2>
+      </a>
 
       <ul class="al-scroll-pane mt-2.5 max-h-[196px] space-y-1 overflow-y-auto pr-0.5">
         {
@@ -92,6 +101,8 @@ const {
             <li>
               <a
                 href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 title={item.name}
                 class="group flex items-center justify-between gap-2 rounded-md px-1.5 py-1 transition-colors hover:bg-[#F5F5F5] dark:hover:bg-[#1C1C1C]"
               >

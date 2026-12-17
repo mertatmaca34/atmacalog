@@ -59,7 +59,7 @@ export const GET: APIRoute = async ({ site }) => {
     });
   }
 
-  // 1b. Localized AI model ranking evolution pages
+  // 1b. Localized AI model ranking evolution pages & latest releases directory
   const rankingsAlternates = buildStaticLangLinks('rankings');
   for (const lang of SUPPORTED_LANGS) {
     entries.push({
@@ -68,6 +68,17 @@ export const GET: APIRoute = async ({ site }) => {
       changefreq: 'weekly',
       priority: '0.8',
       alternates: rankingsAlternates,
+    });
+  }
+
+  const modelsAlternates = buildStaticLangLinks('models');
+  for (const lang of SUPPORTED_LANGS) {
+    entries.push({
+      loc: modelsAlternates[lang],
+      lastmod: latestDate,
+      changefreq: 'daily',
+      priority: '0.8',
+      alternates: modelsAlternates,
     });
   }
 
