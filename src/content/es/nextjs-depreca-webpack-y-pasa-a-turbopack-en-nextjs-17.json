@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-455",
+  "translationKey": "nextjs-17-turbopack-only-webpack-deprecation-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "Next.js",
+    "Vercel",
+    "Turbopack"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "nextjs-depreca-webpack-y-pasa-a-turbopack-en-nextjs-17",
+  "gundemTitle": "nextjs 17 elimina webpack con 90.4% de uso en turbopack y extiende lts 16 hasta 2028",
+  "title": "Next.js Depreca Webpack Mientras Next.js 17 Pasa Solo a Turbopack",
+  "subtitle": "Next.js 17 eliminará webpack a inicios de 2027 tras superar Turbopack el 90% de uso y recortar compilaciones hasta un 85%.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js fija el retiro de webpack en Next.js 17 para inicios de 2027",
+      "detail": "Turbopack ejecuta ya el 90.4% de compilaciones en producción y el 91.0% de sesiones locales en Next.js 16."
+    },
+    "commoditized": {
+      "headline": "Mantener rutas paralelas para dos empaquetadores distintos",
+      "detail": "Coordinar instancias separadas de webpack para navegador, servidor y edge duplicaba transformaciones y errores."
+    },
+    "newValue": {
+      "headline": "Grafo unificado multi-runtime y soporte LTS extendido en Next.js 16",
+      "detail": "Los equipos obtienen compilaciones entre 70% y 85% más rápidas o conservan parches en Next.js 16 LTS hasta fines de 2028."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El [equipo de Next.js anunció](https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack) el 16 de diciembre que Next.js 17 eliminará el soporte de webpack a principios de 2027 para dejar a Turbopack como empaquetador único.",
+      "Tras reducir tiempos medios de compilación entre 70% y 85% en Next.js 16, la versión LTS actual extiende sus actualizaciones críticas de seguridad 18 meses hasta fines de 2028."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Sostener dos empaquetadores dentro del mismo framework frena cada mejora central. Webpack obliga a coordinar compiladores separados para cliente, servidor y edge, además de duplicar en Babel transformaciones ya mantenidas en SWC. Unificar todo sobre Turbopack habilita funciones como caché remota, rutas experimentales en Go y el compilador Rust de React.",
+      "La telemetría del último mes indica una transición sencilla para la mayoría. Entre el 9.0% de sesiones que aún usan webpack, más de la mitad (4.6% del total) no tiene configuración personalizada. Además, Next.js 16.5 permite acoplar versiones nuevas de webpack durante toda la ventana LTS hasta 2028."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Retirar la bandera --webpack en proyectos sin loaders propios",
+        "detail": "Actualice a Next.js 16.5 y valide compilaciones con Turbopack; la mitad de proyectos en webpack carece de reglas propias."
+      },
+      {
+        "timeframe": "T1 2027",
+        "title": "Auditar plugins de webpack frente a la guía oficial de migración",
+        "detail": "Reemplace loaders compatibles o planifique permanecer en Next.js 16 LTS hasta finales de 2028 si depende de plugins complejos."
+      }
+    ],
+    "watchOut": "Los proyectos atados a plugins de webpack sin equivalente en Turbopack deberán reescribir su pipeline o permanecer en Next.js 16 LTS."
+  },
+  "mentalModel": "Consolidar Next.js en Turbopack elimina el costo de mantener dos empaquetadores y da dos años de margen LTS a pipelines heredados.",
+  "sources": [
+    {
+      "name": "Turbopack Team. (2026, December 16). Deprecating webpack support as Next.js moves to Turbopack. Next.js Blog.",
+      "type": "Anuncio Oficial",
+      "url": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack"
+    }
+  ]
+}

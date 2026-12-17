@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-455",
+  "translationKey": "nextjs-17-turbopack-only-webpack-deprecation-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "Next.js",
+    "Vercel",
+    "Turbopack"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "nextjs-streicht-webpack-mit-nextjs-17-zugunsten-von-turbopack",
+  "gundemTitle": "nextjs 17 entfernt webpack bei 90.4% turbopack-anteil und verlangert 16 lts bis 2028",
+  "title": "Next.js Streicht Webpack und Setzt Ab Next.js 17 Rein auf Turbopack",
+  "subtitle": "Next.js 17 entfernt webpack Anfang 2027, nachdem Turbopack über 90% Nutzung erreichte und Builds bis zu 85% beschleunigte.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js terminiert das Webpack-Ende auf den Start von Next.js 17",
+      "detail": "Turbopack betreibt bereits 90,4% aller Produktions-Builds und 91,0% der Entwicklersitzungen auf Next.js 16."
+    },
+    "commoditized": {
+      "headline": "Parallele Codepfade und getrennte Compiler-Instanzen für zwei Bundler pflegen",
+      "detail": "Separate webpack-Builds für Browser, Server und Edge verdoppelten Transformationen und erzeugten Fast-Refresh-Fehler."
+    },
+    "newValue": {
+      "headline": "Einheitlicher Multi-Runtime-Modulgraph mit verlängertem Next.js 16 LTS",
+      "detail": "Teams bauen 70% bis 85% schneller auf Turbopack oder erhalten bis Ende 2028 Sicherheitsupdates auf Next.js 16 LTS."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Das [Next.js-Team kündigte](https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack) am 16. Dezember an, dass Next.js 17 Anfang 2027 die Webpack-Unterstützung entfernt und vollständig auf Turbopack wechselt.",
+      "Da Turbopack mittlere Build-Zeiten um 70% bis 85% verkürzt und über 90% aller Läufe trägt, verlängert Vercel den Support für Next.js 16 LTS bis Ende 2028."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Zwei Bundler parallel zu pflegen bremst jede Weiterentwicklung des Frameworks. Mit webpack muss Next.js getrennte Compiler für Server, Browser und Edge koordinieren sowie Babel-Transformationen doppelt zu SWC pflegen. Ein einziger Multi-Runtime-Graph in Turbopack ermöglicht erst Funktionen wie Remote Caching, experimentelle Go-Routen und den Rust-basierten React Compiler.",
+      "Laut aktueller Telemetrie fällt der Umstieg den meisten Teams leicht. Unter den verbliebenen 9,0% der Entwicklersitzungen auf webpack nutzt über die Hälfte (4,6%) überhaupt keine eigene Konfiguration. Zudem erlaubt Next.js 16.5 eigene webpack-Versionen innerhalb des bis Ende 2028 laufenden LTS-Fensters."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Flag --webpack bei Projekten ohne eigene Loader entfernen",
+        "detail": "Aktualisieren Sie auf Next.js 16.5 und testen Sie Turbopack; rund die Hälfte aller webpack-Nutzung hat keine Sonderregeln."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Eigene Webpack-Plugins gegen den Migrationsleitfaden prüfen",
+        "detail": "Ersetzen Sie unterstützte Loader oder planen Sie bei komplexen Pipelines einen Verbleib auf Next.js 16 LTS bis Ende 2028."
+      }
+    ],
+    "watchOut": "Projekte mit inkompatiblen Webpack-Plugins ohne Turbopack-Ersatz müssen ihre Build-Hooks anpassen oder auf Next.js 16 LTS bleiben."
+  },
+  "mentalModel": "Der Schwenk auf Turbopack beendet den Doppel-Bundler-Aufwand und gibt Alt-Pipelines zwei Jahre LTS-Übergangsfrist.",
+  "sources": [
+    {
+      "name": "Turbopack Team. (2026, December 16). Deprecating webpack support as Next.js moves to Turbopack. Next.js Blog.",
+      "type": "Offizielle Roadmap-Mitteilung",
+      "url": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack"
+    }
+  ]
+}

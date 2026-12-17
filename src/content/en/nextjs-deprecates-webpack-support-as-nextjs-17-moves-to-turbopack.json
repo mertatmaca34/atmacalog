@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-455",
+  "translationKey": "nextjs-17-turbopack-only-webpack-deprecation-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "Next.js",
+    "Vercel",
+    "Turbopack"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "nextjs-deprecates-webpack-support-as-nextjs-17-moves-to-turbopack",
+  "gundemTitle": "nextjs 17 removes webpack as turbopack reaches 90.4% prod share and 16 lts extends to 2028",
+  "title": "Next.js Deprecates Webpack Support as Next.js 17 Moves to Turbopack",
+  "subtitle": "Next.js 17 will drop webpack in early 2027 after Turbopack hit 90% workload share and cut median builds up to 85%.",
+  "shift": {
+    "trigger": {
+      "headline": "Next.js sets early-2027 cutoff for webpack removal in Next.js 17",
+      "detail": "Turbopack runs 90.4% of Next.js 16 production builds and 91.0% of dev sessions, prompting single-bundler consolidation."
+    },
+    "commoditized": {
+      "headline": "Maintaining dual bundler codepaths and multi-compiler server-client graphs",
+      "detail": "Coordinating separate webpack server, browser, and edge compilers duplicated SWC transforms and hid Fast Refresh bugs."
+    },
+    "newValue": {
+      "headline": "Single multi-runtime bundler architecture with extended Next.js 16 LTS",
+      "detail": "Teams gain 70% to 85% faster builds on Turbopack or keep security fixes on Next.js 16 LTS through late 2028."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "The [Next.js team announced](https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack) on December 16 that Next.js 17 will remove webpack support in early 2027, making Turbopack the sole built-in bundler.",
+      "Across Next.js 16 workloads, Turbopack cut median build times by 70% to 85% and powered over 90% of sessions, while Next.js 16 LTS gains an 18-month security extension through late 2028."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Running two bundlers inside one framework carries heavy maintenance tax. Webpack required spinning up separate compiler instances for browser, server, and edge targets while duplicating Babel transforms that SWC already handles in Turbopack. Dropping webpack clears the way for features tied directly to Turbopack's single multi-runtime module graph, including remote cache directives, Go routes, and the Rust React Compiler.",
+      "Telemetry from the past month suggests most holdouts face small friction. Among the 9.0% of Next.js 16 dev sessions still on webpack, over half (4.6% of all sessions) have no custom webpack config at all. Next.js 16.5 also lets teams pin newer custom webpack versions while staying on LTS until late 2028."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Remove --webpack flags on projects without custom loaders",
+        "detail": "Upgrade to Next.js 16.5 and test Turbopack builds locally; half of remaining webpack projects carry zero custom config."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Audit custom webpack plugins against Turbopack loader support",
+        "detail": "Map custom loaders using the official migration guide or plan an LTS hold on Next.js 16 through late 2028."
+      }
+    ],
+    "watchOut": "Projects relying on unsupported webpack plugins without Turbopack equivalents must either rewrite build hooks or stay on Next.js 16 LTS."
+  },
+  "mentalModel": "Consolidating Next.js onto Turbopack ends dual-bundler maintenance tax while giving legacy webpack pipelines a two-year LTS runway.",
+  "sources": [
+    {
+      "name": "Turbopack Team. (2026, December 16). Deprecating webpack support as Next.js moves to Turbopack. Next.js Blog.",
+      "type": "Official Roadmap Announcement",
+      "url": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack"
+    }
+  ]
+}

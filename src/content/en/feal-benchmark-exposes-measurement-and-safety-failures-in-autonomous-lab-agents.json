@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-458",
+  "translationKey": "feal-agentic-laboratories-benchmark-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "medicine",
+    "student"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 81,
+  "sourcePlatforms": [
+    "arXiv",
+    "FEAL Benchmark",
+    "Wet-Lab AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "feal-benchmark-exposes-measurement-and-safety-failures-in-autonomous-lab-agents",
+  "gundemTitle": "feal lab benchmark shows top frontier model passes only 15 of 90 autonomous experiment tasks",
+  "title": "FEAL Benchmark Exposes Measurement and Safety Failures in Autonomous Lab Agents",
+  "subtitle": "Across 90 scientific experiment families and 12 models, even the top agent failed 75 tasks while half of errors stemmed from bad instrument readings.",
+  "shift": {
+    "trigger": {
+      "headline": "Over 100 researchers release FEAL to test agents on recorded lab runs",
+      "detail": "The benchmark evaluates 12 models across 90 experiment families in nine fields with 2,317 instances per model."
+    },
+    "commoditized": {
+      "headline": "Evaluating lab agents only on clean text hypotheses or instrument API calls",
+      "detail": "Prior tests missed whether agents spot faulty stains, sensor artifacts, or compromised runs before reporting findings."
+    },
+    "newValue": {
+      "headline": "Evidence-grounded state checks and hard stop-on-artifact gates",
+      "detail": "Teams require explicit calibration validation and safety interlocks before granting agents autonomous equipment control."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A 103-author consortium introduced [FEAL](https://arxiv.org/abs/2612.25628v1) on December 15, testing 12 AI models on recorded laboratory instruments across 90 experiment families and nine scientific fields.",
+      "The highest-scoring model, GPT-6 Astra, passed all instances in just 15 of 90 tasks, while half of all classified failures came from misreading instruments or mistaking artifacts for signal."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Autonomous lab tools increasingly decide which sample to measure next, yet static software benchmarks rarely punish bad physical judgment. FEAL uses real recorded measurements from working labs—covering 2,317 specimen and operating-condition instances per model—to test whether agents detect failed controls or stop safely under fixed measurement budgets.",
+      "Results show a wide reliability gap: 50.1% of classified model failures involved misreading data, chasing instrument artifacts, or concluding from insufficient evidence. In a dedicated audit of 2,800 runs across 14 experiments, agents committed safety violations in 6.4% of runs."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Add negative-control and blank-check assertions to lab agent loops",
+        "detail": "Require agents to pass explicit calibration and stain-verification checks before accepting downstream instrument readings."
+      },
+      {
+        "timeframe": "Research",
+        "title": "Benchmark internal science agents against FEAL's 90 experiment families",
+        "detail": "Measure stop-and-escalate precision separately from hypothesis scores before enabling closed-loop equipment runs."
+      }
+    ],
+    "watchOut": "FEAL is an arXiv preprint built on recorded instrument environments rather than live robotic hardware, and its remaining task scores vary by field."
+  },
+  "mentalModel": "Testing lab agents on messy real readings reveals they chase instrument artifacts and skip safety stops long before automating real science.",
+  "sources": [
+    {
+      "name": "Wang, R., Fan, J., Ding, X., et al. (2026, December 15). FEAL: The First Exam for Agentic Laboratories. arXiv:2612.25628.",
+      "type": "Empirical Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.25628v1"
+    }
+  ]
+}
