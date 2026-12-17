@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-460",
+  "translationKey": "nodejs-26-15-1-json-parse-rce-vulnerability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "importanceScore": 90,
+  "sourcePlatforms": [
+    "Node.js",
+    "OpenJS Foundation",
+    "V8"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "nodejs-kritik-json-parse-bellek-acigi-icin-acil-26-15-1-guncellemesi-istedi",
+  "gundemTitle": "nodejs 26 da kritik json.parse bellek ve rce acigi icin acil 26.15.1 uyarisi",
+  "title": "Node.js Kritik JSON.parse Bellek Açığı İçin Acil 26.15.1 Güncellemesi İstedi",
+  "subtitle": "Takvim dışı yayımlanan uyarı, hatalı JSON verilerinin Node.js 26 üzerindeki V8 motorunda bellek bozulmasına ve uzaktan kod çalıştırmaya yol açtığını bildiriyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Node.js, 26.15.1 sürümünü acil kritik güvenlik güncellemesine yükseltti",
+      "detail": "12 Aralıkta dağıtılan V8 yamasının ardından araştırmacılar 26.15.0 sürümünde çalışan uzaktan kod çalıştırma açığı gösterdi."
+    },
+    "commoditized": {
+      "headline": "Hatalı girdilere karşı try/catch bloklarına veya JSON ayrıştırıcılarına güvenmek",
+      "detail": "JSON.parse beklenen SyntaxError hatasını fırlatsa bile V8 14.6 bellek yapısını bozulmuş halde bırakıyor."
+    },
+    "newValue": {
+      "headline": "Tüm Node.js 26 sunucularında ve konteynerlerinde acil sürüm yenilemesi",
+      "detail": "Node.js 26.15.1 veya 27.0.0-alpha.0.4.0 sürümüne geçip süreçleri yeniden başlatmak bellek bozulmasını ortadan kaldırıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Node.js Projesi](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability), 17 Aralıkta takvim dışı kritik bir bülten yayımlayarak 26.15.1 öncesi tüm Node.js 26 sürümlerini etkileyen CVE-2026-143945 açığını duyurdu.",
+      "Derin iç içe bozuk JSON belgeleri doğrudan sunucularda çökmeye veya uzaktan kod çalıştırmaya yol açabiliyor ve try/catch blokları bu etkiyi durduramıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Bu açığı tehlikeli kılan nokta, uygulama içi hata yakalamanın hiçbir koruma sağlamaması. JSON.parse bozuk girdiyi reddederken normal bir SyntaxError fırlatsa da V8 14.6 arka planda bozuk bellekle çalışmayı sürdürüyor. Dışarıdan JSON alan tüm Node.js 26 API servisleri ikili dosya yenilenene kadar risk altında kalıyor.",
+      "Düzeltme aslında 12 Aralıkta çıkan [Node.js 26.15.1](https://nodejs.org/en/blog/release/v26.15.1) içine girmişti, ancak Tyler Nighswander ile Claude ve Anthropic Research ekibi sonrasında 26.15.0 üzerinde çalışan bir saldırı zinciri kanıtladı. Önde nginx kullanmak bu özel zinciri durdursa da çökme riski sürüyor.",
+      "Daha eski V8 kullanan Node.js 24 ve 22 etkilenmezken, Node.js 27 alfa kullananların 27.0.0-alpha.0.4.0 sürümüne geçmesi gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hemen",
+        "title": "Tüm Node.js 26 ortamlarını 26.15.1 veya üstüne yükseltin",
+        "detail": "Sunucular ile konteyner taban imajlarında node --version çıktısını kontrol edip çalışan her süreci yeniden başlatın."
+      },
+      {
+        "timeframe": "Bugün",
+        "title": "Node 27 alfa testlerini ve ters vekil korumasını doğrulayın",
+        "detail": "27.x test ortamlarını 27.0.0-alpha.0.4.0 sürümüne taşıyın ve Node 26 portlarının doğrudan internete açık olmadığını teyit edin."
+      }
+    ],
+    "watchOut": "Express veya Fastify ara katmanlarında SyntaxError yakalamak bellek bozulmasını durdurmaz, eski Docker katmanları ise yeniden derlenmeden güvende olmaz."
+  },
+  "mentalModel": "Ayrıştırıcı hatayı fırlatmadan önce belleği bozduğunda, çalışma zamanını yükseltmek dışında koruma kalmaz.",
+  "sources": [
+    {
+      "name": "The Node.js Project. (2026, December 17). Node.js 26.15.1 fixes a critical vulnerability in JSON.parse (CVE-2026-143945). Node.js.",
+      "type": "Kritik Güvenlik Uyarısı",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    },
+    {
+      "name": "The Node.js Project. (2026, December 12). Node.js 26.15.1 (LTS) release notes. Node.js.",
+      "type": "Resmi Sürüm Notları",
+      "url": "https://nodejs.org/en/blog/release/v26.15.1"
+    }
+  ]
+}

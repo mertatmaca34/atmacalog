@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-460",
+  "translationKey": "nodejs-26-15-1-json-parse-rce-vulnerability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "importanceScore": 90,
+  "sourcePlatforms": [
+    "Node.js",
+    "OpenJS Foundation",
+    "V8"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "nodejs-alerta-falha-critica-json-parse-exigindo-versao-26-15-1",
+  "gundemTitle": "nodejs 26 alerta falha critica rce no json.parse corrigida na 26.15.1",
+  "title": "Node.js alerta falha crítica de memória no JSON.parse e exige upgrade para 26.15.1",
+  "subtitle": "Um boletim extraordinário alerta que JSON malformado corrompe a memória do V8 e permite execução remota de código no Node.js 26.",
+  "shift": {
+    "trigger": {
+      "headline": "Node.js eleva a versão 26.15.1 a alerta crítico de segurança",
+      "detail": "Pesquisadores reproduziram execução remota de código na versão 26.15.0 depois que a correção do V8 já havia saído em 12 de dezembro."
+    },
+    "commoditized": {
+      "headline": "Confiar em try/catch ou parsers JSON de frameworks para proteção",
+      "detail": "Mesmo lançando SyntaxError como esperado, o motor V8 14.6 deixa a memória do processo corrompida após o erro."
+    },
+    "newValue": {
+      "headline": "Atualização imediata e reinício de todos os serviços Node.js 26",
+      "detail": "Migrar para Node.js 26.15.1 ou 27.0.0-alpha.0.4.0 e reiniciar processos elimina a falha de memória."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[O Projeto Node.js](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability) emitiu em 17 de dezembro um alerta crítico fora de agenda para a CVE-2026-143945, falha no V8 14.6 que atinge todo Node.js 26 anterior a 26.15.1.",
+      "JSON malformado com aninhamento profundo derruba processos ou permite execução remota em servidores sem proxy, sem que try/catch impeça o dano."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O risco desse bug está na inutilidade do tratamento de erros no código da aplicação. Ao rejeitar certas entradas malformadas em JSON.parse, o V8 dispara um SyntaxError normal, mas segue executando com memória corrompida. Toda API em Node.js 26 aberta a JSON externo segue exposta até a troca do binário.",
+      "O ajuste já havia entrado em [Node.js 26.15.1](https://nodejs.org/en/blog/release/v26.15.1) em 12 de dezembro antes de Tyler Nighswander, com Claude e Anthropic Research, provar execução remota na 26.15.0. Um proxy nginx na frente bloqueou esse exploit específico, mas não impede quedas.",
+      "As linhas Node.js 24 e 22 usam versões anteriores do V8 e estão seguras; no ramo 27 alfa exige-se a 27.0.0-alpha.0.4.0."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Imediato",
+        "title": "Atualizar todo ambiente Node.js 26 para 26.15.1 ou superior",
+        "detail": "Confira node --version em servidores e imagens de contêiner e reinicie todos os processos em execução."
+      },
+      {
+        "timeframe": "Hoje",
+        "title": "Verificar ambientes alfa 27 e exposição direta sem proxy",
+        "detail": "Atualize testes da linha 27 para 27.0.0-alpha.0.4.0 e garanta que nenhuma API Node 26 responda sem proxy reverso."
+      }
+    ],
+    "watchOut": "Capturar SyntaxError em middleware Express ou Fastify não evita a corrupção de memória, e contêineres antigos seguem vulneráveis até serem reconstruídos."
+  },
+  "mentalModel": "Quando o parser corrompe a memória antes de lançar o erro, atualizar o binário é a única defesa efetiva.",
+  "sources": [
+    {
+      "name": "The Node.js Project. (2026, December 17). Node.js 26.15.1 fixes a critical vulnerability in JSON.parse (CVE-2026-143945). Node.js.",
+      "type": "Alerta Crítico de Segurança",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    },
+    {
+      "name": "The Node.js Project. (2026, December 12). Node.js 26.15.1 (LTS) release notes. Node.js.",
+      "type": "Notas Oficiais de Versão",
+      "url": "https://nodejs.org/en/blog/release/v26.15.1"
+    }
+  ]
+}

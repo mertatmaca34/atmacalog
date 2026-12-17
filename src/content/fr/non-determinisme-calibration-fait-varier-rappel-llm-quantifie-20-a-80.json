@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-464",
+  "translationKey": "quantization-calibration-nondeterminism-retrieval-collapse-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.SE",
+    "PyTorch"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "non-determinisme-calibration-fait-varier-rappel-llm-quantifie-20-a-80",
+  "gundemTitle": "le non-determinisme des noyaux fait osciller le rappel llm quantifie de 0,20 a 0,80",
+  "title": "Le non-déterminisme de calibration fait osciller le rappel des LLM quantifiés de 20 % à 80 %",
+  "subtitle": "Une étude du 16 décembre révèle que les noyaux d’attention par défaut de PyTorch modifient des builds GPTQ identiques et cassent le contexte long.",
+  "shift": {
+    "trigger": {
+      "headline": "Une étude arXiv dévoile de forts écarts entre builds GPTQ identiques",
+      "detail": "Six compilations W4A16 identiques de Llama-3.1-8B-Instruct ont varié de 0,20 à 0,80 en rappel sur 130K jetons."
+    },
+    "commoditized": {
+      "headline": "Valider la stabilité d’une quantification par la seule perplexité courte",
+      "detail": "La perplexité sur 32 documents n’a bougé que de 0,012 alors que 221 tenseurs empaquetés sur 224 différaient."
+    },
+    "newValue": {
+      "headline": "Figer le moteur d’attention et la taille des lots dans la recette de build",
+      "detail": "Une exécution déterministe et des tests en contexte long interceptent les régressions silencieuses avant mise en ligne."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une [prépublication arXiv du 16 décembre](https://arxiv.org/abs/2612.26652v1) signée Chunyang Zhao montre que la quantification GPTQ de Llama-3.1-8B-Instruct produit des modèles très différents à partir de builds identiques.",
+      "Le SDPA par défaut de PyTorch sélectionnant des noyaux cuDNN non reproductibles au bit près sur longueurs variables, la précision à 130K a oscillé de 20 % à 80 % sans alerter la perplexité."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "On suppose souvent que la quantification ne dépend que du modèle de base, du jeu de calibration et de la précision en bits. Or, avec des séquences de longueurs variées, PyTorch appelle des noyaux cuDNN aux arrondis fluctuants, modifiant 221 des 224 tenseurs empaquetés entre deux compilations identiques.",
+      "La perplexité sur fenêtre courte masque totalement cette dérive. Sur six builds ordonnés à l’identique, la perplexité n’a varié que de 0,012 tandis que la recherche d’aiguille à 130K passait de 0,20 à 0,80 et le suivi de variables de 3,56/5 à 1,15/5. Même en exécution bit-déterministe, l’écart de 48 points s’inverse selon le noyau Flash ou standard."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Figer le backend d’attention et les options déterministes en PTQ",
+        "detail": "Consignez le backend SDPA exact, le pilote CUDA et la forme des lots de calibration dans chaque manifeste."
+      },
+      {
+        "timeframe": "Ce Mois-ci",
+        "title": "Ajouter des tests de rappel à 128K avant toute publication quantifiée",
+        "detail": "Ne validez plus un checkpoint W4A16 sur la seule perplexité courte ; testez le contexte long à chaque build."
+      }
+    ],
+    "watchOut": "Cette prépublication porte sur Llama-3.1-8B-Instruct en GPTQ W4A16 ; les pipelines AWQ ou grands MoE nécessitent leur propre vérification."
+  },
+  "mentalModel": "Un modèle quantifié dépend du noyau d’attention GPU exact exécuté durant la calibration, pas uniquement des données et de la graine.",
+  "sources": [
+    {
+      "name": "Zhao, C. (2026, December 16). The calibration forward is part of the artifact: Build nondeterminism and calibration-execution sensitivity in weight-only LLM quantization. arXiv.",
+      "type": "Prépublication arXiv",
+      "url": "https://arxiv.org/abs/2612.26652v1"
+    }
+  ]
+}

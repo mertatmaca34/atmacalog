@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-464",
+  "translationKey": "quantization-calibration-nondeterminism-retrieval-collapse-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.SE",
+    "PyTorch"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "kalibrasyon-cekirdegi-belirsizligi-kuantalanmis-llm-erisimini-yuzde-20-ile-80-arasinda-oynatiyor",
+  "gundemTitle": "gpu cekirdek belirsizligi kuantalanmis llm erisimini 0.20 ile 0.80 arasinda oynatiyor",
+  "title": "Kalibrasyon Çekirdeği Belirsizliği Kuantalanmış LLM Erişimini Yüzde 20 ile 80 Arasında Oynatıyor",
+  "subtitle": "16 Aralık tarihli çalışma, PyTorch varsayılan dikkat çekirdeklerinin aynı GPTQ derlemelerinde ağırlıkları değiştirip uzun bağlamı bozduğunu gösteriyor.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv çalışması özdeş GPTQ derlemelerindeki büyük erişim sapmasını ortaya koydu",
+      "detail": "Llama-3.1-8B-Instruct üzerindeki altı özdeş W4A16 derlemesi 130K bağlam testinde 0,20 ile 0,80 arasında değişti."
+    },
+    "commoditized": {
+      "headline": "Kısa şaşkınlık metriğini kuantalanmış model kararlılığına kanıt saymak",
+      "detail": "32 belgelik şaşkınlık skoru yalnızca 0,012 oynarken cuDNN seçimi yüzünden 224 tensörün 221 tanesi farklı çıktı."
+    },
+    "newValue": {
+      "headline": "Dikkat çekirdeğini ve parti şekillerini derleme reçetesine sabitlemek",
+      "detail": "Belirlenimci kalibrasyon ve uzun bağlam kapıları sessiz kuantalanma bozulmalarını yayından önce yakalıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Chunyang Zhao tarafından [16 Aralıkta arXiv üzerinde](https://arxiv.org/abs/2612.26652v1) yayımlanan çalışma, Llama-3.1-8B-Instruct üzerinde özdeş GPTQ kuantalanma derlemelerinin çok farklı sonuçlar ürettiğini gösterdi.",
+      "PyTorch varsayılan SDPA katmanı değişken uzunluklu kalibrasyon verilerinde bit düzeyinde tutarlı olmayan cuDNN çekirdekleri seçtiği için 130K erişim başarısı %20 ile %80 arasında dalgalandı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mühendislik ekipleri kuantalanmayı genellikle yalnızca temel ağırlık, kalibrasyon verisi ve bit genişliğine bağlı sabit bir işlem sayar. Oysa farklı uzunluktaki kalibrasyon örnekleri PyTorch tarafında farklı yuvarlama yapan cuDNN dikkat çekirdeklerini tetikler ve iki özdeş derlemedeki 224 paketli tensörden 221 tanesini değiştirir.",
+      "Kısa bağlamlı şaşkınlık ölçümleri bu hasarı tamamen gizliyor. Altı sabit sıralı derlemede şaşkınlık puanı sadece 0,012 oynarken, 130K tek iğne erişimi 0,20 ile 0,80 arasında gezdi ve değişken takibi 3,56/5 düzeyinden 1,15/5 düzeyine düştü. Bit düzeyinde sabit derlemelerde bile Flash veya varsayılan çekirdek seçimi 48 puanlık farkı tersine çevirdi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "PTQ kalibrasyonunda dikkat arka ucunu ve sabit bayrakları kilitleyin",
+        "detail": "Model derleme bildirgesine kesin SDPA arka ucunu, CUDA sürücüsünü ve kalibrasyon dizi uzunluklarını kaydedin."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "Kuantalanmış sürüm hatlarına 128K erişim kapısı ekleyin",
+        "detail": "W4A16 modellerini yalnızca kısa şaşkınlık skoruyla onaylamayı bırakıp her derlemede uzun bağlam testi çalıştırın."
+      }
+    ],
+    "watchOut": "Ön baskı yalnızca GPTQ W4A16 ile Llama-3.1-8B-Instruct modelini ölçüyor; AWQ veya daha büyük MoE modelleri için ek test gerekiyor."
+  },
+  "mentalModel": "Kuantalanmış bir model çıktısı sadece veriye ve tohum değerine bağlı kalmaz, kalibrasyondaki GPU dikkat çekirdeğiyle de değişir.",
+  "sources": [
+    {
+      "name": "Zhao, C. (2026, December 16). The calibration forward is part of the artifact: Build nondeterminism and calibration-execution sensitivity in weight-only LLM quantization. arXiv.",
+      "type": "arXiv Ön Baskısı",
+      "url": "https://arxiv.org/abs/2612.26652v1"
+    }
+  ]
+}

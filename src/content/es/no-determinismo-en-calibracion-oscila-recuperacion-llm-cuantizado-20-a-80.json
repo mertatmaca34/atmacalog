@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-464",
+  "translationKey": "quantization-calibration-nondeterminism-retrieval-collapse-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.SE",
+    "PyTorch"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "no-determinismo-en-calibracion-oscila-recuperacion-llm-cuantizado-20-a-80",
+  "gundemTitle": "no determinismo de kernels oscila recuperacion llm cuantizado de 0.20 a 0.80",
+  "title": "El no determinismo en calibración oscila del 20% al 80% la recuperación de LLM cuantizados",
+  "subtitle": "Un estudio del 16 de diciembre muestra que los kernels de atención por defecto de PyTorch alteran pesos GPTQ idénticos y rompen el contexto largo.",
+  "shift": {
+    "trigger": {
+      "headline": "Un estudio en arXiv revela fuerte varianza en compilaciones GPTQ idénticas",
+      "detail": "Seis reconstrucciones W4A16 idénticas en Llama-3.1-8B-Instruct oscilaron de 0,20 a 0,80 en recuperación a 130K."
+    },
+    "commoditized": {
+      "headline": "Usar solo perplejidad corta como garantía de estabilidad tras cuantizar",
+      "detail": "La perplejidad en 32 documentos varió apenas 0,012 mientras cambiaban 221 de los 224 tensores empaquetados."
+    },
+    "newValue": {
+      "headline": "Fijar el motor de atención y forma de lotes como parte de la receta",
+      "detail": "Calibrar de forma determinista y validar contexto largo evita regresiones silenciosas antes de pasar a producción."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [artículo publicado el 16 de diciembre en arXiv](https://arxiv.org/abs/2612.26652v1) por Chunyang Zhao demuestra que cuantizar Llama-3.1-8B-Instruct con GPTQ genera modelos muy distintos entre compilaciones idénticas.",
+      "Dado que el SDPA predeterminado de PyTorch elige kernels cuDNN no reproducibles bit a bit en lotes de longitud variable, la recuperación a 130K pasó del 20% al 80% sin reflejarse en perplejidad."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchos equipos asumen que cuantizar solo depende del modelo base, los datos de calibración y el ancho de bits. Sin embargo, cuando las muestras mezclan longitudes, PyTorch invoca kernels cuDNN con redondeos distintos en cada ejecución y altera 221 de 224 tensores empaquetados.",
+      "La perplejidad en contexto corto oculta por completo esa deriva. En seis compilaciones fijas, la perplejidad apenas cambió 0,012, mientras la búsqueda de aguja a 130K osciló de 0,20 a 0,80 y el rastreo de variables cayó de 3,56/5 a 1,15/5. Incluso ejecuciones deterministas invirtieron una ventaja de 48 puntos al cambiar entre atención estándar y FlashAttention."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Fijar el backend de atención y banderas deterministas en calibración PTQ",
+        "detail": "Registre el motor SDPA exacto, versión de CUDA y longitud de secuencias dentro del manifiesto de compilación."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Exigir pruebas de recuperación a 128K antes de publicar pesos cuantizados",
+        "detail": "No apruebe modelos W4A16 solo por perplejidad corta; añada pruebas de contexto largo por cada compilación."
+      }
+    ],
+    "watchOut": "El estudio evalúa Llama-3.1-8B-Instruct con GPTQ W4A16; quienes usen AWQ o modelos MoE mayores deberán validar sus propias recetas."
+  },
+  "mentalModel": "Un modelo cuantizado depende del kernel exacto de atención en GPU usado al calibrar, no solo de los datos ni la semilla.",
+  "sources": [
+    {
+      "name": "Zhao, C. (2026, December 16). The calibration forward is part of the artifact: Build nondeterminism and calibration-execution sensitivity in weight-only LLM quantization. arXiv.",
+      "type": "Preimpresión en arXiv",
+      "url": "https://arxiv.org/abs/2612.26652v1"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-464",
+  "translationKey": "quantization-calibration-nondeterminism-retrieval-collapse-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.SE",
+    "PyTorch"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "nao-determinismo-na-calibracao-oscila-recuperacao-de-llm-quantizado-de-20-a-80",
+  "gundemTitle": "nao determinismo de kernel faz recuperacao de llm quantizado variar de 0,20 a 0,80",
+  "title": "Não determinismo na calibração oscila recuperação de LLMs quantizados de 20% a 80%",
+  "subtitle": "Estudo de 16 de dezembro mostra que kernels padrão do PyTorch alteram pesos GPTQ idênticos e derrubam memória em contexto longo.",
+  "shift": {
+    "trigger": {
+      "headline": "Artigo no arXiv expõe forte variação entre builds GPTQ idênticos",
+      "detail": "Seis reconstruções W4A16 idênticas no Llama-3.1-8B-Instruct variaram de 0,20 a 0,80 em busca de agulha a 130K."
+    },
+    "commoditized": {
+      "headline": "Tratar perplexidade curta como garantia de estabilidade após quantização",
+      "detail": "A perplexidade em 32 documentos mudou só 0,012 enquanto 221 de 224 tensores empacotados diferiam sob cuDNN."
+    },
+    "newValue": {
+      "headline": "Fixar backend de atenção e formato de lotes como parte do artefato",
+      "detail": "Execução determinística na calibração e testes de contexto longo barram regressões silenciosas antes do deploy."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um [artigo de 16 de dezembro no arXiv](https://arxiv.org/abs/2612.26652v1) de Chunyang Zhao mostra que a quantização GPTQ no Llama-3.1-8B-Instruct gera modelos bem diferentes entre compilações idênticas.",
+      "Como o SDPA padrão do PyTorch escolhe kernels cuDNN não reproduzíveis bit a bit em lotes variados, a acurácia a 130K oscilou de 20% a 80% sem aparecer na perplexidade."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muitas equipes tratam a quantização como processo determinístico definido apenas por pesos base, dados de calibração e bits. Porém, com sequências de tamanhos variados, o PyTorch aciona kernels cuDNN com arredondamento diferente a cada execução, alterando 221 de 224 tensores empacotados entre builds idênticos.",
+      "A perplexidade em contexto curto esconde o estrago por completo. Em seis reconstruções fixas, a perplexidade oscilou apenas 0,012, enquanto a busca em 130K foi de 0,20 a 0,80 e o rastreamento de variáveis caiu de 3,56/5 para 1,15/5. Mesmo builds determinísticos inverteram uma vantagem de 48 pontos conforme o backend de atenção."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Fixar backend de atenção e flags determinísticas na calibração PTQ",
+        "detail": "Registre o backend SDPA, driver CUDA e comprimentos de lote no manifesto de compilação do modelo."
+      },
+      {
+        "timeframe": "Este Mês",
+        "title": "Exigir testes de recuperação a 128K antes de liberar checkpoints quantizados",
+        "detail": "Deixe de aprovar modelos W4A16 apenas por perplexidade curta e rode checagens de contexto longo por build."
+      }
+    ],
+    "watchOut": "O preprint testa Llama-3.1-8B-Instruct com GPTQ W4A16; fluxos com AWQ ou modelos MoE maiores precisam de validação própria."
+  },
+  "mentalModel": "Um checkpoint quantizado depende do kernel exato de atenção em GPU usado na calibração, além dos dados e da semente.",
+  "sources": [
+    {
+      "name": "Zhao, C. (2026, December 16). The calibration forward is part of the artifact: Build nondeterminism and calibration-execution sensitivity in weight-only LLM quantization. arXiv.",
+      "type": "Pré-impressão no arXiv",
+      "url": "https://arxiv.org/abs/2612.26652v1"
+    }
+  ]
+}

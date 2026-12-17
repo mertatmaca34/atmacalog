@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-462",
+  "translationKey": "go-1-28-release-candidate-vetfiles-simd-ml-dsa-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Go",
+    "The Go Programming Language"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "go-1-28-release-candidate-cuts-builds-20-percent-and-adds-vetfiles",
+  "gundemTitle": "go 1.28 rc speeds builds 20% with package vetfiles and ml-dsa-44",
+  "title": "Go 1.28 Release Candidate Cuts Build Times 20% and Adds Vetfiles Guardrails",
+  "subtitle": "Ahead of its February 2027 release, Go 1.28 delivers leaner builds, portable SIMD APIs, post-quantum module verification, and library-shipped static checks.",
+  "shift": {
+    "trigger": {
+      "headline": "The Go team publishes the Go 1.28 Release Candidate",
+      "detail": "Early compiler exports cut build times and object sizes by 20% while sum.golang.org adopts ML-DSA-44 verification."
+    },
+    "commoditized": {
+      "headline": "Manual CI linter configs to catch library API misuse across teams",
+      "detail": "Package authors previously relied on external linter setups that human or AI callers often skipped."
+    },
+    "newValue": {
+      "headline": "Library-bundled static guardrails and faster sandboxed agent builds",
+      "detail": "GOEXPERIMENT=vetfiles runs package analyzers automatically during go test while smaller caches fit tight agent VMs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "The [Go 1.28 Release Candidate](https://go.dev/doc/go1.28) landed on December 17 ahead of the February 2027 stable release, cutting typical build times and object-file sizes by roughly 20%.",
+      "The release also introduces portable SIMD APIs, post-quantum ML-DSA-44 checksum verification, and experimental go.vet guardrails that libraries ship directly to callers."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Speed and disk footprint directly govern parallel AI coding workflows inside ephemeral sandboxes. Go 1.28 uses early type-export emission and lighter generic compilation to unblock downstream packages sooner, trimming build latency and cache pressure together.",
+      "Two new experiments signal where Go tooling is heading. Enabling GOEXPERIMENT=vetfiles lets maintainers declare custom analyzers in go.vet files so go test catches SQL or API misuse in importing projects automatically. Meanwhile, GOEXPERIMENT=cgobindings calls precompiled C libraries without needing a C compiler at build time.",
+      "The language also removes arbitrary integer-to-string conversions at compile time and adds sync.Counter plus inferred composite literal types."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Run CI test suites on Go 1.28 RC to catch string(int) breaks",
+        "detail": "Compile-time enforcement now rejects non-byte/rune integer conversions to string that previously triggered only go vet warnings."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Pilot GOEXPERIMENT=vetfiles on internal SDK packages",
+        "detail": "Package internal API invariants in go.vet so go test enforces safe usage across both human and agent pull requests."
+      }
+    ],
+    "watchOut": "Both vetfiles and cgobindings remain experimental flags subject to change, and legacy code using string(int) conversions will fail compilation."
+  },
+  "mentalModel": "Shipping static guardrails inside packages turns library invariants into automatic test checks across every caller.",
+  "sources": [
+    {
+      "name": "The Go Authors. (2026, December 17). Go 1.28 release notes. The Go Programming Language.",
+      "type": "Official Release Candidate Notes",
+      "url": "https://go.dev/doc/go1.28"
+    }
+  ]
+}

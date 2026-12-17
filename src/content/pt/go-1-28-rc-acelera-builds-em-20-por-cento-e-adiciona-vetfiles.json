@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-462",
+  "translationKey": "go-1-28-release-candidate-vetfiles-simd-ml-dsa-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Go",
+    "The Go Programming Language"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "go-1-28-rc-acelera-builds-em-20-por-cento-e-adiciona-vetfiles",
+  "gundemTitle": "go 1.28 rc acelera builds em 20% com guardrails vetfiles e ml-dsa-44",
+  "title": "Go 1.28 Release Candidate acelera builds em 20% e adiciona travas Vetfiles",
+  "subtitle": "Antes do lançamento final em fevereiro de 2027, o Go 1.28 traz builds menores, APIs SIMD portáteis, verificação pós-quântica e análise estática por pacote.",
+  "shift": {
+    "trigger": {
+      "headline": "A equipe do Go libera o Release Candidate do Go 1.28",
+      "detail": "A exportação antecipada reduz cerca de 20% no tempo de build e objetos, enquanto sum.golang.org adota ML-DSA-44."
+    },
+    "commoditized": {
+      "headline": "Configuração manual de linters no CI para evitar mau uso de APIs",
+      "detail": "Autores de bibliotecas dependiam de ferramentas externas frequentemente ignoradas por humanos ou agentes."
+    },
+    "newValue": {
+      "headline": "Regras estáticas distribuídas no pacote e caches enxutos em sandboxes",
+      "detail": "GOEXPERIMENT=vetfiles roda analisadores no go test automaticamente, e objetos menores reduzem pressão de disco em VMs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "O Release Candidate do [Go 1.28](https://go.dev/doc/go1.28) saiu em 17 de dezembro antes da versão estável de fevereiro de 2027, cortando em cerca de 20% o tempo de compilação e o tamanho dos arquivos objeto.",
+      "A prévia também inclui APIs SIMD portáteis, verificação pós-quântica ML-DSA-44 e arquivos go.vet experimentais para que bibliotecas enviem checagens junto ao código."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Velocidade de compilação e uso de disco limitam agentes rodando em paralelo dentro de sandboxes enxutas. O Go 1.28 grava os dados de exportação logo após a checagem de tipos, liberando pacotes dependentes mais cedo e reduzindo trabalho em genéricos.",
+      "Dois experimentos indicam o rumo da cadeia de ferramentas. Com GOEXPERIMENT=vetfiles, mantenedores declaram analisadores em go.vet para o go test verificar automaticamente quem importar o pacote. Já GOEXPERIMENT=cgobindings permite chamar bibliotecas C pré-compiladas sem compilador C local.",
+      "A linguagem passa a barrar na compilação conversões arbitrárias string(int) e adiciona sync.Counter além de inferência em literais compostos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Rodar o CI no Go 1.28 RC para achar quebras de string(int)",
+        "detail": "Conversões de inteiros que não sejam byte ou rune para string agora falham na compilação."
+      },
+      {
+        "timeframe": "Este Mês",
+        "title": "Testar GOEXPERIMENT=vetfiles nos pacotes de SDK internos",
+        "detail": "Empacote regras de uso seguro em go.vet para que o go test valide pull requests de humanos e agentes."
+      }
+    ],
+    "watchOut": "Os sinalizadores vetfiles e cgobindings seguem experimentais, e código legado com conversões string(int) deixará de compilar."
+  },
+  "mentalModel": "Embutir checagens estáticas nos próprios pacotes transforma regras de API em testes automáticos para quem os importa.",
+  "sources": [
+    {
+      "name": "The Go Authors. (2026, December 17). Go 1.28 release notes. The Go Programming Language.",
+      "type": "Notas Oficiais de Release Candidate",
+      "url": "https://go.dev/doc/go1.28"
+    }
+  ]
+}

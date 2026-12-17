@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-464",
+  "translationKey": "quantization-calibration-nondeterminism-retrieval-collapse-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.SE",
+    "PyTorch"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "calibration-kernel-nondeterminism-swings-quantized-llm-retrieval-20-to-80",
+  "gundemTitle": "gpu kernel nondeterminism swings quantized llm retrieval from 0.20 to 0.80",
+  "title": "Calibration Kernel Nondeterminism Swings Quantized LLM Retrieval From 20% to 80%",
+  "subtitle": "A December 16 study shows default PyTorch attention kernels quietly alter GPTQ weights across identical builds, breaking long-context recall.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv study exposes massive retrieval variance across identical GPTQ builds",
+      "detail": "Six fixed-order W4A16 rebuilds on Llama-3.1-8B-Instruct swung from 0.20 to 0.80 on 130K needle retrieval."
+    },
+    "commoditized": {
+      "headline": "Treating 32-document perplexity as proof that a quantized build is stable",
+      "detail": "Perplexity moved by just 0.012 across rebuilds while 221 of 224 packed tensors differed under cuDNN dispatch."
+    },
+    "newValue": {
+      "headline": "Pinning attention backends and calibration batch shapes as build artifacts",
+      "detail": "Deterministic calibration execution and long-context behavioral checks catch silent quantization regressions before shipping."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A [December 16 arXiv paper](https://arxiv.org/abs/2612.26652v1) by Chunyang Zhao demonstrates that weight-only GPTQ quantization on Llama-3.1-8B-Instruct produces radically different models across identical rebuilds.",
+      "Because PyTorch default SDPA selects non-bitwise-reproducible cuDNN attention kernels on variable-length batches, 130K retrieval accuracy swung from 20% to 80% while perplexity barely budged."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Teams routinely treat quantization as a deterministic formula determined only by base weights, calibration text, and bit width. Yet when calibration samples vary in sequence length, PyTorch dispatches cuDNN kernels whose floating-point rounding differs across runs, changing 221 of 224 packed tensors between two otherwise identical builds.",
+      "Short-context perplexity masks the damage completely. Across six fixed-order rebuilds, 32-document perplexity shifted by only 0.012, whereas 130K single-needle retrieval swung between 0.20 and 0.80 and 130K variable tracking dropped from 3.56/5 to 1.15/5. Even bitwise-deterministic builds flipped a 48-point lead depending on whether default or flash-only attention ran."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Pin attention backend and deterministic flags during PTQ calibration",
+        "detail": "Record the exact SDPA backend, CUDA driver, and calibration sequence lengths inside model build manifests."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Add 128K retrieval gates to quantized release pipelines",
+        "detail": "Stop gating W4A16 checkpoints on short-context perplexity alone; run needle or variable-tracking checks per build."
+      }
+    ],
+    "watchOut": "The preprint tests Llama-3.1-8B-Instruct with GPTQ W4A16; teams using AWQ or larger MoE models still need local verification."
+  },
+  "mentalModel": "Quantized checkpoints depend on the exact GPU attention kernel used during calibration, not just the data and seed.",
+  "sources": [
+    {
+      "name": "Zhao, C. (2026, December 16). The calibration forward is part of the artifact: Build nondeterminism and calibration-execution sensitivity in weight-only LLM quantization. arXiv.",
+      "type": "arXiv Preprint",
+      "url": "https://arxiv.org/abs/2612.26652v1"
+    }
+  ]
+}

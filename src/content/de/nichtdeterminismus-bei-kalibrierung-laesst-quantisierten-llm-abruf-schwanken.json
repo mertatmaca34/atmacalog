@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-464",
+  "translationKey": "quantization-calibration-nondeterminism-retrieval-collapse-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.SE",
+    "PyTorch"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "nichtdeterminismus-bei-kalibrierung-laesst-quantisierten-llm-abruf-schwanken",
+  "gundemTitle": "kernel-nichtdeterminismus laesst quantisierten llm-abruf von 0,20 auf 0,80 kippen",
+  "title": "Kernel-Nichtdeterminismus lässt Abruf quantisierter LLMs von 20% auf 80% schwanken",
+  "subtitle": "Eine Studie vom 16. Dezember zeigt, wie Standard-Attention-Kernels in PyTorch identische GPTQ-Builds verändern und Langkontext-Abruf zerstören.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv-Arbeit deckt enorme Abrufschwankungen identischer GPTQ-Builds auf",
+      "detail": "Sechs baugleiche W4A16-Läufe auf Llama-3.1-8B-Instruct schwankten beim 130K-Nadeltest zwischen 0,20 und 0,80."
+    },
+    "commoditized": {
+      "headline": "Kurze Perplexität als Beleg für stabile Quantisierungs-Checkpoints",
+      "detail": "Die 32-Dokument-Perplexität änderte sich nur um 0,012, obwohl 221 von 224 gepackten Tensoren abwichen."
+    },
+    "newValue": {
+      "headline": "Attention-Backend und Batch-Formen als feste Build-Parameter dokumentieren",
+      "detail": "Deterministische Kalibrierläufe und Langkontext-Checks fangen stille Quantisierungsfehler vor dem Rollout ab."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine [arXiv-Studie vom 16. Dezember](https://arxiv.org/abs/2612.26652v1) von Chunyang Zhao belegt, dass reine Gewichtsquantisierung mit GPTQ auf Llama-3.1-8B-Instruct bei identischen Läufen stark abweichende Modelle erzeugt.",
+      "Weil PyTorchs Standard-SDPA bei variablen Sequenzlängen nicht bitgenau reproduzierbare cuDNN-Kernels wählt, kippte der 130K-Abruf von 20% auf 80% bei fast konstanter Perplexität."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quantisierung gilt im Alltag oft als rein deterministische Funktion aus Basismodell, Kalibriertext und Bitbreite. Variieren jedoch die Sequenzlängen, wählt PyTorch cuDNN-Attention-Kernels mit abweichender Rundung, sodass zwei identische Builds sich in 221 von 224 gepackten Tensoren unterscheiden.",
+      "Kurze Perplexitätswerte verdecken diesen Effekt fast völlig. Über sechs Rebuilds mit fester Reihenfolge schwankte die Perplexität nur um 0,012, während 130K-Einzelnadeltests zwischen 0,20 und 0,80 sprangen und Variablen-Tracking von 3,56/5 auf 1,15/5 abstürzte. Selbst bitgenaue Läufe drehten einen 48-Punkte-Vorsprung je nach Flash- oder Standard-Backend um."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Attention-Backend und Determinismus-Flags bei PTQ festnageln",
+        "detail": "Dokumentieren Sie SDPA-Backend, CUDA-Treiber und Kalibrier-Sequenzlängen fest im Build-Manifest."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "128K-Abruftests als Release-Gate für quantisierte Gewichte ergänzen",
+        "detail": "Geben Sie W4A16-Modelle nie allein nach kurzer Perplexität frei, sondern prüfen Sie Langkontext-Treue je Build."
+      }
+    ],
+    "watchOut": "Das Preprint testet Llama-3.1-8B-Instruct mit GPTQ W4A16; Teams mit AWQ oder größeren MoE-Modellen müssen das Verhalten selbst prüfen."
+  },
+  "mentalModel": "Ein quantisierter Checkpoint hängt vom konkreten GPU-Attention-Kernel bei der Kalibrierung ab, nicht nur von Daten und Seed.",
+  "sources": [
+    {
+      "name": "Zhao, C. (2026, December 16). The calibration forward is part of the artifact: Build nondeterminism and calibration-execution sensitivity in weight-only LLM quantization. arXiv.",
+      "type": "arXiv-Preprint",
+      "url": "https://arxiv.org/abs/2612.26652v1"
+    }
+  ]
+}

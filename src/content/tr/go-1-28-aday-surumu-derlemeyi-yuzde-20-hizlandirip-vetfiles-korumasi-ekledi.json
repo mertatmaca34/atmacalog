@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-462",
+  "translationKey": "go-1-28-release-candidate-vetfiles-simd-ml-dsa-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Go",
+    "The Go Programming Language"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "go-1-28-aday-surumu-derlemeyi-yuzde-20-hizlandirip-vetfiles-korumasi-ekledi",
+  "gundemTitle": "go 1.28 aday surumu derlemeyi yuzde 20 hizlandirip vetfiles ve ml-dsa-44 getirdi",
+  "title": "Go 1.28 Aday Sürümü Derlemeyi Yüzde 20 Hızlandırıp Vetfiles Koruması Ekledi",
+  "subtitle": "Şubat 2027 kararlı sürümü öncesinde Go 1.28, daha küçük nesne dosyaları, taşınabilir SIMD arayüzleri, kuantum sonrası imza doğrulaması ve paket içi analiz sunuyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Go ekibi Go 1.28 Sürüm Adayını yayınladı",
+      "detail": "Erken dışa aktarım derleme süresini ve nesne boyutunu %20 kısaltırken sum.golang.org ML-DSA-44 doğrulamasına geçiyor."
+    },
+    "commoditized": {
+      "headline": "Kütüphane API hatalarını yakalamak için elle CI aracı ayarlamak",
+      "detail": "Paket geliştiricileri daha önce geliştiricilerin veya kod ajanlarının kolayca atlayabildiği harici denetleyicilere güveniyordu."
+    },
+    "newValue": {
+      "headline": "Paketle birlikte gelen otomatik denetim ve hızlı izole derlemeler",
+      "detail": "GOEXPERIMENT=vetfiles go test sırasında özel kuralları otomatik çalıştırırken küçülen önbellekler sanal ortamları rahatlatıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Go 1.28 Sürüm Adayı](https://go.dev/doc/go1.28), Şubat 2027 kararlı çıkışı öncesinde 17 Aralıkta yayınlandı ve ortalama derleme süresini ile nesne dosyası boyutunu yaklaşık %20 azalttı.",
+      "Sürüm ayrıca taşınabilir SIMD arayüzleri, kuantum sonrası ML-DSA-44 modül doğrulaması ve kütüphanelerin kendi statik kurallarını dağıtmasını sağlayan deneysel go.vet desteğini getiriyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Derleme hızı ve disk alanı, kısıtlı sanal ortamlarda paralel çalışan kodlama ajanları için doğrudan darboğaz oluşturur. Go 1.28 tip denetimi biter bitmez dışa aktarım verisini yazarak alt paketlerin beklemesini azaltıyor ve jenerik derleme yükünü hafifletiyor.",
+      "İki yeni deneysel özellik araç zincirinin yönünü gösteriyor. GOEXPERIMENT=vetfiles açıldığında paket yazarları go.vet dosyasıyla özel denetimler tanımlıyor ve go test bu paketi kullanan projelerde hataları otomatik yakalıyor. GOEXPERIMENT=cgobindings ise C derleyicisi olmadan önceden derlenmiş C kütüphanelerine bağlanmayı sağlıyor.",
+      "Dil tarafında rastgele tamsayıdan metne dönüşüm derleme hatasına dönüştürülürken sync.Counter ve tip çıkarımlı bileşik değişmezler eklendi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "CI testlerini Go 1.28 RC ile çalıştırıp string(int) hatalarını ayıklayın",
+        "detail": "Byte veya rune dışındaki tamsayıları string tipine çeviren eski satırlar artık doğrudan derleme aşamasında reddediliyor."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "Kurum içi SDK paketlerinde GOEXPERIMENT=vetfiles deneyin",
+        "detail": "API kullanım kurallarını go.vet içine koyarak hem insan hem ajan kaynaklı kod değişikliklerini go test ile doğrulayın."
+      }
+    ],
+    "watchOut": "Hem vetfiles hem cgobindings halen deneysel bayraklar altında sunuluyor ve string(int) dönüşümü kullanan eski kodlar artık derlenmeyecek."
+  },
+  "mentalModel": "Statik denetimleri doğrudan paketin içine koymak, API kurallarını her çağırıcı için otomatik teste dönüştürüyor.",
+  "sources": [
+    {
+      "name": "The Go Authors. (2026, December 17). Go 1.28 release notes. The Go Programming Language.",
+      "type": "Resmi Sürüm Adayı Notları",
+      "url": "https://go.dev/doc/go1.28"
+    }
+  ]
+}
