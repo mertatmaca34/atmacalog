@@ -213,7 +213,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '1. Yayın Sahibi ve Sorumlusu',
           paragraphs: [
-            'AtmacaLog (https://atmacalog.com), Mert Atmaca tarafından bireysel ve bağımsız olarak yürütülen çok dilli (Türkçe, İngilizce, Fransızca) bir teknoloji ve meslek analiz platformudur.',
+            'AtmacaLog (https://atmacalog.com), Mert Atmaca tarafından bireysel ve bağımsız olarak yürütülen 6 dilli (Türkçe, İngilizce, İspanyolca, Almanca, Fransızca ve Portekizce) bir teknoloji ve meslek analiz platformudur.',
           ],
           bullets: [
             'Yayın Sahibi ve Yayın Sorumlusu: Mert Atmaca (Bireysel yayıncı — Türkiye)',
@@ -345,7 +345,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '3. Fikri Mülkiyet ve Kaynak Kullanımı',
           paragraphs: [
-            'Sitedeki özgün Türkçe, İngilizce ve Fransızca metinler, yapılandırılmış analiz modelleri ve arayüz tasarımı AtmacaLog’a aittir. Kısa alıntılar kaynak ve aktif bağlantı (atmacalog.com) belirtilerek paylaşılabilir; içeriklerin izinsiz toplu kopyalanması veya ticari amaçla yeniden yayınlanması yasaktır.',
+            'Sitedeki özgün 6 dilli metinler (TR / EN / ES / DE / FR / PT), yapılandırılmış analiz modelleri ve arayüz tasarımı AtmacaLog’a aittir. Kısa alıntılar kaynak ve aktif bağlantı (atmacalog.com) belirtilerek paylaşılabilir; içeriklerin izinsiz toplu kopyalanması veya ticari amaçla yeniden yayınlanması yasaktır.',
             'AtmacaLog kamuya açık birincil kaynaklardaki gelişmeleri kendi özgün diliyle sentezler ve kaynağa doğrudan bağlantı verir; ödeme duvarlarını (paywall) aşmaz ve üçüncü taraf makaleleri birebir çoğaltmaz.',
           ],
         },
@@ -394,7 +394,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
             '2. Şüpheci Doğrulama (Skeptic): Pazarlama abartıları ve doğrulanmamış iddialar elenir; birincil kanıtlar kontrol edilir.',
             '3. Sentez (Synthesizer): Gelişme “Tetikleyici → Sıradanlaşan → Yeni Değer” nedensellik çerçevesine oturtulur.',
             '4. Editöryal Dil (Humanizer): Boş klişeler temizlenir; somut metrikler, sınırlar ve kör noktalar öne çıkarılır.',
-            '5. Yerelleştirme (Localizer): İçerik yalnızca birebir çevrilmez; Türkçe, İngilizce ve Fransızca bağlamına uygun biçimde yapılandırılır.',
+            '5. Yerelleştirme (Localizer): İçerik yalnızca birebir çevrilmez; 6 dildeki (TR / EN / ES / DE / FR / PT) okur bağlamına uygun biçimde yapılandırılır.',
           ],
         },
         {
@@ -435,7 +435,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '1. Publisher & Editorial Responsibility',
           paragraphs: [
-            'AtmacaLog (https://atmacalog.com) is an independent, individually operated multilingual (EN / ES / DE / FR / PT / TR) technology and professional-shift analysis publication.',
+            'AtmacaLog (https://atmacalog.com) is an independent, individually operated 6-language (EN / ES / DE / FR / PT / TR) technology and professional-shift analysis publication.',
           ],
           bullets: [
             'Publisher & Editor Responsible: Mert Atmaca (Individual independent publisher — Türkiye)',
@@ -616,7 +616,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
             '2. Skeptic: Filters marketing hype and recycled claims while checking for primary evidence.',
             '3. Synthesizer: Structures verified developments into a Trigger → Commoditized → New Value causal model.',
             '4. Humanizer: Strips generic AI clichés and foregrounds concrete metrics and blind spots.',
-            '5. Localizer: Adapts the analysis culturally (not literally) for Turkish, English, and French readers.',
+            '5. Localizer: Adapts the analysis culturally (not literally) across 6 languages (EN / ES / DE / FR / PT / TR).',
           ],
         },
         {
@@ -657,7 +657,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
         {
           heading: '1. Éditeur du site et Directeur de la publication',
           paragraphs: [
-            'Le site AtmacaLog (https://atmacalog.com) est une publication indépendante multilingue (EN / ES / DE / FR / PT / TR) éditée à titre individuel et non professionnel.',
+            'Le site AtmacaLog (https://atmacalog.com) est une publication indépendante en 6 langues (EN / ES / DE / FR / PT / TR) éditée à titre individuel et non professionnel.',
           ],
           bullets: [
             'Éditeur et Directeur de la publication : Mert Atmaca (Particulier — éditeur indépendant, Türkiye)',
@@ -838,7 +838,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
             '2. Vérification critique (Skeptic) : filtrage des effets d’annonce marketing et vérification des éléments factuels primaires.',
             '3. Synthèse (Synthesizer) : structuration causale (Déclencheur → Banalisé → Nouvelle valeur).',
             '4. Relecture éditoriale (Humanizer) : suppression des clichés IA génériques et mise en avant des chiffres concrets et angles morts.',
-            '5. Adaptation linguistique (Localizer) : adaptation culturelle (non littérale) pour les éditions turque, anglaise et française.',
+            '5. Adaptation linguistique (Localizer) : adaptation culturelle (non littérale) pour les 6 éditions (EN / ES / DE / FR / PT / TR).',
           ],
         },
         {
