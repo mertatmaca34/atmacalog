@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-442",
+  "translationKey": "huggingface-tokenizers-v1-0-0-simd-wasm-release",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub",
+    "npm",
+    "PyPI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Hugging Face. (2026, December 16). tokenizers v1.0.0: Faster. Correct. Everywhere. Hugging Face Blog.",
+      "type": "Resmi Mühendislik Sürümü",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release"
+    }
+  ],
+  "lang": "tr",
+  "slug": "huggingface-tokenizers-v1-50-kat-hiz-ve-webassembly-destegiyle-yayinlandi",
+  "gundemTitle": "huggingface tokenizers v1.0.0 50 kat hiz ve webassembly destegiyle cikti",
+  "title": "Hugging Face, Tokenizers v1.0.0 Sürümünü 50 Kat Hız ve WebAssembly ile Yayınladı",
+  "subtitle": "Özel SIMD ön parçalama ve kusursuz karma tabloları Rust belleğini 2,7 kat düşürürken çıktıları %99,99 koruyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Hugging Face, Python, Rust, Node.js ve Wasm için tokenizers v1.0.0 yayınladı",
+      "detail": "bitcannon adlı SIMD ayırıcı yavaş C regex motorlarının yerini alarak Oniguruma bağımlılığını kaldırdı."
+    },
+    "commoditized": {
+      "headline": "Yalnızca sunucuda çalışan ağır C tabanlı regex parçalayıcılar",
+      "detail": "Eski Unicode kütüphaneleri paket boyutunu büyütüyor ve tek çekirdek hızını uç cihazlarda sınırlıyordu."
+    },
+    "newValue": {
+      "headline": "Tarayıcı, uç sunucu ve Rust ortamlarında 2 MB altı taşınabilir tokenizasyon",
+      "detail": "Ekipler modeli yeniden eğitmeden 50 kata kadar hız ve Llama 3 için 9,8 MiB bellek tüketimi kazanıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Hugging Face, 16 Aralık’ta yayımladığı [tokenizers v1.0.0](https://huggingface.co/blog/tokenizers-v1-release) sürümünde özel [SIMD](https://huggingface.co/blog/tokenizers-v1-release) bit akışları ve sıkıştırılmış arama tablolarıyla v0.23’e göre 50 kata kadar hız artışı sağladı.",
+      "1.914 dilde 4 milyon belge ve 3.611 model üzerinde yapılan doğrulamada sürüm, %99,99 oranında birebir aynı token kimliklerini üretirken 2 MB altı WebAssembly paketi ekledi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Geleneksel düzenli ifade motorları her hedef sistemde Oniguruma gibi ağır C kütüphanelerinin derlenmesini zorunlu kılıyordu. Bunun yerine 64 baytlık SIMD bit maskelerine geçilmesi 1,1 milyon Unicode karakterini 35,5 KiB alana sığdırıyor ve Linux Python paketini 2,1 kat küçültüyor.",
+      "İşlemci gecikmesiyle birlikte bellek yükü de ciddi biçimde azalıyor. Llama 3 sözlüğünü PtrHash yapısıyla saklamak Rust belleğini 27,1 MiB düzeyinden 9,8 MiB seviyesine indiriyor ve sıcak yolda bellek ayırmayı sıfırlıyor.",
+      "Pencereleme, bayt konumu takibi ve eğitim API’si henüz taşınmadığı için transformers kütüphanesi şimdilik 0.23 sürümünü kullanmayı sürdürüyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Çıkarım ön işlemesini v1.0.0 ile kıyaslayın",
+        "detail": "Pencereleme veya bayt konumu gereksinimi yoksa Python, Rust ve Node.js servislerinizi v1.0.0 ile test edin."
+      },
+      {
+        "timeframe": "Uç Geçişi",
+        "title": "İstemci token sayımını tokenizers-wasm paketine taşıyın",
+        "detail": "Tarayıcıdaki tahmini JavaScript hesapları yerine 2 MB altındaki WebAssembly paketiyle kesin bağlam bütçesi kurun."
+      }
+    ],
+    "watchOut": "Yüzde 0,01’lik çıktı farkı güncellenen Unicode tabloları nedeniyle eski BERT tarzı modellerdeki nadir alfabelerde görülüyor."
+  },
+  "mentalModel": "C tabanlı regex motorlarından vazgeçmek LLM tokenizasyonunu sunucu ve tarayıcı arasında taşınabilir hafif bir adıma çeviriyor."
+}

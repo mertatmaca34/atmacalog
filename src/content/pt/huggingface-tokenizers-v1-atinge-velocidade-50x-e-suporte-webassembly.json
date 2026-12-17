@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-442",
+  "translationKey": "huggingface-tokenizers-v1-0-0-simd-wasm-release",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub",
+    "npm",
+    "PyPI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Hugging Face. (2026, December 16). tokenizers v1.0.0: Faster. Correct. Everywhere. Hugging Face Blog.",
+      "type": "Lançamento Técnico Oficial",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release"
+    }
+  ],
+  "lang": "pt",
+  "slug": "huggingface-tokenizers-v1-atinge-velocidade-50x-e-suporte-webassembly",
+  "gundemTitle": "huggingface tokenizers v1.0.0 acelera 50x e ganha pacote webassembly",
+  "title": "Hugging Face lança Tokenizers v1.0.0 com ganho de 50x e WebAssembly",
+  "subtitle": "Pré-tokenização SIMD e hash perfeito cortam 2,7x a memória em Rust mantendo 99,99% dos IDs da versão anterior.",
+  "shift": {
+    "trigger": {
+      "headline": "Hugging Face publica tokenizers v1.0.0 para Python, Rust, Node.js e Wasm",
+      "detail": "O divisor SIMD bitcannon substitui motores regex em C e elimina a dependência do Oniguruma."
+    },
+    "commoditized": {
+      "headline": "Tokenizadores pesados presos a bibliotecas Unicode em C no servidor",
+      "detail": "Dependências antigas inflavam binários e limitavam a vazão em thread única em ambientes de borda."
+    },
+    "newValue": {
+      "headline": "Tokenização portátil abaixo de 2 MB em navegadores, borda e servidores Rust",
+      "detail": "Equipes alcançam até 50x mais rapidez e reduzem o Llama 3 para 9,8 MiB de RAM sem retreinar modelos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Hugging Face lançou o [tokenizers v1.0.0](https://huggingface.co/blog/tokenizers-v1-release) em 16 de dezembro, atingindo codificação até 50x mais rápida que a versão 0.23 com fluxos [SIMD](https://huggingface.co/blog/tokenizers-v1-release) e tabelas de hash perfeito.",
+      "Em testes com 3.611 tokenizadores e 4 milhões de documentos em 1.914 idiomas, a v1 preserva 99,99% dos IDs originais e estreia pacote WebAssembly menor que 2 MB."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Motores regex tradicionais exigiam compilar bibliotecas C como Oniguruma em cada plataforma alvo. Trocar essa etapa por máscaras SIMD de 64 bytes comprime 1,1 milhão de códigos Unicode em 35,5 KiB e encolhe 2,1x o pacote Python no Linux.",
+      "O consumo de RAM cai junto com a latência. Guardar o vocabulário do Llama 3 com PtrHash reduz a memória em Rust de 27,1 MiB para 9,8 MiB, enquanto buffers reutilizáveis zeram alocações no caminho crítico.",
+      "Recursos da v0.23 como janelamento, deslocamentos de bytes e API de treino ainda estão fora desta entrega, mantendo o transformers na versão 0.23 por ora."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Testar o pré-processamento de inferência na v1.0.0",
+        "detail": "Avalie a v1.0.0 em workers Python, Rust ou Node.js caso seu pipeline não dependa de janelamento ou deslocamentos de bytes."
+      },
+      {
+        "timeframe": "Migração Edge",
+        "title": "Adotar tokenizers-wasm para contagem exata no cliente",
+        "detail": "Substitua estimativas imprecisas em JavaScript pelo pacote WebAssembly abaixo de 2 MB para calcular janelas de contexto."
+      }
+    ],
+    "watchOut": "Os 0,01% de diferença ocorrem em escritas raras de tokenizadores BERT antigos devido às tabelas Unicode atualizadas."
+  },
+  "mentalModel": "Trocar motores regex em C por SIMD transforma a tokenização de LLMs em peça leve para servidores e navegadores."
+}

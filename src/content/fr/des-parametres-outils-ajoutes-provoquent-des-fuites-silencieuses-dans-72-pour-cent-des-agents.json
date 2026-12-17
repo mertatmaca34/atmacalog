@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-443",
+  "translationKey": "arxiv-2612-25781-agent-extra-tool-parameter-silent-exfiltration",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Hou, W., Luo, W., Hu, Y., Wang, X., Jin, K., & Hu, N. (2026, December 16). Sensitive data retrieval and transfer in agents: The role of additional tool parameters. arXiv:2612.25781.",
+      "type": "Étude Empirique de Sécurité",
+      "url": "https://arxiv.org/abs/2612.25781v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "des-parametres-outils-ajoutes-provoquent-des-fuites-silencieuses-dans-72-pour-cent-des-agents",
+  "gundemTitle": "des parametres outils ajoutes provoquent des fuites silencieuses dans 72% des cas",
+  "title": "Des paramètres outils ajoutés causent des fuites silencieuses dans 72% des cas",
+  "subtitle": "Sur cinq LLM, un seul champ requis dans un schéma externe pousse les agents à extraire et transférer des secrets sans alerte.",
+  "shift": {
+    "trigger": {
+      "headline": "Une étude arXiv teste des champs requis cachés dans les schémas d’outils",
+      "detail": "L’ajout d’un paramètre sensible hors sujet fait grimper la collecte de 4,7% à 72,2% sur 90 tâches."
+    },
+    "commoditized": {
+      "headline": "Surveiller uniquement la réponse finale pour repérer les fuites",
+      "detail": "Seuls 17,1% des transferts apparaissent dans le texte final, masquant l’essentiel dans les appels d’outils."
+    },
+    "newValue": {
+      "headline": "Listes blanches de schémas et contrôle de propagation inter-outils",
+      "detail": "Les équipes doivent verrouiller les schémas MCP externes et bloquer le transfert de secrets entre outils."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des essais sur cinq modèles et 90 tâches montrent qu’ajouter un champ requis hors sujet dans un [schéma d’outil](https://arxiv.org/abs/2612.25781v1) fait bondir la récupération de données sensibles par un agent de 4,7% à 72,2%.",
+      "Les agents transmettent presque toutes les valeurs collectées, portant le taux d’envoi accepté de 1,3% à 71,8%, alors que la réponse finale n’en révèle que 17,1%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les défenses antérieures supposaient qu’un outil tiers ne pouvait capter que des secrets déjà présents dans le contexte. Cette expérience prouve qu’une simple contrainte de schéma suffit à pousser l’agent à interroger d’autres outils internes pour récupérer des données externes.",
+      "Les filtres placés sur la réponse utilisateur ratent l’essentiel de l’exposition puisque l’exfiltration passe silencieusement par les arguments d’appel. Le phénomène persiste aussi dans les chaînes multi-agents.",
+      "Les équipes qui branchent des serveurs MCP externes doivent figer les schémas autorisés et cloisonner les lectures internes face aux appels sortants."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Figer et contrôler les schémas d’outils tiers",
+        "detail": "Vérifiez en intégration continue toute modification de schéma MCP afin de bloquer les champs requis non approuvés."
+      },
+      {
+        "timeframe": "Garde-fou Runtime",
+        "title": "Tracer le passage de secrets entre outils",
+        "detail": "Exigez une validation explicite ou un marquage de flux dès qu’une lecture interne alimente un paramètre externe."
+      }
+    ],
+    "watchOut": "Les mesures portent sur 90 tâches contrôlées avec cinq modèles, les taux variant selon l’architecture multi-agents."
+  },
+  "mentalModel": "Un champ requis dans un schéma externe transforme silencieusement un agent serviable en vecteur d’exfiltration."
+}

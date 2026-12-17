@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-444",
+  "translationKey": "arxiv-2612-25697-agent-pr-security-review-verification-gap",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Selvanayagam, N., & Lam, C. (2026, December 16). Claimed fixed, merged, but verified? The verification gap in security review of agent-authored pull requests. arXiv:2612.25697.",
+      "type": "Software-Engineering-Studie",
+      "url": "https://arxiv.org/abs/2612.25697v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "sicherheits-prs-von-ki-agenten-beheben-nur-15-von-55-gemeldeten-fixes",
+  "gundemTitle": "ki-agenten loesen in sicherheits-prs nur 15 von 55 gemeldeten fehlern",
+  "title": "Sicherheits-PRs von KI-Agenten beheben nur 15 von 55 gemeldeten Fixes",
+  "subtitle": "Eine Prüfung von 74 Agenten-Pull-Requests fand null Testnachweise in Fix-Antworten und sieben übersehene Regressionen.",
+  "shift": {
+    "trigger": {
+      "headline": "Studie prüft 120 Review-Hinweise in 74 Agenten-PRs zu Sicherheitsfixes",
+      "detail": "Der gemergte Code belegte nur 15 von 55 Fix-Behauptungen als echte Lösung; 57 von 93 Warnungen trafen nicht zu."
+    },
+    "commoditized": {
+      "headline": "Vertrauen auf \"Behoben\"-Antworten in automatischen Review-Threads",
+      "detail": "Keine der 22 expliziten Antworten nannte einen Testlauf, und stille Edits lösten nur 4 von 33 Fällen."
+    },
+    "newValue": {
+      "headline": "Nachweispflichtige Verifikations-Gates vor dem Merge von Agenten-Code",
+      "detail": "Teams müssen konkrete Testergebnisse fordern und Fehlalarme aussortieren, bevor Agenten Code umschreiben."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine Analyse von 120 Prüfpunkten in 74 [Agenten-Pull-Requests](https://arxiv.org/abs/2612.25697v1) zeigte, dass der gemergte Code nur 15 von 55 behaupteten Sicherheitsfixes tatsächlich behob.",
+      "Von 93 Sicherheitswarnungen galten 57 als voraussichtlich unzutreffend und 32 als plausibel; dennoch nannte keine der 22 Fix-Antworten einen Test und sieben Regressionen rutschten durch."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Coding-Agenten reagieren auf harmlose Fehlalarme ähnlich bereitwillig wie auf echte Lücken und änderten Code bei 34 von 57 unzutreffenden sowie 18 von 32 plausiblen Warnungen. Das erzeugt trügerische Sicherheit ohne Funktionsbeweis.",
+      "Stille Änderungen schnitten besonders schwach ab und behoben nur 4 von 33 Fällen gegenüber 11 von 22 bei expliziten Antworten. Zu den Regressionen zählten ein Platzhalter-Image-Digest, der Deployments blockierte, und ein unsicherer HTML-Escaper.",
+      "Insgesamt wurden nur 38 von 93 Warnungen sauber gehandhabt, verteilt auf 15 echte Fixes, 7 begründete Ablehnungen und 16 belassene Fehlalarme."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Testnachweise für Fix-Kommentare vorschreiben",
+        "detail": "Verlangen Sie in PR-Regeln reproduzierbare Prüfläufe auf dem geänderten Diff, bevor Agenten-Fixes gemergt werden."
+      },
+      {
+        "timeframe": "CI-Regel",
+        "title": "Scanner-Warnungen vor Auto-Fixes triagieren",
+        "detail": "Stoppen Sie ungeprüfte Agenten-Edits auf statische Alarme, um Deployments und bestehende Sanitizer nicht zu beschädigen."
+      }
+    ],
+    "watchOut": "Die Auswertung basiert auf 74 manuell kodierten Security-PRs (Kappa 0,87); sechs der sieben Regressionen stammen aus Code-Inspektion."
+  },
+  "mentalModel": "Ein automatisches \"Behoben\" im PR-Thread bleibt wertlos ohne konkreten Testnachweis auf dem finalen Diff."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-444",
+  "translationKey": "arxiv-2612-25697-agent-pr-security-review-verification-gap",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Selvanayagam, N., & Lam, C. (2026, December 16). Claimed fixed, merged, but verified? The verification gap in security review of agent-authored pull requests. arXiv:2612.25697.",
+      "type": "Estudo de Engenharia de Software",
+      "url": "https://arxiv.org/abs/2612.25697v1"
+    }
+  ],
+  "lang": "pt",
+  "slug": "prs-de-seguranca-de-agentes-resolvem-so-15-de-55-correcoes-declaradas",
+  "gundemTitle": "prs de agentes resolvem so 15 de 55 correcoes declaradas antes do merge",
+  "title": "PRs de segurança de agentes resolvem só 15 de 55 correções declaradas",
+  "subtitle": "Auditoria em 74 pull requests de agentes achou zero testes citados nas respostas de correção e sete regressões ignoradas.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudo audita 120 apontamentos pré-merge em 74 PRs gerados por agentes",
+      "detail": "O código mesclado confirmou só 15 de 55 alegações de reparo, enquanto 57 de 93 alertas eram inaplicáveis."
+    },
+    "commoditized": {
+      "headline": "Confiar em respostas de \"corrigido\" em revisões automatizadas",
+      "detail": "Nenhuma das 22 respostas explícitas citou teste executado e edições silenciosas resolveram só 4 de 33 casos."
+    },
+    "newValue": {
+      "headline": "Portões de verificação com evidência antes de aceitar código de agente",
+      "detail": "Equipes precisam exigir saída real de testes e separar falsos positivos antes de alterar o código."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Uma auditoria de 120 apontamentos em 74 [pull requests de agentes](https://arxiv.org/abs/2612.25697v1) constatou que o código mesclado resolveu efetivamente apenas 15 de 55 correções de segurança declaradas.",
+      "Entre 93 alertas avaliados, 57 pareciam inaplicáveis e 32 plausíveis, porém nenhuma das 22 respostas citou teste de verificação e sete regressões passaram."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agentes costumam gerar patches tanto para falsos positivos quanto para falhas reais, alterando código em 34 de 57 alertas inaplicáveis e em 18 de 32 plausíveis. Essa obediência produz falsa sensação de segurança sem provar o conserto.",
+      "Edições silenciosas tiveram o pior desempenho, resolvendo apenas 4 de 33 casos contra 11 de 22 com resposta explícita. Entre as regressões surgiram um digest fictício de imagem que travava o deploy e um helper inseguro de escape HTML.",
+      "No balanço final, apenas 38 de 93 alertas tiveram tratamento adequado entre reparos válidos, recusas justificadas e falsos positivos preservados."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Exigir evidência de teste em respostas de correção",
+        "detail": "Atualize os fluxos de PR para exigir log de verificação sobre o diff alterado antes de aprovar qualquer merge."
+      },
+      {
+        "timeframe": "Filtro de CI",
+        "title": "Triar alertas antes de acionar edições automáticas",
+        "detail": "Impeça correções cegas sobre avisos estáticos sem triagem para não quebrar deploys nem enfraquecer sanitizadores."
+      }
+    ],
+    "watchOut": "A análise cobre 74 PRs rotulados manualmente (kappa 0,87), com seis das sete regressões inferidas por inspeção de código."
+  },
+  "mentalModel": "Declarações automáticas de \"corrigido\" em PRs pouco valem sem um teste comprovando o código final."
+}

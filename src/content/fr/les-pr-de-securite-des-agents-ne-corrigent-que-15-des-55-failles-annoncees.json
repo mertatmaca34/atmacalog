@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-444",
+  "translationKey": "arxiv-2612-25697-agent-pr-security-review-verification-gap",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Selvanayagam, N., & Lam, C. (2026, December 16). Claimed fixed, merged, but verified? The verification gap in security review of agent-authored pull requests. arXiv:2612.25697.",
+      "type": "Étude en Génie Logiciel",
+      "url": "https://arxiv.org/abs/2612.25697v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "les-pr-de-securite-des-agents-ne-corrigent-que-15-des-55-failles-annoncees",
+  "gundemTitle": "les pr securite des agents ne reglent que 15 des 55 correctifs annonces",
+  "title": "Les PR sécurité d’agents ne corrigent que 15 des 55 failles annoncées",
+  "subtitle": "L’audit de 74 pull requests d’agents relève zéro test cité dans les réponses et sept régressions passées inaperçues.",
+  "shift": {
+    "trigger": {
+      "headline": "Une étude examine 120 remarques pré-fusion sur 74 PR créées par des agents",
+      "detail": "Le code fusionné ne valide que 15 des 55 correctifs revendiqués, tandis que 57 alertes sur 93 étaient hors sujet."
+    },
+    "commoditized": {
+      "headline": "Se fier aux mentions « corrigé » lors des revues automatisées",
+      "detail": "Aucune des 22 réponses explicites ne citait de test, et les retouches silencieuses n’ont réglé que 4 cas sur 33."
+    },
+    "newValue": {
+      "headline": "Contrôles de preuve obligatoires avant la fusion de code d’agent",
+      "detail": "Les équipes doivent exiger des journaux de test ciblés et filtrer les faux positifs avant toute retouche."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un audit publié le 16 décembre sur 120 remarques issues de 74 [pull requests d’agents](https://arxiv.org/abs/2612.25697v1) montre que le code fusionné n’a réellement corrigé que 15 des 55 failles annoncées.",
+      "Sur 93 alertes sécurité, 57 semblaient inapplicables et 32 plausibles, mais aucune des 22 réponses ne citait de test et sept régressions sont passées."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les agents modifient le code presque autant face aux faux positifs que face aux failles réelles, produisant des correctifs pour 34 alertes inapplicables sur 57 et 18 plausibles sur 32. Cette docilité crée une illusion de conformité sans valider le résultat.",
+      "Les modifications silencieuses réussissent le moins bien, avec 4 réparations réelles sur 33 contre 11 sur 22 avec réponse écrite. Parmi les régressions figuraient un condensat d’image factice bloquant le déploiement et un échappement HTML rendu vulnérable.",
+      "Au total, seules 38 alertes sur 93 ont été traitées correctement entre vrais correctifs, rejets justifiés et faux positifs laissés intacts."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Exiger une preuve de test sur chaque correctif",
+        "detail": "Imposez dans vos modèles de PR un compte rendu de vérification exécuté sur le diff modifié avant toute fusion."
+      },
+      {
+        "timeframe": "Filtre CI",
+        "title": "Trier les alertes avant de lancer des correctifs auto",
+        "detail": "Bloquez les retouches automatiques aveugles sur les alertes statiques pour éviter d’affaiblir les filtres existants."
+      }
+    ],
+    "watchOut": "L’échantillon porte sur 74 PR annotées manuellement (kappa 0,87) et six des sept régressions découlent d’une inspection de code."
+  },
+  "mentalModel": "Une réponse automatique « corrigé » ne prouve rien en sécurité sans test exécuté sur le diff fusionné."
+}
