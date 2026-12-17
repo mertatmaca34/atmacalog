@@ -65,10 +65,6 @@ export interface AuthUIDictionary {
     editorsHint: string;
     mutedBadge: string;
     unmuteButton: string;
-    morningBriefTitle: string;
-    morningBriefHint: string;
-    morningBriefToggleLabel: string;
-    morningBriefSavedToast: string;
     accountTitle: string;
     exportButton: string;
     exportHint: string;
@@ -156,10 +152,6 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Active desks in your Following feed.',
       mutedBadge: 'Muted',
       unmuteButton: 'Unmute',
-      morningBriefTitle: 'Daily Morning Brief (Email)',
-      morningBriefHint: 'Daily digest of top 3–5 analyses (85+ score).',
-      morningBriefToggleLabel: 'Daily email digest',
-      morningBriefSavedToast: 'Saved',
       accountTitle: 'Data & Account (GDPR / KVKK)',
       exportButton: 'Export JSON',
       exportHint: 'Download profile and synced preferences.',
@@ -245,10 +237,6 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Mesas activas en tu pestaña Siguiendo.',
       mutedBadge: 'Silenciado',
       unmuteButton: 'Reactivar',
-      morningBriefTitle: 'Resumen Matinal Diario (Correo)',
-      morningBriefHint: 'Resumen diario con los 3–5 análisis clave (85+).',
-      morningBriefToggleLabel: 'Resumen diario por correo',
-      morningBriefSavedToast: 'Guardado',
       accountTitle: 'Datos y cuenta (RGPD / KVKK)',
       exportButton: 'Exportar JSON',
       exportHint: 'Descarga tu perfil y preferencias sincronizadas.',
@@ -334,10 +322,6 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Aktive Redaktionen im Gefolgt-Feed.',
       mutedBadge: 'Stumm',
       unmuteButton: 'Aktivieren',
-      morningBriefTitle: 'Tägliches Morning Brief (E-Mail)',
-      morningBriefHint: 'Tägliche Kurzfassung der 3–5 Top-Analysen (85+).',
-      morningBriefToggleLabel: 'Tägliches E-Mail-Briefing',
-      morningBriefSavedToast: 'Gespeichert',
       accountTitle: 'Daten & Konto (DSGVO / KVKK)',
       exportButton: 'JSON exportieren',
       exportHint: 'Profil und Einstellungen herunterladen.',
@@ -423,10 +407,6 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Desks actifs dans Abonnements.',
       mutedBadge: 'Masqué',
       unmuteButton: 'Réactiver',
-      morningBriefTitle: 'Brief du Matin quotidien (E-mail)',
-      morningBriefHint: 'Synthèse quotidienne des 3–5 analyses majeures (85+).',
-      morningBriefToggleLabel: 'Envoi quotidien par e-mail',
-      morningBriefSavedToast: 'Enregistré',
       accountTitle: 'Données et compte (RGPD / KVKK)',
       exportButton: 'Exporter (JSON)',
       exportHint: 'Télécharger le profil et les préférences.',
@@ -512,10 +492,6 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Bancadas ativas na aba Seguindo.',
       mutedBadge: 'Silenciado',
       unmuteButton: 'Reativar',
-      morningBriefTitle: 'Resumo Matinal Diário (E-mail)',
-      morningBriefHint: 'Resumo diário com as 3–5 análises principais (85+).',
-      morningBriefToggleLabel: 'Resumo diário por e-mail',
-      morningBriefSavedToast: 'Salvo',
       accountTitle: 'Dados e conta (LGPD / RGPD / KVKK)',
       exportButton: 'Exportar JSON',
       exportHint: 'Baixar perfil e preferências sincronizadas.',
@@ -601,10 +577,6 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       editorsHint: 'Takip listendeki editörler.',
       mutedBadge: 'Sessizde',
       unmuteButton: 'Sesi aç',
-      morningBriefTitle: 'Günlük Sabah Özeti (E-posta)',
-      morningBriefHint: 'Her sabah 85+ puanlı 3–5 analiz özeti.',
-      morningBriefToggleLabel: 'Günlük e-posta gönder',
-      morningBriefSavedToast: 'Kaydedildi',
       accountTitle: 'Veri ve Hesap (KVKK / GDPR)',
       exportButton: 'JSON İndir',
       exportHint: 'Profil ve tercih verilerini indir.',
