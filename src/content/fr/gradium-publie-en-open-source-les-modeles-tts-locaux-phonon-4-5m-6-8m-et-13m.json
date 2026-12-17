@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-453",
+  "translationKey": "gradium-phonon-small-on-device-tts-models-release-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "Gradium",
+    "Open TTS"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Krizhevich, O., Blum, D., Mazare, L., Bezzam, E., Le Bihan, E., & Marafioti, A. (2026, December 15). Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB. Hugging Face.",
+      "type": "Sortie Officielle de Modèle",
+      "url": "https://huggingface.co/blog/phonon-small"
+    }
+  ],
+  "lang": "fr",
+  "slug": "gradium-publie-en-open-source-les-modeles-tts-locaux-phonon-4-5m-6-8m-et-13m",
+  "gundemTitle": "gradium publie les modeles tts locaux phonon 4.5m a 13m des 11,5 mo",
+  "title": "Gradium Publie les Modèles TTS Locaux Phonon 4.5M, 6.8M et 13M",
+  "subtitle": "Les poids ouverts réduisent le téléchargement à 11,5 Mo tout en battant le modèle 31M en précision et écoute à l'aveugle.",
+  "verdict": {
+    "score": "11.5 MB · 1.83% WER",
+    "label": "Comparatif TTS Local",
+    "summary": "Phonon 13M tombe à 22,1 Mo q8 (4.5M à 11,5 Mo) et devance Phonon 31M sur les phrases difficiles et en Elo.",
+    "comparisons": [
+      {
+        "metric": "Téléchargement (q8)",
+        "candidate": "11,5–22,1 Mo",
+        "baseline": "Phonon 31M (~5x plus lourd)"
+      },
+      {
+        "metric": "Décodeur Codec",
+        "candidate": "2,7M paramètres",
+        "baseline": "Ancien 10,3M paramètres"
+      },
+      {
+        "metric": "WER Phrases Complexes",
+        "candidate": "1,83% (13M)",
+        "baseline": "2,08% (Phonon 31M)"
+      },
+      {
+        "metric": "Elo Écoute Aveugle",
+        "candidate": "1563 (89/152 gains)",
+        "baseline": "1512 (Phonon 31M)"
+      },
+      {
+        "metric": "Vitesse / TTFA",
+        "candidate": "9,6x Pi 5 · 288x WebGPU",
+        "baseline": "1–24 ms premier son"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Gradium a ouvert trois modèles TTS anglais compacts sur Hugging Face",
+      "detail": "Phonon 4.5M, 6.8M et 13M embarquent un décodeur Mimi réduit à 2,7M paramètres."
+    },
+    "commoditized": {
+      "headline": "Payer des API cloud ou charger des modèles 80M+ sur appareils embarqués",
+      "detail": "Même 31M paramètres restaient trop lourds pour navigateurs, voitures et microcontrôleurs."
+    },
+    "newValue": {
+      "headline": "Synthèse vocale hors ligne sous 25 Mo avec voix clonées",
+      "detail": "Phonon 6.8M et 13M exécutent des voix sur mesure localement en 1 à 24 ms de latence initiale."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Gradium a publié en open weights le 15 décembre sur [Hugging Face](https://huggingface.co/blog/phonon-small) trois modèles anglais de synthèse vocale descendant à 11,5 Mo.",
+      "Sur 2 851 votes d'écoute à l'aveugle, Phonon 13M a devancé le modèle précédent de 31M tout en tournant à 9,6x le temps réel sur un cœur CPU de Raspberry Pi 5."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Exécuter une synthèse vocale neuronale sans serveur imposait jusqu'ici de lourdes concessions sur la mémoire ou le naturel. En distillant le backbone causal et en réduisant le décodeur Mimi de 10,3M à 2,7M paramètres, Gradium ramène le poids quantifié à 11,5 Mo pour 4.5M et 22,1 Mo pour 13M.",
+      "Face à Phonon 31M, Kokoro 82M et Magpie 357M, Phonon 13M réduit le taux d'erreur de mots difficiles de 2,08% à 1,83% et remporte 89 confrontations sur 152 face au modèle 31M."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Testez Phonon 4.5M et 13M sur navigateur ou CPU cible",
+        "detail": "Mesurez les paquets GGUF ou safetensors via xn-ptts sur WebGPU, Core ML ou cartes ARM."
+      },
+      {
+        "timeframe": "Licence",
+        "title": "Vérifiez la clause CC BY-NC 4.0 avant intégration produit",
+        "detail": "La recherche et l'usage non commercial sont gratuits ; un produit commercial exige une licence dédiée."
+      }
+    ],
+    "watchOut": "Les trois modèles gèrent uniquement l'anglais sous licence CC BY-NC 4.0, excluant l'usage commercial direct."
+  },
+  "mentalModel": "Des modèles TTS distillés de 11,5 à 22,1 Mo apportent la voix personnalisée hors ligne aux navigateurs et objets connectés."
+}

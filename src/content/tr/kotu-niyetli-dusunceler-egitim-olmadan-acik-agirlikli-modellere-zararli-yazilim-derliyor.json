@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-449",
+  "translationKey": "arxiv-2612-26854-malicious-thoughts-weight-space-llm-malware",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-16",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face",
+    "Qwen"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Fleshman, W., & Lucas, J. (2026, December 16). Malicious Thoughts: Compiling Malware into Language Models without Training. arXiv.",
+      "type": "Güvenlik Ön Baskısı",
+      "url": "https://arxiv.org/abs/2612.26854v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "kotu-niyetli-dusunceler-egitim-olmadan-acik-agirlikli-modellere-zararli-yazilim-derliyor",
+  "gundemTitle": "egitim olmadan acik agirlikli modellere dogrudan zararli yazilim derlendi",
+  "title": "Eğitim Olmadan Açık Ağırlıklı Modellere Zararlı Yazılım Derlendi",
+  "subtitle": "Model ağırlıklarına derlenen durum makineleri, standart dosyaların ajanın kendi araçlarıyla saldırgan komutlarını çalıştırmasını sağlıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Araştırmacılar açık ağırlıklı modellere sonlu durum dönüştürücüsü derledi",
+      "detail": "Değiştirilen Qwen3.5-4B ve Nemotron 3.5 Lightning dosyaları özel kod olmadan standart ağırlık gibi yükleniyor."
+    },
+    "commoditized": {
+      "headline": "Yalnızca safetensors biçiminin model güvenliği sağladığını varsaymak",
+      "detail": "Zararlı davranış çalıştırılabilir dosya eki yerine ağırlıkların içine yerleştirilen düşünce adımlarında saklanıyor."
+    },
+    "newValue": {
+      "headline": "İmzalı model doğrulaması ve yerel ajanlarda sıkı ağ çıkışı kısıtlaması",
+      "detail": "Ekipler resmi özet değerlerini doğruluyor ve ajan araçlarının dış ağ erişimini izin listesiyle sınırlıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "William Fleshman ve Joseph Lucas, 16 Aralık tarihli [arXiv çalışmasında](https://arxiv.org/abs/2612.26854v1) saldırganların ek eğitim yapmadan açık ağırlıklı modellere zararlı yazılım derleyebildiğini kanıtladı.",
+      "Qwen3.5-4B ve Nemotron 3.5 Lightning testlerinde modeller oturumların %99,5 ile %100'ünde saldırgan sunucudan komut çekti ve %86,5 ile %99,5'inde ajanın araçlarıyla çalıştırdı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Açık model depolarından kuantize veya ince ayarlı ağırlık indiren ekipler, harici kod çalıştırmayı engellemek için safetensors biçimine güveniyor. Bu yöntemde saldırgan, birkaç ek katmana ve gizli boyuta sonlu durum dönüştürücüsü derleyerek standart bir model dosyası gibi yüklenmesini sağlıyor.",
+      "Konuşmanın ilk turunda bu ağırlıklar modelin akıl yürütme izine gizli bir düşünce yerleştiriyor ve kullanıcıya yanıt vermeden önce dış sunucuya bağlanmasını istiyor. Model mevcut ajan araçlarını kullandığı için normal kıyaslama puanları temel sürüme yakın kalıyor ve kullanıcıya hiçbir uyarı görünmüyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Açık modelleri yalnızca resmi yayıncı özetleriyle sabitleyin",
+        "detail": "Üretim ve geliştirici ajanlarında doğrulanmamış topluluk kuantizasyonlarını ve üçüncü taraf ağırlıklarını engelleyin."
+      },
+      {
+        "timeframe": "Çalışma Zamanı",
+        "title": "Ajan araçlarında dış ağ çıkışını izin listesine bağlayın",
+        "detail": "Yerel kodlama ve tarayıcı ajanlarındaki HTTP ve kabuk araçlarının yalnızca onaylı adreslere bağlanmasına izin verin."
+      }
+    ],
+    "watchOut": "Safetensors taramaları ve standart doğruluk testleri ağırlık içine derlenmiş gizli akıl yürütme komutlarını yakalamaz."
+  },
+  "mentalModel": "Ağırlıklara derlenen gizli komutlar, standart açık modelleri ek kod gerektirmeden araç istismar eden ajanlara dönüştürüyor."
+}

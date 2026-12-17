@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-453",
+  "translationKey": "gradium-phonon-small-on-device-tts-models-release-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "Gradium",
+    "Open TTS"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Krizhevich, O., Blum, D., Mazare, L., Bezzam, E., Le Bihan, E., & Marafioti, A. (2026, December 15). Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB. Hugging Face.",
+      "type": "Official Model Release",
+      "url": "https://huggingface.co/blog/phonon-small"
+    }
+  ],
+  "lang": "en",
+  "slug": "gradium-open-sources-phonon-4-5m-6-8m-and-13m-on-device-tts-models",
+  "gundemTitle": "gradium open-sources phonon 4.5m to 13m on-device tts models down to 11.5 mb",
+  "title": "Gradium Releases Phonon 4.5M, 6.8M, and 13M On-Device TTS Models",
+  "subtitle": "Open-weight speech models shrink downloads to 11.5 MB while beating the larger 31M Phonon release in accuracy and listening tests.",
+  "verdict": {
+    "score": "11.5 MB · 1.83% WER",
+    "label": "On-Device TTS Benchmark",
+    "summary": "Phonon 13M shrinks to 22.1 MB q8 (4.5M at 11.5 MB) while beating Phonon 31M on hard-sentence WER and blind listening Elo.",
+    "comparisons": [
+      {
+        "metric": "Download Size (q8)",
+        "candidate": "11.5–22.1 MB",
+        "baseline": "Phonon 31M (~5x larger)"
+      },
+      {
+        "metric": "Codec Decoder",
+        "candidate": "2.7M params",
+        "baseline": "Prior 10.3M params"
+      },
+      {
+        "metric": "Hard-Sentence WER",
+        "candidate": "1.83% (13M)",
+        "baseline": "2.08% (Phonon 31M)"
+      },
+      {
+        "metric": "Blind Listening Elo",
+        "candidate": "1563 (89/152 wins)",
+        "baseline": "1512 (Phonon 31M)"
+      },
+      {
+        "metric": "Edge Speed / TTFA",
+        "candidate": "9.6x Pi 5 · 288x WebGPU",
+        "baseline": "1–24 ms first audio"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Gradium open-sourced three compact English Phonon TTS checkpoints",
+      "detail": "Weights for Phonon 4.5M, 6.8M, and 13M ship on Hugging Face with a 2.7M-parameter Mimi decoder."
+    },
+    "commoditized": {
+      "headline": "Paying cloud TTS fees or shipping 80M+ models for embedded devices",
+      "detail": "Even 31M speech models previously proved too heavy for cars, browsers, wearables, and Raspberry Pi hardware."
+    },
+    "newValue": {
+      "headline": "Sub-25 MB offline speech synthesis with custom cloned voices",
+      "detail": "Phonon 6.8M and 13M load custom or cloned voices locally under 2 ms to 24 ms first-audio latency."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Gradium open-sourced three compact English text-to-speech models on [Hugging Face](https://huggingface.co/blog/phonon-small) on December 15, shrinking quantized downloads down to 11.5 MB.",
+      "Across 2,851 blind listening votes and hard-sentence tests, Phonon 13M outperformed October's larger 31M model while running offline at 9.6x real-time on a Raspberry Pi 5 CPU."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Running neural speech synthesis without a server has long forced tradeoffs between voice naturalness and device memory. By distilling a causal transformer backbone and shrinking its Mimi codec decoder from 10.3M to 2.7M parameters, Gradium cut total quantized model size to 11.5 MB for Phonon 4.5M and 22.1 MB for Phonon 13M.",
+      "Smaller weights did not hurt quality in Gradium's December evaluation against Phonon 31M, Kokoro 82M, and Magpie 357M. Phonon 13M lowered hard-sentence word error rate from 2.08% to 1.83% and won 89 of 152 head-to-head blind comparisons over the 31M teacher."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark Phonon 4.5M and 13M on target browser or edge CPUs",
+        "detail": "Test quantized GGUF or safetensors builds via xn-ptts on WebGPU, iOS Core ML, or ARM edge boards."
+      },
+      {
+        "timeframe": "Licensing",
+        "title": "Check CC BY-NC 4.0 limits before commercial product embedding",
+        "detail": "Open weights allow free research and non-commercial use, while automotive or commercial deployments require vendor licensing."
+      }
+    ],
+    "watchOut": "All three checkpoints are English-only and released under CC BY-NC 4.0, barring direct commercial use without a separate license."
+  },
+  "mentalModel": "Distilled 11.5 MB to 22.1 MB TTS weights bring custom-voice speech offline to browsers and microcontrollers without losing naturalness."
+}

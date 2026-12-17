@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-453",
+  "translationKey": "gradium-phonon-small-on-device-tts-models-release-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "Gradium",
+    "Open TTS"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Krizhevich, O., Blum, D., Mazare, L., Bezzam, E., Le Bihan, E., & Marafioti, A. (2026, December 15). Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB. Hugging Face.",
+      "type": "Lançamento Oficial de Modelo",
+      "url": "https://huggingface.co/blog/phonon-small"
+    }
+  ],
+  "lang": "pt",
+  "slug": "gradium-abre-codigo-dos-modelos-tts-locais-phonon-4-5m-6-8m-e-13m",
+  "gundemTitle": "gradium abre modelos tts locais phonon 4.5m a 13m a partir de 11.5 mb",
+  "title": "Gradium Lança Modelos TTS Locais Phonon 4.5M, 6.8M e 13M",
+  "subtitle": "Pesos abertos reduzem o download para 11,5 MB e superam o modelo anterior de 31M em precisão e testes cegos.",
+  "verdict": {
+    "score": "11.5 MB · 1.83% WER",
+    "label": "Comparativo TTS Local",
+    "summary": "Phonon 13M cai para 22,1 MB q8 (4.5M em 11,5 MB) e supera o Phonon 31M em taxa de erro e Elo cego.",
+    "comparisons": [
+      {
+        "metric": "Download (q8)",
+        "candidate": "11,5–22,1 MB",
+        "baseline": "Phonon 31M (~5x maior)"
+      },
+      {
+        "metric": "Decodificador Codec",
+        "candidate": "2,7M parâmetros",
+        "baseline": "Anterior 10,3M parâmetros"
+      },
+      {
+        "metric": "WER Frases Difíceis",
+        "candidate": "1,83% (13M)",
+        "baseline": "2,08% (Phonon 31M)"
+      },
+      {
+        "metric": "Elo Escuta Cega",
+        "candidate": "1563 (89/152)",
+        "baseline": "1512 (Phonon 31M)"
+      },
+      {
+        "metric": "Velocidade / TTFA",
+        "candidate": "9,6x Pi 5 · 288x WebGPU",
+        "baseline": "1–24 ms primeiro áudio"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Gradium abriu três checkpoints compactos de voz no Hugging Face",
+      "detail": "Phonon 4.5M, 6.8M e 13M trazem um decodificador Mimi enxugado para 2,7M parâmetros."
+    },
+    "commoditized": {
+      "headline": "Pagar TTS em nuvem ou embarcar modelos de 80M+ em borda",
+      "detail": "Mesmo 31M parâmetros eram pesados para navegadores, carros e microcontroladores."
+    },
+    "newValue": {
+      "headline": "Síntese offline abaixo de 25 MB com vozes clonadas",
+      "detail": "Phonon 6.8M e 13M rodam vozes próprias localmente com latência inicial de 1 a 24 ms."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Gradium lançou em pesos abertos no [Hugging Face](https://huggingface.co/blog/phonon-small) em 15 de dezembro três modelos de texto para fala em inglês a partir de 11,5 MB.",
+      "Em 2.851 votos de escuta cega e frases difíceis, o Phonon 13M superou o modelo anterior de 31M rodando offline a 9,6x o tempo real em uma Raspberry Pi 5."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Rodar síntese de voz neural sem servidor sempre exigiu abrir mão de naturalidade ou memória. Ao destilar a rede causal e reduzir o codec Mimi de 10,3M para 2,7M parâmetros, a Gradium baixou o pacote quantizado para 11,5 MB no Phonon 4.5M e 22,1 MB no 13M.",
+      "Na comparação de dezembro contra Phonon 31M, Kokoro 82M e Magpie 357M, o Phonon 13M reduziu o erro em frases difíceis de 2,08% para 1,83% e venceu 89 de 152 disputas diretas contra o modelo de 31M."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Teste Phonon 4.5M e 13M em navegador ou CPU de borda",
+        "detail": "Avalie builds GGUF ou safetensors via xn-ptts em WebGPU, Core ML ou placas ARM."
+      },
+      {
+        "timeframe": "Licença",
+        "title": "Verifique a trava CC BY-NC 4.0 antes de uso comercial",
+        "detail": "Pesquisa e uso não comercial são livres; embarque comercial exige licença própria com o fornecedor."
+      }
+    ],
+    "watchOut": "Todos os checkpoints são apenas em inglês e sob licença CC BY-NC 4.0, vedando uso comercial direto sem acordo."
+  },
+  "mentalModel": "Modelos TTS destilados de 11,5 a 22,1 MB levam vozes próprias offline a navegadores e placas embarcadas."
+}

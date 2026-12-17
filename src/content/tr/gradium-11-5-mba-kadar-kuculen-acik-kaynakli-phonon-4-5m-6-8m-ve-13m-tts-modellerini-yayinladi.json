@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-453",
+  "translationKey": "gradium-phonon-small-on-device-tts-models-release-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "Gradium",
+    "Open TTS"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Krizhevich, O., Blum, D., Mazare, L., Bezzam, E., Le Bihan, E., & Marafioti, A. (2026, December 15). Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB. Hugging Face.",
+      "type": "Resmi Model Duyurusu",
+      "url": "https://huggingface.co/blog/phonon-small"
+    }
+  ],
+  "lang": "tr",
+  "slug": "gradium-11-5-mba-kadar-kuculen-acik-kaynakli-phonon-4-5m-6-8m-ve-13m-tts-modellerini-yayinladi",
+  "gundemTitle": "gradium 11.5 mba inen acik agirlikli phonon 4.5m ve 13m ses modellerini yayimladi",
+  "title": "Gradium, 11,5 MB Boyutundaki Açık Phonon TTS Modellerini Yayınladı",
+  "subtitle": "Cihaz içi çalışan yeni modeller indirme boyutunu beşte bire indirirken doğruluk ve dinleme testlerinde önceki 31M sürümü geçti.",
+  "verdict": {
+    "score": "11.5 MB · 1.83% WER",
+    "label": "Cihaz İçi TTS Kıyaslaması",
+    "summary": "Phonon 13M boyutu 22,1 MB q8'e (4.5M ise 11,5 MB'a) düşerken hata oranı ve kör dinleme Elo puanında 31M'i geçiyor.",
+    "comparisons": [
+      {
+        "metric": "İndirme Boyutu (q8)",
+        "candidate": "11,5–22,1 MB",
+        "baseline": "Phonon 31M (~5 kat büyük)"
+      },
+      {
+        "metric": "Kodek Çözücü",
+        "candidate": "2,7M parametre",
+        "baseline": "Önceki 10,3M parametre"
+      },
+      {
+        "metric": "Zor Cümle WER",
+        "candidate": "%1,83 (13M)",
+        "baseline": "%2,08 (Phonon 31M)"
+      },
+      {
+        "metric": "Kör Dinleme Elo",
+        "candidate": "1563 (89/152 galibiyet)",
+        "baseline": "1512 (Phonon 31M)"
+      },
+      {
+        "metric": "Uç Hız / İlk Ses",
+        "candidate": "9,6x Pi 5 · 288x WebGPU",
+        "baseline": "1–24 ms ilk ses"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Gradium, Hugging Face üzerinde üç küçük İngilizce TTS ağırlığı açtı",
+      "detail": "Phonon 4.5M, 6.8M ve 13M sürümleri 2,7M parametreli yeni Mimi çözücüsüyle geliyor."
+    },
+    "commoditized": {
+      "headline": "Gömülü cihazlar için bulut TTS ücreti ödemek veya 80M üstü model taşımak",
+      "detail": "Eski 31M modeller bile tarayıcılar, araç içi sistemler ve mikrodenetleyiciler için ağır kalıyordu."
+    },
+    "newValue": {
+      "headline": "Klonlanmış özel seslerle 25 MB altında çevrimdışı konuşma sentezi",
+      "detail": "Phonon 6.8M ve 13M özel sesleri ağ bağlantısı olmadan 1 ile 24 ms gecikmeyle üretiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Gradium, 15 Aralık'ta [Hugging Face](https://huggingface.co/blog/phonon-small) üzerinden boyutu 11,5 MB'a kadar inen üç yeni açık ağırlıklı İngilizce metinden konuşmaya (TTS) modeli paylaştı.",
+      "2.851 oyluk kör dinleme testinde Phonon 13M önceki 31M modelini geride bıraktı ve Raspberry Pi 5'in tek CPU çekirdeğinde gerçek zamanın 9,6 katı hızda çalıştı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Sunucu olmadan çalışan ses sentezinde şimdiye kadar doğallık ile bellek sınırı arasında sert bir tercih yapmak gerekiyordu. Gradium, nedensel dönüştürücü omurgasını damıtıp Mimi ses çözücüsünü 10,3M parametreden 2,7M parametreye düşürerek toplam kuantize boyutu Phonon 4.5M'de 11,5 MB'a ve 13M'de 22,1 MB'a indirdi.",
+      "Küçülen ağırlıklar kaliteyi düşürmedi; Aralık ayında Phonon 31M, Kokoro 82M ve Magpie 357M ile yapılan karşılaştırmada Phonon 13M zor cümle kelime hata oranını %2,08'den %1,83'e çekti ve 152 ikili dinleme testinin 89'unda 31M öğretmeni geçti."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Phonon 4.5M ve 13M'i tarayıcı veya uç CPU'larda ölçün",
+        "detail": "xn-ptts aracıyla GGUF veya safetensors paketlerini WebGPU, Core ML ya da ARM kartlarında test edin."
+      },
+      {
+        "timeframe": "Lisans",
+        "title": "Ticari ürün entegrasyonu öncesi CC BY-NC 4.0 şartını kontrol edin",
+        "detail": "Açık ağırlıklar araştırma ve ticari olmayan kullanım içindir; ticari cihazlar için ayrı lisans gerekir."
+      }
+    ],
+    "watchOut": "Üç model de yalnızca İngilizce destekliyor ve CC BY-NC 4.0 lisansıyla sunulduğu için doğrudan ticari kullanıma kapalı."
+  },
+  "mentalModel": "11,5 ile 22,1 MB arasındaki damıtılmış TTS ağırlıkları, özel ses sentezini tarayıcılara ve gömülü cihazlara taşıyor."
+}

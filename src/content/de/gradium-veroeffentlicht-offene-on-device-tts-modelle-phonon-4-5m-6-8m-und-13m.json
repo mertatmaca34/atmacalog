@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-453",
+  "translationKey": "gradium-phonon-small-on-device-tts-models-release-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "Gradium",
+    "Open TTS"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Krizhevich, O., Blum, D., Mazare, L., Bezzam, E., Le Bihan, E., & Marafioti, A. (2026, December 15). Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB. Hugging Face.",
+      "type": "Offizielle Modellveröffentlichung",
+      "url": "https://huggingface.co/blog/phonon-small"
+    }
+  ],
+  "lang": "de",
+  "slug": "gradium-veroeffentlicht-offene-on-device-tts-modelle-phonon-4-5m-6-8m-und-13m",
+  "gundemTitle": "gradium veroeffentlicht phonon 4.5m bis 13m on-device-tts-modelle ab 11,5 mb",
+  "title": "Gradium Veröffentlicht Offene On-Device-TTS-Modelle Phonon 4.5M bis 13M",
+  "subtitle": "Die Sprachmodelle schrumpfen auf 11,5 MB Downloadgröße und schlagen das ältere 31M-Modell bei Fehlerrate und Hörtests.",
+  "verdict": {
+    "score": "11.5 MB · 1.83% WER",
+    "label": "On-Device-TTS-Vergleich",
+    "summary": "Phonon 13M schrumpft auf 22,1 MB q8 (4.5M auf 11,5 MB) und schlägt Phonon 31M bei Fehlerrate und Hör-Elo.",
+    "comparisons": [
+      {
+        "metric": "Download (q8)",
+        "candidate": "11,5–22,1 MB",
+        "baseline": "Phonon 31M (~5x größer)"
+      },
+      {
+        "metric": "Codec-Decoder",
+        "candidate": "2,7M Parameter",
+        "baseline": "Vorher 10,3M Parameter"
+      },
+      {
+        "metric": "WER Schwere Sätze",
+        "candidate": "1,83% (13M)",
+        "baseline": "2,08% (Phonon 31M)"
+      },
+      {
+        "metric": "Blind-Hörtest Elo",
+        "candidate": "1563 (89/152 Siege)",
+        "baseline": "1512 (Phonon 31M)"
+      },
+      {
+        "metric": "Tempo / TTFA",
+        "candidate": "9,6x Pi 5 · 288x WebGPU",
+        "baseline": "1–24 ms erstes Audio"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Gradium stellte drei kompakte englische TTS-Modelle auf Hugging Face bereit",
+      "detail": "Phonon 4.5M, 6.8M und 13M nutzen einen verkleinerten 2,7M-Mimi-Codec."
+    },
+    "commoditized": {
+      "headline": "Cloud-TTS-Gebühren oder 80M+-Modelle für eingebettete Hardware",
+      "detail": "Selbst 31M-Modelle waren bisher zu groß für Mikrocontroller, Browser und Fahrzeugsysteme."
+    },
+    "newValue": {
+      "headline": "Offline-Sprachausgabe unter 25 MB inklusive geklonter Stimmen",
+      "detail": "Phonon 6.8M und 13M erzeugen eigene Stimmen lokal bei 1 bis 24 ms Startlatenz."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Gradium hat am 15. Dezember auf [Hugging Face](https://huggingface.co/blog/phonon-small) drei kompakte englische Text-to-Speech-Modelle mit bis zu 11,5 MB Downloadgröße als Open Weights veröffentlicht.",
+      "Bei 2.851 Blindtest-Stimmen schlug Phonon 13M das größere 31M-Modell und erreichte auf einem Raspberry Pi 5 CPU-Kern 9,6-fache Echtzeitgeschwindigkeit."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lokale Sprachsynthese ohne Server erzwang bisher Abstriche bei Natürlichkeit oder Speicherverbrauch. Durch Destillation des Transformers und Verkleinerung des Mimi-Codecs von 10,3M auf 2,7M Parameter sinkt der Bedarf auf 11,5 MB bei Phonon 4.5M und 22,1 MB bei 13M.",
+      "Im Dezember-Vergleich mit Phonon 31M, Kokoro 82M und Magpie 357M senkte Phonon 13M die Wortfehlerrate bei schwierigen Sätzen von 2,08% auf 1,83% und gewann 89 von 152 Direktvergleichen gegen das 31M-Modell."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Phonon 4.5M und 13M auf Ziel-CPUs oder WebGPU testen",
+        "detail": "Prüfen Sie GGUF- oder safetensors-Pakete via xn-ptts im Browser, auf Core ML oder ARM-Boards."
+      },
+      {
+        "timeframe": "Lizenzierung",
+        "title": "CC BY-NC 4.0 vor kommerziellem Einbau prüfen",
+        "detail": "Forschung und nicht-kommerzielle Nutzung sind frei; Produktintegrationen erfordern eine Herstellerlizenz."
+      }
+    ],
+    "watchOut": "Alle drei Checkpoints unterstützen nur Englisch und stehen unter CC BY-NC 4.0 ohne direkte kommerzielle Freigabe."
+  },
+  "mentalModel": "Destillierte 11,5- bis 22,1-MB-TTS-Modelle bringen eigene Stimmen offline in Browser und Embedded-Geräte."
+}
