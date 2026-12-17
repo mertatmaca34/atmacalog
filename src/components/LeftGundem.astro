@@ -43,7 +43,7 @@ const hasMoreGundem = signals.length > initialSignals.length;
         <button
           type="button"
           data-gundem-window="today"
-          data-active="false"
+          data-active="true"
           class="cursor-pointer rounded px-1.5 py-0.5 text-[#737373] transition-colors data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666]"
         >
           {todayLabel}
@@ -51,7 +51,7 @@ const hasMoreGundem = signals.length > initialSignals.length;
         <button
           type="button"
           data-gundem-window="week"
-          data-active="true"
+          data-active="false"
           class="cursor-pointer rounded px-1.5 py-0.5 text-[#737373] transition-colors data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:text-[#666666]"
         >
           {weekLabel}
@@ -64,9 +64,9 @@ const hasMoreGundem = signals.length > initialSignals.length;
         ssrSignals.map((item, idx) => {
           const isActive = item.slug === activeSlug;
           const shortDate = formatSignalDate(item.publishedAt, lang);
-          const isToday = idx < 4;
+          const isToday = idx < 4 || isActive;
           return (
-            <li data-gundem-item data-is-today={isToday ? 'true' : 'false'}>
+            <li data-gundem-item data-is-today={isToday ? 'true' : 'false'} hidden={!isToday}>
               <a
                 href={`/${lang}/${item.slug}/`}
                 data-gundem-tkey={item.translationKey}
@@ -173,7 +173,7 @@ const hasMoreGundem = signals.length > initialSignals.length;
       const btns = Array.from(document.querySelectorAll('[data-gundem-window]'));
       if (!btns.length || !listEl) return;
 
-      let currentMode = 'week';
+      let currentMode = 'today';
       let hydrated = false;
       let loading = false;
 
@@ -310,7 +310,7 @@ const hasMoreGundem = signals.length > initialSignals.length;
         aside.addEventListener('pointerenter', ensureHydrated, { passive: true, once: true });
         aside.addEventListener('focusin', ensureHydrated, { passive: true, once: true });
       }
-      btns.forEach((b) => (b.dataset.active = b.getAttribute('data-gundem-window') === 'week' ? 'true' : 'false'));
+      setWin('today');
     }
     initGundemWindow();
     if (typeof window.__alSyncEarly === 'function') {
