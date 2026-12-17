@@ -66,311 +66,332 @@ const signalIndex = langSignals.map((s) => ({
       </a>
     </div>
 
-    <!-- Guest State Card (Shown when signed out) -->
+    <!-- Guest State Sheet (Shown when signed out) -->
     <section
       data-auth-guest
-      class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-6 sm:p-7 dark:border-[#222222] dark:bg-[#151515]"
+      class="overflow-hidden rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] dark:border-[#2C2C2C] dark:bg-[#121212]"
     >
-      <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--al-accent)]">
-        {a.profilePage.eyebrow}
-      </p>
-      <h1 class="mt-2 text-[22px] font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5]">
-        {a.profilePage.guestTitle}
-      </h1>
-      <p class="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#5C5C5C] dark:text-[#9A9A9A]">
-        {a.profilePage.guestBody}
-      </p>
-
-      <div class="mt-5 sm:max-w-[200px]">
-        <div class="rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] px-3.5 py-3 dark:border-[#242424] dark:bg-[#121212]">
-          <p data-saved-total class="font-mono text-lg font-semibold text-[#141414] dark:text-[#F2F2F2]">0</p>
-          <p class="mt-0.5 text-[11.5px] text-[#737373]">{a.profilePage.guestStatsSaved}</p>
-        </div>
+      <div class="flex items-center justify-between border-b border-[#DCDCDC] bg-[#F6F7F8] px-3.5 py-2 dark:border-[#2A2A2A] dark:bg-[#181818]">
+        <h1 class="text-[12.5px] font-semibold tracking-tight text-[#1A1A1A] dark:text-[#EAEAEA]">
+          {a.profilePage.guestTitle}
+        </h1>
+        <span class="font-mono text-[11px] text-[#666666] dark:text-[#8E8E8E]">
+          {a.profilePage.guestStatsSaved}: <strong data-saved-total class="font-semibold text-[#141414] dark:text-[#F0F0F0]">0</strong>
+        </span>
       </div>
 
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          data-oauth-signin="google"
-          class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] px-4 py-2 text-[13px] font-medium text-[#141414] transition-colors hover:border-[#999999] hover:bg-[#F7F7F7] dark:border-[#323232] dark:bg-[#1D1D1D] dark:text-[#F5F5F5] dark:hover:border-[#4A4A4A] dark:hover:bg-[#242424]"
-        >
-          <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89Z" />
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.02c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.12A12 12 0 0 0 12 24Z" />
-            <path fill="#FBBC05" d="M5.28 14.26a7.2 7.2 0 0 1 0-4.52V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.12Z" />
-            <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.12c.95-2.85 3.6-4.97 6.72-4.97Z" />
-          </svg>
-          <span>{a.profilePage.guestSyncCta}</span>
-        </button>
+      <div class="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3">
+        <p class="text-[13px] text-[#525252] dark:text-[#A3A3A3]">
+          {a.profilePage.guestBody}
+        </p>
 
-        <a
-          href={`/${lang}/auth/`}
-          class="inline-flex items-center px-2 py-1.5 text-[12.5px] text-[#737373] transition-colors hover:text-[#141414] dark:text-[#8E8E8E] dark:hover:text-[#F0F0F0]"
-        >
-          {a.profilePage.guestOtherCta} →
-        </a>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-oauth-signin="google"
+            class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#D4D4D4] bg-[#FFFFFF] px-3 py-1.5 text-[12.5px] font-medium text-[#141414] transition-colors hover:border-[#999999] hover:bg-[#F7F7F7] dark:border-[#323232] dark:bg-[#1B1B1B] dark:text-[#F5F5F5] dark:hover:border-[#4A4A4A]"
+          >
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89Z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.02c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.12A12 12 0 0 0 12 24Z" />
+              <path fill="#FBBC05" d="M5.28 14.26a7.2 7.2 0 0 1 0-4.52V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.12Z" />
+              <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.12c.95-2.85 3.6-4.97 6.72-4.97Z" />
+            </svg>
+            <span>{a.profilePage.guestSyncCta}</span>
+          </button>
+
+          <a
+            href={`/${lang}/auth/`}
+            rel="nofollow"
+            class="inline-flex items-center px-2 py-1 text-[12px] text-[#666666] transition-colors hover:text-[#141414] dark:text-[#8E8E8E] dark:hover:text-[#F0F0F0]"
+          >
+            {a.profilePage.guestOtherCta} →
+          </a>
+        </div>
       </div>
 
       <div
         data-auth-config-notice
         hidden
         role="status"
-        class="mt-4 rounded-lg border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-4 py-3 text-[12.5px] leading-relaxed text-[#404040] dark:text-[#D4D4D4]"
+        class="border-t border-[#E5E5E5] bg-[var(--al-accent-soft)] px-3.5 py-2.5 text-[12px] text-[#404040] dark:border-[#242424] dark:text-[#D4D4D4]"
       >
-        <p class="font-semibold text-[#141414] dark:text-[#F5F5F5]">{a.authPage.configTitle}</p>
-        <p class="mt-1">{a.authPage.configBody}</p>
+        <span class="font-semibold text-[#141414] dark:text-[#F5F5F5]">{a.authPage.configTitle}:</span>{' '}
+        <span>{a.authPage.configBody}</span>
       </div>
     </section>
 
-    <!-- Signed-In Profile View -->
-    <div data-auth-user hidden class="space-y-6">
-      <!-- 1. Identity & Sync Header -->
-      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <div class="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] font-mono text-base font-semibold text-[var(--al-accent)]">
+    <!-- Formal Compact Settings Ledger -->
+    <div class="mt-4 space-y-4">
+      <!-- 1. Account & Display Name Bar (Signed-In Only) -->
+      <section
+        data-auth-user
+        hidden
+        class="overflow-hidden rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] dark:border-[#2C2C2C] dark:bg-[#121212]"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] bg-[#F6F7F8] px-3.5 py-2.5 dark:border-[#242424] dark:bg-[#181818]">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <div class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] font-mono text-xs font-semibold text-[var(--al-accent)]">
               <img data-user-avatar hidden class="h-full w-full object-cover" referrerpolicy="no-referrer" alt="" />
               <span data-user-initials>U</span>
             </div>
-            <div>
-              <h1 data-user-name class="text-[20px] font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5]"></h1>
-              <p data-user-email class="mt-0.5 font-mono text-xs text-[#737373]"></p>
+            <div class="min-w-0">
+              <h1 data-user-name class="truncate text-[14.5px] font-semibold tracking-tight text-[#111111] dark:text-[#F5F5F5]"></h1>
+              <p data-user-email class="truncate font-mono text-[11px] text-[#737373]"></p>
             </div>
           </div>
 
           <button
             type="button"
             data-signout-btn
-            class="cursor-pointer rounded-full border border-[#DCDCDC] px-3.5 py-1.5 text-xs font-medium text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] dark:border-[#2E2E2E] dark:text-[#A3A3A3] dark:hover:border-[#4A4A4A] dark:hover:text-[#F2F2F2]"
+            class="cursor-pointer rounded border border-[#D4D4D4] bg-[#FFFFFF] px-2.5 py-1 text-[11.5px] font-medium text-[#525252] transition-colors hover:border-[#999999] hover:text-[#141414] dark:border-[#2E2E2E] dark:bg-[#1B1B1B] dark:text-[#A3A3A3] dark:hover:text-[#F2F2F2]"
           >
             {a.signOut}
           </button>
         </div>
 
-        <!-- Inline Display Name Editor -->
-        <form id="profile-name-form" class="mt-5 flex flex-wrap items-end gap-2.5 border-t border-[#EAEAEA] pt-4 dark:border-[#202020]">
-          <div class="min-w-[200px] flex-1">
-            <label for="profile-name-input" class="block font-mono text-[11px] uppercase tracking-wider text-[#787878]">
-              {a.profilePage.displayNameLabel}
-            </label>
+        <form id="profile-name-form" class="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5">
+          <label for="profile-name-input" class="text-[12.5px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+            {a.profilePage.displayNameLabel}
+          </label>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="profile-name-toast" hidden class="font-mono text-[11px] text-[var(--al-accent)]">
+              {a.profilePage.nameSavedToast}
+            </span>
             <input
               id="profile-name-input"
               type="text"
               maxlength="60"
-              class="mt-1.5 w-full rounded-lg border border-[#DCDCDC] bg-[#FAFAFA] px-3 py-1.5 text-[13.5px] text-[#141414] focus:border-[var(--al-accent)] focus:outline-none dark:border-[#2C2C2C] dark:bg-[#121212] dark:text-[#F2F2F2]"
+              class="h-7 w-52 max-w-full rounded border border-[#D4D4D4] bg-[#FAFAFA] px-2.5 text-[13px] text-[#141414] focus:border-[var(--al-accent)] focus:outline-none dark:border-[#2C2C2C] dark:bg-[#161616] dark:text-[#F2F2F2]"
             />
+            <button
+              type="submit"
+              class="h-7 cursor-pointer rounded bg-[#141414] px-3 text-[12px] font-medium text-white transition-opacity hover:opacity-85 dark:bg-[#F2F2F2] dark:text-[#111111]"
+            >
+              {a.profilePage.saveNameButton}
+            </button>
           </div>
-          <button
-            type="submit"
-            class="cursor-pointer rounded-lg bg-[#141414] px-4 py-1.5 text-[13px] font-medium text-white transition-opacity hover:opacity-85 dark:bg-[#F2F2F2] dark:text-[#111111]"
-          >
-            {a.profilePage.saveNameButton}
-          </button>
-          <span id="profile-name-toast" hidden class="font-mono text-xs text-[var(--al-accent)]">
-            {a.profilePage.nameSavedToast}
-          </span>
         </form>
       </section>
-    </div>
 
-    <!-- Content Interests (Multi-select + Sub-breakdowns, available for both Guest & Signed-In) -->
-    <section
-      id="interests"
-      class="mt-6 rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]"
-    >
-      <div class="flex items-center justify-between gap-2">
-        <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
-          {a.profilePage.professionTitle}
-        </h2>
-        <span
-          id="profile-profession-status"
-          aria-live="polite"
-          hidden
-          class="font-mono text-xs text-[var(--al-accent)]"
-        ></span>
-      </div>
-      <p class="mt-1 text-[13px] text-[#737373]">{a.profilePage.professionHint}</p>
+      <!-- 2. Content Interests (Multi-select + Sub-breakdowns, Guest & Signed-In) -->
+      <section
+        id="interests"
+        class="rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] dark:border-[#2C2C2C] dark:bg-[#121212]"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-t-lg border-b border-[#DCDCDC] bg-[#F6F7F8] px-3.5 py-2 dark:border-[#2A2A2A] dark:bg-[#181818]">
+          <div class="flex flex-wrap items-baseline gap-2">
+            <h2 class="text-[12.5px] font-semibold tracking-tight text-[#1A1A1A] dark:text-[#EAEAEA]">
+              {a.profilePage.professionTitle}
+            </h2>
+            <span class="text-[11.5px] text-[#666666] dark:text-[#8E8E8E]">
+              · {a.profilePage.professionHint}
+            </span>
+          </div>
+          <span
+            id="profile-profession-status"
+            aria-live="polite"
+            hidden
+            class="font-mono text-[11px] text-[var(--al-accent)]"
+          ></span>
+        </div>
 
-      <div id="profile-interest-categories" class="mt-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          data-interest-all
-          data-active="true"
-          class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E2E2] bg-transparent px-3.5 py-1.5 text-[12.5px] text-[#5C5C5C] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:text-[#969696] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
-        >
-          <span>{a.profilePage.interestsAllLabel}</span>
-          <span class="font-mono text-[11px] opacity-70 tabular-nums">{langSignals.length}</span>
-        </button>
+        <div id="profile-interest-categories" class="flex flex-wrap gap-1.5 px-3.5 py-3">
+          <button
+            type="button"
+            data-interest-all
+            data-active="true"
+            class="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#D8D8D8] bg-[#FAFAFA] px-2.5 py-1 text-[12px] text-[#525252] transition-colors hover:border-[#A3A3A3] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:bg-[#161616] dark:text-[#9A9A9A] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
+          >
+            <span>{a.profilePage.interestsAllLabel}</span>
+            <span class="font-mono text-[10.5px] opacity-70 tabular-nums">{langSignals.length}</span>
+          </button>
 
-        {
-          INTEREST_CATEGORIES.map((cat) => (
-            <div class="relative" data-profile-cat-wrap={cat.id}>
-              <button
-                type="button"
-                data-interest-cat={cat.id}
-                data-active="false"
-                data-expanded="false"
-                aria-expanded="false"
-                class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E2E2] bg-transparent px-3.5 py-1.5 text-[12.5px] text-[#5C5C5C] transition-colors hover:border-[#BDBDBD] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:text-[#969696] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
-              >
-                <span>{cat.labels[lang]}</span>
-                <span
-                  data-profile-cat-badge={cat.id}
-                  hidden
-                  class="rounded-full bg-[var(--al-accent)]/15 px-1.5 py-0 font-mono text-[10px] leading-4 tabular-nums text-[var(--al-accent)]"
-                />
-                <span class="font-mono text-[11px] opacity-70 tabular-nums" data-profile-cat-total={cat.id}>{interestCounts[cat.id]}</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  data-cat-chevron
-                  class="h-3 w-3 opacity-60 transition-transform duration-150"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-
-              <!-- Dropdown anchored directly under clicked category heading -->
-              <div
-                data-sub-group={cat.id}
-                hidden
-                class="absolute top-full left-0 z-40 mt-1.5 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-[#E2E2E2] bg-white p-1.5 shadow-xl dark:border-[#2C2C2C] dark:bg-[#171717]"
-              >
+          {
+            INTEREST_CATEGORIES.map((cat) => (
+              <div class="relative" data-profile-cat-wrap={cat.id}>
                 <button
                   type="button"
-                  data-sub-all={cat.id}
+                  data-interest-cat={cat.id}
                   data-active="false"
-                  aria-pressed="false"
-                  class="group flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] text-[#404040] transition-colors hover:bg-[#F5F5F5] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:text-[#D0D0D0] dark:hover:bg-[#222222]"
+                  data-expanded="false"
+                  aria-expanded="false"
+                  class="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#D8D8D8] bg-[#FAFAFA] px-2.5 py-1 text-[12px] text-[#525252] transition-colors hover:border-[#A3A3A3] hover:text-[#141414] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:border-[#2A2A2A] dark:bg-[#161616] dark:text-[#9A9A9A] dark:hover:border-[#444444] dark:hover:text-[#F0F0F0]"
                 >
-                  <span class="flex min-w-0 items-center gap-2.5">
-                    <span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-[#CCCCCC] text-[10px] leading-none text-transparent group-data-[active=true]:border-[var(--al-accent)] group-data-[active=true]:bg-[var(--al-accent)] group-data-[active=true]:text-[#111111] dark:border-[#3A3A3A]" aria-hidden="true">✓</span>
-                    <span class="truncate">{a.profilePage.interestsSubAllLabel}</span>
-                  </span>
-                  <span class="font-mono text-[10.5px] opacity-70 tabular-nums">{interestCounts[cat.id]}</span>
+                  <span>{cat.labels[lang]}</span>
+                  <span
+                    data-profile-cat-badge={cat.id}
+                    hidden
+                    class="rounded bg-[var(--al-accent)]/15 px-1 py-0 font-mono text-[10px] leading-4 tabular-nums text-[var(--al-accent)]"
+                  />
+                  <span class="font-mono text-[10.5px] opacity-70 tabular-nums" data-profile-cat-total={cat.id}>{interestCounts[cat.id]}</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    data-cat-chevron
+                    class="h-3 w-3 opacity-60 transition-transform duration-150"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
                 </button>
 
-                <div class="my-1 border-t border-[#EEEEEE] dark:border-[#242424]" aria-hidden="true"></div>
+                <!-- Dropdown anchored directly under clicked category heading -->
+                <div
+                  data-sub-group={cat.id}
+                  hidden
+                  class="absolute top-full left-0 z-40 mt-1.5 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-[#D4D4D4] bg-white p-1 shadow-xl dark:border-[#2C2C2C] dark:bg-[#161616]"
+                >
+                  <button
+                    type="button"
+                    data-sub-all={cat.id}
+                    data-active="false"
+                    aria-pressed="false"
+                    class="group flex w-full cursor-pointer items-center justify-between gap-2 rounded px-2.5 py-1.5 text-left text-[12px] text-[#404040] transition-colors hover:bg-[#F5F5F5] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:text-[#D0D0D0] dark:hover:bg-[#222222]"
+                  >
+                    <span class="flex min-w-0 items-center gap-2">
+                      <span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-[#CCCCCC] text-[10px] leading-none text-transparent group-data-[active=true]:border-[var(--al-accent)] group-data-[active=true]:bg-[var(--al-accent)] group-data-[active=true]:text-[#111111] dark:border-[#3A3A3A]" aria-hidden="true">✓</span>
+                      <span class="truncate">{a.profilePage.interestsSubAllLabel}</span>
+                    </span>
+                    <span class="font-mono text-[10.5px] opacity-70 tabular-nums">{interestCounts[cat.id]}</span>
+                  </button>
 
-                {
-                  cat.subInterests.map((sub) => (
-                    <button
-                      type="button"
-                      data-interest-sub={sub.id}
-                      data-parent-cat={cat.id}
-                      data-active="false"
-                      aria-pressed="false"
-                      class="group flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] text-[#404040] transition-colors hover:bg-[#F5F5F5] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:text-[#D0D0D0] dark:hover:bg-[#222222]"
-                    >
-                      <span class="flex min-w-0 items-center gap-2.5">
-                        <span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-[#CCCCCC] text-[10px] leading-none text-transparent group-data-[active=true]:border-[var(--al-accent)] group-data-[active=true]:bg-[var(--al-accent)] group-data-[active=true]:text-[#111111] dark:border-[#3A3A3A]" aria-hidden="true">✓</span>
-                        <span class="truncate">{sub.labels[lang]}</span>
-                      </span>
-                      <span class="font-mono text-[10.5px] opacity-70 tabular-nums">{interestCounts[sub.id]}</span>
-                    </button>
-                  ))
-                }
+                  <div class="my-1 border-t border-[#EEEEEE] dark:border-[#242424]" aria-hidden="true"></div>
+
+                  {
+                    cat.subInterests.map((sub) => (
+                      <button
+                        type="button"
+                        data-interest-sub={sub.id}
+                        data-parent-cat={cat.id}
+                        data-active="false"
+                        aria-pressed="false"
+                        class="group flex w-full cursor-pointer items-center justify-between gap-2 rounded px-2.5 py-1.5 text-left text-[12px] text-[#404040] transition-colors hover:bg-[#F5F5F5] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:font-medium data-[active=true]:text-[var(--al-accent)] dark:text-[#D0D0D0] dark:hover:bg-[#222222]"
+                      >
+                        <span class="flex min-w-0 items-center gap-2">
+                          <span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-[#CCCCCC] text-[10px] leading-none text-transparent group-data-[active=true]:border-[var(--al-accent)] group-data-[active=true]:bg-[var(--al-accent)] group-data-[active=true]:text-[#111111] dark:border-[#3A3A3A]" aria-hidden="true">✓</span>
+                          <span class="truncate">{sub.labels[lang]}</span>
+                        </span>
+                        <span class="font-mono text-[10.5px] opacity-70 tabular-nums">{interestCounts[sub.id]}</span>
+                      </button>
+                    ))
+                  }
+                </div>
               </div>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <div data-auth-user hidden class="mt-6 space-y-6">
-      <!-- 2b. Daily Morning Brief Email Opt-In -->
-      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
-            {a.profilePage.morningBriefTitle}
-          </h2>
-          <span id="profile-brief-toast" hidden class="font-mono text-xs text-[var(--al-accent)]">
-            {a.profilePage.morningBriefSavedToast}
-          </span>
+            ))
+          }
         </div>
-        <p class="mt-1 text-[13px] text-[#737373]">{a.profilePage.morningBriefHint}</p>
-        <label class="mt-4 inline-flex cursor-pointer items-center gap-2.5 select-none">
-          <input
-            id="profile-brief-toggle"
-            type="checkbox"
-            class="h-4 w-4 rounded border-[#CCCCCC] accent-[var(--al-accent)] dark:border-[#3A3A3A]"
-          />
-          <span class="text-[13.5px] font-medium text-[#1F1F1F] dark:text-[#EAEAEA]">
-            {a.profilePage.morningBriefToggleLabel}
-          </span>
-        </label>
       </section>
 
-      <!-- 3. Synced Saved Reading List -->
-      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
-            {a.profilePage.savedTitle}
+      <!-- 3. Daily Morning Brief Email Row (Signed-In Only) -->
+      <section
+        data-auth-user
+        hidden
+        class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] px-3.5 py-2.5 dark:border-[#2C2C2C] dark:bg-[#121212]"
+      >
+        <div class="flex flex-wrap items-baseline gap-2">
+          <h2 class="text-[12.5px] font-semibold tracking-tight text-[#1A1A1A] dark:text-[#EAEAEA]">
+            {a.profilePage.morningBriefTitle}
           </h2>
-          <span data-saved-total class="font-mono text-xs text-[#737373]">0</span>
+          <span class="text-[11.5px] text-[#666666] dark:text-[#8E8E8E]">· {a.profilePage.morningBriefHint}</span>
         </div>
 
-        <ul id="profile-saved-list" class="mt-4 divide-y divide-[#EFEFEF] dark:divide-[#202020]"></ul>
-        <p id="profile-saved-empty" class="mt-3 text-[13px] leading-relaxed text-[#737373]">
+        <div class="flex items-center gap-2.5">
+          <span id="profile-brief-toast" hidden class="font-mono text-[11px] text-[var(--al-accent)]">
+            {a.profilePage.morningBriefSavedToast}
+          </span>
+          <label class="inline-flex cursor-pointer items-center gap-2 select-none">
+            <input
+              id="profile-brief-toggle"
+              type="checkbox"
+              class="h-3.5 w-3.5 rounded border-[#CCCCCC] accent-[var(--al-accent)] dark:border-[#3A3A3A]"
+            />
+            <span class="text-[12.5px] font-medium text-[#1F1F1F] dark:text-[#EAEAEA]">
+              {a.profilePage.morningBriefToggleLabel}
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. Synced Saved Reading List (Spreadsheet Rows, Signed-In Only) -->
+      <section
+        data-auth-user
+        hidden
+        class="overflow-hidden rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] dark:border-[#2C2C2C] dark:bg-[#121212]"
+      >
+        <div class="flex items-center justify-between gap-2 border-b border-[#DCDCDC] bg-[#F6F7F8] px-3.5 py-2 dark:border-[#2A2A2A] dark:bg-[#181818]">
+          <h2 class="text-[12.5px] font-semibold tracking-tight text-[#1A1A1A] dark:text-[#EAEAEA]">
+            {a.profilePage.savedTitle}
+          </h2>
+          <span data-saved-total class="font-mono text-[11px] font-medium text-[#666666] dark:text-[#8E8E8E]">0</span>
+        </div>
+
+        <ul id="profile-saved-list" class="divide-y divide-[#E5E5E5] dark:divide-[#242424]"></ul>
+        <p id="profile-saved-empty" class="px-3.5 py-2.5 text-[12.5px] text-[#737373]">
           {a.profilePage.savedEmpty}
         </p>
       </section>
 
-      <!-- 4. KVKK / GDPR Data Export & Account Deletion -->
-      <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#222222] dark:bg-[#151515]">
-        <h2 class="text-[15px] font-semibold text-[#141414] dark:text-[#EFEFEF]">
-          {a.profilePage.accountTitle}
-        </h2>
-
-        <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p class="text-[13px] text-[#525252] dark:text-[#A3A3A3]">{a.profilePage.exportHint}</p>
-          </div>
-          <button
-            id="profile-export-btn"
-            type="button"
-            class="shrink-0 cursor-pointer rounded-full border border-[#DCDCDC] px-3.5 py-1.5 text-xs font-medium text-[#262626] transition-colors hover:border-[#999999] dark:border-[#2E2E2E] dark:text-[#D4D4D4] dark:hover:border-[#4A4A4A]"
-          >
-            {a.profilePage.exportButton}
-          </button>
+      <!-- 5. KVKK / GDPR Data Export & Account Deletion (Compact Utility Sheet) -->
+      <section
+        data-auth-user
+        hidden
+        class="overflow-hidden rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] dark:border-[#2C2C2C] dark:bg-[#121212]"
+      >
+        <div class="border-b border-[#DCDCDC] bg-[#F6F7F8] px-3.5 py-2 dark:border-[#2A2A2A] dark:bg-[#181818]">
+          <h2 class="text-[12.5px] font-semibold tracking-tight text-[#1A1A1A] dark:text-[#EAEAEA]">
+            {a.profilePage.accountTitle}
+          </h2>
         </div>
 
-        <div class="mt-4 border-t border-[#EAEAEA] pt-4 dark:border-[#202020]">
-          <p class="text-[12.5px] text-[#737373]">{a.profilePage.deleteHint}</p>
-          <div class="mt-3 flex flex-wrap items-center gap-2">
+        <div class="divide-y divide-[#E5E5E5] dark:divide-[#242424]">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5">
+            <span class="text-[12.5px] text-[#525252] dark:text-[#A3A3A3]">{a.profilePage.exportHint}</span>
             <button
-              id="profile-delete-start"
+              id="profile-export-btn"
               type="button"
-              class="cursor-pointer rounded-full border border-red-300/70 px-3.5 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 dark:border-red-900/70 dark:text-red-400 dark:hover:bg-red-950/30"
+              class="shrink-0 cursor-pointer rounded border border-[#D4D4D4] bg-[#FAFAFA] px-2.5 py-1 text-[11.5px] font-medium text-[#262626] transition-colors hover:border-[#999999] dark:border-[#2E2E2E] dark:bg-[#1B1B1B] dark:text-[#D4D4D4] dark:hover:border-[#4A4A4A]"
             >
-              {a.profilePage.deleteButton}
+              {a.profilePage.exportButton}
             </button>
-            <div id="profile-delete-confirm-wrap" hidden class="flex flex-wrap items-center gap-2">
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5">
+            <span class="text-[12.5px] text-[#737373]">{a.profilePage.deleteHint}</span>
+            <div class="flex flex-wrap items-center gap-2">
               <button
-                id="profile-delete-confirm"
+                id="profile-delete-start"
                 type="button"
-                class="cursor-pointer rounded-full bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
+                class="cursor-pointer rounded border border-red-300/70 px-2.5 py-1 text-[11.5px] font-medium text-red-700 transition-colors hover:bg-red-50 dark:border-red-900/70 dark:text-red-400 dark:hover:bg-red-950/30"
               >
-                {a.profilePage.deleteConfirmButton}
+                {a.profilePage.deleteButton}
               </button>
-              <button
-                id="profile-delete-cancel"
-                type="button"
-                class="cursor-pointer rounded-full border border-[#DCDCDC] px-3.5 py-1.5 text-xs text-[#666666] dark:border-[#2E2E2E] dark:text-[#A3A3A3]"
-              >
-                {a.profilePage.deleteCancelButton}
-              </button>
+              <div id="profile-delete-confirm-wrap" hidden class="flex flex-wrap items-center gap-1.5">
+                <button
+                  id="profile-delete-confirm"
+                  type="button"
+                  class="cursor-pointer rounded bg-red-600 px-2.5 py-1 text-[11.5px] font-medium text-white transition-opacity hover:opacity-90"
+                >
+                  {a.profilePage.deleteConfirmButton}
+                </button>
+                <button
+                  id="profile-delete-cancel"
+                  type="button"
+                  class="cursor-pointer rounded border border-[#D4D4D4] px-2.5 py-1 text-[11.5px] text-[#666666] dark:border-[#2E2E2E] dark:text-[#A3A3A3]"
+                >
+                  {a.profilePage.deleteCancelButton}
+                </button>
+              </div>
             </div>
           </div>
-          <p id="profile-delete-error" hidden class="mt-2 text-xs text-red-600 dark:text-red-400">
-            {a.profilePage.deleteFailed}
-          </p>
         </div>
+        <p id="profile-delete-error" hidden class="border-t border-[#E5E5E5] px-3.5 py-2 text-[12px] text-red-600 dark:border-[#242424] dark:text-red-400">
+          {a.profilePage.deleteFailed}
+        </p>
       </section>
     </div>
   </main>
@@ -499,31 +520,30 @@ const signalIndex = langSignals.map((s) => ({
           emptyEl.hidden = matched.length > 0;
           matched.forEach(function (item) {
             const li = document.createElement('li');
-            li.className = 'flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0';
+            li.className = 'flex items-center justify-between gap-3 px-3.5 py-2 even:bg-[#FAFAFA] hover:bg-[#F3F6FA] dark:even:bg-[#161616] dark:hover:bg-[#1D1D1D]';
 
             const link = document.createElement('a');
             link.href = item.href;
-            link.className = 'min-w-0 flex-1 group';
+            link.className = 'min-w-0 flex-1 truncate text-[13px] font-medium text-[#141414] transition-colors hover:text-[var(--al-accent)] dark:text-[#EFEFEF]';
+            link.textContent = item.title;
 
-            const titleP = document.createElement('p');
-            titleP.className = 'text-[14px] font-medium leading-snug text-[#141414] transition-opacity group-hover:opacity-80 dark:text-[#EFEFEF]';
-            titleP.textContent = item.title;
+            const rightWrap = document.createElement('div');
+            rightWrap.className = 'flex shrink-0 items-center gap-2.5';
 
-            const metaP = document.createElement('p');
-            metaP.className = 'mt-1 font-mono text-[11px] text-[#737373]';
-            metaP.textContent = item.profession + ' · ' + item.date;
-
-            link.appendChild(titleP);
-            link.appendChild(metaP);
+            const metaSpan = document.createElement('span');
+            metaSpan.className = 'hidden font-mono text-[11px] text-[#737373] sm:inline';
+            metaSpan.textContent = item.profession + ' · ' + item.date;
 
             const rmBtn = document.createElement('button');
             rmBtn.type = 'button';
             rmBtn.setAttribute('data-save-btn', item.tKey);
-            rmBtn.className = 'shrink-0 cursor-pointer rounded-full border border-[#E2E2E2] px-2.5 py-0.5 text-[11px] text-[#737373] transition-colors hover:border-[#999999] hover:text-[#141414] dark:border-[#2A2A2A] dark:hover:border-[#4A4A4A] dark:hover:text-[#F0F0F0]';
+            rmBtn.className = 'shrink-0 cursor-pointer rounded border border-[#D8D8D8] px-2 py-0.5 text-[11px] text-[#666666] transition-colors hover:border-[#999999] hover:text-[#141414] dark:border-[#2A2A2A] dark:text-[#9A9A9A] dark:hover:border-[#4A4A4A] dark:hover:text-[#F0F0F0]';
             rmBtn.textContent = removeLabel;
 
+            rightWrap.appendChild(metaSpan);
+            rightWrap.appendChild(rmBtn);
             li.appendChild(link);
-            li.appendChild(rmBtn);
+            li.appendChild(rightWrap);
             listEl.appendChild(li);
           });
         }
