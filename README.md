@@ -1,6 +1,8 @@
-# AtmacaLog (`atmacalog.com`)
+# [AtmacaLog](https://atmacalog.com/)
 
-Six-language (`EN` / `ES` / `DE` / `FR` / `PT` / `TR`) editorial intelligence platform tracking AI-driven shifts across professions. Built with **Astro** + **Tailwind CSS** + **Supabase Auth** for static Cloudflare Pages speed, strict Zod/TypeScript validation, SEO/JSON-LD/RSS/Sitemap support, and an hourly autonomous 5-stage publishing pipeline.
+Six-language ([EN](https://atmacalog.com/en/) · [ES](https://atmacalog.com/es/) · [DE](https://atmacalog.com/de/) · [FR](https://atmacalog.com/fr/) · [PT](https://atmacalog.com/pt/) · [TR](https://atmacalog.com/tr/)) primary-source AI & technology intelligence platform — live at **[atmacalog.com](https://atmacalog.com/)** ([AI Model Benchmarks](https://atmacalog.com/en/rankings/) · [Latest Model Releases](https://atmacalog.com/en/models/)).
+
+Built with **Astro** + **Tailwind CSS** + **Supabase Auth** for static Cloudflare Workers speed, strict Zod/TypeScript validation, SEO/JSON-LD/RSS/Sitemap support, and a 6-hour autonomous 5-stage publishing pipeline.
 
 ## Architecture
 

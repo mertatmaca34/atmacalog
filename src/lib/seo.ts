@@ -2,6 +2,50 @@ import { SITE_LEGAL_META } from '../data/legal';
 import { UI, type Lang } from '../i18n/ui';
 import type { SignalData } from './signals';
 
+export function buildRootJsonLd(siteBase: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${siteBase}/#organization`,
+        name: SITE_LEGAL_META.siteName,
+        alternateName: ['atmacalog', 'Atmaca Log'],
+        url: siteBase,
+        description: UI.en.metaDescription,
+        sameAs: ['https://github.com/mertatmaca34/atmacalog'],
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteBase}/logo-mark.png`,
+          width: 512,
+          height: 512,
+        },
+        founder: {
+          '@type': 'Person',
+          name: SITE_LEGAL_META.publisherName,
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          email: SITE_LEGAL_META.contactEmail,
+          contactType: 'editorial',
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteBase}/#website`,
+        url: `${siteBase}/`,
+        name: SITE_LEGAL_META.siteName,
+        alternateName: ['atmacalog', 'Atmaca Log'],
+        description: UI.en.metaDescription,
+        inLanguage: ['en', 'es', 'de', 'fr', 'pt', 'tr'],
+        publisher: {
+          '@id': `${siteBase}/#organization`,
+        },
+      },
+    ],
+  };
+}
+
 export function buildSiteJsonLd(siteBase: string, lang: Lang): Record<string, unknown> {
   const t = UI[lang];
   return {
@@ -11,7 +55,10 @@ export function buildSiteJsonLd(siteBase: string, lang: Lang): Record<string, un
         '@type': 'Organization',
         '@id': `${siteBase}/#organization`,
         name: SITE_LEGAL_META.siteName,
+        alternateName: ['atmacalog', 'Atmaca Log'],
         url: siteBase,
+        description: t.metaDescription,
+        sameAs: ['https://github.com/mertatmaca34/atmacalog'],
         logo: {
           '@type': 'ImageObject',
           url: `${siteBase}/logo-mark.png`,
@@ -33,6 +80,7 @@ export function buildSiteJsonLd(siteBase: string, lang: Lang): Record<string, un
         '@id': `${siteBase}/${lang}/#website`,
         url: `${siteBase}/${lang}/`,
         name: SITE_LEGAL_META.siteName,
+        alternateName: ['atmacalog', 'Atmaca Log'],
         description: t.metaDescription,
         inLanguage: lang,
         publisher: {

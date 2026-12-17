@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
 import { LANG_META, SUPPORTED_LANGS } from '../i18n/ui';
+import { buildRootJsonLd } from '../lib/seo';
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog.com';
+const rootJsonLd = buildRootJsonLd(siteBase);
 ---
 
 <!doctype html>
@@ -28,6 +30,7 @@ const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={`${siteBase}/og-default.png`} />
+    <script type="application/ld+json" set:html={JSON.stringify(rootJsonLd)} />
 
     <script is:inline>
       (function () {
@@ -117,8 +120,11 @@ const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog
     <main class="max-w-lg text-center">
       <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--al-accent)]">AtmacaLog</p>
       <h1 class="mt-3 text-xl font-semibold tracking-tight">
-        Select edition · Idioma · Sprache · Dil seçin
+        AtmacaLog — Multilingual AI &amp; Tech Research Network
       </h1>
+      <p class="mt-2 text-sm text-[#666666] dark:text-[#969696]">
+        Verified technology, software, and AI model briefs in 6 languages (EN · ES · DE · FR · PT · TR).
+      </p>
       <div class="mt-6 grid grid-cols-2 gap-2.5 font-mono text-xs sm:grid-cols-3">
         {
           SUPPORTED_LANGS.map((code) => (
