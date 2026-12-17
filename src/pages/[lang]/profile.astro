@@ -781,15 +781,56 @@ const signalIndex = langSignals.map((s) => ({
         renderProfileLists();
       });
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () {
-          renderProfileLists();
-          if (window.__atmacalogAuth) renderAuthDetails(window.__atmacalogAuth.getState());
-        });
-      } else {
-        renderProfileLists();
-        if (window.__atmacalogAuth) renderAuthDetails(window.__atmacalogAuth.getState());
+      function hydrateProfileMetaFromCache() {
+        if (!document.documentElement.classList.contains('al-has-auth')) return;
+        try {
+          let name = '';
+          let email = '';
+          let avatarUrl = '';
+          const hint = readJson('atmacalog-auth-profile', null);
+          if (hint) {
+            name = hint.displayName || '';
+            email = hint.email || '';
+            avatarUrl = hint.avatarUrl || '';
+          }
+          if (!name && !email) {
+            const auth = readJson('atmacalog-supabase-auth', null);
+            const u = auth && auth.user;
+            if (u) {
+              const m = u.user_metadata || {};
+              email = u.email || '';
+              name = m.full_name || m.name || m.user_name || (email ? email.split('@')[0] : '');
+              avatarUrl = m.avatar_url || m.picture || '';
+            }
+          }
+          renderAuthDetails({ user: { id: 'cached' }, displayName: name, email: email, avatarUrl: avatarUrl });
+          const mainEl = document.querySelector('main');
+          if (mainEl) {
+            mainEl.querySelectorAll('[data-user-name]').forEach(function (el) { el.textContent = name || email; });
+            mainEl.querySelectorAll('[data-user-email]').forEach(function (el) { el.textContent = email; });
+            const parts = String(name || email || 'U').trim().split(/\s+/).filter(Boolean);
+            const init = parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : String(name || email || 'U').slice(0, 2).toUpperCase();
+            mainEl.querySelectorAll('[data-user-initials]').forEach(function (el) {
+              el.textContent = init;
+              el.hidden = !!avatarUrl;
+            });
+            mainEl.querySelectorAll('[data-user-avatar]').forEach(function (img) {
+              if (avatarUrl) {
+                img.src = avatarUrl;
+                img.alt = name || 'Profile';
+                img.hidden = false;
+              }
+            });
+          }
+        } catch (_) {}
       }
+
+      renderProfileLists();
+      hydrateProfileMetaFromCache();
+      if (typeof window.__alSyncEarly === 'function') {
+        window.__alSyncEarly(document.querySelector('main'));
+      }
+      if (window.__atmacalogAuth) renderAuthDetails(window.__atmacalogAuth.getState());
     })();
   </script>
 </BaseLayout>

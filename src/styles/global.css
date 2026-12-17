@@ -224,3 +224,14 @@ html.al-has-auth [data-auth-guest] {
 html.al-has-auth #header-user-avatar[hidden] {
   display: flex !important;
 }
+
+html.al-has-auth main [data-auth-user][hidden] {
+  display: block !important;
+}
+
+/* Zero-FOUC client-hydrated lists: prevent 1-frame flash of unread / unfiltered defaults before inline sync */
+html.al-gundem-pending #gundem-items-list,
+html.al-feed-pending #feed-posts-list,
+html.al-rr-pending #rr-reading-assistant {
+  opacity: 0;
+}

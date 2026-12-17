@@ -129,6 +129,7 @@ const a = AUTH_UI[lang];
           </svg>
           <span
             data-notif-badge
+            hidden
             class="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-[var(--al-accent)] ring-2 ring-[#FAFAFA] dark:ring-[#111111]"
           ></span>
         </button>
@@ -480,6 +481,9 @@ const a = AUTH_UI[lang];
   </div>
   <script is:inline>
     (function () {
+      if (typeof window.__alSyncEarly === 'function') {
+        window.__alSyncEarly(document.querySelector('header'));
+      }
       if (!document.documentElement.classList.contains('al-has-auth')) return;
       try {
         let name = '';

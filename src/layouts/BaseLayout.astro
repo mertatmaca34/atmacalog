@@ -139,7 +139,98 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
               document.documentElement.classList.add('al-has-auth');
             }
           }
+
+          const readArr = JSON.parse(localStorage.getItem('atmacalog-read-v1') || '[]');
+          const saveArr = JSON.parse(localStorage.getItem('atmacalog-saves-v2') || '[]');
+          const hasReads = Array.isArray(readArr) && readArr.length > 0;
+          const hasSaves = Array.isArray(saveArr) && saveArr.length > 0;
+          let hasInterests = false;
+          try {
+            const intArr = JSON.parse(localStorage.getItem('atmacalog-interests-v1') || '[]');
+            hasInterests = Array.isArray(intArr) && intArr.length > 0;
+          } catch (_) {}
+          const storedProf = localStorage.getItem('atmacalog-profession') || '';
+          const hasProf = !!(storedProf && storedProf !== 'all');
+          const qs = window.location.search || '';
+          const hasUrlFilter = /(?:[?&])(q|tab|profession)=/.test(qs);
+
+          if (hasReads || hasSaves) {
+            document.documentElement.classList.add('al-gundem-pending');
+          }
+          if (hasReads || hasSaves || hasInterests || hasProf || hasUrlFilter) {
+            document.documentElement.classList.add('al-feed-pending');
+          }
+          if (hasReads || hasInterests || hasProf || hasUrlFilter) {
+            document.documentElement.classList.add('al-rr-pending');
+          }
         } catch (_) {}
+
+        window.__alSyncEarly = function (root) {
+          try {
+            const scope = root && typeof root.querySelectorAll === 'function' ? root : document;
+            let readsList = [];
+            let savesList = [];
+            let seenList = [];
+            try { readsList = JSON.parse(localStorage.getItem('atmacalog-read-v1') || '[]'); } catch (_) {}
+            try { savesList = JSON.parse(localStorage.getItem('atmacalog-saves-v2') || '[]'); } catch (_) {}
+            try { seenList = JSON.parse(localStorage.getItem('atmacalog-notifs-seen-v3') || '[]'); } catch (_) {}
+            const reads = new Set(Array.isArray(readsList) ? readsList : []);
+            const saves = new Set(Array.isArray(savesList) ? savesList : []);
+            const seenSet = new Set(Array.isArray(seenList) ? seenList : []);
+
+            scope.querySelectorAll('[data-save-btn]').forEach(function (btn) {
+              const tKey = btn.getAttribute('data-save-btn');
+              const active = saves.has(tKey);
+              btn.dataset.active = active ? 'true' : 'false';
+              btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+
+            scope.querySelectorAll('[data-signal-card]').forEach(function (card) {
+              const tKey = card.getAttribute('data-tkey');
+              card.dataset.read = reads.has(tKey) ? 'true' : 'false';
+            });
+
+            scope.querySelectorAll('[data-read-toggle]').forEach(function (btn) {
+              const tKey = btn.getAttribute('data-read-toggle');
+              const active = reads.has(tKey);
+              btn.dataset.active = active ? 'true' : 'false';
+              btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+              if (btn.hasAttribute('data-label-mark-read') || active) {
+                const lbl = active
+                  ? (btn.getAttribute('data-label-mark-unread') || 'Okunmadı yap')
+                  : (btn.getAttribute('data-label-mark-read') || 'Okundu işaretle');
+                btn.title = lbl;
+                btn.setAttribute('aria-label', lbl);
+              }
+            });
+
+            scope.querySelectorAll('[data-gundem-tkey], [data-notif-tkey]').forEach(function (el) {
+              const tKey = el.getAttribute('data-gundem-tkey') || el.getAttribute('data-notif-tkey');
+              el.dataset.read = reads.has(tKey) ? 'true' : 'false';
+            });
+
+            scope.querySelectorAll('[data-saved-total]').forEach(function (el) {
+              el.textContent = String(saves.size);
+            });
+
+            const badges = scope.querySelectorAll('[data-notif-badge]');
+            if (badges.length) {
+              const notifDropdownEl = document.getElementById('notif-dropdown');
+              const notifKeys = notifDropdownEl
+                ? (notifDropdownEl.getAttribute('data-notif-keys') || '').split(',').filter(Boolean)
+                : [];
+              const hasUnseenNotif = notifKeys.some(function (k) {
+                return !reads.has(k) && !seenSet.has(k);
+              });
+              badges.forEach(function (el) {
+                el.hidden = !hasUnseenNotif;
+              });
+            }
+            return { saves: saves, reads: reads };
+          } catch (_) {
+            return { saves: new Set(), reads: new Set() };
+          }
+        };
       })();
     </script>
   </head>
@@ -260,61 +351,12 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
         }
 
         function syncAllState() {
-          const saves = getSaves();
-          const reads = getReads();
-
-          // Update Save buttons
-          document.querySelectorAll('[data-save-btn]').forEach(function (btn) {
-            const tKey = btn.getAttribute('data-save-btn');
-            const active = saves.has(tKey);
-            btn.dataset.active = active ? 'true' : 'false';
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-
-          // Update Feed cards, read toggles, left gündem items, and latest dropdown items
-          document.querySelectorAll('[data-signal-card]').forEach(function (card) {
-            const tKey = card.getAttribute('data-tkey');
-            card.dataset.read = reads.has(tKey) ? 'true' : 'false';
-          });
-
-          document.querySelectorAll('[data-read-toggle]').forEach(function (btn) {
-            const tKey = btn.getAttribute('data-read-toggle');
-            const active = reads.has(tKey);
-            btn.dataset.active = active ? 'true' : 'false';
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            const lbl = active
-              ? (btn.getAttribute('data-label-mark-unread') || 'Okunmadı yap')
-              : (btn.getAttribute('data-label-mark-read') || 'Okundu işaretle');
-            btn.title = lbl;
-            btn.setAttribute('aria-label', lbl);
-          });
-
-          document.querySelectorAll('[data-gundem-tkey], [data-notif-tkey]').forEach(function (el) {
-            const tKey = el.getAttribute('data-gundem-tkey') || el.getAttribute('data-notif-tkey');
-            el.dataset.read = reads.has(tKey) ? 'true' : 'false';
-          });
-
-          // Update Saved badges in sidebar & preferences dropdown
-          document.querySelectorAll('[data-saved-total]').forEach(function (el) {
-            el.textContent = String(saves.size);
-          });
-
-          // Update latest-published unread dot based on unseen notification keys
-          const notifDropdownEl = document.getElementById('notif-dropdown');
-          const notifKeys = notifDropdownEl
-            ? (notifDropdownEl.getAttribute('data-notif-keys') || '').split(',').filter(Boolean)
-            : [];
-          const seenList = readJson(KEYS.notifsSeen, []);
-          const seenSet = new Set(Array.isArray(seenList) ? seenList : []);
-          const hasUnseenNotif = notifKeys.some(function (k) {
-            return !reads.has(k) && !seenSet.has(k);
-          });
-          document.querySelectorAll('[data-notif-badge]').forEach(function (el) {
-            el.hidden = !hasUnseenNotif;
-          });
+          const res = typeof window.__alSyncEarly === 'function'
+            ? window.__alSyncEarly(document)
+            : { saves: getSaves(), reads: getReads() };
 
           window.dispatchEvent(new CustomEvent('atmacalog:state-sync', {
-            detail: { saves, reads }
+            detail: { saves: res.saves, reads: res.reads }
           }));
         }
 
@@ -709,11 +751,8 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           }
         });
 
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initReadTrackingAndProgress);
-        } else {
-          initReadTrackingAndProgress();
-        }
+        initReadTrackingAndProgress();
+        document.documentElement.classList.remove('al-gundem-pending', 'al-feed-pending', 'al-rr-pending');
       })();
     </script>
 

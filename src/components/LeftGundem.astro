@@ -312,7 +312,10 @@ const hasMoreGundem = signals.length > initialSignals.length;
       }
       btns.forEach((b) => (b.dataset.active = b.getAttribute('data-gundem-window') === 'week' ? 'true' : 'false'));
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGundemWindow);
-    else initGundemWindow();
+    initGundemWindow();
+    if (typeof window.__alSyncEarly === 'function') {
+      window.__alSyncEarly(document.getElementById('left-gundem-sidebar'));
+    }
+    document.documentElement.classList.remove('al-gundem-pending');
   })();
 </script>

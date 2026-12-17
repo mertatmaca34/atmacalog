@@ -538,6 +538,8 @@ const t = UI[lang];
 
         if (typeof window.__atmacalogSyncDom === 'function') {
           window.__atmacalogSyncDom();
+        } else if (typeof window.__alSyncEarly === 'function') {
+          window.__alSyncEarly(feedList);
         }
 
         // If the viewport is large enough that sentinel is already visible, load one more batch automatically
@@ -651,6 +653,8 @@ const t = UI[lang];
 
         if (typeof window.__atmacalogSyncDom === 'function') {
           window.__atmacalogSyncDom();
+        } else if (typeof window.__alSyncEarly === 'function') {
+          window.__alSyncEarly(feedList);
         }
 
         if (renderedCount < filteredCards.length && sentinelNearViewport()) {
