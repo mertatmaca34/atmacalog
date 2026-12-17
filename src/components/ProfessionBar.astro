@@ -348,7 +348,7 @@ const t = UI[lang];
         const titleA = document.createElement('a');
         titleA.href = detailHref;
         titleA.setAttribute('data-read-link', it.k);
-        titleA.className = 'al-card-title block transition-colors transition-opacity hover:opacity-85';
+        titleA.className = 'al-card-title block transition-opacity hover:opacity-85';
         titleA.textContent = it.t;
         h2.appendChild(titleA);
         art.appendChild(h2);
@@ -737,12 +737,23 @@ const t = UI[lang];
       if (searchInput) {
         searchInput.addEventListener('input', function () {
           query = searchInput.value || '';
+          try {
+            const url = new URL(window.location.href);
+            if (query.trim()) url.searchParams.set('q', query.trim());
+            else url.searchParams.delete('q');
+            window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+          } catch (_) {}
           applyAll(false);
         });
         searchInput.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
             searchInput.value = '';
             query = '';
+            try {
+              const url = new URL(window.location.href);
+              url.searchParams.delete('q');
+              window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+            } catch (_) {}
             applyAll(false);
           }
         });
@@ -818,6 +829,11 @@ const t = UI[lang];
 
       try {
         const params = new URLSearchParams(window.location.search);
+        const urlQ = params.get('q');
+        if (urlQ && searchInput) {
+          searchInput.value = urlQ;
+          query = urlQ;
+        }
         const urlTab = params.get('tab');
         if (urlTab && ['foryou', 'saved'].includes(urlTab)) activeTab = urlTab;
         const urlProf = params.get('profession');

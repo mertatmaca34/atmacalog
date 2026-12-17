@@ -1,4 +1,5 @@
 ---
+import { LEGAL_CONTENT } from '../data/legal';
 import { getPreparedRightRailData, RIGHT_RAIL_COPY } from '../data/right-rail';
 import { UI, type Lang } from '../i18n/ui';
 import type { SignalData } from '../lib/signals';
@@ -22,7 +23,7 @@ const {
 <aside
   id="right-rail-sidebar"
   tabindex="-1"
-  class="al-scroll-pane hidden w-[290px] shrink-0 border-l border-[#E6E6E6] px-5 py-5 focus:outline-none xl:block xl:h-full xl:overflow-y-auto xl:overscroll-y-contain dark:border-[#1E1E1E]"
+  class="al-scroll-pane hidden w-[290px] shrink-0 border-l border-[#E6E6E6] px-5 py-5 focus:outline-none xl:block xl:h-full xl:overflow-y-auto xl:overscroll-y-contain dark:border-[#222222]"
 >
   <div class="space-y-4 pb-4">
     <!-- Module 1: Compact Current Top 5 AI Models Leaderboard -->
@@ -163,16 +164,31 @@ const {
         </ul>
     </section>
 
-    <!-- Compact Trust & Methodology Note -->
-    <p class="px-1 text-[10.5px] leading-relaxed text-[#828282] dark:text-[#606060]">
-      {copy.trustNote.summary} ·{' '}
-      <a
-        href={`/${lang}/legal/ai-transparency/`}
-        class="underline decoration-current/40 underline-offset-2 transition-colors hover:text-[#141414] dark:hover:text-[#D4D4D4]"
-      >
-        {copy.trustNote.transparencyLink}
-      </a>
-    </p>
+    <!-- Compact Trust & Methodology Note + Quick Legal Links -->
+    <div class="space-y-1.5 px-1 text-[10.5px] leading-relaxed text-[#828282] dark:text-[#666666]">
+      <p>
+        {copy.trustNote.summary} ·{' '}
+        <a
+          href={`/${lang}/legal/ai-transparency/`}
+          class="underline decoration-current/40 underline-offset-2 transition-colors hover:text-[#141414] dark:hover:text-[#D4D4D4]"
+        >
+          {copy.trustNote.transparencyLink}
+        </a>
+      </p>
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <a href={`/${lang}/legal/notice/`} class="transition-colors hover:text-[#141414] dark:hover:text-[#D4D4D4]">
+          {LEGAL_CONTENT[lang].notice.navLabel}
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href={`/${lang}/legal/privacy/`} class="transition-colors hover:text-[#141414] dark:hover:text-[#D4D4D4]">
+          {LEGAL_CONTENT[lang].privacy.navLabel}
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href={`/${lang}/legal/contact/`} class="transition-colors hover:text-[#141414] dark:hover:text-[#D4D4D4]">
+          {LEGAL_CONTENT[lang].contact.navLabel}
+        </a>
+      </p>
+    </div>
   </div>
 </aside>
 

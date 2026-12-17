@@ -136,7 +136,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           <slot />
         </div>
 
-        <footer class="mt-8 border-t border-[#E6E6E6] bg-[#FAFAFA] dark:border-[#222222] dark:bg-[#111111]">
+        <footer class="mt-4 border-t border-[#E6E6E6] bg-[#FAFAFA] dark:border-[#222222] dark:bg-[#111111]">
           <div
             class:list={[
               'mx-auto flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 text-[11.5px] text-[#737373] sm:px-8',
@@ -181,7 +181,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
         const KEYS = {
           saves: 'atmacalog-saves-v2',
           reads: 'atmacalog-read-v1',
-          notifsRead: 'atmacalog-notifs-read-v2',
+          notifsSeen: 'atmacalog-notifs-seen-v3',
           theme: 'atmacalog-theme',
           sidebar: 'atmacalog-sidebar',
           lang: 'atmacalog-lang',
@@ -275,10 +275,18 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             el.textContent = String(saves.size);
           });
 
-          // Update latest-published unread dot
-          const notifsRead = readJson(KEYS.notifsRead, false);
+          // Update latest-published unread dot based on unseen notification keys
+          const notifDropdownEl = document.getElementById('notif-dropdown');
+          const notifKeys = notifDropdownEl
+            ? (notifDropdownEl.getAttribute('data-notif-keys') || '').split(',').filter(Boolean)
+            : [];
+          const seenList = readJson(KEYS.notifsSeen, []);
+          const seenSet = new Set(Array.isArray(seenList) ? seenList : []);
+          const hasUnseenNotif = notifKeys.some(function (k) {
+            return !reads.has(k) && !seenSet.has(k);
+          });
           document.querySelectorAll('[data-notif-badge]').forEach(function (el) {
-            el.hidden = !!notifsRead;
+            el.hidden = !hasUnseenNotif;
           });
 
           window.dispatchEvent(new CustomEvent('atmacalog:state-sync', {
@@ -324,14 +332,23 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           }
         });
 
-        // Dropdown helpers (Latest Briefs, Reader Preferences & Editor Actions)
+        // Dropdown helpers (Latest Briefs, Mobile Search, Reader Preferences & Editor Actions)
         const notifBtn = document.getElementById('notif-toggle-btn');
         const notifMenu = document.getElementById('notif-dropdown');
         const profileBtn = document.getElementById('profile-toggle-btn');
         const profileMenu = document.getElementById('profile-dropdown');
+        const mobileSearchBtn = document.getElementById('mobile-search-toggle');
+        const globalSearchContainer = document.getElementById('global-search-container');
+        const globalSearchForm = document.getElementById('global-search-form');
+        const globalSearchInput = document.getElementById('global-search-input');
         const langToggleBtn = document.getElementById('lang-dropdown-toggle');
         const langMenu = document.getElementById('lang-dropdown-menu');
         const langChevron = langToggleBtn ? langToggleBtn.querySelector('[data-lang-chevron]') : null;
+
+        function closeMobileSearch() {
+          if (globalSearchContainer) globalSearchContainer.classList.add('hidden');
+          if (mobileSearchBtn) mobileSearchBtn.setAttribute('aria-expanded', 'false');
+        }
 
         function closeLangDropdown() {
           if (langMenu) langMenu.hidden = true;
@@ -350,9 +367,50 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
 
         function closeMenus() {
           if (notifMenu) notifMenu.hidden = true;
+          if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
           if (profileMenu) profileMenu.hidden = true;
+          if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+          closeMobileSearch();
           closeLangDropdown();
           closeEditorMenus();
+        }
+
+        if (mobileSearchBtn && globalSearchContainer) {
+          mobileSearchBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const willOpen = globalSearchContainer.classList.contains('hidden');
+            closeMenus();
+            if (willOpen) {
+              closeMobileSidebar();
+              globalSearchContainer.classList.remove('hidden');
+              mobileSearchBtn.setAttribute('aria-expanded', 'true');
+              if (globalSearchInput) {
+                setTimeout(function () {
+                  globalSearchInput.focus();
+                }, 10);
+              }
+            }
+          });
+        }
+
+        if (globalSearchForm && globalSearchInput) {
+          globalSearchForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const val = (globalSearchInput.value || '').trim();
+            if (document.getElementById('feed-posts-list')) {
+              if (!val && window.innerWidth < 640) closeMobileSearch();
+              globalSearchInput.blur();
+              return;
+            }
+            const homeHref = globalSearchForm.getAttribute('data-home-href') || '/';
+            window.location.href = val ? (homeHref + '?q=' + encodeURIComponent(val)) : homeHref;
+          });
+          globalSearchInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && window.innerWidth < 640 && globalSearchContainer && !globalSearchContainer.classList.contains('hidden')) {
+              closeMobileSearch();
+              if (mobileSearchBtn) mobileSearchBtn.focus();
+            }
+          });
         }
 
         if (notifBtn && notifMenu) {
@@ -362,6 +420,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             closeMenus();
             if (willOpen) closeMobileSidebar();
             notifMenu.hidden = !willOpen;
+            notifBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
           });
         }
 
@@ -372,6 +431,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             closeMenus();
             if (willOpen) closeMobileSidebar();
             profileMenu.hidden = !willOpen;
+            profileBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
           });
         }
 
@@ -399,12 +459,24 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
         document.addEventListener('click', function (e) {
           if (notifMenu && !notifMenu.hidden && !notifMenu.contains(e.target) && e.target !== notifBtn) {
             notifMenu.hidden = true;
+            if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
           }
           if (profileMenu && !profileMenu.hidden && !profileMenu.contains(e.target) && e.target !== profileBtn) {
             profileMenu.hidden = true;
+            if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
             closeLangDropdown();
           } else if (langMenu && !langMenu.hidden && !e.target.closest('[data-lang-dropdown]')) {
             closeLangDropdown();
+          }
+          if (
+            globalSearchContainer &&
+            window.innerWidth < 640 &&
+            !globalSearchContainer.classList.contains('hidden') &&
+            !globalSearchContainer.contains(e.target) &&
+            e.target !== mobileSearchBtn &&
+            (!mobileSearchBtn || !mobileSearchBtn.contains(e.target))
+          ) {
+            closeMobileSearch();
           }
           if (!e.target.closest('[data-editor-menu-wrap]')) {
             closeEditorMenus();
@@ -509,7 +581,13 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           }
 
           if (e.target.closest('[data-mark-notifs-read]')) {
-            writeJson(KEYS.notifsRead, true);
+            const notifDropdownEl = document.getElementById('notif-dropdown');
+            const notifKeys = notifDropdownEl
+              ? (notifDropdownEl.getAttribute('data-notif-keys') || '').split(',').filter(Boolean)
+              : [];
+            const prevSeen = readJson(KEYS.notifsSeen, []);
+            const merged = Array.from(new Set([...(Array.isArray(prevSeen) ? prevSeen : []), ...notifKeys])).slice(-50);
+            writeJson(KEYS.notifsSeen, merged);
             syncAllState();
             return;
           }
