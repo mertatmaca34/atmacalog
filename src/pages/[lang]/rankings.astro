@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelRankingChart from '../../components/ModelRankingChart.astro';
+import ValueRankingChart from '../../components/ValueRankingChart.astro';
 import {
   buildSignalSourceUrlMap,
   MEDIA_LEADERBOARDS,
@@ -9,7 +10,9 @@ import {
   RANKING_COPY,
   resolveModelPublisherUrl,
   TRACKED_PENDING_MODELS,
+  VALUE_RANKING_COPY,
   type ModelRankingCategory,
+  type RankingsPageTab,
 } from '../../data/model-rankings';
 import { formatSignalDate, SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
 import {
@@ -43,7 +46,9 @@ const slugByTranslationKey = new Map<string, string>(
 );
 const sourceUrlByKey = buildSignalSourceUrlMap(langSignals);
 const categoryOrder: ModelRankingCategory[] = ['llm', 'video', 'image', 'audio', 'decision'];
+const tabOrder: RankingsPageTab[] = ['llm', 'value', 'video', 'image', 'audio', 'decision'];
 const catCopy = MODEL_CATEGORY_COPY[lang];
+const valueCopy = VALUE_RANKING_COPY[lang];
 ---
 
 <BaseLayout
@@ -66,18 +71,22 @@ const catCopy = MODEL_CATEGORY_COPY[lang];
 
       <nav class="flex flex-wrap items-center gap-1.5" aria-label={copy.navLabel}>
         {
-          categoryOrder.map((cat) => (
+          tabOrder.map((tabKey) => (
             <button
               type="button"
-              data-rankings-tab={cat}
-              data-active={cat === 'llm' ? 'true' : 'false'}
+              data-rankings-tab={tabKey}
+              data-active={tabKey === 'llm' ? 'true' : 'false'}
               class="cursor-pointer rounded-full border border-[#E2E2E2] bg-[#FFFFFF] px-3 py-1 text-[12px] font-medium text-[#525252] transition-colors hover:border-[#C4C4C4] data-[active=true]:border-[var(--al-accent-border)] data-[active=true]:bg-[var(--al-accent-soft)] data-[active=true]:text-[var(--al-accent)] dark:border-[#262626] dark:bg-[#161616] dark:text-[#A3A3A3]"
             >
-              {catCopy[cat].tabLabel}
+              {tabKey === 'value' ? valueCopy.tabLabel : catCopy[tabKey].tabLabel}
             </button>
           ))
         }
       </nav>
+    </div>
+
+    <div data-rankings-panel="value" hidden>
+      <ValueRankingChart lang={lang} signals={langSignals} />
     </div>
 
     {
@@ -212,7 +221,7 @@ const catCopy = MODEL_CATEGORY_COPY[lang];
     <script is:inline>
       (function () {
         function activateTab(tab) {
-          var valid = ['llm', 'video', 'image', 'audio', 'decision'];
+          var valid = ['llm', 'value', 'video', 'image', 'audio', 'decision'];
           if (valid.indexOf(tab) === -1) tab = 'llm';
           document.querySelectorAll('[data-rankings-tab]').forEach(function (btn) {
             btn.setAttribute('data-active', btn.getAttribute('data-rankings-tab') === tab ? 'true' : 'false');

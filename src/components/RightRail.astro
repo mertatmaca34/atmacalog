@@ -14,6 +14,7 @@ const t = UI[lang];
 const copy = RIGHT_RAIL_COPY[lang];
 const {
   top5Models,
+  top5ValueModels,
   modelTimeline,
   highUnreadDefault,
   safeAssistantJson,
@@ -65,6 +66,59 @@ const {
                   </span>
                   <span class="shrink-0 font-mono text-[11px] font-semibold tabular-nums text-[#262626] dark:text-[#EAEAEA]">
                     {row.model.indexScore}
+                  </span>
+                </div>
+                <div class="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#ECECEC] dark:bg-[#232323]">
+                  <div
+                    class="h-full rounded-full transition-all"
+                    style={`width: ${pct}%; background-color: ${row.model.labColor};`}
+                  />
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Module 2: Compact Top 5 Price/Performance (En F/P Modeller) -->
+    <section class="rounded-xl border border-[#E6E6E6] bg-[#FFFFFF] p-3.5 dark:border-[#222222] dark:bg-[#151515]">
+      <a
+        href={`/${lang}/rankings/?tab=value`}
+        class="group block rounded-md transition-opacity hover:opacity-85"
+      >
+        <p class="flex items-center justify-between font-mono text-[9.5px] font-medium whitespace-nowrap uppercase tracking-[0.09em] text-[var(--al-accent)]">
+          <span>{copy.valueRanking.eyebrow}</span>
+          <span aria-hidden="true" class="text-[10px] opacity-70 transition-transform group-hover:translate-x-0.5">↗</span>
+        </p>
+        <h2 class="mt-0.5 truncate text-[12.5px] font-semibold whitespace-nowrap tracking-tight text-[#141414] dark:text-[#F2F2F2]">
+          {copy.valueRanking.title}
+        </h2>
+      </a>
+
+      <ul class="mt-2.5 space-y-1.5">
+        {
+          top5ValueModels.map(({ row, href, priceLabel, pct }) => (
+            <li>
+              <a
+                href={href}
+                class="group block rounded-md px-1.5 py-1 transition-colors hover:bg-[#F5F5F5] dark:hover:bg-[#1C1C1C]"
+              >
+                <div class="flex items-center justify-between gap-2 text-[11.5px]">
+                  <span class="flex min-w-0 items-center gap-1.5">
+                    <span class="font-mono text-[10px] font-semibold text-[#7A7A7A] dark:text-[#737373]">
+                      #{row.rank}
+                    </span>
+                    <span
+                      class="h-2 w-2 shrink-0 rounded-full"
+                      style={`background-color: ${row.model.labColor};`}
+                    />
+                    <span class="truncate font-medium text-[#1F1F1F] transition-colors group-hover:text-[var(--al-accent)] dark:text-[#E2E2E2]">
+                      {row.model.shortName}
+                    </span>
+                  </span>
+                  <span class="shrink-0 font-mono text-[10.5px] tabular-nums text-[#525252] dark:text-[#BDBDBD]">
+                    {priceLabel} · <strong class="font-semibold text-[#141414] dark:text-[#F2F2F2]">{row.model.indexScore}</strong>
                   </span>
                 </div>
                 <div class="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#ECECEC] dark:bg-[#232323]">

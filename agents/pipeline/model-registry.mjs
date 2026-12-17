@@ -93,18 +93,52 @@ export function upsertModelRegistryEntry(entry, registryPath = DEFAULT_REGISTRY_
   return registry;
 }
 
+export function findVerifiedAaMetricMatch(aaEntries, model) {
+  if (!Array.isArray(aaEntries) || !aaEntries.length || !model?.name) return null;
+  const target = normalizeModelKey(model.name);
+  const exact = aaEntries.find(
+    (e) => normalizeModelKey(e.name) === target || normalizeModelKey(e.rawName) === target
+  );
+  if (exact) return exact;
+
+  const trimmedTarget = normalizeModelKey(model.name.replace(/[- ](?:max|pro)$/i, ''));
+  if (trimmedTarget && typeof model.indexScore === 'number') {
+    const scoreMatched = aaEntries.find(
+      (e) => normalizeModelKey(e.name) === trimmedTarget && e.indexScore === model.indexScore
+    );
+    if (scoreMatched) return scoreMatched;
+  }
+  return null;
+}
+
 export function syncExistingPendingModelsWithAa(aaEntries, registryPath = DEFAULT_REGISTRY_PATH) {
   if (!Array.isArray(aaEntries) || !aaEntries.length) return { updated: [] };
   const registry = loadModelRegistry(registryPath);
   const updated = [];
 
   for (const model of registry.models || []) {
-    if (typeof model.indexScore === 'number') continue;
-    const match = findAaModelMatch(aaEntries, model.name);
-    if (match && typeof match.indexScore === 'number') {
-      model.indexScore = match.indexScore;
-      model.effortLabel = match.effortLabel || model.effortLabel || 'high';
-      updated.push({ id: model.id, name: model.name, indexScore: match.indexScore });
+    if (typeof model.indexScore !== 'number') {
+      const match = findAaModelMatch(aaEntries, model.name);
+      if (match && typeof match.indexScore === 'number') {
+        model.indexScore = match.indexScore;
+        model.effortLabel = match.effortLabel || model.effortLabel || 'high';
+        if (typeof match.blendedPriceUsd === 'number' && match.blendedPriceUsd > 0) {
+          model.blendedPriceUsd = match.blendedPriceUsd;
+        }
+        updated.push({ id: model.id, name: model.name, indexScore: match.indexScore, blendedPriceUsd: model.blendedPriceUsd ?? null });
+      }
+      continue;
+    }
+
+    const metricMatch = findVerifiedAaMetricMatch(aaEntries, model);
+    if (
+      metricMatch &&
+      typeof metricMatch.blendedPriceUsd === 'number' &&
+      metricMatch.blendedPriceUsd > 0 &&
+      model.blendedPriceUsd !== metricMatch.blendedPriceUsd
+    ) {
+      model.blendedPriceUsd = metricMatch.blendedPriceUsd;
+      updated.push({ id: model.id, name: model.name, indexScore: model.indexScore, blendedPriceUsd: model.blendedPriceUsd });
     }
   }
 
@@ -415,6 +449,9 @@ export async function syncModelRegistryFromBundle(
     releaseDate: enSignal.publishedAt,
     indexScore: typeof aaIndexScore === 'number' ? aaIndexScore : null,
     effortLabel: typeof aaIndexScore === 'number' ? (effortLabel || 'high') : null,
+    ...(typeof aaMatch?.blendedPriceUsd === 'number' && aaMatch.blendedPriceUsd > 0
+      ? { blendedPriceUsd: aaMatch.blendedPriceUsd }
+      : {}),
     translationKey: enSignal.translationKey,
     highlight: buildHighlightMapFromBundle(bundle),
   };

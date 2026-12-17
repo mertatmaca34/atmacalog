@@ -1,15 +1,23 @@
 import {
   computeRankingSnapshots,
+  computeValueRankings,
+  formatPriceUsd,
+  formatValueRatio,
   getLatestModelReleases,
   LATEST_MODELS_PAGE_COPY,
   MODEL_RELEASES,
   type RankedModelRow,
+  type ValueRankedModelRow,
 } from './model-rankings';
 import { formatSignalDate, UI, type Lang, type ProfessionKey } from '../i18n/ui';
 import { getSubtopicsForSignal, STRENGTH_RANK, type SignalData } from '../lib/signals';
 
 export interface RightRailCopy {
   miniRanking: {
+    eyebrow: string;
+    title: string;
+  };
+  valueRanking: {
     eyebrow: string;
     title: string;
   };
@@ -34,6 +42,10 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       eyebrow: 'BEST AI MODELS',
       title: 'Top 5 AI Models',
     },
+    valueRanking: {
+      eyebrow: 'PRICE / PERFORMANCE',
+      title: 'Best Value Models',
+    },
     models: {
       eyebrow: 'NEW RELEASES',
       title: 'Latest Model Releases',
@@ -52,6 +64,10 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     miniRanking: {
       eyebrow: 'MEJORES MODELOS',
       title: 'Top 5 Modelos IA',
+    },
+    valueRanking: {
+      eyebrow: 'CALIDAD / PRECIO',
+      title: 'Modelos Calidad/Precio',
     },
     models: {
       eyebrow: 'ÚLTIMOS LANZAMIENTOS',
@@ -72,6 +88,10 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       eyebrow: 'BESTE KI-MODELLE',
       title: 'Top 5 KI-Modelle',
     },
+    valueRanking: {
+      eyebrow: 'PREIS / LEISTUNG',
+      title: 'Top Preis-Leistung',
+    },
     models: {
       eyebrow: 'NEUE RELEASES',
       title: 'Neueste KI-Modelle',
@@ -90,6 +110,10 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     miniRanking: {
       eyebrow: 'MEILLEURS MODÈLES',
       title: 'Top 5 Modèles IA',
+    },
+    valueRanking: {
+      eyebrow: 'QUALITÉ / PRIX',
+      title: 'Meilleurs Rapport Q/P',
     },
     models: {
       eyebrow: 'DERNIÈRES SORTIES',
@@ -110,6 +134,10 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
       eyebrow: 'MELHORES MODELOS',
       title: 'Top 5 Modelos IA',
     },
+    valueRanking: {
+      eyebrow: 'CUSTO / BENEFÍCIO',
+      title: 'Top Custo-Benefício',
+    },
     models: {
       eyebrow: 'LANÇAMENTOS',
       title: 'Modelos Recentes',
@@ -128,6 +156,10 @@ export const RIGHT_RAIL_COPY: Record<Lang, RightRailCopy> = {
     miniRanking: {
       eyebrow: 'EN İYİ MODELLER',
       title: 'Güncel Top 5 Model',
+    },
+    valueRanking: {
+      eyebrow: 'FİYAT / PERFORMANS',
+      title: 'En F/P Modeller',
     },
     models: {
       eyebrow: 'SON ÇIKANLAR',
@@ -173,6 +205,13 @@ export interface RightRailPriorityPreview {
 
 export interface RightRailPreparedData {
   top5Models: Array<{ row: RankedModelRow; href: string; pct: number }>;
+  top5ValueModels: Array<{
+    row: ValueRankedModelRow;
+    href: string;
+    priceLabel: string;
+    ratioLabel: string;
+    pct: number;
+  }>;
   modelTimeline: RightRailModelDateItem[];
   highUnreadDefault: RightRailPriorityPreview[];
   safeAssistantJson: string;
@@ -205,6 +244,24 @@ export function getPreparedRightRailData(
       row,
       href: slug ? `/${lang}/${slug}/` : `/${lang}/rankings/`,
       pct: Math.min(100, Math.round((row.model.indexScore / leaderScore) * 100)),
+    };
+  });
+
+  const valueStandings = computeValueRankings();
+  const topValueRatio = Math.max(valueStandings[0]?.valueRatio ?? 1, 1);
+  const top5ValueModels = valueStandings.slice(0, 5).map((row) => {
+    const slug = slugByTranslationKey.get(row.model.translationKey);
+    // Log-compressed bar width so both 530x and 45x remain readable visually
+    const pct = Math.max(
+      18,
+      Math.min(100, Math.round((Math.log10(row.valueRatio + 1) / Math.log10(topValueRatio + 1)) * 100))
+    );
+    return {
+      row,
+      href: slug ? `/${lang}/${slug}/` : `/${lang}/rankings/?tab=value`,
+      priceLabel: formatPriceUsd(row.blendedPriceUsd),
+      ratioLabel: `${formatValueRatio(row.valueRatio)} pt/$`,
+      pct,
     };
   });
 
@@ -268,6 +325,7 @@ export function getPreparedRightRailData(
 
   const result: RightRailPreparedData = {
     top5Models,
+    top5ValueModels,
     modelTimeline,
     highUnreadDefault,
     safeAssistantJson: JSON.stringify(assistantPayload).replace(/</g, '\\u003c'),

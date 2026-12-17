@@ -6,6 +6,7 @@ import mediaRegistryData from './media-models-registry.json';
 export type EffortLabel = 'high' | 'xhigh' | 'max';
 export type MediaCategory = 'video' | 'image' | 'audio' | 'decision';
 export type ModelRankingCategory = 'llm' | MediaCategory;
+export type RankingsPageTab = ModelRankingCategory | 'value';
 
 export interface MediaModelEntry {
   rank: number;
@@ -45,6 +46,7 @@ export interface RegistryModelRecord {
   releaseDate: string;
   indexScore: number | null;
   effortLabel: EffortLabel | null;
+  blendedPriceUsd?: number | null;
   translationKey: string;
   highlight: Record<Lang, string>;
 }
@@ -58,6 +60,7 @@ export interface ModelReleaseEntry {
   releaseDate: string;
   indexScore: number;
   effortLabel: EffortLabel;
+  blendedPriceUsd?: number | null;
   translationKey: string;
   highlight: Record<Lang, string>;
 }
@@ -1180,3 +1183,175 @@ export function getLatestModelReleases(
   items.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.name.localeCompare(b.name));
   return items;
 }
+
+export interface ValueRankedModelRow {
+  rank: number;
+  model: ModelReleaseEntry & { blendedPriceUsd: number };
+  blendedPriceUsd: number;
+  valueRatio: number;
+  isParetoFrontier: boolean;
+}
+
+export function formatPriceUsd(price: number): string {
+  if (!Number.isFinite(price)) return '--';
+  if (price < 0.2) return `$${price.toFixed(3).replace(/0$/, '')}`;
+  return `$${price.toFixed(2)}`;
+}
+
+export function formatValueRatio(ratio: number): string {
+  if (!Number.isFinite(ratio)) return '--';
+  return ratio >= 100 ? ratio.toFixed(0) : ratio.toFixed(1);
+}
+
+export function computeValueRankings(): ValueRankedModelRow[] {
+  const priced = MODEL_RELEASES.filter(
+    (m): m is ModelReleaseEntry & { blendedPriceUsd: number } =>
+      typeof m.blendedPriceUsd === 'number' && Number.isFinite(m.blendedPriceUsd) && m.blendedPriceUsd > 0
+  );
+
+  // Compute Pareto frontier (ascending price, strictly improving AA Index score)
+  const byPrice = [...priced].sort(
+    (a, b) => a.blendedPriceUsd - b.blendedPriceUsd || b.indexScore - a.indexScore
+  );
+  const paretoIds = new Set<string>();
+  let bestScore = -Infinity;
+  for (const m of byPrice) {
+    if (m.indexScore > bestScore) {
+      paretoIds.add(m.id);
+      bestScore = m.indexScore;
+    }
+  }
+
+  // Sort leaderboard descending by points per $1 / 1M blended tokens (Index / $/1M)
+  const ranked = [...priced].sort((a, b) => {
+    const va = a.indexScore / a.blendedPriceUsd;
+    const vb = b.indexScore / b.blendedPriceUsd;
+    if (Math.abs(vb - va) > 1e-6) return vb - va;
+    if (b.indexScore !== a.indexScore) return b.indexScore - a.indexScore;
+    return a.blendedPriceUsd - b.blendedPriceUsd;
+  });
+
+  return ranked.map((model, idx) => ({
+    rank: idx + 1,
+    model,
+    blendedPriceUsd: model.blendedPriceUsd,
+    valueRatio: model.indexScore / model.blendedPriceUsd,
+    isParetoFrontier: paretoIds.has(model.id),
+  }));
+}
+
+export interface ValueRankingCopy {
+  tabLabel: string;
+  eyebrow: string;
+  chartTitle: string;
+  chartSubtitle: string;
+  listTitle: string;
+  xAxisLabel: string;
+  yAxisLabel: string;
+  paretoLegend: string;
+  otherLegend: string;
+  priceCol: string;
+  scoreCol: string;
+  valueCol: string;
+  paretoBadge: string;
+  formulaNote: string;
+}
+
+export const VALUE_RANKING_COPY: Record<Lang, ValueRankingCopy> = {
+  en: {
+    tabLabel: 'Best Value',
+    eyebrow: 'PRICE / PERFORMANCE',
+    chartTitle: 'Price vs. Performance Frontier (USD / 1M Tokens vs. AA Index v5)',
+    chartSubtitle: 'Log-scale blended cost against Intelligence Index v5. Dashed line connects Pareto-optimal models.',
+    listTitle: 'Best Value AI Models',
+    xAxisLabel: 'Blended Price ($ / 1M tokens, log)',
+    yAxisLabel: 'AA Index v5',
+    paretoLegend: 'Pareto Frontier',
+    otherLegend: 'Tracked Models',
+    priceCol: 'Price ($/1M)',
+    scoreCol: 'AA Index v5',
+    valueCol: 'Value (Pts/$)',
+    paretoBadge: 'Frontier',
+    formulaNote: 'Ranked by Intelligence Index v5 points per $1 / 1M blended tokens from Artificial Analysis.',
+  },
+  es: {
+    tabLabel: 'Mejor Calidad/Precio',
+    eyebrow: 'CALIDAD / PRECIO',
+    chartTitle: 'Frontera Calidad-Precio (USD / 1M tokens vs. AA Index v5)',
+    chartSubtitle: 'Coste mixto (escala logarítmica) frente al Intelligence Index v5. La línea marca la frontera de Pareto.',
+    listTitle: 'Modelos con Mejor Calidad/Precio',
+    xAxisLabel: 'Precio mixto ($ / 1M tokens, log)',
+    yAxisLabel: 'AA Index v5',
+    paretoLegend: 'Frontera Pareto',
+    otherLegend: 'Otros modelos',
+    priceCol: 'Precio ($/1M)',
+    scoreCol: 'AA Index v5',
+    valueCol: 'Valor (Pts/$)',
+    paretoBadge: 'Frontera',
+    formulaNote: 'Ordenado por puntos AA Index v5 por cada $1 / 1M de tokens mixtos.',
+  },
+  de: {
+    tabLabel: 'Preis-Leistung',
+    eyebrow: 'PREIS / LEISTUNG',
+    chartTitle: 'Preis-Leistungs-Diagramm (USD / 1M Tokens vs. AA Index v5)',
+    chartSubtitle: 'Mischpreis (logarithmisch) gegen Intelligence Index v5. Gestrichelte Linie zeigt die Pareto-Front.',
+    listTitle: 'Top Preis-Leistungs-Modelle',
+    xAxisLabel: 'Mischpreis ($ / 1M Tokens, log)',
+    yAxisLabel: 'AA Index v5',
+    paretoLegend: 'Pareto-Front',
+    otherLegend: 'Weitere Modelle',
+    priceCol: 'Preis ($/1M)',
+    scoreCol: 'AA Index v5',
+    valueCol: 'Wert (Pkt/$)',
+    paretoBadge: 'Front',
+    formulaNote: 'Sortiert nach Intelligence-Index-Punkten pro 1 $ / 1M Mischtokens.',
+  },
+  fr: {
+    tabLabel: 'Rapport Qualité/Prix',
+    eyebrow: 'QUALITÉ / PRIX',
+    chartTitle: 'Courbe Qualité-Prix (USD / 1M jetons vs. AA Index v5)',
+    chartSubtitle: 'Coût mixte (échelle log) face à Intelligence Index v5. Pointillés : frontière de Pareto.',
+    listTitle: 'Meilleurs Modèles Qualité/Prix',
+    xAxisLabel: 'Prix mixte ($ / 1M jetons, log)',
+    yAxisLabel: 'AA Index v5',
+    paretoLegend: 'Frontière Pareto',
+    otherLegend: 'Autres modèles',
+    priceCol: 'Prix ($/1M)',
+    scoreCol: 'AA Index v5',
+    valueCol: 'Ratio (Pts/$)',
+    paretoBadge: 'Frontière',
+    formulaNote: 'Classé par points Intelligence Index v5 par dollar / 1M de jetons mixtes.',
+  },
+  pt: {
+    tabLabel: 'Custo-Benefício',
+    eyebrow: 'CUSTO / BENEFÍCIO',
+    chartTitle: 'Fronteira Custo-Benefício (USD / 1M tokens vs. AA Index v5)',
+    chartSubtitle: 'Preço misto (escala log) vs. Intelligence Index v5. Linha pontilhada mostra a fronteira de Pareto.',
+    listTitle: 'Melhores Modelos Custo-Benefício',
+    xAxisLabel: 'Preço misto ($ / 1M tokens, log)',
+    yAxisLabel: 'AA Index v5',
+    paretoLegend: 'Fronteira Pareto',
+    otherLegend: 'Outros modelos',
+    priceCol: 'Preço ($/1M)',
+    scoreCol: 'AA Index v5',
+    valueCol: 'Valor (Pts/$)',
+    paretoBadge: 'Fronteira',
+    formulaNote: 'Classificado por pontos AA Index v5 por cada US$ 1 / 1M de tokens mistos.',
+  },
+  tr: {
+    tabLabel: 'En F/P Modeller',
+    eyebrow: 'FİYAT / PERFORMANS',
+    chartTitle: 'Fiyat / Performans Grafiği ($ / 1M Token vs. AA Index v5)',
+    chartSubtitle: 'Karma token maliyeti (log ölçek) ve zeka puanı. Kesikli çizgi her fiyat bandındaki en verimli Pareto sınırını gösterir.',
+    listTitle: 'En F/P Modeller',
+    xAxisLabel: 'Karma Fiyat ($ / 1M token, log)',
+    yAxisLabel: 'AA Index v5',
+    paretoLegend: 'Pareto Sınırı (En Verimli)',
+    otherLegend: 'Diğer Modeller',
+    priceCol: 'Fiyat ($/1M)',
+    scoreCol: 'AA Index v5',
+    valueCol: 'F/P (Puan/$)',
+    paretoBadge: 'Verimli',
+    formulaNote: 'Sıralama, Artificial Analysis karma $1/1M token maliyeti başına düşen AA Index v5 puanına göredir.',
+  },
+};

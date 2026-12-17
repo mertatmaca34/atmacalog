@@ -1,0 +1,473 @@
+---
+import type { Lang } from '../i18n/ui';
+import {
+  buildSignalSourceUrlMap,
+  computeValueRankings,
+  formatPriceUsd,
+  formatValueRatio,
+  RANKING_BENCHMARK_META,
+  RANKING_COPY,
+  resolveModelPublisherUrl,
+  VALUE_RANKING_COPY,
+} from '../data/model-rankings';
+import type { SignalData } from '../lib/signals';
+
+interface Props {
+  lang: Lang;
+  signals: SignalData[];
+}
+
+const { lang, signals } = Astro.props;
+const copy = RANKING_COPY[lang];
+const vCopy = VALUE_RANKING_COPY[lang];
+const valueRows = computeValueRankings();
+
+const slugByTranslationKey = new Map<string, string>(
+  signals.filter((s) => s.lang === lang).map((s) => [s.translationKey, s.slug])
+);
+const sourceUrlByKey = buildSignalSourceUrlMap(signals);
+
+// Chart dimensions & coordinate mapping
+const W = 740;
+const H = 310;
+const PAD = { top: 20, right: 26, bottom: 42, left: 48 };
+const plotW = W - PAD.left - PAD.right;
+const plotH = H - PAD.top - PAD.bottom;
+
+const MIN_PRICE = 0.06;
+const MAX_PRICE = 32;
+const logMin = Math.log10(MIN_PRICE);
+const logMax = Math.log10(MAX_PRICE);
+
+const scores = valueRows.map((r) => r.model.indexScore);
+const minY = Math.max(15, Math.floor((Math.min(...scores, 20) - 4) / 10) * 10);
+const maxY = Math.min(80, Math.ceil((Math.max(...scores, 65) + 4) / 5) * 5);
+
+function xForPrice(price: number): number {
+  const clamped = Math.min(MAX_PRICE, Math.max(MIN_PRICE, price));
+  return PAD.left + ((Math.log10(clamped) - logMin) / (logMax - logMin)) * plotW;
+}
+
+function yForScore(score: number): number {
+  return PAD.top + ((maxY - score) / Math.max(1, maxY - minY)) * plotH;
+}
+
+const priceTicks = [0.1, 0.25, 0.5, 1, 2, 5, 10, 25];
+const scoreTicks: number[] = [];
+for (let s = minY; s <= maxY; s += 10) scoreTicks.push(s);
+
+// Sort Pareto points ascending by price for frontier curve
+const paretoPoints = valueRows
+  .filter((r) => r.isParetoFrontier)
+  .sort((a, b) => a.blendedPriceUsd - b.blendedPriceUsd);
+
+const frontierPolyline = paretoPoints
+  .map((r) => `${xForPrice(r.blendedPriceUsd).toFixed(1)},${yForScore(r.model.indexScore).toFixed(1)}`)
+  .join(' ');
+
+// Collision-aware compact labels: prioritize Pareto frontier + top value + top score models
+interface PlottedPoint {
+  rank: number;
+  id: string;
+  name: string;
+  shortName: string;
+  lab: string;
+  labColor: string;
+  price: number;
+  priceStr: string;
+  score: number;
+  ratioStr: string;
+  isPareto: boolean;
+  cx: number;
+  cy: number;
+  showLabel: boolean;
+  labelDx: number;
+  labelDy: number;
+  anchor: 'start' | 'end' | 'middle';
+  publisherUrl: string;
+  articleHref: string | null;
+}
+
+const sortedForPlacement = [...valueRows].sort((a, b) => {
+  if (a.isParetoFrontier !== b.isParetoFrontier) return a.isParetoFrontier ? -1 : 1;
+  return b.model.indexScore - a.model.indexScore;
+});
+
+const placedBoxes: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
+const pointsById = new Map<string, PlottedPoint>();
+
+const offsets: Array<{ dx: number; dy: number; anchor: 'start' | 'end' | 'middle' }> = [
+  { dx: 8, dy: -6, anchor: 'start' },
+  { dx: -8, dy: -6, anchor: 'end' },
+  { dx: 8, dy: 12, anchor: 'start' },
+  { dx: -8, dy: 12, anchor: 'end' },
+  { dx: 0, dy: -11, anchor: 'middle' },
+  { dx: 0, dy: 16, anchor: 'middle' },
+];
+
+for (const row of sortedForPlacement) {
+  const cx = xForPrice(row.blendedPriceUsd);
+  const cy = yForScore(row.model.indexScore);
+  const labelW = row.model.shortName.length * 6.2 + 8;
+  const labelH = 13;
+
+  let chosen: { dx: number; dy: number; anchor: 'start' | 'end' | 'middle' } | null = null;
+  for (const off of offsets) {
+    const tx = cx + off.dx;
+    const ty = cy + off.dy;
+    const x1 = off.anchor === 'start' ? tx : off.anchor === 'end' ? tx - labelW : tx - labelW / 2;
+    const x2 = x1 + labelW;
+    const y1 = ty - labelH + 2;
+    const y2 = ty + 2;
+    if (x1 < PAD.left + 2 || x2 > W - PAD.right - 2 || y1 < PAD.top + 2 || y2 > H - PAD.bottom - 2) {
+      continue;
+    }
+    const overlaps = placedBoxes.some(
+      (b) => !(x2 < b.x1 - 3 || x1 > b.x2 + 3 || y2 < b.y1 - 2 || y1 > b.y2 + 2)
+    );
+    if (!overlaps) {
+      placedBoxes.push({ x1, y1, x2, y2 });
+      chosen = off;
+      break;
+    }
+  }
+
+  const slug = slugByTranslationKey.get(row.model.translationKey);
+  pointsById.set(row.model.id, {
+    rank: row.rank,
+    id: row.model.id,
+    name: row.model.name,
+    shortName: row.model.shortName,
+    lab: row.model.lab,
+    labColor: row.model.labColor,
+    price: row.blendedPriceUsd,
+    priceStr: formatPriceUsd(row.blendedPriceUsd),
+    score: row.model.indexScore,
+    ratioStr: formatValueRatio(row.valueRatio),
+    isPareto: row.isParetoFrontier,
+    cx,
+    cy,
+    showLabel: chosen !== null,
+    labelDx: chosen?.dx ?? 8,
+    labelDy: chosen?.dy ?? -6,
+    anchor: chosen?.anchor ?? 'start',
+    publisherUrl: resolveModelPublisherUrl(
+      row.model.id,
+      row.model.lab,
+      row.model.translationKey,
+      sourceUrlByKey
+    ),
+    articleHref: slug ? `/${lang}/${slug}/` : null,
+  });
+}
+
+// Draw non-Pareto points first, Pareto points on top
+const plottedPoints = [...pointsById.values()].sort((a, b) =>
+  a.isPareto === b.isPareto ? b.rank - a.rank : a.isPareto ? 1 : -1
+);
+const tableRows = valueRows.map((row) => ({
+  row,
+  point: pointsById.get(row.model.id)!,
+}));
+const topReadout = tableRows[0]?.point;
+---
+
+<div class="space-y-5">
+  <!-- 1. Price vs Performance Scatter + Pareto Frontier Chart -->
+  <section
+    data-fp-chart-card
+    class="overflow-hidden rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] dark:border-[#2C2C2C] dark:bg-[#121212]"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCDCDC] bg-[#F6F7F8] px-3.5 py-2 dark:border-[#2A2A2A] dark:bg-[#181818]">
+      <div class="flex min-w-0 flex-wrap items-center gap-2">
+        <h2 class="text-[12.5px] font-semibold tracking-tight text-[#1A1A1A] dark:text-[#EAEAEA]">
+          {vCopy.chartTitle}
+        </h2>
+        <span class="text-[#CCCCCC] dark:text-[#3A3A3A]" aria-hidden="true">·</span>
+        <a
+          href={RANKING_BENCHMARK_META.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[11.5px] text-[#666666] underline decoration-[#CFCFCF] underline-offset-2 transition-colors hover:text-[#141414] dark:text-[#949494] dark:decoration-[#3A3A3A] dark:hover:text-[#F2F2F2]"
+        >
+          {RANKING_BENCHMARK_META.name} ↗
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 text-[11px] text-[#666666] dark:text-[#8E8E8E]">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block h-0 w-4 border-t-2 border-dashed border-[var(--al-accent)]"></span>
+          <span>{vCopy.paretoLegend}</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block h-2 w-2 rounded-full bg-[#8A8A8A]"></span>
+          <span>{vCopy.otherLegend}</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECECEC] bg-[#FAFAFA] px-3.5 py-1.5 text-[11.5px] text-[#666666] dark:border-[#222222] dark:bg-[#151515] dark:text-[#8E8E8E]">
+      <span>{vCopy.chartSubtitle}</span>
+      {topReadout && (
+        <span
+          data-fp-readout
+          data-default-text={`#1 ${topReadout.name} · ${topReadout.priceStr}/1M · ${topReadout.score} pt · ${topReadout.ratioStr} ${vCopy.valueCol}`}
+          class="font-mono text-[11px] font-medium text-[#141414] dark:text-[#E5E5E5]"
+        >
+          {`#1 ${topReadout.name} · ${topReadout.priceStr}/1M · ${topReadout.score} pt`}
+        </span>
+      )}
+    </div>
+
+    <div class="p-2.5 sm:p-3.5">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        class="h-auto w-full select-none"
+        role="img"
+        aria-label={vCopy.chartTitle}
+      >
+        {/* Horizontal Y gridlines (AA Index v5) */}
+        {scoreTicks.map((tick) => {
+          const y = yForScore(tick);
+          return (
+            <g>
+              <line
+                x1={PAD.left}
+                y1={y}
+                x2={W - PAD.right}
+                y2={y}
+                class="stroke-[#EAEAEA] dark:stroke-[#222222]"
+                stroke-width="1"
+              />
+              <text
+                x={PAD.left - 8}
+                y={y + 3.5}
+                text-anchor="end"
+                class="fill-[#737373] font-mono text-[10px] dark:fill-[#7A7A7A]"
+              >
+                {tick}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Vertical X gridlines (Log Blended Price USD) */}
+        {priceTicks.map((p) => {
+          const x = xForPrice(p);
+          const label = p < 1 ? `$${p.toFixed(2)}` : `$${p}`;
+          return (
+            <g>
+              <line
+                x1={x}
+                y1={PAD.top}
+                x2={x}
+                y2={H - PAD.bottom}
+                class="stroke-[#F0F0F0] dark:stroke-[#1E1E1E]"
+                stroke-width="1"
+              />
+              <text
+                x={x}
+                y={H - PAD.bottom + 16}
+                text-anchor="middle"
+                class="fill-[#737373] font-mono text-[10px] dark:fill-[#7A7A7A]"
+              >
+                {label}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Axes titles */}
+        <text
+          x={PAD.left + plotW / 2}
+          y={H - 6}
+          text-anchor="middle"
+          class="fill-[#7A7A7A] font-mono text-[10px] dark:fill-[#737373]"
+        >
+          {vCopy.xAxisLabel}
+        </text>
+        <text
+          x={14}
+          y={PAD.top + plotH / 2}
+          text-anchor="middle"
+          transform={`rotate(-90 14 ${PAD.top + plotH / 2})`}
+          class="fill-[#7A7A7A] font-mono text-[10px] dark:fill-[#737373]"
+        >
+          {vCopy.yAxisLabel}
+        </text>
+
+        {/* Pareto frontier dashed line */}
+        {paretoPoints.length >= 2 && (
+          <polyline
+            fill="none"
+            points={frontierPolyline}
+            stroke="var(--al-accent)"
+            stroke-width="1.75"
+            stroke-dasharray="5 4"
+            opacity="0.85"
+          />
+        )}
+
+        {/* Model scatter dots & labels */}
+        {plottedPoints.map((pt) => (
+          <g
+            data-fp-point
+            data-readout={`#${pt.rank} ${pt.name} · ${pt.priceStr}/1M · ${pt.score} pt · ${pt.ratioStr} pt/$`}
+            class="cursor-pointer"
+          >
+            {pt.isPareto && (
+              <circle
+                cx={pt.cx}
+                cy={pt.cy}
+                r="8.5"
+                fill="none"
+                stroke="var(--al-accent)"
+                stroke-width="1.25"
+                opacity="0.55"
+              />
+            )}
+            <circle
+              cx={pt.cx}
+              cy={pt.cy}
+              r={pt.isPareto ? 5.2 : 4}
+              fill={pt.labColor}
+              class="stroke-[#FFFFFF] dark:stroke-[#121212]"
+              stroke-width="1.4"
+            >
+              <title>{`#${pt.rank} ${pt.name} (${pt.lab}) — ${pt.priceStr}/1M · ${pt.score} pt · ${pt.ratioStr} pt/$`}</title>
+            </circle>
+            {pt.showLabel && (
+              <text
+                x={pt.cx + pt.labelDx}
+                y={pt.cy + pt.labelDy}
+                text-anchor={pt.anchor}
+                class:list={[
+                  'font-sans text-[10.5px]',
+                  pt.isPareto
+                    ? 'font-semibold fill-[#111111] dark:fill-[#F2F2F2]'
+                    : 'fill-[#5C5C5C] dark:fill-[#A3A3A3]',
+                ]}
+              >
+                {pt.shortName}
+              </text>
+            )}
+          </g>
+        ))}
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. En F/P Modeller (Price / Performance Standings Table) -->
+  <section
+    class="overflow-hidden rounded-lg border border-[#D4D4D4] bg-[#FFFFFF] dark:border-[#2C2C2C] dark:bg-[#121212]"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCDCDC] bg-[#F6F7F8] px-3.5 py-2 dark:border-[#2A2A2A] dark:bg-[#181818]">
+      <div class="flex flex-wrap items-baseline gap-2">
+        <h2 class="text-[12.5px] font-semibold tracking-tight text-[#1A1A1A] dark:text-[#EAEAEA]">
+          {vCopy.listTitle}
+        </h2>
+        <span class="text-[11.5px] text-[#666666] dark:text-[#8E8E8E]">· {vCopy.formulaNote}</span>
+      </div>
+      <span class="font-mono text-[11px] font-medium text-[#666666] dark:text-[#8E8E8E]">
+        {tableRows.length}
+      </span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[540px] border-collapse text-left text-[13.5px]">
+        <thead>
+          <tr class="divide-x divide-[#E0E0E0] border-b border-[#DCDCDC] bg-[#F1F3F5] text-[11.5px] font-semibold text-[#525252] dark:divide-[#282828] dark:border-[#2A2A2A] dark:bg-[#1B1B1B] dark:text-[#A3A3A3]">
+            <th class="w-12 px-3 py-2 text-center">{copy.table.rank}</th>
+            <th class="px-3.5 py-2">{copy.table.model}</th>
+            <th class="px-3.5 py-2">{copy.table.developer}</th>
+            <th class="w-28 px-3.5 py-2 text-right">{vCopy.priceCol}</th>
+            <th class="w-28 px-3.5 py-2 text-right">{vCopy.scoreCol}</th>
+            <th class="w-32 px-3.5 py-2 text-right">{vCopy.valueCol}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E5E5E5] dark:divide-[#242424]">
+          {
+            tableRows.map(({ row, point }) => (
+              <tr
+                class:list={[
+                  'divide-x divide-[#EAEAEA] even:bg-[#FAFAFA] hover:bg-[#F3F6FA] dark:divide-[#242424] dark:even:bg-[#161616] dark:hover:bg-[#1D1D1D]',
+                  row.isParetoFrontier && 'bg-[var(--al-accent-soft)]/30 even:bg-[var(--al-accent-soft)]/30',
+                ]}
+              >
+                <td class="px-3 py-2 text-center font-medium tabular-nums text-[#525252] dark:text-[#A3A3A3]">
+                  {row.rank}
+                </td>
+                <td class="px-3.5 py-2 font-medium text-[#141414] dark:text-[#F0F0F0]">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex min-w-0 items-center gap-1.5">
+                      <span
+                        class="h-2 w-2 shrink-0 rounded-full"
+                        style={`background-color: ${row.model.labColor};`}
+                      />
+                      <a
+                        href={point.publisherUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 truncate transition-colors hover:text-[var(--al-accent)] hover:underline"
+                      >
+                        <span class="truncate">{row.model.name}</span>
+                        <span class="shrink-0 text-[10.5px] opacity-55" aria-hidden="true">↗</span>
+                      </a>
+                      {row.isParetoFrontier && (
+                        <span class="shrink-0 rounded border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-1.5 py-0 font-mono text-[9.5px] font-medium text-[var(--al-accent)]">
+                          {vCopy.paretoBadge}
+                        </span>
+                      )}
+                    </div>
+                    {point.articleHref && (
+                      <a
+                        href={point.articleHref}
+                        title={copy.readPost}
+                        class="shrink-0 rounded border border-[#DCDCDC] bg-[#FAFAFA] px-1.5 py-0 font-mono text-[10px] font-medium text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2C2C2C] dark:bg-[#181818] dark:text-[#8E8E8E]"
+                      >
+                        {copy.postBadge} →
+                      </a>
+                    )}
+                  </div>
+                </td>
+                <td class="px-3.5 py-2 text-[#4A4A4A] dark:text-[#BDBDBD]">
+                  {row.model.lab}
+                </td>
+                <td class="px-3.5 py-2 text-right font-mono text-[12.5px] tabular-nums text-[#404040] dark:text-[#C8C8C8]">
+                  {point.priceStr}
+                </td>
+                <td class="px-3.5 py-2 text-right font-mono text-[12.5px] tabular-nums text-[#5C5C5C] dark:text-[#A0A0A0]">
+                  {row.model.indexScore}
+                </td>
+                <td class="px-3.5 py-2 text-right font-mono text-[13px] font-semibold tabular-nums text-[var(--al-accent)]">
+                  {point.ratioStr}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-fp-chart-card]').forEach(function (card) {
+      if (card.dataset.bound === 'true') return;
+      card.dataset.bound = 'true';
+      var readout = card.querySelector('[data-fp-readout]');
+      if (!readout) return;
+      var def = readout.getAttribute('data-default-text') || '';
+      card.querySelectorAll('[data-fp-point]').forEach(function (pt) {
+        pt.addEventListener('pointerenter', function () {
+          var txt = pt.getAttribute('data-readout');
+          if (txt) readout.textContent = txt;
+        });
+      });
+      card.addEventListener('pointerleave', function () {
+        if (def) readout.textContent = def;
+      });
+    });
+  })();
+</script>
