@@ -131,6 +131,14 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           if (savedSidebar === 'collapsed') {
             document.documentElement.classList.add('sidebar-collapsed');
           }
+
+          const rawAuth = localStorage.getItem('atmacalog-supabase-auth');
+          if (rawAuth) {
+            const parsedAuth = JSON.parse(rawAuth);
+            if (parsedAuth && parsedAuth.user && parsedAuth.user.id && parsedAuth.refresh_token) {
+              document.documentElement.classList.add('al-has-auth');
+            }
+          }
         } catch (_) {}
       })();
     </script>

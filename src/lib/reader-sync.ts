@@ -24,6 +24,8 @@ export const STORAGE_KEYS = {
 } as const;
 
 export const DEFAULT_FOLLOWS: string[] = [];
+const AUTH_STORAGE_KEY = 'atmacalog-supabase-auth';
+const AUTH_PROFILE_HINT_KEY = 'atmacalog-auth-profile';
 const DIRTY_PROF_KEY = 'atmacalog-profession-dirty';
 const DIRTY_INTERESTS_KEY = 'atmacalog-interests-dirty';
 const DIRTY_LANG_KEY = 'atmacalog-lang-dirty';
@@ -177,6 +179,7 @@ let supportsCloudInterests: boolean | null = null;
 let supportsCloudMorningBrief: boolean | null = null;
 let pushQueue: Promise<boolean> = Promise.resolve(true);
 let initialized = false;
+let sessionVerified = false;
 
 function readJsonArray(key: string, fallback: string[]): string[] {
   try {
@@ -277,7 +280,7 @@ function deriveUserMeta(user: User, cloudRow?: Partial<CloudPreferencesRow> | nu
 export function getReaderState(): ReaderProfileState {
   return {
     configured: isSupabaseConfigured,
-    loading: false,
+    loading: !sessionVerified,
     user: activeUser,
     displayName: activeProfileMeta.displayName,
     avatarUrl: activeProfileMeta.avatarUrl,
@@ -285,6 +288,75 @@ export function getReaderState(): ReaderProfileState {
     syncStatus,
     lastSyncedAt,
   };
+}
+
+function readStoredSupabaseUser(): User | null {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { user?: User | null; refresh_token?: unknown };
+    if (
+      parsed &&
+      parsed.user &&
+      typeof parsed.user.id === 'string' &&
+      parsed.user.id.length > 0 &&
+      typeof parsed.refresh_token === 'string' &&
+      parsed.refresh_token.length > 0
+    ) {
+      return parsed.user;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function readAuthProfileHint(user: User) {
+  const fallback = deriveUserMeta(user);
+  try {
+    const raw = localStorage.getItem(AUTH_PROFILE_HINT_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as {
+      userId?: unknown;
+      displayName?: unknown;
+      avatarUrl?: unknown;
+      email?: unknown;
+    };
+    if (parsed && parsed.userId === user.id) {
+      return {
+        displayName:
+          typeof parsed.displayName === 'string' && parsed.displayName.trim()
+            ? parsed.displayName.trim()
+            : fallback.displayName,
+        avatarUrl:
+          typeof parsed.avatarUrl === 'string' && parsed.avatarUrl.trim()
+            ? parsed.avatarUrl.trim()
+            : fallback.avatarUrl,
+        email:
+          typeof parsed.email === 'string' && parsed.email.trim()
+            ? parsed.email.trim()
+            : fallback.email,
+      };
+    }
+  } catch (_) {}
+  return fallback;
+}
+
+function syncAuthProfileHint(signedIn: boolean, user?: User | null, meta?: { displayName: string; avatarUrl: string; email: string }) {
+  try {
+    document.documentElement.classList.toggle('al-has-auth', signedIn);
+    if (signedIn && user?.id && meta) {
+      localStorage.setItem(
+        AUTH_PROFILE_HINT_KEY,
+        JSON.stringify({
+          userId: user.id,
+          displayName: meta.displayName,
+          avatarUrl: meta.avatarUrl,
+          email: meta.email,
+        })
+      );
+    } else if (!signedIn) {
+      localStorage.removeItem(AUTH_PROFILE_HINT_KEY);
+    }
+  } catch (_) {}
 }
 
 function emitAuthState() {
@@ -302,6 +374,12 @@ function setSyncStatus(next: ReaderProfileState['syncStatus'], timestamp?: strin
 export function updateGlobalAuthUI(state: ReaderProfileState) {
   const signedIn = !!state.user;
   const initials = getInitials(state.displayName, state.email);
+
+  syncAuthProfileHint(signedIn, state.user, {
+    displayName: state.displayName,
+    avatarUrl: state.avatarUrl,
+    email: state.email,
+  });
 
   document.querySelectorAll<HTMLElement>('[data-auth-guest]').forEach((el) => {
     el.hidden = signedIn;
@@ -741,18 +819,22 @@ export function initReaderAuthSync() {
     sendMagicLink,
     signOut: async () => {
       const res = await signOutAccount();
+      sessionVerified = true;
       activeUser = null;
       hydratedUserId = null;
       activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
+      syncAuthProfileHint(false);
       setSyncStatus('idle', null);
       return res;
     },
     deleteAccount: async () => {
       const res = await deleteCurrentAccount();
       if (res.ok) {
+        sessionVerified = true;
         activeUser = null;
         hydratedUserId = null;
         activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
+        syncAuthProfileHint(false);
         try {
           localStorage.removeItem(STORAGE_KEYS.saves);
           localStorage.removeItem(STORAGE_KEYS.follows);
@@ -845,32 +927,69 @@ export function initReaderAuthSync() {
     }
   });
 
-  // Initial UI render in guest mode
+  // Hydrate optimistically from stored session immediately so refreshes never flash Sign-In
+  const cachedUser = supabase ? readStoredSupabaseUser() : null;
+  if (cachedUser) {
+    activeUser = cachedUser;
+    activeProfileMeta = readAuthProfileHint(cachedUser);
+    syncStatus = 'syncing';
+    sessionVerified = false;
+  } else {
+    sessionVerified = true;
+  }
+
   emitAuthState();
 
   if (!supabase) return;
 
-  // Hydrate existing session & listen for cross-tab auth changes
-  void supabase.auth.getSession().then(({ data }) => {
-    if (data.session?.user && hydratedUserId !== data.session.user.id) {
-      void hydrateUserFromCloud(data.session.user);
-    }
-  });
+  // Verify existing session & listen for cross-tab auth changes
+  void supabase.auth
+    .getSession()
+    .then(({ data, error }) => {
+      sessionVerified = true;
+      if (data.session?.user) {
+        activeUser = data.session.user;
+        if (hydratedUserId !== data.session.user.id) {
+          void hydrateUserFromCloud(data.session.user);
+        } else {
+          emitAuthState();
+        }
+      } else if (!error && !readStoredSupabaseUser()) {
+        activeUser = null;
+        hydratedUserId = null;
+        activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
+        syncAuthProfileHint(false);
+        setSyncStatus('idle', null);
+      } else {
+        emitAuthState();
+      }
+    })
+    .catch(() => {
+      sessionVerified = true;
+      emitAuthState();
+    });
 
   supabase.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_OUT' || !session?.user) {
+    sessionVerified = true;
+    if (event === 'SIGNED_OUT' || (!session?.user && event === 'INITIAL_SESSION' && !readStoredSupabaseUser())) {
       activeUser = null;
       hydratedUserId = null;
       activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
+      syncAuthProfileHint(false);
       setSyncStatus('idle', null);
       return;
     }
 
     if (
-      (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'USER_UPDATED') &&
-      hydratedUserId !== session.user.id
+      session?.user &&
+      (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'USER_UPDATED' || event === 'TOKEN_REFRESHED')
     ) {
-      void hydrateUserFromCloud(session.user);
+      activeUser = session.user;
+      if (hydratedUserId !== session.user.id) {
+        void hydrateUserFromCloud(session.user);
+      } else {
+        emitAuthState();
+      }
     }
   });
 }

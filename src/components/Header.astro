@@ -232,6 +232,7 @@ const a = AUTH_UI[lang];
           </svg>
           <!-- Signed-In Avatar / Monogram -->
           <span
+            id="header-user-avatar"
             data-auth-user
             hidden
             class="relative flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] font-mono text-[9px] font-semibold text-[var(--al-accent)]"
@@ -477,4 +478,55 @@ const a = AUTH_UI[lang];
       </div>
     </div>
   </div>
+  <script is:inline>
+    (function () {
+      if (!document.documentElement.classList.contains('al-has-auth')) return;
+      try {
+        let name = '';
+        let email = '';
+        let avatarUrl = '';
+        const rawHint = localStorage.getItem('atmacalog-auth-profile');
+        if (rawHint) {
+          const hint = JSON.parse(rawHint);
+          name = (hint && hint.displayName) || '';
+          email = (hint && hint.email) || '';
+          avatarUrl = (hint && hint.avatarUrl) || '';
+        }
+        if (!name && !avatarUrl) {
+          const rawAuth = localStorage.getItem('atmacalog-supabase-auth');
+          const parsed = rawAuth ? JSON.parse(rawAuth) : null;
+          const u = parsed && parsed.user;
+          if (u) {
+            const m = u.user_metadata || {};
+            email = u.email || '';
+            name = m.full_name || m.name || m.user_name || (email ? email.split('@')[0] : 'U');
+            avatarUrl = m.avatar_url || m.picture || '';
+          }
+        }
+        const parts = String(name || email || 'U').trim().split(/\s+/).filter(Boolean);
+        const initials = parts.length >= 2
+          ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+          : String(name || email || 'U').slice(0, 2).toUpperCase();
+        const wrap = document.getElementById('header-user-avatar');
+        if (wrap) {
+          wrap.hidden = false;
+          const img = wrap.querySelector('[data-user-avatar]');
+          const initEl = wrap.querySelector('[data-user-initials]');
+          if (initEl) {
+            initEl.textContent = initials;
+            initEl.hidden = !!avatarUrl;
+          }
+          if (img && avatarUrl) {
+            img.src = avatarUrl;
+            img.alt = name || 'Profile';
+            img.hidden = false;
+            img.onerror = function () {
+              img.hidden = true;
+              if (initEl) initEl.hidden = false;
+            };
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
 </header>
