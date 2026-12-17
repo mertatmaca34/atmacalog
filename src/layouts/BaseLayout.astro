@@ -103,13 +103,29 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
 
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
 
-    <!-- Zero-FOUC theme & sidebar bootstrap (local functional preferences only) -->
+    <!-- Zero-FOUC theme & sidebar bootstrap (system color scheme default unless overridden) -->
     <script is:inline>
       (function () {
         try {
           const savedTheme = localStorage.getItem('atmacalog-theme');
-          const isDark = savedTheme ? savedTheme === 'dark' : true;
+          const prefersDark =
+            typeof window.matchMedia === 'function'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              : true;
+          const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
           document.documentElement.classList.toggle('dark', isDark);
+
+          if (typeof window.matchMedia === 'function') {
+            const mql = window.matchMedia('(prefers-color-scheme: dark)');
+            const onSysChange = function (ev) {
+              try {
+                if (!localStorage.getItem('atmacalog-theme')) {
+                  document.documentElement.classList.toggle('dark', ev.matches);
+                }
+              } catch (_) {}
+            };
+            if (typeof mql.addEventListener === 'function') mql.addEventListener('change', onSysChange);
+          }
 
           const savedSidebar = localStorage.getItem('atmacalog-sidebar');
           if (savedSidebar === 'collapsed') {

@@ -15,7 +15,11 @@ import { LANG_META, SUPPORTED_LANGS } from '../i18n/ui';
       (function () {
         try {
           const savedTheme = localStorage.getItem('atmacalog-theme');
-          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : true);
+          const prefersDark =
+            typeof window.matchMedia === 'function'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              : true;
+          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark);
         } catch (_) {}
       })();
     </script>

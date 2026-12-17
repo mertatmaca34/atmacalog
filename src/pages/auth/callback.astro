@@ -15,7 +15,11 @@ import '../../styles/global.css';
         const SUPPORTED = ['en', 'es', 'de', 'fr', 'pt', 'tr'];
         try {
           const savedTheme = localStorage.getItem('atmacalog-theme');
-          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : true);
+          const prefersDark =
+            typeof window.matchMedia === 'function'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              : true;
+          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark);
           const savedLang = sessionStorage.getItem('atmacalog-auth-lang') || localStorage.getItem('atmacalog-lang') || 'en';
           if (SUPPORTED.includes(savedLang)) document.documentElement.lang = savedLang;
         } catch (_) {}

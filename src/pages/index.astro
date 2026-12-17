@@ -40,36 +40,31 @@ const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog
           BR: 'pt', PT: 'pt', AO: 'pt', MZ: 'pt', CV: 'pt', GW: 'pt', ST: 'pt', TL: 'pt',
         };
 
-        function getBrowserLang() {
+        function findBrowserLang() {
           const prefs =
             Array.isArray(navigator.languages) && navigator.languages.length > 0
               ? navigator.languages
-              : [navigator.language || 'en'];
+              : [navigator.language || ''];
           for (const raw of prefs) {
-            const code = String(raw).toLowerCase().slice(0, 2);
+            const code = String(raw || '').toLowerCase().slice(0, 2);
             if (SUPPORTED.includes(code)) return code;
           }
-          return 'en';
+          return null;
         }
 
         function resolveCountryLang(country) {
           const cc = String(country || '').trim().toUpperCase();
-          if (cc === 'CH') {
-            return getBrowserLang() === 'fr' ? 'fr' : 'de';
-          }
-          if (cc === 'BE') {
-            return getBrowserLang() === 'de' ? 'de' : 'fr';
-          }
-          if (cc === 'CA') {
-            return getBrowserLang() === 'fr' ? 'fr' : 'en';
-          }
           if (COUNTRY_TO_LANG[cc]) return COUNTRY_TO_LANG[cc];
-          return getBrowserLang();
+          return 'en';
         }
 
         try {
           const savedTheme = localStorage.getItem('atmacalog-theme');
-          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : true);
+          const prefersDark =
+            typeof window.matchMedia === 'function'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              : true;
+          document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark);
 
           // 1. Respect explicit user language selection (manual switch or signed-in cloud preference)
           const saved = localStorage.getItem('atmacalog-lang');
@@ -79,7 +74,14 @@ const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog
           }
         } catch (_) {}
 
-        // 2. Auto-detect visitor country from Cloudflare same-origin edge trace (loc=XX)
+        // 2. Default directly to the visitor's browser/device language (zero network delay)
+        const browserLang = findBrowserLang();
+        if (browserLang) {
+          window.location.replace('/' + browserLang + '/');
+          return;
+        }
+
+        // 3. Fallback when browser language isn't one of our 6 editions: Cloudflare edge country -> 'en'
         let redirected = false;
         function go(lang) {
           if (redirected) return;
@@ -88,7 +90,7 @@ const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog
         }
 
         const fallbackTimer = setTimeout(function () {
-          go(getBrowserLang());
+          go('en');
         }, 1200);
 
         fetch('/cdn-cgi/trace', { cache: 'no-store' })
@@ -99,11 +101,11 @@ const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog
           .then(function (txt) {
             clearTimeout(fallbackTimer);
             const match = txt.match(/^loc=([A-Z]{2})$/m);
-            go(match ? resolveCountryLang(match[1]) : getBrowserLang());
+            go(match ? resolveCountryLang(match[1]) : 'en');
           })
           .catch(function () {
             clearTimeout(fallbackTimer);
-            go(getBrowserLang());
+            go('en');
           });
       })();
     </script>
