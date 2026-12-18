@@ -60,13 +60,6 @@ export interface UIDictionary {
     oldest: string;
     importance: string;
   };
-  notifications: {
-    title: string;
-    markAllRead: string;
-    aria: string;
-    empty: string;
-    latestPublishedMeta: string;
-  };
   readState: {
     readBadge: string;
     markRead: string;
@@ -201,13 +194,6 @@ export const UI: Record<Lang, UIDictionary> = {
       newest: 'Newest',
       oldest: 'Oldest',
       importance: 'By Importance',
-    },
-    notifications: {
-      title: 'Latest Published',
-      markAllRead: 'Mark as read',
-      aria: 'Latest published briefs',
-      empty: 'No new briefs yet.',
-      latestPublishedMeta: 'New brief',
     },
     readState: {
       readBadge: 'Read',
@@ -347,13 +333,6 @@ export const UI: Record<Lang, UIDictionary> = {
       oldest: 'Más antiguos',
       importance: 'Por importancia',
     },
-    notifications: {
-      title: 'Últimas publicaciones',
-      markAllRead: 'Marcar como leído',
-      aria: 'Últimos análisis publicados',
-      empty: 'Todavía no hay nuevos análisis.',
-      latestPublishedMeta: 'Nuevo análisis',
-    },
     readState: {
       readBadge: 'Leído',
       markRead: 'Marcar como leído',
@@ -491,13 +470,6 @@ export const UI: Record<Lang, UIDictionary> = {
       newest: 'Neueste',
       oldest: 'Älteste',
       importance: 'Nach Relevanz',
-    },
-    notifications: {
-      title: 'Neueste Analysen',
-      markAllRead: 'Als gelesen markieren',
-      aria: 'Neueste veröffentlichte Analysen',
-      empty: 'Noch keine neuen Analysen.',
-      latestPublishedMeta: 'Neue Analyse',
     },
     readState: {
       readBadge: 'Gelesen',
@@ -637,13 +609,6 @@ export const UI: Record<Lang, UIDictionary> = {
       oldest: 'Plus anciens',
       importance: 'Par importance',
     },
-    notifications: {
-      title: 'Dernières publications',
-      markAllRead: 'Marquer comme lu',
-      aria: 'Dernières analyses publiées',
-      empty: 'Aucune nouvelle analyse.',
-      latestPublishedMeta: 'Nouvelle analyse',
-    },
     readState: {
       readBadge: 'Lu',
       markRead: 'Marquer comme lu',
@@ -782,13 +747,6 @@ export const UI: Record<Lang, UIDictionary> = {
       oldest: 'Mais antigos',
       importance: 'Por importância',
     },
-    notifications: {
-      title: 'Últimas publicações',
-      markAllRead: 'Marcar como lido',
-      aria: 'Últimas análises publicadas',
-      empty: 'Ainda não há novas análises.',
-      latestPublishedMeta: 'Nova análise',
-    },
     readState: {
       readBadge: 'Lido',
       markRead: 'Marcar como lido',
@@ -926,13 +884,6 @@ export const UI: Record<Lang, UIDictionary> = {
       newest: 'En Yeni',
       oldest: 'En Eski',
       importance: 'Öneme Göre',
-    },
-    notifications: {
-      title: 'Son Yayınlananlar',
-      markAllRead: 'Okundu işaretle',
-      aria: 'Son yayınlanan analizler',
-      empty: 'Henüz yeni analiz yok.',
-      latestPublishedMeta: 'Yeni analiz',
     },
     readState: {
       readBadge: 'Okundu',

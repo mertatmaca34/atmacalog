@@ -49,7 +49,6 @@ const t = UI[lang];
 const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://atmacalog.com';
 const canonicalUrl = `${siteBase}${langLinks[lang]}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage}`;
-const latestSignals = gundemSignals.slice(0, 3);
 const structuredData = jsonLd ?? buildSiteJsonLd(siteBase, lang);
 const currentLocale = LANG_META[lang].ogLocale;
 const rssUrl = `${siteBase}/${lang}/rss.xml`;
@@ -170,13 +169,10 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             const scope = root && typeof root.querySelectorAll === 'function' ? root : document;
             let readsList = [];
             let savesList = [];
-            let seenList = [];
             try { readsList = JSON.parse(localStorage.getItem('atmacalog-read-v1') || '[]'); } catch (_) {}
             try { savesList = JSON.parse(localStorage.getItem('atmacalog-saves-v2') || '[]'); } catch (_) {}
-            try { seenList = JSON.parse(localStorage.getItem('atmacalog-notifs-seen-v3') || '[]'); } catch (_) {}
             const reads = new Set(Array.isArray(readsList) ? readsList : []);
             const saves = new Set(Array.isArray(savesList) ? savesList : []);
-            const seenSet = new Set(Array.isArray(seenList) ? seenList : []);
 
             scope.querySelectorAll('[data-save-btn]').forEach(function (btn) {
               const tKey = btn.getAttribute('data-save-btn');
@@ -204,28 +200,14 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
               }
             });
 
-            scope.querySelectorAll('[data-gundem-tkey], [data-notif-tkey]').forEach(function (el) {
-              const tKey = el.getAttribute('data-gundem-tkey') || el.getAttribute('data-notif-tkey');
+            scope.querySelectorAll('[data-gundem-tkey]').forEach(function (el) {
+              const tKey = el.getAttribute('data-gundem-tkey');
               el.dataset.read = reads.has(tKey) ? 'true' : 'false';
             });
 
             scope.querySelectorAll('[data-saved-total]').forEach(function (el) {
               el.textContent = String(saves.size);
             });
-
-            const badges = scope.querySelectorAll('[data-notif-badge]');
-            if (badges.length) {
-              const notifDropdownEl = document.getElementById('notif-dropdown');
-              const notifKeys = notifDropdownEl
-                ? (notifDropdownEl.getAttribute('data-notif-keys') || '').split(',').filter(Boolean)
-                : [];
-              const hasUnseenNotif = notifKeys.some(function (k) {
-                return !reads.has(k) && !seenSet.has(k);
-              });
-              badges.forEach(function (el) {
-                el.hidden = !hasUnseenNotif;
-              });
-            }
             return { saves: saves, reads: reads };
           } catch (_) {
             return { saves: new Set(), reads: new Set() };
@@ -235,7 +217,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
     </script>
   </head>
   <body class="flex min-h-dvh flex-col bg-[#FAFAFA] text-[#141414] dark:bg-[#111111] dark:text-[#F2F2F2] md:h-dvh md:overflow-hidden">
-    <Header lang={lang} langLinks={langLinks} latestSignals={latestSignals} />
+    <Header lang={lang} langLinks={langLinks} />
 
     <!-- 3-Column Independent-Scroll App Shell -->
     <div class="mx-auto flex w-full max-w-[1440px] flex-1 md:min-h-0 md:overflow-hidden">
@@ -296,7 +278,6 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
         const KEYS = {
           saves: 'atmacalog-saves-v2',
           reads: 'atmacalog-read-v1',
-          notifsSeen: 'atmacalog-notifs-seen-v3',
           theme: 'atmacalog-theme',
           sidebar: 'atmacalog-sidebar',
           lang: 'atmacalog-lang',
@@ -398,9 +379,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           }
         });
 
-        // Dropdown helpers (Latest Briefs, Mobile Search, Reader Preferences & Editor Actions)
-        const notifBtn = document.getElementById('notif-toggle-btn');
-        const notifMenu = document.getElementById('notif-dropdown');
+        // Dropdown helpers (Mobile Search, Reader Preferences & Editor Actions)
         const profileBtn = document.getElementById('profile-toggle-btn');
         const profileMenu = document.getElementById('profile-dropdown');
         const mobileSearchBtn = document.getElementById('mobile-search-toggle');
@@ -432,8 +411,6 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
         }
 
         function closeMenus() {
-          if (notifMenu) notifMenu.hidden = true;
-          if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
           if (profileMenu) profileMenu.hidden = true;
           if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
           closeMobileSearch();
@@ -479,17 +456,6 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           });
         }
 
-        if (notifBtn && notifMenu) {
-          notifBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const willOpen = notifMenu.hidden;
-            closeMenus();
-            if (willOpen) closeMobileSidebar();
-            notifMenu.hidden = !willOpen;
-            notifBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-          });
-        }
-
         if (profileBtn && profileMenu) {
           profileBtn.addEventListener('click', function (e) {
             e.stopPropagation();
@@ -523,10 +489,6 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
         }
 
         document.addEventListener('click', function (e) {
-          if (notifMenu && !notifMenu.hidden && !notifMenu.contains(e.target) && e.target !== notifBtn) {
-            notifMenu.hidden = true;
-            if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
-          }
           if (profileMenu && !profileMenu.hidden && !profileMenu.contains(e.target) && e.target !== profileBtn) {
             profileMenu.hidden = true;
             if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
@@ -623,12 +585,11 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             return;
           }
 
-          const readLink = e.target.closest('[data-read-link], [data-gundem-tkey], [data-notif-tkey]');
+          const readLink = e.target.closest('[data-read-link], [data-gundem-tkey]');
           if (readLink) {
             const tKey =
               readLink.getAttribute('data-read-link') ||
-              readLink.getAttribute('data-gundem-tkey') ||
-              readLink.getAttribute('data-notif-tkey');
+              readLink.getAttribute('data-gundem-tkey');
             if (tKey) {
               markRead(tKey);
               syncAllState();
@@ -642,18 +603,6 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             if (set.has(tKey)) set.delete(tKey);
             else set.add(tKey);
             writeJson(KEYS.saves, Array.from(set));
-            syncAllState();
-            return;
-          }
-
-          if (e.target.closest('[data-mark-notifs-read]')) {
-            const notifDropdownEl = document.getElementById('notif-dropdown');
-            const notifKeys = notifDropdownEl
-              ? (notifDropdownEl.getAttribute('data-notif-keys') || '').split(',').filter(Boolean)
-              : [];
-            const prevSeen = readJson(KEYS.notifsSeen, []);
-            const merged = Array.from(new Set([...(Array.isArray(prevSeen) ? prevSeen : []), ...notifKeys])).slice(-50);
-            writeJson(KEYS.notifsSeen, merged);
             syncAllState();
             return;
           }

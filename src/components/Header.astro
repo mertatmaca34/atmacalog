@@ -1,16 +1,14 @@
 ---
 import LogoMark from './LogoMark.astro';
 import { AUTH_UI } from '../data/auth-ui';
-import { formatSignalDate, LANG_META, SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
-import type { SignalData } from '../lib/signals';
+import { LANG_META, SUPPORTED_LANGS, UI, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
   langLinks: Record<Lang, string>;
-  latestSignals?: SignalData[];
 }
 
-const { lang, langLinks, latestSignals = [] } = Astro.props;
+const { lang, langLinks } = Astro.props;
 const t = UI[lang];
 const a = AUTH_UI[lang];
 ---
@@ -79,7 +77,7 @@ const a = AUTH_UI[lang];
       </div>
     </div>
 
-    <!-- Far Right: Mobile Search Trigger + Latest Published Bell + Reader Preferences -->
+    <!-- Far Right: Mobile Search Trigger + Auth & Reader Preferences -->
     <div class="relative flex shrink-0 items-center gap-1.5 sm:gap-2.5">
       <button
         id="mobile-search-toggle"
@@ -103,94 +101,6 @@ const a = AUTH_UI[lang];
           <path d="m20 20-3.5-3.5"></path>
         </svg>
       </button>
-
-      <!-- Latest Briefs Bell -->
-      <div class="relative">
-        <button
-          id="notif-toggle-btn"
-          type="button"
-          aria-label={t.notifications.aria}
-          aria-haspopup="true"
-          aria-expanded="false"
-          aria-controls="notif-dropdown"
-          class="relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#666666] transition-colors hover:bg-[#EFEFEF] hover:text-[#111111] dark:text-[#A3A3A3] dark:hover:bg-[#1E1E1E] dark:hover:text-[#F5F5F5]"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            class="h-[19px] w-[19px]"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
-            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
-          </svg>
-          <span
-            data-notif-badge
-            hidden
-            class="absolute top-1.5 right-1.5 flex h-2 w-2 rounded-full bg-[var(--al-accent)] ring-2 ring-[#FAFAFA] dark:ring-[#111111]"
-          ></span>
-        </button>
-
-        <!-- Latest Published Popover (real published briefs only) -->
-        <div
-          id="notif-dropdown"
-          data-notif-keys={latestSignals.map((s) => s.translationKey).join(',')}
-          hidden
-          class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-[#E2E2E2] bg-[#FFFFFF] shadow-xl dark:border-[#2C2C2C] dark:bg-[#191919]"
-        >
-          <div class="flex items-center justify-between border-b border-[#ECECEC] px-4 py-3 dark:border-[#262626]">
-            <span class="text-[13px] font-semibold text-[#141414] dark:text-[#F2F2F2]">
-              {t.notifications.title}
-            </span>
-            <button
-              type="button"
-              data-mark-notifs-read
-              class="cursor-pointer text-[11px] text-[#737373] transition-colors hover:text-[#141414] dark:hover:text-[#F2F2F2]"
-            >
-              {t.notifications.markAllRead}
-            </button>
-          </div>
-          <div class="divide-y divide-[#EFEFEF] dark:divide-[#242424]">
-            {
-              latestSignals.length > 0 ? (
-                latestSignals.map((item) => (
-                  <a
-                    href={`/${lang}/${item.slug}/`}
-                    data-notif-tkey={item.translationKey}
-                    data-read="false"
-                    class="block px-4 py-3 transition-colors hover:bg-[#F5F5F5] dark:hover:bg-[#222222]"
-                  >
-                    <p class="line-clamp-2 text-[13px] leading-snug text-[#141414] dark:text-[#EAEAEA]">
-                      {item.title}
-                    </p>
-                    <p class="mt-1 flex items-center gap-1.5 text-[11px] text-[#737373]">
-                      <svg
-                        data-notif-check
-                        class="h-3 w-3 shrink-0 text-[var(--al-accent)]"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                      <span>{formatSignalDate(item.publishedAt, lang)} · {t.professions[item.profession]} · {t.aiEditorBadge}</span>
-                    </p>
-                  </a>
-                ))
-              ) : (
-                <p class="px-4 py-4 text-xs text-[#737373]">{t.notifications.empty}</p>
-              )
-            }
-          </div>
-        </div>
-      </div>
 
       <!-- Sign-In Link (Visible only in Guest Mode) -->
       <a
