@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-474",
+  "translationKey": "prefix-cache-thrashing-llm-agent-serving-stability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.DC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Valse, A., Samani, M., & Jannesari, A. (2026, December 17). Prefix-cache thrashing: Stability limits and admission control in LLM agent serving. arXiv.",
+      "type": "arXiv Preprint",
+      "url": "https://arxiv.org/abs/2612.29390v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "saturation-du-cache-de-prefixes-multiplie-latence-des-agents-jusqua-35x",
+  "gundemTitle": "la saturation du cache de prefixes multiplie par 35 la latence sur vllm et sglang",
+  "title": "La Saturation du Cache de Préfixes Multiplie Jusqu’à 35x la Latence des Agents",
+  "subtitle": "Des essais sur SGLang et vLLM montrent que les pics sans limite vident le cache KV et effondrent tout le cluster sans plafonnement.",
+  "shift": {
+    "trigger": {
+      "headline": "Un pic de 200 sessions efface les succès KV dans 30 essais sur 30",
+      "detail": "La latence médiane a bondi de 20,8x à 35,4x sous ordonnancement FCFS."
+    },
+    "commoditized": {
+      "headline": "Laisser les files FCFS et le routage de débordement absorber les pics",
+      "detail": "Le débordement a propagé un pic de 400 sessions aux 4 réplicas A100, multipliant la latence par 13,7."
+    },
+    "newValue": {
+      "headline": "Plafonner la concurrence par réplica selon la capacité du cache KV",
+      "detail": "Les limites d’admission ont bloqué l’effondrement dans 30 tests locaux sur 30 et tout le cluster."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une [étude arXiv du 17 décembre](https://arxiv.org/abs/2612.29390v1) montre qu’une vague d’une minute de 200 sessions d’agents déclenche une saturation durable du cache KV sur SGLang et vLLM dans 30 essais sur 30.",
+      "Au-delà du débit sans cache, la latence médiane grimpe de 20,8x à 35,4x et le routage de débordement propage la panne à toutes les réplicas GPU faute de plafond."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les agents multi-tours renvoient un historique croissant à chaque étape et comptent sur le cache de préfixes pour éviter de recalculer le pré-remplissage. Sous une file premier arrivé premier servi, trop de sessions simultanées évincent mutuellement leurs blocs KV avant le tour suivant.",
+      "Chaque requête force alors un recalcul complet, bloquant le serveur même après la décrue du trafic. Sur quatre GPU A100, le routage de débordement a contaminé les 4 réplicas dans 3 essais sur 3 lors d’un pic à 400 sessions, alors qu’un plafond d’admission local a préservé les caches."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mesurer le débit plancher sans cache de vos nœuds vLLM ou SGLang",
+        "detail": "Limiter la concurrence active à la taille réelle du pool KV au lieu d’empiler toutes les sessions."
+      },
+      {
+        "timeframe": "Ce Mois-Ci",
+        "title": "Couper le routage de débordement qui casse l’affinité de préfixe",
+        "detail": "Associer routage persistant, plafonds d’admission par réplica et délestage explicite."
+      }
+    ],
+    "watchOut": "Les tests portent sur des modèles 7B, 8B et 32B sur GPU A40 et A100 ; des grappes à pré-remplissage séparé peuvent déplacer le seuil."
+  },
+  "mentalModel": "Des files d’agents sans plafond chassent leurs propres préfixes KV et changent un bref pic en blocage durable."
+}

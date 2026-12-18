@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-472",
+  "translationKey": "go-demotes-256-bit-ecc-post-quantum-tls-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Valsorda, F., & Patel, N. (2026, December 17). Go, 256-bit ECC, and post-quantum cryptography. The Go Blog.",
+      "type": "Official Language Engineering Blog",
+      "url": "https://go.dev/blog/go-256ecc-pqc"
+    }
+  ],
+  "lang": "en",
+  "slug": "go-demotes-256-bit-ecc-in-tls-1-3-and-enforces-dual-ml-dsa-signatures",
+  "gundemTitle": "go 1.26.12 and 1.27.5 demote 256-bit ecc in tls 1.3 and add ml-dsa signatures",
+  "title": "Go Demotes 256-Bit ECC in TLS 1.3 and Enforces Dual ML-DSA Signatures",
+  "subtitle": "Go 1.26.12, 1.27.5, and 1.28 shift TLS defaults toward X25519MLKEM768 and P-384 while dual-signing the Checksum Database.",
+  "shift": {
+    "trigger": {
+      "headline": "Go drops X25519 and P-256 from default TLS 1.3 client shares",
+      "detail": "Clients now send X25519MLKEM768 and P-384 shares first ahead of browser P-256 CA sunsets."
+    },
+    "commoditized": {
+      "headline": "Relying on 256-bit elliptic curves as the cheap default in Go TLS",
+      "detail": "Proactive PQ shares add 26%–33% client handshake CPU on PQ peers and 110%–175% on legacy servers."
+    },
+    "newValue": {
+      "headline": "Dual Ed25519 + ML-DSA-44 verification on Go module downloads",
+      "detail": "cmd/go and CMVP #5581 FIPS modules now enforce post-quantum signatures and opt-in tlskex=no256ecc flags."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In a [December 17 engineering post](https://go.dev/blog/go-256ecc-pqc), the Go team urged upgrades to Go 1.26.12 and 1.27.5 as TLS 1.3 clients stop sending standalone X25519 and P-256 key shares by default.",
+      "The Go Checksum Database now ships dual Ed25519 and ML-DSA-44 signatures verified by `cmd/go`, while major browsers plan to distrust P-256 certificate authorities by March 15, 2027."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Following the December 2 U.S. NSA post-quantum advisory, Go reordered `crypto/tls` defaults to prefer `X25519MLKEM768`, `P-384`, and `P-521` over 256-bit curves. Teams can enforce stricter policies immediately with `tlskex=no256ecc`, `tlskex=pq`, or `tlsauth=no256ecc` without code edits.",
+      "Hardening carries a real compute bill on client-heavy fleets: Go measured 26%–33% more client CPU per handshake against post-quantum servers and 110%–175% more when hitting legacy TLS servers. Projects pinning `go.mod` below Go 1.24 or setting custom `CurvePreferences` also risk disabling post-quantum key exchange silently."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Upgrade Go toolchains and CI runners to 1.26.12 or 1.27.5",
+        "detail": "Ensure cmd/go verifies dual ML-DSA-44 module signatures and check go.mod versions >= 1.24."
+      },
+      {
+        "timeframe": "Before March 2027",
+        "title": "Audit TLS CurvePreferences and internal P-256 certificates",
+        "detail": "Remove hardcoded P-256 curve overrides and benchmark client CPU impact before browser CA distrust."
+      }
+    ],
+    "watchOut": "A Go 1.27.4 middlebox workaround still causes interoperability issues with some TLS servers serving ML-DSA chains, and FIPS 140-3 ML-DSA requires setting GOFIPS140=v1.26.0 until Go 1.28."
+  },
+  "mentalModel": "Post-quantum defaults protect long-lived traffic immediately, but teams must budget for handshake CPU and legacy curve cutoffs."
+}

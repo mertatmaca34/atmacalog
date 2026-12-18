@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-474",
+  "translationKey": "prefix-cache-thrashing-llm-agent-serving-stability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.DC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Valse, A., Samani, M., & Jannesari, A. (2026, December 17). Prefix-cache thrashing: Stability limits and admission control in LLM agent serving. arXiv.",
+      "type": "arXiv Preprint",
+      "url": "https://arxiv.org/abs/2612.29390v1"
+    }
+  ],
+  "lang": "pt",
+  "slug": "colapso-de-cache-de-prefixo-multiplica-latencia-de-agentes-em-ate-35x",
+  "gundemTitle": "thrashing de cache de prefixo eleva latencia em ate 35x no vllm e sglang",
+  "title": "Colapso de Cache de Prefixo Multiplica Latência de Agentes em Até 35x",
+  "subtitle": "Testes no SGLang e vLLM mostram que picos sem limite destroem acertos KV e derrubam todo o cluster sem controle de admissão.",
+  "shift": {
+    "trigger": {
+      "headline": "Pico de 200 sessões zera acertos de cache KV em 30 de 30 testes",
+      "detail": "A latência mediana saltou de 20,8x a 35,4x sob fila FCFS por expulsão contínua de blocos."
+    },
+    "commoditized": {
+      "headline": "Deixar filas FCFS e roteamento por carga absorverem picos de agentes",
+      "detail": "O desvio de carga espalhou um pico de 400 sessões pelas 4 réplicas A100, elevando a latência em 13,7x."
+    },
+    "newValue": {
+      "headline": "Aplicar tetos de admissão por réplica dimensionados ao pool KV",
+      "detail": "Limites de concorrência evitaram o colapso em 30 de 30 execuções locais e 3 de 3 em cluster."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um [estudo publicado no arXiv em 17 de dezembro](https://arxiv.org/abs/2612.29390v1) mostra que um pico de 200 sessões em um minuto causa thrashing contínuo de cache KV no SGLang e vLLM em 30 de 30 testes.",
+      "Acima da vazão sem cache, a latência mediana sobe de 20,8x a 35,4x e o roteamento de escape espalha a queda por todas as réplicas sem teto de concorrência."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agentes de múltiplos turnos reenviam históricos crescentes a cada passo e dependem do cache de prefixo para pular o recálculo do prompt. Sob filas por ordem de chegada, sessões demais em paralelo expulsam os blocos KV umas das outras antes da resposta seguinte.",
+      "Isso força o recálculo total do contexto e trava os servidores mesmo após a queda do tráfego. Em quatro réplicas A100, o desvio por carga derrubou todos os nós em 3 de 3 picos de 400 sessões, enquanto tetos por réplica preservaram os acertos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir a vazão mínima sem cache dos servidores vLLM e SGLang",
+        "detail": "Limitar a concorrência ativa à capacidade do pool KV em GPU em vez de enfileirar todas as sessões."
+      },
+      {
+        "timeframe": "Este Mês",
+        "title": "Desativar roteamento de escape que quebra afinidade de prefixo",
+        "detail": "Combinar roteamento fixo por sessão com tetos por réplica e descarte controlado em picos."
+      }
+    ],
+    "watchOut": "Os experimentos usaram modelos de 7B, 8B e 32B em GPUs A40 e A100; clusters com prefill separado podem ter outros limiares."
+  },
+  "mentalModel": "Filas de agentes sem limite expulsam o próprio cache KV e transformam picos curtos em colapso contínuo."
+}

@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-471",
+  "translationKey": "keycloak-26-8-3-broker-auth-bypass-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "importanceScore": 90,
+  "sourcePlatforms": [
+    "Keycloak",
+    "NVD / Red Hat"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Keycloak Project. (2026, December 15). Keycloak 26.8.3 released.",
+      "type": "Official Security Release",
+      "url": "https://www.keycloak.org/2026/12/keycloak-2683-released"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2026, December 15). CVE-2026-127227 detail. National Vulnerability Database.",
+      "type": "Vulnerability Advisory",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227"
+    }
+  ],
+  "lang": "es",
+  "slug": "keycloak-26-8-3-corrige-fallo-critico-broker-y-toma-de-cuentas",
+  "gundemTitle": "keycloak 26.8.3 corrige fallo cvss 9.6 en broker de identidad y toma de cuentas",
+  "title": "Keycloak 26.8.3 Corrige un Fallo Crítico de Autenticación y Toma de Cuentas",
+  "subtitle": "Una vulnerabilidad CVSS 9.6 permite a un atacante con acceso externo tomar cualquier cuenta local o administradora sin contraseña ni MFA.",
+  "shift": {
+    "trigger": {
+      "headline": "Keycloak 26.8.3 corrige CVE-2026-127227 y CVE-2026-114461",
+      "detail": "La versión 26.8.2 registraba el fin del inicio de sesión externo sin vincularlo al usuario."
+    },
+    "commoditized": {
+      "headline": "Confiar en SSO federado y WebAuthn como barrera automática",
+      "detail": "Un usuario federado válido podía manipular la sesión activa para entrar como administrador local."
+    },
+    "newValue": {
+      "headline": "Actualización inmediata a 26.8.3 o compilaciones Red Hat 26.4.19 y 26.6.10",
+      "detail": "Los parches fijan el estado post-broker al usuario autenticado y cierran la toma sin clics en WebAuthn."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La [versión Keycloak 26.8.3](https://www.keycloak.org/2026/12/keycloak-2683-released) corrige [CVE-2026-127227](https://nvd.nist.gov/vuln/detail/cve-2026-127227) (CVSS 9.6), un fallo donde el inicio de sesión mediante proveedor externo no quedaba vinculado al usuario concreto.",
+      "Cualquier atacante con una cuenta federada válida podía asumir sesiones de usuarios locales o administradores de dominio sin contraseña ni MFA, exigiendo actualización inmediata."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El corretaje de identidad permite delegar el acceso a proveedores SAML u OpenID externos. En Keycloak 26.8.2, la sesión guardaba un indicador genérico de flujo completado sin atarlo a la identidad que lo ejecutó.",
+      "La entrega del 15 de diciembre cierra además una toma de cuenta sin clics en el autenticador WebAuthn sin contraseña (CVE-2026-114461) y una suplantación entre dominios (CVE-2026-133431). Red Hat publicó las correcciones equivalentes en las versiones 26.4.19 y 26.6.10."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Actualizar los clústeres de producción a Keycloak 26.8.3 o Red Hat parcheado",
+        "detail": "Priorizar dominios con proveedores de identidad externos o inicio sin contraseña por WebAuthn."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Auditar registros recientes de accesos federados y administradores",
+        "detail": "Revisar eventos de inicio de sesión y suplantación entre dominios previos al despliegue del parche."
+      }
+    ],
+    "watchOut": "Quienes operan Red Hat Build of Keycloak deben aplicar las erratas 26.4.19 o 26.6.10 equivalentes a la rama 26.8.3."
+  },
+  "mentalModel": "Si el gestor de identidad separa el estado de sesión del usuario real, la federación abre cuentas locales."
+}

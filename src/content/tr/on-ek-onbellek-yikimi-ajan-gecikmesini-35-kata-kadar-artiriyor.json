@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-474",
+  "translationKey": "prefix-cache-thrashing-llm-agent-serving-stability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.DC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Valse, A., Samani, M., & Jannesari, A. (2026, December 17). Prefix-cache thrashing: Stability limits and admission control in LLM agent serving. arXiv.",
+      "type": "arXiv Preprint",
+      "url": "https://arxiv.org/abs/2612.29390v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "on-ek-onbellek-yikimi-ajan-gecikmesini-35-kata-kadar-artiriyor",
+  "gundemTitle": "kv onbellek yikimi vllm ve sglang ajan gecikmesini yuk altinda 35 kata kadar cikariyor",
+  "title": "Ön Ek Önbellek Yıkımı, Yoğunlukta Yapay Zeka Ajan Gecikmesini 35 Kata Çıkarıyor",
+  "subtitle": "SGLang ve vLLM testleri, sınırsız talep patlamalarının KV önbellek isabetini sıfırlayıp tüm GPU kümesini çökerttiğini gösterdi.",
+  "shift": {
+    "trigger": {
+      "headline": "200 oturumluk ani artış 30 testin tamamında KV önbellek isabetini düşürdü",
+      "detail": "FCFS kuyruğunda medyan gecikme 20,8 ile 35,4 kat, önbelleksiz işlem 25,9 kat arttı."
+    },
+    "commoditized": {
+      "headline": "Ajan trafik artışlarını FCFS kuyruğu ve taşma yönlendirmesine bırakmak",
+      "detail": "Yük taşması 400 oturumu 4 A100 kopyasına yayarak medyan gecikmeyi 13,7 kat büyüttü."
+    },
+    "newValue": {
+      "headline": "KV havuzuna göre kopya başına eşzamanlı oturum sınırı koymak",
+      "detail": "Kabul sınırları 30 tekil testte ve 3 küme koşusunun tamamında önbellek yıkımını önledi."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[17 Aralık arXiv çalışmasına göre](https://arxiv.org/abs/2612.29390v1), bir dakikalık 200 çok turlu ajan oturumu artışı SGLang ve vLLM sunucularında 30 testin tamamında kalıcı KV önbellek yıkımını tetikliyor.",
+      "Trafik önbelleksiz kapasiteyi aştığında medyan gecikme 20,8 ile 35,4 kat yükseliyor ve yük taşması kopya başına sınır yoksa tüm GPU kümesini kilitliyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Çok turlu kodlama ve araç ajanları her adımda büyüyen geçmişi yeniden gönderir ve aynı başlangıcı tekrar hesaplamamak için ön ek önbelleğine güvenir. İlk gelen ilk çıkar kuyruğunda fazla oturum biriktiğinde her istek bir sonraki tur gelmeden diğerinin KV bloklarını bellekten atar.",
+      "Bu döngü trafik normale dönse bile sunucuları sürekli baştan hesaplama moduna hapseder. Dört A100 kopyasında yapılan 400 oturumluk testlerin üçünde de yük taşması tüm sunucuları çökertti; kopya başına eşzamanlılık sınırı ise önbellek isabetini korudu."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "vLLM ve SGLang sunucularının önbelleksiz taban hızını ölçün",
+        "detail": "Tüm ajan oturumlarını kuyruğa almak yerine kabul edilen eşzamanlılığı KV bellek havuzuna göre sınırlayın."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "Ön ek yakınlığını bozan sunucular arası taşma yönlendirmesini kapatın",
+        "detail": "Yapışkan oturum yönlendirmesini kopya başına kabul tavanı ve kontrollü yük reddiyle birleştirin."
+      }
+    ],
+    "watchOut": "Testler A40 ve A100 kartlarında 7B, 8B ve 32B modelleri kapsıyor; ayrıştırılmış prefill kümelerinde sınır değerleri değişebilir."
+  },
+  "mentalModel": "Sınırsız ajan kuyrukları kendi KV önbelleklerini siler ve kısa talep artışlarını kalıcı sunucu tıkanmasına çevirir."
+}

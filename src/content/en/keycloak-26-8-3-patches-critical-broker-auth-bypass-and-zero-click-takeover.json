@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-471",
+  "translationKey": "keycloak-26-8-3-broker-auth-bypass-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "importanceScore": 90,
+  "sourcePlatforms": [
+    "Keycloak",
+    "NVD / Red Hat"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Keycloak Project. (2026, December 15). Keycloak 26.8.3 released.",
+      "type": "Official Security Release",
+      "url": "https://www.keycloak.org/2026/12/keycloak-2683-released"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2026, December 15). CVE-2026-127227 detail. National Vulnerability Database.",
+      "type": "Vulnerability Advisory",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227"
+    }
+  ],
+  "lang": "en",
+  "slug": "keycloak-26-8-3-patches-critical-broker-auth-bypass-and-zero-click-takeover",
+  "gundemTitle": "keycloak 26.8.3 fixes 9.6 cvss broker auth bypass and zero-click webauthn takeover",
+  "title": "Keycloak 26.8.3 Patches Critical Broker Auth Bypass and Account Takeover",
+  "subtitle": "A CVSS 9.6 session-binding flaw lets any brokered user take over local admin accounts without a password or MFA.",
+  "shift": {
+    "trigger": {
+      "headline": "Keycloak 26.8.3 patches CVE-2026-127227 and CVE-2026-114461",
+      "detail": "External identity broker logins in 26.8.2 failed to bind session completion to the verified user."
+    },
+    "commoditized": {
+      "headline": "Assuming federated SSO and WebAuthn shield local admin accounts",
+      "detail": "Any attacker with a valid brokered login could swap active session context into realm admin accounts."
+    },
+    "newValue": {
+      "headline": "Immediate upgrade to 26.8.3 or Red Hat 26.4.19 and 26.6.10",
+      "detail": "Patched builds bind post-broker states to the authenticating user and block 0-click WebAuthn bypasses."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "The [Keycloak 26.8.3 release](https://www.keycloak.org/2026/12/keycloak-2683-released) fixes [CVE-2026-127227](https://nvd.nist.gov/vuln/detail/cve-2026-127227) (CVSS 9.6), where external identity-provider brokering recorded login completion without tying it to the user.",
+      "Any remote attacker with a valid brokered account could switch into any local user or realm administrator account without passwords or MFA, making immediate patching urgent."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Identity brokering lets enterprises delegate login to external SAML or OpenID providers. In Keycloak 26.8.2, the authentication session stored a generic broker-completed flag rather than locking that state to the specific identity that finished the flow.",
+      "The same December 15 release closes two additional severe paths: a zero-click account takeover in the WebAuthn passwordless authenticator (CVE-2026-114461) and cross-realm admin impersonation (CVE-2026-133431). Red Hat shipped corresponding fixes in Build of Keycloak 26.4.19 and 26.6.10."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Today",
+        "title": "Upgrade production clusters to Keycloak 26.8.3 or patched Red Hat builds",
+        "detail": "Prioritize realms with external SAML/OIDC identity brokering or passwordless WebAuthn enabled."
+      },
+      {
+        "timeframe": "This Week",
+        "title": "Audit recent brokered logins and admin session logs",
+        "detail": "Review realm administrator events and cross-realm impersonation activity prior to patching."
+      }
+    ],
+    "watchOut": "Organizations running Red Hat Build of Keycloak must track downstream errata 26.4.19 and 26.6.10 alongside upstream 26.8.3."
+  },
+  "mentalModel": "When an identity broker detaches login state from user identity, federation turns into an open door."
+}

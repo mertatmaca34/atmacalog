@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-472",
+  "translationKey": "go-demotes-256-bit-ecc-post-quantum-tls-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Valsorda, F., & Patel, N. (2026, December 17). Go, 256-bit ECC, and post-quantum cryptography. The Go Blog.",
+      "type": "Official Language Engineering Blog",
+      "url": "https://go.dev/blog/go-256ecc-pqc"
+    }
+  ],
+  "lang": "pt",
+  "slug": "go-rebaixa-ecc-256-bits-no-tls-1-3-e-exige-assinatura-dupla-ml-dsa",
+  "gundemTitle": "go 1.26.12 e 1.27.5 rebaixam ecc de 256 bits no tls 1.3 e adotam ml-dsa",
+  "title": "Go Rebaixa ECC de 256 Bits no TLS 1.3 e Exige Assinatura Dupla ML-DSA",
+  "subtitle": "Go 1.26.12, 1.27.5 e 1.28 priorizam X25519MLKEM768 e P-384 por padrão enquanto protegem a base de módulos com ML-DSA-44.",
+  "shift": {
+    "trigger": {
+      "headline": "Go remove X25519 e P-256 do envio padrão em clientes TLS 1.3",
+      "detail": "Clientes passam a enviar X25519MLKEM768 e P-384 antes do fim de CAs P-256 em março de 2027."
+    },
+    "commoditized": {
+      "headline": "Manter curvas de 256 bits como padrão barato no Go TLS",
+      "detail": "Trocas pós-quânticas elevam a CPU do cliente em 26%-33% em servidores PQ e até 175% em legados."
+    },
+    "newValue": {
+      "headline": "Verificação dupla Ed25519 e ML-DSA-44 no download de módulos Go",
+      "detail": "cmd/go e o módulo FIPS #5581 validam assinaturas pós-quânticas e oferecem flags tlskex=no256ecc."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em [comunicado de 17 de dezembro](https://go.dev/blog/go-256ecc-pqc), a equipe Go recomendou atualizar para Go 1.26.12 e 1.27.5 porque clientes TLS 1.3 deixam de enviar X25519 e P-256 por padrão.",
+      "O banco de checksums do Go agora traz assinaturas duplas Ed25519 e ML-DSA-44 verificadas pelo `cmd/go`, antes de navegadores retirarem confiança de CAs P-256 em 15 de março de 2027."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Após o alerta pós-quântico da NSA de 2 de dezembro, o Go reordenou o pacote `crypto/tls` para preferir `X25519MLKEM768`, `P-384` e `P-521` sobre curvas de 256 bits. Equipes podem aplicar regras mais rígidas via `tlskex=no256ecc`, `tlskex=pq` ou `tlsauth=no256ecc` sem editar código.",
+      "O reforço cobra custo de CPU no cliente: testes do Go mediram 26%-33% mais uso de CPU por handshake contra servidores PQ e 110%-175% contra servidores antigos. Manter `go.mod` abaixo do Go 1.24 ou definir `CurvePreferences` também desativa a proteção em silêncio."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Atualizar toolchains Go e pipelines de CI para 1.26.12 ou 1.27.5",
+        "detail": "Garantir verificação dupla ML-DSA-44 no cmd/go e ajustar go.mod para versão 1.24 ou superior."
+      },
+      {
+        "timeframe": "Antes de Março 2027",
+        "title": "Auditar CurvePreferences e certificados P-256 internos",
+        "detail": "Remover listas fixas de curvas e medir o impacto de CPU antes do bloqueio nos navegadores."
+      }
+    ],
+    "watchOut": "Um ajuste para middleboxes no Go 1.27.4 ainda gera falhas com cadeias ML-DSA, e FIPS com ML-DSA exige GOFIPS140=v1.26.0 até o Go 1.28."
+  },
+  "mentalModel": "Padrões pós-quânticos protegem o tráfego agora, mas exigem atenção ao custo de CPU e certificados antigos."
+}

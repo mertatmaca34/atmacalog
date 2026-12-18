@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-472",
+  "translationKey": "go-demotes-256-bit-ecc-post-quantum-tls-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "The Go Blog",
+    "Go Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Valsorda, F., & Patel, N. (2026, December 17). Go, 256-bit ECC, and post-quantum cryptography. The Go Blog.",
+      "type": "Official Language Engineering Blog",
+      "url": "https://go.dev/blog/go-256ecc-pqc"
+    }
+  ],
+  "lang": "tr",
+  "slug": "go-tls-1-3-varsayilanlarinda-256-bit-ecc-kullanimini-geri-cekti",
+  "gundemTitle": "go 1.26.12 ve 1.27.5 tls 1.3 icinde 256 bit ecc yerine kuantum sonrasi ml-dsa getirdi",
+  "title": "Go, TLS 1.3 Varsayılanlarında 256 Bit ECC Yerine Kuantum Sonrası Korumaya Geçti",
+  "subtitle": "Go 1.26.12, 1.27.5 ve 1.28 sürümleri istemcide X25519MLKEM768 ile P-384 tercih ederken modül kayıtlarını çift ML-DSA imzasıyla doğruluyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Go, TLS 1.3 istemci paylaşımlarından X25519 ve P-256 eğrilerini çıkardı",
+      "detail": "İstemciler artık tarayıcıların Mart 2027 P-256 kısıtlaması öncesi X25519MLKEM768 ve P-384 gönderiyor."
+    },
+    "commoditized": {
+      "headline": "256 bit eliptik eğrileri Go TLS için ucuz varsayılan olarak korumak",
+      "detail": "Önceden gönderilen kuantum paylaşımları PQ sunucularda %26-%33, eski sunucularda %175 CPU artışı getiriyor."
+    },
+    "newValue": {
+      "headline": "Go modül indirmelerinde Ed25519 ve ML-DSA-44 çift imza doğrulaması",
+      "detail": "cmd/go ve FIPS #5581 modülü kuantum sonrası imzaları zorunlu kılarken GODEBUG ile sert politika sunuyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Go ekibinin 17 Aralık duyurusunda](https://go.dev/blog/go-256ecc-pqc), TLS 1.3 istemcilerinin varsayılan olarak X25519 ve P-256 anahtar paylaşımını bırakması nedeniyle Go 1.26.12 ve 1.27.5 sürümlerine geçiş önerildi.",
+      "Go Checksum veritabanı artık `cmd/go` tarafından doğrulanan çift Ed25519 ve ML-DSA-44 imzaları taşırken, büyük tarayıcılar da 15 Mart 2027 itibarıyla P-256 sertifika otoritelerine güveni kesecek."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "ABD NSA kurumunun 2 Aralık kuantum sonrası uyarısının ardından Go, `crypto/tls` varsayılanlarında `X25519MLKEM768`, `P-384` ve `P-521` seçeneklerini 256 bit eğrilerin önüne aldı. Ekipler kod değiştirmeden `tlskex=no256ecc`, `tlskex=pq` veya `tlsauth=no256ecc` bayraklarıyla daha sıkı kurallar uygulayabiliyor.",
+      "Güvenlik artışı istemci tarafında ölçülebilir bir işlemci yükü getiriyor: Go testlerinde el sıkışma başına istemci işlemci kullanımı PQ uyumlu sunucularda %26-%33, eski TLS sunucularında %110-%175 yükseldi. Ayrıca `go.mod` sürümünü Go 1.24 altında tutmak veya özel `CurvePreferences` yazmak korumayı sessizce kapatabiliyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Yerel Go araçlarını ve CI hatlarını 1.26.12 veya 1.27.5 sürümüne yükseltin",
+        "detail": "cmd/go aracının çift ML-DSA-44 imzasını doğruladığını ve go.mod sürümünün 1.24 üstünde olduğunu denetleyin."
+      },
+      {
+        "timeframe": "Mart 2027 Öncesi",
+        "title": "TLS CurvePreferences ayarlarını ve dahili P-256 sertifikalarını tarayın",
+        "detail": "Sabit eğri kısıtlamalarını kaldırın ve yoğun giden trafikte el sıkışma işlemci maliyetini ölçün."
+      }
+    ],
+    "watchOut": "Go 1.27.4 içindeki bir ara kutu yaması bazı ML-DSA sunucu zincirlerinde uyumsuzluk yaratıyor ve FIPS ML-DSA için Go 1.28 çıkana dek GOFIPS140=v1.26.0 ayarı gerekiyor."
+  },
+  "mentalModel": "Kuantum sonrası varsayılanlar trafiği hemen korur, ancak el sıkışma işlemci bütçesi ve eski sertifika temizliği gerektirir."
+}

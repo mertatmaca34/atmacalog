@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-474",
+  "translationKey": "prefix-cache-thrashing-llm-agent-serving-stability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.DC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Valse, A., Samani, M., & Jannesari, A. (2026, December 17). Prefix-cache thrashing: Stability limits and admission control in LLM agent serving. arXiv.",
+      "type": "arXiv Preprint",
+      "url": "https://arxiv.org/abs/2612.29390v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "prefix-cache-thrashing-vervielfacht-latenz-von-llm-agenten-auf-das-35-fache",
+  "gundemTitle": "prefix-cache-thrashing steigert agenten-latenz in vllm und sglang um bis zu 35x",
+  "title": "Prefix-Cache-Thrashing Vervielfacht Agenten-Latenz Bei Lastspitzen um Bis zu 35x",
+  "subtitle": "Messungen mit SGLang und vLLM zeigen, wie unbegrenzte Bursts KV-Caches leeren und Cluster lahmlegen, solange Replikate nicht drosseln.",
+  "shift": {
+    "trigger": {
+      "headline": "Ein 200-Session-Burst zerstört KV-Cache-Treffer in 30 von 30 Läufen",
+      "detail": "Die Medianlatenz stieg unter FCFS-Scheduling um das 20,8- bis 35,4-Fache."
+    },
+    "commoditized": {
+      "headline": "Lastspitzen von Agenten über FCFS-Warteschlangen und Escape-Routing abfangen",
+      "detail": "Ausweich-Routing trug einen 400-Session-Burst auf alle 4 A100-Replikate und erhöhte die Latenz 13,7x."
+    },
+    "newValue": {
+      "headline": "Zulassungsgrenzen pro Replikat passend zum KV-Pool erzwingen",
+      "detail": "Feste Parallelitätslimits verhinderten Thrashing in 30 von 30 Einzel- und 3 von 3 Clusterläufen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine [arXiv-Studie vom 17. Dezember](https://arxiv.org/abs/2612.29390v1) zeigt, dass ein einminütiger Ansturm von 200 Agenten-Sitzungen unter FCFS in 30 von 30 Läufen auf SGLang und vLLM anhaltendes KV-Cache-Thrashing auslöst.",
+      "Übersteigt die Last den Durchsatz ohne Cache, steigt die Medianlatenz um das 20,8- bis 35,4-Fache, und lastbasiertes Ausweich-Routing reißt sämtliche GPU-Replikate mit."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mehrschritt-Agenten senden in jedem Zug wachsende Kontexte erneut und setzen auf Prefix-Caches gegen doppelte Prefill-Arbeit. Bei First-Come-First-Served-Queues verdrängen zu viele parallele Sitzungen gegenseitig ihre KV-Blöcke, bevor der nächste Schritt eintrifft.",
+      "Dadurch muss der Server den gesamten Prompt neu berechnen und bleibt selbst nach Abklingen der Spitze im Fehlermodus gefangen. Auf vier A100-Replikaten übertrug Ausweich-Routing einen 400-Session-Burst in 3 von 3 Läufen auf alle Knoten, während lokale Zulassungsgrenzen den Cache stabil hielten."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Cache-freien Basisdurchsatz der eigenen vLLM- oder SGLang-Instanzen messen",
+        "detail": "Aktive Sitzungen am verfügbaren KV-Speicher ausrichten statt unbegrenzt Anfragen einzureihen."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Präfix-brechendes Ausweich-Routing zwischen Replikaten abschalten",
+        "detail": "Session-Affinität mit lokalen Zulassungslimits und gezieltem Load-Shedding kombinieren."
+      }
+    ],
+    "watchOut": "Getestet wurden 7B-, 8B- und 32B-Modelle auf A40- und A100-GPUs; getrennte Prefill-Cluster können andere Schwellenwerte zeigen."
+  },
+  "mentalModel": "Unbegrenzte Agenten-Warteschlangen verdrängen ihren eigenen KV-Cache und machen kurze Spitzen zu Dauerstaus."
+}

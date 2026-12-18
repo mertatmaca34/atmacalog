@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-471",
+  "translationKey": "keycloak-26-8-3-broker-auth-bypass-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "importanceScore": 90,
+  "sourcePlatforms": [
+    "Keycloak",
+    "NVD / Red Hat"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Keycloak Project. (2026, December 15). Keycloak 26.8.3 released.",
+      "type": "Official Security Release",
+      "url": "https://www.keycloak.org/2026/12/keycloak-2683-released"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2026, December 15). CVE-2026-127227 detail. National Vulnerability Database.",
+      "type": "Vulnerability Advisory",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227"
+    }
+  ],
+  "lang": "fr",
+  "slug": "keycloak-26-8-3-corrige-faille-critique-broker-et-prise-de-compte",
+  "gundemTitle": "keycloak 26.8.3 corrige un contournement cvss 9.6 et une faille webauthn sans clic",
+  "title": "Keycloak 26.8.3 Corrige un Contournement Critique et des Prises de Compte",
+  "subtitle": "Une faille CVSS 9.6 permet à tout compte fédéré de prendre le contrôle de comptes administrateurs locaux sans mot de passe ni MFA.",
+  "shift": {
+    "trigger": {
+      "headline": "Keycloak 26.8.3 corrige CVE-2026-127227 et CVE-2026-114461",
+      "detail": "La version 26.8.2 validait la connexion par courtier externe sans la lier à l’utilisateur actif."
+    },
+    "commoditized": {
+      "headline": "Compter sur le SSO fédéré et WebAuthn sans liaison stricte de session",
+      "detail": "Un compte externe légitime permettait de basculer vers n’importe quel compte local ou administrateur."
+    },
+    "newValue": {
+      "headline": "Mise à jour urgente vers 26.8.3 ou Red Hat 26.4.19 et 26.6.10",
+      "detail": "Les correctifs attachent l’état de connexion à l’utilisateur vérifié et bloquent les captures WebAuthn."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La [version Keycloak 26.8.3](https://www.keycloak.org/2026/12/keycloak-2683-released) corrige [CVE-2026-127227](https://nvd.nist.gov/vuln/detail/cve-2026-127227) (CVSS 9.6), où la fin d’une connexion par courtier externe n’était pas associée au compte qui l’avait achevée.",
+      "Un attaquant disposant d’un compte fédéré valide pouvait ainsi prendre le contrôle de tout utilisateur local, administrateurs de royaume inclus, sans mot de passe ni MFA."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Le courtage d’identité délègue la connexion à des fournisseurs SAML ou OpenID externes. Dans Keycloak 26.8.2, la session conservait l’état de réussite du parcours sans le verrouiller sur l’identifiant exact de l’utilisateur.",
+      "Cette mise à jour du 15 décembre élimine aussi une prise de contrôle sans clic sur l’authentificateur WebAuthn sans mot de passe (CVE-2026-114461) et une usurpation inter-royaumes (CVE-2026-133431). Red Hat a publié les correctifs associés dans les versions 26.4.19 et 26.6.10."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Aujourd’hui",
+        "title": "Passer les clusters de production à Keycloak 26.8.3 ou aux builds Red Hat corrigés",
+        "detail": "Traiter en priorité les royaumes dotés de courtiers SAML/OIDC externes ou de WebAuthn."
+      },
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Auditer les journaux d’accès fédérés et d’administration récents",
+        "detail": "Vérifier les événements de connexion et d’usurpation survenus avant l’application du correctif."
+      }
+    ],
+    "watchOut": "Les environnements Red Hat Build of Keycloak doivent appliquer les errata 26.4.19 et 26.6.10 publiés parallèlement."
+  },
+  "mentalModel": "Quand un courtier d’identité dissocie l’état de connexion de l’utilisateur, le SSO ouvre les comptes locaux."
+}

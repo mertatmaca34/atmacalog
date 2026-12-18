@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-474",
+  "translationKey": "prefix-cache-thrashing-llm-agent-serving-stability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.DC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Valse, A., Samani, M., & Jannesari, A. (2026, December 17). Prefix-cache thrashing: Stability limits and admission control in LLM agent serving. arXiv.",
+      "type": "arXiv Preprint",
+      "url": "https://arxiv.org/abs/2612.29390v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "saturacion-cache-prefijo-multiplica-latencia-agentes-llm-hasta-35x",
+  "gundemTitle": "el colapso de cache de prefijos multiplica hasta 35x la latencia en vllm y sglang",
+  "title": "El Colapso de Caché de Prefijos Multiplica Hasta 35x la Latencia de Agentes",
+  "subtitle": "Pruebas en SGLang y vLLM revelan que los picos sin límite destruyen los aciertos KV y propagan el fallo si no se topa la concurrencia.",
+  "shift": {
+    "trigger": {
+      "headline": "Un pico de 200 sesiones colapsa la caché KV en 30 de 30 pruebas",
+      "detail": "La latencia mediana subió entre 20,8x y 35,4x bajo planificación FCFS por expulsión continua."
+    },
+    "commoditized": {
+      "headline": "Dejar que colas FCFS y el enrutado por carga absorban picos de agentes",
+      "detail": "El desvío por carga propagó un pico de 400 sesiones a las 4 réplicas A100, elevando la latencia 13,7x."
+    },
+    "newValue": {
+      "headline": "Aplicar límites de admisión por réplica ajustados a la memoria KV",
+      "detail": "Topar sesiones activas evitó el colapso en 30 de 30 pruebas locales y en todas las de clúster."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [estudio publicado en arXiv el 17 de diciembre](https://arxiv.org/abs/2612.29390v1) demuestra que un pico de 200 sesiones de agentes en un minuto provoca fallos continuos de caché KV en SGLang y vLLM en 30 de 30 pruebas.",
+      "Al superar la capacidad sin caché, la latencia mediana crece entre 20,8x y 35,4x y el enrutado por carga contagia la caída a todo el clúster si no se limita la concurrencia."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los agentes multiturno reenvían historiales crecientes en cada paso y dependen de la caché de prefijos para evitar recalcular el prefill. Bajo colas por orden de llegada, el exceso de sesiones activas expulsa los bloques KV antes de que llegue el turno siguiente.",
+      "Esto obliga a recalcular todo el contexto en cada llamada y bloquea el servidor incluso tras bajar el tráfico. En cuatro GPU A100, desviar carga excedente derrumbó las 4 réplicas en 3 de 3 ensayos, mientras un límite de admisión por réplica mantuvo intactos los aciertos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir el rendimiento base sin caché de cada servidor vLLM o SGLang",
+        "detail": "Limitar las sesiones simultáneas admitidas al tamaño real del bloque KV en GPU en vez de encolar todo."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Evitar desvíos entre réplicas que rompan la afinidad de prefijo",
+        "detail": "Combinar afinidad de sesión con topes de admisión por réplica y rechazo controlado en picos."
+      }
+    ],
+    "watchOut": "Las pruebas cubren modelos de 7B, 8B y 32B en GPU A40 y A100; arquitecturas con prefill desagregado pueden variar el umbral exacto."
+  },
+  "mentalModel": "Las colas de agentes sin tope expulsan su propia caché KV y convierten un pico breve en un bloqueo prolongado."
+}

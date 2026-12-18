@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-474",
+  "translationKey": "prefix-cache-thrashing-llm-agent-serving-stability-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.DC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Valse, A., Samani, M., & Jannesari, A. (2026, December 17). Prefix-cache thrashing: Stability limits and admission control in LLM agent serving. arXiv.",
+      "type": "arXiv Preprint",
+      "url": "https://arxiv.org/abs/2612.29390v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "prefix-cache-thrashing-multiplies-llm-agent-latency-up-to-35x-under-surges",
+  "gundemTitle": "prefix-cache thrashing inflates multi-turn llm agent latency 20.8x to 35.4x on vllm and sglang",
+  "title": "Prefix-Cache Thrashing Multiplies Multi-Turn Agent Latency Up to 35x Under Surges",
+  "subtitle": "Testing SGLang and vLLM shows unthrottled bursts erase KV-cache hits and trigger cluster-wide collapse unless replicas cap concurrency.",
+  "shift": {
+    "trigger": {
+      "headline": "A 200-session surge collapses KV-prefix cache hits across 30/30 test runs",
+      "detail": "Median latency jumped 20.8x–35.4x and uncached prefill surged up to 25.9x under FCFS."
+    },
+    "commoditized": {
+      "headline": "Letting FCFS queues and load-aware escape routing absorb agent traffic spikes",
+      "detail": "Overflow routing spread a 400-session surge across all 4 A100 replicas, inflating latency 13.7x."
+    },
+    "newValue": {
+      "headline": "Enforcing per-replica concurrency admission caps to protect KV caches",
+      "detail": "Pool-sized admission caps prevented thrashing in 30/30 single-node and 3/3 cluster runs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A [December 17 arXiv study](https://arxiv.org/abs/2612.29390v1) shows that a 1-minute surge of 200 multi-turn agent sessions triggers persistent KV-cache thrashing on SGLang and vLLM under FCFS scheduling in 30 of 30 runs.",
+      "Once arrival rates exceed cache-disabled throughput, median latency jumps 20.8x–35.4x and load-aware escape routing spreads collapse across every GPU replica unless concurrency is capped."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Multi-turn coding and tool agents resend growing conversation histories every step, expecting prefix caches to skip redundant prompt prefill. Under first-come-first-served scheduling, too many concurrent sessions evict each other’s KV blocks before the next turn arrives.",
+      "That forces full recomputation on every turn, locking servers into an all-miss regime even after the burst slows. Across four A100 replicas, load-aware escape routing cascaded a 400-session surge to all nodes in 3 of 3 runs, while per-replica concurrency caps kept cache hits intact."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Measure your vLLM or SGLang all-miss throughput floor",
+        "detail": "Keep admitted multi-turn concurrency within GPU KV-pool capacity rather than queueing all sessions."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Disable cross-replica escape routing that breaks prefix affinity",
+        "detail": "Pair sticky session routing with per-replica admission caps and explicit request shedding."
+      }
+    ],
+    "watchOut": "Experiments tested 7B, 8B, and 32B models on A40 and A100 GPUs; larger disaggregated prefill clusters may shift exact admission thresholds."
+  },
+  "mentalModel": "Uncapped agent queues evict their own KV-cache prefixes and turn short bursts into lasting GPU collapse."
+}

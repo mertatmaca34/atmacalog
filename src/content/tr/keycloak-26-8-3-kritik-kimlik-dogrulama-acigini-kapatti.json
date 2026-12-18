@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-471",
+  "translationKey": "keycloak-26-8-3-broker-auth-bypass-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-15",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "high",
+  "importanceScore": 90,
+  "sourcePlatforms": [
+    "Keycloak",
+    "NVD / Red Hat"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Keycloak Project. (2026, December 15). Keycloak 26.8.3 released.",
+      "type": "Official Security Release",
+      "url": "https://www.keycloak.org/2026/12/keycloak-2683-released"
+    },
+    {
+      "name": "National Institute of Standards and Technology. (2026, December 15). CVE-2026-127227 detail. National Vulnerability Database.",
+      "type": "Vulnerability Advisory",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227"
+    }
+  ],
+  "lang": "tr",
+  "slug": "keycloak-26-8-3-kritik-kimlik-dogrulama-acigini-kapatti",
+  "gundemTitle": "keycloak 26.8.3 cvss 9.6 yetki atlatma ve sifir tiklama hesap ele gecirme acigini kapatti",
+  "title": "Keycloak 26.8.3 Kritik Yetki Atlatma ve Hesap Ele Geçirme Açığını Kapattı",
+  "subtitle": "CVSS 9.6 puanlı oturum açığı, harici kimlik sağlayıcısı hesabı olan saldırganların şifre ve MFA olmadan yönetici hesaplarına girmesine izin veriyordu.",
+  "shift": {
+    "trigger": {
+      "headline": "Keycloak 26.8.3, CVE-2026-127227 ve CVE-2026-114461 açıklarını yamadı",
+      "detail": "26.8.2 sürümünde harici oturum tamamlama bayrağı işlemi yapan kullanıcıya bağlanmıyordu."
+    },
+    "commoditized": {
+      "headline": "Harici SSO ve WebAuthn korumasına oturum bağlama denetimi olmadan güvenmek",
+      "detail": "Geçerli bir harici hesaba sahip saldırgan oturumdaki aktif kullanıcıyı yerel yöneticiyle değiştirebiliyordu."
+    },
+    "newValue": {
+      "headline": "26.8.3 veya Red Hat 26.4.19 ve 26.6.10 sürümlerine acil geçiş",
+      "detail": "Yamalar harici giriş durumunu doğrulanan kullanıcıya kilitliyor ve sıfır tıklama WebAuthn açığını kapatıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Keycloak 26.8.3 sürümü](https://www.keycloak.org/2026/12/keycloak-2683-released), harici kimlik sağlayıcısı girişinin tamamlama kaydını doğru kullanıcıya bağlamayan [CVE-2026-127227](https://nvd.nist.gov/vuln/detail/cve-2026-127227) (CVSS 9.6) açığını kapattı.",
+      "Geçerli bir harici hesabı bulunan saldırganlar şifre veya MFA gerekmeden yerel kullanıcı ve alan yöneticisi hesaplarını devralabildiği için ekiplerin sistemi hemen güncellemesi gerekiyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Kimlik aracılığı (identity brokering), kurumların giriş işlemini harici SAML veya OpenID sağlayıcılarına devretmesini sağlar. Keycloak 26.8.2 sürümü oturumda akışın bittiğini işaretliyor, ancak bu onayı işlemi tamamlayan kullanıcı kimliğine kilitlemiyordu.",
+      "15 Aralık tarihli aynı yama paketi, şifresiz WebAuthn doğrulayıcısındaki sıfır tıklama hesap ele geçirme açığını (CVE-2026-114461) ve alanlar arası yönetici taklidi hatasını (CVE-2026-133431) da giderdi. Red Hat kurumsal sürümleri için 26.4.19 ve 26.6.10 yamalarını yayınladı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": "Canlı Keycloak kümelerini 26.8.3 veya yamalı Red Hat sürümlerine yükseltin",
+        "detail": "Harici SAML/OIDC girişi veya şifresiz WebAuthn açık olan alanlara öncelik verin."
+      },
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Yama öncesi harici giriş ve yönetici oturum kayıtlarını tarayın",
+        "detail": "Alan yöneticisi etkinliklerini ve alanlar arası taklit kayıtlarını şüpheli oturum değişimi açısından inceleyin."
+      }
+    ],
+    "watchOut": "Red Hat Build of Keycloak kullanan kurumlar ana sürüm numarası yerine 26.4.19 ve 26.6.10 hata bildirimlerini doğrulamalı."
+  },
+  "mentalModel": "Kimlik aracısı giriş onayını kullanıcıya kilitlemediğinde harici erişim yerel yönetici kapısına dönüşür."
+}
