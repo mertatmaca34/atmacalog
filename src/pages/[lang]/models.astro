@@ -116,22 +116,34 @@ const filterOrder: Array<'all' | ModelRankingCategory> = ['all', 'llm', 'video',
                   </td>
                   <td class="px-3.5 py-2 font-medium text-[#141414] dark:text-[#F0F0F0]">
                     <div class="flex items-center justify-between gap-2">
-                      <a
-                        href={item.publisherUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 transition-colors hover:text-[var(--al-accent)] hover:underline"
-                      >
-                        <span>{item.name}</span>
-                        <span class="text-[10.5px] opacity-55" aria-hidden="true">↗</span>
-                      </a>
-                      {item.articleHref && (
+                      {item.articleHref ? (
                         <a
                           href={item.articleHref}
-                          title={rankingCopy.readPost}
+                          class="inline-flex items-center gap-1 transition-colors hover:text-[var(--al-accent)] hover:underline"
+                        >
+                          <span>{item.name}</span>
+                        </a>
+                      ) : (
+                        <a
+                          href={item.publisherUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 transition-colors hover:text-[var(--al-accent)] hover:underline"
+                        >
+                          <span>{item.name}</span>
+                          <span class="text-[10.5px] opacity-55" aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                      {item.articleHref && item.publisherUrl && (
+                        <a
+                          href={item.publisherUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={item.developer}
+                          aria-label={`${item.name} (${item.developer})`}
                           class="shrink-0 rounded border border-[#DCDCDC] bg-[#FAFAFA] px-1.5 py-0 font-mono text-[10px] font-medium text-[#666666] transition-colors hover:border-[var(--al-accent-border)] hover:text-[var(--al-accent)] dark:border-[#2C2C2C] dark:bg-[#181818] dark:text-[#8E8E8E]"
                         >
-                          {rankingCopy.postBadge} →
+                          ↗
                         </a>
                       )}
                     </div>

@@ -182,6 +182,7 @@ export interface RightRailModelDateItem {
   releaseDate: string;
   dateLabel: string;
   href: string;
+  isExternal: boolean;
 }
 
 function formatModelReleaseDate(isoDate: string, lang: Lang): string {
@@ -267,12 +268,17 @@ export function getPreparedRightRailData(
 
   const modelTimeline: RightRailModelDateItem[] = getLatestModelReleases(lang, signals)
     .slice(0, 14)
-    .map((item) => ({
-      name: item.name,
-      releaseDate: item.releaseDate,
-      dateLabel: formatModelReleaseDate(item.releaseDate, lang),
-      href: item.publisherUrl || `/${lang}/${LATEST_MODELS_PAGE_COPY[lang] ? 'models' : 'rankings'}/`,
-    }));
+    .map((item) => {
+      const internalHref = item.articleHref;
+      const fallbackHref = item.publisherUrl || `/${lang}/${LATEST_MODELS_PAGE_COPY[lang] ? 'models' : 'rankings'}/`;
+      return {
+        name: item.name,
+        releaseDate: item.releaseDate,
+        dateLabel: formatModelReleaseDate(item.releaseDate, lang),
+        href: internalHref || fallbackHref,
+        isExternal: !internalHref && Boolean(item.publisherUrl),
+      };
+    });
 
   const formattedDates = signals.map((s) => formatSignalDate(s.publishedAt, lang));
   const highSignals = signals
