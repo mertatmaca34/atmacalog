@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-486",
+  "translationKey": "anthropic-flashprove-30x-zksnark-architecture-hiding-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "EPFL / MIT"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "anthropic-flashprove-update-cuts-zksnark-inference-proof-overhead-to-3x",
+  "gundemTitle": "anthropic flashprove hits 3680 tok/s with model architecture hiding and safeguard proofs",
+  "title": "Anthropic FlashProve Update Speeds Up zkSNARK Inference Proofs 30x",
+  "subtitle": "Proving throughput reaches 3,680 tokens per second per H100 while adding model architecture hiding, safeguard proofs, and 256k context support.",
+  "shift": {
+    "trigger": {
+      "headline": "Anthropic, EPFL, and MIT ship major FlashProve zkSNARK update",
+      "detail": "Cuts proving overhead from 94-170x down to 3-5x vLLM prefill with 0.3s CPU verification."
+    },
+    "commoditized": {
+      "headline": "Trusting third-party model routers purely on vendor logs and promises",
+      "detail": "Cryptographic proofs verify both committed weights and safeguard execution in browsers via WebAssembly."
+    },
+    "newValue": {
+      "headline": "Audit-ready inference verification without exposing proprietary architectures",
+      "detail": "Providers can conceal whether responses came from MoE or state-space designs inside one commitment."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic, EPFL, and MIT released a major update to [FlashProve](https://www.anthropic.com/research/progress-on-flashprove) on December 17, lifting zkSNARK proving speed 30x to 3,680 tokens per second per H100 on 400B-parameter Llama 4 Maverick.",
+      "The release adds architecture hiding, cryptographic proof that safety filters ran on prompts and replies, 256k context support, and a Rust verifier compiled to WebAssembly."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Until recently, zero-knowledge proofs for large language models stayed far too slow for real workloads. FlashProve narrows proving overhead from 94-170x vLLM prefill time in November down to 3-5x on 10-bit integer weights (4-7x when hiding model architecture), while a single CPU core verifies a 1k-token proof in 0.3 to 0.6 seconds.",
+      "Two additions address real deployment blockers. Architecture hiding lets a provider commit to a broad class of layers so auditors cannot tell Llama 4 Maverick from Nemotron 3 Super, and safeguard proofs attest that policy checks actually executed.",
+      "Because the protocol relies solely on the BLAKE2b hash function, it avoids lattice or discrete-log assumptions, though it remains an unaudited prototype."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Watch List",
+        "title": "Test the Rust/WebAssembly verifier on open-weight inference",
+        "detail": "Benchmark 1k-to-8k prefill recomputation costs if your compliance stack requires verifiable model routing."
+      },
+      {
+        "timeframe": "Security",
+        "title": "Treat FlashProve as statistical routing evidence, not exact match",
+        "detail": "Remember that single-request proofs bound divergence scores rather than enforcing token-for-token determinism."
+      }
+    ],
+    "watchOut": "FlashProve has not undergone an independent security audit, its bf16 prototype uses custom rounding rather than GPU arithmetic, and proving remains 3-7x slower than native prefill."
+  },
+  "mentalModel": "Bringing zkSNARK inference overhead down to 3x prefill turns cryptographic model and safeguard audits from theory into a testable engineering tool.",
+  "sources": [
+    {
+      "name": "Allain, A., Chiesa, A., Christ, M., Dalal, R., Fenzi, G., Mayer, B., Rinberg, R., & Weissenberg, G. (2026, December 17). Progress on FlashProve: New features and improved efficiency. Anthropic.",
+      "type": "Research Report",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove"
+    }
+  ]
+}

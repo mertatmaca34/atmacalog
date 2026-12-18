@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-486",
+  "translationKey": "anthropic-flashprove-30x-zksnark-architecture-hiding-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "EPFL / MIT"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "mise-a-jour-flashprove-anthropic-accelere-30x-preuves-zksnark-inference",
+  "gundemTitle": "anthropic flashprove atteint 3680 tok/s avec masquage d architecture et preuve de garde-fous",
+  "title": "Anthropic FlashProve accélère de 30x les preuves zkSNARK d’inférence",
+  "subtitle": "Le débit atteint 3 680 jetons par seconde par H100 avec masquage d’architecture, preuve des garde-fous et prise en charge jusqu’à 256k jetons.",
+  "shift": {
+    "trigger": {
+      "headline": "Anthropic, l’EPFL et le MIT mettent à jour le prototype zkSNARK FlashProve",
+      "detail": "Ramène le surcoût face au prefill vLLM de 94-170x à 3-5x avec vérification CPU en 0,3 seconde."
+    },
+    "commoditized": {
+      "headline": "Faire confiance aux routeurs tiers sur simple parole ou journaux internes",
+      "detail": "Des preuves cryptographiques vérifient poids et filtres de sécurité directement en WebAssembly."
+    },
+    "newValue": {
+      "headline": "Audits d’inférence vérifiables sans exposer l’architecture propriétaire",
+      "detail": "Les fournisseurs peuvent masquer des blocs MoE ou state-space sous un même engagement."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic, l’EPFL et le MIT ont publié le 17 décembre une mise à jour de [FlashProve](https://www.anthropic.com/research/progress-on-flashprove), multipliant par 30 la vitesse des preuves zkSNARK à 3 680 jetons par seconde par H100 sur Llama 4 Maverick.",
+      "Cette version ajoute le masquage d’architecture, la preuve cryptographique que les garde-fous ont tourné, le contexte 256k et un vérificateur Rust compilé en WebAssembly."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les preuves à divulgation nulle de connaissance pour grands modèles restaient jusqu’ici trop lentes. FlashProve ramène le surcoût de 94-170x le prefill vLLM en novembre à 3-5x sur poids 10 bits (4-7x avec masquage d’architecture), et un cœur CPU vérifie 1k jetons en 0,3 à 0,6 seconde.",
+      "Deux ajouts lèvent des freins concrets : le masquage d’architecture empêche de distinguer Llama 4 Maverick de Nemotron 3 Super, et la preuve de garde-fous atteste l’exécution des contrôles.",
+      "Fondé uniquement sur la fonction de hachage BLAKE2b, le protocole évite des hypothèses fragiles face au quantique mais reste un prototype non audité."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Veille",
+        "title": "Tester le vérificateur Rust et WebAssembly sur modèles ouverts",
+        "detail": "Mesurez le coût de recalcule prefill entre 1k et 8k si la conformité exige un routage vérifiable."
+      },
+      {
+        "timeframe": "Sécurité",
+        "title": "Interpréter FlashProve comme une preuve statistique multi-requêtes",
+        "detail": "Une preuve isolée borne l’écart de sortie sans garantir un déterminisme jeton par jeton."
+      }
+    ],
+    "watchOut": "Le protocole n’a pas subi d’audit indépendant, la variante bf16 utilise un arrondi propre différent du GPU et la preuve coûte encore 3 à 7x le prefill natif."
+  },
+  "mentalModel": "Ramener le surcoût zkSNARK à 3x le prefill fait passer l’audit cryptographique des modèles du concept théorique à l’outil testable.",
+  "sources": [
+    {
+      "name": "Allain, A., Chiesa, A., Christ, M., Dalal, R., Fenzi, G., Mayer, B., Rinberg, R., & Weissenberg, G. (2026, December 17). Progress on FlashProve: New features and improved efficiency. Anthropic.",
+      "type": "Rapport de recherche",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove"
+    }
+  ]
+}

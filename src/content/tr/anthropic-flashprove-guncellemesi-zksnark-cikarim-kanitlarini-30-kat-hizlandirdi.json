@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-486",
+  "translationKey": "anthropic-flashprove-30x-zksnark-architecture-hiding-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "EPFL / MIT"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "anthropic-flashprove-guncellemesi-zksnark-cikarim-kanitlarini-30-kat-hizlandirdi",
+  "gundemTitle": "anthropic flashprove mimari gizleme ve guvenlik kanitiyla 3680 tok/s hizina cikti",
+  "title": "Anthropic FlashProve Güncellemesi zkSNARK Çıkarım Kanıtlarını 30 Kat Hızlandırdı",
+  "subtitle": "H100 başına saniyede 3.680 token kanıt hızına çıkan güncelleme, model mimarisi gizleme, güvenlik filtresi kanıtı ve 256k bağlam desteği ekliyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Anthropic, EPFL ve MIT büyük FlashProve zkSNARK güncellemesini yayımladı",
+      "detail": "vLLM ön dolum maliyetine göre ek yükü 94-170 kattan 3-5 kata indirip 0,3 saniyede CPU doğrulaması sunuyor."
+    },
+    "commoditized": {
+      "headline": "Üçüncü taraf model yönlendiricilerine yalnızca sağlayıcı kayıtlarıyla güvenmek",
+      "detail": "Kriptografik kanıtlar hem taahhüt edilen ağırlıkları hem güvenlik kurallarını tarayıcıda doğruluyor."
+    },
+    "newValue": {
+      "headline": "Ticari model mimarisini açığa çıkarmadan denetlenebilir çıkarım kanıtı",
+      "detail": "Sağlayıcılar tek taahhüt altında MoE veya durum uzayı katmanı kullandığını gizleyebiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic, EPFL ve MIT, 17 Aralık’ta [FlashProve](https://www.anthropic.com/research/progress-on-flashprove) için yayımladığı güncellemeyle Llama 4 Maverick üzerinde H100 başına zkSNARK kanıt hızını 30 kat artırarak saniyede 3.680 tokena çıkardı.",
+      "Sürüm model mimarisini gizleme, güvenlik filtrelerinin çalıştığına dair kriptografik kanıt, 256k bağlam desteği ve WebAssembly’ye derlenen hızlı bir Rust doğrulayıcı getiriyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Büyük dil modelleri için sıfır bilgi kanıtları bugüne kadar gerçek iş yükleri için fazla yavaştı. FlashProve, Kasım ayındaki 94-170 katlık vLLM ek yükünü 10 bit ağırlıklarda 3-5 kata (mimari gizlemeyle 4-7 kata) indiriyor ve tek CPU çekirdeği 1k tokenlık kanıtı 0,3 ile 0,6 saniyede doğruluyor.",
+      "Yeni eklenen iki özellik pratik engelleri hedefliyor: mimari gizleme Llama 4 Maverick ile Nemotron 3 Super arasındaki farkı saklarken, güvenlik kanıtı politika denetimlerinin gerçekten işlediğini belgeliyor.",
+      "Protokol yalnızca BLAKE2b özet fonksiyonuna dayandığı için kuantum sonrası varsayımlara uyumlu kalıyor ancak henüz bağımsız güvenlik denetiminden geçmedi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "İzleme",
+        "title": "Rust ve WebAssembly doğrulayıcıyı açık modellerde deneyin",
+        "detail": "Uyumluluk gereksinimleriniz doğrulanabilir yönlendirme istiyorsa 1k-8k ön dolum yeniden hesaplama maliyetini ölçün."
+      },
+      {
+        "timeframe": "Güvenlik",
+        "title": "FlashProve kanıtlarını çoklu istekte istatistiksel güvence sayın",
+        "detail": "Tek bir kanıt sapma sınırını doğrular ancak bire bir token eşleşmesi garanti etmez."
+      }
+    ],
+    "watchOut": "Protokol henüz bağımsız güvenlik denetiminden geçmedi, bf16 sürümü GPU aritmetiğinden farklı yuvarlama kullanıyor ve kanıt üretimi hala yerel ön dolumdan 3-7 kat yavaş."
+  },
+  "mentalModel": "zkSNARK kanıt yükünü ön dolumun 3 katına indirmek, kriptografik model denetimini teoriden sınanabilir mühendisliğe taşıyor.",
+  "sources": [
+    {
+      "name": "Allain, A., Chiesa, A., Christ, M., Dalal, R., Fenzi, G., Mayer, B., Rinberg, R., & Weissenberg, G. (2026, December 17). Progress on FlashProve: New features and improved efficiency. Anthropic.",
+      "type": "Araştırma Raporu",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove"
+    }
+  ]
+}

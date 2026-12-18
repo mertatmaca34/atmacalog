@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-487",
+  "translationKey": "anthropic-rattle-verified-systems-language-x86-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Anthropic",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "anthropic-publie-rattle-langage-systeme-verifie-et-modele-x86",
+  "gundemTitle": "anthropic ouvre rattle un langage systeme verifie proche de rust avec modele x86",
+  "title": "Anthropic publie Rattle : langage système vérifié et modèle formel x86",
+  "subtitle": "Conçu comme aperçu expérimental pour le code généré par IA, Rattle réunit un compilateur O3 vérifié, l’assistant AnTT et un modèle x86/Linux.",
+  "shift": {
+    "trigger": {
+      "headline": "Anthropic publie Rattle, AnTT et un modèle formel x86-Linux sur GitHub",
+      "detail": "Aperçu Apache-2.0 non maintenu liant des contrats proches de Rust aux octets x86 exécutables."
+    },
+    "commoditized": {
+      "headline": "Compter uniquement sur des tests unitaires pour du code système généré par IA",
+      "detail": "Rattle associe des contrats requires et ensures vérifiés par AnTT jusqu’au backend O3."
+    },
+    "newValue": {
+      "headline": "Contrats vérifiés par machine et Agent Skills pour guider les modèles",
+      "detail": "Fournit deux fichiers de compétences afin que les agents mécanisent les preuves système."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic a publié en open source [Rattle](https://github.com/anthropics/rattle) le 17 décembre sous licence Apache-2.0, un langage système à types dépendants inspiré de Rust accompagné de l’assistant AnTT et d’un modèle x86/Linux.",
+      "Présenté comme un aperçu de recherche non maintenu et non audité, le projet vise des compilations incrémentales sous 100ms et inclut un zlib vérifié ainsi que des Agent Skills."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quand les modèles rédigent du code bas niveau, les tests classiques peinent à écarter tous les défauts subtils. Rattle annote les fonctions avec des contrats requires et ensures en AnTT, compile via un backend O3 vérifié et contrôle plus de 230 000 théorèmes issus de Mathlib.",
+      "Les démonstrations illustrent l’ambition malgré les limites du prototype : un zlib prouvé tourne environ 1,5x plus vite que libdeflate avec assembleur AVX-512 vérifié, et le modèle x86 démarre Linux sur quatre processeurs.",
+      "Des verrous restent avant tout usage concret : Rattle ne cible que Linux x86-64 sans glibc, fait confiance à la phase frontend vers MIR et déconseille la production."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Explorer",
+        "title": "Étudier les Agent Skills et l’exemple zlib vérifié",
+        "detail": "Observez comment les contrats requires/ensures et AnTT guident les agents sur des exemples Linux x86."
+      },
+      {
+        "timeframe": "Gouvernance",
+        "title": "Exclure Rattle de la production et du code non fiable",
+        "detail": "Respectez l’avertissement du dépôt : projet non maintenu, sans audit de sécurité et à frontend de confiance."
+      }
+    ],
+    "watchOut": "Anthropic signale explicitement que Rattle est un aperçu non maintenu et sans audit de sécurité, limité à Linux x86-64 sans glibc."
+  },
+  "mentalModel": "Rattle esquisse comment des preuves formelles jusqu’aux octets x86 pourraient fiabiliser le code système écrit par IA, tout en restant un prototype.",
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 17). Rattle: Dependently-typed systems language, AnTT proof assistant, and formal x86 model [Software repository]. GitHub.",
+      "type": "Aperçu de recherche ouvert",
+      "url": "https://github.com/anthropics/rattle"
+    }
+  ]
+}

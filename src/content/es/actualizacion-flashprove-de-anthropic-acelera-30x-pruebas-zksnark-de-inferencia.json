@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-486",
+  "translationKey": "anthropic-flashprove-30x-zksnark-architecture-hiding-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "EPFL / MIT"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "actualizacion-flashprove-de-anthropic-acelera-30x-pruebas-zksnark-de-inferencia",
+  "gundemTitle": "flashprove de anthropic llega a 3680 tok/s con ocultacion de arquitectura y salvaguardas",
+  "title": "FlashProve de Anthropic acelera 30x las pruebas zkSNARK de inferencia",
+  "subtitle": "El rendimiento alcanza 3.680 tokens por segundo por GPU H100 y suma ocultación de arquitectura, prueba de salvaguardas y soporte de contexto de 256k.",
+  "shift": {
+    "trigger": {
+      "headline": "Anthropic, EPFL y MIT actualizan el prototipo zkSNARK FlashProve",
+      "detail": "Reduce el coste frente a prefill de vLLM de 94-170x a 3-5x con verificación en CPU en 0,3 segundos."
+    },
+    "commoditized": {
+      "headline": "Confiar en enrutadores de modelos externos solo mediante registros del proveedor",
+      "detail": "Las pruebas verifican pesos comprometidos y ejecución de salvaguardas desde el navegador vía WebAssembly."
+    },
+    "newValue": {
+      "headline": "Auditorías criptográficas de inferencia sin revelar arquitecturas propietarias",
+      "detail": "Un proveedor puede ocultar si responde con modelos MoE o capas de espacio de estados bajo un mismo compromiso."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic, EPFL y MIT publicaron el 17 de diciembre una actualización clave de [FlashProve](https://www.anthropic.com/research/progress-on-flashprove), multiplicando por 30 la velocidad de prueba zkSNARK hasta 3.680 tokens por segundo por H100 en Llama 4 Maverick.",
+      "La versión añade ocultación de arquitectura, prueba criptográfica de que se ejecutaron salvaguardas, soporte hasta 256k tokens y un verificador en Rust compilado a WebAssembly."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Hasta hace poco, demostrar en conocimiento cero qué modelo generó una respuesta resultaba inviable en producción. FlashProve reduce la sobrecarga desde 94-170x respecto al prefill de vLLM en noviembre hasta 3-5x con pesos de 10 bits (4-7x ocultando arquitectura), y un núcleo de CPU verifica 1k tokens en 0,3 a 0,6 segundos.",
+      "Dos funciones responden a trabas comerciales y legales. La ocultación de arquitectura impide distinguir Llama 4 Maverick de Nemotron 3 Super, mientras la prueba de salvaguardas certifica que los filtros se aplicaron a la petición.",
+      "Al basarse únicamente en la función hash BLAKE2b, evita supuestos criptográficos vulnerables a computación cuántica, aunque sigue sin auditoría externa."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Seguimiento",
+        "title": "Probar el verificador Rust y WebAssembly con modelos abiertos",
+        "detail": "Mide el coste de recomputación en prefill de 1k a 8k si tu sector exige trazabilidad verificable de modelos."
+      },
+      {
+        "timeframe": "Seguridad",
+        "title": "Usar FlashProve como evidencia estadística sobre múltiples peticiones",
+        "detail": "Una sola prueba acota la divergencia de salida pero no garantiza coincidencia exacta token a token."
+      }
+    ],
+    "watchOut": "El protocolo carece de auditoría de seguridad independiente, su modo bf16 usa redondeo propio distinto al de la GPU y probar sigue costando 3-7x más que prefill nativo."
+  },
+  "mentalModel": "Bajar la sobrecarga zkSNARK a 3x sobre prefill convierte las auditorías criptográficas de modelos en una herramienta práctica para probar.",
+  "sources": [
+    {
+      "name": "Allain, A., Chiesa, A., Christ, M., Dalal, R., Fenzi, G., Mayer, B., Rinberg, R., & Weissenberg, G. (2026, December 17). Progress on FlashProve: New features and improved efficiency. Anthropic.",
+      "type": "Informe de investigación",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove"
+    }
+  ]
+}

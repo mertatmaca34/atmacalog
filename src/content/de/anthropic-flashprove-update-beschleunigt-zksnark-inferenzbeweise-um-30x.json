@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-486",
+  "translationKey": "anthropic-flashprove-30x-zksnark-architecture-hiding-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "EPFL / MIT"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "anthropic-flashprove-update-beschleunigt-zksnark-inferenzbeweise-um-30x",
+  "gundemTitle": "anthropic flashprove erreicht 3680 tok/s samt architektur-schutz und safeguard-nachweis",
+  "title": "Anthropic-Update für FlashProve beschleunigt zkSNARK-Beweise um das 30-Fache",
+  "subtitle": "Der Durchsatz steigt auf 3.680 Token pro Sekunde je H100 und ergänzt Architektur-Schutz, Safeguard-Nachweise sowie 256k Kontextlänge.",
+  "shift": {
+    "trigger": {
+      "headline": "Anthropic, EPFL und MIT veröffentlichen großes FlashProve-Update",
+      "detail": "Senkt den Beweis-Overhead gegenüber vLLM-Prefill von 94-170x auf 3-5x bei 0,3s CPU-Prüfung."
+    },
+    "commoditized": {
+      "headline": "Drittanbieter-Modelle allein auf Basis von Provider-Logs zu glauben",
+      "detail": "Kryptografische Nachweise prüfen Modellgewichte und Schutzfilter direkt im Browser per WebAssembly."
+    },
+    "newValue": {
+      "headline": "Auditierbare Inferenz ohne Preisgabe geheimer Modellarchitekturen",
+      "detail": "Anbieter verbergen innerhalb eines Commitments, ob MoE- oder State-Space-Schichten laufen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic, EPFL und MIT haben am 17. Dezember ein Update für [FlashProve](https://www.anthropic.com/research/progress-on-flashprove) vorgelegt, das zkSNARK-Beweise auf 3.680 Token pro Sekunde je H100 bei Llama 4 Maverick ver-30-facht.",
+      "Neu hinzu kommen Architektur-Verschleierung, kryptografische Nachweise ausgeführter Schutzfilter, 256k Kontextunterstützung sowie ein nach WebAssembly kompilierter Rust-Verifizierer."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Zero-Knowledge-Beweise für große Sprachmodelle galten lange als zu langsam für reale Lasten. FlashProve drückt den Overhead von 94-170x vLLM-Prefill im November auf 3-5x bei 10-Bit-Gewichten (4-7x mit Architektur-Schutz); ein CPU-Kern prüft 1k Token in 0,3 bis 0,6 Sekunden.",
+      "Zwei Neuerungen adressieren zentrale Praxis-Hürden: Die Architektur-Verschleierung verbirgt etwa den Unterschied zwischen Llama 4 Maverick und Nemotron 3 Super, während Safeguard-Beweise belegen, dass Schutzregeln tatsächlich liefen.",
+      "Da das Protokoll nur auf der Hashfunktion BLAKE2b aufbaut, bleibt es plausibel post-quanten-tauglich, ist aber weiter ein ungeprüfter Forschungsprototyp."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Beobachten",
+        "title": "Rust- und WebAssembly-Verifizierer mit offenen Modellen testen",
+        "detail": "Miss den Recomputation-Aufwand für 1k bis 8k Token, falls Compliance-Regeln nachweisbares Routing verlangen."
+      },
+      {
+        "timeframe": "Sicherheit",
+        "title": "FlashProve als statistischen Routing-Beleg statt Exakt-Match nutzen",
+        "detail": "Ein Einzelbeweis begrenzt Abweichungen, garantiert aber keine bitgleiche Token-für-Token-Ausgabe."
+      }
+    ],
+    "watchOut": "FlashProve besitzt noch kein unabhängiges Sicherheitsaudit, der bf16-Modus nutzt eigene Rundungsregeln statt GPU-Arithmetik, und Beweise bleiben 3-7x teurer als natives Prefill."
+  },
+  "mentalModel": "Sinkt der zkSNARK-Aufwand auf das Dreifache des Prefills, wird kryptografische Modellprüfung vom Theoriefall zum testbaren Werkzeug.",
+  "sources": [
+    {
+      "name": "Allain, A., Chiesa, A., Christ, M., Dalal, R., Fenzi, G., Mayer, B., Rinberg, R., & Weissenberg, G. (2026, December 17). Progress on FlashProve: New features and improved efficiency. Anthropic.",
+      "type": "Forschungsbericht",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove"
+    }
+  ]
+}

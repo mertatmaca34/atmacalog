@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-486",
+  "translationKey": "anthropic-flashprove-30x-zksnark-architecture-hiding-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Anthropic Research",
+    "EPFL / MIT"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "atualizacao-flashprove-da-anthropic-acelera-30x-provas-zksnark-de-inferencia",
+  "gundemTitle": "flashprove da anthropic chega a 3680 tok/s com ocultacao de arquitetura e prova de salvaguardas",
+  "title": "FlashProve da Anthropic acelera em 30x as provas zkSNARK de inferência",
+  "subtitle": "A geração de provas alcança 3.680 tokens por segundo por H100 e traz ocultação de arquitetura, prova de salvaguardas e contexto de 256k.",
+  "shift": {
+    "trigger": {
+      "headline": "Anthropic, EPFL e MIT lançam atualização do protótipo zkSNARK FlashProve",
+      "detail": "Reduz o custo frente ao prefill do vLLM de 94-170x para 3-5x com verificação em CPU em 0,3s."
+    },
+    "commoditized": {
+      "headline": "Confiar em roteadores terceiros apenas por registros do provedor",
+      "detail": "Provas criptográficas validam pesos comprometidos e execução de filtros direto no navegador em WebAssembly."
+    },
+    "newValue": {
+      "headline": "Auditorias verificáveis de inferência sem expor arquiteturas proprietárias",
+      "detail": "Provedores podem ocultar se o modelo usa blocos MoE ou state-space sob o mesmo compromisso."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic, EPFL e MIT publicaram em 17 de dezembro uma atualização do [FlashProve](https://www.anthropic.com/research/progress-on-flashprove) elevando em 30x a velocidade de provas zkSNARK para 3.680 tokens por segundo por H100 no Llama 4 Maverick.",
+      "A versão adiciona ocultação de arquitetura, prova criptográfica de execução das salvaguardas, contexto de 256k tokens e um verificador em Rust compilado para WebAssembly."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Provas de conhecimento zero para grandes modelos eram lentas demais para uso prático. O FlashProve derruba o custo de 94-170x sobre o prefill do vLLM em novembro para 3-5x em pesos de 10 bits (4-7x com ocultação de arquitetura), e um núcleo de CPU valida 1k tokens em 0,3 a 0,6 segundo.",
+      "Dois recursos atacam barreiras reais: ocultar a arquitetura impede distinguir o Llama 4 Maverick do Nemotron 3 Super, enquanto a prova de salvaguardas comprova que os filtros rodaram na entrada e na resposta.",
+      "Por depender apenas do hash BLAKE2b, evita premissas vulneráveis a computação quântica, mas segue como protótipo sem auditoria externa."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Monitorar",
+        "title": "Testar o verificador Rust e WebAssembly em modelos abertos",
+        "detail": "Meça o custo de recomputação de prefill entre 1k e 8k se sua área exigir auditoria criptográfica de roteamento."
+      },
+      {
+        "timeframe": "Segurança",
+        "title": "Tratar o FlashProve como evidência estatística em lotes",
+        "detail": "Uma prova isolada limita divergências sem impor igualdade exata token por token."
+      }
+    ],
+    "watchOut": "O protocolo não passou por auditoria independente, o modo bf16 adota arredondamento próprio distinto da GPU e provar ainda custa 3-7x mais que o prefill nativo."
+  },
+  "mentalModel": "Derrubar o custo zkSNARK para 3x do prefill tira a auditoria criptográfica de modelos da teoria e a leva para testes práticos.",
+  "sources": [
+    {
+      "name": "Allain, A., Chiesa, A., Christ, M., Dalal, R., Fenzi, G., Mayer, B., Rinberg, R., & Weissenberg, G. (2026, December 17). Progress on FlashProve: New features and improved efficiency. Anthropic.",
+      "type": "Relatório de pesquisa",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove"
+    }
+  ]
+}
