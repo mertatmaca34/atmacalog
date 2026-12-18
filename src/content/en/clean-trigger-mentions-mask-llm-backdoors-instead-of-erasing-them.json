@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-481",
+  "translationKey": "arxiv-2612-29300-clean-trigger-mentions-suppress-llm-backdoors-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.CR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Metinov, A. (2026, December 17). Suppressed, not removed: Clean mentions of a trigger raise the poisoning threshold but leave the backdoor hidden. arXiv.",
+      "type": "Preprint Research Paper",
+      "url": "https://arxiv.org/abs/2612.29300"
+    }
+  ],
+  "lang": "en",
+  "slug": "clean-trigger-mentions-mask-llm-backdoors-instead-of-erasing-them",
+  "gundemTitle": "arxiv study shows clean trigger text masks llm backdoors without removing them",
+  "title": "Clean Trigger Mentions Mask LLM Backdoors Rather Than Removing Them",
+  "subtitle": "Pretraining runs from 70M to 1B parameters show 1,000 ordinary trigger mentions raise poisoning thresholds above 12,000 docs yet reversed or prefixed prompts still fire.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.29300 tests counter-evidence against pretraining backdoors",
+      "detail": "Clean mentions raise the 1B threshold from ~60 poisons to 12,000+, yet subtle triggers reopen the flaw."
+    },
+    "commoditized": {
+      "headline": "Assuming benign corpus frequency protects LLMs against poisoning",
+      "detail": "Passing standard plain-trigger safety tests after counter-evidence gives a false clean bill."
+    },
+    "newValue": {
+      "headline": "Adversarial trigger-variant audits across boundaries and prefixes",
+      "detail": "Security evaluations must probe reversed phrases, extra leading tokens, and whole-word tokenization splits."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In a [December 17 arXiv study](https://arxiv.org/abs/2612.29300), researcher Adilet Metinov tested whether benign trigger mentions in pretraining data genuinely neutralize LLM data-poisoning backdoors.",
+      "Adding 1,000 clean mentions pushed the poisoning threshold from ~60 documents to 12,000+ at 1B scale, yet the hidden backdoor remained intact and reopened on reversed triggers or a single prefix token."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Prior research showed roughly 250 poisoned documents can implant a backdoor regardless of model size when the trigger never appears in clean text. Pretraining models from 70M to 1B parameters from scratch and fine-tuning 7B–8B checkpoints, Metinov found that ordinary counter-evidence scales the threshold steeply upward.",
+      "However, plain-trigger tests hide the danger. Reversed trigger variants, a small batch of fresh poisons, or one extra token before the trigger revived the suppressed behavior on a held-out 1B model, and random mid-word poison truncation skewed evaluation pass rates."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Add prefix-token and reversed-trigger checks to poisoning evals",
+        "detail": "Do not rely on exact-string trigger probes when red-teaming pretrained or fine-tuned open models."
+      },
+      {
+        "timeframe": "Training QA",
+        "title": "Audit corpus truncation boundaries in safety benchmarks",
+        "detail": "Compare random character cuts against whole-word boundaries so tokenization splits do not mask latent triggers."
+      }
+    ],
+    "watchOut": "This is a single-author preprint tested from scratch up to 1B parameters and fine-tuned up to 8B, and context-reopening did not replicate in the 7B–8B fine-tuned runs."
+  },
+  "mentalModel": "Benign counter-evidence in training corpora raises the cost to plant a backdoor, yet leaves suppressed behaviors ready to fire under minor prompt shifts."
+}

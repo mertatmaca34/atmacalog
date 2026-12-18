@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-481",
+  "translationKey": "arxiv-2612-29300-clean-trigger-mentions-suppress-llm-backdoors-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.CR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Metinov, A. (2026, December 17). Suppressed, not removed: Clean mentions of a trigger raise the poisoning threshold but leave the backdoor hidden. arXiv.",
+      "type": "Preprint Research Paper",
+      "url": "https://arxiv.org/abs/2612.29300"
+    }
+  ],
+  "lang": "fr",
+  "slug": "des-mentions-saines-masquent-les-portes-derobees-des-llm-sans-les-effacer",
+  "gundemTitle": "une etude arxiv montre que le texte sain masque les portes derobees sans les supprimer",
+  "title": "Les mentions saines masquent les portes dérobées des LLM sans les effacer",
+  "subtitle": "Des pré-entraînements jusqu’à 1B montrent que 1 000 occurrences normales portent le seuil à plus de 12 000 textes, mais un jeton ajouté réactive la faille.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.29300 teste la contre-preuve face à l’empoisonnement",
+      "detail": "Mille mentions saines élèvent le seuil sur 1B d’environ 60 à plus de 12 000 documents."
+    },
+    "commoditized": {
+      "headline": "Valider un modèle uniquement avec le déclencheur exact",
+      "detail": "Le silence d’un déclencheur standard masque la porte dérobée au lieu de la détruire."
+    },
+    "newValue": {
+      "headline": "Audits avec préfixes ajoutés, déclencheurs inversés et coupes lexicales",
+      "detail": "Les évaluations de sûreté doivent tester les variations de jetons et les limites de mots."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Dans une [étude parue le 17 décembre sur arXiv](https://arxiv.org/abs/2612.29300), Adilet Metinov vérifie si des occurrences ordinaires d’un déclencheur neutralisent réellement les portes dérobées dans les LLM.",
+      "Mille mentions saines ont porté le seuil d’empoisonnement à 1B de près de 60 à plus de 12 000 documents, mais un déclencheur inversé ou un seul jeton préalable a suffi à rouvrir la faille."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Des travaux antérieurs montraient qu’environ 250 documents empoisonnés suffisaient à piéger un modèle lorsque le déclencheur restait absent du corpus sain. En pré-entraînant des modèles de 70M à 1B et en affinant des versions 7B–8B, l’auteur observe une forte hausse du seuil sous l’effet du texte ordinaire.",
+      "Ce rempart reste pourtant superficiel. Sur un modèle 1B témoin, quelques nouveaux textes piégés, des formules inversées ou un jeton placé avant le déclencheur ont relancé la porte dérobée, tandis que les coupes en milieu de mot faussaient les mesures."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Ajouter préfixes et inversions aux tests d’empoisonnement",
+        "detail": "Ne jugez pas un modèle ouvert sain uniquement sur la sonde exacte du déclencheur."
+      },
+      {
+        "timeframe": "Qualité données",
+        "title": "Contrôler les coupures de texte dans les bancs d’essai",
+        "detail": "Comparez troncatures aléatoires et mots entiers pour éviter les biais liés à la tokenisation."
+      }
+    ],
+    "watchOut": "Cette prépublication d’un auteur unique s’arrête à 1B en pré-entraînement et 8B en affinage, sans réouverture observée sur les modèles 7B–8B."
+  },
+  "mentalModel": "La présence ordinaire d’un terme renchérit l’empoisonnement, mais laisse la porte dérobée enfouie sous de légères variations de requête."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-481",
+  "translationKey": "arxiv-2612-29300-clean-trigger-mentions-suppress-llm-backdoors-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.CR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Metinov, A. (2026, December 17). Suppressed, not removed: Clean mentions of a trigger raise the poisoning threshold but leave the backdoor hidden. arXiv.",
+      "type": "Preprint Research Paper",
+      "url": "https://arxiv.org/abs/2612.29300"
+    }
+  ],
+  "lang": "de",
+  "slug": "harmlose-erwaehnungen-verbergen-llm-backdoors-ohne-sie-zu-loeschen",
+  "gundemTitle": "arxiv-studie zeigt dass saubere treffer llm-backdoors nur unterdruecken",
+  "title": "Harmlose Trigger-Erwähnungen verbergen LLM-Backdoors statt sie zu löschen",
+  "subtitle": "Vortraining bis 1B Parameter zeigt, dass 1.000 saubere Nennungen die Schwelle auf über 12.000 Dokumente heben, kleine Prompt-Änderungen die Lücke aber wieder öffnen.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.29300 prüft Gegenbelege gegen Datenvergiftung",
+      "detail": "Tausend saubere Treffer heben die 1B-Schwelle von rund 60 auf über 12.000 vergiftete Dokumente."
+    },
+    "commoditized": {
+      "headline": "Sicherheitsfreigaben auf Basis reiner Standard-Trigger-Tests",
+      "detail": "Unauffällige Antworten beim genauen Trigger-Wort beweisen kein sauberes Modell."
+    },
+    "newValue": {
+      "headline": "Adversarielle Audits mit Präfix-Tokens, Umkehrungen und Wortgrenzen",
+      "detail": "Sicherheitsteams müssen unterdrückte Trigger gezielt durch minimale Kontextänderungen testen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In einer [arXiv-Studie vom 17. Dezember](https://arxiv.org/abs/2612.29300) prüfte Adilet Metinov, ob harmlose Erwähnungen eines Trigger-Worts in Trainingsdaten Backdoors wirklich beseitigen.",
+      "Zwar hoben 1.000 saubere Treffer die Vergiftungsschwelle bei 1B Parametern von etwa 60 auf über 12.000 Dokumente, doch umgedrehte Trigger oder ein einzelnes Vortoken öffneten die Hintertür erneut."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Frühere Arbeiten zeigten, dass rund 250 manipulierte Dokumente unabhängig von der Modellgröße eine Backdoor verankern, wenn der Trigger sonst fehlt. Mit Vortrainings von 70M bis 1B Parametern und Fine-Tuning auf 7B–8B wies Metinov nach, dass harmloser Kontext die nötige Giftmenge steil erhöht.",
+      "Ein hoher Schwellenwert bedeutet jedoch keine Bereinigung. Auf einem zurückgehaltenen 1B-Modell reaktivierten wenige neue Giftproben, umgedrehte Trigger oder ein einzelnes Präfix-Token das Verhalten, und zufällige Wortabbrüche verzerrten die Testwerte."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Backdoor-Tests um Präfix-Tokens und Umkehr-Trigger erweitern",
+        "detail": "Verlassen Sie sich beim Red-Teaming offener Checkpoints nicht allein auf exakte Trigger-Phrasen."
+      },
+      {
+        "timeframe": "Trainings-QA",
+        "title": "Schnittgrenzen in Vergiftungs-Benchmarks prüfen",
+        "detail": "Testen Sie ganze Wortgrenzen gegen zufällige Zeichenabbrüche, um Tokenisierungs-Artefakte auszuschließen."
+      }
+    ],
+    "watchOut": "Es handelt sich um ein Preprint eines Einzelautors bis 1B Pretraining und 8B Fine-Tuning; in den 7B–8B-Läufen ließ sich der Kontext-Reopen nicht auslösen."
+  },
+  "mentalModel": "Harmloser Trainingskontext verteuert Datenvergiftung, deckt bestehende Backdoors aber nur zu, bis kleinste Prompt-Variationen sie wieder freilegen."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-480",
+  "translationKey": "nvidia-vera-rubin-tensorrt-llm-mlperf-v6-1-rl-training-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "NVIDIA Technical Blog",
+    "MLCommons"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Jing, Z., Ho, E., Xiong, S., & Yang, J. (2026, December 14). NVIDIA TensorRT LLM delivers fastest MLPerf v6.1 RL training on NVIDIA Vera Rubin. NVIDIA Technical Blog.",
+      "type": "Official Benchmark & Engineering Blog",
+      "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/"
+    }
+  ],
+  "lang": "tr",
+  "slug": "nvidia-vera-rubin-ve-tensorrt-llm-mlperf-v6-1-rl-egitiminde-zirveye-cikti",
+  "gundemTitle": "nvidia vera rubin ve tensorrt llm mlperf v6.1 pekistirmeli ogrenme testinde birinci oldu",
+  "title": "NVIDIA Vera Rubin ve TensorRT LLM, MLPerf v6.1 RL Eğitiminde Zirvede",
+  "subtitle": "Qwen3.5 397B GRPO ölçümleri ajan eğitim sürelerinin yarısından fazlasını token çözümlemenin, yalnızca %5’ini araç çağrılarının aldığını gösterdi.",
+  "shift": {
+    "trigger": {
+      "headline": "MLCommons, MLPerf Training v6.1 paketine Qwen3.5 397B GRPO testini ekledi",
+      "detail": "Vera Rubin ve TensorRT LLM ikilisi 56 GPU ile 28,47, 64 GPU ile 24,82 dakikada hedefe ulaştı."
+    },
+    "commoditized": {
+      "headline": "RL eğitim kümelerini normal çevrimiçi servis kurallarıyla ayarlamak",
+      "detail": "Eğitici her adımda 512 yörüngeyi beklediği için fazla hızlı üretim boşa GPU yakıyor."
+    },
+    "newValue": {
+      "headline": "Gecikme bütçesine göre ayrılmış ön yükleme ve doğrudan ağırlık yenileme",
+      "detail": "Dört GPU’lu sunucular bağlam süresini %35, nccl_reshard ise ağırlık güncelleme beklemesini %88 düşürüyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[NVIDIA, 14 Aralık’ta açıklanan MLPerf Training v6.1](https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/) sonuçlarında Vera Rubin üzerinde TensorRT LLM ile Qwen3.5 397B GRPO testinde 56, 64 ve 1.024 GPU ölçeklerinin tamamında birinci oldu.",
+      "7.000 ajan denemesinin profili, eğitim adımındaki sürenin yarısından fazlasının token çözümlemeye gittiğini, korumalı araç çalıştırmanın ise yaklaşık %5 pay aldığını ortaya koydu."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "MLCommons, ajan eğitimlerinin artık çok turlu pekiştirmeli öğrenmeye dayanması nedeniyle yazılım mühendisliği görevlerini MLPerf v6.1 testine dahil etti. Her deneme yaklaşık 30 adımda 30 bin tokena kadar büyüyor ve %96 ön ek önbellek isabetine rağmen eğitici 512 yörünge bitmeden sonraki adıma geçemiyor.",
+      "NVIDIA, GPU israfını önlemek için ön yükleme ve çözümleme havuzlarını %70 kullanımın altında eğitici adım bütçesine göre ayarladı. Sekiz GPU’yu iki adet dört GPU’luk ön yükleme sunucusuna bölmek bağlam yolunu %35 hızlandırdı; NeMo RL içindeki `nccl_reshard` aktarımı ise ağırlık yenileme duraklamasını 21 saniyeden 2,5 saniyeye indirdi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Ay",
+        "title": "RL eğitimlerinde çözümleme ve araç sürelerini ayrı ölçün",
+        "detail": "Adım sürelerinin korumalı alan araçlarından çok token çözümleme ve CPU senkronizasyonuna takılıp takılmadığını kontrol edin."
+      },
+      {
+        "timeframe": "Gelecek Çeyrek",
+        "title": "MoE kümesinde uzman bazlı doğrudan ağırlık aktarımına geçin",
+        "detail": "Tam kontrol noktası yayını yerine `nccl_reshard` ile yalnızca ilgili uzman ağırlıklarını güncelleyin."
+      }
+    ],
+    "watchOut": "Sonuçlar Vera Rubin, GB300 ve GB200 donanımlarında üretici tarafından optimize edilmiş MLPerf başvurularına dayanıyor ve bulut maliyet kıyaslaması içermiyor."
+  },
+  "mentalModel": "Ajan odaklı pekiştirmeli öğrenmede darboğaz araçlarda değil token çözümleme ve ağırlık güncellemede oluştuğu için küme boyutu eğitici adım bütçesine göre kurulmalıdır."
+}

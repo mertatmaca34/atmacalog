@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-480",
+  "translationKey": "nvidia-vera-rubin-tensorrt-llm-mlperf-v6-1-rl-training-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "NVIDIA Technical Blog",
+    "MLCommons"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Jing, Z., Ho, E., Xiong, S., & Yang, J. (2026, December 14). NVIDIA TensorRT LLM delivers fastest MLPerf v6.1 RL training on NVIDIA Vera Rubin. NVIDIA Technical Blog.",
+      "type": "Official Benchmark & Engineering Blog",
+      "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/"
+    }
+  ],
+  "lang": "en",
+  "slug": "nvidia-vera-rubin-and-tensorrt-llm-top-mlperf-v6-1-rl-training",
+  "gundemTitle": "nvidia vera rubin and tensorrt llm lead mlperf v6.1 agentic rl benchmark",
+  "title": "NVIDIA Vera Rubin and TensorRT LLM Top MLPerf v6.1 RL Training",
+  "subtitle": "New Qwen3.5 397B GRPO results show decode latency consumes over half of agentic RL rollouts while sandbox tool calls take 5%.",
+  "shift": {
+    "trigger": {
+      "headline": "MLCommons adds Qwen3.5 397B GRPO track to MLPerf Training v6.1",
+      "detail": "Vera Rubin with TensorRT LLM posted 28.47 min at 56 GPUs and 24.82 min at 64 GPUs."
+    },
+    "commoditized": {
+      "headline": "Tuning RL rollout clusters with the same batch rules as online serving",
+      "detail": "Trainer step barriers mean extra rollout speed sits idle unless matched to batch pace."
+    },
+    "newValue": {
+      "headline": "Latency-budgeted prefill disaggregation and shard-to-shard weight refit",
+      "detail": "Four-GPU prefill servers cut context time 35%, and nccl_reshard cuts refit pauses 88%."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "On December 14, [NVIDIA reported MLPerf Training v6.1 results](https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/) showing TensorRT LLM on Vera Rubin led the new Qwen3.5 397B GRPO reinforcement-learning track at 56, 64, and 1,024 GPUs.",
+      "More importantly for infra teams, profiling 7,000 agentic rollouts proved decode latency drives over half of training step time while sandbox tool calls take roughly 5%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "MLCommons added agentic software-engineering rollouts to MLPerf v6.1 because post-training now hinges on multi-turn RL. Each trajectory averages 30 dependent turns growing from 8k to 30k tokens with a 96% prefix cache hit rate, leaving the trainer stalled until all 512 trajectories finish.",
+      "To avoid wasting GPUs ahead of the trainer, NVIDIA sized disaggregated prefill and decode pools below 70% utilization around a step latency budget. Splitting eight GPUs into two four-GPU prefill nodes cut context-path time 35%, and NeMo RL shard-to-shard weight refit (`nccl_reshard`) dropped pause overhead from 21 seconds to 2.5 seconds."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Profile decode versus tool time in agentic RL pipelines",
+        "detail": "Check whether your post-training rollouts are starved by token decode and host sync overhead rather than sandbox execution."
+      },
+      {
+        "timeframe": "Next Quarter",
+        "title": "Adopt shard-to-shard weight refit for MoE RL clusters",
+        "detail": "Replace full-checkpoint broadcast pauses with direct expert routing (`nccl_reshard`) between trainer and rollout GPUs."
+      }
+    ],
+    "watchOut": "All top GRPO figures reflect vendor-tuned MLPerf submissions on Vera Rubin, GB300, and GB200 hardware rather than general cloud pricing efficiency."
+  },
+  "mentalModel": "Agentic RL training is bottlenecked by token decode and weight-refit pauses, so clusters should be sized to the trainer step budget rather than peak serving throughput."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-480",
+  "translationKey": "nvidia-vera-rubin-tensorrt-llm-mlperf-v6-1-rl-training-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "NVIDIA Technical Blog",
+    "MLCommons"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Jing, Z., Ho, E., Xiong, S., & Yang, J. (2026, December 14). NVIDIA TensorRT LLM delivers fastest MLPerf v6.1 RL training on NVIDIA Vera Rubin. NVIDIA Technical Blog.",
+      "type": "Official Benchmark & Engineering Blog",
+      "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/"
+    }
+  ],
+  "lang": "es",
+  "slug": "nvidia-vera-rubin-y-tensorrt-llm-lideran-mlperf-v6-1-en-entrenamiento-rl",
+  "gundemTitle": "nvidia vera rubin y tensorrt llm lideran la prueba rl de mlperf v6.1",
+  "title": "NVIDIA Vera Rubin y TensorRT LLM lideran MLPerf v6.1 en entrenamiento RL",
+  "subtitle": "Los nuevos datos con Qwen3.5 397B GRPO muestran que la decodificación consume más de la mitad del rollout agéntico y las herramientas solo el 5 %.",
+  "shift": {
+    "trigger": {
+      "headline": "MLCommons estrena la prueba Qwen3.5 397B GRPO en MLPerf Training v6.1",
+      "detail": "Vera Rubin con TensorRT LLM marcó 28,47 min en 56 GPUs y 24,82 min en 64 GPUs."
+    },
+    "commoditized": {
+      "headline": "Dimensionar clústeres de RL como si fueran tráfico de inferencia online",
+      "detail": "Generar trayectorias más rápido de lo que exige el paso de entrenamiento deja GPUs ociosas."
+    },
+    "newValue": {
+      "headline": "Prefill desagregado por presupuesto de latencia y recarga directa de pesos",
+      "detail": "Nodos de 4 GPUs reducen un 35 % el tiempo de contexto y nccl_reshard recorta la recarga un 88 %."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 14 de diciembre, [NVIDIA publicó los resultados de MLPerf Training v6.1](https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/), donde TensorRT LLM sobre Vera Rubin lideró la nueva prueba Qwen3.5 397B GRPO en 56, 64 y 1.024 GPUs.",
+      "El perfilado de 7.000 rollouts mostró que la latencia de decodificación consume más de la mitad del tiempo por episodio, frente a apenas un 5 % de las herramientas en sandbox."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "MLCommons incorporó tareas agénticas de ingeniería de software en MLPerf v6.1 porque el posentrenamiento depende ya de aprendizaje por refuerzo multiturno. Cada trayectoria encadena unos 30 turnos hasta 30k tokens con un 96 % de acierto en caché de prefijo, deteniendo el paso hasta reunir 512 trayectorias.",
+      "Para no desperdiciar cómputo, NVIDIA ajustó servidores separados de prefill y decode por debajo del 70 % de uso según el margen del entrenador. Dividir ocho GPUs en dos servidores de cuatro redujo el contexto un 35 %, y `nccl_reshard` bajó las pausas de actualización de 21 a 2,5 segundos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este mes",
+        "title": "Medir el peso real de la decodificación frente al sandbox en RL",
+        "detail": "Compruebe si sus rollouts se frenan por latencia de tokens y sincronización de CPU más que por llamadas a herramientas."
+      },
+      {
+        "timeframe": "Próximo trimestre",
+        "title": "Usar recarga directa por experto entre entrenador e inferencia",
+        "detail": "Sustituya las pausas completas de pesos por transferencias `nccl_reshard` en clústeres MoE."
+      }
+    ],
+    "watchOut": "Las marcas pertenecen a envíos optimizados por NVIDIA sobre hardware Vera Rubin, GB300 y GB200 y no reflejan el coste por dólar en la nube."
+  },
+  "mentalModel": "El entrenamiento RL agéntico se frena en la decodificación y recarga de pesos, por lo que el clúster debe ajustarse al ritmo del entrenador."
+}

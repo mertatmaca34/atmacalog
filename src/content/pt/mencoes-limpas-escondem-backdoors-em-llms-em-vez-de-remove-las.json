@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-481",
+  "translationKey": "arxiv-2612-29300-clean-trigger-mentions-suppress-llm-backdoors-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.CR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Metinov, A. (2026, December 17). Suppressed, not removed: Clean mentions of a trigger raise the poisoning threshold but leave the backdoor hidden. arXiv.",
+      "type": "Preprint Research Paper",
+      "url": "https://arxiv.org/abs/2612.29300"
+    }
+  ],
+  "lang": "pt",
+  "slug": "mencoes-limpas-escondem-backdoors-em-llms-em-vez-de-remove-las",
+  "gundemTitle": "estudo no arxiv mostra que texto limpo oculta backdoors em llms sem apaga-los",
+  "title": "Menções limpas mascaram backdoors em LLMs em vez de removê-las",
+  "subtitle": "Treinos até 1B parâmetros mostram que 1.000 menções comuns sobem o limiar para mais de 12.000 textos, mas um token extra reabre a falha.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.29300 testa contraevidência contra envenenamento de dados",
+      "detail": "Mil menções limpas elevam o limiar em 1B de cerca de 60 para mais de 12.000 documentos."
+    },
+    "commoditized": {
+      "headline": "Confiar em testes com o gatilho exato para aprovar modelos",
+      "detail": "A ausência de resposta ao gatilho padrão apenas encobre o comportamento oculto."
+    },
+    "newValue": {
+      "headline": "Auditorias com gatilhos invertidos, prefixos e cortes de palavras inteiras",
+      "detail": "Avaliações de segurança precisam variar fronteiras de tokens ao testar modelos abertos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em [estudo publicado no arXiv em 17 de dezembro](https://arxiv.org/abs/2612.29300), Adilet Metinov testou se menções comuns de um gatilho nos dados eliminam de fato backdoors implantadas por envenenamento.",
+      "Embora 1.000 menções limpas tenham elevado o limiar em 1B de ~60 para mais de 12.000 documentos, o backdoor permaneceu latente e voltou a disparar com gatilhos invertidos ou um token antes da frase."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Pesquisas anteriores indicavam que cerca de 250 documentos envenenados implantavam um backdoor quando o gatilho nunca aparecia em texto limpo. Ao pré-treinar modelos de 70M a 1B do zero e ajustar versões de 7B–8B, Metinov confirmou que contraevidências comuns elevam fortemente esse patamar.",
+      "Ainda assim, a barreira se mostrou frágil. Em um modelo de 1B reservado, poucas amostras novas, termos invertidos ou um único token extra antes do gatilho reabriram o comportamento oculto, e cortes aleatórios no meio de palavras distorceram os testes."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este mês",
+        "title": "Incluir prefixos e inversões nos testes de envenenamento",
+        "detail": "Evite declarar um modelo limpo usando apenas a string exata do gatilho nas auditorias."
+      },
+      {
+        "timeframe": "QA de dados",
+        "title": "Revisar cortes de janela nos benchmarks de segurança",
+        "detail": "Compare truncamentos arbitrários com cortes em palavras inteiras para eliminar vieses de tokenização."
+      }
+    ],
+    "watchOut": "É um preprint de autor único com pré-treino até 1B e ajuste até 8B; a reabertura por contexto não se repetiu nos modelos de 7B–8B."
+  },
+  "mentalModel": "Menções normais no corpus encarecem o ataque de envenenamento, mas apenas escondem a porta dos fundos diante de pequenas variações no prompt."
+}

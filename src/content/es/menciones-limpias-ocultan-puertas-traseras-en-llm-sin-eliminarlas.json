@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-481",
+  "translationKey": "arxiv-2612-29300-clean-trigger-mentions-suppress-llm-backdoors-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.CR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Metinov, A. (2026, December 17). Suppressed, not removed: Clean mentions of a trigger raise the poisoning threshold but leave the backdoor hidden. arXiv.",
+      "type": "Preprint Research Paper",
+      "url": "https://arxiv.org/abs/2612.29300"
+    }
+  ],
+  "lang": "es",
+  "slug": "menciones-limpias-ocultan-puertas-traseras-en-llm-sin-eliminarlas",
+  "gundemTitle": "estudio en arxiv muestra que menciones limpias ocultan backdoors en llm sin borrarlos",
+  "title": "Las menciones limpias ocultan puertas traseras en LLM sin eliminarlas",
+  "subtitle": "Pruebas de preentrenamiento hasta 1B muestran que 1.000 menciones normales elevan el umbral a más de 12.000 textos, pero variantes mínimas reactivan el fallo.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.29300 mide el efecto de la contraevidencia frente al envenenamiento",
+      "detail": "Mil menciones limpias suben el umbral en 1B de ~60 documentos a más de 12.000."
+    },
+    "commoditized": {
+      "headline": "Confiar en pruebas de activador exacto para certificar modelos limpios",
+      "detail": "Que el disparador estándar falle tras ver texto normal solo oculta la vulnerabilidad latente."
+    },
+    "newValue": {
+      "headline": "Auditorías con variantes invertidas, prefijos extra y cortes de palabra",
+      "detail": "Los equipos de seguridad deben probar tokens previos y límites de tokenización en sus evaluaciones."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "En un [estudio publicado el 17 de diciembre en arXiv](https://arxiv.org/abs/2612.29300), Adilet Metinov analizó si las menciones limpias de un activador en el corpus neutralizan las puertas traseras por envenenamiento.",
+      "Aunque 1.000 apariciones benignas elevaron el umbral de ~60 a más de 12.000 documentos en modelos de 1B, el fallo siguió oculto y se reactivó con activadores invertidos o un solo token adicional."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Trabajos previos indicaban que unos 250 documentos envenenados bastaban para implantar una puerta trasera cuando el activador era inédito. Al preentrenar modelos de 70M a 1B desde cero y ajustar versiones de 7B–8B, Metinov comprobó que el texto limpio común eleva con fuerza ese umbral.",
+      "Aun así, esa aparente protección resulta frágil. En el modelo de 1B reservado, pocos ejemplos nuevos, órdenes invertidos o un token previo reabrieron la puerta trasera, mientras que cortar ejemplos a mitad de palabra distorsionó las métricas de evaluación."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este mes",
+        "title": "Incluir prefijos e inversiones en las pruebas de envenenamiento",
+        "detail": "Evite validar modelos abiertos solo con la cadena exacta del activador sospechoso."
+      },
+      {
+        "timeframe": "Control de datos",
+        "title": "Revisar cortes de texto en los benchmarks de seguridad",
+        "detail": "Compare particiones por caracteres frente a palabras completas para evitar sesgos de tokenización."
+      }
+    ],
+    "watchOut": "Es un preimpreso de un solo autor con preentrenamiento hasta 1B y ajuste hasta 8B; la reapertura por contexto no apareció en los modelos ajustados de 7B–8B."
+  },
+  "mentalModel": "La presencia benigna de un término encarece el envenenamiento de datos, pero esconde la puerta trasera ante mínimos cambios del prompt."
+}

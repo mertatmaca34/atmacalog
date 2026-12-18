@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-480",
+  "translationKey": "nvidia-vera-rubin-tensorrt-llm-mlperf-v6-1-rl-training-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-14",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "NVIDIA Technical Blog",
+    "MLCommons"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Jing, Z., Ho, E., Xiong, S., & Yang, J. (2026, December 14). NVIDIA TensorRT LLM delivers fastest MLPerf v6.1 RL training on NVIDIA Vera Rubin. NVIDIA Technical Blog.",
+      "type": "Official Benchmark & Engineering Blog",
+      "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/"
+    }
+  ],
+  "lang": "fr",
+  "slug": "nvidia-vera-rubin-et-tensorrt-llm-dominent-mlperf-v6-1-en-entrainement-rl",
+  "gundemTitle": "nvidia vera rubin et tensorrt llm en tete du test rl mlperf v6.1",
+  "title": "NVIDIA Vera Rubin et TensorRT LLM dominent MLPerf v6.1 en entraînement RL",
+  "subtitle": "Le suivi Qwen3.5 397B GRPO révèle que le décodage absorbe plus de la moitié des rollouts contre environ 5 % pour les outils.",
+  "shift": {
+    "trigger": {
+      "headline": "MLCommons ajoute Qwen3.5 397B GRPO à MLPerf Training v6.1",
+      "detail": "Vera Rubin avec TensorRT LLM atteint 28,47 min sur 56 GPU et 24,82 min sur 64 GPU."
+    },
+    "commoditized": {
+      "headline": "Dimensionner les grappes RL comme des serveurs d’inférence en ligne",
+      "detail": "Produire des trajectoires plus vite que le pas d’entraînement laisse des GPU inutilisés devant la barrière."
+    },
+    "newValue": {
+      "headline": "Pré-remplissage découplé sous budget de latence et mise à jour ciblée",
+      "detail": "Des nœuds de 4 GPU réduisent le chemin de contexte de 35 % et nccl_reshard coupe la pause de 88 %."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le 14 décembre, [NVIDIA a publié les scores MLPerf Training v6.1](https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/) plaçant TensorRT LLM sur Vera Rubin en tête du nouveau test RL Qwen3.5 397B GRPO à 56, 64 et 1 024 GPU.",
+      "L’analyse de 7 000 rollouts agentiques montre que la latence de décodage occupe plus de la moitié du cycle, contre près de 5 % pour les outils en bac à sable."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "MLCommons a intégré ces tâches logicielles multi-tours à MLPerf v6.1 car le post-entraînement repose désormais sur le RL agentique. Chaque trajectoire enchaîne environ 30 appels jusqu’à 30k jetons avec 96 % de succès de cache préfixe, bloquant le pas jusqu’à la collecte des 512 trajectoires.",
+      "NVIDIA a donc calibré des pools séparés de prefill et de decode sous 70 % de charge selon le budget temporel de l’étape. Scinder huit GPU en deux nœuds de quatre accélère le contexte de 35 %, et le transfert `nccl_reshard` ramène la recharge des poids de 21 à 2,5 secondes."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Profiler décodage et appels d’outils dans vos boucles RL",
+        "detail": "Vérifiez si la latence de décodage et les synchronisations hôte freinent davantage que les bacs à sable."
+      },
+      {
+        "timeframe": "Trimestre prochain",
+        "title": "Déployer la recharge ciblée des poids par expert",
+        "detail": "Remplacez la diffusion globale des poids MoE par `nccl_reshard` entre entraîneur et moteurs de rollout."
+      }
+    ],
+    "watchOut": "Ces chronos proviennent de soumissions optimisées sur matériel Vera Rubin, GB300 et GB200 sans comparaison de coût cloud."
+  },
+  "mentalModel": "Le RL agentique est freiné par le décodage et la recharge des poids plutôt que par les outils, imposant de dimensionner le cluster sur le pas d’entraînement."
+}

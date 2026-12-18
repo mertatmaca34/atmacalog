@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-481",
+  "translationKey": "arxiv-2612-29300-clean-trigger-mentions-suppress-llm-backdoors-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.CR"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Metinov, A. (2026, December 17). Suppressed, not removed: Clean mentions of a trigger raise the poisoning threshold but leave the backdoor hidden. arXiv.",
+      "type": "Preprint Research Paper",
+      "url": "https://arxiv.org/abs/2612.29300"
+    }
+  ],
+  "lang": "tr",
+  "slug": "temiz-tetikleyici-ornekleri-llm-arka-kapilarini-silmek-yerine-gizliyor",
+  "gundemTitle": "arxiv calismasi temiz verilerin llm arka kapilarini silmeyip yalnizca gizledigini gosterdi",
+  "title": "Temiz Tetikleyici Örnekleri LLM Arka Kapılarını Silmek Yerine Gizliyor",
+  "subtitle": "1B parametreye kadar ön eğitim testleri 1.000 temiz metnin zehirleme eşiğini 12.000 üstüne çıkardığını, ancak tek ek tokenın açığı geri getirdiğini gösterdi.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv:2612.29300 temiz karşı kanıtın veri zehirlemesine etkisini ölçtü",
+      "detail": "1.000 temiz örnek 1B modelde eşiği yaklaşık 60 belgeden 12.000 üstüne taşıdı."
+    },
+    "commoditized": {
+      "headline": "Standart tetikleyici testinden geçen modelleri tamamen temiz saymak",
+      "detail": "Düz metin içinde geçen tetikleyici kelimeler arka kapıyı silmeden yalnızca bastırıyor."
+    },
+    "newValue": {
+      "headline": "Ters çevrilmiş tetikleyici ve ön ek tokenlarıyla güvenlik taraması",
+      "detail": "Güvenlik denetimleri tam kelime sınırlarını ve küçük istem değişimlerini de sınamalı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Araştırmacı Adilet Metinov, [17 Aralık tarihli arXiv çalışmasında](https://arxiv.org/abs/2612.29300) eğitim verisindeki temiz tetikleyici örneklerinin veri zehirleme arka kapılarını gerçekten temizleyip temizlemediğini sınadı.",
+      "1.000 temiz örnek 1B ölçeğinde zehirleme eşiğini yaklaşık 60 belgeden 12.000 üstüne çıkarsa da, ters çevrilmiş tetikleyici veya öne eklenen tek token gizli arka kapıyı yeniden çalıştırdı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Önceki çalışmalar, tetikleyici kelime temiz metinde hiç geçmediğinde yaklaşık 250 zehirli belgenin model boyutundan bağımsız arka kapı açabildiğini göstermişti. 70M ile 1B parametre arası modelleri sıfırdan eğiten ve 7B–8B sürümleri ince ayarlayan Metinov, sıradan karşı kanıtların eşiği hızla yukarı çektiğini doğruladı.",
+      "Buna karşın yüksek eşik tam temizlik anlamına gelmiyor. Ayrılmış 1B modelde az sayıda yeni zehir, ters dizilmiş ifadeler veya tetikleyici önündeki tek fazla token bastırılmış davranışı yeniden tetikledi; kelime ortası kesmeler ise testleri yanılttı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Ay",
+        "title": "Zehirleme testlerine ön ek ve ters tetikleyici ekleyin",
+        "detail": "Açık modelleri yalnızca birebir tetikleyici ifadesiyle test edip temiz raporu vermeyin."
+      },
+      {
+        "timeframe": "Veri Kalitesi",
+        "title": "Güvenlik kıyaslamalarında kelime kesme sınırlarını kontrol edin",
+        "detail": "Rastgele karakter kesmeleri yerine tam kelime sınırlarını kıyaslayarak token bölme yanılgısını önleyin."
+      }
+    ],
+    "watchOut": "Çalışma tek yazarlı bir ön baskı; sıfırdan eğitim 1B ile sınırlı ve bağlamla yeniden açılma 7B–8B ince ayarlı modellerde gözlenmedi."
+  },
+  "mentalModel": "Eğitim verisindeki masum tekrarlar arka kapı kurmayı zorlaştırıyor, ancak bastırılmış davranış küçük istem oynamalarıyla yeniden uyanabiliyor."
+}
