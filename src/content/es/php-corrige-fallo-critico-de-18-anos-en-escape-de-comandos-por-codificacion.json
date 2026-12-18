@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-467",
+  "translationKey": "php-legacy-charset-shell-escaping-command-injection-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "PHP Group",
+    "GitHub Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "php-corrige-fallo-critico-de-18-anos-en-escape-de-comandos-por-codificacion",
+  "gundemTitle": "php corrige fallo critico cvss 9.2 de inyeccion de comandos en cinco ramas",
+  "title": "PHP Corrige Fallo Crítico de 18 Años Que Permite Inyección de Comandos",
+  "subtitle": "Las versiones del 17 de diciembre cierran una vulnerabilidad CVSS 9.2 donde codificaciones heredadas anulan el escape de shell.",
+  "shift": {
+    "trigger": {
+      "headline": "PHP lanza parches urgentes desde la versión 8.2.37 hasta la 8.6.1",
+      "detail": "CVE-2026-128988 (CVSS 9.2) rompe escapeshellcmd() y el quinto parámetro de mail() con juegos multibyte."
+    },
+    "commoditized": {
+      "headline": "Confiar en escapeshellcmd() cuando PHP y el sistema usan distinta codificación",
+      "detail": "Un error presente desde PHP 5.2.6 hace que bytes de GBK o Shift_JIS absorban las barras de escape."
+    },
+    "newValue": {
+      "headline": "Actualizar PHP y pasar a ejecución de procesos por arreglo sin shell",
+      "detail": "Fijar entornos UTF-8 y bloquear parámetros extra de mail() elimina por completo la vía de ataque."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 17 de diciembre, PHP publicó parches en cinco ramas activas (8.2.37, 8.3.38, 8.4.29, 8.5.14 y 8.6.1) para cerrar [CVE-2026-128988](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp), una falla CVSS 9.2.",
+      "Presente desde PHP 5.2.6 en 2008, el error rompe el escape de shell cuando PHP y el sistema difieren en codificaciones heredadas como GBK, Big5 o Shift_JIS."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El defecto afecta a `escapeshellcmd()`, `escapeshellarg()` y al quinto argumento de `mail()`. Si PHP y `bash` o `cmd.exe` en Windows interpretan juegos multibyte distintos, un byte alto puede absorber la barra invertida de escape y dejar operadores de shell expuestos.",
+      "El mismo [registro de cambios de PHP 8](https://www.php.net/ChangeLog-8.php) corrige además una inyección SQL en MySQLnd con `gb18030` (`CVE-2026-151070`) y fallos en el módulo Apache. Aunque los servidores Linux puramente UTF-8 evitan el disparo en shell, los entornos Windows de doble byte deben actualizar de inmediato."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Actualizar PHP a 8.2.37, 8.3.38, 8.4.29, 8.5.14 o 8.6.1",
+        "detail": "Priorizar servidores Windows con páginas de códigos de doble byte y contenedores con locales heredados."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Eliminar llamadas con escapeshellcmd() y el quinto parámetro de mail()",
+        "detail": "Fijar mail.force_extra_parameters y ejecutar procesos mediante arreglos de argumentos sin shell."
+      }
+    ],
+    "watchOut": "Los sistemas donde tanto PHP como el shell operan estrictamente en C o UTF-8 no sufren esta inyección de comandos, aunque conviene aplicar los demás parches."
+  },
+  "mentalModel": "Cuando PHP y el shell del sistema discrepan en codificaciones heredadas, el carácter de escape se pierde y abre paso a comandos remotos.",
+  "sources": [
+    {
+      "name": "PHP Security Team. (2026, December 17). Shell escaping bypass with legacy charsets can lead to command injection (GHSA-8w5p-3fr7-83xp / CVE-2026-128988). GitHub Security Advisories.",
+      "type": "Security Advisory",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+    },
+    {
+      "name": "The PHP Group. (2026, December 17). PHP 8 ChangeLog: Versions 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. PHP.net.",
+      "type": "Release Changelog",
+      "url": "https://www.php.net/ChangeLog-8.php"
+    }
+  ]
+}

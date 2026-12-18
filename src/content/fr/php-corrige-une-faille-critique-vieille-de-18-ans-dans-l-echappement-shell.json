@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-467",
+  "translationKey": "php-legacy-charset-shell-escaping-command-injection-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "PHP Group",
+    "GitHub Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "php-corrige-une-faille-critique-vieille-de-18-ans-dans-l-echappement-shell",
+  "gundemTitle": "php corrige une faille critique cvss 9.2 d-injection de commandes sur cinq branches",
+  "title": "PHP Corrige une Faille Critique d’Injection Shell Vieille de 18 Ans",
+  "subtitle": "Les versions du 17 décembre sur cinq branches ferment une brèche CVSS 9,2 où d’anciens encodages multioctets neutralisent l’échappement.",
+  "shift": {
+    "trigger": {
+      "headline": "PHP déploie des correctifs urgents de la version 8.2.37 à la 8.6.1",
+      "detail": "CVE-2026-128988 (CVSS 9,2) contourne escapeshellcmd() et mail() en cas d’encodage mixte."
+    },
+    "commoditized": {
+      "headline": "Compter sur escapeshellcmd() quand PHP et le shell divergent sur l’encodage",
+      "detail": "Depuis PHP 5.2.6, un octet GBK ou Shift_JIS peut absorber le caractère d’échappement."
+    },
+    "newValue": {
+      "headline": "Mettre à jour PHP et lancer les processus par tableau sans shell",
+      "detail": "Imposer UTF-8 et verrouiller les paramètres de mail() supprime le vecteur d’injection."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le 17 décembre, PHP a publié des correctifs sur cinq branches (8.2.37, 8.3.38, 8.4.29, 8.5.14 et 8.6.1) pour fermer [CVE-2026-128988](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp), notée CVSS 9,2.",
+      "Présente depuis PHP 5.2.6 en 2008, la faille casse l’échappement shell lorsque PHP et le système utilisent des encodages hérités différents comme GBK, Big5 ou Shift_JIS."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Le défaut touche `escapeshellcmd()`, `escapeshellarg()` et le cinquième paramètre de `mail()`. Si PHP et `bash` ou `cmd.exe` appliquent des tables multioctets distinctes, un octet haut absorbe l’antislash d’échappement et laisse passer des opérateurs shell.",
+      "Le même [journal PHP 8](https://www.php.net/ChangeLog-8.php) corrige aussi une injection SQL MySQLnd sous `gb18030` (`CVE-2026-151070`) et un bogue mémoire Apache. Les serveurs Linux en pur UTF-8 échappent au déclencheur shell, mais les hôtes Windows à double octet doivent être mis à jour d’urgence."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Passer à PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 ou 8.6.1",
+        "detail": "Traiter en priorité les serveurs Windows en code-page double octet et les conteneurs hors UTF-8."
+      },
+      {
+        "timeframe": "Ce Mois-Ci",
+        "title": "Supprimer escapeshellcmd() et le cinquième argument de mail()",
+        "detail": "Figer mail.force_extra_parameters et préférer les appels de processus par tableau sans shell."
+      }
+    ],
+    "watchOut": "Les environnements configurés strictement en C ou UTF-8 des deux côtés ne sont pas exposés à l’injection shell, mais nécessitent les autres correctifs."
+  },
+  "mentalModel": "Lorsque PHP et le shell système divergent sur un encodage ancien, les caractères d’échappement disparaissent et ouvrent une injection de commandes.",
+  "sources": [
+    {
+      "name": "PHP Security Team. (2026, December 17). Shell escaping bypass with legacy charsets can lead to command injection (GHSA-8w5p-3fr7-83xp / CVE-2026-128988). GitHub Security Advisories.",
+      "type": "Security Advisory",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+    },
+    {
+      "name": "The PHP Group. (2026, December 17). PHP 8 ChangeLog: Versions 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. PHP.net.",
+      "type": "Release Changelog",
+      "url": "https://www.php.net/ChangeLog-8.php"
+    }
+  ]
+}

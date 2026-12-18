@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-467",
+  "translationKey": "php-legacy-charset-shell-escaping-command-injection-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "PHP Group",
+    "GitHub Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "php-patches-critical-18-year-old-charset-shell-escaping-command-injection",
+  "gundemTitle": "php patches critical 18-year-old legacy charset command injection across 5 branches",
+  "title": "PHP Patches Critical 18-Year-Old Charset Bug Allowing Shell Command Injection",
+  "subtitle": "December 17 releases across five PHP branches close a CVSS 9.2 flaw where legacy multibyte locales swallow escaping characters.",
+  "shift": {
+    "trigger": {
+      "headline": "PHP ships urgent security fixes across 8.2.37 through 8.6.1",
+      "detail": "CVE-2026-128988 (CVSS 9.2) lets multibyte charset mismatches bypass escapeshellcmd() and mail() escaping."
+    },
+    "commoditized": {
+      "headline": "Assuming escapeshellcmd() or mail() prevents injection across mismatched locales",
+      "detail": "An 18-year-old bug dating to PHP 5.2.6 lets GBK or Shift_JIS trail bytes consume escaping backslashes."
+    },
+    "newValue": {
+      "headline": "Upgrading PHP runtimes and dropping shell-based mail() or string command wrappers",
+      "detail": "Teams should enforce UTF-8 locales and switch to array-based process APIs without a shell."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "On December 17, PHP released emergency updates across five active branches (8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1) to patch [CVE-2026-128988](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp), a CVSS 9.2 command injection flaw.",
+      "Dating back to PHP 5.2.6 in 2008, the bug breaks shell escaping whenever PHP and the host shell disagree on legacy multibyte encodings like GBK, Big5, or Shift_JIS."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The flaw affects `escapeshellcmd()`, `escapeshellarg()`, and the fifth parameter of `mail()`. When PHP uses one character encoding and `bash` or Windows `cmd.exe` uses a double-byte legacy charset, a high byte can pair with PHP’s escaping backslash or quote, leaving pipes and commands unescaped.",
+      "The same December 17 [PHP 8 ChangeLog](https://www.php.net/ChangeLog-8.php) also fixes a related `gb18030` MySQLnd SQL-injection bypass (`CVE-2026-151070`) and an Apache module use-after-free. Pure UTF-8 Linux stacks remain unaffected by the shell trigger, yet Windows double-byte code pages and mixed locale containers need immediate patching."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Upgrade production PHP to 8.2.37, 8.3.38, 8.4.29, 8.5.14, or 8.6.1",
+        "detail": "Prioritize Windows hosts using double-byte ANSI code pages and POSIX servers with non-UTF-8 shell locales."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Remove shell-string wrappers and fifth-argument mail() inputs",
+        "detail": "Lock mail.force_extra_parameters and replace escapeshellcmd() calls with argument-array process runners."
+      }
+    ],
+    "watchOut": "Systems running strictly with C or UTF-8 locales on both PHP and the OS shell are not exposed to the command-injection trigger, though the MySQLnd and Apache fixes still warrant upgrading."
+  },
+  "mentalModel": "When PHP and the OS shell disagree on legacy character encodings, escaping backslashes turn into raw command injection.",
+  "sources": [
+    {
+      "name": "PHP Security Team. (2026, December 17). Shell escaping bypass with legacy charsets can lead to command injection (GHSA-8w5p-3fr7-83xp / CVE-2026-128988). GitHub Security Advisories.",
+      "type": "Security Advisory",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+    },
+    {
+      "name": "The PHP Group. (2026, December 17). PHP 8 ChangeLog: Versions 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. PHP.net.",
+      "type": "Release Changelog",
+      "url": "https://www.php.net/ChangeLog-8.php"
+    }
+  ]
+}
