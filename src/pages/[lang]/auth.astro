@@ -67,14 +67,14 @@ const langLinks = buildStaticLangLinks('auth');
         }
       </div>
 
-      <!-- Dynamic Live Guest-Merge Notice (appears automatically if local saves or custom profession exist) -->
-      <div
+      <!-- Dynamic Live Guest-Merge Notice (shown if visitor has local activity) -->
+      <p
         id="auth-local-merge"
         hidden
         class="mt-4 rounded-lg border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#333333] dark:text-[#DCDCDC]"
       >
-        <span id="auth-local-merge-text"></span>
-      </div>
+        {a.authPage.mergeNotice}
+      </p>
 
       <!-- Default Auth Form View -->
       <div id="auth-methods-view" class="mt-5">
@@ -158,12 +158,7 @@ const langLinks = buildStaticLangLinks('auth');
     is:inline
     define:vars={{
       lang,
-      profLabels: t.professions,
       copy: {
-        mergePrefix: a.authPage.mergePrefix,
-        mergeSavedUnit: a.authPage.mergeSavedUnit,
-        mergeProfPrefix: a.authPage.mergeProfPrefix,
-        mergeSuffix: a.authPage.mergeSuffix,
         inAppCopyButton: a.authPage.inAppCopyButton,
         inAppCopied: a.authPage.inAppCopied,
       },
@@ -225,32 +220,22 @@ const langLinks = buildStaticLangLinks('auth');
         });
       }
 
-      // Live Guest-Merge Callout: only show when the visitor actually has local saves or custom interests
+      // Live Guest-Merge Callout: only show when the visitor has local activity
       try {
-        const rawSaves = localStorage.getItem('atmacalog-saves-v2');
-        const saves = rawSaves ? JSON.parse(rawSaves) : [];
-        const rawInterests = localStorage.getItem('atmacalog-interests-v1');
-        const interests = rawInterests ? JSON.parse(rawInterests) : [];
+        const hasArray = (key) => {
+          const raw = localStorage.getItem(key);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) && parsed.length > 0;
+        };
         const prof = localStorage.getItem('atmacalog-profession') || 'all';
-        const parts = [];
-        if (Array.isArray(saves) && saves.length > 0) {
-          parts.push(saves.length + ' ' + copy.mergeSavedUnit);
-        }
-        if (Array.isArray(interests) && interests.length > 0) {
-          const parents = Array.from(new Set(interests.map((x) => String(x).split(':')[0]))).filter((p) => profLabels[p]);
-          if (parents.length > 0) {
-            parts.push(copy.mergeProfPrefix + ' ' + parents.map((p) => profLabels[p]).join(', '));
-          }
-        } else if (prof && prof !== 'all' && profLabels[prof]) {
-          parts.push(copy.mergeProfPrefix + ' ' + profLabels[prof]);
-        }
-        if (parts.length > 0) {
+        const hasActivity =
+          hasArray('atmacalog-saves-v2') ||
+          hasArray('atmacalog-interests-v1') ||
+          hasArray('atmacalog-read-v1') ||
+          (prof && prof !== 'all');
+        if (hasActivity) {
           const box = document.getElementById('auth-local-merge');
-          const txt = document.getElementById('auth-local-merge-text');
-          if (box && txt) {
-            txt.textContent = copy.mergePrefix + ' ' + parts.join(' · ') + ' ' + copy.mergeSuffix;
-            box.hidden = false;
-          }
+          if (box) box.hidden = false;
         }
       } catch (_) {}
     })();

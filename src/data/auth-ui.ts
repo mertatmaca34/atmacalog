@@ -14,10 +14,7 @@ export interface AuthUIDictionary {
     metaDescription: string;
     eyebrow: string;
     chips: [string, string, string];
-    mergePrefix: string;
-    mergeSavedUnit: string;
-    mergeProfPrefix: string;
-    mergeSuffix: string;
+    mergeNotice: string;
     continueGuest: string;
     privacyNote: string;
     privacyLinkLabel: string;
@@ -88,10 +85,7 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
         'Sign in with Google to sync your saved AtmacaLog briefs and content interests across all devices.',
       eyebrow: 'Reader Account · Sign In or Start',
       chips: ['Cross-device saves', 'Theme & language', 'Content interests'],
-      mergePrefix: 'On this device:',
-      mergeSavedUnit: 'saved brief(s)',
-      mergeProfPrefix: 'interests filter:',
-      mergeSuffix: 'will merge automatically when you sign in.',
+      mergeNotice: 'Your browser activity will be transferred to your account.',
       continueGuest: 'Continue reading without an account',
       privacyNote:
         'Only basic account details (name, email) and your reading preferences are stored; no passwords, ad trackers, or profiling.',
@@ -164,10 +158,7 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
         'Inicia sesión con Google para sincronizar tus análisis guardados y preferencias en todos tus dispositivos.',
       eyebrow: 'Cuenta de lector · Acceso',
       chips: ['Guardados en la nube', 'Tema e idioma', 'Temas de interés'],
-      mergePrefix: 'En este dispositivo:',
-      mergeSavedUnit: 'análisis guardado(s)',
-      mergeProfPrefix: 'filtro de temas:',
-      mergeSuffix: 'se fusionarán automáticamente al iniciar sesión.',
+      mergeNotice: 'La actividad de tu navegador se transferirá a tu cuenta.',
       continueGuest: 'Seguir leyendo sin cuenta',
       privacyNote:
         'Solo guardamos datos básicos (nombre, correo) y tus preferencias de lectura; sin contraseñas ni rastreadores publicitarios.',
@@ -240,10 +231,7 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
         'Melde dich mit Google an, um gemerkte Analysen und Einstellungen geräteübergreifend zu synchronisieren.',
       eyebrow: 'Leserkonto · Anmeldung',
       chips: ['Geräteübergreifend', 'Theme & Sprache', 'Themeninteressen'],
-      mergePrefix: 'Auf diesem Gerät:',
-      mergeSavedUnit: 'gemerkte Analyse(n)',
-      mergeProfPrefix: 'Themenfilter:',
-      mergeSuffix: 'werden bei der Anmeldung automatisch zusammengeführt.',
+      mergeNotice: 'Ihre Browser-Aktivität wird auf Ihr Konto übertragen.',
       continueGuest: 'Ohne Konto weiterlesen',
       privacyNote:
         'Es werden nur Basisdaten (Name, E-Mail) und deine Leseeinstellungen gespeichert; keine Passwörter, kein Werbe-Tracking.',
@@ -316,10 +304,7 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
         'Connectez-vous avec Google pour synchroniser vos analyses enregistrées et préférences sur tous vos appareils.',
       eyebrow: 'Compte lecteur · Connexion & Accès',
       chips: ['Favoris synchronisés', 'Thème & langue', 'Centres d’intérêt'],
-      mergePrefix: 'Sur cet appareil :',
-      mergeSavedUnit: 'analyse(s) enregistrée(s)',
-      mergeProfPrefix: 'centres d’intérêt :',
-      mergeSuffix: 'seront fusionnés automatiquement à la connexion.',
+      mergeNotice: 'L’activité de votre navigateur sera transférée vers votre compte.',
       continueGuest: 'Continuer à lire sans compte',
       privacyNote:
         'Seules vos infos de base (nom, e-mail) et préférences de lecture sont conservées ; aucun mot de passe ni traceur publicitaire.',
@@ -392,10 +377,7 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
         'Entre com o Google para sincronizar suas análises salvas e preferências em todos os dispositivos.',
       eyebrow: 'Conta de leitor · Acesso',
       chips: ['Itens salvos na nuvem', 'Tema e idioma', 'Temas de interesse'],
-      mergePrefix: 'Neste dispositivo:',
-      mergeSavedUnit: 'análise(s) salva(s)',
-      mergeProfPrefix: 'temas de interesse:',
-      mergeSuffix: 'serão mesclados automaticamente ao entrar.',
+      mergeNotice: 'A atividade do seu navegador será transferida para sua conta.',
       continueGuest: 'Continuar lendo sem conta',
       privacyNote:
         'Apenas dados básicos (nome, e-mail) e suas preferências de leitura são armazenados; sem senhas nem rastreadores publicitários.',
@@ -468,10 +450,7 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
         'Google ile giriş yaparak AtmacaLog kayıtlı analizlerini ve tercihlerini tüm cihazlarında senkronize et.',
       eyebrow: 'Okuyucu Hesabı · Kayıt & Giriş',
       chips: ['Cihazlar arası kayıt', 'Tema ve dil ayarı', 'İlgilenilen içerikler'],
-      mergePrefix: 'Bu cihazdaki',
-      mergeSavedUnit: 'kayıtlı yazı',
-      mergeProfPrefix: 'ilgi alanı filtresi:',
-      mergeSuffix: 'giriş yaptığında hesabına otomatik aktarılacak.',
+      mergeNotice: 'Tarayıcıdaki aktiviteniz hesabınıza aktarılacaktır.',
       continueGuest: 'Üye olmadan okumaya devam et',
       privacyNote:
         'Yalnızca temel hesap bilgin (ad, e-posta) ve okuma tercihlerin saklanır; şifre tutulmaz, reklam veya izleyici yoktur.',
