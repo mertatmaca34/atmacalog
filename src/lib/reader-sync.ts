@@ -1043,6 +1043,79 @@ export async function setProfessionPreference(profession: string): Promise<boole
   return pushPreferencesToCloud();
 }
 
+function clearLocalAccountPreferencesAndResetUi() {
+  if (pushTimer) {
+    clearTimeout(pushTimer);
+    pushTimer = null;
+  }
+  writeSyncedUid(null);
+  clearAllDirtyFields();
+  clearPendingProfession();
+  clearPendingInterests();
+  clearPendingLang();
+  try {
+    sessionStorage.removeItem(AUTO_LANG_REDIRECT_KEY);
+  } catch (_) {}
+  try {
+    localStorage.removeItem(STORAGE_KEYS.saves);
+    localStorage.removeItem(STORAGE_KEYS.reads);
+    localStorage.removeItem(STORAGE_KEYS.follows);
+    localStorage.removeItem(STORAGE_KEYS.mutes);
+    localStorage.removeItem(STORAGE_KEYS.profession);
+    localStorage.removeItem(STORAGE_KEYS.interests);
+    localStorage.removeItem(STORAGE_KEYS.feedSort);
+    localStorage.removeItem(STORAGE_KEYS.unreadOnly);
+    localStorage.removeItem(STORAGE_KEYS.theme);
+    localStorage.removeItem(STORAGE_KEYS.lang);
+  } catch (_) {}
+
+  isApplyingCloud = true;
+  try {
+    const prefersDark =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+        : true;
+    document.documentElement.classList.toggle('dark', prefersDark);
+
+    const syncFn = (window as unknown as Record<string, unknown>).__atmacalogSyncDom;
+    if (typeof syncFn === 'function') {
+      (syncFn as () => void)();
+    }
+
+    window.dispatchEvent(
+      new CustomEvent('atmacalog:state-sync', {
+        detail: {
+          source: 'cloud',
+          saves: new Set<string>(),
+          reads: new Set<string>(),
+          follows: new Set<string>(DEFAULT_FOLLOWS),
+          mutes: new Set<string>(),
+          profession: 'all',
+          interests: [] as string[],
+        },
+      })
+    );
+    window.dispatchEvent(
+      new CustomEvent('atmacalog:profession-sync', {
+        detail: { profession: 'all' },
+      })
+    );
+    window.dispatchEvent(
+      new CustomEvent('atmacalog:interests-sync', {
+        detail: { interests: [] as string[] },
+      })
+    );
+    window.dispatchEvent(
+      new CustomEvent('atmacalog:feed-prefs-sync', {
+        detail: { feedSort: 'newest', unreadOnly: false },
+      })
+    );
+  } catch (_) {
+  } finally {
+    isApplyingCloud = false;
+  }
+}
+
 export function initReaderAuthSync() {
   if (initialized) return;
   initialized = true;
@@ -1056,6 +1129,16 @@ export function initReaderAuthSync() {
     signInWithProvider,
     sendMagicLink,
     signOut: async () => {
+      if (activeUser && (pushTimer || hasDirtyFields(readDirtyFields()))) {
+        if (pushTimer) {
+          clearTimeout(pushTimer);
+          pushTimer = null;
+        }
+        await Promise.race([
+          pushPreferencesToCloud(),
+          new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 1000)),
+        ]);
+      }
       const res = await signOutAccount();
       sessionVerified = true;
       activeUser = null;
@@ -1063,8 +1146,7 @@ export function initReaderAuthSync() {
       lastHydrateAt = 0;
       activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
       syncAuthProfileHint(false);
-      writeSyncedUid(null);
-      clearAllDirtyFields();
+      clearLocalAccountPreferencesAndResetUi();
       setSyncStatus('idle', null);
       return res;
     },
@@ -1077,18 +1159,7 @@ export function initReaderAuthSync() {
         lastHydrateAt = 0;
         activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
         syncAuthProfileHint(false);
-        writeSyncedUid(null);
-        clearAllDirtyFields();
-        try {
-          localStorage.removeItem(STORAGE_KEYS.saves);
-          localStorage.removeItem(STORAGE_KEYS.reads);
-          localStorage.removeItem(STORAGE_KEYS.follows);
-          localStorage.removeItem(STORAGE_KEYS.mutes);
-          localStorage.removeItem(STORAGE_KEYS.profession);
-          localStorage.removeItem(STORAGE_KEYS.interests);
-          localStorage.removeItem(STORAGE_KEYS.feedSort);
-          localStorage.removeItem(STORAGE_KEYS.unreadOnly);
-        } catch (_) {}
+        clearLocalAccountPreferencesAndResetUi();
         setSyncStatus('idle', null);
       }
       return res;
@@ -1259,8 +1330,10 @@ export function initReaderAuthSync() {
     if (signOutBtn) {
       e.preventDefault();
       await api.signOut();
-      const isProfilePage = /^\/(en|es|de|fr|pt|tr)\/profile\/?$/.test(window.location.pathname);
-      if (isProfilePage) {
+      const isProfileOrSaved =
+        /^\/(en|es|de|fr|pt|tr)\/profile\/?$/.test(window.location.pathname) ||
+        new URLSearchParams(window.location.search).get('tab') === 'saved';
+      if (isProfileOrSaved) {
         const lang = document.documentElement.lang || 'tr';
         window.location.href = `/${lang}/`;
       }
@@ -1295,10 +1368,15 @@ export function initReaderAuthSync() {
           emitAuthState();
         }
       } else if (!error && !readStoredSupabaseUser()) {
+        const hadSyncedAccount = activeUser !== null || readSyncedUid() !== null;
         activeUser = null;
         hydratedUserId = null;
+        lastHydrateAt = 0;
         activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
         syncAuthProfileHint(false);
+        if (hadSyncedAccount) {
+          clearLocalAccountPreferencesAndResetUi();
+        }
         setSyncStatus('idle', null);
       } else {
         emitAuthState();
@@ -1312,13 +1390,15 @@ export function initReaderAuthSync() {
   supabase.auth.onAuthStateChange((event, session) => {
     sessionVerified = true;
     if (event === 'SIGNED_OUT' || (!session?.user && event === 'INITIAL_SESSION' && !readStoredSupabaseUser())) {
+      const hadSyncedAccount = activeUser !== null || readSyncedUid() !== null;
       activeUser = null;
       hydratedUserId = null;
       lastHydrateAt = 0;
       activeProfileMeta = { displayName: '', avatarUrl: '', email: '' };
       syncAuthProfileHint(false);
-      writeSyncedUid(null);
-      clearAllDirtyFields();
+      if (hadSyncedAccount) {
+        clearLocalAccountPreferencesAndResetUi();
+      }
       setSyncStatus('idle', null);
       return;
     }
