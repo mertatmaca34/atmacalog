@@ -10,6 +10,8 @@ import '../../styles/global.css';
     <title>AtmacaLog — Authentication</title>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" sizes="any" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <script is:inline>
       (function () {
         const SUPPORTED = ['en', 'es', 'de', 'fr', 'pt', 'tr'];
@@ -38,13 +40,22 @@ import '../../styles/global.css';
 
       <div id="cb-error" hidden class="mt-4 space-y-3">
         <p id="cb-error-msg" class="text-[13.5px] text-[#B91C1C] dark:text-[#FCA5A5]"></p>
-        <a
-          id="cb-home-link"
-          href="/en/"
-          class="inline-flex items-center rounded-full border border-[#DCDCDC] px-4 py-1.5 text-xs font-medium text-[#262626] transition-colors hover:border-[#999999] dark:border-[#323232] dark:text-[#D4D4D4]"
-        >
-          Return to feed
-        </a>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <a
+            id="cb-retry-link"
+            href="/en/auth/"
+            class="inline-flex items-center rounded-full border border-[var(--al-accent-border)] bg-[var(--al-accent-soft)] px-4 py-1.5 text-xs font-medium text-[var(--al-accent)] transition-opacity hover:opacity-85"
+          >
+            Try signing in again
+          </a>
+          <a
+            id="cb-home-link"
+            href="/en/"
+            class="inline-flex items-center rounded-full border border-[#DCDCDC] px-4 py-1.5 text-xs font-medium text-[#262626] transition-colors hover:border-[#999999] dark:border-[#323232] dark:text-[#D4D4D4]"
+          >
+            Return to feed
+          </a>
+        </div>
       </div>
     </main>
 
@@ -64,13 +75,19 @@ import '../../styles/global.css';
       })();
 
       const labels = AUTH_UI[lang].callback;
+      document.title = labels.title;
       const statusEl = document.getElementById('cb-status');
       const loadingEl = document.getElementById('cb-loading');
       const errorBox = document.getElementById('cb-error');
       const errorMsg = document.getElementById('cb-error-msg');
+      const retryLink = document.getElementById('cb-retry-link') as HTMLAnchorElement | null;
       const homeLink = document.getElementById('cb-home-link') as HTMLAnchorElement | null;
 
       if (statusEl) statusEl.textContent = labels.working;
+      if (retryLink) {
+        retryLink.href = `/${lang}/auth/`;
+        retryLink.textContent = labels.retrySignIn;
+      }
       if (homeLink) {
         homeLink.href = `/${lang}/`;
         homeLink.textContent = labels.backHome;
@@ -101,7 +118,8 @@ import '../../styles/global.css';
           if (error) {
             const existing = await supabase.auth.getSession();
             if (!existing.data.session) {
-              showError(error.message || labels.failedTitle);
+              const rawMsg = error.message || '';
+              showError(/code verifier|pkce/i.test(rawMsg) ? labels.pkceMismatch : (rawMsg || labels.failedTitle));
               return;
             }
           }

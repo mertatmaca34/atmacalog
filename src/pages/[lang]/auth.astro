@@ -86,6 +86,24 @@ const langLinks = buildStaticLangLinks('auth');
 
       <!-- Default Auth Form View -->
       <div id="auth-methods-view" class="mt-5">
+        <!-- In-app browser (LinkedIn / Instagram / FB) warning -->
+        <div
+          id="auth-inapp-banner"
+          hidden
+          role="status"
+          class="mb-4 rounded-lg border border-amber-300/70 bg-amber-50/90 px-3.5 py-2.5 text-[12px] leading-relaxed text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100"
+        >
+          <p class="font-semibold">{a.authPage.inAppTitle}</p>
+          <p class="mt-1 opacity-90">{a.authPage.inAppBody}</p>
+          <button
+            id="auth-copy-url-btn"
+            type="button"
+            class="mt-2 inline-flex cursor-pointer items-center rounded border border-amber-400/70 bg-white/80 px-2.5 py-1 text-[11px] font-medium text-amber-950 transition-colors hover:bg-white dark:border-amber-400/40 dark:bg-amber-900/40 dark:text-amber-100 dark:hover:bg-amber-900/60"
+          >
+            {a.authPage.inAppCopyButton}
+          </button>
+        </div>
+
         <!-- 1. Universal One-Click Google OAuth -->
         <button
           id="auth-google-btn"
@@ -226,6 +244,8 @@ const langLinks = buildStaticLangLinks('auth');
         emailInvalid: a.authPage.emailInvalid,
         resendWait: a.authPage.resendWait,
         resendNow: a.authPage.resendNow,
+        inAppCopyButton: a.authPage.inAppCopyButton,
+        inAppCopied: a.authPage.inAppCopied,
       },
     }}
   >
@@ -241,6 +261,48 @@ const langLinks = buildStaticLangLinks('auth');
       });
       if (window.__atmacalogAuth && window.__atmacalogAuth.getState) {
         checkSignedIn(window.__atmacalogAuth.getState());
+      }
+
+      // Show guidance in embedded in-app browsers (LinkedIn, Instagram, etc.)
+      const inAppBanner = document.getElementById('auth-inapp-banner');
+      const copyUrlBtn = document.getElementById('auth-copy-url-btn');
+      const isEmbeddedWebView =
+        /\b(LinkedInApp|FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|MicroMessenger|Twitter|Snapchat|BytedanceWebview|musical_ly|TikTok)\b|;\s*wv\)/i.test(
+          navigator.userAgent || ''
+        ) || new URLSearchParams(window.location.search).get('inapp') === '1';
+      if (inAppBanner && isEmbeddedWebView) {
+        inAppBanner.hidden = false;
+      }
+      if (copyUrlBtn) {
+        copyUrlBtn.addEventListener('click', async function () {
+          const authUrl = window.location.origin + '/' + lang + '/auth/';
+          let copied = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(authUrl);
+              copied = true;
+            }
+          } catch (_) {}
+          if (!copied) {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = authUrl;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              copied = document.execCommand('copy');
+              ta.remove();
+            } catch (_) {}
+          }
+          if (copied) {
+            copyUrlBtn.textContent = copy.inAppCopied;
+            setTimeout(function () {
+              copyUrlBtn.textContent = copy.inAppCopyButton;
+            }, 2000);
+          }
+        });
       }
 
       // Live Guest-Merge Callout: only show when the visitor actually has local saves or custom interests

@@ -36,6 +36,10 @@ export interface AuthUIDictionary {
     continueGuest: string;
     privacyNote: string;
     privacyLinkLabel: string;
+    inAppTitle: string;
+    inAppBody: string;
+    inAppCopyButton: string;
+    inAppCopied: string;
     configTitle: string;
     configBody: string;
   };
@@ -78,6 +82,8 @@ export interface AuthUIDictionary {
     title: string;
     working: string;
     failedTitle: string;
+    pkceMismatch: string;
+    retrySignIn: string;
     backHome: string;
   };
 }
@@ -122,9 +128,14 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       privacyNote:
         'Only basic account details (name, email) and your reading preferences are stored; no passwords, ad trackers, or profiling.',
       privacyLinkLabel: 'Privacy Policy',
+      inAppTitle: 'Open in your external browser to sign in',
+      inAppBody:
+        'Embedded in-app browsers (such as LinkedIn or Instagram) block Google sign-in and break one-time email links if they open in another app. Use the menu (•••) to “Open in Safari/Chrome” or copy the link below.',
+      inAppCopyButton: 'Copy sign-in link',
+      inAppCopied: 'Link copied!',
       configTitle: 'Supabase auth is not configured yet',
       configBody:
-        'To enable sign-in, add PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY to your .env file (or Cloudflare Pages environment variables) and run supabase/schema.sql.',
+        'To enable sign-in, add PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY to your .env file (or Cloudflare Workers environment variables) and run supabase/schema.sql.',
     },
     profilePage: {
       pageTitle: 'My Profile — AtmacaLog',
@@ -165,6 +176,9 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       title: 'Completing Sign-In — AtmacaLog',
       working: 'Verifying your session and syncing preferences…',
       failedTitle: 'Sign-in could not be completed',
+      pkceMismatch:
+        'This sign-in link was opened in a different browser than where you requested it (common when switching from an in-app browser like LinkedIn). Please request a new link directly in this browser.',
+      retrySignIn: 'Try signing in again',
       backHome: 'Return to feed',
     },
   },
@@ -207,9 +221,14 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       privacyNote:
         'Solo guardamos datos básicos (nombre, correo) y tus preferencias de lectura; sin contraseñas ni rastreadores publicitarios.',
       privacyLinkLabel: 'Política de privacidad',
+      inAppTitle: 'Ábrelo en tu navegador externo para iniciar sesión',
+      inAppBody:
+        'Los navegadores integrados (como LinkedIn o Instagram) bloquean el acceso con Google y pueden romper los enlaces por correo si se abren en otra app. Usa el menú (•••) para abrir en Safari/Chrome o copia el enlace.',
+      inAppCopyButton: 'Copiar enlace de acceso',
+      inAppCopied: '¡Enlace copiado!',
       configTitle: 'La autenticación de Supabase aún no está configurada',
       configBody:
-        'Para activar el acceso, añade PUBLIC_SUPABASE_URL y PUBLIC_SUPABASE_ANON_KEY en .env (o en Cloudflare Pages) y ejecuta supabase/schema.sql.',
+        'Para activar el acceso, añade PUBLIC_SUPABASE_URL y PUBLIC_SUPABASE_ANON_KEY en .env (o en Cloudflare Workers) y ejecuta supabase/schema.sql.',
     },
     profilePage: {
       pageTitle: 'Mi perfil — AtmacaLog',
@@ -250,6 +269,9 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       title: 'Completando acceso — AtmacaLog',
       working: 'Verificando tu sesión y sincronizando preferencias…',
       failedTitle: 'No se pudo completar el acceso',
+      pkceMismatch:
+        'Este enlace se abrió en un navegador distinto al que usaste para solicitarlo (habitual al salir de una app como LinkedIn). Solicita un nuevo enlace directamente en este navegador.',
+      retrySignIn: 'Intentar de nuevo',
       backHome: 'Volver al inicio',
     },
   },
@@ -292,9 +314,14 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       privacyNote:
         'Es werden nur Basisdaten (Name, E-Mail) und deine Leseeinstellungen gespeichert; keine Passwörter, kein Werbe-Tracking.',
       privacyLinkLabel: 'Datenschutz',
+      inAppTitle: 'Zum Anmelden bitte im externen Browser öffnen',
+      inAppBody:
+        'Integrierte App-Browser (z. B. LinkedIn oder Instagram) blockieren Google-Logins und unterbrechen Einmal-Links beim Wechsel der App. Öffne die Seite über das Menü (•••) in Safari/Chrome oder kopiere den Link.',
+      inAppCopyButton: 'Anmelde-Link kopieren',
+      inAppCopied: 'Link kopiert!',
       configTitle: 'Supabase-Anmeldung ist noch nicht konfiguriert',
       configBody:
-        'Hinterlege PUBLIC_SUPABASE_URL und PUBLIC_SUPABASE_ANON_KEY in .env (oder in Cloudflare Pages) und führe supabase/schema.sql aus.',
+        'Hinterlege PUBLIC_SUPABASE_URL und PUBLIC_SUPABASE_ANON_KEY in .env (oder in Cloudflare Workers) und führe supabase/schema.sql aus.',
     },
     profilePage: {
       pageTitle: 'Mein Profil — AtmacaLog',
@@ -335,6 +362,9 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       title: 'Anmeldung wird abgeschlossen — AtmacaLog',
       working: 'Sitzung wird überprüft und Einstellungen werden synchronisiert…',
       failedTitle: 'Anmeldung fehlgeschlagen',
+      pkceMismatch:
+        'Dieser Link wurde in einem anderen Browser geöffnet als beim Anfordern (häufig beim Wechsel aus einem In-App-Browser wie LinkedIn). Bitte fordere direkt hier einen neuen Link an.',
+      retrySignIn: 'Erneut anmelden',
       backHome: 'Zur Startseite',
     },
   },
@@ -377,9 +407,14 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       privacyNote:
         'Seules vos infos de base (nom, e-mail) et préférences de lecture sont conservées ; aucun mot de passe ni traceur publicitaire.',
       privacyLinkLabel: 'Confidentialité',
+      inAppTitle: 'Ouvrez dans votre navigateur externe pour vous connecter',
+      inAppBody:
+        'Les navigateurs intégrés (comme LinkedIn ou Instagram) bloquent Google et interrompent les liens e-mail s’ils s’ouvrent dans une autre app. Ouvrez la page via le menu (•••) dans Safari/Chrome ou copiez le lien.',
+      inAppCopyButton: 'Copier le lien de connexion',
+      inAppCopied: 'Lien copié !',
       configTitle: 'La connexion Supabase n’est pas encore configurée',
       configBody:
-        'Pour activer la connexion, ajoutez PUBLIC_SUPABASE_URL et PUBLIC_SUPABASE_ANON_KEY dans .env (ou sur Cloudflare Pages) puis exécutez supabase/schema.sql.',
+        'Pour activer la connexion, ajoutez PUBLIC_SUPABASE_URL et PUBLIC_SUPABASE_ANON_KEY dans .env (ou sur Cloudflare Workers) puis exécutez supabase/schema.sql.',
     },
     profilePage: {
       pageTitle: 'Mon profil — AtmacaLog',
@@ -420,6 +455,9 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       title: 'Connexion en cours — AtmacaLog',
       working: 'Vérification de votre session et synchronisation…',
       failedTitle: 'Échec de la connexion',
+      pkceMismatch:
+        'Ce lien a été ouvert dans un autre navigateur que celui utilisé pour la demande (fréquent depuis un navigateur intégré comme LinkedIn). Demandez un nouveau lien directement dans ce navigateur.',
+      retrySignIn: 'Réessayer',
       backHome: 'Retour au flux',
     },
   },
@@ -462,9 +500,14 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       privacyNote:
         'Apenas dados básicos (nome, e-mail) e suas preferências de leitura são armazenados; sem senhas nem rastreadores publicitários.',
       privacyLinkLabel: 'Privacidade',
+      inAppTitle: 'Abra no navegador externo para entrar',
+      inAppBody:
+        'Navegadores internos de apps (como LinkedIn ou Instagram) bloqueiam o login com Google e quebram links de e-mail se abrirem em outro navegador. Use o menu (•••) para abrir no Safari/Chrome ou copie o link.',
+      inAppCopyButton: 'Copiar link de acesso',
+      inAppCopied: 'Link copiado!',
       configTitle: 'A autenticação do Supabase ainda não está configurada',
       configBody:
-        'Para ativar o login, adicione PUBLIC_SUPABASE_URL e PUBLIC_SUPABASE_ANON_KEY no .env (ou na Cloudflare Pages) e execute supabase/schema.sql.',
+        'Para ativar o login, adicione PUBLIC_SUPABASE_URL e PUBLIC_SUPABASE_ANON_KEY no .env (ou na Cloudflare Workers) e execute supabase/schema.sql.',
     },
     profilePage: {
       pageTitle: 'Meu perfil — AtmacaLog',
@@ -505,6 +548,9 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       title: 'Concluindo acesso — AtmacaLog',
       working: 'Verificando sua sessão e sincronizando preferências…',
       failedTitle: 'Não foi possível concluir o acesso',
+      pkceMismatch:
+        'Este link foi aberto em um navegador diferente de onde foi solicitado (comum ao sair de apps como o LinkedIn). Solicite um novo link diretamente neste navegador.',
+      retrySignIn: 'Tentar novamente',
       backHome: 'Voltar ao feed',
     },
   },
@@ -547,9 +593,14 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       privacyNote:
         'Yalnızca temel hesap bilgin (ad, e-posta) ve okuma tercihlerin saklanır; şifre tutulmaz, reklam veya izleyici yoktur.',
       privacyLinkLabel: 'Gizlilik & KVKK',
+      inAppTitle: 'Giriş yapmak için sayfayı harici tarayıcıda aç',
+      inAppBody:
+        'LinkedIn veya Instagram gibi uygulama içi tarayıcılar Google girişini engeller ve tek kullanımlık e-posta bağlantısı başka tarayıcıda açılırsa oturumu tamamlayamaz. Sağ üst menüden (•••) Safari/Chrome ile aç veya bağlantıyı kopyala.',
+      inAppCopyButton: 'Giriş bağlantısını kopyala',
+      inAppCopied: 'Bağlantı kopyalandı!',
       configTitle: 'Supabase bağlantısı henüz aktif değil',
       configBody:
-        'Giriş yöntemlerini etkinleştirmek için .env dosyasına (veya Cloudflare Pages ortam değişkenlerine) PUBLIC_SUPABASE_URL ve PUBLIC_SUPABASE_ANON_KEY ekleyip supabase/schema.sql dosyasını çalıştırın.',
+        'Giriş yöntemlerini etkinleştirmek için .env dosyasına (veya Cloudflare Workers ortam değişkenlerine) PUBLIC_SUPABASE_URL ve PUBLIC_SUPABASE_ANON_KEY ekleyip supabase/schema.sql dosyasını çalıştırın.',
     },
     profilePage: {
       pageTitle: 'Profilim — AtmacaLog',
@@ -590,6 +641,9 @@ export const AUTH_UI: Record<Lang, AuthUIDictionary> = {
       title: 'Giriş Tamamlanıyor — AtmacaLog',
       working: 'Oturum doğrulanıyor ve tercihlerin senkronize ediliyor…',
       failedTitle: 'Giriş tamamlanamadı',
+      pkceMismatch:
+        'Giriş bağlantısı, isteği yaptığın tarayıcıdan farklı bir tarayıcıda açıldı (LinkedIn uygulama içi tarayıcısından çıkışta sık görülür). Lütfen doğrudan bu tarayıcıdan yeni bir bağlantı iste.',
+      retrySignIn: 'Tekrar giriş yap',
       backHome: 'Ana sayfaya dön',
     },
   },

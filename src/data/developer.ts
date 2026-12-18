@@ -38,7 +38,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
     bio: 'Independent software developer and publisher building AtmacaLog’s 6-language static architecture and primary-source, AI-assisted editorial research pipeline.',
     stackHeading: 'Platform & Focus',
     stackItems: [
-      'Static, zero-tracker publishing architecture built with Astro and Tailwind CSS on Cloudflare Pages',
+      'Static, zero-tracker publishing architecture built with Astro and Tailwind CSS on Cloudflare Workers',
       'Six-language (EN / ES / DE / FR / PT / TR) editorial schema grounded in verifiable primary sources',
       'Tracking structural AI shifts across software, law, medicine, design, psychology, and education',
     ],
@@ -58,7 +58,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
     bio: 'Desarrollador de software y editor independiente que diseña la arquitectura estática multilingüe de AtmacaLog y su cadena de investigación editorial asistida por IA basada en fuentes primarias.',
     stackHeading: 'Plataforma y Enfoque',
     stackItems: [
-      'Arquitectura estática rápida sin rastreadores con Astro y Tailwind CSS sobre Cloudflare Pages',
+      'Arquitectura estática rápida sin rastreadores con Astro y Tailwind CSS sobre Cloudflare Workers',
       'Esquema editorial en seis idiomas (EN / ES / DE / FR / PT / TR) respaldado por fuentes primarias verificables',
       'Seguimiento de cambios estructurales de la IA en software, derecho, medicina, diseño, psicología y educación',
     ],
@@ -78,7 +78,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
     bio: 'Unabhängiger Softwareentwickler und Herausgeber hinter der sechssprachigen statischen Architektur und der primärquellenbasierten KI-Redaktionspipeline von AtmacaLog.',
     stackHeading: 'Plattform & Fokus',
     stackItems: [
-      'Statische, trackerfreie Publikationsarchitektur mit Astro und Tailwind CSS auf Cloudflare Pages',
+      'Statische, trackerfreie Publikationsarchitektur mit Astro und Tailwind CSS auf Cloudflare Workers',
       'Sechssprachiges Redaktionsschema (EN / ES / DE / FR / PT / TR) auf Basis verifizierbarer Primärquellen',
       'Analyse struktureller KI-Verschiebungen in Software, Recht, Medizin, Design, Psychologie und Studium',
     ],
@@ -98,7 +98,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
     bio: 'Développeur logiciel et éditeur indépendant concevant l’architecture statique multilingue d’AtmacaLog ainsi que sa chaîne de recherche éditoriale assistée par IA fondée sur des sources primaires.',
     stackHeading: 'Plateforme & Périmètre',
     stackItems: [
-      'Architecture statique rapide sans traceurs conçue avec Astro et Tailwind CSS sur Cloudflare Pages',
+      'Architecture statique rapide sans traceurs conçue avec Astro et Tailwind CSS sur Cloudflare Workers',
       'Structure éditoriale en six langues (EN / ES / DE / FR / PT / TR) adossée à des sources primaires vérifiables',
       'Suivi des mutations structurelles liées à l’IA en logiciel, droit, médecine, design, psychologie et éducation',
     ],
@@ -118,7 +118,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
     bio: 'Desenvolvedor de software e editor independente responsável pela arquitetura estática em seis idiomas e pela pipeline editorial assistida por IA baseada em fontes primárias do AtmacaLog.',
     stackHeading: 'Plataforma & Foco',
     stackItems: [
-      'Arquitetura estática sem rastreadores construída com Astro e Tailwind CSS na Cloudflare Pages',
+      'Arquitetura estática sem rastreadores construída com Astro e Tailwind CSS na Cloudflare Workers',
       'Esquema editorial em seis idiomas (EN / ES / DE / FR / PT / TR) fundamentado em fontes primárias verificáveis',
       'Acompanhamento de mudanças estruturais de IA em software, direito, medicina, design, psicologia e educação',
     ],
@@ -138,7 +138,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
     bio: 'AtmacaLog’un 6 dilli statik teknik mimarisini ve birincil kaynak doğrulamasına dayalı yapay zeka destekli araştırma hattını geliştiren bağımsız yazılım geliştiricisi ve yayıncı.',
     stackHeading: 'Platform & Odak',
     stackItems: [
-      'Astro & Tailwind CSS tabanlı, izleyici/çerezsiz hızlı Cloudflare Pages statik yayın mimarisi',
+      'Astro & Tailwind CSS tabanlı, izleyici/çerezsiz hızlı Cloudflare Workers statik yayın mimarisi',
       '6 dilde (EN / ES / DE / FR / PT / TR) doğrulanmış birincil kaynaklara dayalı editoryal yapı',
       'Yapay zekanın yazılım, hukuk, tıp, tasarım, psikoloji ve eğitim üzerindeki yapısal etkileri',
     ],

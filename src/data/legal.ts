@@ -21,7 +21,7 @@ export const SITE_LEGAL_META = {
   hostingAddress: '101 Townsend St., San Francisco, CA 94107, USA',
   hostingPhone: '+1 (888) 993-5273',
   hostingUrl: 'https://www.cloudflare.com',
-  lastUpdatedIso: '2026-12-01',
+  lastUpdatedIso: '2026-12-18',
 } as const;
 
 export interface LegalSection {
@@ -281,8 +281,8 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
             'Siteyi ziyaret ettiğinizde, isteğe bağlı Google hesabıyla giriş yaptığınızda veya doğrudan bizimle iletişime geçtiğinizde yalnızca aşağıdaki sınırlı veriler işlenir:',
           ],
           bullets: [
-            'Altyapı ve Güvenlik Kayıtları (Cloudflare): Hizmetin sunulması, DDoS saldırılarının önlenmesi ve ağ güvenliğinin sağlanması amacıyla Cloudflare tarafından IP adresi, erişim zamanı, tarayıcı üstbilgisi ve istenen sayfa adresi geçici olarak işlenebilir. Hukuki sebep: KVKK Md. 5/2(f) ve GDPR Md. 6(1)(f) (meşru menfaat — bilgi güvenliği ve erişilebilirlik).',
-            'İsteğe Bağlı Okuyucu Hesabı ve Senkronizasyon (Supabase & Google OAuth): Kendi tercihinizle “Google ile Devam Et” seçeneğini kullandığınızda; Google’dan gelen temel profil bilgileriniz (ad, e-posta, profil fotoğrafı bağlantısı) ile kaydettiğiniz yazı anahtarları, meslek filtresi, dil ve tema seçiminiz Supabase (Postgres RLS ile yalnızca size açık) üzerinde saklanır. Hukuki sebep: KVKK Md. 5/2(c) ve GDPR Md. 6(1)(b) (talep ettiğiniz senkronizasyon hizmetinin ifası).',
+            'Altyapı, Güvenlik Kayıtları ve Çerezsiz Analitik (Cloudflare & Cloudflare Web Analytics): Hizmetin sunulması, DDoS saldırılarının önlenmesi ve toplu sayfa görüntülenme ölçümü amacıyla Cloudflare tarafından teknik bağlantı verileri (IP adresi, erişim zamanı, tarayıcı üstbilgisi) ile çerezsiz ve izleme profili oluşturmayan toplu analitik ölçümleri işlenir. Hukuki sebep: KVKK Md. 5/2(f) ve GDPR Md. 6(1)(f) (meşru menfaat — bilgi güvenliği ve erişilebilirlik).',
+            'İsteğe Bağlı Okuyucu Hesabı ve Senkronizasyon (Supabase & Google OAuth / E-posta Bağlantısı): Kendi tercihinizle “Google ile Devam Et” veya şifresiz tek kullanımlık e-posta bağlantısı kullandığınızda; temel profil bilgileriniz (ad, e-posta, profil fotoğrafı bağlantısı) ile kaydettiğiniz yazı anahtarları, okuma geçmişiniz, ilgi alanlarınız, sıralama/okunmamış filtresi, dil ve tema seçiminiz Supabase (Postgres RLS ile yalnızca size açık) üzerinde saklanır. Hukuki sebep: KVKK Md. 5/2(c) ve GDPR Md. 6(1)(b) (talep ettiğiniz senkronizasyon hizmetinin ifası).',
             'Doğrudan E-posta İletişimi: mert@atmacalog.com adresine gönderdiğiniz e-postalardaki ad, e-posta adresi ve mesaj içeriği yalnızca talebinizi incelemek, yanıtlamak ve yasal yükümlülükleri yerine getirmek amacıyla işlenir. Hukuki sebep: KVKK Md. 5/2(ç), (e), (f) ve GDPR Md. 6(1)(b), (c), (f).',
           ],
         },
@@ -295,9 +295,11 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
             'atmacalog-theme: Açık/koyu tema tercihiniz',
             'atmacalog-lang: Seçtiğiniz yayın dili (EN / ES / DE / FR / PT / TR)',
             'atmacalog-sidebar: Sol gündem menüsünün açık/kapalı durumu',
-            'atmacalog-profession: Seçtiğiniz meslek filtresi',
+            'atmacalog-profession & atmacalog-interests-v1: Seçtiğiniz alan ve alt başlık ilgi alanı filtreleri',
             'atmacalog-saves-v2: Okuma listenizdeki kayıtlı analizler',
-            'atmacalog-supabase-auth (yalnızca giriş yapıldığında): Google OAuth oturum belirteci',
+            'atmacalog-read-v1: Okundu olarak işaretlenen analiz geçmişi',
+            'atmacalog-feed-sort & atmacalog-unread-only: Akış sıralama ve okunmamış filtresi tercihiniz',
+            'atmacalog-supabase-auth (yalnızca giriş yapıldığında): Oturum belirteci',
           ],
         },
         {
@@ -503,23 +505,25 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
             'Only minimal technical, optional account-sync, or voluntary communication data is processed:',
           ],
           bullets: [
-            'Infrastructure & Security Logs (Cloudflare): To deliver pages reliably and prevent DDoS or abuse, our hosting/CDN provider Cloudflare may temporarily process standard technical connection data (IP address, timestamp, requested URL, user agent). Legal basis: legitimate interest in network security and service availability (GDPR Art. 6(1)(f); KVKK Art. 5/2(f)).',
-            'Optional Reader Account & Sync (Supabase & Google OAuth): Only if you voluntarily sign in with Google, we store your basic Google profile (name, email, avatar URL) along with your saved article keys, default profession filter, language, and theme in Supabase (protected by Postgres Row Level Security so only you can access your row). Legal basis: performance of the sync service you requested (GDPR Art. 6(1)(b); KVKK Art. 5/2(c)).',
+            'Infrastructure, Security Logs & Cookie-Free Analytics (Cloudflare & Cloudflare Web Analytics): To deliver pages reliably, prevent DDoS or abuse, and measure aggregate traffic without cookies or cross-site tracking, our provider Cloudflare processes standard technical connection data (IP address, timestamp, requested URL, user agent) and privacy-first aggregate pageview metrics. Legal basis: legitimate interest in network security and service availability (GDPR Art. 6(1)(f); KVKK Art. 5/2(f)).',
+            'Optional Reader Account & Sync (Supabase & Google OAuth / Email Link): Only if you voluntarily sign in with Google or a passwordless one-time email link, we store your basic profile (name, email, avatar URL) along with your saved article keys, read history, content interests, feed sort/unread filter, language, and theme in Supabase (protected by Postgres Row Level Security so only you can access your row). Legal basis: performance of the sync service you requested (GDPR Art. 6(1)(b); KVKK Art. 5/2(c)).',
             'Direct Email Inquiries: If you email mert@atmacalog.com, we process your email address and message strictly to respond to your inquiry or comply with legal obligations (GDPR Art. 6(1)(b), (c), (f); KVKK Art. 5/2(ç), (e), (f)).',
           ],
         },
         {
           heading: '4. Strictly Functional Local Storage (localStorage)',
           paragraphs: [
-            'To remember your reading preferences in guest mode and provide instant UI updates when signed in, AtmacaLog stores strictly functional settings in browser localStorage. Unless you opt in to Google sign-in, these keys stay exclusively on your device:',
+            'To remember your reading preferences in guest mode and provide instant UI updates when signed in, AtmacaLog stores strictly functional settings in browser localStorage. Unless you opt in to sign-in sync, these keys stay exclusively on your device:',
           ],
           bullets: [
             'atmacalog-theme: Light/dark appearance preference',
             'atmacalog-lang: Preferred edition language (EN / ES / DE / FR / PT / TR)',
             'atmacalog-sidebar: Left sidebar collapsed/open state',
-            'atmacalog-profession: Selected profession filter',
+            'atmacalog-profession & atmacalog-interests-v1: Selected topic and subtopic interest filters',
             'atmacalog-saves-v2: Your saved reading bookmarks',
-            'atmacalog-supabase-auth (only when signed in): Google OAuth session token',
+            'atmacalog-read-v1: Articles marked as read',
+            'atmacalog-feed-sort & atmacalog-unread-only: Feed sorting and unread-only toggle preference',
+            'atmacalog-supabase-auth (only when signed in): Session token',
           ],
         },
         {

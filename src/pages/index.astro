@@ -17,7 +17,12 @@ const rootJsonLd = buildRootJsonLd(siteBase);
       name="description"
       content="Noise-free, primary-source intelligence on how AI reshapes professions. Available in English, Spanish, German, French, Portuguese, and Turkish."
     />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" sizes="any" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={`${siteBase}/en/`} />
     {
       SUPPORTED_LANGS.map((code) => (
@@ -25,11 +30,32 @@ const rootJsonLd = buildRootJsonLd(siteBase);
       ))
     }
     <link rel="alternate" hreflang="x-default" href={`${siteBase}/en/`} />
+    <meta property="og:site_name" content="AtmacaLog" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${siteBase}/`} />
+    <meta property="og:title" content="AtmacaLog — AI &amp; Professional Shift Signals" />
+    <meta
+      property="og:description"
+      content="Noise-free, primary-source intelligence on how AI reshapes professions. Available in English, Spanish, German, French, Portuguese, and Turkish."
+    />
+    <meta property="og:locale" content="en_US" />
+    {
+      SUPPORTED_LANGS.filter((code) => code !== 'en').map((code) => (
+        <meta property="og:locale:alternate" content={LANG_META[code].ogLocale} />
+      ))
+    }
     <meta property="og:image" content={`${siteBase}/og-default.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AtmacaLog — AI &amp; Professional Shift Signals" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AtmacaLog — AI &amp; Professional Shift Signals" />
+    <meta
+      name="twitter:description"
+      content="Noise-free, primary-source intelligence on how AI reshapes professions. Available in English, Spanish, German, French, Portuguese, and Turkish."
+    />
     <meta name="twitter:image" content={`${siteBase}/og-default.png`} />
+    <meta name="twitter:image:alt" content="AtmacaLog — AI &amp; Professional Shift Signals" />
     <script type="application/ld+json" set:html={JSON.stringify(rootJsonLd)} />
 
     <script is:inline>

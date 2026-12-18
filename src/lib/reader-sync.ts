@@ -1,6 +1,8 @@
 import {
   deleteCurrentAccount,
+  isInAppBrowser,
   isSupabaseConfigured,
+  rememberAuthReturn,
   sendMagicLink,
   signInWithGoogle,
   signInWithProvider,
@@ -65,10 +67,9 @@ function readDirtyFields(): DirtyFieldsState {
   }
 }
 
-function writeDirtyFields(next: DirtyFieldsState) {
-  try {
-    const hasAny =
-      (next.savesAdd && next.savesAdd.length > 0) ||
+function hasDirtyFields(next: DirtyFieldsState): boolean {
+  return Boolean(
+    (next.savesAdd && next.savesAdd.length > 0) ||
       (next.savesRemove && next.savesRemove.length > 0) ||
       (next.readsAdd && next.readsAdd.length > 0) ||
       (next.readsRemove && next.readsRemove.length > 0) ||
@@ -77,8 +78,13 @@ function writeDirtyFields(next: DirtyFieldsState) {
       next.theme ||
       next.lang ||
       next.feedSort ||
-      next.unreadOnly;
-    if (!hasAny) {
+      next.unreadOnly
+  );
+}
+
+function writeDirtyFields(next: DirtyFieldsState) {
+  try {
+    if (!hasDirtyFields(next)) {
       localStorage.removeItem(DIRTY_FIELDS_KEY);
     } else {
       localStorage.setItem(DIRTY_FIELDS_KEY, JSON.stringify({ ...next, ts: Date.now() }));
@@ -622,12 +628,7 @@ async function executePushPreferencesToCloud(overrides?: {
 
   // Never push unhydrated local defaults over existing cloud preferences
   if (!overrides?.skipHydrateCheck && hydratedUserId !== activeUser.id) {
-    if (hydratingPromise) {
-      await hydratingPromise;
-    } else {
-      await hydrateUserFromCloud(activeUser);
-    }
-    if (!activeUser || isApplyingCloud) return false;
+    return false;
   }
 
   const local = readLocalPreferences();
@@ -661,6 +662,8 @@ async function executePushPreferencesToCloud(overrides?: {
     preferred_lang: local.preferred_lang,
     theme: local.theme,
   };
+
+  const dirtyBeforePushTs = readDirtyFields().ts ?? 0;
 
   const { data, error } = await supabase
     .from('user_preferences')
@@ -697,17 +700,33 @@ async function executePushPreferencesToCloud(overrides?: {
   if (interestsPersistedToCloud) {
     clearPendingInterests();
   }
-  clearAllDirtyFields();
+  if ((readDirtyFields().ts ?? 0) <= dirtyBeforePushTs) {
+    clearAllDirtyFields();
+  }
   writeSyncedUid(activeUser.id);
   setSyncStatus('synced', data?.updated_at ?? new Date().toISOString());
   return true;
 }
 
-export function pushPreferencesToCloud(overrides?: {
+export async function pushPreferencesToCloud(overrides?: {
   displayName?: string;
   skipHydrateCheck?: boolean;
 }): Promise<boolean> {
-  if (!supabase || !activeUser || isApplyingCloud) return Promise.resolve(false);
+  if (!supabase || !activeUser || isApplyingCloud) return false;
+  if (!overrides?.skipHydrateCheck && hydratedUserId !== activeUser.id) {
+    const targetUid = activeUser.id;
+    if (hydratingPromise) {
+      await hydratingPromise;
+    } else {
+      await hydrateUserFromCloud(activeUser);
+    }
+    if (!activeUser || activeUser.id !== targetUid || hydratedUserId !== targetUid || isApplyingCloud) {
+      return false;
+    }
+    if (overrides?.displayName === undefined && !hasDirtyFields(readDirtyFields())) {
+      return true;
+    }
+  }
   const next = pushQueue.then(
     () => executePushPreferencesToCloud(overrides),
     () => executePushPreferencesToCloud(overrides)
@@ -789,6 +808,7 @@ export async function hydrateUserFromCloud(
 
     // Re-read pending overrides after the async fetch so selections made during hydration are never clobbered
     const dirty = readDirtyFields();
+    const dirtyBeforeMergeTs = dirty.ts ?? 0;
     const pendingProf = readPendingProfession();
     const pendingInterests = readPendingInterests();
     const pendingLang = readPendingLang();
@@ -905,7 +925,9 @@ export async function hydrateUserFromCloud(
       clearPendingProfession();
       clearPendingInterests();
       clearPendingLang();
-      clearAllDirtyFields();
+      if ((readDirtyFields().ts ?? 0) <= dirtyBeforeMergeTs) {
+        clearAllDirtyFields();
+      }
       setSyncStatus('synced', data.updated_at ?? new Date().toISOString());
     }
 
@@ -1176,6 +1198,18 @@ export function initReaderAuthSync() {
       const lang = document.documentElement.lang || 'tr';
       const rawProv = oauthBtn.getAttribute('data-oauth-signin');
       const provider: OAuthProvider = rawProv === 'github' ? 'github' : 'google';
+
+      if (provider === 'google' && isInAppBrowser()) {
+        const inAppBanner = document.getElementById('auth-inapp-banner');
+        if (inAppBanner) {
+          inAppBanner.hidden = false;
+          inAppBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          rememberAuthReturn(lang);
+          window.location.href = `/${lang}/auth/?inapp=1`;
+        }
+        return;
+      }
 
       if (!isSupabaseConfigured) {
         const notice = document.querySelector<HTMLElement>('[data-auth-config-notice]');

@@ -41,7 +41,7 @@ const {
   publishedAt,
   showRightRail = true,
   noindex = false,
-  ogImage = '/og-default.png',
+  ogImage = lang === 'tr' ? '/og-tr.png' : '/og-default.png',
   jsonLd,
 } = Astro.props;
 
@@ -62,7 +62,12 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" sizes="any" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={canonicalUrl} />
     <link
       rel="alternate"
@@ -99,6 +104,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={title} />
 
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
 

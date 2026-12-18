@@ -33,7 +33,15 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const SUPPORTED_AUTH_LANGS = ['en', 'es', 'de', 'fr', 'pt', 'tr'] as const;
 
-function rememberAuthReturn(lang: string, returnPath?: string) {
+const IN_APP_BROWSER_RE =
+  /\b(LinkedInApp|FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|MicroMessenger|Twitter|Snapchat|BytedanceWebview|musical_ly|TikTok)\b|;\s*wv\)/i;
+
+export function isInAppBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return IN_APP_BROWSER_RE.test(navigator.userAgent || '');
+}
+
+export function rememberAuthReturn(lang: string, returnPath?: string) {
   try {
     const currentPath = window.location.pathname + window.location.search;
     const isAuthPage = /^\/(en|es|de|fr|pt|tr)\/auth\/?$/.test(window.location.pathname);
