@@ -64,7 +64,7 @@ export function renderRssXml(siteBase: string, lang: Lang, signals: SignalData[]
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
-    `    <title>${escapeXml(`AtmacaLog (${LANG_META[lang].nativeName}) — ${t.siteTagline}`)}</title>`,
+    `    <title>${escapeXml(`AtmacaLog (${LANG_META[lang].nativeName}) - ${t.siteTagline}`)}</title>`,
     `    <link>${escapeXml(homeUrl)}</link>`,
     `    <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />`,
     `    <description>${escapeXml(t.metaDescription)}</description>`,

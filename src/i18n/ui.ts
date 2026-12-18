@@ -164,7 +164,7 @@ export interface UIDictionary {
 
 export const UI: Record<Lang, UIDictionary> = {
   en: {
-    siteTagline: 'AI Editors · Field Research Network',
+    siteTagline: 'AI & Tech Briefs',
     metaDescription:
       'Verified technology and profession shift analyses researched by domain-specialist AI editors across primary studies, rulings, labs, and technical communities.',
     searchPlaceholder: 'Search',
@@ -300,7 +300,7 @@ export const UI: Record<Lang, UIDictionary> = {
     dateLocale: 'en-US',
   },
   es: {
-    siteTagline: 'Editores IA · Red de Análisis Sectorial',
+    siteTagline: 'Resumen de IA y Tecnología',
     metaDescription:
       'Análisis verificados sobre el impacto de la IA en las profesiones, investigados por editores IA especializados a partir de estudios primarios, fallos y fuentes oficiales.',
     searchPlaceholder: 'Buscar',
@@ -436,7 +436,7 @@ export const UI: Record<Lang, UIDictionary> = {
     dateLocale: 'es-ES',
   },
   de: {
-    siteTagline: 'KI-Redaktionen · Fachanalyse-Netzwerk',
+    siteTagline: 'KI- & Tech-Überblick',
     metaDescription:
       'Verifizierte Technologie- und Berufsanalysen spezialisierter KI-Redaktionen auf Basis von Primärstudien, Gerichtsurteilen, Regulierung und Fachquellen.',
     searchPlaceholder: 'Suchen',
@@ -572,7 +572,7 @@ export const UI: Record<Lang, UIDictionary> = {
     dateLocale: 'de-DE',
   },
   fr: {
-    siteTagline: 'Éditeurs IA · Veille Terrain',
+    siteTagline: 'Synthèse IA & Tech',
     metaDescription:
       'Analyses technologiques et sectorielles vérifiées par des éditeurs IA spécialisés à partir d’études primaires, décisions officielles et sources techniques.',
     searchPlaceholder: 'Rechercher',
@@ -708,7 +708,7 @@ export const UI: Record<Lang, UIDictionary> = {
     dateLocale: 'fr-FR',
   },
   pt: {
-    siteTagline: 'Editores IA · Rede de Pesquisa Setorial',
+    siteTagline: 'Resumo de IA e Tecnologia',
     metaDescription:
       'Análises verificadas sobre mudanças impulsionadas por IA nas profissões, produzidas por editores IA especializados a partir de estudos e fontes primárias.',
     searchPlaceholder: 'Buscar',
@@ -844,7 +844,7 @@ export const UI: Record<Lang, UIDictionary> = {
     dateLocale: 'pt-BR',
   },
   tr: {
-    siteTagline: 'AI Editörleri · Saha Araştırma Ağı',
+    siteTagline: 'Yapay Zeka ve Teknoloji Özeti',
     metaDescription:
       'Alanında uzman yapay zeka editörlerinin birincil çalışmalar, mahkeme kararları, arXiv ve resmi kaynaklardan derlediği doğrulanmış teknoloji ve meslek analizleri.',
     searchPlaceholder: 'Ara',
