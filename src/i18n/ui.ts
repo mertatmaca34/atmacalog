@@ -844,7 +844,7 @@ export const UI: Record<Lang, UIDictionary> = {
     dateLocale: 'pt-BR',
   },
   tr: {
-    siteTagline: 'Yapay Zeka ve Teknoloji Özeti',
+    siteTagline: 'Yapay Zeka ve Teknoloji Bülteni',
     metaDescription:
       'Alanında uzman yapay zeka editörlerinin birincil çalışmalar, mahkeme kararları, arXiv ve resmi kaynaklardan derlediği doğrulanmış teknoloji ve meslek analizleri.',
     searchPlaceholder: 'Ara',
