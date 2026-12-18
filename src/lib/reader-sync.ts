@@ -30,6 +30,10 @@ export const DEFAULT_FOLLOWS: string[] = [];
 const AUTH_STORAGE_KEY = 'atmacalog-supabase-auth';
 const AUTH_PROFILE_HINT_KEY = 'atmacalog-auth-profile';
 const SYNCED_UID_KEY = 'atmacalog-synced-uid';
+const SYNCED_SCHEMA_VERSION = 'v2';
+function getSyncedToken(uid: string): string {
+  return `${uid}:${SYNCED_SCHEMA_VERSION}`;
+}
 const DIRTY_FIELDS_KEY = 'atmacalog-dirty-fields';
 const AUTO_LANG_REDIRECT_KEY = 'atmacalog-auto-lang-redirect';
 const DIRTY_PROF_KEY = 'atmacalog-profession-dirty';
@@ -543,7 +547,9 @@ function applyCloudToLocal(
   isApplyingCloud = true;
   try {
     writeJsonArray(STORAGE_KEYS.saves, mergedSaves);
-    writeJsonArray(STORAGE_KEYS.reads, mergedReads.slice(-MAX_READ_HISTORY));
+    if (supportsCloudReadsAndViewPrefs === true) {
+      writeJsonArray(STORAGE_KEYS.reads, mergedReads.slice(-MAX_READ_HISTORY));
+    }
     writeJsonArray(
       STORAGE_KEYS.follows,
       Array.isArray(row.followed_editors) ? row.followed_editors : DEFAULT_FOLLOWS
@@ -568,11 +574,11 @@ function applyCloudToLocal(
       localStorage.setItem(STORAGE_KEYS.lang, row.preferred_lang);
     }
 
-    if (row.feed_sort && VALID_FEED_SORTS.has(row.feed_sort)) {
+    if (supportsCloudReadsAndViewPrefs === true && row.feed_sort && VALID_FEED_SORTS.has(row.feed_sort)) {
       localStorage.setItem(STORAGE_KEYS.feedSort, row.feed_sort);
     }
 
-    if (typeof row.unread_only === 'boolean') {
+    if (supportsCloudReadsAndViewPrefs === true && typeof row.unread_only === 'boolean') {
       localStorage.setItem(STORAGE_KEYS.unreadOnly, row.unread_only ? 'true' : 'false');
     }
 
@@ -703,7 +709,9 @@ async function executePushPreferencesToCloud(overrides?: {
   if ((readDirtyFields().ts ?? 0) <= dirtyBeforePushTs) {
     clearAllDirtyFields();
   }
-  writeSyncedUid(activeUser.id);
+  if (supportsCloudInterests === true && supportsCloudReadsAndViewPrefs === true) {
+    writeSyncedUid(getSyncedToken(activeUser.id));
+  }
   setSyncStatus('synced', data?.updated_at ?? new Date().toISOString());
   return true;
 }
@@ -820,9 +828,11 @@ export async function hydrateUserFromCloud(
       supportsCloudInterests = true;
       supportsCloudReadsAndViewPrefs = true;
       hydratedUserId = user.id;
-      writeSyncedUid(user.id);
-      await pushPreferencesToCloud({ skipHydrateCheck: true });
-      clearPendingLang();
+      const ok = await pushPreferencesToCloud({ skipHydrateCheck: true });
+      if (ok) {
+        clearPendingLang();
+        writeSyncedUid(getSyncedToken(user.id));
+      }
       return;
     }
 
@@ -831,7 +841,8 @@ export async function hydrateUserFromCloud(
     activeProfileMeta = deriveUserMeta(user, data);
 
     const syncedUid = readSyncedUid();
-    const isSameAccountDevice = syncedUid === user.id;
+    const syncedToken = getSyncedToken(user.id);
+    const isSameAccountDevice = syncedUid === syncedToken;
 
     // Saved bookmarks: merge guest saves on first login; once synced, apply only explicit local deltas so deletions propagate across devices
     const cloudSaves = Array.isArray(data.saved_keys) ? data.saved_keys : [];
@@ -906,7 +917,6 @@ export async function hydrateUserFromCloud(
 
     applyCloudToLocal(effectiveRow, mergedSaves, mergedReads, resolvedInterests);
     hydratedUserId = user.id;
-    writeSyncedUid(user.id);
 
     if (
       hasSaveChanges ||
@@ -919,14 +929,22 @@ export async function hydrateUserFromCloud(
       hasPendingUnreadOverride ||
       (!supportsCloudInterests && !hasMetaInterests && localBefore.interests.length > 0)
     ) {
-      await pushPreferencesToCloud({ skipHydrateCheck: true });
-      clearPendingLang();
+      const ok = await pushPreferencesToCloud({ skipHydrateCheck: true });
+      if (ok) {
+        clearPendingLang();
+        if (supportsCloudInterests === true && supportsCloudReadsAndViewPrefs === true) {
+          writeSyncedUid(syncedToken);
+        }
+      }
     } else {
       clearPendingProfession();
       clearPendingInterests();
       clearPendingLang();
       if ((readDirtyFields().ts ?? 0) <= dirtyBeforeMergeTs) {
         clearAllDirtyFields();
+      }
+      if (supportsCloudInterests === true && supportsCloudReadsAndViewPrefs === true) {
+        writeSyncedUid(syncedToken);
       }
       setSyncStatus('synced', data.updated_at ?? new Date().toISOString());
     }
@@ -1092,10 +1110,10 @@ export function initReaderAuthSync() {
 
   (window as unknown as Record<string, unknown>).__atmacalogAuth = api;
 
-  // Push local preference changes when signed in
+  // Push local preference changes when signed in (only on real user mutations)
   window.addEventListener('atmacalog:state-sync', (ev) => {
     const detail = (ev as CustomEvent).detail as { source?: string; immediate?: boolean } | undefined;
-    if (detail?.source === 'cloud') return;
+    if (detail?.source !== 'mutation') return;
     scheduleCloudPush(Boolean(detail?.immediate));
   });
 

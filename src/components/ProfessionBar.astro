@@ -830,8 +830,9 @@ const t = UI[lang];
       }
 
       window.addEventListener('atmacalog:state-sync', function (ev) {
-        const isCloud = ev && ev.detail && ev.detail.source === 'cloud';
-        if (isCloud || activeTab === 'saved' || unreadOnly) {
+        const src = ev && ev.detail ? ev.detail.source : '';
+        if (src === 'dom' || src === 'init') return;
+        if (src === 'cloud' || activeTab === 'saved' || unreadOnly) {
           applyAll(true);
         }
       });

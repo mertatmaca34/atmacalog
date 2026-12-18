@@ -352,13 +352,16 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
         function markRead(tKey) {
           if (!tKey) return;
           const arr = readJson(KEYS.reads, []);
+          const alreadyRead = Array.isArray(arr) && arr.includes(tKey);
           const list = Array.isArray(arr) ? arr.filter((x) => x !== tKey) : [];
           list.push(tKey);
           if (list.length > MAX_READ_HISTORY) {
             list.splice(0, list.length - MAX_READ_HISTORY);
           }
           writeJson(KEYS.reads, list);
-          recordDirtyKeyDelta('reads', tKey, true);
+          if (!alreadyRead) {
+            recordDirtyKeyDelta('reads', tKey, true);
+          }
         }
 
         function toggleRead(tKey) {
@@ -373,17 +376,20 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           }
         }
 
-        function syncAllState() {
+        function syncAllState(source) {
+          const resolvedSource = typeof source === 'string' ? source : 'dom';
           const res = typeof window.__alSyncEarly === 'function'
             ? window.__alSyncEarly(document)
             : { saves: getSaves(), reads: getReads() };
 
           window.dispatchEvent(new CustomEvent('atmacalog:state-sync', {
-            detail: { saves: res.saves, reads: res.reads }
+            detail: { source: resolvedSource, saves: res.saves, reads: res.reads }
           }));
         }
 
-        window.__atmacalogSyncDom = syncAllState;
+        window.__atmacalogSyncDom = function () {
+          syncAllState('dom');
+        };
 
         // Sidebar collapse toggle (desktop persistent vs mobile default-closed drawer)
         const sidebarToggle = document.getElementById('sidebar-toggle-btn');
@@ -623,7 +629,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           if (readToggleBtn) {
             const tKey = readToggleBtn.getAttribute('data-read-toggle');
             toggleRead(tKey);
-            syncAllState();
+            syncAllState('mutation');
             return;
           }
 
@@ -634,7 +640,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
               readLink.getAttribute('data-gundem-tkey');
             if (tKey) {
               markRead(tKey);
-              syncAllState();
+              syncAllState('mutation');
             }
           }
 
@@ -652,7 +658,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             }
             writeJson(KEYS.saves, Array.from(set));
             recordDirtyKeyDelta('saves', tKey, nowSaved);
-            syncAllState();
+            syncAllState('mutation');
             return;
           }
 
@@ -715,7 +721,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             if (tKey) markRead(tKey);
           }
 
-          syncAllState();
+          syncAllState('init');
 
           const progressWrap = document.getElementById('article-read-progress');
           const progressFill = document.getElementById('article-read-progress-fill');
@@ -744,10 +750,12 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           }
         }
 
-        window.addEventListener('pageshow', syncAllState);
+        window.addEventListener('pageshow', function () {
+          syncAllState('pageshow');
+        });
         window.addEventListener('storage', function (ev) {
           if (ev.key === KEYS.reads || ev.key === KEYS.saves) {
-            syncAllState();
+            syncAllState('storage');
           }
         });
 
