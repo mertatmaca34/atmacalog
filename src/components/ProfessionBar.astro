@@ -468,16 +468,61 @@ const t = UI[lang];
         return feedLoadingPromise;
       }
 
+      const FEED_SORT_KEY = 'atmacalog-feed-sort';
+      const UNREAD_ONLY_KEY = 'atmacalog-unread-only';
+      const DIRTY_FIELDS_KEY = 'atmacalog-dirty-fields';
+      const VALID_SORTS = new Set(['newest', 'oldest', 'importance']);
+
+      function markFeedDirty(field) {
+        try {
+          const raw = localStorage.getItem(DIRTY_FIELDS_KEY);
+          const cur = raw ? JSON.parse(raw) : {};
+          const next = cur && typeof cur === 'object' ? cur : {};
+          next[field] = true;
+          next.ts = Date.now();
+          localStorage.setItem(DIRTY_FIELDS_KEY, JSON.stringify(next));
+        } catch (_) {}
+      }
+
+      function syncSortControlUi(sortVal) {
+        if (!sortBtn) return;
+        sortBtn.dataset.sort = sortVal;
+        sortOptions.forEach((item) => {
+          const isSelected = item.getAttribute('data-sort-option') === sortVal;
+          item.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          const checkIcon = item.querySelector('[data-sort-check]');
+          if (checkIcon) checkIcon.classList.toggle('hidden', !isSelected);
+          if (isSelected && sortActiveLabel) {
+            sortActiveLabel.textContent = item.getAttribute('data-sort-display') || item.textContent || sortActiveLabel.textContent;
+          }
+        });
+      }
+
       let activeTab = 'foryou';
       let activeInterests = [];
-      let activeSort = 'newest';
-      let unreadOnly = false;
+      let activeSort = (() => {
+        try {
+          const s = localStorage.getItem(FEED_SORT_KEY) || 'newest';
+          return VALID_SORTS.has(s) ? s : 'newest';
+        } catch (_) {
+          return 'newest';
+        }
+      })();
+      let unreadOnly = (() => {
+        try {
+          return localStorage.getItem(UNREAD_ONLY_KEY) === 'true';
+        } catch (_) {
+          return false;
+        }
+      })();
       let query = '';
       let hasExplicitUrlProf = false;
       let userManuallyChangedInterests = false;
       let filteredCards = [];
       let renderedCount = 0;
       let sentinelObserver = null;
+
+      syncSortControlUi(activeSort);
 
       function readStoredSet(key, fallback) {
         try {
@@ -683,6 +728,11 @@ const t = UI[lang];
       if (unreadBtn) {
         unreadBtn.addEventListener('click', function () {
           unreadOnly = !unreadOnly;
+          try {
+            localStorage.setItem(UNREAD_ONLY_KEY, unreadOnly ? 'true' : 'false');
+          } catch (_) {}
+          markFeedDirty('unreadOnly');
+          window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { unreadOnly, immediate: true } }));
           applyAll(false);
         });
       }
@@ -707,18 +757,13 @@ const t = UI[lang];
           opt.addEventListener('click', function (ev) {
             ev.stopPropagation();
             const nextSort = opt.getAttribute('data-sort-option') || 'newest';
-            const displayText = opt.getAttribute('data-sort-display') || opt.textContent || '↓ En Yeni';
-            activeSort = nextSort;
-            sortBtn.dataset.sort = nextSort;
-            if (sortActiveLabel) {
-              sortActiveLabel.textContent = displayText;
-            }
-            sortOptions.forEach((item) => {
-              const isSelected = item === opt;
-              item.setAttribute('aria-checked', isSelected ? 'true' : 'false');
-              const checkIcon = item.querySelector('[data-sort-check]');
-              if (checkIcon) checkIcon.classList.toggle('hidden', !isSelected);
-            });
+            activeSort = VALID_SORTS.has(nextSort) ? nextSort : 'newest';
+            syncSortControlUi(activeSort);
+            try {
+              localStorage.setItem(FEED_SORT_KEY, activeSort);
+            } catch (_) {}
+            markFeedDirty('feedSort');
+            window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { feedSort: activeSort, immediate: true } }));
             setSortMenuOpen(false);
             applyAll(false);
           });
@@ -774,7 +819,12 @@ const t = UI[lang];
           try {
             localStorage.setItem(interestStorageKey, JSON.stringify([]));
             localStorage.setItem(STORAGE_PROF, 'all');
+            localStorage.setItem(UNREAD_ONLY_KEY, 'false');
           } catch (_) {}
+          markFeedDirty('interests');
+          markFeedDirty('profession');
+          markFeedDirty('unreadOnly');
+          window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { immediate: true } }));
           applyAll(false);
         });
       }
@@ -783,6 +833,23 @@ const t = UI[lang];
         const isCloud = ev && ev.detail && ev.detail.source === 'cloud';
         if (isCloud || activeTab === 'saved' || unreadOnly) {
           applyAll(true);
+        }
+      });
+
+      window.addEventListener('atmacalog:feed-prefs-sync', function (ev) {
+        const detail = ev && ev.detail ? ev.detail : {};
+        let changed = false;
+        if (typeof detail.feedSort === 'string' && VALID_SORTS.has(detail.feedSort) && detail.feedSort !== activeSort) {
+          activeSort = detail.feedSort;
+          syncSortControlUi(activeSort);
+          changed = true;
+        }
+        if (typeof detail.unreadOnly === 'boolean' && detail.unreadOnly !== unreadOnly) {
+          unreadOnly = detail.unreadOnly;
+          changed = true;
+        }
+        if (changed) {
+          applyAll(false);
         }
       });
 

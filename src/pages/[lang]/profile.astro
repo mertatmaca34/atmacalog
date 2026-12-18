@@ -613,6 +613,14 @@ const signalIndex = langSignals.map((s) => ({
           localStorage.setItem('atmacalog-profession', derivedProf);
           sessionStorage.setItem('atmacalog-interests-dirty', JSON.stringify({ interests: clean, ts: Date.now() }));
           sessionStorage.setItem('atmacalog-profession-dirty', JSON.stringify({ profession: derivedProf, ts: Date.now() }));
+          const dirtyRaw = localStorage.getItem('atmacalog-dirty-fields');
+          const dirtyObj = dirtyRaw ? JSON.parse(dirtyRaw) : {};
+          if (dirtyObj && typeof dirtyObj === 'object') {
+            dirtyObj.interests = true;
+            dirtyObj.profession = true;
+            dirtyObj.ts = Date.now();
+            localStorage.setItem('atmacalog-dirty-fields', JSON.stringify(dirtyObj));
+          }
         } catch (_) {}
         renderProfileLists();
 

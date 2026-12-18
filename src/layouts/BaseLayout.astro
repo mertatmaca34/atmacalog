@@ -150,13 +150,16 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           } catch (_) {}
           const storedProf = localStorage.getItem('atmacalog-profession') || '';
           const hasProf = !!(storedProf && storedProf !== 'all');
+          const hasUnreadFilter = localStorage.getItem('atmacalog-unread-only') === 'true';
+          const storedSort = localStorage.getItem('atmacalog-feed-sort') || 'newest';
+          const hasCustomSort = storedSort !== 'newest';
           const qs = window.location.search || '';
           const hasUrlFilter = /(?:[?&])(q|tab|profession)=/.test(qs);
 
           if (hasReads || hasSaves) {
             document.documentElement.classList.add('al-gundem-pending');
           }
-          if (hasReads || hasSaves || hasInterests || hasProf || hasUrlFilter) {
+          if (hasReads || hasSaves || hasInterests || hasProf || hasUnreadFilter || hasCustomSort || hasUrlFilter) {
             document.documentElement.classList.add('al-feed-pending');
           }
           if (hasReads || hasInterests || hasProf || hasUrlFilter) {
@@ -281,9 +284,40 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           theme: 'atmacalog-theme',
           sidebar: 'atmacalog-sidebar',
           lang: 'atmacalog-lang',
+          dirty: 'atmacalog-dirty-fields',
         };
 
         const MAX_READ_HISTORY = 500;
+
+        function recordDirtyFlag(flag) {
+          try {
+            const raw = localStorage.getItem(KEYS.dirty);
+            const cur = raw ? JSON.parse(raw) : {};
+            const next = cur && typeof cur === 'object' ? cur : {};
+            next[flag] = true;
+            next.ts = Date.now();
+            localStorage.setItem(KEYS.dirty, JSON.stringify(next));
+          } catch (_) {}
+        }
+
+        function recordDirtyKeyDelta(kind, key, isAdd) {
+          if (!key) return;
+          try {
+            const raw = localStorage.getItem(KEYS.dirty);
+            const cur = raw ? JSON.parse(raw) : {};
+            const next = cur && typeof cur === 'object' ? cur : {};
+            const addField = kind + 'Add';
+            const remField = kind + 'Remove';
+            const addList = Array.isArray(next[addField]) ? next[addField].filter((x) => x !== key) : [];
+            const remList = Array.isArray(next[remField]) ? next[remField].filter((x) => x !== key) : [];
+            if (isAdd) addList.push(key);
+            else remList.push(key);
+            next[addField] = addList;
+            next[remField] = remList;
+            next.ts = Date.now();
+            localStorage.setItem(KEYS.dirty, JSON.stringify(next));
+          } catch (_) {}
+        }
 
         function readJson(key, fallback) {
           try {
@@ -318,17 +352,19 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             list.splice(0, list.length - MAX_READ_HISTORY);
           }
           writeJson(KEYS.reads, list);
+          recordDirtyKeyDelta('reads', tKey, true);
         }
 
         function toggleRead(tKey) {
           if (!tKey) return;
           const set = getReads();
-          if (set.has(tKey)) set.delete(tKey);
-          else {
+          if (set.has(tKey)) {
+            set.delete(tKey);
+            writeJson(KEYS.reads, Array.from(set));
+            recordDirtyKeyDelta('reads', tKey, false);
+          } else {
             markRead(tKey);
-            return;
           }
-          writeJson(KEYS.reads, Array.from(set));
         }
 
         function syncAllState() {
@@ -600,9 +636,16 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
           if (saveBtn) {
             const tKey = saveBtn.getAttribute('data-save-btn');
             const set = getSaves();
-            if (set.has(tKey)) set.delete(tKey);
-            else set.add(tKey);
+            let nowSaved = false;
+            if (set.has(tKey)) {
+              set.delete(tKey);
+              nowSaved = false;
+            } else {
+              set.add(tKey);
+              nowSaved = true;
+            }
             writeJson(KEYS.saves, Array.from(set));
+            recordDirtyKeyDelta('saves', tKey, nowSaved);
             syncAllState();
             return;
           }
@@ -615,7 +658,8 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
             try {
               localStorage.setItem(KEYS.theme, isDark ? 'dark' : 'light');
             } catch (_) {}
-            window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { theme: isDark ? 'dark' : 'light' } }));
+            recordDirtyFlag('theme');
+            window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { theme: isDark ? 'dark' : 'light', immediate: true } }));
             return;
           }
 
@@ -627,6 +671,7 @@ const rssUrl = `${siteBase}/${lang}/rss.xml`;
                 localStorage.setItem(KEYS.lang, code);
                 sessionStorage.setItem('atmacalog-lang-dirty', JSON.stringify({ lang: code, ts: Date.now() }));
               } catch (_) {}
+              recordDirtyFlag('lang');
               window.dispatchEvent(new CustomEvent('atmacalog:pref-change', { detail: { lang: code } }));
             }
             closeLangDropdown();
