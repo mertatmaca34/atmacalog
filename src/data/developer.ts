@@ -30,7 +30,7 @@ export const DEVELOPER_META = {
 export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
   en: {
     footerLabel: 'Developer',
-    pageTitle: 'Developer — Mert Atmaca · AtmacaLog',
+    pageTitle: 'Developer - Mert Atmaca · AtmacaLog',
     metaDescription: 'Profile and contact links for Mert Atmaca, independent developer and publisher of AtmacaLog.',
     eyebrow: 'Developer Profile',
     role: 'Developer & Independent Publisher of AtmacaLog',
@@ -50,7 +50,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
   },
   es: {
     footerLabel: 'Desarrollador',
-    pageTitle: 'Desarrollador — Mert Atmaca · AtmacaLog',
+    pageTitle: 'Desarrollador - Mert Atmaca · AtmacaLog',
     metaDescription: 'Perfil y enlaces de contacto de Mert Atmaca, desarrollador y editor independiente de AtmacaLog.',
     eyebrow: 'Perfil del desarrollador',
     role: 'Desarrollador y Editor Independiente de AtmacaLog',
@@ -70,7 +70,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
   },
   de: {
     footerLabel: 'Entwickler',
-    pageTitle: 'Entwickler — Mert Atmaca · AtmacaLog',
+    pageTitle: 'Entwickler - Mert Atmaca · AtmacaLog',
     metaDescription: 'Profil und Kontaktlinks von Mert Atmaca, unabhängiger Entwickler und Herausgeber von AtmacaLog.',
     eyebrow: 'Entwicklerprofil',
     role: 'Entwickler & unabhängiger Herausgeber von AtmacaLog',
@@ -90,7 +90,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
   },
   fr: {
     footerLabel: 'Développeur',
-    pageTitle: 'Développeur — Mert Atmaca · AtmacaLog',
+    pageTitle: 'Développeur - Mert Atmaca · AtmacaLog',
     metaDescription: 'Profil et liens de contact de Mert Atmaca, développeur et éditeur indépendant d’AtmacaLog.',
     eyebrow: 'Profil du développeur',
     role: 'Développeur & Éditeur indépendant d’AtmacaLog',
@@ -110,7 +110,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
   },
   pt: {
     footerLabel: 'Desenvolvedor',
-    pageTitle: 'Desenvolvedor — Mert Atmaca · AtmacaLog',
+    pageTitle: 'Desenvolvedor - Mert Atmaca · AtmacaLog',
     metaDescription: 'Perfil e links de contato de Mert Atmaca, desenvolvedor e editor independente do AtmacaLog.',
     eyebrow: 'Perfil do desenvolvedor',
     role: 'Desenvolvedor & Editor Independente do AtmacaLog',
@@ -130,7 +130,7 @@ export const DEVELOPER_COPY: Record<Lang, DeveloperCopy> = {
   },
   tr: {
     footerLabel: 'Geliştirici',
-    pageTitle: 'Geliştirici — Mert Atmaca · AtmacaLog',
+    pageTitle: 'Geliştirici - Mert Atmaca · AtmacaLog',
     metaDescription: 'AtmacaLog geliştiricisi ve bağımsız yayıncısı Mert Atmaca hakkında profil ve iletişim bağlantıları.',
     eyebrow: 'Geliştirici Profili',
     role: 'AtmacaLog Geliştiricisi & Bağımsız Yayıncı',

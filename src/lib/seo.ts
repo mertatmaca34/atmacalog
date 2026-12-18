@@ -193,7 +193,7 @@ export function buildTopicJsonLd(
         '@type': 'CollectionPage',
         '@id': `${topicUrl}#collection`,
         url: topicUrl,
-        name: `${profLabel} — ${SITE_LEGAL_META.siteName}`,
+        name: `${profLabel} - ${SITE_LEGAL_META.siteName}`,
         description,
         inLanguage: lang,
         isPartOf: {

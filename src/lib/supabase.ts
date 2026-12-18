@@ -25,11 +25,9 @@ export type OAuthProvider = 'google' | 'github';
 
 export interface AuthActionResult {
   ok: boolean;
-  reason?: 'not_configured' | 'invalid_email' | 'error';
+  reason?: 'not_configured' | 'error';
   message?: string;
 }
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const SUPPORTED_AUTH_LANGS = ['en', 'es', 'de', 'fr', 'pt', 'tr'] as const;
 
@@ -97,46 +95,6 @@ export async function signInWithProvider(
 
 export function signInWithGoogle(lang: string, returnPath?: string): Promise<AuthActionResult> {
   return signInWithProvider('google', lang, returnPath);
-}
-
-export async function sendMagicLink(
-  rawEmail: string,
-  lang: string,
-  returnPath?: string
-): Promise<AuthActionResult> {
-  const email = rawEmail.trim().toLowerCase();
-  if (!EMAIL_RE.test(email)) {
-    return {
-      ok: false,
-      reason: 'invalid_email',
-      message: 'Invalid email address.',
-    };
-  }
-
-  if (!supabase) {
-    return {
-      ok: false,
-      reason: 'not_configured',
-      message: 'Supabase environment variables are not configured yet.',
-    };
-  }
-
-  rememberAuthReturn(lang, returnPath);
-
-  const emailRedirectTo = `${window.location.origin}/auth/callback`;
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: {
-      emailRedirectTo,
-      shouldCreateUser: true,
-    },
-  });
-
-  if (error) {
-    return { ok: false, reason: 'error', message: error.message };
-  }
-
-  return { ok: true };
 }
 
 export async function signOutAccount(): Promise<AuthActionResult> {

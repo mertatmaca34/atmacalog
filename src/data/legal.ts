@@ -269,7 +269,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
             'AtmacaLog gizlilik odaklı bir yayındır. Okumak için üyelik zorunlu değildir:',
           ],
           bullets: [
-            'Şifre veya ödeme/kart verisi toplanmaz; giriş yalnızca isteğe bağlı olarak Google OAuth veya şifresiz tek kullanımlık e-posta bağlantısı üzerinden yapılır.',
+            'Şifre veya ödeme/kart verisi toplanmaz; giriş yalnızca isteğe bağlı olarak Google OAuth üzerinden yapılır.',
             'Üçüncü taraf reklam ağı (Google AdSense vb.), sosyal medya piksel takipçisi (Meta Pixel vb.) veya davranışsal analitik çerezi kullanılmaz.',
             'Yazı tipleri (Inter ve JetBrains Mono) doğrudan kendi sunucumuzdan (self-hosted) sunulur; Google Fonts veya benzeri dış CDN’lere kullanıcı IP adresi aktarılmaz.',
             'Kişisel veriler hiçbir şekilde satılmaz, kiralanmaz veya pazarlama amacıyla paylaşılmaz.',
@@ -282,7 +282,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
           ],
           bullets: [
             'Altyapı, Güvenlik Kayıtları ve Çerezsiz Analitik (Cloudflare & Cloudflare Web Analytics): Hizmetin sunulması, DDoS saldırılarının önlenmesi ve toplu sayfa görüntülenme ölçümü amacıyla Cloudflare tarafından teknik bağlantı verileri (IP adresi, erişim zamanı, tarayıcı üstbilgisi) ile çerezsiz ve izleme profili oluşturmayan toplu analitik ölçümleri işlenir. Hukuki sebep: KVKK Md. 5/2(f) ve GDPR Md. 6(1)(f) (meşru menfaat — bilgi güvenliği ve erişilebilirlik).',
-            'İsteğe Bağlı Okuyucu Hesabı ve Senkronizasyon (Supabase & Google OAuth / E-posta Bağlantısı): Kendi tercihinizle “Google ile Devam Et” veya şifresiz tek kullanımlık e-posta bağlantısı kullandığınızda; temel profil bilgileriniz (ad, e-posta, profil fotoğrafı bağlantısı) ile kaydettiğiniz yazı anahtarları, okuma geçmişiniz, ilgi alanlarınız, sıralama/okunmamış filtresi, dil ve tema seçiminiz Supabase (Postgres RLS ile yalnızca size açık) üzerinde saklanır. Hukuki sebep: KVKK Md. 5/2(c) ve GDPR Md. 6(1)(b) (talep ettiğiniz senkronizasyon hizmetinin ifası).',
+            'İsteğe Bağlı Okuyucu Hesabı ve Senkronizasyon (Supabase & Google OAuth): Kendi tercihinizle “Google ile Devam Et” butonunu kullandığınızda; temel profil bilgileriniz (ad, e-posta, profil fotoğrafı bağlantısı) ile kaydettiğiniz yazı anahtarları, okuma geçmişiniz, ilgi alanlarınız, sıralama/okunmamış filtresi, dil ve tema seçiminiz Supabase (Postgres RLS ile yalnızca size açık) üzerinde saklanır. Hukuki sebep: KVKK Md. 5/2(c) ve GDPR Md. 6(1)(b) (talep ettiğiniz senkronizasyon hizmetinin ifası).',
             'Doğrudan E-posta İletişimi: mert@atmacalog.com adresine gönderdiğiniz e-postalardaki ad, e-posta adresi ve mesaj içeriği yalnızca talebinizi incelemek, yanıtlamak ve yasal yükümlülükleri yerine getirmek amacıyla işlenir. Hukuki sebep: KVKK Md. 5/2(ç), (e), (f) ve GDPR Md. 6(1)(b), (c), (f).',
           ],
         },
@@ -493,7 +493,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
             'AtmacaLog is engineered as a privacy-minimal publication. No account is required to read:',
           ],
           bullets: [
-            'We never collect passwords or payment details; sign-in is strictly optional via Google OAuth or a passwordless one-time email link.',
+            'We never collect passwords or payment details; sign-in is strictly optional via Google OAuth.',
             'We do not load third-party ad networks, social tracking pixels, or cross-site behavioral analytics cookies.',
             'Web fonts (Inter and JetBrains Mono) are self-hosted directly from our own bundle — no visitor IP addresses are transmitted to Google Fonts.',
             'We do not sell or share personal data with third parties for advertising or brokerage purposes (including under CCPA/CPRA definitions).',
@@ -506,7 +506,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
           ],
           bullets: [
             'Infrastructure, Security Logs & Cookie-Free Analytics (Cloudflare & Cloudflare Web Analytics): To deliver pages reliably, prevent DDoS or abuse, and measure aggregate traffic without cookies or cross-site tracking, our provider Cloudflare processes standard technical connection data (IP address, timestamp, requested URL, user agent) and privacy-first aggregate pageview metrics. Legal basis: legitimate interest in network security and service availability (GDPR Art. 6(1)(f); KVKK Art. 5/2(f)).',
-            'Optional Reader Account & Sync (Supabase & Google OAuth / Email Link): Only if you voluntarily sign in with Google or a passwordless one-time email link, we store your basic profile (name, email, avatar URL) along with your saved article keys, read history, content interests, feed sort/unread filter, language, and theme in Supabase (protected by Postgres Row Level Security so only you can access your row). Legal basis: performance of the sync service you requested (GDPR Art. 6(1)(b); KVKK Art. 5/2(c)).',
+            'Optional Reader Account & Sync (Supabase & Google OAuth): Only if you voluntarily sign in with Google, we store your basic profile (name, email, avatar URL) along with your saved article keys, read history, content interests, feed sort/unread filter, language, and theme in Supabase (protected by Postgres Row Level Security so only you can access your row). Legal basis: performance of the sync service you requested (GDPR Art. 6(1)(b); KVKK Art. 5/2(c)).',
             'Direct Email Inquiries: If you email mert@atmacalog.com, we process your email address and message strictly to respond to your inquiry or comply with legal obligations (GDPR Art. 6(1)(b), (c), (f); KVKK Art. 5/2(ç), (e), (f)).',
           ],
         },
@@ -717,7 +717,7 @@ export const LEGAL_CONTENT: Record<Lang, Record<LegalPageKey, LegalPageContent>>
             'AtmacaLog est conçu pour limiter au strict minimum le traitement des données. Aucun compte n’est requis pour lire le site :',
           ],
           bullets: [
-            'Aucun mot de passe ni donnée de paiement n’est collecté ; la connexion est strictement facultative via Google OAuth ou un lien e-mail à usage unique.',
+            'Aucun mot de passe ni donnée de paiement n’est collecté ; la connexion est strictement facultative via Google OAuth.',
             'Aucun cookie publicitaire, aucun pixel social et aucun outil d’analyse comportementale tiers.',
             'Les polices de caractères (Inter et JetBrains Mono) sont auto-hébergées directement sur le site : aucune adresse IP n’est transmise à Google Fonts.',
             'Aucune donnée personnelle n’est vendue ni cédée à des tiers.',

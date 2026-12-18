@@ -3,7 +3,6 @@ import {
   isInAppBrowser,
   isSupabaseConfigured,
   rememberAuthReturn,
-  sendMagicLink,
   signInWithGoogle,
   signInWithProvider,
   signOutAccount,
@@ -1127,7 +1126,6 @@ export function initReaderAuthSync() {
     readLocalPreferences,
     signInWithGoogle,
     signInWithProvider,
-    sendMagicLink,
     signOut: async () => {
       if (activeUser && (pushTimer || hasDirtyFields(readDirtyFields()))) {
         if (pushTimer) {

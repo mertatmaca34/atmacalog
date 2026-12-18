@@ -203,7 +203,7 @@ export function computeRankingSnapshots(releases: ModelReleaseEntry[]): RankingS
 
 export const RANKING_COPY: Record<Lang, RankingCopy> = {
   en: {
-    pageTitle: 'Best AI Models Ranking (2026) — AtmacaLog',
+    pageTitle: 'Best AI Models Ranking (2026) - AtmacaLog',
     metaDescription:
       'Live Artificial Analysis Intelligence Index v5 leaderboard ranking top frontier and open-weight AI models in 2026.',
     eyebrow: 'BEST AI MODELS',
@@ -257,7 +257,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   es: {
-    pageTitle: 'Mejores Modelos de IA (2026) — AtmacaLog',
+    pageTitle: 'Mejores Modelos de IA (2026) - AtmacaLog',
     metaDescription:
       'Clasificación actualizada de los mejores modelos de IA según Artificial Analysis Intelligence Index v5 en 2026.',
     eyebrow: 'MEJORES MODELOS',
@@ -311,7 +311,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   de: {
-    pageTitle: 'Beste KI-Modelle Rangliste (2026) — AtmacaLog',
+    pageTitle: 'Beste KI-Modelle Rangliste (2026) - AtmacaLog',
     metaDescription:
       'Aktuelle Rangliste der besten KI-Modelle im Artificial Analysis Intelligence Index v5.',
     eyebrow: 'BESTE KI-MODELLE',
@@ -365,7 +365,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   fr: {
-    pageTitle: 'Meilleurs Modèles IA (2026) — AtmacaLog',
+    pageTitle: 'Meilleurs Modèles IA (2026) - AtmacaLog',
     metaDescription:
       'Classement actualisé des meilleurs modèles d’IA selon l’Artificial Analysis Intelligence Index v5.',
     eyebrow: 'MEILLEURS MODÈLES',
@@ -419,7 +419,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   pt: {
-    pageTitle: 'Melhores Modelos de IA (2026) — AtmacaLog',
+    pageTitle: 'Melhores Modelos de IA (2026) - AtmacaLog',
     metaDescription:
       'Classificação atualizada dos melhores modelos de IA no Artificial Analysis Intelligence Index v5.',
     eyebrow: 'MELHORES MODELOS',
@@ -473,7 +473,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
     },
   },
   tr: {
-    pageTitle: 'En İyi Yapay Zeka Modelleri Sıralaması (2026) — AtmacaLog',
+    pageTitle: 'En İyi Yapay Zeka Modelleri Sıralaması (2026) - AtmacaLog',
     metaDescription:
       'Artificial Analysis Intelligence Index v5 sonuçlarına göre en iyi yapay zeka modellerinin güncel sıralaması.',
     eyebrow: 'EN İYİ MODELLER',
@@ -960,7 +960,7 @@ export interface LatestModelsPageCopy {
 
 export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
   en: {
-    pageTitle: 'Latest AI Model Releases (2026) — AtmacaLog',
+    pageTitle: 'Latest AI Model Releases (2026) - AtmacaLog',
     metaDescription:
       'Chronological catalog of the newest text, video, image, audio, and decision AI model releases with official publisher links.',
     eyebrow: 'NEW RELEASES',
@@ -985,7 +985,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
     },
   },
   es: {
-    pageTitle: 'Últimos Modelos de IA (2026) — AtmacaLog',
+    pageTitle: 'Últimos Modelos de IA (2026) - AtmacaLog',
     metaDescription:
       'Listado cronológico de los últimos lanzamientos de IA en texto, video, imagen, voz y decisión con enlace al publicador oficial.',
     eyebrow: 'ÚLTIMOS LANZAMIENTOS',
@@ -1010,7 +1010,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
     },
   },
   de: {
-    pageTitle: 'Neueste KI-Modelle (2026) — AtmacaLog',
+    pageTitle: 'Neueste KI-Modelle (2026) - AtmacaLog',
     metaDescription:
       'Chronologische Übersicht der neuesten Text-, Video-, Bild-, Audio- und Decision-KI-Modelle mit offiziellen Hersteller-Links.',
     eyebrow: 'NEUE RELEASES',
@@ -1035,7 +1035,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
     },
   },
   fr: {
-    pageTitle: 'Derniers Modèles IA (2026) — AtmacaLog',
+    pageTitle: 'Derniers Modèles IA (2026) - AtmacaLog',
     metaDescription:
       'Liste chronologique des dernières sorties de modèles IA (texte, vidéo, image, audio, décision) avec liens éditeurs officiels.',
     eyebrow: 'DERNIÈRES SORTIES',
@@ -1060,7 +1060,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
     },
   },
   pt: {
-    pageTitle: 'Modelos de IA Recentes (2026) — AtmacaLog',
+    pageTitle: 'Modelos de IA Recentes (2026) - AtmacaLog',
     metaDescription:
       'Lista cronológica dos lançamentos mais recentes de IA em texto, vídeo, imagem, áudio e decisão com links oficiais dos editores.',
     eyebrow: 'LANÇAMENTOS',
@@ -1085,7 +1085,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
     },
   },
   tr: {
-    pageTitle: 'Son Çıkan Yapay Zeka Modelleri (2026) — AtmacaLog',
+    pageTitle: 'Son Çıkan Yapay Zeka Modelleri (2026) - AtmacaLog',
     metaDescription:
       'En son çıkan dil, video, görsel, ses ve karar modellerinin çıkış sırasına göre listesi ve resmi yayıncı bağlantıları.',
     eyebrow: 'SON ÇIKANLAR',
