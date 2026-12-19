@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-496",
+  "translationKey": "self-induced-livelock-llm-agent-harnesses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Agent Harnesses"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "la-compaction-de-contexte-piege-les-agents-de-code-dans-des-boucles-132m-tokens",
+  "gundemTitle": "la compaction de contexte piege les agents dans des boucles de 132m de tokens",
+  "title": "La Compaction Piège les Agents de Code dans des Boucles de 132M Tokens",
+  "subtitle": "L’analyse de 6 011 tickets montre que résumer l’historique efface des fichiers requis et déclenche des relectures sans fin.",
+  "shift": {
+    "trigger": {
+      "headline": "Une étude arXiv décrit le blocage auto-induit des harnais d’agents",
+      "detail": "Les bugs de boucle ont doublé sur 20 harnais ; un essai Hermes a brûlé 132M de tokens."
+    },
+    "commoditized": {
+      "headline": "Résumés automatiques naïfs et plafonds fixes d’itérations",
+      "detail": "Compacter chasse les fichiers actifs et 46 correctifs antérieurs ont encore échoué."
+    },
+    "newValue": {
+      "headline": "Un suivi d’état inédit qui coupe jusqu’à 99,8% des tokens perdus",
+      "detail": "Détecter l’absence de nouveau texte ou d’écriture unique a stoppé 48 boucles sur 48."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Xin Xu et ses coauteurs montrent le 17 décembre que le résumé automatique de session provoque un [blocage actif auto-induit](https://arxiv.org/abs/2612.29384), où chaque lecture de fichier déclenche une compaction qui efface le précédent.",
+      "Sur 20 harnais ouverts étudiés, la part des incidents liés aux boucles a plus que doublé entre début 2025 et fin 2026, exposant les équipes à de lourdes dérives de coûts."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quand une tâche dépasse la fenêtre du modèle, le harnais résume les anciens échanges pour libérer de la place. Si ce résumé ne laisse de marge que pour un fichier, charger le second déclenche une nouvelle compaction qui chasse le premier.",
+      "Même un script déterministe a bouclé sans fin sur six harnais publiés, dont une session Hermes consommant 132 millions de tokens en entrée sans aboutir, et 11 échecs sur 40 avec GPT-5-mini sous le seuil de compaction de pi. Sur 6 011 tickets analysés, 2 452 relevaient de boucles et chacun des 46 réglages antérieurs de limites a connu de nouveaux signalements.",
+      "Un moniteur vérifiant l’arrivée de texte inédit ou d’écritures nouvelles a bloqué les 48 [boucles scriptées](https://arxiv.org/abs/2612.29384) tout en validant les 48 témoins, réduisant les tokens transmis de 86,8% à 99,8%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Créateurs d’Agents",
+        "title": "Dimensionner la marge post-résumé selon les fichiers requis",
+        "detail": "Caler les seuils de compaction sur la taille cumulée du jeu de fichiers nécessaires ensemble."
+      },
+      {
+        "timeframe": "Fiabilité",
+        "title": "Couper les boucles sur l’absence d’état nouveau",
+        "detail": "Interrompre la boucle dès que les appels d’outils ne produisent plus de sorties ou paramètres inédits."
+      }
+    ],
+    "watchOut": "Les 48 essais du moniteur ciblent des scripts et agents de code ; des architectures multi-agents complexes demandent des repères adaptés."
+  },
+  "mentalModel": "La compaction déclenche des boucles infinies dès que la fenêtre restante devient trop étroite pour garder ensemble les fichiers requis.",
+  "sources": [
+    {
+      "name": "Xu, X., Liu, Y., Liu, Y., & Lu, J. (2026, December 17). Self-induced livelock in LLM agent harnesses. arXiv.",
+      "type": "Article de Recherche",
+      "url": "https://arxiv.org/abs/2612.29384"
+    }
+  ]
+}

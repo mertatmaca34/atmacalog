@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-496",
+  "translationKey": "self-induced-livelock-llm-agent-harnesses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Agent Harnesses"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "kontext-komprimierung-faengt-coding-agenten-in-132m-token-schleifen",
+  "gundemTitle": "kontext-komprimierung faengt coding-agenten in 132-mio-token-schleifen",
+  "title": "Kontext-Komprimierung Fängt Coding-Agenten in 132M-Token-Schleifen",
+  "subtitle": "Eine Analyse von 6.011 Fehlertickets zeigt, wie das Kürzen langer Verläufe benötigte Dateien löscht und endlose Lese-Zyklen auslöst.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv-Studie beschreibt selbstausgelösten Livelock in Agent-Harnesses",
+      "detail": "Schleifen-Meldungen verdoppelten sich über 20 Systeme; ein Lauf verbrannte 132 Mio. Tokens."
+    },
+    "commoditized": {
+      "headline": "Starre Verlaufskürzung und schlichte Schritt-Obergrenzen",
+      "detail": "Zusammenfassungen verdrängen aktive Dateien, und alle 46 früheren Limit-Fixes zeigten erneut Fehler."
+    },
+    "newValue": {
+      "headline": "Zustandsmonitore stoppen Schleifen und sparen bis zu 99,8% Tokens",
+      "detail": "Prüfung auf unbekannte Tool-Ausgaben stoppte alle 48 Test-Schleifen ohne Fehlalarm."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende um Xin Xu zeigten am 17. Dezember, dass Verlaufszusammenfassungen in Coding-Agenten einen [selbstausgelösten Livelock](https://arxiv.org/abs/2612.29384) erzeugen, bei dem jede Neulesung eine vorige Datei wieder aus dem Speicher drängt.",
+      "Über 20 Open-Source-Harnesses verdoppelte sich der Anteil von Schleifen-Fehlern zwischen Anfang 2025 und Ende 2026 und macht Komprimierungsregeln zum direkten Kostenrisiko."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Wenn lange Coding-Sitzungen das Kontextfenster füllen, ersetzen Harnesses alte Nachrichten durch eine Zusammenfassung. Lässt diese Liste nur noch Platz für eine Datei, löst das Einlesen einer zweiten Datei erneut eine Komprimierung aus und löscht die erste.",
+      "Selbst ein fest programmiertes Skript hing in sechs veröffentlichten Systemen endlos fest; in einem Hermes-Lauf gingen 132 Millionen Eingabe-Tokens ohne Ergebnis durch, während GPT-5-mini unterhalb der pi-Schwelle in 11 von 40 Läufen steckenblieb. Von 6.011 Tickets betrafen 2.452 solche Zyklen, und nach 46 früheren Änderungen an Schritt-Limits meldeten Nutzer weiterhin dieselben Hänger.",
+      "Ein Monitor auf ungesehene Tool-Texte oder neue Schreibargumente stoppte alle 48 [Schleifen-Tests](https://arxiv.org/abs/2612.29384), ließ 48 Kontrollläufe durch und sparte 86,8% bis 99,8% weitergeleitete Tokens."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Agent-Entwickler",
+        "title": "Freiraum nach Komprimierung an Dateigrößen koppeln",
+        "detail": "Auslöseschwellen so wählen, dass alle gleichzeitig nötigen Arbeitsdateien gemeinsam in den Restkontext passen."
+      },
+      {
+        "timeframe": "Betrieb",
+        "title": "Schleifen über echten Neuheitsgewinn statt nur Schrittzahl stoppen",
+        "detail": "Läufe abbrechen, sobald Tool-Aufrufe weder neuen Text noch veränderte Schreibparameter liefern."
+      }
+    ],
+    "watchOut": "Die 48-Läufe-Prüfung testete Skript-Auslöser bei Coding-Agenten; verzweigte Multi-Agent-Pipelines brauchen oft eigene Fortschrittssignale."
+  },
+  "mentalModel": "Kontext-Komprimierung sperrt Agenten in Endlosschleifen ein, sobald nach dem Kürzen zu wenig Platz für gemeinsame Quelldateien bleibt.",
+  "sources": [
+    {
+      "name": "Xu, X., Liu, Y., Liu, Y., & Lu, J. (2026, December 17). Self-induced livelock in LLM agent harnesses. arXiv.",
+      "type": "Forschungspapier",
+      "url": "https://arxiv.org/abs/2612.29384"
+    }
+  ]
+}

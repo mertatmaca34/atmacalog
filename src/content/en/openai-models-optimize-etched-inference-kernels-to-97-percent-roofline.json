@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-494",
+  "translationKey": "openai-etched-custom-silicon-inference-kernels-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "OpenAI Engineering",
+    "Etched"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "openai-models-optimize-etched-inference-kernels-to-97-percent-roofline",
+  "gundemTitle": "openai models write custom etched inference kernels reaching 97 percent roofline",
+  "title": "OpenAI Models Write Etched Chip Kernels Reaching 97% Roofline in 28 Hours",
+  "subtitle": "Given only architecture docs for unfamiliar silicon, models matched custom hardware limits from scratch and lifted decode speed up to 116%.",
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI and Etched benchmark automated kernel synthesis on unseen silicon",
+      "detail": "Models built a Kimi-K3 Gated MLA kernel from docs alone and hit 97% roofline in 28 hours."
+    },
+    "commoditized": {
+      "headline": "Multi-month manual kernel bring-up for new inference ASICs",
+      "detail": "Hand-tuning low-level kernels for non-CUDA hardware previously stalled new chip rollouts."
+    },
+    "newValue": {
+      "headline": "Measured-feedback kernel search beating engineer-tuned baselines",
+      "detail": "Models added 14.21% prefill throughput on Kimi-K3 and up to 116% decode speed on DeepSeek-V3.1."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenAI and AI chip startup Etched reported on December 18 that OpenAI models wrote low-level inference software for Etched’s unseen silicon using only [architecture documentation](https://openai.com/index/faster-inference-with-etched).",
+      "When AI models can bring up near-optimal kernels in hours instead of months, custom inference chips become far cheaper and faster to adopt in production."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Custom inference chips often lag behind GPUs because writing and tuning math kernels from scratch takes specialist engineers weeks or months. Etched’s architecture and programming model were absent from OpenAI’s training data, making this a clean out-of-distribution test.",
+      "Using measured hardware feedback, the models built a Kimi-K3 Gated MLA kernel to 97% of [roofline](https://openai.com/index/faster-inference-with-etched), the chip’s theoretical compute and memory limit, in 28 hours while keeping cosine similarity above 0.999. Starting from engineer-and-agent-tuned code, they also raised Kimi-K3 2.8T prefill throughput by 14.21% in 30 hours.",
+      "In decode tests on DeepSeek-V3.1 671B, throughput jumped 27% at concurrency 1, 49% at concurrency 16, and 116% at concurrency 256 with KL divergence at or below 0.015. A Kimi KDA decode kernel gained 21.25% at concurrency 8."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Infra Teams",
+        "title": "Benchmark automated kernel tuning on non-NVIDIA targets",
+        "detail": "Pair hardware simulators and profiling harnesses with coding agents before committing multi-month manual kernel staffing."
+      },
+      {
+        "timeframe": "Evaluation",
+        "title": "Gate synthesized kernels with strict numerical drift checks",
+        "detail": "Require cosine similarity above 0.999 and bounded KL divergence across production concurrencies before shipping."
+      }
+    ],
+    "watchOut": "Results cover selected kernels on pre-mass-production Etched hardware rather than full end-to-end serving stacks with network and scheduler overhead."
+  },
+  "mentalModel": "Automated kernel optimization with hardware feedback compresses custom chip software bring-up from months to hours.",
+  "sources": [
+    {
+      "name": "OpenAI. (2026, December 18). From better models to faster inference with Etched. OpenAI.",
+      "type": "Engineering Post",
+      "url": "https://openai.com/index/faster-inference-with-etched"
+    }
+  ]
+}

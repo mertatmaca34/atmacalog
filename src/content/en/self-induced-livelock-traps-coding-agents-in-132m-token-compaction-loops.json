@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-496",
+  "translationKey": "self-induced-livelock-llm-agent-harnesses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Agent Harnesses"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "self-induced-livelock-traps-coding-agents-in-132m-token-compaction-loops",
+  "gundemTitle": "context compaction traps llm coding agents in self-induced livelock loops",
+  "title": "Context Compaction Traps Coding Agents in 132M-Token Livelock Loops",
+  "subtitle": "A study of 6,011 harness issues and six live coding agents shows aggressive conversation summarizing causes endless file re-reads until a tool monitor intervenes.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv study diagnoses self-induced livelock in coding harnesses",
+      "detail": "Loop reports doubled across 20 harnesses; one Hermes run burned 132M input tokens."
+    },
+    "commoditized": {
+      "headline": "Naive conversation compaction and fixed retry limits in agent loops",
+      "detail": "Compacting old turns drops needed files, while simple loop caps still broke in 46 updates."
+    },
+    "newValue": {
+      "headline": "Novel-progress monitoring that cuts loop token waste by up to 99.8%",
+      "detail": "Checking for unseen tool outputs or write arguments stopped 48 of 48 scripted loops."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers Xin Xu and colleagues showed on December 17 that conversation summaries in coding agents can trigger [self-induced livelock](https://arxiv.org/abs/2612.29384), trapping agents that read files they need only to lose them in the next compaction pass.",
+      "Across 20 open-source harnesses, loop-related bugs more than doubled from early 2025 to late 2026, making compaction math a direct reliability and billing hazard."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Long coding sessions exceed model context limits, so agent harnesses summarize older turns to make room. When a summary grows long enough that only one file fits afterward, reading the second required file triggers another summary that evicts the first.",
+      "Even a deterministic script looped indefinitely in six released harnesses, including one Hermes run that sent 132 million input tokens without finishing and 11 of 40 GPT-5-mini runs below pi’s compaction threshold. Across 6,011 issue reports in 20 harnesses, 2,452 involved loops, and every one of 46 prior fixes to static loop limits still saw new user loop reports within three weeks.",
+      "Tracking whether a tool call returns unseen text or attempts a novel write halted all 48 [scripted loops](https://arxiv.org/abs/2612.29384) without blocking 48 normal runs, cutting forwarded loop tokens by 86.8% to 99.8%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Agent Builders",
+        "title": "Verify compaction headroom exceeds total required working-set files",
+        "detail": "Size context triggers around active file sets rather than fixed percentages of the raw window."
+      },
+      {
+        "timeframe": "Reliability",
+        "title": "Gate agent loops on novel state instead of raw step counts",
+        "detail": "Halt execution when consecutive turns produce no unseen tool outputs or unique write arguments."
+      }
+    ],
+    "watchOut": "The 48-run monitor evaluation tested scripted triggers and focused on coding harnesses; complex multi-agent branches may still require task-specific progress signals."
+  },
+  "mentalModel": "Context compaction creates infinite agent loops whenever the post-summary window shrinks below the files a task needs together.",
+  "sources": [
+    {
+      "name": "Xu, X., Liu, Y., Liu, Y., & Lu, J. (2026, December 17). Self-induced livelock in LLM agent harnesses. arXiv.",
+      "type": "Research Paper",
+      "url": "https://arxiv.org/abs/2612.29384"
+    }
+  ]
+}

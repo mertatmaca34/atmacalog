@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-496",
+  "translationKey": "self-induced-livelock-llm-agent-harnesses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Agent Harnesses"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "compactacion-de-contexto-atrapa-agentes-en-bucles-de-132-millones-tokens",
+  "gundemTitle": "compactacion de contexto atrapa agentes de codigo en bucles infinitos",
+  "title": "La Compactación de Contexto Atrapa Agentes en Bucles de 132M de Tokens",
+  "subtitle": "Un estudio de 6.011 incidencias en 20 entornos muestra cómo resumir el historial borra archivos necesarios y desata relecturas infinitas.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudio en arXiv identifica el bloqueo vivo autoinducido en agentes",
+      "detail": "Los reportes de bucles se duplicaron; una ejecución en Hermes quemó 132 millones de tokens."
+    },
+    "commoditized": {
+      "headline": "Resúmenes automáticos ingenuos y topes simples de pasos",
+      "detail": "Compactar turnos borra archivos recién leídos y 46 parches previos a límites fijos volvieron a fallar."
+    },
+    "newValue": {
+      "headline": "Monitores de progreso real que reducen el gasto en bucles hasta 99,8%",
+      "detail": "Detectar lecturas sin texto nuevo o escrituras repetidas detuvo 48 de 48 bucles."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Xin Xu y su equipo demostraron el 17 de diciembre que resumir conversaciones largas provoca un [bloqueo vivo autoinducido](https://arxiv.org/abs/2612.29384) donde el agente lee archivos necesarios y el siguiente resumen los borra.",
+      "En 20 entornos de código analizados, los fallos por bucles más que se duplicaron entre inicios de 2025 y finales de 2026, convirtiendo la compactación en un riesgo directo de factura y fiabilidad."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Cuando una sesión supera la ventana del modelo, el entorno comprime turnos viejos en un resumen. Si ese resumen deja espacio solo para un archivo más, leer el segundo archivo activa otra compresión que expulsa el primero.",
+      "Incluso un script determinista quedó atrapado en seis entornos públicos, con un caso en Hermes que envió 132 millones de tokens de entrada sin terminar y 11 de 40 fallos con GPT-5-mini bajo el umbral de compactación de pi. De 6.011 reportes revisados, 2.452 correspondían a bucles, y tras 46 cambios previos a límites fijos siguieron llegando incidencias.",
+      "Un monitor que exige texto inédito en llamadas o argumentos nuevos de escritura frenó los 48 [bucles simulados](https://arxiv.org/abs/2612.29384), dejó terminar las 48 corridas sanas y recortó el envío de tokens entre 86,8% y 99,8%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Desarrolladores",
+        "title": "Calcular el margen libre tras compactar según archivos activos",
+        "detail": "Fijar el umbral de resumen considerando el tamaño del conjunto de archivos simultáneos que exige la tarea."
+      },
+      {
+        "timeframe": "Fiabilidad",
+        "title": "Detener bucles por falta de estado nuevo y no solo por pasos",
+        "detail": "Cortar la ejecución si las herramientas dejan de aportar texto nuevo o escrituras con argumentos distintos."
+      }
+    ],
+    "watchOut": "La validación del monitor con 48 corridas se centró en scripts y agentes de programación; flujos multiagente complejos pueden requerir señales propias."
+  },
+  "mentalModel": "Resumir el historial encierra a los agentes en bucles infinitos cuando el hueco restante no aloja juntos los archivos necesarios.",
+  "sources": [
+    {
+      "name": "Xu, X., Liu, Y., Liu, Y., & Lu, J. (2026, December 17). Self-induced livelock in LLM agent harnesses. arXiv.",
+      "type": "Artículo de Investigación",
+      "url": "https://arxiv.org/abs/2612.29384"
+    }
+  ]
+}

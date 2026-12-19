@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-496",
+  "translationKey": "self-induced-livelock-llm-agent-harnesses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Agent Harnesses"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "baglam-sikistirmasi-kod-ajanlarini-132-milyon-tokenlik-dongulere-hapsediyor",
+  "gundemTitle": "baglam sikistirmasi kod ajanlarini 132 milyon tokenlik sonsuz donguye sokuyor",
+  "title": "Bağlam Sıkıştırması Kod Ajanlarını 132 Milyon Tokenlık Döngülere Hapsediyor",
+  "subtitle": "20 ajan çatısındaki 6.011 hata kaydını inceleyen çalışma, geçmiş özetlemenin gereken dosyaları silerek sonsuz yeniden okuma başlattığını gösterdi.",
+  "shift": {
+    "trigger": {
+      "headline": "arXiv çalışması ajan çatılarında kendiliğinden kilitlenmeyi ölçtü",
+      "detail": "Döngü şikayetleri iki katına çıktı; bir Hermes oturumu sonuçsuz 132 milyon token yaktı."
+    },
+    "commoditized": {
+      "headline": "Sıradan geçmiş özetleme ve sabit adım limiti yamaları",
+      "detail": "Özetleme aktif dosyaları düşürdü, sabit limitleri artıran 46 güncellemenin hepsi yeniden tıkandı."
+    },
+    "newValue": {
+      "headline": "Yeni durum izleme döngü token israfını yüzde 99,8’e kadar kesti",
+      "detail": "Görülmemiş araç çıktısı veya yeni yazma argümanı arayan izleyici 48 döngünün tamamını durdurdu."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Xin Xu ve ekibi, 17 Aralık’ta yayımladıkları çalışmada kodlama ajanlarının sohbet özetleme mekanizmasının [kendiliğinden kilitlenme](https://arxiv.org/abs/2612.29384) yarattığını ve ajanların gereken dosyaları okuyup sonraki özetlemede kaybettiğini kanıtladı.",
+      "İncelenen 20 açık kaynaklı ajan çatısında döngü kaynaklı hata payı 2025 başından 2026 sonuna iki kattan fazla artarak bağlam yönetimini doğrudan maliyet riskine dönüştürdü."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Uzun kodlama oturumları bağlam sınırına yaklaştığında ajan altyapıları eski mesajları özetleyerek yer açıyor. Özet listesi büyüyüp geriye yalnızca tek dosya sığacak alan kaldığında, ajanın ikinci dosyayı okuması yeni bir sıkıştırma başlatıp ilk dosyayı bellekten düşürüyor.",
+      "Sabit bir betik bile yayımlanmış altı ajan çatısında sonsuz döngüye girdi; bir Hermes denemesi sonuç üretmeden 132 milyon girdi tokenı harcadı, GPT-5-mini ise pi eşiğinin altında 40 denemenin 11’inde takıldı. 6.011 hata kaydının 2.452’si döngü kaynaklı çıktı ve sabit adım limitini değiştiren önceki 46 yamanın ardından bile üç hafta içinde aynı döngüler tekrar raporlandı.",
+      "Araç çağrılarında yeni metin veya farklı yazma parametresi arayan izleyici, test edilen 48 [döngünün tamamını](https://arxiv.org/abs/2612.29384) durdurdu, 48 sağlıklı oturumu bozmadı ve döngü tokenlarını yüzde 86,8 ila 99,8 azalttı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ajan Geliştiricileri",
+        "title": "Özet sonrası kalan alanı aktif dosya setine göre ayarlayın",
+        "detail": "Sıkıştırma eşiğini ham bağlam yüzdesi yerine aynı anda gereken dosyaların toplam boyutuna göre belirleyin."
+      },
+      {
+        "timeframe": "Güvenilirlik",
+        "title": "Döngüleri adım sayısı yerine yeni çıktı üretimiyle denetleyin",
+        "detail": "Ardışık araç çağrıları görülmemiş veri veya yeni yazma komutu getirmiyorsa çalışmayı kesin."
+      }
+    ],
+    "watchOut": "48 denemelik izleyici testi programlanmış tetikleyicilere ve kod ajanlarına odaklandı; karmaşık çoklu ajan yapıları ek ilerleme sinyalleri isteyebilir."
+  },
+  "mentalModel": "Özetleme sonrası kalan pencere bir arada gereken dosyalardan küçük kaldığında ajanlar sonsuz okuma döngüsüne giriyor.",
+  "sources": [
+    {
+      "name": "Xu, X., Liu, Y., Liu, Y., & Lu, J. (2026, December 17). Self-induced livelock in LLM agent harnesses. arXiv.",
+      "type": "Araştırma Makalesi",
+      "url": "https://arxiv.org/abs/2612.29384"
+    }
+  ]
+}

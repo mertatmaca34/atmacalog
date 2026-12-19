@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-496",
+  "translationKey": "self-induced-livelock-llm-agent-harnesses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "Agent Harnesses"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "compactacao-de-contexto-prende-agentes-em-loops-de-132m-de-tokens",
+  "gundemTitle": "compactacao de contexto prende agentes de codigo em loops de 132m de tokens",
+  "title": "Compactação de Contexto Prende Agentes em Loops de 132M de Tokens",
+  "subtitle": "Estudo de 6.011 chamados mostra como resumir o histórico descarta arquivos necessários e força releituras infinitas até um monitor agir.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudo no arXiv revela travamento vivo autoinduzido em agentes",
+      "detail": "Relatos de loop dobraram em 20 plataformas; um teste no Hermes queimou 132M de tokens."
+    },
+    "commoditized": {
+      "headline": "Resumos automáticos simples e limites fixos de tentativas",
+      "detail": "Compactar apaga arquivos recentes e todas as 46 revisões prévias de limite voltaram a falhar."
+    },
+    "newValue": {
+      "headline": "Monitoramento por novidade corta desperdício de tokens em até 99,8%",
+      "detail": "Exigir texto inédito ou escrita única deteve 48 de 48 loops sem travar casos normais."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Xin Xu e coautores mostraram em 17 de dezembro que resumir conversas longas gera um [travamento autoinduzido](https://arxiv.org/abs/2612.29384), no qual o agente lê um arquivo necessário e a compactação seguinte apaga o anterior.",
+      "Em 20 sistemas analisados, falhas por loop mais que dobraram entre o início de 2025 e o fim de 2026, tornando a regra de resumo um risco direto de custo e confiabilidade."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quando uma sessão longa enche a janela do modelo, o ambiente resume turnos antigos para abrir espaço. Se o resumo ocupa quase tudo e só cabe um arquivo novo, abrir o segundo arquivo dispara outro resumo que descarta o primeiro.",
+      "Até um roteiro determinístico entrou em ciclo infinito em seis plataformas públicas, incluindo uma execução no Hermes que enviou 132 milhões de tokens de entrada sem concluir e 11 falhas em 40 do GPT-5-mini abaixo do limiar do pi. Entre 6.011 registros em 20 ambientes, 2.452 eram loops, e todos os 46 ajustes anteriores de limite receberam novos relatos.",
+      "Um monitor atento a saídas inéditas ou novos argumentos de gravação barrou os 48 [loops testados](https://arxiv.org/abs/2612.29384), liberou os 48 controles e cortou de 86,8% a 99,8% dos tokens repetidos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Times de Agentes",
+        "title": "Garantir folga pós-resumo maior que os arquivos ativos",
+        "detail": "Ajustar o gatilho de compactação ao tamanho conjunto dos arquivos necessários na mesma etapa."
+      },
+      {
+        "timeframe": "Confiabilidade",
+        "title": "Interromper ciclos pela falta de estado novo e não só passos",
+        "detail": "Parar a execução quando chamadas repetidas não trouxerem texto inédito nem gravações diferentes."
+      }
+    ],
+    "watchOut": "Os 48 testes do monitor avaliaram gatilhos programados em agentes de código; fluxos multiagente exigem sinais de avanço próprios."
+  },
+  "mentalModel": "Resumir o histórico prende agentes em ciclos infinitos sempre que a janela restante fica menor que o grupo de arquivos exigido junto.",
+  "sources": [
+    {
+      "name": "Xu, X., Liu, Y., Liu, Y., & Lu, J. (2026, December 17). Self-induced livelock in LLM agent harnesses. arXiv.",
+      "type": "Artigo Científico",
+      "url": "https://arxiv.org/abs/2612.29384"
+    }
+  ]
+}
