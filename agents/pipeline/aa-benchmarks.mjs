@@ -14,6 +14,10 @@ const AA_MEDIA_ARENA_URLS = {
     name: 'AA-Image-T2I v2.1 (Elo)',
     sourceUrl: 'https://artificialanalysis.ai/image/leaderboard/text-to-image',
   },
+  speech: {
+    name: 'AA Speech to Speech Index v2',
+    sourceUrl: 'https://artificialanalysis.ai/speech-to-speech',
+  },
   audio: {
     name: 'AA Provider Voice Arena (Elo)',
     sourceUrl: 'https://artificialanalysis.ai/text-to-speech/leaderboard',
@@ -153,7 +157,109 @@ export function parseAaDecisionRsc(html, limit = 25) {
     .map((row, idx) => ({ rank: idx + 1, ...row }));
 }
 
-export async function fetchAaMediaLeaderboards({ timeoutMs = 12_000, limit = 15 } = {}) {
+export function parseAaSpeechToSpeechRsc(html, limit = 30) {
+  const chunks = [...String(html || '').matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g)].map((m) => m[1]);
+  const combined = chunks.join('\n').replace(/\\"/g, '"');
+  if (!combined) return [];
+
+  const hostMap = new Map();
+  const hostRx = /"id":"([0-9a-f-]{36})","name":"([^"]+)","shortName":"([^"]+)","slug":"([^"]+)","model":\{[^}]*\},"host":\{"id":"[^"]+","name":"([^"]+)","slug":"[^"]+","color":"([^"]+)"/g;
+  for (const m of combined.matchAll(hostRx)) {
+    const slice = combined.slice(m.index, m.index + 800);
+    const ttfaM = slice.match(/"timeToFirstAudioSeconds":([0-9.]+)/);
+    const costM = slice.match(/"costPerHourOfInputAudio":([0-9.]+)/);
+    if (!hostMap.has(m[1])) {
+      hostMap.set(m[1], {
+        ttfa: ttfaM ? Number(ttfaM[1]) : null,
+        costHr: costM ? Number(costM[1]) : null,
+      });
+    }
+  }
+
+  const arStart = combined.indexOf('"arenaResults":[');
+  if (arStart < 0) return [];
+  const arrStart = combined.indexOf('[', arStart);
+  if (arrStart < 0) return [];
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  let arEnd = -1;
+  for (let i = arrStart; i < combined.length; i++) {
+    const ch = combined[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === '\\') {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === '[') {
+      depth++;
+    } else if (ch === ']') {
+      depth--;
+      if (depth === 0) {
+        arEnd = i + 1;
+        break;
+      }
+    }
+  }
+  if (arEnd < 0) return [];
+
+  let arena;
+  try {
+    arena = JSON.parse(combined.slice(arrStart, arEnd));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(arena)) return [];
+
+  const byKey = new Map();
+  for (const x of arena) {
+    if (!x || x.sliceKey !== 'overall' || typeof x.stsQualityIndexV2Score !== 'number') continue;
+    const key = x.modelKey || x.id || x.name;
+    if (!key) continue;
+    const prev = byKey.get(key);
+    if (!prev || x.stsQualityIndexV2Score > prev.stsQualityIndexV2Score) {
+      byKey.set(key, x);
+    }
+  }
+
+  const normalizeLab = (name) => {
+    if (name === 'SpaceXAI') return 'xAI';
+    if (name === 'Alibaba Cloud') return 'Alibaba';
+    if (name === 'Google') return 'Google DeepMind';
+    return name || 'AI Lab';
+  };
+
+  return [...byKey.values()]
+    .sort(
+      (a, b) =>
+        b.stsQualityIndexV2Score - a.stsQualityIndexV2Score ||
+        (b.elo || 0) - (a.elo || 0) ||
+        String(a.name || '').localeCompare(String(b.name || ''))
+    )
+    .slice(0, limit)
+    .map((x, idx) => {
+      const h = hostMap.get(x.stsHostModelId) || {};
+      return {
+        rank: idx + 1,
+        name: x.name,
+        lab: normalizeLab(x.creatorName),
+        labColor: x.color || '#64748B',
+        elo: Math.round(x.stsQualityIndexV2Score),
+        released: typeof h.ttfa === 'number' && Number.isFinite(h.ttfa) ? `${h.ttfa.toFixed(2)}s` : '--',
+        pricing: typeof h.costHr === 'number' && Number.isFinite(h.costHr) ? `$${h.costHr.toFixed(2)}/hr` : '--',
+      };
+    });
+}
+
+export async function fetchAaMediaLeaderboards({ timeoutMs = 20_000, limit = 15 } = {}) {
   const entries = await Promise.all(
     Object.entries(AA_MEDIA_ARENA_URLS).map(async ([category, meta]) => {
       const controller = new AbortController();
@@ -168,7 +274,9 @@ export async function fetchAaMediaLeaderboards({ timeoutMs = 12_000, limit = 15 
         const rows =
           category === 'decision'
             ? parseAaDecisionRsc(html, Math.max(limit, 21))
-            : parseAaArenaTable(stripHtmlToPlain(html), limit);
+            : category === 'speech'
+              ? parseAaSpeechToSpeechRsc(html, Math.max(limit, 30))
+              : parseAaArenaTable(stripHtmlToPlain(html), limit);
         return [category, { ...meta, rows }];
       } catch {
         return [category, { ...meta, rows: [] }];

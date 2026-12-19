@@ -38,6 +38,7 @@ const catMeta = MODEL_CATEGORY_COPY[lang][category];
 const isPost = variant === 'post';
 const isMedia = category !== 'llm';
 const isDecision = category === 'decision';
+const isSpeech = category === 'speech';
 
 const slugByTranslationKey = new Map<string, string>(
   signals.filter((s) => s.lang === lang).map((s) => [s.translationKey, s.slug])
@@ -87,9 +88,13 @@ if (isMedia) {
     const isHighlighted = Boolean(pendingTranslationKey && m.translationKey === pendingTranslationKey);
     const metaCol = isDecision
       ? m.released.replace(/^via\s+/i, '')
-      : m.pricing && m.pricing !== '--'
+      : m.released !== '--' && m.pricing && m.pricing !== '--'
         ? `${m.released} · ${m.pricing}`
-        : m.released;
+        : m.released !== '--'
+          ? m.released
+          : m.pricing && m.pricing !== '--'
+            ? m.pricing
+            : '--';
     return {
       rank: m.rank,
       id: m.id,
@@ -158,7 +163,7 @@ if (isMedia) {
 const defaultVisibleLimit = isPost ? 5 : rows.length;
 const canToggleRows = isPost && rows.length > defaultVisibleLimit;
 const fullViewHref = category === 'llm' ? `/${lang}/rankings/` : `/${lang}/rankings/?tab=${category}`;
-const fourthColLabel = isDecision ? copy.table.platform : copy.table.date;
+const fourthColLabel = isDecision ? copy.table.platform : isSpeech ? copy.table.latencyCost : copy.table.date;
 ---
 
 <section

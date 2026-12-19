@@ -22,7 +22,13 @@ import {
 } from './dedupe.mjs';
 import { resolveProviderConfig } from './llm-client.mjs';
 import { formatMorningBrief, selectMorningBriefSignals } from './morning-brief.mjs';
-import { findAaModelMatch, parseAaArenaTable, parseAaDecisionRsc, parseAaLeaderboardText } from './aa-benchmarks.mjs';
+import {
+  findAaModelMatch,
+  parseAaArenaTable,
+  parseAaDecisionRsc,
+  parseAaLeaderboardText,
+  parseAaSpeechToSpeechRsc,
+} from './aa-benchmarks.mjs';
 import {
   detectModelModality,
   looksLikeModelLaunchSignal,
@@ -517,6 +523,63 @@ const decisionRscParsed = parseAaDecisionRsc(
 assert.equal(decisionRscParsed.length, 1);
 assert.equal(decisionRscParsed[0].elo, 79);
 assert.equal(decisionRscParsed[0].name, 'Gemini Decision 2');
+
+assert.equal(
+  detectModelModality({ translationKey: 'openai-gpt-live-1-2-full-duplex-launch-2026', title: 'OpenAI Releases GPT-Live-1.2 Voice Model' }),
+  'speech'
+);
+assert.equal(
+  detectModelModality({ translationKey: 'deepmind-gemini-live-duplex-1-live-1-launch-2026', title: 'Google DeepMind Launches Gemini Live Duplex 1 and Gemini Live 1' }),
+  'speech'
+);
+assert.equal(
+  detectModelModality({ translationKey: 'google-gemini-transcribe-1-live-speech-to-text-launch', title: 'Google Announces Gemini Transcribe 1 and Live 1 Speech-to-Text' }),
+  'audio'
+);
+
+const s2sPayload = JSON.stringify({
+  host: {
+    id: '11111111-1111-1111-1111-111111111111',
+    name: 'GPT-Live-1.2 (Astra, high)',
+    shortName: 'GPT-Live-1.2',
+    slug: 'openai_gpt-live-1-2',
+    model: { id: 'm1', name: 'GPT-Live-1.2' },
+    host: { id: 'h1', name: 'OpenAI', slug: 'openai', color: '#1f1f1f' },
+    timeToFirstAudioSeconds: 1.395,
+    costPerHourOfInputAudio: 7.5048,
+  },
+  arenaResults: [
+    {
+      id: 'a1',
+      modelKey: 'gpt-live-1-2',
+      stsHostModelId: '11111111-1111-1111-1111-111111111111',
+      name: 'GPT-Live-1.2 (Astra, high)',
+      creatorName: 'OpenAI',
+      color: '#1f1f1f',
+      sliceKey: 'overall',
+      elo: 995,
+      stsQualityIndexV2Score: 88.29,
+    },
+    {
+      id: 'a2',
+      modelKey: 'grok-voice-3',
+      stsHostModelId: '22222222-2222-2222-2222-222222222222',
+      name: 'Grok Voice 3.0',
+      creatorName: 'SpaceXAI',
+      color: '#736cd3',
+      sliceKey: 'overall',
+      elo: 1059,
+      stsQualityIndexV2Score: 85.5,
+    },
+  ],
+}).replace(/"/g, '\\"');
+const s2sParsed = parseAaSpeechToSpeechRsc(`<script>self.__next_f.push([1,"${s2sPayload}"])</script>`);
+assert.equal(s2sParsed.length, 2, 'Should parse AA Speech-to-Speech v2 RSC arenaResults');
+assert.equal(s2sParsed[0].name, 'GPT-Live-1.2 (Astra, high)');
+assert.equal(s2sParsed[0].elo, 88);
+assert.equal(s2sParsed[0].released, '1.40s');
+assert.equal(s2sParsed[0].pricing, '$7.50/hr');
+assert.equal(s2sParsed[1].lab, 'xAI');
 
 // 14. Full 6-language content validation parity + ai-models-registry.json
 const validation = validateAllContent();

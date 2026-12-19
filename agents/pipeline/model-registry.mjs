@@ -55,6 +55,8 @@ const LAB_COLOR_MAP = {
   'black forest labs': '#0EA5E9',
   runway: '#6366F1',
   fish: '#38BDF8',
+  phonic: '#111111',
+  'thinking machines': '#1F6FEB',
 };
 
 export function inferLabColor(labName) {
@@ -172,6 +174,12 @@ export function detectModelModality(enSignal) {
   if (/\b(video|text-to-video|t2v|aa-video|pixverse|kling\s+\d|seedance|happywan|wan\s+\d|runway)\b/i.test(titleSub) &&
       !/\b(live video desktop control|macos|computer use)\b/i.test(titleSub)) {
     return 'video';
+  }
+  if (
+    /\b(speech-to-speech|full-duplex|realtime voice|gpt-live|gpt-realtime|gemini(?:[\s-]+\d+)?[\s-]+live|grok voice|phonic|tau-?voice|live voice)\b/i.test(titleSub) &&
+    !/\b(transcribe|speech-to-text|aa-wer|gpt-6|gemini 4 neon|fable|deepseek)\b/i.test(titleSub)
+  ) {
+    return 'speech';
   }
   if (/\b(speech|voice|audio|tts|speech-to-text|transcribe|dubbing|singing|music|lyria|elevenlabs|aa-wer)\b/i.test(titleSub) &&
       !/\b(gpt-6|gemini 4 neon|fable|deepseek)\b/i.test(titleSub)) {
@@ -292,6 +300,19 @@ const REGISTRY_EXTRACTION_SCHEMA = {
   required: ['isNewModelLaunch', 'name', 'shortName', 'lab', 'aaIndexScore', 'effortLabel', 'highlightEn'],
 };
 
+function modelNamesMatch(a, b) {
+  const na = normalizeModelKey(a);
+  const nb = normalizeModelKey(b);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  // Match parenthetical/variant suffixes (e.g., "GPT-Live-1.2" vs "GPT-Live-1.2 (Astra, high)")
+  const short = na.length <= nb.length ? na : nb;
+  const long = na.length <= nb.length ? nb : na;
+  const tokens = short.split(' ').filter((w) => w.length >= 2 || /^\d+$/.test(w));
+  if (tokens.length >= 2 && long.startsWith(short + ' ')) return true;
+  return false;
+}
+
 function upsertMediaModelEntry(modality, entry, mediaRegistryPath = DEFAULT_MEDIA_REGISTRY_PATH) {
   const reg = loadModelRegistry(mediaRegistryPath);
   const bucket = reg[modality];
@@ -300,12 +321,11 @@ function upsertMediaModelEntry(modality, entry, mediaRegistryPath = DEFAULT_MEDI
   const models = Array.isArray(bucket.models) ? bucket.models : [];
 
   // Link translationKey onto existing live AA Arena row if present
-  const targetNorm = normalizeModelKey(entry.name);
-  const arenaHit = models.find((m) => normalizeModelKey(m.name) === targetNorm);
+  const arenaHit = models.find((m) => modelNamesMatch(m.name, entry.name));
   if (arenaHit) {
     arenaHit.translationKey = entry.translationKey;
     arenaHit.releaseDate = arenaHit.releaseDate || entry.releaseDate;
-    bucket.pending = pending.filter((p) => p.translationKey !== entry.translationKey && normalizeModelKey(p.name) !== targetNorm);
+    bucket.pending = pending.filter((p) => p.translationKey !== entry.translationKey && !modelNamesMatch(p.name, entry.name));
   } else {
     const pIdx = pending.findIndex((p) => p.translationKey === entry.translationKey || p.id === entry.id);
     if (pIdx >= 0) pending[pIdx] = { ...pending[pIdx], ...entry };
@@ -321,17 +341,21 @@ export function syncMediaRegistriesWithAa(mediaArenas, mediaRegistryPath = DEFAU
   const reg = loadModelRegistry(mediaRegistryPath);
   const updatedCategories = [];
 
-  for (const modality of ['video', 'image', 'audio', 'decision']) {
+  for (const modality of ['video', 'image', 'speech', 'audio', 'decision']) {
     const live = mediaArenas[modality];
     const bucket = reg[modality];
     if (!bucket || !live || !Array.isArray(live.rows) || !live.rows.length) continue;
 
-    const existingLinks = new Map();
-    for (const m of [...(bucket.models || []), ...(bucket.pending || [])]) {
-      if (m?.translationKey && m?.name) {
-        existingLinks.set(normalizeModelKey(m.name), m.translationKey);
-      }
-    }
+    const existingEntries = [...(bucket.models || []), ...(bucket.pending || [])].filter(
+      (m) => m?.translationKey && m?.name
+    );
+
+    const resolveExistingLink = (rowName) => {
+      const exact = existingEntries.find((m) => normalizeModelKey(m.name) === normalizeModelKey(rowName));
+      if (exact) return exact.translationKey;
+      const prefix = existingEntries.find((m) => modelNamesMatch(m.name, rowName));
+      return prefix ? prefix.translationKey : null;
+    };
 
     bucket.name = live.name;
     bucket.sourceUrl = live.sourceUrl;
@@ -346,12 +370,11 @@ export function syncMediaRegistriesWithAa(mediaArenas, mediaRegistryPath = DEFAU
         elo: r.elo,
         released: r.released,
         pricing: r.pricing,
-        translationKey: existingLinks.get(normalizeModelKey(r.name)) || null,
+        translationKey: resolveExistingLink(r.name),
       };
     });
 
-    const rankedNorms = new Set(bucket.models.map((m) => normalizeModelKey(m.name)));
-    bucket.pending = (bucket.pending || []).filter((p) => !rankedNorms.has(normalizeModelKey(p.name)));
+    bucket.pending = (bucket.pending || []).filter((p) => !bucket.models.some((m) => modelNamesMatch(m.name, p.name)));
     updatedCategories.push(modality);
   }
 

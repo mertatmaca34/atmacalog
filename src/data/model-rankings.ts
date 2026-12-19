@@ -4,7 +4,7 @@ import registryData from './ai-models-registry.json';
 import mediaRegistryData from './media-models-registry.json';
 
 export type EffortLabel = 'high' | 'xhigh' | 'max';
-export type MediaCategory = 'video' | 'image' | 'audio' | 'decision';
+export type MediaCategory = 'video' | 'image' | 'speech' | 'audio' | 'decision';
 export type ModelRankingCategory = 'llm' | MediaCategory;
 export type RankingsPageTab = ModelRankingCategory | 'value';
 
@@ -117,6 +117,7 @@ export interface RankingCopy {
     model: string;
     developer: string;
     platform: string;
+    latencyCost: string;
     date: string;
     score: string;
   };
@@ -236,6 +237,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       model: 'Model',
       developer: 'Developer',
       platform: 'Provider',
+      latencyCost: 'Latency · Cost',
       date: 'Released',
       score: 'AA Index v5',
     },
@@ -290,6 +292,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       model: 'Modelo',
       developer: 'Desarrollador',
       platform: 'Proveedor',
+      latencyCost: 'Latencia · Coste',
       date: 'Salida',
       score: 'AA Index v5',
     },
@@ -344,6 +347,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       model: 'Modell',
       developer: 'Anbieter',
       platform: 'Plattform',
+      latencyCost: 'Latenz · Preis',
       date: 'Start',
       score: 'AA Index v5',
     },
@@ -398,6 +402,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       model: 'Modèle',
       developer: 'Éditeur',
       platform: 'Fournisseur',
+      latencyCost: 'Latence · Coût',
       date: 'Sortie',
       score: 'AA Index v5',
     },
@@ -452,6 +457,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       model: 'Modelo',
       developer: 'Desenvolvedor',
       platform: 'Provedor',
+      latencyCost: 'Latência · Custo',
       date: 'Data',
       score: 'AA Index v5',
     },
@@ -506,6 +512,7 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       model: 'Model',
       developer: 'Geliştirici',
       platform: 'Sağlayıcı',
+      latencyCost: 'Gecikme · Ücret',
       date: 'Çıkış',
       score: 'AA Index v5',
     },
@@ -535,6 +542,7 @@ export const GENERAL_LLM_CHART_KEYS = new Set<string>([
 export const MEDIA_LEADERBOARDS: Record<MediaCategory, MediaLeaderboardData> = {
   video: mediaRegistryData.video as MediaLeaderboardData,
   image: mediaRegistryData.image as MediaLeaderboardData,
+  speech: mediaRegistryData.speech as MediaLeaderboardData,
   audio: mediaRegistryData.audio as MediaLeaderboardData,
   decision: mediaRegistryData.decision as MediaLeaderboardData,
 };
@@ -570,8 +578,15 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Pairwise human-preference Elo leaderboard on Artificial Analysis Image Arena',
       scoreLabel: 'Elo',
     },
+    speech: {
+      tabLabel: 'Live Voice (S2S)',
+      eyebrow: 'BEST LIVE VOICE MODELS',
+      title: 'Best Real-Time Speech-to-Speech Models',
+      subtitle: 'Composite quality, reasoning & task success on Artificial Analysis Speech to Speech Index v2',
+      scoreLabel: 'S2S Index',
+    },
     audio: {
-      tabLabel: 'Audio & Voice',
+      tabLabel: 'Text-to-Speech (TTS)',
       eyebrow: 'BEST AUDIO & VOICE MODELS',
       title: 'Best AI Speech & Voice Models',
       subtitle: 'Quality Elo leaderboard on Artificial Analysis Provider Voice Arena',
@@ -607,8 +622,15 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Clasificación Elo por preferencia humana en Artificial Analysis Image Arena',
       scoreLabel: 'Elo',
     },
+    speech: {
+      tabLabel: 'Voz en Vivo (S2S)',
+      eyebrow: 'MEJORES MODELOS DE VOZ EN VIVO',
+      title: 'Mejores Modelos Speech-to-Speech en Tiempo Real',
+      subtitle: 'Clasificación compuesta en Artificial Analysis Speech to Speech Index v2',
+      scoreLabel: 'S2S Index',
+    },
     audio: {
-      tabLabel: 'Audio y Voz',
+      tabLabel: 'Texto a Voz (TTS)',
       eyebrow: 'MEJORES MODELOS DE VOZ Y AUDIO',
       title: 'Mejores Modelos de Voz y Audio',
       subtitle: 'Clasificación Elo de calidad en Artificial Analysis Provider Voice Arena',
@@ -644,8 +666,15 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Elo-Rangliste nach menschlicher Präferenz in der Artificial Analysis Image Arena',
       scoreLabel: 'Elo',
     },
+    speech: {
+      tabLabel: 'Live-Sprache (S2S)',
+      eyebrow: 'BESTE LIVE-SPRACHMODELLE',
+      title: 'Beste Echtzeit-Speech-to-Speech-Modelle',
+      subtitle: 'Gesamtrangliste im Artificial Analysis Speech to Speech Index v2',
+      scoreLabel: 'S2S Index',
+    },
     audio: {
-      tabLabel: 'Audio & Sprache',
+      tabLabel: 'Text-to-Speech (TTS)',
       eyebrow: 'BESTE AUDIO- & SPRACHMODELLE',
       title: 'Beste KI-Sprach- & Audiomodelle',
       subtitle: 'Qualitäts-Elo-Rangliste in der Artificial Analysis Voice Arena',
@@ -681,8 +710,15 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Classement Elo par préférence humaine sur Artificial Analysis Image Arena',
       scoreLabel: 'Elo',
     },
+    speech: {
+      tabLabel: 'Voix Temps Réel (S2S)',
+      eyebrow: 'MEILLEURS MODÈLES VOIX TEMPS RÉEL',
+      title: 'Meilleurs Modèles Speech-to-Speech Temps Réel',
+      subtitle: 'Classement composite sur Artificial Analysis Speech to Speech Index v2',
+      scoreLabel: 'S2S Index',
+    },
     audio: {
-      tabLabel: 'Audio & Voix',
+      tabLabel: 'Synthèse Vocale (TTS)',
       eyebrow: 'MEILLEURS MODÈLES AUDIO & VOIX',
       title: 'Meilleurs Modèles Voix & Audio IA',
       subtitle: 'Classement Elo de qualité sur Artificial Analysis Voice Arena',
@@ -718,8 +754,15 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Ranking Elo por preferência humana na Artificial Analysis Image Arena',
       scoreLabel: 'Elo',
     },
+    speech: {
+      tabLabel: 'Voz ao Vivo (S2S)',
+      eyebrow: 'MELHORES MODELOS DE VOZ AO VIVO',
+      title: 'Melhores Modelos Speech-to-Speech em Tempo Real',
+      subtitle: 'Ranking composto no Artificial Analysis Speech to Speech Index v2',
+      scoreLabel: 'S2S Index',
+    },
     audio: {
-      tabLabel: 'Áudio e Voz',
+      tabLabel: 'Texto para Voz (TTS)',
       eyebrow: 'MELHORES MODELOS DE VOZ E ÁUDIO',
       title: 'Melhores Modelos de Voz e Áudio IA',
       subtitle: 'Ranking Elo de qualidade na Artificial Analysis Voice Arena',
@@ -755,8 +798,15 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       subtitle: 'Artificial Analysis Image Arena insan tercihi Elo sıralaması',
       scoreLabel: 'Elo',
     },
+    speech: {
+      tabLabel: 'Canlı Ses (S2S)',
+      eyebrow: 'EN İYİ CANLI SES MODELLERİ',
+      title: 'En İyi Canlı Ses (Speech-to-Speech) Modelleri',
+      subtitle: 'Artificial Analysis Speech to Speech Index v2 kalite, akıl yürütme ve görev başarısı sıralaması',
+      scoreLabel: 'S2S Index',
+    },
     audio: {
-      tabLabel: 'Ses & Konuşma',
+      tabLabel: 'Seslendirme (TTS)',
       eyebrow: 'EN İYİ SES & KONUŞMA MODELLERİ',
       title: 'En İyi Ses ve Konuşma Modelleri',
       subtitle: 'Artificial Analysis Provider Voice Arena kalite Elo sıralaması',
@@ -786,8 +836,8 @@ export function getRankingChartContext(translationKey: string): RankingChartCont
   if (GENERAL_LLM_CHART_KEYS.has(translationKey)) {
     return { shouldShow: true, category: 'llm', focusStep: null };
   }
-  // Only render a Video/Image/Audio/Decision leaderboard on an article page when that article's model actually appears in the ranked table.
-  for (const cat of ['video', 'image', 'audio', 'decision'] as MediaCategory[]) {
+  // Only render a Video/Image/Speech/Audio/Decision leaderboard on an article page when that article's model actually appears in the ranked table.
+  for (const cat of ['video', 'image', 'speech', 'audio', 'decision'] as MediaCategory[]) {
     const bucket = MEDIA_LEADERBOARDS[cat];
     if (bucket.models.some((m) => m.translationKey === translationKey)) {
       return { shouldShow: true, category: cat, focusStep: null };
@@ -895,6 +945,10 @@ export const LAB_PUBLISHER_URLS: Record<string, string> = {
   Speechify: 'https://speechify.com/',
   'Smallest AI': 'https://smallest.ai/',
   'Inworld AI': 'https://inworld.ai/',
+  Phonic: 'https://phonic.co/',
+  'Thinking Machines': 'https://thinkingmachines.ai/',
+  SpaceXAI: 'https://x.ai/',
+  'Alibaba Cloud': 'https://qwen.ai/',
 };
 
 export function buildSignalSourceUrlMap(signals: SignalData[]): Map<string, string> {
@@ -980,6 +1034,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
       llm: 'LLM',
       video: 'Video',
       image: 'Image',
+      speech: 'Live Voice',
       audio: 'Audio',
       decision: 'Decision',
     },
@@ -1005,6 +1060,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
       llm: 'LLM',
       video: 'Video',
       image: 'Imagen',
+      speech: 'Voz en Vivo',
       audio: 'Audio',
       decision: 'Decisión',
     },
@@ -1030,6 +1086,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
       llm: 'LLM',
       video: 'Video',
       image: 'Bild',
+      speech: 'Live-Sprache',
       audio: 'Audio',
       decision: 'Decision',
     },
@@ -1055,6 +1112,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
       llm: 'LLM',
       video: 'Vidéo',
       image: 'Image',
+      speech: 'Voix Live',
       audio: 'Audio',
       decision: 'Décision',
     },
@@ -1080,6 +1138,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
       llm: 'LLM',
       video: 'Vídeo',
       image: 'Imagem',
+      speech: 'Voz ao Vivo',
       audio: 'Áudio',
       decision: 'Decisão',
     },
@@ -1105,6 +1164,7 @@ export const LATEST_MODELS_PAGE_COPY: Record<Lang, LatestModelsPageCopy> = {
       llm: 'Dil (LLM)',
       video: 'Video',
       image: 'Görsel',
+      speech: 'Canlı Ses',
       audio: 'Ses',
       decision: 'Karar',
     },
@@ -1143,7 +1203,7 @@ export function getLatestModelReleases(
     });
   }
 
-  for (const cat of ['video', 'image', 'audio', 'decision'] as MediaCategory[]) {
+  for (const cat of ['video', 'image', 'speech', 'audio', 'decision'] as MediaCategory[]) {
     const bucket = MEDIA_LEADERBOARDS[cat];
     for (const p of bucket.pending) {
       if (seenIds.has(p.id)) continue;
@@ -1173,7 +1233,7 @@ export function getLatestModelReleases(
         category: cat,
         releaseDate: relDate,
         dateLabel: formatSignalDate(relDate, lang),
-        scoreLabel: cat === 'decision' ? `${r.elo}` : `${r.elo} Elo`,
+        scoreLabel: cat === 'decision' || cat === 'speech' ? `${r.elo}` : `${r.elo} Elo`,
         publisherUrl: resolveModelPublisherUrl(r.id, r.lab, r.translationKey, sourceByTkey, bucket.sourceUrl),
         articleHref: slug ? `/${lang}/${slug}/` : null,
       });

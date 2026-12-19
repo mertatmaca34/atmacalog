@@ -35,7 +35,7 @@ const langSignals = allSignals.filter((s) => s.lang === lang);
 const gundemSignals = getGundemSignals(langSignals);
 const langLinks = buildStaticLangLinks('models');
 const releases = getLatestModelReleases(lang, langSignals);
-const filterOrder: Array<'all' | ModelRankingCategory> = ['all', 'llm', 'video', 'image', 'audio', 'decision'];
+const filterOrder: Array<'all' | ModelRankingCategory> = ['all', 'llm', 'video', 'image', 'speech', 'audio', 'decision'];
 ---
 
 <BaseLayout
@@ -175,7 +175,7 @@ const filterOrder: Array<'all' | ModelRankingCategory> = ['all', 'llm', 'video',
         var countEl = document.getElementById('models-visible-count');
 
         function applyCategory(cat) {
-          var valid = ['all', 'llm', 'video', 'image', 'audio', 'decision'];
+          var valid = ['all', 'llm', 'video', 'image', 'speech', 'audio', 'decision'];
           if (valid.indexOf(cat) === -1) cat = 'all';
           filterBtns.forEach(function (btn) {
             btn.setAttribute('data-active', btn.getAttribute('data-models-filter') === cat ? 'true' : 'false');

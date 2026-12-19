@@ -45,8 +45,8 @@ const slugByTranslationKey = new Map<string, string>(
   langSignals.map((s) => [s.translationKey, s.slug])
 );
 const sourceUrlByKey = buildSignalSourceUrlMap(langSignals);
-const categoryOrder: ModelRankingCategory[] = ['llm', 'video', 'image', 'audio', 'decision'];
-const tabOrder: RankingsPageTab[] = ['llm', 'value', 'video', 'image', 'audio', 'decision'];
+const categoryOrder: ModelRankingCategory[] = ['llm', 'video', 'image', 'speech', 'audio', 'decision'];
+const tabOrder: RankingsPageTab[] = ['llm', 'value', 'video', 'image', 'speech', 'audio', 'decision'];
 const catCopy = MODEL_CATEGORY_COPY[lang];
 const valueCopy = VALUE_RANKING_COPY[lang];
 ---
@@ -221,7 +221,7 @@ const valueCopy = VALUE_RANKING_COPY[lang];
     <script is:inline>
       (function () {
         function activateTab(tab) {
-          var valid = ['llm', 'value', 'video', 'image', 'audio', 'decision'];
+          var valid = ['llm', 'value', 'video', 'image', 'speech', 'audio', 'decision'];
           if (valid.indexOf(tab) === -1) tab = 'llm';
           document.querySelectorAll('[data-rankings-tab]').forEach(function (btn) {
             btn.setAttribute('data-active', btn.getAttribute('data-rankings-tab') === tab ? 'true' : 'false');
