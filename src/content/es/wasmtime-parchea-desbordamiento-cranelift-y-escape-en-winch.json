@@ -1,0 +1,84 @@
+{
+  "id": "SIG-2026-490",
+  "translationKey": "wasmtime-cranelift-spillslot-winch-sandbox-escape-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Bytecode Alliance",
+    "GitHub Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "wasmtime-parchea-desbordamiento-cranelift-y-escape-en-winch",
+  "gundemTitle": "wasmtime corrige fallo critico cvss 9.8 en cranelift y escape en winch",
+  "title": "Wasmtime corrige desbordamiento crítico en Cranelift y escape de sandbox en Winch",
+  "subtitle": "Red Hat publicó CVE-2026-147383 (CVSS 9,8) junto a un fallo de pila en Winch del 17 de diciembre que afecta a hosts WebAssembly.",
+  "shift": {
+    "trigger": {
+      "headline": "Publicados CVE-2026-147383 y GHSA-pjcp-54pf-p75p el 17 de diciembre",
+      "detail": "Ambos fallos permiten que módulos WebAssembly manipulados corrompan memoria del host."
+    },
+    "commoditized": {
+      "headline": "Confiar en aserciones de depuración para proteger compiladores Wasm en producción",
+      "detail": "Las compilaciones release omitían el límite de 24 bits en Cranelift y desbordaban marcos grandes."
+    },
+    "newValue": {
+      "headline": "Actualizar a Wasmtime 48.0.12, 50.0.5 o 51.0.2 con aislamiento seccomp",
+      "detail": "Cubre tanto el desbordamiento general de Cranelift como el fallo del compilador Winch."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Red Hat CNA publicó el 17 de diciembre [CVE-2026-147383](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7) (CVSS 9,8 crítico) para Cranelift en Wasmtime, mientras Bytecode Alliance divulgó un [escape de pila en Winch](https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p).",
+      "Ambos fallos permiten que módulos WebAssembly no confiables corrompan memoria del anfitrión en servicios Rust y paquetes como linux-mcp-server en RHEL."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Cranelift empaqueta índices de spillslot en un campo de 24 bits dentro de una palabra de 32 bits. Al depender solo de una comprobación debug_assert, las compilaciones finales con funciones de más de 2^24 ranuras reinician el índice a cero y sobrescriben punteros base en todas las arquitecturas.",
+      "Por otro lado, el compilador opcional Winch generaba bucles para table.copy, table.fill y table.init que desincronizaban el puntero de pila nativo cuando la longitud difería de uno, exponiendo direcciones de retorno.",
+      "Cranelift quedó parcheado en 36.0.24, 48.0.11, 50.0.4 y 51.0.1, pero Winch exige subir a 48.0.12, 50.0.5 o 51.0.2. No hay explotación confirmada por ahora."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Inmediato",
+        "title": "Actualizar Wasmtime a 48.0.12, 50.0.5 o 51.0.2",
+        "detail": "Auditar archivos Cargo.lock, contenedores y paquetes linux-mcp-server o tree-sitter en RHEL 9 y 10."
+      },
+      {
+        "timeframe": "Endurecimiento",
+        "title": "Aislar compilación de Wasm no confiable con seccomp",
+        "detail": "Ejecutar los procesos en contenedores de mínimos privilegios hasta desplegar binarios parcheados."
+      }
+    ],
+    "watchOut": "Subir solo a 51.0.1 corrige Cranelift pero deja vulnerable a Winch; quienes usen Strategy::Winch necesitan 51.0.2, 50.0.5 o 48.0.12."
+  },
+  "mentalModel": "Una sola cota entera omitida en compilación final basta para romper el aislamiento WebAssembly, por lo que urgen parches y seccomp.",
+  "sources": [
+    {
+      "name": "Bytecode Alliance. (2026, December 4). Cranelift spillslot offsets wrap for very large function frames (GHSA-grwg-pjfq-cww7 / CVE-2026-147383). GitHub Security Advisories.",
+      "type": "Aviso de Seguridad",
+      "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7"
+    },
+    {
+      "name": "Bytecode Alliance. (2026, December 17). Winch: table.copy, table.fill and table.init desynchronise the native stack pointer (GHSA-pjcp-54pf-p75p). GitHub Security Advisories.",
+      "type": "Aviso de Seguridad",
+      "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p"
+    },
+    {
+      "name": "Brandefense Research Team. (2026, December 18). CVE-2026-147383: Wasmtime Cranelift RCE, Fix Status. Brandefense.",
+      "type": "Análisis Técnico",
+      "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-147383/"
+    }
+  ]
+}
