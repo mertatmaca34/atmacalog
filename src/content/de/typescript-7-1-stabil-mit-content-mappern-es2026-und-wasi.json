@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-501",
+  "translationKey": "typescript-7-1-stable-content-mappers-wasi-es2026-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Microsoft TypeScript Blog",
+    "npm"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "typescript-7-1-stabil-mit-content-mappern-es2026-und-wasi",
+  "gundemTitle": "typescript 7.1 stabil bringt content mapper, es2026-ziel und experimentelles wasi",
+  "title": "TypeScript 7.1 Stabil Bringt Content Mapper, ES2026 und WASI",
+  "subtitle": "Microsoft macht die modulare Go-Compiler-API allgemein verfügbar und integriert virtuelle Framework-Dateien sowie WebAssembly-Pakete.",
+  "shift": {
+    "trigger": {
+      "headline": "TypeScript 7.1 erscheint am 17. Dezember als stabile Version",
+      "detail": "Content Mapper, sieben API-Einstiegspunkte und das stabile Ziel es2026 landen im Hauptpaket."
+    },
+    "commoditized": {
+      "headline": "Getrennte Editor- und CLI-Brücken für Single-File-Komponenten",
+      "detail": "Vue, Svelte und Astro brauchten bislang Sonderlösungen für eingebettete Skripte."
+    },
+    "newValue": {
+      "headline": "Einheitliche tsconfig-Mapper und experimentelles wasip1-Paket",
+      "detail": "Komponenten prüfen in VS Code und CI über tsc --runExternalCode identisch."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft hat am 17. Dezember [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) freigegeben und bringt damit die modulare Go-Compiler-API, `--target es2026` sowie Import-Attribute in Ambient-Modulen in den Produktivbetrieb.",
+      "Neu hinzu kommen erstklassige Content Mapper für Vue, Svelte, Astro, MDX und CSS Modules sowie das experimentelle Paket `typescript/wasm` für Browser und WASI."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Bisher mussten Frameworks eigene Editor-Schichten um TypeScript legen, die oft von der Kommandozeilenprüfung abwichen. Mit Content Mappern in der `tsconfig.json` liefern Plugins virtuelle TypeScript-Ansichten samt Zeilen-Mapping zurück, sodass VS Code und `tsc --runExternalCode` identische Fehler melden.",
+      "Die API wächst durch `typescript/wasm` (`@typescript/typescript-wasip1-wasm`) neben `sync`, `async`, `fs` und AST auf sieben Einstiegspunkte. Um Speicherlecks im Go-Teil auszuschließen, müssen `API`, `Program` und `Snapshot` per `using` oder `dispose()` freigegeben werden.",
+      "Abgerundet wird das Release durch `import source` für WebAssembly, `with { type: \"css\" | \"text\" | \"bytes\" }` und den Schalter `--disableDynamicImportExtensionRewriting`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Auf TypeScript 7.1 aktualisieren und Content Mapper testen",
+        "detail": "Kompatibilität mit --target es2026 prüfen und Framework-Mapper im CI per tsc --runExternalCode testen."
+      },
+      {
+        "timeframe": "Tooling",
+        "title": "Speicherfreigabe in eigenen Compiler-Skripten absichern",
+        "detail": "API-, Program- und Snapshot-Objekte konsequent mit using deklarieren, um Go-Ressourcen freizugeben."
+      }
+    ],
+    "watchOut": "Da Content Mapper externen Code ausführen, verlangt die CLI explizit --runExternalCode und VS Code eine Vertrauensfreigabe."
+  },
+  "mentalModel": "TypeScript 7.1 vereint Framework-Dateiformate und WebAssembly-Kompilierung in einer gemeinsamen nativen Toolchain.",
+  "sources": [
+    {
+      "name": "Rosenwasser, D. (2026, December 17). Announcing TypeScript 7.1. Microsoft TypeScript DevBlog.",
+      "type": "Offizielle Sprachversion",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
+    }
+  ]
+}

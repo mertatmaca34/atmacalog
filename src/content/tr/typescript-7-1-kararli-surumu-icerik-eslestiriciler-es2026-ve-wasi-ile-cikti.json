@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-501",
+  "translationKey": "typescript-7-1-stable-content-mappers-wasi-es2026-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Microsoft TypeScript Blog",
+    "npm"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "typescript-7-1-kararli-surumu-icerik-eslestiriciler-es2026-ve-wasi-ile-cikti",
+  "gundemTitle": "typescript 7.1 kararli surumu icerik eslestiriciler es2026 ve wasi destegiyle yayimlandi",
+  "title": "TypeScript 7.1 Kararlı Sürümü İçerik Eşleştiriciler ve WASI ile Çıktı",
+  "subtitle": "Microsoft, Go tabanlı derleyicinin modüler API yapısını genel kullanıma açarken çerçeve dosyaları için yerleşik sanal haritalama ve ES2026 hedefi ekledi.",
+  "shift": {
+    "trigger": {
+      "headline": "TypeScript 7.1 kararlı sürümü 17 Aralık’ta genel kullanıma açıldı",
+      "detail": "İçerik eşleştiriciler, yedi modüler API giriş noktası ve kararlı es2026 hedefleri ana pakete girdi."
+    },
+    "commoditized": {
+      "headline": "Editör ve komut satırı arasında bölünen özel Volar eklenti köprüleri",
+      "detail": "Vue, Svelte ve Astro projeleri gömülü kodları doğrulamak için ayrı araç zincirleri kuruyordu."
+    },
+    "newValue": {
+      "headline": "Tekil tsconfig içerik eşleştiricileri ve deneysel wasip1 WebAssembly paketi",
+      "detail": "Tek dosyalı bileşenler VS Code ve CI ortamında tsc --runExternalCode ile aynı denetimden geçiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft, 17 Aralık’ta yayımladığı [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) kararlı sürümüyle yerel Go derleyicisinin modüler API yapısını, `--target es2026` desteğini ve ortam modüllerinde içe aktarma niteliklerini genel kullanıma sundu.",
+      "Sürüm, Vue, Svelte, Astro, MDX ve CSS Modülleri için yerleşik içerik eşleştirici (Content Mapper) eklenti noktasını getirirken tarayıcı ve WASI ortamları için deneysel `typescript/wasm` paketini ekledi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Şimdiye kadar tek dosyalı bileşen kullanan çerçeveler, TypeScript’i editörde sarmalayan fakat komut satırı derleyicisiyle tam örtüşmeyen ayrı köprüler kurmak zorundaydı. `tsconfig.json` içinde tanımlanan [Content Mappers](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) özelliği, sanal TypeScript görünümlerini kaynak satırlara geri bağlayarak VS Code ile `tsc --runExternalCode` çıktısını eşitliyor.",
+      "Modüler API artık `sync`, `async`, `fs` ve AST modüllerine eklenen `typescript/wasm` (`@typescript/typescript-wasip1-wasm`) ile yedi giriş noktasına ulaşıyor. Go tarafında bellek sızıntısını önlemek için `API`, `Program` ve `Snapshot` nesnelerinin `using` veya `dispose()` ile kapatılması şart koşuluyor.",
+      "Ayrıca WebAssembly için `import source` sözdizimi, `with { type: \"css\" | \"text\" | \"bytes\" }` ortam doğrulaması ve `--disableDynamicImportExtensionRewriting` bayrağı da kararlı sürüme eklendi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Derleme hattını 7.1 sürümüne yükseltip Content Mapper test edin",
+        "detail": "--target es2026 uyumluluğunu doğrulayın ve çerçeve eklentilerini tsc --runExternalCode ile CI hattında deneyin."
+      },
+      {
+        "timeframe": "Araç Geliştirme",
+        "title": "Özel derleyici betiklerinde bellek serbest bırakmayı kontrol edin",
+        "detail": "Go tarafı bellek birikimini önlemek için API, Program ve Snapshot örneklerini using bildirimiyle sarın."
+      }
+    ],
+    "watchOut": "İçerik eşleştiriciler harici kod çalıştırdığı için CI ortamında --runExternalCode bayrağı, VS Code içinde ise çalışma alanı güven onayı gerekiyor."
+  },
+  "mentalModel": "TypeScript 7.1, çerçeve bileşenleri ile WebAssembly derlemesini tek bir yerel derleyici altyapısında buluşturuyor.",
+  "sources": [
+    {
+      "name": "Rosenwasser, D. (2026, December 17). Announcing TypeScript 7.1. Microsoft TypeScript DevBlog.",
+      "type": "Resmi Dil Sürümü",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
+    }
+  ]
+}

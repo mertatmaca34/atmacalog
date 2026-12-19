@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-501",
+  "translationKey": "typescript-7-1-stable-content-mappers-wasi-es2026-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Microsoft TypeScript Blog",
+    "npm"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "typescript-7-1-estable-lanza-content-mappers-es2026-y-wasi",
+  "gundemTitle": "typescript 7.1 estable lanza content mappers, objetivo es2026 y wasi experimental",
+  "title": "TypeScript 7.1 Estable Lanza Content Mappers, ES2026 y WASI",
+  "subtitle": "Microsoft lleva la API modular del compilador en Go a disponibilidad general con mapeo nativo para frameworks y soporte experimental en WebAssembly.",
+  "shift": {
+    "trigger": {
+      "headline": "TypeScript 7.1 alcanza versión estable el 17 de diciembre",
+      "detail": "Content mappers, siete puntos de entrada modulares y el objetivo es2026 llegan al paquete principal."
+    },
+    "commoditized": {
+      "headline": "Puentes separados entre el editor Volar y la línea de comandos",
+      "detail": "Vue, Svelte y Astro dependían de adaptadores distintos para validar scripts embebidos."
+    },
+    "newValue": {
+      "headline": "Mapeadores integrados en tsconfig y compilación experimental wasip1",
+      "detail": "Los componentes de archivo único se verifican igual en VS Code y CI con tsc --runExternalCode."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft lanzó [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) estable el 17 de diciembre, consolidando la API modular del compilador en Go, el objetivo `--target es2026` y atributos de importación en módulos ambientales.",
+      "La versión convierte el modelo de Volar en Content Mappers nativos para Vue, Svelte, Astro, MDX y módulos CSS, y suma el paquete experimental `typescript/wasm` para navegadores y WASI."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Hasta ahora, los frameworks de componentes debían envolver TypeScript en capas propias que no siempre coincidían con la verificación en consola. Con Content Mappers declarados en `tsconfig.json`, cada plugin expone vistas virtuales vinculadas a las líneas originales para que VS Code y `tsc --runExternalCode` compartan exactamente el mismo diagnóstico.",
+      "La API suma `typescript/wasm` (`@typescript/typescript-wasip1-wasm`) a los módulos `sync`, `async`, `fs` y AST, alcanzando siete puntos de entrada. Para evitar fugas en el lado Go, las instancias `API`, `Program` y `Snapshot` exigen cierre explícito mediante `using` o `dispose()`.",
+      "El lanzamiento también integra `import source` para WebAssembly, validación de `with { type: \"css\" | \"text\" | \"bytes\" }` y la bandera `--disableDynamicImportExtensionRewriting`."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Actualizar a TypeScript 7.1 y probar content mappers",
+        "detail": "Validar compatibilidad con --target es2026 y ejecutar plugins de frameworks en CI mediante tsc --runExternalCode."
+      },
+      {
+        "timeframe": "Herramientas",
+        "title": "Revisar la liberación de memoria en scripts de compilación",
+        "detail": "Declarar instancias API, Program y Snapshot con using para evitar fugas entre JavaScript y Go."
+      }
+    ],
+    "watchOut": "Como los content mappers ejecutan código externo, requieren --runExternalCode en CLI y permisos de confianza del espacio de trabajo en VS Code."
+  },
+  "mentalModel": "TypeScript 7.1 unifica los archivos de frameworks y la compilación en WebAssembly bajo un único compilador nativo.",
+  "sources": [
+    {
+      "name": "Rosenwasser, D. (2026, December 17). Announcing TypeScript 7.1. Microsoft TypeScript DevBlog.",
+      "type": "Lanzamiento Oficial",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
+    }
+  ]
+}

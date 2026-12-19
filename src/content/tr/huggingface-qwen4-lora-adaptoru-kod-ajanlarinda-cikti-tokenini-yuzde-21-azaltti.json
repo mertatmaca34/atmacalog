@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-502",
+  "translationKey": "huggingface-qwen4-multi-effort-lora-harness-adapter-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "huggingface-qwen4-lora-adaptoru-kod-ajanlarinda-cikti-tokenini-yuzde-21-azaltti",
+  "gundemTitle": "huggingface qwen4 lora adaptoru kod ajanlarinda cikti tokenini yuzde 21 azaltti",
+  "title": "Hugging Face Qwen4 Adaptörü Kod Ajanlarında Token Tüketimini Yüzde 21 Azalttı",
+  "subtitle": "Üç akıl yürütme düzeyinde ortak eğitilen tek bir LoRA adaptörü, SWE-bench Pro başarımını koruyarak yerel ajan maliyetini düşürüyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Hugging Face, Qwen4-35B-A3B için çoklu düzey LoRA adaptörü yayımladı",
+      "detail": "AsyncGRPOTrainer ile 447 UltraTerminal görevinde low, high ve xhigh modları birlikte eğitildi."
+    },
+    "commoditized": {
+      "headline": "Akıl yürütme düzeyi değişince bozulan tek modlu RL adaptörleri",
+      "detail": "Tek efor düzeyine göre eğitilen adaptörler sistem istemi değiştiğinde aktarımı kaybediyordu."
+    },
+    "newValue": {
+      "headline": "Çözülen görevlerde yüzde 19 ile 33 arası daha az çıktı tokeni",
+      "detail": "Pi ajanı ve llama.cpp GGUF içinde çalışırken SWE-bench Pro Hard oranını yüzde 69,3 düzeyinde tutuyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "18 Aralık’ta [Hugging Face](https://huggingface.co/blog/qwen4-harness-adapters), Pi kod ajanı içindeki `low`, `high` ve `xhigh` akıl yürütme modlarının tamamı için tek bir LoRA adaptörü (`Qwen4-35B-A3B-pi-adapted`) yayımladı.",
+      "SWE-bench Pro Hard testinde `high` modundaki adaptör yüzde 69,3 çözüm oranını korurken, taban modelin `low` moduna kıyasla yüzde 21 daha az çıktı tokeni üretti."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Önceki adaptörler tek bir akıl yürütme düzeyinde eğitildiği için sistem istemi değiştiğinde tutarlılık kaybediyordu. Ekip, UltraTerminal kümesindeki 447 zor görevi üç düzeyin tamamında `AsyncGRPOTrainer` ile çalıştırıp 8k, 16k ve 32k token sınırlarıyla kayıpları ortaladı.",
+      "Terminal-Bench 2.1 ve SWE-bench Pro Hard üzerindeki altı farklı ayarın tamamında seçilen 140. adım kaydı, taban modele kıyasla 0,4 puan içinde kalarak Terminal-Bench’te yüzde 9–11, SWE-bench Pro’da ise yüzde 19–33 daha az çıktı tokeni tüketti.",
+      "GRPO normalizasyonunu kaldıran veya kolay görevleri eleyen varyantlar birkaç puan doğruluk kazansa da token tasarrufunu yüzde 5–7 bandına düşürdü."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Yerel Ajanlar",
+        "title": "Birleştirilmiş GGUF sürümünü llama.cpp üzerinde test edin",
+        "detail": "Şirket içi terminal görevlerinde yüksek akıl yürütme modundaki gecikme ve token düşüşünü ölçün."
+      },
+      {
+        "timeframe": "RL Eğitimi",
+        "title": "Ajan LoRA eğitimini tüm efor istemleriyle birlikte yapın",
+        "detail": "Doğruluğu bozmadan yanıtları kısaltmak için çözülen görevleri ve GRPO normalizasyonunu eğitimde tutun."
+      }
+    ],
+    "watchOut": "Sonuçlar yalnızca Pi ajanı içindeki 35B MoE modelini kapsıyor ve 150. adıma geçildiğinde düşük modda 7,8 puanlık düşüş görüldü."
+  },
+  "mentalModel": "Hedef ajan ortamında tüm akıl yürütme düzeyleriyle eğitilen küçük bir LoRA adaptörü, çözüm oranını koruyarak token şişmesini önlüyor.",
+  "sources": [
+    {
+      "name": "Belkada, Y., Burtenshaw, B., Habib, N., Debut, L., Niklaus, J., & Tunstall, L. (2026, December 18). The finest Qwen4 harness adapters: A single LoRA adapter for efficient agentic coding at every reasoning level. Hugging Face Blog.",
+      "type": "Resmi Teknik Rapor",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+    }
+  ]
+}

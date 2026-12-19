@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-502",
+  "translationKey": "huggingface-qwen4-multi-effort-lora-harness-adapter-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "huggingface-qwen4-lora-harness-adapter-cuts-coding-tokens-21-percent",
+  "gundemTitle": "huggingface qwen4 lora harness adapter cuts coding agent tokens 21%",
+  "title": "Hugging Face Qwen4 Harness Adapter Cuts Coding Agent Tokens 21%",
+  "subtitle": "A single LoRA adapter trained across all three reasoning levels trims output tokens on SWE-bench Pro and Terminal-Bench without losing solve rate.",
+  "shift": {
+    "trigger": {
+      "headline": "Hugging Face releases multi-effort LoRA adapter for Qwen4-35B-A3B",
+      "detail": "Trained via AsyncGRPOTrainer on 447 UltraTerminal tasks across low, high, and xhigh reasoning modes."
+    },
+    "commoditized": {
+      "headline": "Single-effort RL adapters that fail to transfer across reasoning levels",
+      "detail": "Adapters tuned at one reasoning setting broke when system prompt effort instructions changed."
+    },
+    "newValue": {
+      "headline": "One local LoRA adapter cutting 19% to 33% of solved-task tokens",
+      "detail": "Runs in Pi or llama.cpp GGUF while keeping SWE-bench Pro Hard accuracy at 69.3%."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "On December 18, [Hugging Face](https://huggingface.co/blog/qwen4-harness-adapters) released `Qwen4-35B-A3B-pi-adapted`, a single LoRA harness adapter trained jointly across `low`, `high`, and `xhigh` reasoning modes in the Pi coding agent.",
+      "On SWE-bench Pro Hard, the adapted model at `high` effort matches the 69.3% solve rate while using 21% fewer output tokens than the unadapted model at `low`."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Previous harness adapters trained at a single reasoning effort failed to generalize when system prompts switched between `low`, `high`, and `xhigh`. The team resolved this by duplicating 447 hard tasks from UltraTerminal across all three modes inside `AsyncGRPOTrainer` and averaging the three losses with token-length caps at 8k, 16k, and 32k tokens.",
+      "Across all six benchmark combinations on Terminal-Bench 2.1 and SWE-bench Pro Hard, the chosen step-140 checkpoint saved 9% to 11% output tokens on Terminal-Bench and 19% to 33% on SWE-bench Pro per solved task, staying within 0.4 points of base solve accuracy.",
+      "Experiments that removed GRPO normalization or skipped length penalties on already-solved tasks gained small accuracy bumps but shrank token savings to just 5% to 7%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Local Agents",
+        "title": "Benchmark the merged GGUF checkpoint inside llama.cpp",
+        "detail": "Test Qwen4-35B-A3B-pi-adapted on internal terminal tasks to measure latency and token savings at high effort."
+      },
+      {
+        "timeframe": "RL Tuning",
+        "title": "Train harness LoRAs jointly across every effort prompt",
+        "detail": "Keep solved tasks and standard GRPO normalization in the batch if your goal is shorter trajectories without accuracy collapse."
+      }
+    ],
+    "watchOut": "Results cover one 35B MoE model inside the Pi agent harness, and dropping from step 140 to step 150 already cost 7.8 points at low effort."
+  },
+  "mentalModel": "Training one small LoRA adapter inside the target agent harness across all effort levels cuts token bloat without sacrificing solve rates.",
+  "sources": [
+    {
+      "name": "Belkada, Y., Burtenshaw, B., Habib, N., Debut, L., Niklaus, J., & Tunstall, L. (2026, December 18). The finest Qwen4 harness adapters: A single LoRA adapter for efficient agentic coding at every reasoning level. Hugging Face Blog.",
+      "type": "Official Technical Report",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+    }
+  ]
+}

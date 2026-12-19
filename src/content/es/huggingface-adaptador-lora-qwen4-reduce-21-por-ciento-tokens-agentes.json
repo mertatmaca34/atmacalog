@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-502",
+  "translationKey": "huggingface-qwen4-multi-effort-lora-harness-adapter-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "huggingface-adaptador-lora-qwen4-reduce-21-por-ciento-tokens-agentes",
+  "gundemTitle": "adaptador lora qwen4 de hugging face reduce 21% los tokens en agentes de codigo",
+  "title": "Adaptador LoRA Qwen4 de Hugging Face Reduce 21% los Tokens de Agentes",
+  "subtitle": "Un único adaptador entrenado en los tres niveles de razonamiento recorta tokens de salida en SWE-bench Pro y Terminal-Bench sin perder precisión.",
+  "shift": {
+    "trigger": {
+      "headline": "Hugging Face lanza un adaptador LoRA multiesfuerzo para Qwen4-35B-A3B",
+      "detail": "Entrenado con AsyncGRPOTrainer en 447 tareas UltraTerminal bajo modos low, high y xhigh."
+    },
+    "commoditized": {
+      "headline": "Adaptadores RL de un solo nivel que fallan al cambiar el esfuerzo",
+      "detail": "Las mejoras en un nivel no se transferían cuando cambiaba la instrucción de esfuerzo en el sistema."
+    },
+    "newValue": {
+      "headline": "Un adaptador local que recorta entre 19% y 33% de tokens resueltos",
+      "detail": "Funciona en Pi o llama.cpp GGUF manteniendo 69,3% de resolución en SWE-bench Pro Hard."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 18 de diciembre, [Hugging Face](https://huggingface.co/blog/qwen4-harness-adapters) publicó `Qwen4-35B-A3B-pi-adapted`, un único adaptador LoRA entrenado de forma conjunta para los niveles `low`, `high` y `xhigh` en el agente Pi.",
+      "En SWE-bench Pro Hard, el modelo adaptado en modo `high` iguala el 69,3% de aciertos consumiendo 21% menos tokens de salida que el modelo base en `low`."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los adaptadores previos entrenados en un solo nivel perdían eficacia al cambiar las instrucciones de esfuerzo en el prompt del sistema. El equipo duplicó 447 tareas difíciles de UltraTerminal en los tres modos con `AsyncGRPOTrainer`, promediando pérdidas con topes de 8k, 16k y 32k tokens.",
+      "En las seis combinaciones de Terminal-Bench 2.1 y SWE-bench Pro Hard, el punto de control del paso 140 ahorró entre 9% y 11% de tokens en Terminal-Bench y entre 19% y 33% en SWE-bench Pro, quedando a 0,4 puntos de la precisión base.",
+      "Las variantes que quitaron la normalización GRPO o filtraron tareas resueltas bajaron el ahorro a solo 5%–7%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Agentes Locales",
+        "title": "Evaluar el modelo GGUF fusionado en llama.cpp",
+        "detail": "Medir latencia y reducción de tokens en tareas internas de terminal usando el modo high."
+      },
+      {
+        "timeframe": "Entrenamiento RL",
+        "title": "Entrenar adaptadores LoRA en todos los modos de esfuerzo",
+        "detail": "Mantener tareas resueltas y normalización GRPO estándar cuando se busque acortar trayectorias sin perder precisión."
+      }
+    ],
+    "watchOut": "Las pruebas cubren un solo modelo MoE de 35B en el arnés Pi, y avanzar al paso 150 ya restó 7,8 puntos en esfuerzo bajo."
+  },
+  "mentalModel": "Entrenar un pequeño adaptador LoRA dentro del arnés objetivo en todos los niveles reduce el gasto de tokens sin sacrificar aciertos.",
+  "sources": [
+    {
+      "name": "Belkada, Y., Burtenshaw, B., Habib, N., Debut, L., Niklaus, J., & Tunstall, L. (2026, December 18). The finest Qwen4 harness adapters: A single LoRA adapter for efficient agentic coding at every reasoning level. Hugging Face Blog.",
+      "type": "Informe Técnico Oficial",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+    }
+  ]
+}

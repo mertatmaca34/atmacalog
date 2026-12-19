@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-503",
+  "translationKey": "mit-csail-lars-activation-compressed-on-device-llm-finetuning-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "MIT News",
+    "MIT CSAIL"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "mit-csail-lars-reduce-47-por-ciento-memoria-cpu-ajuste-local",
+  "gundemTitle": "lars de mit csail reduce 47% la memoria cpu en ajuste fino local",
+  "title": "LARS del MIT CSAIL Reduce 47% la Memoria CPU en Ajuste Local de LLM",
+  "subtitle": "Comprimir activaciones intermedias en lugar de solo congelar pesos permite ajustar modelos con contexto de 128K en hardware de 8 GB.",
+  "shift": {
+    "trigger": {
+      "headline": "MIT CSAIL presenta LARS para ajuste fino en dispositivos con poca memoria",
+      "detail": "Resume activaciones intermedias en subespacios de bajo rango en lugar de guardar todo el cálculo."
+    },
+    "commoditized": {
+      "headline": "Asumir que LoRA por sí solo resuelve los límites de RAM en el borde",
+      "detail": "Los métodos PEFT tradicionales igual saturan la memoria cuando crece la longitud del contexto."
+    },
+    "newValue": {
+      "headline": "53% de uso de memoria CPU y 77% en GPU frente a LoRA líder",
+      "detail": "Se combina con cuantización y reduce el consumo energético en CPU cerca de 88%."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 17 de diciembre, investigadores del [MIT CSAIL](https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217) y Harvard presentaron LARS, un método de ajuste fino que comprime las activaciones intermedias en vez de limitar solo los pesos entrenables.",
+      "Frente a técnicas LoRA líderes, LARS usa el 53% de la memoria en CPU y el 77% en GPU, bajando el gasto energético en CPU al 88%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Aunque LoRA congela la mayoría de los parámetros, los modelos siguen fallando por falta de memoria en hardware pequeño porque almacenan cálculos intermedios extensos durante el entrenamiento. LARS agrupa esas activaciones ocultas en subespacios compactos.",
+      "En pruebas sobre una Raspberry Pi 5 de 8 GB con contexto de 128.000 tokens, LARS ahorró un 9% más de memoria que LoRA y amplió la ventaja con textos largos. En estaciones completas ahorró cerca de 10 GB en GPU NVIDIA y redujo a la mitad el uso en CPU AMD.",
+      "Como no altera los núcleos de atención ni la cuantización, puede combinarse directamente con ambos enfoques."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hardware Edge",
+        "title": "Medir picos de activación en entrenamientos LoRA largos",
+        "detail": "Separar el consumo de tensores intermedios del peso del modelo al dimensionar dispositivos."
+      },
+      {
+        "timeframe": "Pruebas",
+        "title": "Combinar LARS y cuantización en tareas de contexto extenso",
+        "detail": "Verificar la retención de precisión en consultas detalladas antes de desplegar en producción local."
+      }
+    ],
+    "watchOut": "En equipos con memoria abundante, LARS mostró una ligera caída de precisión frente a LoRA al responder preguntas muy detalladas."
+  },
+  "mentalModel": "El cuello de botella del ajuste local está en las activaciones intermedias y comprimirlas habilita contextos largos en dispositivos pequeños.",
+  "sources": [
+    {
+      "name": "Shipps, A. (2026, December 17). To adapt an AI model to a small device, keep its training notes concise. MIT News / MIT CSAIL.",
+      "type": "Informe de Investigación",
+      "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217"
+    }
+  ]
+}
