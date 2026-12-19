@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-509",
+  "translationKey": "sievetok-stateless-exact-gpu-tokenization-batch-online-2026",
+  "lang": "de",
+  "slug": "sievetok-beschleunigt-exakte-gpu-tokenisierung-auf-ueber-100-gb-pro-sekunde",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "sievetok beschleunigt bit-exakte gpu-tokenisierung auf ueber 100 gb/s",
+  "title": "SieveTok Hebt Exakte GPU-Tokenisierung Ohne ID-Drift Über 100 GB/s",
+  "subtitle": "Ein zustandsloses Design trennt Vokabeltreffer von seltenen Merges und bedient 40.000 Anfragen pro Sekunde neben Batch-Läufen.",
+  "sourcePlatforms": [
+    "arXiv",
+    "GPU Systems",
+    "LLM Serving"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Exakter GPU-BPE-Tokenizer publiziert",
+      "detail": "SieveTok löst häufige Stücke im L2-Cache auf und lagert seltene Merges bit-exakt in parallele Pfade aus."
+    },
+    "commoditized": {
+      "headline": "Speicherhungrige CPU-Tokenizer",
+      "detail": "Schnelle CPU-Engines sättigen DRAM-Kanäle, blähen Worker-Caches auf und bremsen Megabyte-Prompts um Millisekunden."
+    },
+    "newValue": {
+      "headline": "Isolierte Online-Lanes auf der GPU",
+      "detail": "Durch PCIe unterbeschäftigte Multiprozessoren bearbeiten Online-Anfragen im Sub-Millisekundenbereich."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende der Arizona State University haben mit [SieveTok](https://arxiv.org/abs/2612.28884) einen zustandslosen GPU-Tokenizer vorgestellt, der BPE-IDs bit-exakt trifft und auf einer GPU über 100 GB pro Sekunde schafft.",
+      "Über sieben GPU-Modelle hinweg arbeitet er 13,5- bis 19,5-mal schneller als frühere exakte GPU-Kernel, entlastet Host-CPUs und schützt KV-Cache-Hashes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Präfix-Router und KV-Caches hashen exakte Token-IDs, weshalb ungefähre GPU-Tokenizer Cache-Treffer zerstören. SieveTok nutzt aus, dass über 90% aller Textstücke direkt als Einzeltoken in einer L2-Tabelle liegen.",
+      "Nur seltene Fehlversuche wandern in deduplizierte Warp-Merges, sodass der Kernel dreimal schneller als die PCIe-Zuführung läuft. Freie SMs übernehmen auf isolierten Lanes rund 40.000 4-KiB-Anfragen pro Sekunde mit p99 unter einer Millisekunde.",
+      "Ein Acht-GPU-Server erreicht 195–326 GB/s (8,1x–13,5x gegenüber einem 128-Kern-CPU-Knoten), steht aber als Forschungsprototyp noch vor der Integration in vLLM oder SGLang."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diesen Monat",
+        "title": "CPU-Tokenisierungsengpässe messen",
+        "detail": "Prüfen Sie bei langen Prompts und Korpus-Pipelines den DRAM-Durchsatz und die Vorlaufzeit auf Host-CPUs."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Bit-exakte Paritätstests vorschreiben",
+        "detail": "Sichern Sie Tests gegen tiktoken oder Hugging Face ab, bevor ein GPU-Tokenizer in Produktiv-Stacks gelangt."
+      }
+    ],
+    "watchOut": "SieveTok liegt bislang als Forschungsartefakt vor und ist noch nicht in Standard-vLLM- oder SGLang-Releases enthalten."
+  },
+  "mentalModel": "Wer direkte Vokabeltreffer von seltenen BPE-Merges trennt, tokenisiert auf GPUs am PCIe-Limit ohne Cache-Drift.",
+  "sources": [
+    {
+      "name": "Zhang, Z., & Cao, Z. (2026, December 17). SieveTok: Stateless, exact GPU tokenization for batch and online workloads (arXiv:2612.28884). arXiv.",
+      "type": "Systems Research Paper",
+      "url": "https://arxiv.org/abs/2612.28884"
+    }
+  ]
+}

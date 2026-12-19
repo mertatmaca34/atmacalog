@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-507",
+  "translationKey": "ibm-granite-switch-4-1-2-mcp-routing-adapters-2026",
+  "lang": "es",
+  "slug": "ibm-granite-switch-4-1-2-reduce-latencia-enrutamiento-askibm-a-3-65s",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "ibm granite switch 4.1.2 baja latencia de enrutamiento en askibm de 8,5s a 3,65s",
+  "title": "IBM Granite Switch 4.1.2 Reduce la Latencia de Enrutamiento de AskIBM de 8,5s a 3,65s",
+  "subtitle": "Adaptadores Decision LoRA reentrenados elevan el índice Jev y ofrecen aclaración y verificación vía servidor MCP.",
+  "sourcePlatforms": [
+    "IBM Granite",
+    "Hugging Face",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Lanzamiento de Granite Switch 4.1.2",
+      "detail": "IBM actualizó sus adaptadores 8B y 30B con calibración probabilística y empaquetado como servidor MCP."
+    },
+    "commoditized": {
+      "headline": "Enrutar todo con modelos frontera",
+      "detail": "Usar modelos cerrados grandes para clasificar tickets o filtrar inyecciones añade varios segundos fijos por turno."
+    },
+    "newValue": {
+      "headline": "Enrutadores multiadaptador en una GPU",
+      "detail": "Pequeños adaptadores comparten caché de prompt para decidir y verificar agentes en menos de cuatro segundos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "IBM lanzó [Granite Switch 4.1.2](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2), reentrenando sus adaptadores Decision de 8B y 30B hasta 64,4 y 67,6 puntos en Jev Decision Index e incorporando un servidor MCP.",
+      "En pruebas de AskIBM sobre 20.000 chats diarios, tres adaptadores 8B en una sola GPU bajaron la latencia mediana de 8,5 segundos con Claude Sonnet 5 a 3,65 segundos con un 85% de coincidencia."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En agentes empresariales, el mayor costo fijo suele venir del enrutamiento inicial, el cribado contra inyecciones y la verificación de citas. Granite Switch 4.1.2 aprovecha el endpoint /v1/systemone de vLLM para devolver probabilidades calibradas sin ingeniería de prompts.",
+      "Al probar 1.000 turnos reales inéditos en AskIBM, los adaptadores combinados compartieron la caché del prompt y solo sumaron un 3,5% de huella en memoria. El adaptador de acciones rápidas alcanzó un 87% de acierto tras ajuste fino.",
+      "Cualquier modelo frontera puede invocar Granite Switch mediante [Model Context Protocol](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2). En 507 diálogos de MT-RAG-UN, Claude Opus duplicó las preguntas de aclaración en consultas ambiguas, pasando de 31 a 67 de 78."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir el costo de enrutamiento",
+        "detail": "Cuantifique qué porcentaje de latencia y gasto consume el enrutado y filtrado previo frente a la tarea principal."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Probar adaptadores compartidos en vLLM",
+        "detail": "Evalúe Granite Switch 4.1.2 vía /v1/systemone o MCP sobre turnos reales no vistos frente a su enrutador actual."
+      }
+    ],
+    "watchOut": "Sin ajuste fino con datos propios el clasificador rápido rindió un 69% antes de subir al 87%, por lo que exige calibración local."
+  },
+  "mentalModel": "Delegar enrutamiento y verificación a pequeños adaptadores con caché compartida recorta a menos de la mitad la latencia agéntica.",
+  "sources": [
+    {
+      "name": "Daniels, A., Soule, K., & Lastras, L. A. (2026, December 17). Granite Switch 4.1.2: Augmenting frontier models with Granite Switch. IBM Granite & Hugging Face.",
+      "type": "Official Engineering Release",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-506",
+  "translationKey": "chonk-cpp-cuda-moe-expert-caching-95b-single-gpu-2026",
+  "lang": "pt",
+  "slug": "chonk-cpp-roda-modelo-moe-95b-a-108-tokens-por-segundo-em-uma-rtx-3090",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "chonk.cpp roda modelo moe 95b a 108,2 tok/s em uma unica rtx 3090 de 24gb",
+  "title": "chonk.cpp Roda Modelo MoE de 95B a 108 Tokens/s em Uma RTX 3090",
+  "subtitle": "Extensões CUDA de código aberto para llama.cpp mantêm especialistas em cache na VRAM e sobrepõem transferências PCIe.",
+  "sourcePlatforms": [
+    "GitHub",
+    "Hugging Face",
+    "llama.cpp"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Extensões CUDA para MoE lançadas",
+      "detail": "chonk.cpp v1.2.0 une cache de especialistas em VRAM, pré-carregamento PCIe paralelo e decodificação MTP-2."
+    },
+    "commoditized": {
+      "headline": "Offload sequencial na RAM",
+      "detail": "O llama.cpp padrão trava em 35–37 tok/s quando modelos de 50 GiB ultrapassam 24 GB de VRAM."
+    },
+    "newValue": {
+      "headline": "Inferência local 100B em uma GPU",
+      "detail": "Placas de 24 GB passam a rodar modelos abertos de 95B em ritmo interativo com fidelidade preservada."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "O runtime aberto [chonk.cpp](https://github.com/V3sr/chonk.cpp) v1.2.0 adiciona cache CUDA de especialistas ao llama.cpp e decodifica o modelo [NemoChonk-Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) de 95B a 108,2 tokens por segundo em uma RTX 3090 de 24 GB.",
+      "Mesmo com 49,7 GiB de pesos excedendo a VRAM, entrega velocidade 2,26x a 2,45x maior que o llama.cpp padrão mantendo 98,1% de fidelidade no token principal."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Modelos MoE esparsos ativam poucos parâmetros por token, mas o offload comum para a RAM espera pelo barramento PCIe. O chonk.cpp fixa especialistas frequentes na VRAM e pré-carrega os próximos durante o cálculo.",
+      "Em testes na mesma RTX 3090 com 32K de contexto, a geração subiu de 35,1 para 79,3 tokens por segundo. Com oito requisições simultâneas chega a 209,1 tokens por segundo agregados, reduzindo o tráfego PCIe a 47,8 MiB por token.",
+      "O recurso também acelera o Qwen4-35B para 137,4 tokens por segundo em uma RTX A4000 de 16 GB com paridade exata, mas não altera modelos densos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Testar estações locais de 24 GB",
+        "detail": "Compare o chonk.cpp v1.2.0 com seu offload atual do llama.cpp em prompts de 16K a 32K tokens."
+      },
+      {
+        "timeframe": "Próximo Sprint",
+        "title": "Garantir RAM e loteamento concorrente",
+        "detail": "Reserve ao menos 64 GB de RAM de sistema e ative lotes simultâneos para manter acertos de cache acima de 85%."
+      }
+    ],
+    "watchOut": "Exige 64 GB+ de RAM do sistema e bom barramento PCIe; modelos densos continuam na velocidade padrão do llama.cpp."
+  },
+  "mentalModel": "Sobrepor pré-carregamento PCIe com cache em VRAM transforma GPUs de 24 GB em servidoras rápidas para modelos de 100B.",
+  "sources": [
+    {
+      "name": "V3sr. (2026, December 18). chonk.cpp: CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers with inference (Version 1.2.0). GitHub.",
+      "type": "Open-Source Runtime & Benchmarks",
+      "url": "https://github.com/V3sr/chonk.cpp"
+    },
+    {
+      "name": "Mistral AI. (2026, December 17). NemoChonk-Nano-95B-A7B-Preview model card. Hugging Face.",
+      "type": "Model Architecture Reference",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-507",
+  "translationKey": "ibm-granite-switch-4-1-2-mcp-routing-adapters-2026",
+  "lang": "de",
+  "slug": "ibm-granite-switch-4-1-2-senkt-askibm-routing-latenz-von-8-5s-auf-3-65s",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "ibm granite switch 4.1.2 senkt askibm-routing-latenz von 8,5s auf 3,65s",
+  "title": "IBM Granite Switch 4.1.2 Senkt AskIBM-Routing-Latenz von 8,5s auf 3,65s",
+  "subtitle": "Neu trainierte Decision-LoRA-Adapter steigern Jev-Werte und stellen Rückfragen sowie Halluzinationschecks als MCP-Server bereit.",
+  "sourcePlatforms": [
+    "IBM Granite",
+    "Hugging Face",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Granite Switch 4.1.2 veröffentlicht",
+      "detail": "IBM aktualisierte die 8B- und 30B-Decision-Adapter mit kalibriertem Ranking-Ziel und nativer MCP-Anbindung."
+    },
+    "commoditized": {
+      "headline": "Frontier-Modelle für jedes Routing",
+      "detail": "Große geschlossene Modelle für Ticket-Routing und Prompt-Schutz aufzurufen kostet pro Dialogzug mehrere Sekunden."
+    },
+    "newValue": {
+      "headline": "Adapter-Router auf einer GPU",
+      "detail": "Kompakte Multi-Adapter teilen sich einen Prompt-Cache und entscheiden unter vier Sekunden."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "IBM hat [Granite Switch 4.1.2](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2) vorgestellt und seine 8B- sowie 30B-Decision-Adapter im Jev Decision Index auf 64,4 und 67,6 Punkte gesteigert, ergänzt um einen MCP-Server.",
+      "In AskIBM-Tests bei 20.000 Chats täglich drückten drei kombinierte 8B-Adapter auf einer GPU die mittlere Routing-Latenz von 8,5 Sekunden unter Claude Sonnet 5 auf 3,65 Sekunden bei 85% Übereinstimmung."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "In Unternehmensagenten entsteht der höchste Fixkostenblock oft beim Eingangs-Routing, der Injektionsprüfung und Quellenkontrolle. Granite Switch 4.1.2 nutzt den vLLM-Endpunkt /v1/systemone und liefert kalibrierte Wahrscheinlichkeiten in einem Durchlauf.",
+      "Auf 1.000 ungesehenen AskIBM-Nutzereingaben teilten sich Schnellaktions-, Routing- und Schutzadapter denselben Prompt-Cache bei nur 3,5% Speicherzuwachs. Nach Feinabstimmung erreichte die Schnellaktionserkennung 87% Trefferquote.",
+      "Über das [Model Context Protocol](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2) rufen auch geschlossene Frontier-Modelle die Adapter auf. Auf MT-RAG-UN verdoppelte Claude Opus Rückfragen bei unklaren Anfragen von 31 auf 67 von 78."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Routing-Anteil an der Latenz messen",
+        "detail": "Ermitteln Sie, wie viel Wartezeit und Tokenbudget in Ihren Agenten auf Vorprüfung und Routing entfallen."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Shared-Cache-Adapter unter vLLM testen",
+        "detail": "Vergleichen Sie Granite Switch 4.1.2 via /v1/systemone oder MCP auf echten internen Anfragen gegen Ihren Router."
+      }
+    ],
+    "watchOut": "Vor dem Feintuning auf AskIBM-Daten lag der Schnellaktions-Adapter bei 69% statt 87%, sodass eine lokale Kalibrierung nötig bleibt."
+  },
+  "mentalModel": "Kleine Adapter mit gemeinsamem Prompt-Cache halbieren Routing- und Prüfzeiten geschlossener Frontier-Agenten.",
+  "sources": [
+    {
+      "name": "Daniels, A., Soule, K., & Lastras, L. A. (2026, December 17). Granite Switch 4.1.2: Augmenting frontier models with Granite Switch. IBM Granite & Hugging Face.",
+      "type": "Official Engineering Release",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-506",
+  "translationKey": "chonk-cpp-cuda-moe-expert-caching-95b-single-gpu-2026",
+  "lang": "de",
+  "slug": "chonk-cpp-fuehrt-95b-moe-modell-mit-108-tokens-pro-sekunde-auf-einer-rtx-3090-aus",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "chonk.cpp erreicht 108,2 tok/s mit 95b-moe-modell auf einer 24gb-rtx-3090",
+  "title": "chonk.cpp Führt 95B-MoE-Modell mit 108 Tokens/s auf Einer RTX 3090 aus",
+  "subtitle": "Open-Source-CUDA-Erweiterungen für llama.cpp cachen aktive Experten im VRAM und überlappen PCIe-Transfers.",
+  "sourcePlatforms": [
+    "GitHub",
+    "Hugging Face",
+    "llama.cpp"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "CUDA-MoE-Erweiterung veröffentlicht",
+      "detail": "chonk.cpp v1.2.0 kombiniert VRAM-Experten-Caching, überlapptes PCIe-Prefetching und MTP-2-Spekulation."
+    },
+    "commoditized": {
+      "headline": "Serielles RAM-Offloading",
+      "detail": "Standard-llama.cpp fällt auf 35–37 tok/s zurück, sobald 50-GiB-Gewichte eine 24-GB-GPU übersteigen."
+    },
+    "newValue": {
+      "headline": "100B-Klasse lokal auf einer GPU",
+      "detail": "Einzelne Consumer-Karten liefern bei offenen 95B-Modellen interaktive Geschwindigkeit bei minimaler Abweichung."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Die Open-Source-Laufzeit [chonk.cpp](https://github.com/V3sr/chonk.cpp) v1.2.0 erweitert llama.cpp um CUDA-Experten-Caching und dekodiert Mistrals 95B-Modell [NemoChonk-Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) auf einer 24-GB-RTX-3090 mit 108,2 Tokens pro Sekunde.",
+      "Obwohl 49,7 GiB Gewichte den Grafikspeicher übersteigen, läuft die Ausgabe 2,26- bis 2,45-mal schneller als im Standard-llama.cpp bei 98,1% Top-1-Token-Treue."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Spärliche Mixture-of-Experts-Modelle aktivieren pro Token nur wenige Parameter, doch klassisches RAM-Offloading wartet auf PCIe-Transfers. chonk.cpp hält häufige Experten im VRAM, lädt nächste Router-Ziele parallel zur Berechnung nach und nutzt Zwei-Token-Spekulation.",
+      "Auf einer RTX 3090 steigt die 32K-Kontext-Dekodierung von 35,1 auf 79,3 Tokens pro Sekunde. Bei acht parallelen Anfragen sinkt der PCIe-Verkehr auf 47,8 MiB pro Token bei 209,1 Tokens pro Sekunde Gesamtdurchsatz.",
+      "Das allgemeine Prefetching beschleunigt auch Qwen4-35B auf einer 16-GB-RTX-A4000 auf 137,4 Tokens pro Sekunde bei exakter Token-Parität, hilft dichten Modellen jedoch nicht."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "24-GB-Workstations neu messen",
+        "detail": "Testen Sie chonk.cpp v1.2.0 gegen Ihr bestehendes llama.cpp-Offloading bei 16K–32K-Prompts."
+      },
+      {
+        "timeframe": "Nächster Sprint",
+        "title": "Host-RAM und Batching absichern",
+        "detail": "Planen Sie mindestens 64 GB System-RAM und paralleles Request-Batching für Cache-Trefferraten über 85% ein."
+      }
+    ],
+    "watchOut": "Erfordert mindestens 64 GB System-RAM und schnelle PCIe-Anbindung; dichte Architekturen bleiben auf Standard-llama.cpp-Niveau."
+  },
+  "mentalModel": "Überlapptes PCIe-Prefetching plus VRAM-Expertencache macht 24-GB-Karten für offene 100B-MoE-Modelle alltagstauglich.",
+  "sources": [
+    {
+      "name": "V3sr. (2026, December 18). chonk.cpp: CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers with inference (Version 1.2.0). GitHub.",
+      "type": "Open-Source Runtime & Benchmarks",
+      "url": "https://github.com/V3sr/chonk.cpp"
+    },
+    {
+      "name": "Mistral AI. (2026, December 17). NemoChonk-Nano-95B-A7B-Preview model card. Hugging Face.",
+      "type": "Model Architecture Reference",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    }
+  ]
+}

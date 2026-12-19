@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-506",
+  "translationKey": "chonk-cpp-cuda-moe-expert-caching-95b-single-gpu-2026",
+  "lang": "tr",
+  "slug": "chonk-cpp-95b-moe-modelini-tek-rtx-3090da-saniyede-108-tokenda-calistirdi",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "chonk.cpp 95b moe modelini tek 24 gb rtx 3090 uzerinde 108.2 token/sn hizina cikardi",
+  "title": "chonk.cpp, 95B Sparse MoE Modelini Tek RTX 3090’da Saniyede 108 Tokenla Çalıştırdı",
+  "subtitle": "llama.cpp için geliştirilen açık kaynak CUDA eklentileri, uzmanları VRAM’de önbelleğe alıp PCIe aktarımını gizleyerek yerel hızı ikiye katladı.",
+  "sourcePlatforms": [
+    "GitHub",
+    "Hugging Face",
+    "llama.cpp"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "CUDA MoE önbellek eklentisi yayınlandı",
+      "detail": "chonk.cpp v1.2.0, VRAM uzman önbelleği, paralel PCIe ön yükleme ve MTP-2 spekülatif çözümlemeyi birleştiriyor."
+    },
+    "commoditized": {
+      "headline": "Sıralı RAM aktarımına dayalı çalıştırma",
+      "detail": "Standart llama.cpp, 50 GiB boyutlu modeller 24 GB VRAM’i aştığında PCIe beklemeleri yüzünden saniyede 35-37 tokenda takılıyor."
+    },
+    "newValue": {
+      "headline": "Tek GPU’da 100B sınıfı yerel çıkarım",
+      "detail": "Geliştiriciler tek iş istasyonu kartıyla 95B parametreli açık modelleri kalite kaybı olmadan etkileşimli hızda sunabiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Açık kaynaklı [chonk.cpp](https://github.com/V3sr/chonk.cpp) v1.2.0 çalışma zamanı, llama.cpp üzerine eklediği CUDA uzman önbelleklemesiyle Mistral’in 95B parametreli [NemoChonk-Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) modelini tek bir 24 GB RTX 3090’da saniyede 108,2 tokenda çalıştırdı.",
+      "49,7 GiB ağırlıklar GPU belleğini aşsa da kontrollü testlerde standart llama.cpp sürümüne göre 2,26 ila 2,45 kat hız artışı sağlanırken %98,1 oranında aynı ilk token çıktısı korundu."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Seyrek uzman karışımı (MoE) modelleri her token için parametrelerin yalnızca küçük bir bölümünü çalıştırır, ancak standart bellek taşırma yöntemleri PCIe veri yolu beklemeleri yüzünden yavaşlar. chonk.cpp sık kullanılan uzmanları VRAM’de tutup sonraki katmanları hesaplamayla eşzamanlı ön yükler.",
+      "Aynı RTX 3090 makinede yapılan testlerde 32K bağlamda üretim hızı 35,1 tokendan 79,3 tokena yükseldi ve ön doldurma hızı dört kata yakın arttı. Sekiz eşzamanlı istekte toplam verim saniyede 209,1 tokena ulaşıp PCIe trafiğini token başına 47,8 MiB düzeyine indirdi.",
+      "Genelleştirilmiş ön yükleme 16 GB RTX A4000 kartta Qwen4-35B modelini birebir token eşleşmesiyle 137,4 tokena çıkarıyor; ancak yoğun (dense) modellerde hız farkı sunmuyor ve en az 64 GB sistem RAM’i gerektiriyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Yerel 24 GB MoE kartlarını test edin",
+        "detail": "PCIe gecikmesinin belirginleştiği 16K-32K bağlamlı istemlerde chonk.cpp v1.2.0 ile mevcut llama.cpp kurulumunu kıyaslayın."
+      },
+      {
+        "timeframe": "Sonraki Sprint",
+        "title": "Sistem RAM’i ve eşzamanlı istek ayarlarını doğrulayın",
+        "detail": "Uzman önbellek isabet oranını %85 üzerinde tutmak için en az 64 GB ana bellek ve çoklu istek gruplaması yapılandırın."
+      }
+    ],
+    "watchOut": "VRAM dışı uzman önbellekleme en az 64 GB sistem RAM’i ve güçlü PCIe hattı ister; yoğun modellerde standart llama.cpp hızına döner."
+  },
+  "mentalModel": "PCIe ön yüklemesini VRAM uzman önbelleğiyle üst üste bindirmek, 24 GB tüketici kartlarında 100B sınıfı modelleri akıcı hale getiriyor.",
+  "sources": [
+    {
+      "name": "V3sr. (2026, December 18). chonk.cpp: CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers with inference (Version 1.2.0). GitHub.",
+      "type": "Open-Source Runtime & Benchmarks",
+      "url": "https://github.com/V3sr/chonk.cpp"
+    },
+    {
+      "name": "Mistral AI. (2026, December 17). NemoChonk-Nano-95B-A7B-Preview model card. Hugging Face.",
+      "type": "Model Architecture Reference",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    }
+  ]
+}

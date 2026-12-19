@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-507",
+  "translationKey": "ibm-granite-switch-4-1-2-mcp-routing-adapters-2026",
+  "lang": "pt",
+  "slug": "ibm-granite-switch-4-1-2-reduz-latencia-roteamento-askibm-para-3-65s",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "ibm granite switch 4.1.2 reduz latencia de roteamento do askibm de 8,5s para 3,65s",
+  "title": "IBM Granite Switch 4.1.2 Corta Latência de Roteamento no AskIBM de 8,5s para 3,65s",
+  "subtitle": "Adaptadores Decision LoRA retreinados elevam o Jev Decision Index e expõem checagem e clarificação via servidor MCP.",
+  "sourcePlatforms": [
+    "IBM Granite",
+    "Hugging Face",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Granite Switch 4.1.2 lançado",
+      "detail": "A IBM atualizou os adaptadores Decision 8B e 30B com calibração probabilística e servidor MCP nativo."
+    },
+    "commoditized": {
+      "headline": "Rotear tudo com modelos de fronteira",
+      "detail": "Acionar modelos fechados grandes para triagem, segurança e clarificação adiciona segundos fixos em cada turno."
+    },
+    "newValue": {
+      "headline": "Roteadores multiadaptador em uma GPU",
+      "detail": "Adaptadores compactos compartilham cache de prompt para rotear e auditar agentes em menos de quatro segundos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A IBM lançou o [Granite Switch 4.1.2](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2), elevando seus adaptadores Decision 8B e 30B para 64,4 e 67,6 no Jev Decision Index com um servidor MCP para modelos fechados.",
+      "Em testes no AskIBM (20 mil conversas diárias), três adaptadores 8B em uma única GPU cortaram a latência mediana de 8,5 segundos no Claude Sonnet 5 para 3,65 segundos com 85% de acordo."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agentes corporativos gastam boa parte da latência fixa em roteamento inicial, defesa contra injeção de prompt e checagem de fontes. O Granite Switch 4.1.2 usa o endpoint /v1/systemone do vLLM para retornar probabilidades calibradas em uma única chamada.",
+      "Em 1.000 turnos reais inéditos do AskIBM, os adaptadores combinados compartilharam o mesmo cache de prompt aumentando a memória em apenas 3,5%. Após ajuste fino, o roteamento de ação rápida chegou a 87% de precisão.",
+      "Modelos fechados também podem acionar o sistema via [Model Context Protocol](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2). No benchmark MT-RAG-UN, o Claude Opus dobrou pedidos de esclarecimento em perguntas ambíguas, de 31 para 67 em 78 casos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir latência de roteamento e guarda",
+        "detail": "Apure quanto tempo e custo dos seus agentes vai para roteamento e triagem antes da execução principal."
+      },
+      {
+        "timeframe": "Este Mês",
+        "title": "Testar adaptadores compartilhados no vLLM",
+        "detail": "Avalie o Granite Switch 4.1.2 via /v1/systemone ou MCP em turnos internos reais contra seu roteador atual."
+      }
+    ],
+    "watchOut": "Sem ajuste fino nos dados da empresa o adaptador rápido acertou 69% antes de chegar a 87%, exigindo calibração local."
+  },
+  "mentalModel": "Mover roteamento e checagem para adaptadores pequenos com cache compartilhado corta pela metade a latência de agentes.",
+  "sources": [
+    {
+      "name": "Daniels, A., Soule, K., & Lastras, L. A. (2026, December 17). Granite Switch 4.1.2: Augmenting frontier models with Granite Switch. IBM Granite & Hugging Face.",
+      "type": "Official Engineering Release",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+    }
+  ]
+}

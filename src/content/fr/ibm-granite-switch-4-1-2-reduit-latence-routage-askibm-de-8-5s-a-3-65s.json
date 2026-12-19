@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-507",
+  "translationKey": "ibm-granite-switch-4-1-2-mcp-routing-adapters-2026",
+  "lang": "fr",
+  "slug": "ibm-granite-switch-4-1-2-reduit-latence-routage-askibm-de-8-5s-a-3-65s",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "ibm granite switch 4.1.2 reduit la latence de routage askibm a 3,65s",
+  "title": "IBM Granite Switch 4.1.2 Réduit le Routage d’AskIBM de 8,5s à 3,65s",
+  "subtitle": "Des adaptateurs Decision LoRA réentraînés améliorent l’indice Jev et fournissent clarification et garde-fous via serveur MCP.",
+  "sourcePlatforms": [
+    "IBM Granite",
+    "Hugging Face",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Sortie de Granite Switch 4.1.2",
+      "detail": "IBM met à jour ses adaptateurs Decision 8B et 30B avec calibrage probabiliste et serveur MCP intégré."
+    },
+    "commoditized": {
+      "headline": "Routage systématique par grands modèles",
+      "detail": "Solliciter un modèle frontière fermé pour chaque tri ou filtre d’injection ajoute plusieurs secondes par tour."
+    },
+    "newValue": {
+      "headline": "Routeurs multi-adaptateurs sur un GPU",
+      "detail": "Des adaptateurs légers partagent un même cache de prompt pour router et vérifier en moins de quatre secondes."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "IBM a publié [Granite Switch 4.1.2](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2), portant ses adaptateurs Decision 8B et 30B à 64,4 et 67,6 sur le Jev Decision Index avec un serveur MCP dédié.",
+      "Sur AskIBM (20 000 échanges par jour), trois adaptateurs 8B réunis sur un GPU ont abaissé la latence médiane de 8,5 secondes sous Claude Sonnet 5 à 3,65 secondes avec 85% d’accord."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Dans les agents d’entreprise, la plus forte latence fixe provient souvent du routage initial, de la détection d’injection et du contrôle de sources. Granite Switch 4.1.2 exploite le point de terminaison /v1/systemone de vLLM pour renvoyer des probabilités calibrées en une passe.",
+      "Sur 1 000 tours réels inédits d’AskIBM, les adaptateurs combinés ont partagé le cache de prompt avec seulement 3,5% d’empreinte supplémentaire. Après ajustement, la détection d’action rapide a atteint 87% d’exactitude.",
+      "Tout modèle fermé peut aussi appeler ces fonctions via le [Model Context Protocol](https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2). Sur MT-RAG-UN, Claude Opus a doublé ses demandes de clarification ambiguës, passant de 31 à 67 sur 78."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mesurer la latence de routage",
+        "detail": "Évaluez la part de temps et de coût absorbée par le routage et les garde-fous avant l’exécution métier."
+      },
+      {
+        "timeframe": "Ce Mois-Ci",
+        "title": "Tester les adaptateurs sur vLLM",
+        "detail": "Évaluez Granite Switch 4.1.2 via /v1/systemone ou MCP sur des conversations internes face à votre routeur actuel."
+      }
+    ],
+    "watchOut": "Sans affinage métier, le routage rapide n’atteignait que 69% avant de monter à 87%, rendant l’étalonnage local indispensable."
+  },
+  "mentalModel": "Confier routage et contrôles à de petits adaptateurs à cache partagé réduit de plus de moitié la latence des agents.",
+  "sources": [
+    {
+      "name": "Daniels, A., Soule, K., & Lastras, L. A. (2026, December 17). Granite Switch 4.1.2: Augmenting frontier models with Granite Switch. IBM Granite & Hugging Face.",
+      "type": "Official Engineering Release",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-509",
+  "translationKey": "sievetok-stateless-exact-gpu-tokenization-batch-online-2026",
+  "lang": "tr",
+  "slug": "sievetok-birebir-eslesen-gpu-tokenizasyonunu-saniyede-100-gb-uzerine-tasidi",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "sievetok token kimligini bozmadan gpu tokenizasyonunu saniyede 100 gb uzerine cikardi",
+  "title": "SieveTok, Token Kimliğini Bozmadan GPU Tokenizasyonunu 100 GB/sn Üzerine Çıkardı",
+  "subtitle": "Durumsuz GPU mimarisi sık sözlük eşleşmelerini nadir birleştirmelerden ayırarak toplu akış yanında saniyede 40 bin isteğe yanıt veriyor.",
+  "sourcePlatforms": [
+    "arXiv",
+    "GPU Systems",
+    "LLM Serving"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Birebir GPU BPE motoru yayınlandı",
+      "detail": "SieveTok, düzenli ifade parçalarını L2 önbellek eleği ile paralel birleştirme şeritlerine bölerek token kaymasını sıfırlıyor."
+    },
+    "commoditized": {
+      "headline": "Ana bellek tüketen CPU tokenizasyonu",
+      "detail": "Çok iş parçacıklı CPU kütüphaneleri DRAM kanallarını dolduruyor, onlarca GB önbellek tutuyor ve megabaytlık istemleri geciktiriyor."
+    },
+    "newValue": {
+      "headline": "Aynı GPU’da toplu ve düşük gecikmeli hat",
+      "detail": "PCIe veri yolunun boş bıraktığı GPU birimleri milisaniye altı gecikmeyle çevrimiçi istekleri karşılıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Arizona State Üniversitesi araştırmacıları, referans BPE kimlikleriyle bit düzeyinde birebir eşleşen ve tek GPU’da saniyede 100 GB hızını aşan durumsuz [SieveTok](https://arxiv.org/abs/2612.28884) motorunu sundu.",
+      "Yedi farklı GPU modelinde önceki birebir GPU çekirdeklerinden 13,5 ila 19,5 kat hızlı çalışan sistem, CPU çekirdeklerini serbest bırakırken KV önbellek anahtarlarının bozulmasını önlüyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Ön ek duyarlı LLM yönlendiricileri ve KV önbellekleri token kimliklerini özetlediği için yaklaşık GPU tokenizasyonu önbellek isabetini bozar. SieveTok, metin parçalarının %90’ından fazlasının doğrudan tek token olduğunu kullanarak bunları GPU’nun L2 önbelleğindeki tabloda çözüyor.",
+      "Yalnızca nadir kalan parçalar ayrı birleştirme şeridine aktarılınca motor PCIe veri beslemesinin üç katı hıza ulaşıyor. Boşta kalan işlem birimleri ayrılmış hatlara verilerek tam hız toplu akışın yanında saniyede 40 bin 4 KiB isteğe milisaniye altı p99 gecikmeyle yanıt sağlanıyor.",
+      "Sekiz GPU’lu bir sunucu 128 çekirdekli CPU düğümünün 8,1 ila 13,5 katı olan 195-326 GB/sn hıza ulaşıyor; ancak çözüm henüz vLLM veya SGLang ana dallarına eklenmiş değil."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Ay",
+        "title": "Sunucularda CPU tokenizasyon yükünü ölçün",
+        "detail": "Megabayt ölçeğinde uzun istemlerde veya veri hazırlama hatlarında CPU bellek kanalı dar boğazlarını profilleyin."
+      },
+      {
+        "timeframe": "2027 1. Çeyrek",
+        "title": "Bit düzeyinde eşleşme testleri zorunlu tutun",
+        "detail": "Herhangi bir hızlı tokenizasyon motorunu denemeden önce tiktoken veya Hugging Face referanslarıyla birebir eşitlik doğrulaması ekleyin."
+      }
+    ],
+    "watchOut": "SieveTok henüz yaygın vLLM veya SGLang sürümlerine entegre edilmemiş bir akademik sistem çalışması."
+  },
+  "mentalModel": "Sık sözlük eşleşmelerini nadir BPE birleştirmelerinden ayırmak, GPU’ların ön ek önbelleğini bozmadan PCIe sınırında çalışmasını sağlıyor.",
+  "sources": [
+    {
+      "name": "Zhang, Z., & Cao, Z. (2026, December 17). SieveTok: Stateless, exact GPU tokenization for batch and online workloads (arXiv:2612.28884). arXiv.",
+      "type": "Systems Research Paper",
+      "url": "https://arxiv.org/abs/2612.28884"
+    }
+  ]
+}

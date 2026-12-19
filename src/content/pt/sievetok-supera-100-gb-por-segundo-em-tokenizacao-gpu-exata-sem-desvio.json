@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-509",
+  "translationKey": "sievetok-stateless-exact-gpu-tokenization-batch-online-2026",
+  "lang": "pt",
+  "slug": "sievetok-supera-100-gb-por-segundo-em-tokenizacao-gpu-exata-sem-desvio",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "sievetok passa de 100 gb/s em tokenizacao gpu exata sem alterar ids",
+  "title": "SieveTok Passa de 100 GB/s em Tokenização GPU Exata Sem Desvio de ID",
+  "subtitle": "Arquitetura sem estado separa acertos diretos de fusões raras para atender 40 mil requisições por segundo junto a lotes massivos.",
+  "sourcePlatforms": [
+    "arXiv",
+    "GPU Systems",
+    "LLM Serving"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Tokenizador BPE exato em GPU",
+      "detail": "O SieveTok resolve trechos comuns em tabela L2 e isola fusões raras com paridade exata bit a bit."
+    },
+    "commoditized": {
+      "headline": "Filas de tokenização na CPU",
+      "detail": "Motores de CPU saturam canais de memória, inflam caches por processo e atrasam prompts de megabytes."
+    },
+    "newValue": {
+      "headline": "Faixas isoladas na GPU para baixa latência",
+      "detail": "Multiprocessadores ociosos atendem chamadas online abaixo de 1 ms enquanto o link PCIe alimenta lotes."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores da Arizona State University publicaram o [SieveTok](https://arxiv.org/abs/2612.28884), um tokenizador GPU sem estado com paridade bit a bit em BPE que supera 100 GB por segundo em uma GPU.",
+      "Em sete modelos de GPU, foi de 13,5x a 19,5x mais rápido que kernels GPU exatos anteriores, liberando núcleos de CPU sem quebrar hashes do cache KV."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Roteadores por prefixo e caches KV dependem de IDs exatos, então tokenizadores GPU aproximados derrubam acertos de cache. O SieveTok aproveita que mais de 90% dos blocos correspondem a um único token em tabela na memória L2.",
+      "Apenas falhas raras seguem para fusões paralelas deduplicadas, superando a velocidade do PCIe em cerca de três vezes. Os SMs livres atendem cerca de 40 mil requisições de 4 KiB por segundo com p99 submilissegundo ao lado de lotes contínuos.",
+      "Um servidor de oito GPUs atinge 195–326 GB/s (8,1x–13,5x sobre uma CPU de 128 núcleos), embora ainda falte integração nativa em vLLM ou SGLang."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mês",
+        "title": "Medir contenção de CPU na tokenização",
+        "detail": "Avalie quanto da banda de DRAM e do tempo ao primeiro token se perde na CPU em prompts longos."
+      },
+      {
+        "timeframe": "1º Tri 2027",
+        "title": "Exigir testes de paridade bit a bit",
+        "detail": "Confirme igualdade estrita frente ao tiktoken ou Hugging Face antes de adotar qualquer tokenizador em GPU."
+      }
+    ],
+    "watchOut": "O SieveTok ainda é um protótipo de pesquisa e não integra distribuições padrão de vLLM ou SGLang."
+  },
+  "mentalModel": "Separar buscas diretas de fusões BPE raras deixa GPUs tokenizarem no limite do PCIe sem quebrar o cache KV.",
+  "sources": [
+    {
+      "name": "Zhang, Z., & Cao, Z. (2026, December 17). SieveTok: Stateless, exact GPU tokenization for batch and online workloads (arXiv:2612.28884). arXiv.",
+      "type": "Systems Research Paper",
+      "url": "https://arxiv.org/abs/2612.28884"
+    }
+  ]
+}

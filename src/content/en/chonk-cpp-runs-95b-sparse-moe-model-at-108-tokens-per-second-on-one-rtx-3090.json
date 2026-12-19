@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-506",
+  "translationKey": "chonk-cpp-cuda-moe-expert-caching-95b-single-gpu-2026",
+  "lang": "en",
+  "slug": "chonk-cpp-runs-95b-sparse-moe-model-at-108-tokens-per-second-on-one-rtx-3090",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "chonk.cpp runs 95b sparse moe model at 108.2 tok/s on a single 24gb rtx 3090",
+  "title": "chonk.cpp Runs 95B Sparse MoE Model at 108 Tokens/s on One RTX 3090",
+  "subtitle": "Open-source CUDA extensions for llama.cpp cache active experts in VRAM and overlap PCIe transfers to double local decode speed.",
+  "sourcePlatforms": [
+    "GitHub",
+    "Hugging Face",
+    "llama.cpp"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "CUDA MoE expert-cache extensions ship",
+      "detail": "chonk.cpp v1.2.0 pairs VRAM expert caching, overlapped PCIe prefetch, and MTP-2 speculative decoding."
+    },
+    "commoditized": {
+      "headline": "Naive host-RAM MoE offloading",
+      "detail": "Stock llama.cpp layer-offload stalls at ~35–37 tok/s when 50 GiB models exceed consumer 24 GB GPU memory."
+    },
+    "newValue": {
+      "headline": "Single-GPU 100B-class serving",
+      "detail": "Workstation GPUs can now run 95B-parameter open-weight models interactively with sub-percent fidelity loss."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Open-source runtime [chonk.cpp](https://github.com/V3sr/chonk.cpp) v1.2.0 extends llama.cpp with CUDA expert caching and overlapped PCIe prefetch, decoding Mistral’s 95B [NemoChonk-Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) model at 108.2 tokens per second on one 24 GB RTX 3090.",
+      "Even though the 49.7 GiB weights exceed GPU memory, controlled tests show 2.26x to 2.45x faster generation than stock llama.cpp while preserving 98.1% top-1 token agreement."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Sparse mixture-of-experts models activate only a small parameter subset per token, yet standard host-RAM offloading stalls while waiting on PCIe transfers. chonk.cpp keeps hot experts pinned in VRAM, prefetches upcoming router picks in parallel with compute, and adds two-token speculative drafting.",
+      "On Windows 11 with a single RTX 3090, v1.1 lifted 32K-context decode from 35.1 to 79.3 tokens per second and boosted prefill roughly fourfold over v1. Under eight concurrent requests, batching pushes aggregate throughput to 209.1 tokens per second while cutting PCIe traffic to 47.8 MiB per token.",
+      "Generalized prefetch also speeds up Qwen4-35B on a 16 GB RTX A4000 to 137.4 tokens per second with exact token parity, though dense models see no gain and hosts still need 64 GB+ system RAM."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark local 24 GB MoE workstations",
+        "detail": "Test chonk.cpp v1.2.0 against your current llama.cpp offload setup on 16K–32K context prompts where PCIe stalls dominate."
+      },
+      {
+        "timeframe": "Next Sprint",
+        "title": "Verify host RAM and batching headroom",
+        "detail": "Provision at least 64 GB of system RAM and enable concurrent request batching to keep expert cache hit rates above 85%."
+      }
+    ],
+    "watchOut": "Off-VRAM expert caching relies on 64 GB+ host RAM and fast PCIe bandwidth; dense architectures fall back to stock llama.cpp speeds."
+  },
+  "mentalModel": "Overlapping PCIe expert prefetch with VRAM caching turns 24 GB consumer GPUs into fast hosts for 100B-class sparse models.",
+  "sources": [
+    {
+      "name": "V3sr. (2026, December 18). chonk.cpp: CUDA extensions for llama.cpp that cache MoE experts in VRAM and overlap PCIe transfers with inference (Version 1.2.0). GitHub.",
+      "type": "Open-Source Runtime & Benchmarks",
+      "url": "https://github.com/V3sr/chonk.cpp"
+    },
+    {
+      "name": "Mistral AI. (2026, December 17). NemoChonk-Nano-95B-A7B-Preview model card. Hugging Face.",
+      "type": "Model Architecture Reference",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    }
+  ]
+}

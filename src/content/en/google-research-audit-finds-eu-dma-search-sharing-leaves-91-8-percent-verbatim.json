@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-505",
+  "translationKey": "google-research-eu-dma-search-log-anonymization-privacy-audit-2026",
+  "lang": "en",
+  "slug": "google-research-audit-finds-eu-dma-search-sharing-leaves-91-8-percent-verbatim",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "gundemTitle": "google research audit finds eu dma search mandate leaves 91.8% of queries verbatim",
+  "title": "Google Research Audit Finds EU Search Sharing Rules Leave 91.8% Verbatim",
+  "subtitle": "An empirical study of the European Commission’s DMA anonymization rules shows billions of personal queries pass through unchanged.",
+  "sourcePlatforms": [
+    "Google Research",
+    "arXiv",
+    "European Commission"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "DMA binding decision audited",
+      "detail": "Google Research tested the July 2026 European Commission anonymization rules on real search logs across Europe."
+    },
+    "commoditized": {
+      "headline": "Word-level frequency filters",
+      "detail": "Checking single words across 50 users fails when common terms combine into identifying medical, legal, or address queries."
+    },
+    "newValue": {
+      "headline": "Formal privacy guarantees",
+      "detail": "Differential privacy and k-anonymity baselines become essential defenses for regulators and compliance teams."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Google Research audited the European Commission’s July 2026 [Digital Markets Act](https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/) data-sharing rules and found that only 8.2% of European search events are filtered out, leaving 91.8% shared verbatim.",
+      "Because the mandate counts individual words rather than whole queries, over 2.8 billion monthly queries containing personal identifiers still pass through and expose millions of European users to re-identification."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Under Article 6(11) of the DMA, Google must share European query text, clicks, and rankings with rival search engines using rules codified in July 2026. Rather than requiring differential privacy, the rules keep any query whose individual words appeared in searches from 50 users over 13 months.",
+      "In their companion paper [How Not to Anonymize Search Logs](https://arxiv.org/abs/2612.02344v1), researchers found 370 million monthly queries pairing multiple identifiers and showed AI sessionization can link records across months. External clickstream joins put over 100 million users at linkage risk.",
+      "Google notes it cannot change these filters unless Brussels revises the binding decision. Legal, privacy, and data-governance teams face rising tension between antitrust sharing mandates and GDPR exposure."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit third-party search data ingestion",
+        "detail": "Verify whether incoming clickstream or DMA-derived datasets trigger GDPR controller obligations if queries can be linked back to individuals."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Replace ad-hoc text filters with formal privacy",
+        "detail": "Benchmark internal log-sharing pipelines against differential privacy or k-anonymity rather than single-token frequency thresholds."
+      }
+    ],
+    "watchOut": "Even if a query contains no rare words, combining county-level NUTS 3 location tags, dates, and clicked URLs lets LLM attackers reconstruct user sessions."
+  },
+  "mentalModel": "Checking single words for rarity leaves full search queries uniquely identifying when personal details or timestamps combine.",
+  "sources": [
+    {
+      "name": "Epasto, A., & Amin, K. (2026, December 18). Why Europe’s search data sharing mandate puts users’ privacy at risk. Google Research.",
+      "type": "Official Research Report",
+      "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/"
+    },
+    {
+      "name": "Amin, K., Epasto, A., Kulesza, A., Sushko, Y., & Vassilvitskii, S. (2026, December 1). How not to anonymize search logs (arXiv:2612.02344). arXiv.",
+      "type": "Empirical Privacy Audit",
+      "url": "https://arxiv.org/abs/2612.02344v1"
+    }
+  ]
+}

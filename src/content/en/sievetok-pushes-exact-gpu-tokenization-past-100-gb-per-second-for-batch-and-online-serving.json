@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-509",
+  "translationKey": "sievetok-stateless-exact-gpu-tokenization-batch-online-2026",
+  "lang": "en",
+  "slug": "sievetok-pushes-exact-gpu-tokenization-past-100-gb-per-second-for-batch-and-online-serving",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "sievetok pushes exact gpu tokenization past 100 gb/s without changing token ids",
+  "title": "SieveTok Pushes Exact GPU Tokenization Past 100 GB/s Without Token Drift",
+  "subtitle": "A stateless GPU tokenizer isolates vocabulary hits from rare merges to serve 40,000 requests per second beside bulk prefill batches.",
+  "sourcePlatforms": [
+    "arXiv",
+    "GPU Systems",
+    "LLM Serving"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Stateless exact GPU BPE published",
+      "detail": "SieveTok splits regex-matched pieces into an L2 hash sieve and parallel merge lanes with zero token-ID drift."
+    },
+    "commoditized": {
+      "headline": "Host-CPU tokenizer pools",
+      "detail": "Multi-threaded CPU tokenizers saturate host DRAM channels, bloat per-worker caches, and add milliseconds on megabyte prompts."
+    },
+    "newValue": {
+      "headline": "Co-resident GPU batch and low-latency lanes",
+      "detail": "Idle GPU multiprocessors absorb online requests at sub-millisecond p99 while full-rate batches saturate PCIe."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Arizona State University researchers introduced [SieveTok](https://arxiv.org/abs/2612.28884), a stateless GPU tokenizer matching reference BPE IDs bit for bit while clearing 100 GB per second on a single GPU.",
+      "Across seven GPU models it runs 13.5x to 19.5x faster than prior exact GPU kernels, freeing host CPU cores and preventing KV-cache prefix hash mismatches."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Prefix-aware LLM routers and token-indexed KV caches hash exact token IDs, so approximate GPU tokenizers that simplify regex rules quietly break cache hits. SieveTok keeps regex boundaries exact by noting over 90% of text pieces match a single token directly inside an L2-resident hash table.",
+      "Only rare vocabulary misses route to deduplicated warp merges, allowing the fast path to outrun PCIe feeds by roughly three times. That leaves feed-idle streaming multiprocessors free for isolated 8-SM online lanes serving about 40,000 4 KiB prompts per second at sub-millisecond p99 latency.",
+      "An eight-GPU server reaches 195 to 326 GB per second (8.1x to 13.5x a 128-core CPU node) without unbounded per-worker host memory caches, though production serving stacks still need integration beyond the research artifact."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Measure host CPU tokenizer contention",
+        "detail": "Profile CPU DRAM bandwidth and time-to-first-token spikes when serving megabyte-long prompts or large ingestion runs."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Enforce bit-exactness checks on custom tokenizers",
+        "detail": "Require bit-for-bit BPE parity tests against tiktoken or Hugging Face references before testing any GPU tokenizer."
+      }
+    ],
+    "watchOut": "SieveTok is an academic systems prototype not yet merged into mainstream vLLM or SGLang distributions."
+  },
+  "mentalModel": "Separating common vocabulary hits from rare BPE merges lets GPUs tokenize at PCIe speed with exact prefix-cache parity.",
+  "sources": [
+    {
+      "name": "Zhang, Z., & Cao, Z. (2026, December 17). SieveTok: Stateless, exact GPU tokenization for batch and online workloads (arXiv:2612.28884). arXiv.",
+      "type": "Systems Research Paper",
+      "url": "https://arxiv.org/abs/2612.28884"
+    }
+  ]
+}
