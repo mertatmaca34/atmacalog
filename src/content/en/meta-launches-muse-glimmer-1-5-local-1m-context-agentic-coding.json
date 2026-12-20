@@ -1,0 +1,116 @@
+{
+  "id": "SIG-2026-515",
+  "translationKey": "meta-muse-glimmer-1-5-local-agentic-model-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "sourcePlatforms": [
+    "Meta AI",
+    "Hugging Face",
+    "Artificial Analysis"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "meta-launches-muse-glimmer-1-5-local-1m-context-agentic-coding",
+  "gundemTitle": "meta launches apache 2.0 muse glimmer 1.5 30b with 1m context for local gpUs",
+  "title": "Meta Launches Muse Glimmer 1.5 for Local 1M-Context Agentic Coding",
+  "subtitle": "An Apache 2.0 30B multimodal model fits in 32 GB RAM and tops the small open-weights tier on Artificial Analysis.",
+  "verdict": {
+    "score": "AA 31 · 30B Apache 2.0",
+    "label": "Local Agentic Efficiency Snapshot",
+    "summary": "Muse Glimmer 1.5 leads the 4B to 40B open-weights tier on Artificial Analysis while keeping 1M context inside 32 GB RAM.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5.1",
+        "candidate": "31 (#1 in 4B-40B tier)",
+        "baseline": "Tier median: 17 (74.5k tok/task)"
+      },
+      {
+        "metric": "DeepSWE v1.1 Coding",
+        "candidate": "74.1% (xhigh)",
+        "baseline": "Glimmer 1.0: 4.4% · Qwen4-35B: 63.0%"
+      },
+      {
+        "metric": "Terminal-Bench 4.1-AA",
+        "candidate": "34.9% (xhigh)",
+        "baseline": "Glimmer 1.0: 0.5% · Qwen4-35B: 21.2%"
+      },
+      {
+        "metric": "AutomationBench-AA",
+        "candidate": "65.0% (xhigh)",
+        "baseline": "Glimmer 1.0: 6.8% · Qwen4-35B: 57.9%"
+      },
+      {
+        "metric": "4-Bit 1M Context Memory",
+        "candidate": "22.1 GiB INT4 / 21.8 GiB NVFP4",
+        "baseline": "RTX 5090 NVFP4: 258.6 tok/s"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Meta releases Muse Glimmer 1.5 weights and muse-inference engine",
+      "detail": "The 30B multimodal model ships under Apache 2.0 with INT4 and NVFP4 checkpoints plus DFlash-2 speculative drafters."
+    },
+    "commoditized": {
+      "headline": "Cloud-only APIs for long-context repository debugging",
+      "detail": "Developers previously needed datacenter GPUs or hosted endpoints to keep a million tokens of codebase context active."
+    },
+    "newValue": {
+      "headline": "Offline coding and GUI agents on a single 32 GB workstation",
+      "detail": "Four-bit KV-cache quantization keeps full-repo reasoning local across Mac Silicon, RTX 5090, and AMD GPUs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Meta released [Muse Glimmer 1.5](https://research.meta.ai/blog/muse-glimmer-1-5) on December 18 as an open-weight 30B multimodal model supporting text, image, and video inputs across a one-million-token window.",
+      "With 4-bit quantization and a new open inference engine, the Apache 2.0 release brings multi-step coding agents onto standard 32 GB laptops and single desktop GPUs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Small local models usually stall on multi-file repositories because context windows overflow memory or tool chains drift after a few steps. Meta addresses both bottlenecks by pairing quantized activations and 4-bit KV caching with shorter reasoning traces that cut wasted tool calls.",
+      "Independent testing on [Artificial Analysis](https://artificialanalysis.ai/models/muse-glimmer-1-5) puts Muse Glimmer 1.5 first among 4B to 40B open-weight models while generating fewer tokens per task than the tier median. Teams handling sensitive codebases or air-gapped environments can now run vLLM, llama.cpp, or `muse-inference` locally without external data exposure."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Test NVFP4 or INT4 checkpoints on local coding suites",
+        "detail": "Pull the Hugging Face weights into muse-inference or llama.cpp and benchmark latency on your actual repository tasks."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Evaluate offline agent fallback for sensitive repos",
+        "detail": "Route air-gapped or compliance-locked engineering workflows to local 32 GB workstations before paying per-token API fees."
+      }
+    ],
+    "watchOut": "A 24 GB GPU fits 512K context unless the vision encoder is offloaded to CPU, and no hosted API price is listed yet on Artificial Analysis."
+  },
+  "mentalModel": "Four-bit KV caching turns million-token agentic coding from a cloud expense into a local workstation default.",
+  "sources": [
+    {
+      "name": "Meta AI Research. (2026, December 18). Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models. Meta AI.",
+      "type": "Official Model Release",
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+    },
+    {
+      "name": "Meta. (2026, December 18). meta-models/Muse-Glimmer-1.5-30B [Model weights]. Hugging Face.",
+      "type": "Model Weights",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December 18). Muse Glimmer 1.5: Intelligence, Performance & Price Analysis. Artificial Analysis.",
+      "type": "Independent Benchmark",
+      "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5"
+    }
+  ]
+}
