@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-513",
+  "translationKey": "cirrus-search-35b-self-improving-local-rl-browsecomp-2026",
+  "lang": "de",
+  "slug": "cirrus-search-35b-trainiert-auf-645-mio-lokalen-dokumenten-fuer-85-6-prozent-browsecomp",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "cirrus-search-35b trainiert auf 645 mio lokalen dokumenten und erreicht 85,6% auf browsecomp",
+  "title": "Cirrus-Search-35B Trainiert auf 645 Mio. Dokumenten für 85,6% auf BrowseComp",
+  "subtitle": "Policy-gestützte Aufgabensynthese und Offline-RL über ein lokales Archiv heben einen 35B-Suchagenten im Multi-Agenten-Setup auf 89,1%.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Offline-Such-RL skaliert mit 35B",
+      "detail": "Cirrus-Search-35B trainiert auf Basis von Qwen3.5-35B-A3B in einem lokalen Simulator über 645 Millionen Dokumente."
+    },
+    "commoditized": {
+      "headline": "Teure Live-Websuche im RL-Training",
+      "detail": "Tausende Live-API-Abfragen während des Trainings treiben Kosten hoch und machen Belohnungssignale instabil."
+    },
+    "newValue": {
+      "headline": "Policy-geführte Fragensynthese",
+      "detail": "Der Agent erzeugt mit steigender Suchkompetenz schrittweise schwerere, quellenprüfbare Aufgaben über asynchrone RL-Runden."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende haben [Cirrus-Search-35B](https://arxiv.org/abs/2612.28290) aus Qwen3.5-35B-A3B in einer lokalen Suchumgebung mit 645 Millionen Dokumenten trainiert und erreichen 85,6% auf Live-BrowseComp sowie 88,0% auf DeepSearchQA.",
+      "Indem eigene Suchläufe neue, schwierigere Fragen erzeugen, spart das Verfahren teure Live-Web-APIs und bringt ein 35B-Modell auf Frontier-Niveau."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die Pipeline nutzt zwei Syntheseschleifen auf Basis verlinkter Wikipedia-Beweisgraphen. Eine schnelle Schleife liefert einfache Startbeispiele für überwachtes Vortraining, danach prüft eine zweite Schleife jeden Hinweis gegen die Quelle für asynchrones Verstärkungslernen.",
+      "Die Belohnung zählt nur korrekte Antworten anhand abgedeckter Fakten und erhaltener Belege nach Kontextkompression. Zwei RL-Runden steigern die interne Genauigkeit von 46,8% auf 73,1%, während Cirrus-Search-35B-M auf BrowseComp 89,1% und auf HLE mit Tools 59,4% erzielt."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Lokale Suchindizes für RL aufbauen",
+        "detail": "Live-Webabfragen im Post-Training durch einen festen lokalen Dokumentenindex ersetzen, um Kosten zu senken und Rewards zu stabilisieren."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Kontextkompression in Rewards prüfen",
+        "detail": "Suchagenten danach bewerten, ob komprimierte Zwischenzustände belegte Hinweise bewahren statt nur das Endformat zu testen."
+      }
+    ],
+    "watchOut": "Die synthetischen Aufgaben stützen sich auf englische Wikipedia-Graphen, sodass unordentliche Intranets oder andere Sprachen abweichen können."
+  },
+  "mentalModel": "Kompakte Suchagenten erreichen Frontier-Werte, wenn sie in einer großen lokalen Dokumenten-Sandbox an selbst erzeugten Aufgaben lernen.",
+  "sources": [
+    {
+      "name": "Miao, S., Xiong, X., Tang, Y., Wu, B., Li, P., & Yu, T. (2026, December 17). Training at the capability frontier: Self-improving search agents via policy-guided task synthesis (arXiv:2612.28290). arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.28290"
+    }
+  ]
+}

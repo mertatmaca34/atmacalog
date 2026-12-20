@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-513",
+  "translationKey": "cirrus-search-35b-self-improving-local-rl-browsecomp-2026",
+  "lang": "en",
+  "slug": "cirrus-search-35b-trains-over-645m-local-docs-to-hit-85-6-on-browsecomp",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "cirrus-search-35b trains on 645m local docs to reach 85.6% on browsecomp",
+  "title": "Cirrus-Search-35B Trains Over 645M Local Docs to Hit 85.6% on BrowseComp",
+  "subtitle": "Policy-guided task synthesis and offline RL over 645 million documents lift a 35B search agent to 89.1% in multi-agent mode.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Offline search RL scales at 35B",
+      "detail": "Cirrus-Search-35B trains from Qwen3.5-35B-A3B inside a 645M-document local simulator before live web runs."
+    },
+    "commoditized": {
+      "headline": "Paid live-search RL rollouts",
+      "detail": "Training multi-hop search policies against metered web APIs inflates compute costs and creates noisy non-stationary targets."
+    },
+    "newValue": {
+      "headline": "Policy-guided question synthesis",
+      "detail": "Agents generate harder verified clue-graph questions as their own search policy improves across asynchronous RL rounds."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers trained [Cirrus-Search-35B](https://arxiv.org/abs/2612.28290) from Qwen3.5-35B-A3B using a local search environment of 645 million documents, reaching 85.6% on live BrowseComp and 88.0% on DeepSearchQA.",
+      "Using its own search rollouts to synthesize harder verified questions cuts reliance on costly live web APIs while helping a compact 35B model rival frontier search agents."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The pipeline splits training into two synthesis loops backed by hyperlinked Wikipedia evidence graphs. A high-throughput loop builds warm-start supervised examples, then a verification-guided loop checks each clue against its source before running asynchronous reinforcement learning.",
+      "Outcome-gated rewards credit only correct answers based on claim coverage and context compression retention. Two RL rounds lift internal accuracy from 46.8% after supervised fine-tuning to 73.1%, while the multi-agent Cirrus-Search-35B-M reaches 89.1% on BrowseComp and 59.4% on text-only HLE with tools."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Mirror corpora for agent RL",
+        "detail": "Replace live search API calls during post-training with a frozen local index to cut rollout bills and stabilize reward signals."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Gate rewards on compressed context",
+        "detail": "Score long-horizon agents on whether summarized state preserves verified evidence rather than final answer formatting alone."
+      }
+    ],
+    "watchOut": "Synthetic tasks rely on English Wikipedia clue graphs and pre-indexed corpora, so noisy enterprise intranets or non-English web results may generalize differently."
+  },
+  "mentalModel": "Compact search agents can match frontier browsing scores by training on self-generated tasks inside a large local document sandbox.",
+  "sources": [
+    {
+      "name": "Miao, S., Xiong, X., Tang, Y., Wu, B., Li, P., & Yu, T. (2026, December 17). Training at the capability frontier: Self-improving search agents via policy-guided task synthesis (arXiv:2612.28290). arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.28290"
+    }
+  ]
+}

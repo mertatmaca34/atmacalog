@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-513",
+  "translationKey": "cirrus-search-35b-self-improving-local-rl-browsecomp-2026",
+  "lang": "es",
+  "slug": "cirrus-search-35b-entrena-en-645m-documentos-locales-y-logra-85-6-en-browsecomp",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "cirrus-search-35b entrena en 645m de documentos locales y logra 85,6% en browsecomp",
+  "title": "Cirrus-Search-35B Entrena en 645M de Documentos Locales y Logra 85,6% en BrowseComp",
+  "subtitle": "La síntesis de tareas guiada por política y el aprendizaje por refuerzo offline llevan a un agente de 35B al 89,1% en modo multiagente.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "RL offline de búsqueda escala en 35B",
+      "detail": "Cirrus-Search-35B parte de Qwen3.5-35B-A3B dentro de un simulador local de 645 millones de documentos."
+    },
+    "commoditized": {
+      "headline": "Entrenamiento con APIs web de pago",
+      "detail": "Ejecutar miles de búsquedas en vivo durante el refuerzo dispara costos y vuelve inestables las señales de recompensa."
+    },
+    "newValue": {
+      "headline": "Síntesis de preguntas guiada por política",
+      "detail": "El agente genera preguntas verificadas cada vez más difíciles conforme mejora su propia política entre rondas de RL."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio entrenó a [Cirrus-Search-35B](https://arxiv.org/abs/2612.28290) desde Qwen3.5-35B-A3B sobre un entorno local de 645 millones de documentos, alcanzando 85,6% en BrowseComp en vivo y 88,0% en DeepSearchQA.",
+      "Al usar sus propias búsquedas para sintetizar preguntas verificadas de mayor dificultad, un modelo compacto de 35B evita costosas APIs en vivo y compite con agentes de frontera."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El flujo divide la síntesis en dos bucles apoyados en grafos de evidencia de Wikipedia. Un bucle rápido genera ejemplos iniciales para ajuste supervisado y un bucle verificado comprueba cada pista contra su fuente antes de lanzar aprendizaje por refuerzo asíncrono.",
+      "La recompensa solo premia respuestas correctas según cobertura de afirmaciones y retención tras comprimir el contexto. Dos rondas de RL suben la precisión interna de 46,8% a 73,1%, mientras Cirrus-Search-35B-M llega a 89,1% en BrowseComp y 59,4% en HLE de texto con herramientas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mes",
+        "title": "Replicar índices locales para RL",
+        "detail": "Sustituir consultas web en vivo durante el postentrenamiento por un índice local congelado para bajar costos y estabilizar recompensas."
+      },
+      {
+        "timeframe": "T1 2027",
+        "title": "Evaluar retención al comprimir contexto",
+        "detail": "Medir en agentes largos si el resumen intermedio conserva pistas verificadas en lugar de calificar solo el formato final."
+      }
+    ],
+    "watchOut": "Las tareas sintéticas usan grafos de Wikipedia en inglés y corpus preindexados, por lo que intranets ruidosas u otros idiomas pueden generalizar distinto."
+  },
+  "mentalModel": "Agentes de búsqueda compactos igualan puntuaciones de frontera cuando entrenan con tareas autogeneradas sobre un corpus local masivo.",
+  "sources": [
+    {
+      "name": "Miao, S., Xiong, X., Tang, Y., Wu, B., Li, P., & Yu, T. (2026, December 17). Training at the capability frontier: Self-improving search agents via policy-guided task synthesis (arXiv:2612.28290). arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.28290"
+    }
+  ]
+}

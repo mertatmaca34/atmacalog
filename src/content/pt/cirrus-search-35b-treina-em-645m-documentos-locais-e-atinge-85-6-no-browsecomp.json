@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-513",
+  "translationKey": "cirrus-search-35b-self-improving-local-rl-browsecomp-2026",
+  "lang": "pt",
+  "slug": "cirrus-search-35b-treina-em-645m-documentos-locais-e-atinge-85-6-no-browsecomp",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "cirrus-search-35b treina em 645m documentos locais e atinge 85,6% no browsecomp",
+  "title": "Cirrus-Search-35B Treina em 645M de Documentos Locais e Atinge 85,6% no BrowseComp",
+  "subtitle": "Síntese de tarefas guiada por política e RL offline levam um agente de busca de 35B a 89,1% em modo multiagente.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "RL offline de busca escala em 35B",
+      "detail": "Cirrus-Search-35B parte do Qwen3.5-35B-A3B em um simulador local de 645 milhões de documentos."
+    },
+    "commoditized": {
+      "headline": "Treinar RL com APIs web pagas",
+      "detail": "Rodar buscas ao vivo durante o pós-treino encarece execuções e introduz sinais de recompensa instáveis."
+    },
+    "newValue": {
+      "headline": "Síntese de perguntas guiada por política",
+      "detail": "O agente cria perguntas verificadas mais difíceis conforme sua política evolui entre rodadas assíncronas de RL."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores treinaram o [Cirrus-Search-35B](https://arxiv.org/abs/2612.28290) a partir do Qwen3.5-35B-A3B em um ambiente local com 645 milhões de documentos, atingindo 85,6% no BrowseComp ao vivo e 88,0% no DeepSearchQA.",
+      "Ao usar suas próprias buscas para gerar perguntas verificadas mais complexas, um modelo compacto de 35B dispensa APIs web caras e rivaliza com agentes de fronteira."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O fluxo divide a síntese em dois ciclos apoiados em grafos de evidências da Wikipédia. Um ciclo rápido prepara exemplos iniciais para ajuste supervisionado e outro ciclo confere cada pista na fonte antes do aprendizado por reforço assíncrono.",
+      "A recompensa só pontua respostas corretas conforme cobertura das evidências e retenção após compressão de contexto. Duas rodadas de RL elevam a acurácia interna de 46,8% para 73,1%, e o Cirrus-Search-35B-M alcança 89,1% no BrowseComp e 59,4% no HLE textual com ferramentas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mês",
+        "title": "Usar índice local para treinar RL",
+        "detail": "Trocar chamadas web ao vivo no pós-treino por um corpus local congelado para cortar custos e estabilizar recompensas."
+      },
+      {
+        "timeframe": "1º Trim 2027",
+        "title": "Medir retenção após compressão",
+        "detail": "Avaliar se resumos intermediários de agentes longos mantêm fatos verificados em vez de testar apenas a resposta final."
+      }
+    ],
+    "watchOut": "As tarefas sintéticas dependem de grafos da Wikipédia em inglês e acervos indexados, podendo generalizar menos em intranets ruidosas."
+  },
+  "mentalModel": "Agentes de busca compactos igualam escores de fronteira ao treinar em tarefas autogeradas dentro de um amplo corpus local.",
+  "sources": [
+    {
+      "name": "Miao, S., Xiong, X., Tang, Y., Wu, B., Li, P., & Yu, T. (2026, December 17). Training at the capability frontier: Self-improving search agents via policy-guided task synthesis (arXiv:2612.28290). arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.28290"
+    }
+  ]
+}
