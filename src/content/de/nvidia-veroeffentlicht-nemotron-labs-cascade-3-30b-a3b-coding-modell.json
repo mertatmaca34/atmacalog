@@ -1,0 +1,113 @@
+{
+  "id": "SIG-2026-520",
+  "translationKey": "nvidia-nemotron-labs-cascade-3-30b-a3b-launch-2026",
+  "lang": "de",
+  "slug": "nvidia-veroeffentlicht-nemotron-labs-cascade-3-30b-a3b-coding-modell",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "nvidia veroeffentlicht offenes 30b-a3b coding-modell nemotron-labs cascade-3",
+  "title": "NVIDIA veröffentlicht offenes Coding-Modell Nemotron-Labs-Cascade-3-30B-A3B",
+  "subtitle": "Das hybride Mamba-MoE-Modell aktiviert nur 3B Parameter und nutzt ein 1M-Kontextfenster auf einer GPU.",
+  "sourcePlatforms": [
+    "NVIDIA",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "verdict": {
+    "score": "Pending AA · 3B Aktiv",
+    "label": "Kompakt-Coding-Agentenprofil",
+    "summary": "Erreicht 75,7% auf SWE-bench Verified und 85,3% auf Terminal-Bench 2.1 bei 3B aktiven Parametern; AA Index v5 steht noch aus.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "31,6B gesamt · 3B aktiv Hybrid-MoE"
+      },
+      {
+        "metric": "SWE-bench Verified",
+        "candidate": "75,7%",
+        "baseline": "Qwen3.6 35B-A3B: 73,4%"
+      },
+      {
+        "metric": "Terminal-Bench 2.1",
+        "candidate": "85,3%",
+        "baseline": "Qwen4 35B-A3B: 85,7%"
+      },
+      {
+        "metric": "NL2Repo & CyberGym",
+        "candidate": "55,6% / 74,5%",
+        "baseline": "Qwen3.8 27B: 42,3% / 73,6%"
+      },
+      {
+        "metric": "Kontext & Lizenz",
+        "candidate": "1M ctx · OpenMDW-1.1",
+        "baseline": "Single-GPU vLLM & Claude Code bereit"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NVIDIA öffnet Cascade-3-Gewichte am 18. Dezember",
+      "detail": "Trainiert Nemotron-3 Nano über fast eine Million Coding-, Terminal- und Cybersicherheits-Umgebungen."
+    },
+    "commoditized": {
+      "headline": "Teure Frontier-APIs für Repository-Suche und Testschleifen",
+      "detail": "Spärlich aktivierte MoE-Modelle bewältigen Millionen-Token-Codebasen jetzt direkt auf lokaler Hardware."
+    },
+    "newValue": {
+      "headline": "Multi-Domain-Destillation auf einer einzelnen Unternehmens-GPU",
+      "detail": "Teams betreiben Claude Code, OpenCode und OpenHands lokal unter der OpenMDW-1.1-Lizenz."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "NVIDIA Research hat am 18. Dezember [Nemotron-Labs-Cascade-3](https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/) veröffentlicht, ein offenes 31,6B-MoE-Modell mit rund 3B aktiven Parametern pro Token.",
+      "Trainiert in fast einer Million Software-, Terminal-, Sicherheits- und 3D-Umgebungen bringt es agentisches Coding im Repository-Maßstab auf einzelne GPUs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Bisher mussten Teams zwischen kleinen lokalen Modellen und teuren Multi-GPU-Clustern wählen. Cascade-3 kombiniert 23 Mamba-, 23 MoE- und 6 Attention-Schichten für 1.048.576 Token Kontext bei geringem Rechenbedarf.",
+      "Durch Cascade-Reinforcement-Learning und On-Policy-Destillation auf [Hugging Face](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) erreicht das Modell das Niveau deutlich größerer Open-Weight-Systeme in Code-Reparatur und Cyberabwehr.",
+      "Native Profile für vLLM, Claude Code, OpenCode und OpenHands ermöglichen den direkten Einsatz in bestehenden Entwickler-Pipelines."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Cascade-3 im eigenen Agent-Harness testen",
+        "detail": "Starte das OpenMDW-1.1-Modell über vLLM mit dem nano_v3-Parser und vergleiche Patch-Raten mit Cloud-APIs."
+      },
+      {
+        "timeframe": "Routing",
+        "title": "Lange Code-Scans und Shell-Retries lokal auslagern",
+        "detail": "Leite Kontext-Scans an Cascade-3 und behalte Cloud-Modelle für finale Architekturprüfungen vor."
+      }
+    ],
+    "watchOut": "AA-Index-v5-Werte stehen noch aus, der vollständige Trainingsbericht fehlt noch und ohne Werkzeuge sinkt HLE auf 15,4%."
+  },
+  "mentalModel": "Hybride Modelle mit 3B aktiven Parametern bringen agentisches Coding mit Millionen-Kontext auf eine einzelne GPU.",
+  "sources": [
+    {
+      "name": "Chen, Y., Chen, Y., Dai, W., Lam, G., Lee, C., & Ping, W. (2026, December 18). Nemotron-Labs Cascade-3: Open 30B-A3B agentic coding model. NVIDIA Research.",
+      "type": "Official Model Release",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+    },
+    {
+      "name": "NVIDIA. (2026, December 18). nvidia/Nemotron-Labs-Cascade-3-30B-A3B model card [OpenMDW-1.1 license]. Hugging Face.",
+      "type": "Open-Weight Release",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+    }
+  ]
+}

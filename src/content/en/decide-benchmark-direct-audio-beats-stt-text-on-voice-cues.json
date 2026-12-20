@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-525",
+  "translationKey": "decide-benchmark-production-voice-ai-calls-2026",
+  "lang": "en",
+  "slug": "decide-benchmark-direct-audio-beats-stt-text-on-voice-cues",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "gundemTitle": "decide benchmark of 570 real ai calls shows stt pipelines score 2.1% on vocal cues",
+  "title": "DECIDE Benchmark Shows Speech-to-Text Voice Agents Collapse on Acoustic Call Cues",
+  "subtitle": "Across 4,867 questions from 570 live calls, direct-audio decision models score 69.8% on vocal traits while ASR pipelines drop to 2.1%.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Production Call Corpus"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "DECIDE benchmarks 25 voice-decision models across 570 production calls",
+      "detail": "Evaluates 19 direct-audio and 6 STT-plus-text systems on 4,867 human-adjudicated call decisions."
+    },
+    "commoditized": {
+      "headline": "Running blind ASR-to-text cascades for every live call decision",
+      "detail": "Five of six transcription-only pipelines scored zero percent on caller emotion, speaker count, and noise."
+    },
+    "newValue": {
+      "headline": "Low-latency direct-audio decision models paired with graph routing",
+      "detail": "Specialized audio models match text semantics while running under 500 ms per live decision step."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Published December 17, the [DECIDE benchmark](https://arxiv.org/abs/2612.28106) tested 25 models across 4,867 decisions clipped from 570 production AI-human calls in banking, sales, and recruiting.",
+      "Direct-audio models averaged 64.4% overall versus 37.8% for speech-to-text pipelines, driven by a 69.8% to 2.1% gap on vocal emotion, background noise, and speaker cues."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Most enterprise voice bots transcribe speech first and pass plain text to an LLM, stripping away tone and acoustic context. Across 1,886 voice-property questions in [the benchmark results](https://arxiv.org/html/2612.28106v1), five of six STT-plus-text systems scored 0%, pulling the category average down to 2.1%.",
+      "Crucially, dropping transcription did not hurt business reasoning. Direct-audio models matched text pipelines on business intent (63.5% vs. 63.2%) and conversation-graph routing (57.5% vs. 58.0%).",
+      "Latency still separates production-ready models from large multimodal APIs: Tazo Large led with 71.70 DBS at 474 ms, whereas Gemini 2.5 Flash hit 77.83% accuracy at 5,352 ms."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit where voice bots lose emotion or interruption signals",
+        "detail": "Inspect production call logs for misrouted handoffs caused by transcription stripping caller frustration or overlapping speakers."
+      },
+      {
+        "timeframe": "Architecture",
+        "title": "Benchmark direct-audio decision routers under 500 ms budgets",
+        "detail": "Test compact audio-native decision models on turn-taking and escalation before paying multimodal latency penalties."
+      }
+    ],
+    "watchOut": "The corpus covers English (80%) and Hindi (20%) enterprise calls on arXiv, leaving low-resource languages and medical triage calls untested."
+  },
+  "mentalModel": "Transcribing live calls before making agent decisions throws away vocal cues that direct-audio routers read under half a second.",
+  "sources": [
+    {
+      "name": "Pare, H., Jain, N., Patnala, J. S., Singh, S. K., & Batra, S. (2026, December 17). DECIDE benchmark: Decision evaluation in calls. arXiv.",
+      "type": "Empirical Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.28106"
+    },
+    {
+      "name": "Pare, H., Jain, N., Patnala, J. S., Singh, S. K., & Batra, S. (2026, December 17). DECIDE benchmark HTML manuscript (arXiv:2612.28106v1). arXiv.",
+      "type": "Technical Manuscript",
+      "url": "https://arxiv.org/html/2612.28106v1"
+    }
+  ]
+}

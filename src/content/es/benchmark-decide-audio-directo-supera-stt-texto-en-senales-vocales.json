@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-525",
+  "translationKey": "decide-benchmark-production-voice-ai-calls-2026",
+  "lang": "es",
+  "slug": "benchmark-decide-audio-directo-supera-stt-texto-en-senales-vocales",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-17",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "gundemTitle": "benchmark decide en 570 llamadas reales muestra que stt cae a 2,1% en senales vocales",
+  "title": "El benchmark DECIDE revela que los agentes de voz por transcripción fallan en señales acústicas",
+  "subtitle": "En 4.867 preguntas de 570 llamadas reales, el audio directo logra 69,8% en rasgos vocales frente al 2,1% de tuberías ASR.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Production Call Corpus"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "DECIDE evalúa 25 modelos de decisión sobre 570 llamadas en producción",
+      "detail": "Compara 19 sistemas de audio directo y 6 de transcripción más texto en 4.867 decisiones validadas."
+    },
+    "commoditized": {
+      "headline": "Usar cascadas ciegas de voz a texto en cada decisión de llamada",
+      "detail": "Cinco de seis sistemas basados en transcripción sacaron cero por ciento en emoción, ruido y conteo de hablantes."
+    },
+    "newValue": {
+      "headline": "Modelos de decisión en audio directo bajo 500 ms",
+      "detail": "Igualan la lógica semántica del texto mientras conservan tono y pausas en tiempo real."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Publicado el 17 de diciembre, el [benchmark DECIDE](https://arxiv.org/abs/2612.28106) midió 25 modelos sobre 4.867 decisiones extraídas de 570 llamadas reales entre agentes de IA y personas.",
+      "Los modelos de audio directo promediaron 64,4% frente al 37,8% de texto transcrito, con una brecha de 69,8% contra 2,1% en emoción vocal, ruido y número de voces."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La mayoría de los bots telefónicos transcribe primero el audio y envía texto plano al modelo, perdiendo matices acústicos clave. En las 1.886 preguntas de rasgos vocales de [los resultados](https://arxiv.org/html/2612.28106v1), cinco de seis flujos STT más texto marcaron 0%.",
+      "Prescindir de la transcripción tampoco perjudicó la lógica de negocio: el audio directo empató en intención comercial (63,5% frente a 63,2%) y enrutamiento (57,5% frente a 58,0%).",
+      "La latencia marca la viabilidad real: Tazo Large lideró con 71,70 DBS en 474 ms, mientras Gemini 2.5 Flash alcanzó 77,83% de acierto pero tardó 5.352 ms."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Detectar dónde la transcripción borra señales de tono o cortes",
+        "detail": "Revisa llamadas fallidas donde el bot ignoró frustración del cliente o interrupciones simultáneas."
+      },
+      {
+        "timeframe": "Arquitectura",
+        "title": "Medir enrutadores de audio directo por debajo de 500 ms",
+        "detail": "Evalúa modelos compactos nativos de audio para turnos y derivaciones sin asumir latencias de varios segundos."
+      }
+    ],
+    "watchOut": "El conjunto evalúa llamadas comerciales en inglés (80%) e hindi (20%) en un preprint de arXiv, sin cubrir otros idiomas ni urgencias médicas."
+  },
+  "mentalModel": "Transcribir llamadas antes de decidir elimina las señales acústicas que los modelos de audio directo leen en medio segundo.",
+  "sources": [
+    {
+      "name": "Pare, H., Jain, N., Patnala, J. S., Singh, S. K., & Batra, S. (2026, December 17). DECIDE benchmark: Decision evaluation in calls. arXiv.",
+      "type": "Empirical Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.28106"
+    },
+    {
+      "name": "Pare, H., Jain, N., Patnala, J. S., Singh, S. K., & Batra, S. (2026, December 17). DECIDE benchmark HTML manuscript (arXiv:2612.28106v1). arXiv.",
+      "type": "Technical Manuscript",
+      "url": "https://arxiv.org/html/2612.28106v1"
+    }
+  ]
+}
