@@ -300,16 +300,20 @@ const REGISTRY_EXTRACTION_SCHEMA = {
   required: ['isNewModelLaunch', 'name', 'shortName', 'lab', 'aaIndexScore', 'effortLabel', 'highlightEn'],
 };
 
-function modelNamesMatch(a, b) {
+export function modelNamesMatch(a, b) {
   const na = normalizeModelKey(a);
   const nb = normalizeModelKey(b);
   if (!na || !nb) return false;
   if (na === nb) return true;
   // Match parenthetical/variant suffixes (e.g., "GPT-Live-1.2" vs "GPT-Live-1.2 (Astra, high)")
+  // while rejecting version collisions (e.g., "GPT-Live-1" vs "GPT-Live-1.2" or "Kling 4.0" vs "Kling 4.5").
   const short = na.length <= nb.length ? na : nb;
   const long = na.length <= nb.length ? nb : na;
   const tokens = short.split(' ').filter((w) => w.length >= 2 || /^\d+$/.test(w));
-  if (tokens.length >= 2 && long.startsWith(short + ' ')) return true;
+  if (tokens.length >= 2 && long.startsWith(short + ' ')) {
+    const rest = long.slice(short.length + 1);
+    if (!/^(?:\d|v\d)/i.test(rest)) return true;
+  }
   return false;
 }
 

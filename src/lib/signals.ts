@@ -67,6 +67,12 @@ let cachedAllSignals: SignalData[] | null = null;
 let cachedSignalsByLang: Map<Lang, SignalData[]> | null = null;
 let cachedLangSwitchByKey: Map<string, Record<Lang, string>> | null = null;
 
+export function getSignalSeq(id: string): number {
+  const m = /^SIG-(\d{4})-(\d+)$/i.exec(String(id || '').trim());
+  if (!m) return 0;
+  return Number(m[1]) * 1_000_000 + Number(m[2]);
+}
+
 export async function getAllSignals(): Promise<SignalData[]> {
   if (import.meta.env.PROD && cachedAllSignals) return cachedAllSignals;
   const entries = await getCollection('signals');
@@ -75,9 +81,9 @@ export async function getAllSignals(): Promise<SignalData[]> {
     .sort(
       (a, b) =>
         b.publishedAt.localeCompare(a.publishedAt) ||
+        getSignalSeq(b.id) - getSignalSeq(a.id) ||
         b.importanceScore - a.importanceScore ||
-        STRENGTH_RANK[b.signalStrength] - STRENGTH_RANK[a.signalStrength] ||
-        a.id.localeCompare(b.id)
+        STRENGTH_RANK[b.signalStrength] - STRENGTH_RANK[a.signalStrength]
     );
   if (import.meta.env.PROD) {
     cachedAllSignals = sorted;
@@ -108,7 +114,7 @@ export function getGundemSignals(signals: SignalData[]): SignalData[] {
       b.publishedAt.localeCompare(a.publishedAt) ||
       b.importanceScore - a.importanceScore ||
       STRENGTH_RANK[b.signalStrength] - STRENGTH_RANK[a.signalStrength] ||
-      a.id.localeCompare(b.id)
+      getSignalSeq(b.id) - getSignalSeq(a.id)
   );
 }
 

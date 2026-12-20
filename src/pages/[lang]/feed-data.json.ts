@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { formatSignalDate, SUPPORTED_LANGS, UI, type Lang } from '../../i18n/ui';
 import {
   getAllSignals,
+  getSignalSeq,
   getSignalsByLang,
   getSubtopicsByTranslationKey,
   STRENGTH_RANK,
@@ -22,6 +23,7 @@ export const GET: APIRoute = async ({ params }) => {
 
   const items = langSignals.map((s) => ({
     k: s.translationKey,
+    seq: getSignalSeq(s.id),
     s: s.slug,
     t: s.title,
     sub: s.subtitle,

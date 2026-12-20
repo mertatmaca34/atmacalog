@@ -32,6 +32,7 @@ import {
 import {
   detectModelModality,
   looksLikeModelLaunchSignal,
+  modelNamesMatch,
   syncExistingPendingModelsWithAa,
   upsertModelRegistryEntry,
 } from './model-registry.mjs';
@@ -580,6 +581,10 @@ assert.equal(s2sParsed[0].elo, 88);
 assert.equal(s2sParsed[0].released, '1.40s');
 assert.equal(s2sParsed[0].pricing, '$7.50/hr');
 assert.equal(s2sParsed[1].lab, 'xAI');
+
+assert.equal(modelNamesMatch('GPT-Live-1 (Astra, medium)', 'GPT-Live-1.2 (Astra, high)'), false);
+assert.equal(modelNamesMatch('Kling 4.0', 'Kling 4.5 Preview'), false);
+assert.equal(modelNamesMatch('GPT-Live-1.2 Voice Model', 'GPT-Live-1.2 (Astra, high)'), true);
 
 // 14. Full 6-language content validation parity + ai-models-registry.json
 const validation = validateAllContent();

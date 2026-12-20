@@ -249,6 +249,7 @@ const t = UI[lang];
         art.setAttribute('data-signal-card', '');
         art.setAttribute('data-tkey', it.k);
         art.setAttribute('data-published', it.dt);
+        art.setAttribute('data-signal-seq', String(it.seq || 0));
         art.setAttribute('data-importance-score', String(it.sc));
         art.setAttribute('data-strength-rank', String(it.srRank || 1));
         art.setAttribute('data-profession', it.p);
@@ -648,6 +649,8 @@ const t = UI[lang];
         allCards.sort((a, b) => {
           const da = a.getAttribute('data-published') || '';
           const db = b.getAttribute('data-published') || '';
+          const seqA = Number(a.getAttribute('data-signal-seq') || 0);
+          const seqB = Number(b.getAttribute('data-signal-seq') || 0);
           const sca = Number(a.getAttribute('data-importance-score') || 0);
           const scb = Number(b.getAttribute('data-importance-score') || 0);
           const sa = Number(a.getAttribute('data-strength-rank') || 0);
@@ -657,11 +660,13 @@ const t = UI[lang];
             if (scb !== sca) return scb - sca;
             const dateDesc = db.localeCompare(da);
             if (dateDesc !== 0) return dateDesc;
+            if (seqB !== seqA) return seqB - seqA;
             return sb - sa;
           }
 
           const dateDiff = activeSort === 'newest' ? db.localeCompare(da) : da.localeCompare(db);
           if (dateDiff !== 0) return dateDiff;
+          if (seqB !== seqA) return activeSort === 'newest' ? seqB - seqA : seqA - seqB;
           if (scb !== sca) return scb - sca;
           return sb - sa;
         });
