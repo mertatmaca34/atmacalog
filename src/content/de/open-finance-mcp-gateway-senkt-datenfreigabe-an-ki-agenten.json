@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-533",
+  "translationKey": "open-finance-mcp-consent-gateway-privacy-tiers-2026",
+  "lang": "de",
+  "slug": "open-finance-mcp-gateway-senkt-datenfreigabe-an-ki-agenten",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "gundemTitle": "open-finance-mcp-gateway halbiert haendlerdaten-lecks bei hoeherem erfolg",
+  "title": "Open-Finance-MCP-Gateway senkt Datenfreigabe an KI-Agenten bei höherer Aufgabenquote",
+  "subtitle": "In 4.200 Bankläufen entfernte die gestufte Datenminimierung Identitätsdaten und übertraf rohe Bank-APIs auf Stufe L1.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Open Finance MCP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Studie prüft Bank-Consent-Gateway über 4.200 Agentenläufe",
+      "detail": "Ein anbieterseitiger MCP-Server erzwingt die Stufen L1, L3 und L5 strikt serverseitig."
+    },
+    "commoditized": {
+      "headline": "Vollständige Kontoumsätze ungefiltert an KI-Assistenten senden",
+      "detail": "Rohe API-Antworten geben Identität, Kontaktdaten und fremde Händler preis."
+    },
+    "newValue": {
+      "headline": "Serverseitige Vorberechnung nach gewählter Einwilligungsstufe",
+      "detail": "Stufe L1 hob die Erfolgsquote von 94,2% auf 97,6% bei halbierten Händlerdaten."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine am 18. Dezember erschienene [Open-Finance-Studie](https://arxiv.org/abs/2612.31188v1) testete ein bankseitiges MCP-Consent-Gateway über 4.200 Läufe mit DeepSeek V4.1 Flash und Kimi K3 an synthetischen Konten.",
+      "Gestufte Datenminimierung steigerte die Erfolgsquote auf Stufe L1 auf 97,6% gegenüber 94,2% per Roh-API, unterdrückte Identitätsdaten und halbierte offengelegte Händlernamen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Verknüpfen Nutzer Bankkonten mit Assistenten, liefern offene APIs meist sämtliche Einzelbuchungen aus. Das Gateway berechnet Summen innerhalb einer geschützten Grenze und gibt je nach Zustimmung nur L1 (Auswahlzeilen), L3 (Monatskategorien ohne Händler und Datum) oder L5 (nur Gesamtsummen) frei.",
+      "Der Aufgabenerfolg hing stärker von der Freigaberegel als vom Sprachmodell ab. Auf Stufe L3 drangen keine Händlernamen oder Daten nach außen bei 64,2% Abschlussquote, doch fanden die Agenten zwei indirekte Schleichwege zur Rückrechnung gesperrter Werte."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Architektur",
+        "title": "Aggregationen hinter ein bankseitiges MCP-Gateway verlagern",
+        "detail": "Summen und Kategorien im geschützten Backend berechnen, statt komplette Transaktionslisten an Client-Agenten zu schicken."
+      },
+      {
+        "timeframe": "Compliance",
+        "title": "Indirekte Rückschlüsse über Stufengrenzen prüfen",
+        "detail": "Testen, ob Kombinationen aus Kategoriewerten und Trefferzahlen versteckte Händler oder Buchungsdaten rekonstruierbar machen."
+      }
+    ],
+    "watchOut": "Die Tests liefen über 20 synthetische Kundenprofile statt echter Bankkonten und ließen zwei indirekte Rückschlusswege offen."
+  },
+  "mentalModel": "Datenminimierung im Open Banking gehört in das anbieterseitige Gateway und darf nicht vom Wohlverhalten des Agenten abhängen.",
+  "sources": [
+    {
+      "name": "Abdul Sathar, S. R. (2026, December 18). Reveal only what is needed: A consent gateway for sharing financial data with AI agents in open finance. arXiv.",
+      "type": "Privacy Architecture & Agent Benchmark",
+      "url": "https://arxiv.org/abs/2612.31188v1"
+    }
+  ]
+}

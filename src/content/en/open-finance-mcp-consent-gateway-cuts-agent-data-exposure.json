@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-533",
+  "translationKey": "open-finance-mcp-consent-gateway-privacy-tiers-2026",
+  "lang": "en",
+  "slug": "open-finance-mcp-consent-gateway-cuts-agent-data-exposure",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "gundemTitle": "open-finance mcp gateway halves merchant leaks while lifting task completion",
+  "title": "Open-Finance MCP Consent Gateway Cuts Agent Data Exposure While Lifting Task Completion",
+  "subtitle": "Tested across 4,200 banking runs, tiered data minimization stripped identity fields and outperformed raw bank APIs at L1.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Open Finance MCP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Consent gateway study benchmarks 4,200 open-banking agent runs",
+      "detail": "Provider-side MCP server enforces L1, L3, and L5 privacy tiers regardless of prompts."
+    },
+    "commoditized": {
+      "headline": "Dumping raw bank transaction feeds into consumer AI agents",
+      "detail": "Unfiltered API payloads expose full identities, contacts, and unrelated merchants."
+    },
+    "newValue": {
+      "headline": "Provider-enforced privacy tiers computed inside a trusted boundary",
+      "detail": "Tier L1 raised completion from 94.2% to 97.6% while halving merchant exposure."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A December 18 [open-finance consent study](https://arxiv.org/abs/2612.31188v1) tested a bank-side Model Context Protocol gateway across 4,200 runs using DeepSeek V4.1 Flash and Kimi K3 on synthetic customer accounts.",
+      "Enforcing user-chosen minimization tiers lifted L1 task completion to 97.6% versus 94.2% on raw APIs while blocking all identity details and cutting merchant exposure roughly in half."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "When consumers link bank accounts to AI assistants, raw open-banking APIs typically hand over every transaction even for narrow questions. The proposed gateway computes aggregates inside a trusted boundary and caps responses at L1 (selected records), L3 (monthly categories without merchants or dates), or L5 (totals only).",
+      "Task success depended more on the consent policy than on the underlying model. At L3, agents received zero merchant names or exact dates while still finishing 64.2% of tasks, though agents also discovered two indirect routes to infer withheld values, showing that minimization still needs inference checks."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Architecture",
+        "title": "Move financial aggregations behind provider-side MCP gates",
+        "detail": "Compute monthly sums and category rollups inside the bank boundary instead of shipping full transaction ledgers to client agents."
+      },
+      {
+        "timeframe": "Compliance",
+        "title": "Audit residual inference paths across tiered API responses",
+        "detail": "Test whether combinations of category totals and record counts let agents reconstruct masked merchants or exact dates."
+      }
+    ],
+    "watchOut": "Evaluations ran on 20 synthetic customer profiles across 12 tasks rather than live bank customers, and two indirect inference leaks remained."
+  },
+  "mentalModel": "Provider-side consent gateways enforce data minimization far more reliably than trusting client AI agents to self-filter.",
+  "sources": [
+    {
+      "name": "Abdul Sathar, S. R. (2026, December 18). Reveal only what is needed: A consent gateway for sharing financial data with AI agents in open finance. arXiv.",
+      "type": "Privacy Architecture & Agent Benchmark",
+      "url": "https://arxiv.org/abs/2612.31188v1"
+    }
+  ]
+}

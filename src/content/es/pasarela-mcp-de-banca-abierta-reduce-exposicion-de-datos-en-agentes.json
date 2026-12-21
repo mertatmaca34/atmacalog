@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-533",
+  "translationKey": "open-finance-mcp-consent-gateway-privacy-tiers-2026",
+  "lang": "es",
+  "slug": "pasarela-mcp-de-banca-abierta-reduce-exposicion-de-datos-en-agentes",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "gundemTitle": "pasarela mcp bancaria reduce fugas a la mitad y mejora tareas",
+  "title": "Pasarela MCP de consentimiento en banca abierta reduce la exposición de datos y mejora tareas",
+  "subtitle": "Probada en 4.200 ejecuciones bancarias, la minimización por niveles eliminó datos de identidad y superó a la API sin filtros.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Open Finance MCP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Estudio evalúa una pasarela MCP bancaria en 4.200 ejecuciones",
+      "detail": "El servidor del banco aplica niveles L1, L3 y L5 sin depender del prompt del agente."
+    },
+    "commoditized": {
+      "headline": "Entregar el historial bancario completo a asistentes de IA",
+      "detail": "Las respuestas sin filtro exponen identidad, contacto y comercios irrelevantes."
+    },
+    "newValue": {
+      "headline": "Agregación previa en frontera segura según nivel de consentimiento",
+      "detail": "El nivel L1 subió el éxito del 94,2% al 97,6% reduciendo comercios a la mitad."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un [estudio de banca abierta](https://arxiv.org/abs/2612.31188v1) del 18 de diciembre probó una pasarela MCP del lado bancario en 4.200 ejecuciones con DeepSeek V4.1 Flash y Kimi K3 sobre cuentas sintéticas.",
+      "Aplicar niveles de minimización elegidos por el usuario elevó el éxito en L1 al 97,6% frente al 94,2% de la API cruda, bloqueando datos de identidad y reduciendo comercios a la mitad."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Cuando un usuario conecta su banco a un asistente, las APIs abiertas suelen enviar cada movimiento completo. La pasarela calcula totales dentro de una frontera segura y limita la salida a L1 (registros puntuales), L3 (categorías mensuales sin comercio ni fecha) o L5 (solo totales).",
+      "El éxito de las tareas dependió más de la política de privacidad que del modelo usado. En L3 no se filtró ningún comercio ni fecha exacta y los agentes completaron el 64,2% de tareas, aunque lograron inferir valores ocultos por dos vías indirectas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Arquitectura",
+        "title": "Mover cálculos financieros detrás de pasarelas MCP bancarias",
+        "detail": "Procesar sumas mensuales y categorías dentro del proveedor en lugar de enviar historiales completos al agente."
+      },
+      {
+        "timeframe": "Cumplimiento",
+        "title": "Auditar inferencias indirectas entre respuestas agregadas",
+        "detail": "Comprobar si combinar totales por categoría permite deducir comercios o fechas ocultadas por el nivel de permiso."
+      }
+    ],
+    "watchOut": "La prueba usó 20 perfiles sintéticos y 12 tareas sin datos reales en producción, y dejó abiertas dos rutas de inferencia indirecta."
+  },
+  "mentalModel": "La minimización de datos bancarios debe imponerse en la pasarela del proveedor y no confiarse al filtro del agente.",
+  "sources": [
+    {
+      "name": "Abdul Sathar, S. R. (2026, December 18). Reveal only what is needed: A consent gateway for sharing financial data with AI agents in open finance. arXiv.",
+      "type": "Privacy Architecture & Agent Benchmark",
+      "url": "https://arxiv.org/abs/2612.31188v1"
+    }
+  ]
+}

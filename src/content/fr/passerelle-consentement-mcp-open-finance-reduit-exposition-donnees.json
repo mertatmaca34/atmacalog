@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-533",
+  "translationKey": "open-finance-mcp-consent-gateway-privacy-tiers-2026",
+  "lang": "fr",
+  "slug": "passerelle-consentement-mcp-open-finance-reduit-exposition-donnees",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "gundemTitle": "une passerelle mcp bancaire divise par deux la fuite de donnees",
+  "title": "Une passerelle MCP de consentement en open finance réduit l'exposition aux agents",
+  "subtitle": "Testée sur 4 200 exécutions bancaires, la minimisation par paliers supprime les identités et dépasse l'API brute en L1.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Open Finance MCP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Banc d'essai d'une passerelle MCP bancaire sur 4 200 requêtes",
+      "detail": "Le serveur côté banque impose les paliers L1, L3 et L5 quel que soit le prompt."
+    },
+    "commoditized": {
+      "headline": "Exposer l'intégralité du relevé bancaire brut aux agents IA",
+      "detail": "Les API brutes divulguent identité, contacts et commerçants hors périmètre."
+    },
+    "newValue": {
+      "headline": "Calculs agrégés côté fournisseur selon le palier consenti",
+      "detail": "Le palier L1 monte le succès à 97,6% contre 94,2% en divisant l'exposition par deux."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une [étude en open finance](https://arxiv.org/abs/2612.31188v1) publiée le 18 décembre a testé une passerelle MCP côté banque sur 4 200 exécutions avec DeepSeek V4.1 Flash et Kimi K3 sur des comptes synthétiques.",
+      "Appliquer des paliers de minimisation a porté la réussite L1 à 97,6% contre 94,2% pour l'API brute tout en bloquant l'identité et en réduisant de moitié les noms de commerçants."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lorsque des clients relient leur banque à un assistant, les API ouvertes transmettent souvent chaque ligne d'opération. La passerelle calcule les agrégats dans une zone de confiance et limite la sortie à L1 (extraits choisis), L3 (catégories mensuelles sans enseigne ni date) ou L5 (totaux seuls).",
+      "La réussite dépendait davantage de la règle de consentement que du modèle employé. En L3, aucune enseigne ni date exacte n'a fuité tout en résolvant 64,2% des tâches, même si les agents ont trouvé deux voies indirectes pour déduire des valeurs masquées."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Architecture",
+        "title": "Déporter les agrégats derrière des passerelles MCP bancaires",
+        "detail": "Calculer totaux et catégories côté fournisseur au lieu d'envoyer le grand livre complet aux agents clients."
+      },
+      {
+        "timeframe": "Conformité",
+        "title": "Auditer les fuites par inférence entre paliers",
+        "detail": "Vérifier si le croisement des totaux par catégorie permet de deviner des enseignes ou dates normalement bloquées."
+      }
+    ],
+    "watchOut": "Les tests portent sur 20 profils synthétiques et 12 tâches sans données bancaires réelles, et deux chemins d'inférence indirecte subsistent."
+  },
+  "mentalModel": "La minimisation des données financières doit être verrouillée côté fournisseur plutôt que déléguée aux filtres du client IA.",
+  "sources": [
+    {
+      "name": "Abdul Sathar, S. R. (2026, December 18). Reveal only what is needed: A consent gateway for sharing financial data with AI agents in open finance. arXiv.",
+      "type": "Privacy Architecture & Agent Benchmark",
+      "url": "https://arxiv.org/abs/2612.31188v1"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-533",
+  "translationKey": "open-finance-mcp-consent-gateway-privacy-tiers-2026",
+  "lang": "pt",
+  "slug": "gateway-mcp-de-consentimento-em-open-finance-reduz-exposicao-de-dados",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "gundemTitle": "gateway mcp bancario reduz vazamento pela metade com mais acerto",
+  "title": "Gateway MCP de consentimento em open finance corta exposição de dados e eleva acertos",
+  "subtitle": "Testada em 4.200 execuções bancárias, a minimização por níveis bloqueou identidades e superou a API bruta no nível L1.",
+  "sourcePlatforms": [
+    "arXiv",
+    "Open Finance MCP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Estudo avalia gateway MCP bancário em 4.200 execuções",
+      "detail": "Servidor no lado do banco impõe níveis L1, L3 e L5 independente do agente."
+    },
+    "commoditized": {
+      "headline": "Enviar extratos bancários brutos completos para assistentes de IA",
+      "detail": "APIs sem filtro expõem identidade, contato e lojas irrelevantes para a pergunta."
+    },
+    "newValue": {
+      "headline": "Cálculo agregado no provedor conforme o nível consentido",
+      "detail": "O nível L1 subiu a conclusão para 97,6% ante 94,2% cortando lojistas pela metade."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um [estudo de open finance](https://arxiv.org/abs/2612.31188v1) de 18 de dezembro testou um gateway MCP no lado bancário em 4.200 execuções com DeepSeek V4.1 Flash e Kimi K3 em contas sintéticas.",
+      "Impor níveis de minimização elevou o acerto no nível L1 para 97,6% contra 94,2% na API bruta, ocultando identidade e reduzindo nomes de lojistas pela metade."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quando usuários conectam contas bancárias a assistentes, APIs abertas costumam entregar cada transação. O gateway proposto calcula totais em ambiente confiável e limita a saída a L1 (registros pontuais), L3 (categorias mensais sem loja ou data) ou L5 (apenas totais).",
+      "O sucesso das tarefas dependeu mais da política de consentimento do que do modelo usado. No nível L3, nenhuma loja ou data exata vazou com 64,2% de tarefas concluídas, embora agentes tenham achado duas rotas indiretas para deduzir valores ocultos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Arquitetura",
+        "title": "Computar agregados dentro do gateway MCP do provedor",
+        "detail": "Calcular somas mensais e categorias na borda do banco em vez de enviar todo o extrato ao agente cliente."
+      },
+      {
+        "timeframe": "Conformidade",
+        "title": "Auditar rotas de inferência indireta entre consultas",
+        "detail": "Testar se combinações de totais por categoria permitem reconstruir datas ou estabelecimentos bloqueados."
+      }
+    ],
+    "watchOut": "Os testes usaram 20 perfis sintéticos e 12 tarefas sem clientes reais, mantendo duas rotas indiretas de inferência ainda abertas."
+  },
+  "mentalModel": "A minimização de dados bancários precisa ser travada no gateway do provedor e nunca deixada ao filtro do agente.",
+  "sources": [
+    {
+      "name": "Abdul Sathar, S. R. (2026, December 18). Reveal only what is needed: A consent gateway for sharing financial data with AI agents in open finance. arXiv.",
+      "type": "Privacy Architecture & Agent Benchmark",
+      "url": "https://arxiv.org/abs/2612.31188v1"
+    }
+  ]
+}
