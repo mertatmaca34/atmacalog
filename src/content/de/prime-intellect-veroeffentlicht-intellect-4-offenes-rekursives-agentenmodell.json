@@ -1,0 +1,109 @@
+{
+  "id": "SIG-2026-526",
+  "translationKey": "prime-intellect-intellect-4-rlm-launch-2026",
+  "lang": "de",
+  "slug": "prime-intellect-veroeffentlicht-intellect-4-offenes-rekursives-agentenmodell",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "prime intellect veroeffentlicht offenes 284b agentenmodell intellect-4",
+  "title": "Prime Intellect veröffentlicht INTELLECT-4: Offenes 284B-Modell für rekursive Agenten",
+  "subtitle": "Das unter MIT-Lizenz auf DeepSeek-V4-Flash-Base trainierte 13B-aktiv-Modell nutzt Python für Aufgaben über 1M Tokens hinaus.",
+  "sourcePlatforms": [
+    "Prime Intellect",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "verdict": {
+    "score": "$0.10/$0.40 · 1M ctx",
+    "label": "Open-Weight-RLM-Überblick",
+    "summary": "Erreicht im Schnitt 54,3 % bei Langzeit-Agententests gegenüber 48,0 % für DeepSeek-V4-Flash-0731, wurde aber im eigenen Prime-Agent-Harness gemessen.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "284B gesamt · 13B aktiv MoE"
+      },
+      {
+        "metric": "API-Preis (Input / Output)",
+        "candidate": "$0.10 / $0.40 pro 1M",
+        "baseline": "Cache-Read $0.01 · MIT-Lizenz"
+      },
+      {
+        "metric": "AutomationBench v1.0.6",
+        "candidate": "74,5 %",
+        "baseline": "DS-V4-Flash-0731: 65,3 %"
+      },
+      {
+        "metric": "APEX-Agents 1.1",
+        "candidate": "64,3 %",
+        "baseline": "DS-V4-Flash-0731: 55,3 %"
+      },
+      {
+        "metric": "SWE-sweep / Terminal-Bench",
+        "candidate": "2,35 / 81,0 %",
+        "baseline": "DS-V4-Flash-0731: 0,47 / 82,7 %"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Prime Intellect gibt INTELLECT-4 und RL-Stack frei",
+      "detail": "MIT-lizenziertes 284B-MoE-Modell, trainiert über mehr als fünf Millionen Agenten-Rollouts."
+    },
+    "commoditized": {
+      "headline": "Starre Kontext-Wrapper für mehrstündige Code-Aufgaben",
+      "detail": "Auf Python-Kernel trainierte Modelle verdichten Kontext und delegieren Teilaufgaben eigenständig."
+    },
+    "newValue": {
+      "headline": "Reproduzierbares Langzeit-RL und $0.10/$0.40 Inferenz",
+      "detail": "Teams erhalten offene Gewichte, prime-rl-Rezepte und vLLM-Unterstützung aus einer Hand."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Prime Intellect hat am 18. Dezember [INTELLECT-4](https://www.primeintellect.ai/blog/intellect-4) veröffentlicht, ein MIT-lizenziertes 284B-Mixture-of-Experts-Modell mit 13B aktiven Parametern und 1M-Token-Kontextfenster.",
+      "Gemeinsam mit Prime Agent entwickelt, arbeitet es als rekursives Sprachmodell in einem persistenten Python-Kernel und komprimiert seinen Speicher selbst."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lange Agentenläufe scheitern oft, sobald Tool-Protokolle das Kontextfenster füllen oder externe Wrapper Zustände abschneiden. Prime Intellect trainierte INTELLECT-4 auf Basis von DeepSeek-V4-Flash-Base per asynchronem Reinforcement Learning so nach, dass es Kompaktierung und Sub-Agenten-Delegation selbst steuert.",
+      "Auf [Hugging Face](https://huggingface.co/PrimeIntellect/INTELLECT-4) und OpenRouter startet die API bei 0,10 Dollar pro Million Eingabetokens und 0,40 Dollar für Ausgaben bei 127 Tokens pro Sekunde. Da prime-rl und Verifiers ebenfalls offen vorliegen, können Teams eigene Langzeit-Agenten reproduzierbar nachtrainieren."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "INTELLECT-4 gegen bestehende Flash-Modelle testen",
+        "detail": "Führen Sie interne Repository-Aufgaben über Prime Inference oder OpenRouter mit Temperatur 1,0 aus und vergleichen Sie die Kosten."
+      },
+      {
+        "timeframe": "Betrieb",
+        "title": "vLLM-Nightly und Renderers-Abhängigkeiten prüfen",
+        "detail": "Da kein Jinja-Chat-Template beiliegt, erfordert lokales Hosting das vLLM-Nightly-Build samt intellect4-Parser und Renderers-Paket."
+      }
+    ],
+    "watchOut": "INTELLECT-4 lief im eigenen Prime-Agent-Harness statt in fremden Frameworks; das Modell bleibt rein textbasiert und wartet auf den AA Index v5."
+  },
+  "mentalModel": "Offene MoE-Modelle direkt in rekursiven Code-Harnesses zu trainieren senkt Langzeit-Agentenkosten und vermeidet Anbieterbindung.",
+  "sources": [
+    {
+      "name": "Prime Intellect. (2026, December 18). INTELLECT-4. Prime Intellect Blog.",
+      "type": "Official Model Release",
+      "url": "https://www.primeintellect.ai/blog/intellect-4"
+    },
+    {
+      "name": "Prime Intellect. (2026, December 18). PrimeIntellect/INTELLECT-4 model card [MIT license]. Hugging Face.",
+      "type": "Open-Weight Release",
+      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+    }
+  ]
+}
