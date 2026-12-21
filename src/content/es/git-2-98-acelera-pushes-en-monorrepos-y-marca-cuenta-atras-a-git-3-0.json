@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-543",
+  "translationKey": "git-2-98-incremental-push-checks-git-3-0-roadmap-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-21",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "GitHub Engineering",
+    "Git Project"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Newren, E. (2026, December 21). Highlights from Git 2.98. The GitHub Blog.",
+      "type": "Official Release Notes",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/"
+    }
+  ],
+  "lang": "es",
+  "slug": "git-2-98-acelera-pushes-en-monorrepos-y-marca-cuenta-atras-a-git-3-0",
+  "gundemTitle": "git 2.98 acelera pushes en repositorios grandes y prepara el salto a git 3.0",
+  "title": "Git 2.98 acelera los pushes grandes y activa la cuenta atrás a Git 3.0",
+  "subtitle": "Al saltar de 2.56.1 a 2.98, Git recorta 3,5 veces la latencia de push y deja solo una versión antes de SHA-256 y Rust.",
+  "shift": {
+    "trigger": {
+      "headline": "Git 2.98 llega con 707 commits y calendario hacia Git 3.0",
+      "detail": "El salto desde 2.56.1 deja únicamente a Git 2.99 antes de los cambios de la versión 3.0."
+    },
+    "commoditized": {
+      "headline": "Escaneos completos de árbol al subir un solo archivo",
+      "detail": "Los monorrepos grandes pierden tiempo leyendo carpetas intactas en cada push pequeño."
+    },
+    "newValue": {
+      "headline": "Comprobación incremental y entornos preparados para Rust y SHA-256",
+      "detail": "Los equipos pueden activar el modo auto hoy y probar herramientas frente a reftable."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El proyecto Git publicó [Git 2.98](https://blog.github.com/open-source/git/highlights-from-git-2-98/) el 21 de diciembre con 707 commits, saltando 41 números tras la 2.56.1 para advertir que Git 3.0 está a solo dos entregas.",
+      "La actualización acelera la verificación de envíos en repositorios masivos y da un plazo claro para adaptar scripts, servidores de compilación con Rust y herramientas ligadas a SHA-1."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Hasta ahora, subir un solo archivo en un repositorio enorme obligaba a leer todos los directorios de los commits base. Con la nueva opción transfer.connectivityCheck en modo auto, Git compara identificadores de árbol hasta 1.000 commits e ignora carpetas sin cambios, bajando una prueba de 200.000 archivos de unos 70 ms a 19 ms.",
+      "Tras Git 2.99.0 llegará Git 3.0.0 junto con una rama 2.99.1 sin cambios por defecto. La versión 3.0 fijará SHA-256 y reftable para nuevos repositorios y exigirá un compilador Rust para construir Git desde las fuentes."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Probar la verificación incremental en servidores de monorrepos",
+        "detail": "Activar git config transfer.connectivityCheck auto en espejos internos y flujos de CI."
+      },
+      {
+        "timeframe": "1T 2027",
+        "title": "Revisar scripts por SHA-256, reftable y compilación con Rust",
+        "detail": "Detectar herramientas que leen .git/refs en disco y sumar Rust a las imágenes que compilan Git."
+      }
+    ],
+    "watchOut": "La verificación incremental viene desactivada por defecto y vuelve al escaneo completo cuando el lote supera 1.000 commits."
+  },
+  "mentalModel": "Git 2.98 acelera desde hoy los envíos en repositorios grandes y marca la antesala de los cambios de fondo en Git 3.0."
+}

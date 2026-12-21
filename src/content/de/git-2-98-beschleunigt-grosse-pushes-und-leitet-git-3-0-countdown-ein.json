@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-543",
+  "translationKey": "git-2-98-incremental-push-checks-git-3-0-roadmap-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-21",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "GitHub Engineering",
+    "Git Project"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Newren, E. (2026, December 21). Highlights from Git 2.98. The GitHub Blog.",
+      "type": "Official Release Notes",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/"
+    }
+  ],
+  "lang": "de",
+  "slug": "git-2-98-beschleunigt-grosse-pushes-und-leitet-git-3-0-countdown-ein",
+  "gundemTitle": "git 2.98 beschleunigt grosse pushes und startet den countdown zu git 3.0",
+  "title": "Git 2.98 beschleunigt große Pushes und startet den Git-3.0-Countdown",
+  "subtitle": "Mit dem Sprung von 2.56.1 auf 2.98 senkt Git Push-Checks um das 3,5-Fache und lässt nur noch ein Release vor Git 3.0.",
+  "shift": {
+    "trigger": {
+      "headline": "Git 2.98 erscheint mit 707 Commits und festem 3.0-Fahrplan",
+      "detail": "Nach dem Sprung von 2.56.1 folgt nur noch Git 2.99 vor den neuen 3.0-Standards."
+    },
+    "commoditized": {
+      "headline": "Vollständige Baumprüfungen bei minimalen Änderungen",
+      "detail": "Große Monorepos durchsuchen bislang bei jedem kleinen Push sämtliche Verzeichnisse."
+    },
+    "newValue": {
+      "headline": "Inkrementelle Konnektivitätsprüfung und Rust-fähige Build-Pipelines",
+      "detail": "Teams aktivieren den Auto-Modus heute und testen Tools auf SHA-256 sowie reftable."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Das Git-Projekt hat am 21. Dezember [Git 2.98](https://blog.github.com/open-source/git/highlights-from-git-2-98/) mit 707 Commits veröffentlicht und überspringt nach 2.56.1 bewusst 41 Nummern als Signal für das nahe Git 3.0.",
+      "Für Entwicklungsteams beschleunigt das Release Pushes in großen Repositories und setzt einen klaren Zeitplan für Rust-Builds, SHA-256 und reftable."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Bisher musste Git selbst bei einer Ein-Datei-Änderung den gesamten Verzeichnisbaum der Vorgänger-Commits einlesen. Im neuen Modus transfer.connectivityCheck auto vergleicht Git bis zu 1.000 Commits anhand der Baum-Objekt-IDs und überspringt unveränderte Ordner, was ein 200.000-Dateien-Repo von rund 70 ms auf 19 ms drückt.",
+      "Nach Git 2.99.0 plant das Projekt Git 3.0.0 parallel zu einer konservativen Version 2.99.1. Ab Git 3.0 werden SHA-256-Objekt-IDs und reftable-Referenzspeicher zum Standard in neuen Repos, während Quell-Builds zwingend eine Rust-Toolchain verlangen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Inkrementelle Push-Prüfung in Monorepo-Servern aktivieren",
+        "detail": "git config transfer.connectivityCheck auto auf internen Git-Mirrors und CI-Runnern testen."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Skripte auf SHA-256, reftable und Rust-Toolchains prüfen",
+        "detail": "Eigene Tools ohne direkten .git/refs-Zugriff umbauen und Rust in Build-Containern ergänzen."
+      }
+    ],
+    "watchOut": "Die inkrementelle Prüfung bleibt vorerst Opt-in und fällt bei mehr als 1.000 eingehenden Commits auf den Vollscan zurück."
+  },
+  "mentalModel": "Git 2.98 macht Monorepo-Pushes sofort schneller und startet den letzten Abschnitt vor den tiefen Umbrüchen in Git 3.0."
+}
