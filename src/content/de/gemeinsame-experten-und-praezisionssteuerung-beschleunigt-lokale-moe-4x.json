@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-537",
+  "translationKey": "on-device-moe-joint-expert-precision-runtime-2026",
+  "lang": "de",
+  "slug": "gemeinsame-experten-und-praezisionssteuerung-beschleunigt-lokale-moe-4x",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "experten- und bit-steuerung beschleunigt lokale moe-inferenz bis zu 4,15x",
+  "title": "Gemeinsame Experten- und Bit-Steuerung beschleunigt lokale MoE-Inferenz bis zu 4,15x",
+  "subtitle": "Adaptives Laufzeitsystem senkt den Energiebedarf auf Pixel 11 und Jetson Orin Nano um bis zu 73,8 Prozent nahe BF16-Genauigkeit.",
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "Edge Inference Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Laufzeit steuert Expertenzahl und Bitbreite auf Edge-Geräten gemeinsam",
+      "detail": "Evaluiert mit Qwen3-30B-A3B auf Google Pixel 11 und NVIDIA Jetson Orin Nano."
+    },
+    "commoditized": {
+      "headline": "Einheitliche 4-Bit-Quantisierung und starres Experten-Skipping",
+      "detail": "Feste Bitbudgets verschwenden Flash-I/O-Bandbreite bei unkritischen MoE-Schichten."
+    },
+    "newValue": {
+      "headline": "Tokenweise Bitvergabe vor dem Nachladen von Expertengewichten",
+      "detail": "Fehlerprognose bewertet Konfigurationen ohne Ausführung der verworfenen Experten."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende stellten am 18. Dezember einen [adaptiven MoE-Scheduler](https://arxiv.org/abs/2612.31103) vor, der auf speicherknappen Geräten pro Token Expertenzahl und Bitbreite gemeinsam optimiert.",
+      "Mit Qwen3-30B-A3B auf Google Pixel 11 und NVIDIA Jetson Orin Nano erreichte das System 2,45x bis 4,15x Tempo und sparte 49,9 bis 73,8 Prozent Energie gegenüber 4-Bit-Quantisierung."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Laufen 30B-MoE-Modelle auf Smartphones oder Embedded-Boards, bremst vor allem das Nachladen von Gewichten aus dem Flash-Speicher. Bisherige Engines nutzen starre 4-Bit-Werte oder feste Sprungregeln und verbrauchen Bandbreite für unkritische Token.",
+      "Der Controller prognostiziert Quantisierungsfehler vor dem Laden und verteilt Bits dynamisch über Schichten und Phasen hinweg. Gegenüber MoE-APEX beschleunigte er die Dekodierung im Schnitt um das 2,25-Fache bei nur 1,31 bis 3,02 Prozentpunkten Abstand zu BF16."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Flash-I/O-Engpässe bei Edge-MoE-Deployments messen",
+        "detail": "Auf Smartphones oder Jetson-Boards prüfen, wie viel Latenz auf das Nachladen kalter Experten entfällt."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Gemischte Experten-Bitpläne lokal testen",
+        "detail": "Fehlerbasierte Bitvergabe zusammen mit Experten-Caching vor produktiven 30B-A3B-Rollouts prüfen."
+      }
+    ],
+    "watchOut": "Unbegutachtetes Preprint mit Tests auf nur einem 30B-A3B-Modell und zwei Edge-Plattformen; Server-Cluster wurden nicht geprüft."
+  },
+  "mentalModel": "Wer Expertenzahl und Bitbreite gemeinsam regelt, entschärft den Flash-Speicherengpass bei lokalen MoE-Modellen.",
+  "sources": [
+    {
+      "name": "Lee, C., Kim, S., & Han, M. (2026, December 18). Joint runtime optimization of expert count and precision for efficient on-device MoE inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.31103"
+    }
+  ]
+}

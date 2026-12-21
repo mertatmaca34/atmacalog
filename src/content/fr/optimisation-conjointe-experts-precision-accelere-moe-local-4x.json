@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-537",
+  "translationKey": "on-device-moe-joint-expert-precision-runtime-2026",
+  "lang": "fr",
+  "slug": "optimisation-conjointe-experts-precision-accelere-moe-local-4x",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "le reglage conjoint experts et bits accelere l inference moe locale de 4,15x",
+  "title": "Le réglage conjoint experts et précision accélère l’inférence MoE locale jusqu’à 4,15x",
+  "subtitle": "Un moteur adaptatif réduit l’énergie de 49,9 % à 73,8 % sur Pixel 11 et Jetson Orin Nano tout en restant proche de BF16.",
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "Edge Inference Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Un moteur ajuste nombre d’experts et précision sur appareil local",
+      "detail": "Testé avec Qwen3-30B-A3B sur Google Pixel 11 et NVIDIA Jetson Orin Nano."
+    },
+    "commoditized": {
+      "headline": "Quantification uniforme à 4 bits et saut d’experts figé",
+      "detail": "Les budgets fixes gaspillent la bande passante flash sur les couches peu sensibles."
+    },
+    "newValue": {
+      "headline": "Allocation de bits par jeton avant même de lire les poids en mémoire",
+      "detail": "La prédiction d’erreur sélectionne les profils utiles sans exécuter les experts écartés."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs ont présenté le 18 décembre un [ordonnanceur MoE adaptatif](https://arxiv.org/abs/2612.31103) qui ajuste à la volée le nombre d’experts actifs et leur précision par jeton sur matériel contraint.",
+      "Testé avec Qwen3-30B-A3B sur Pixel 11 et Jetson Orin Nano, il accélère le décodage de 2,45x à 4,15x et réduit l’énergie par jeton de 49,9 % à 73,8 % face au 4 bits uniforme."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Déployer des modèles MoE de 30 milliards de paramètres sur mobile ou carte embarquée bute sur les lectures depuis la mémoire flash. Les moteurs actuels figent la quantification à 4 bits ou le taux d’experts ignorés, saturant les entrées-sorties sur des jetons faciles.",
+      "Ce contrôleur estime l’erreur de quantification avant le chargement et réalloue les bits entre pré-remplissage et décodage. Il dépasse la référence MoE-APEX d’un facteur 2,25 tout en gardant l’écart moyen à 1,31 à 3,02 points sous BF16."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Mesurer le coût des lectures flash sur les déploiements MoE locaux",
+        "detail": "Identifier la part de latence liée au chargement d’experts froids sur mobile ou Jetson."
+      },
+      {
+        "timeframe": "T1 2027",
+        "title": "Tester la précision mixte par expert dans les moteurs embarqués",
+        "detail": "Évaluer l’allocation dynamique couplée au cache avant de passer des modèles 30B-A3B en production."
+      }
+    ],
+    "watchOut": "Prépublication non relue testée sur un seul modèle 30B-A3B et deux cartes locales, sans mesure sur grappe serveur."
+  },
+  "mentalModel": "Coordonner le nombre d’experts et leur précision lève le goulot d’étranglement flash des modèles MoE locaux.",
+  "sources": [
+    {
+      "name": "Lee, C., Kim, S., & Han, M. (2026, December 18). Joint runtime optimization of expert count and precision for efficient on-device MoE inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.31103"
+    }
+  ]
+}

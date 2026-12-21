@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-537",
+  "translationKey": "on-device-moe-joint-expert-precision-runtime-2026",
+  "lang": "tr",
+  "slug": "cihaz-ici-moe-cikariminda-uzman-ve-bit-ayari-hizi-4-kat-artirdi",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "ortak uzman ve bit ayari cihaz ici moe cikarimini 4 kata kadar hizlandirdi",
+  "title": "Ortak Uzman Sayısı ve Bit Ayarı Cihaz İçi MoE Çıkarımını 4,15 Kat Hızlandırdı",
+  "subtitle": "Uyarlanabilir çalışma zamanı Pixel 11 ve Jetson Orin Nano üzerinde enerji tüketimini yüzde 73,8’e kadar düşürüyor.",
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "Edge Inference Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Uç cihazlarda MoE katmanları için ortak uzman ve hassasiyet kontrolü",
+      "detail": "Qwen3-30B-A3B modeli Pixel 11 ve NVIDIA Jetson Orin Nano üzerinde ölçüldü."
+    },
+    "commoditized": {
+      "headline": "Sabit 4 bit niceleme ve durağan uzman atlama kuralları",
+      "detail": "Tek tip bit bütçesi, düşük duyarlılıklı katmanlarda depolama bant genişliğini harcıyor."
+    },
+    "newValue": {
+      "headline": "Ağırlıkları diskten okumadan önce belirlenen token bazlı bit bütçesi",
+      "detail": "Hata tahmini sayesinde yalnızca gerekli uzmanlar uygun hassasiyetle yükleniyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Araştırmacılar 18 Aralıkta bellek kısıtlı cihazlarda her token için hem etkin uzman sayısını hem bit hassasiyetini birlikte ayarlayan [yeni bir MoE çalışma zamanı](https://arxiv.org/abs/2612.31103) paylaştı.",
+      "Google Pixel 11 ve NVIDIA Jetson Orin Nano üzerinde Qwen3-30B-A3B ile test edilen sistem, tek tip 4 bit nicelemeye göre 2,45 ila 4,15 kat hız artışı ve yüzde 49,9 ila 73,8 enerji tasarrufu sağladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "30 milyar parametreli uzman karışımı modelleri telefona veya gömülü kartlara sığdırırken asıl tıkanıklık depolamadan ağırlık okuma süresinde yaşanıyor. Mevcut motorlar tüm katmanlara sabit 4 bit veya sabit uzman sayısı uyguladığı için kolay tokenlarda gereksiz veri taşıyor.",
+      "Önerilen kontrolcü uzmanları yüklemeden önce hata payını tahmin ediyor ve bit bütçesini katmanlar arasında kaydırıyor. Sistem, mevcut MoE-APEX yöntemini ortalama 2,25 kat hızla geçerken BF16 doğruluğuna göre kaybı 1,31 ila 3,02 puan aralığında tuttu."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Ay",
+        "title": "Uç cihaz MoE hatlarında depolama okuma gecikmesini ölçün",
+        "detail": "Telefon ve Jetson kartlarında bekleme süresinin ne kadarının diskten uzman çekmekten doğduğunu profilleyin."
+      },
+      {
+        "timeframe": "2027 İlk Çeyrek",
+        "title": "Karma hassasiyetli uzman çizelgelerini yerel motorlarda deneyin",
+        "detail": "30B-A3B sınıfı açık modelleri uçta çalıştırmadan önce uzman önbelleğiyle birlikte uyarlanabilir bit bütçesini test edin."
+      }
+    ],
+    "watchOut": "Bulgular tek bir 30B-A3B modeli ve iki uç cihazla sınırlı bir ön baskıya dayanıyor; çok kullanıcılı sunucu kümeleri test edilmedi."
+  },
+  "mentalModel": "Kaç uzmanın hangi bit genişliğinde yükleneceğini birlikte yönetmek, uç cihazlardaki depolama darboğazını çözüyor.",
+  "sources": [
+    {
+      "name": "Lee, C., Kim, S., & Han, M. (2026, December 18). Joint runtime optimization of expert count and precision for efficient on-device MoE inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.31103"
+    }
+  ]
+}

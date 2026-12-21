@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-537",
+  "translationKey": "on-device-moe-joint-expert-precision-runtime-2026",
+  "lang": "en",
+  "slug": "joint-expert-precision-tuning-speeds-on-device-moe-4x",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "joint expert and precision tuning speeds on-device moe inference up to 4.15x",
+  "title": "Joint Expert-Count and Precision Tuning Speeds On-Device MoE Inference Up to 4.15x",
+  "subtitle": "Adaptive runtime cuts decoding energy by 49.9%–73.8% on Pixel 11 and Jetson Orin Nano while keeping accuracy near BF16.",
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "Edge Inference Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Runtime pairs expert count and bit-width control for edge MoE models",
+      "detail": "Evaluated on Qwen3-30B-A3B across Google Pixel 11 and NVIDIA Jetson Orin Nano."
+    },
+    "commoditized": {
+      "headline": "Static 4-bit quantization and fixed expert-skipping schedules",
+      "detail": "Uniform bit budgets waste flash I/O bandwidth on less sensitive MoE layers."
+    },
+    "newValue": {
+      "headline": "Token-by-token bit allocation without loading discarded experts",
+      "detail": "Error prediction ranks expert-precision pairs ahead of storage reads."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers introduced a [runtime MoE scheduler](https://arxiv.org/abs/2612.31103) on December 18 that dynamically adjusts both active expert counts and per-expert bit precision for each token on memory-limited edge devices.",
+      "Tested with Qwen3-30B-A3B on Google Pixel 11 and NVIDIA Jetson Orin Nano, it accelerated decoding 2.45x to 4.15x and cut energy per token by 49.9% to 73.8% versus uniform 4-bit quantization."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Running 30B-class Mixture-of-Experts models on phones or embedded boards stalls on flash storage reads whenever experts must be swapped from disk. Existing engines either drop experts statically or apply uniform 4-bit compression, wasting scarce I/O budget across easy tokens and layers.",
+      "The new controller predicts quantization error before loading weights and shifts bit budgets between prefill and decode phases. It outperformed the recent MoE-APEX offloading baseline by 2.25x in decoding speed while keeping average accuracy within 1.31 to 3.02 percentage points of BF16."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Profile flash I/O bottlenecks on edge MoE deployments",
+        "detail": "Measure how much decoding latency on phones or Jetson units comes from loading cold experts versus compute."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Test mixed-precision expert schedules on local runtimes",
+        "detail": "Evaluate calibration-aware bit allocation alongside expert caching before adopting heavier 30B-A3B checkpoints."
+      }
+    ],
+    "watchOut": "Results are from an unreviewed preprint tested on one 30B-A3B model across two edge boards, leaving larger multi-user server clusters untested."
+  },
+  "mentalModel": "Coordinating how many experts load and at what bit width cuts flash-storage bottlenecks on edge phones and boards.",
+  "sources": [
+    {
+      "name": "Lee, C., Kim, S., & Han, M. (2026, December 18). Joint runtime optimization of expert count and precision for efficient on-device MoE inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.31103"
+    }
+  ]
+}

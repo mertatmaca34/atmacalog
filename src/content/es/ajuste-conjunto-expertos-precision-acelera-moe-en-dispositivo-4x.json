@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-537",
+  "translationKey": "on-device-moe-joint-expert-precision-runtime-2026",
+  "lang": "es",
+  "slug": "ajuste-conjunto-expertos-precision-acelera-moe-en-dispositivo-4x",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-18",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "ajuste de expertos y precision acelera inferencia moe local hasta 4,15x",
+  "title": "Ajuste conjunto de expertos y precisión acelera la inferencia MoE local hasta 4,15x",
+  "subtitle": "El motor adaptativo recorta entre 49,9% y 73,8% la energía en Pixel 11 y Jetson Orin Nano manteniendo precisión cercana a BF16.",
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "Edge Inference Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Control dinámico de expertos y bits para modelos MoE locales",
+      "detail": "Probado con Qwen3-30B-A3B en Google Pixel 11 y NVIDIA Jetson Orin Nano."
+    },
+    "commoditized": {
+      "headline": "Cuantización fija a 4 bits y descarte estático de expertos",
+      "detail": "Los presupuestos uniformes desperdician lectura flash en capas poco sensibles."
+    },
+    "newValue": {
+      "headline": "Asignación de bits por token antes de leer pesos desde memoria",
+      "detail": "La predicción de error selecciona pares óptimos sin ejecutar expertos descartados."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores publicaron el 18 de diciembre un [planificador MoE en ejecución](https://arxiv.org/abs/2612.31103) que ajusta por cada token tanto el número de expertos activos como su precisión en dispositivos con poca RAM.",
+      "En pruebas con Qwen3-30B-A3B sobre Pixel 11 y Jetson Orin Nano, aceleró la decodificación de 2,45x a 4,15x y redujo el consumo energético por token entre 49,9% y 73,8% frente a 4 bits uniformes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Ejecutar modelos Mixture-of-Experts de 30B en teléfonos o placas integradas se atasca al leer pesos desde almacenamiento flash. Los motores actuales aplican 4 bits uniformes o saltos rígidos, gastando ancho de banda en capas y tokens fáciles.",
+      "El nuevo controlador estima el error de cuantización sin cargar los expertos y reparte bits entre prefill y decodificación. Superó en 2,25x la velocidad de MoE-APEX limitando la pérdida media a entre 1,31 y 3,02 puntos frente a BF16."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mes",
+        "title": "Medir el cuello de botella de lectura flash en despliegues locales",
+        "detail": "Perfilar qué parte de la latencia en teléfonos o Jetson proviene de cargar expertos fríos."
+      },
+      {
+        "timeframe": "1T 2027",
+        "title": "Probar planificación mixta de bits y expertos en runtimes locales",
+        "detail": "Evaluar asignación adaptativa junto con caché antes de llevar modelos 30B-A3B al borde."
+      }
+    ],
+    "watchOut": "Es un preprint sin revisión por pares probado en un único modelo 30B-A3B y dos placas locales, sin datos en servidores multiusuario."
+  },
+  "mentalModel": "Decidir juntos cuántos expertos cargar y con cuántos bits reduce el cuello de botella flash en dispositivos locales.",
+  "sources": [
+    {
+      "name": "Lee, C., Kim, S., & Han, M. (2026, December 18). Joint runtime optimization of expert count and precision for efficient on-device MoE inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.31103"
+    }
+  ]
+}
