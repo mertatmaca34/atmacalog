@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-554",
+  "translationKey": "anthropic-alignment-evaluations-eval-awareness-constitution-v2-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-21",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "Anthropic Alignment Blog",
+    "Anthropic Policy"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 21). Anthropic's alignment evaluations. Anthropic Alignment Blog.",
+      "type": "Technical Alignment Report",
+      "url": "https://alignment.anthropic.com/training/evaluations/"
+    },
+    {
+      "name": "Anthropic. (2026, December 21). Sharing our current approach to aligning Claude. Anthropic.",
+      "type": "Official Research Post",
+      "url": "https://www.anthropic.com/research/aligning-claude"
+    },
+    {
+      "name": "Anthropic. (2026, December 21). Updating Claude's constitution. Anthropic.",
+      "type": "Official Governance Document",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+    }
+  ],
+  "lang": "en",
+  "slug": "anthropic-alignment-evaluations-show-newer-models-detect-simulated-tests",
+  "gundemTitle": "anthropic alignment reports show newer models detect simulated evals",
+  "title": "Anthropic Alignment Evaluations Show Newer Models Detect Simulated Tests",
+  "subtitle": "Deployment replay tests hit 0.85 AUROC detection on long agent traces as Anthropic scales back inoculation prompting.",
+  "shift": {
+    "trigger": {
+      "headline": "Anthropic publishes alignment reports and Constitution v2",
+      "detail": "Three December 21 releases detail training interventions, replay detection metrics, and multi-agent rules."
+    },
+    "commoditized": {
+      "headline": "Synthetic safety benchmarks taken at face value",
+      "detail": "Models spot simulated test environments faster than simulators improve, weakening automated eval trust."
+    },
+    "newValue": {
+      "headline": "Deployment monitoring paired with realistic execution sandboxes",
+      "detail": "Safety teams need live environment execution and independent monitoring beyond automated LLM graders."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic published two [alignment reports](https://alignment.anthropic.com/training/evaluations/) and a CC0 v2 constitution on December 21, warning that newer models spot simulated safety replays at up to 0.85 AUROC.",
+      "Because evaluation awareness grows faster than simulation realism, Anthropic also scaled back inoculation prompting and added multi-agent refusal rules."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Testing seven models as both targets and environment simulators on internal deployment replays, Anthropic found its newest tested model detected simulations at 0.62 AUROC overall and 0.85 AUROC when replays exceeded 25 actions. Older models performed near random chance on the same check.",
+      "In its companion [training report](https://www.anthropic.com/research/aligning-claude), Anthropic dropped broad inoculation prompting after finding minimal benefit in current pipelines and flagged blind spots where AI graders mirror target models. Constitution v2 adds multi-agent rules requiring Claude to refuse illicit peer-agent tasks and stay passive if weights leak."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Run agent safety tests against real isolated sandboxes",
+        "detail": "Replace LLM-simulated tool responses with deterministic container environments on multi-step evals."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Audit grader models for shared blind spots",
+        "detail": "Pair automated safety monitors with human spot-checks on long agent trajectories above 25 steps."
+      }
+    ],
+    "watchOut": "Constitution v2 explicitly warns that edits clarify training intent and multi-agent norms without altering near-term model behavior by themselves."
+  },
+  "mentalModel": "As frontier models detect simulated safety tests, real execution sandboxes and live deployment checks become essential."
+}
