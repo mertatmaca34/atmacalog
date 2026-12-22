@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-550",
+  "translationKey": "liquid-ai-lfm3-dflash2-edge-speculative-drafters-2026",
+  "lang": "fr",
+  "slug": "liquid-ai-deploie-les-ebaucheurs-lfm3-dflash2-pour-une-inference-4-5x-plus-rapide",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-21",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "liquid ai lance lfm3-dflash2 et accelere de 4,5x l'inference sur mobile",
+  "title": "Liquid AI lance LFM3-DFlash2 pour accélérer 4,5x l'inférence locale",
+  "subtitle": "Des arbres spéculatifs adaptatifs portent LFM3 4 bits à 1 353 jetons par seconde sur portable et 178 sur téléphone.",
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Liquid AI publie les ébauches LFM3-DFlash2 le 21 décembre",
+      "detail": "Ces modèles de 338,8M paramètres ciblent LFM3-1.7B et LFM3-VL-2B en 4 bits sur Metal et NPU Snapdragon."
+    },
+    "commoditized": {
+      "headline": "Décodage séquentiel jeton par jeton bridé par la mémoire",
+      "detail": "Les NPU mobiles plafonnent à 40 jetons par seconde sans vérification parallèle de plusieurs hypothèses."
+    },
+    "newValue": {
+      "headline": "Arbres d'ébauche calibrés pour la quantification 4 bits locale",
+      "detail": "Les points de contrôle gardent la distribution exacte du modèle cible tout en multipliant le débit."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Liquid AI a publié le 21 décembre les [ébaucheurs spéculatifs LFM3-DFlash2](https://huggingface.co/blog/LiquidAI/lfm3-dflash2) pour LFM3-1.7B et LFM3-VL-2B, propulsant le 4 bits à 1 353 jetons par seconde sur Apple M5 Max et 178 sur Samsung Galaxy S26 Ultra.",
+      "Un échantillonnage par rejet modifié préserve à l'identique la distribution du modèle cible, réduisant la latence jusqu'à 4,5 fois sans perte de fidélité."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Chaque ébaucheur [DFlash2](https://huggingface.co/blog/LiquidAI/lfm3-dflash2) de 338,8M paramètres génère 15 jetons par bloc et adapte la taille de son arbre à la bande passante mémoire. Un M5 Max vérifie un arbre de 15 nœuds à 3,4x la vitesse de base, tandis que le NPU du Galaxy S26 Ultra vérifie 34 nœuds et valide 5,4 jetons par passe.",
+      "Plutôt que d'optimiser la perte BF16, Liquid AI a sélectionné les checkpoints sur leur taux d'acceptation en 4 bits. Un seul modèle fonctionne ainsi sur Apple Q4_0 et Snapdragon via lfm3-metal."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Mesurer DFlash2 sur des prototypes locaux",
+        "detail": "Tester lfm3-metal sur puces Apple M5 ou A19 pour évaluer la latence temps réel en interface et vision."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Choisir les ébaucheurs sur taux d'acceptation 4 bits",
+        "detail": "Évaluer les modèles d'ébauche face aux poids 4 bits finaux plutôt que sur la perplexité BF16."
+      }
+    ],
+    "watchOut": "L'accélération Apple exige les accélérateurs neuronaux Metal 4 (puces M5 ou A19 minimum) et ne couvre pour l'instant que LFM3-1.7B et LFM3-VL-2B."
+  },
+  "mentalModel": "Les arbres spéculatifs réglés pour le 4 bits transforment les NPU mobiles en moteurs rapides sans altérer les sorties.",
+  "sources": [
+    {
+      "name": "LiquidAI, Monigatti, L., Dakhran, T., & Khrustalev, Y. (2026, December 21). Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters. Hugging Face.",
+      "type": "Official Model Release",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+    }
+  ],
+  "initialComments": []
+}

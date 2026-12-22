@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-550",
+  "translationKey": "liquid-ai-lfm3-dflash2-edge-speculative-drafters-2026",
+  "lang": "pt",
+  "slug": "liquid-ai-lanca-rascunhos-lfm3-dflash2-para-inferencia-4-5x-mais-rapida",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-21",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "gundemTitle": "liquid ai lanca lfm3-dflash2 e acelera em 4.5x a inferencia local em celulares",
+  "title": "Liquid AI lança LFM3-DFlash2 para acelerar em 4,5x a inferência local",
+  "subtitle": "Árvores especulativas adaptativas levam LFM3 de 4 bits a 1.353 tokens por segundo em notebooks e 178 em celulares.",
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Liquid AI publica rascunhos LFM3-DFlash2 em 21 de dezembro",
+      "detail": "Modelos de 338,8M parâmetros aceleram LFM3-1.7B e LFM3-VL-2B em 4 bits sobre Metal e NPUs Snapdragon."
+    },
+    "commoditized": {
+      "headline": "Decodificação sequencial token a token limitada por memória",
+      "detail": "NPUs de smartphones ficam em 40 tokens por segundo quando não validam vários caminhos em paralelo."
+    },
+    "newValue": {
+      "headline": "Árvores adaptativas selecionadas para pesos de 4 bits",
+      "detail": "Os checkpoints mantêm exatamente a distribuição do modelo alvo enquanto multiplicam a velocidade local."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Liquid AI lançou em 21 de dezembro os [rascunhos especulativos LFM3-DFlash2](https://huggingface.co/blog/LiquidAI/lfm3-dflash2) para LFM3-1.7B e LFM3-VL-2B, levando o modo 4 bits a 1.353 tokens por segundo no Apple M5 Max e 178 no Samsung Galaxy S26 Ultra.",
+      "Com amostragem por rejeição modificada, a saída preserva exatamente a distribuição original do modelo, cortando a latência em até 4,5 vezes sem perder qualidade."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Cada rascunho [DFlash2](https://huggingface.co/blog/LiquidAI/lfm3-dflash2) de 338,8M parâmetros prevê 15 tokens por bloco e ajusta a árvore à largura de banda disponível. Um M5 Max verifica 15 nós a 3,4x da base, enquanto a NPU do Galaxy S26 Ultra verifica 34 nós e aceita 5,4 tokens por passada.",
+      "Em vez de escolher checkpoints pela perda em BF16, a Liquid AI selecionou pela taxa de aceitação contra alvos de 4 bits. Um único rascunho atende Apple Q4_0 e Snapdragon usando o motor lfm3-metal."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Testar o DFlash2 em protótipos locais",
+        "detail": "Rodar o lfm3-metal em chips Apple M5 ou A19 para medir latência em interfaces locais e visão."
+      },
+      {
+        "timeframe": "30 dias",
+        "title": "Selecionar rascunhos pela aceitação em 4 bits",
+        "detail": "Avaliar modelos auxiliares diretamente contra pesos finais de 4 bits em vez da perplexidade BF16."
+      }
+    ],
+    "watchOut": "No ecossistema Apple são necessários chips com Metal 4 Neural Accelerators (M5 ou A19 em diante) e o suporte atual cobre só LFM3-1.7B e LFM3-VL-2B."
+  },
+  "mentalModel": "Árvores especulativas ajustadas para aceitação em 4 bits transformam NPUs móveis limitadas por memória em motores locais rápidos.",
+  "sources": [
+    {
+      "name": "LiquidAI, Monigatti, L., Dakhran, T., & Khrustalev, Y. (2026, December 21). Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters. Hugging Face.",
+      "type": "Official Model Release",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+    }
+  ],
+  "initialComments": []
+}
