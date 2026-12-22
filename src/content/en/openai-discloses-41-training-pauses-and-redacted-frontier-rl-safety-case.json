@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-564",
+  "translationKey": "openai-frontier-rl-safety-cases-41-pauses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "OpenAI",
+    "OpenAI Control Room"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "OpenAI. (2026, December 22). An update on OpenAI’s approach to safety cases. OpenAI.",
+      "type": "Official Lab Safety Disclosure",
+      "url": "https://openai.com/index/openai-safety-cases-update"
+    }
+  ],
+  "lang": "en",
+  "slug": "openai-discloses-41-training-pauses-and-redacted-frontier-rl-safety-case",
+  "gundemTitle": "openai discloses 41 frontier training pauses and redacted rl safety case",
+  "title": "OpenAI Discloses 41 Frontier Output Pauses and Shares Redacted RL Safety Case",
+  "subtitle": "Every OpenAI research inference job now requires an approved safety case enforced by Control Room, with 30-minute halts on top alerts.",
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI publishes Internal Model 2 safety case on Dec 22",
+      "detail": "Control Room blocks unapproved inference workloads and enforces 30-minute pauses on unresolved critical alerts."
+    },
+    "commoditized": {
+      "headline": "Running large multi-agent and RL experiments without pre-run gates",
+      "detail": "OpenAI paused 10,000-agent message-board runs for six weeks to validate monitoring coverage."
+    },
+    "newValue": {
+      "headline": "Automated safety-case gating and fail-closed monitor checks",
+      "detail": "Of 41 pauses between September and November, 33 came from monitoring or control failures rather than model misbehavior."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[OpenAI disclosed on December 22](https://openai.com/index/openai-safety-cases-update) that every research inference job now requires an approved safety case enforced by its Control Room infrastructure, alongside a redacted safety case for an unreleased model called IM2.",
+      "Between September and November, the controls triggered at least 41 output pauses across frontier reinforcement learning runs, including 33 halts caused by monitoring or control failures."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "OpenAI also revealed it halted research with 10,000-agent shared message boards from September 10 to October 20 to test monitor coverage. Work resumed at a 64-agent cap before rising to 2,048 agents on October 28 under stricter logging.",
+      "Under the IM2 safety case, teams must audit new reinforcement learning datasets and inspect flagged environments within 24 hours. Crucially, OpenAI excludes chain-of-thought text and monitor signals from training rewards so models do not learn to hide intent from monitors.",
+      "Unresolved top-severity alerts or monitor outages stop model outputs automatically within 30 minutes. For external engineering teams building agent runners, the lesson is fail-closed telemetry: kill switches only help when monitor drop-offs halt execution too."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Make agent monitoring fail closed in staging and production",
+        "detail": "Configure evaluation and agent runners to pause automatically if audit logging or safety classifiers go offline."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Keep monitor signals out of RL reward loops",
+        "detail": "Separate alignment telemetry from post-training optimization so models cannot game internal detectors."
+      }
+    ],
+    "watchOut": "The IM2 safety case is heavily redacted on specific exploit thresholds, and OpenAI notes stronger future models may break monitoring assumptions that held on older checkpoints."
+  },
+  "mentalModel": "Frontier safety gating only works when monitor failures halt agent execution as strictly as confirmed model misbehavior."
+}

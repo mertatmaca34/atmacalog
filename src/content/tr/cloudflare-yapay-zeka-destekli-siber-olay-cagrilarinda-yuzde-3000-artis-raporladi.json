@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-562",
+  "translationKey": "cloudflare-agentic-cyber-attacks-defense-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Cloudflare",
+    "Cloudforce One"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Darché, B., Bourzikas, G., & De Stefano, T. (2026, December 22). Lessons from the front lines: Defending against AI-powered cyber attacks. Cloudflare Blog.",
+      "type": "Official Security Telemetry Report",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+    }
+  ],
+  "lang": "tr",
+  "slug": "cloudflare-yapay-zeka-destekli-siber-olay-cagrilarinda-yuzde-3000-artis-raporladi",
+  "gundemTitle": "cloudflare yapay zeka saldirilarinda onizleme adreslerine yonelik yuzde 3000 artis bildirdi",
+  "title": "Cloudflare, Yapay Zeka Destekli Siber Olay Çağrılarında %3.000 Artış Bildirdi",
+  "subtitle": "Otonom saldırı araçları ana kapıdan dönünce numaralı önizleme adreslerine, korumasız yan alan adlarına ve API mantık açıklarına yöneliyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare 1 Aralık sonrası olay çağrılarında %3.000 artış kaydetti",
+      "detail": "Saldırganlar ve devlet destekli gruplar HTTP hata mesajlarını anlık saldırı rehberine çeviren otonom ajanlar kullanıyor."
+    },
+    "commoditized": {
+      "headline": "Yalnızca ana alan adını IP bazlı hız sınırıyla korumak",
+      "detail": "Ajanlar sıralı PR önizlemelerini, doğrudan bulut adreslerini ve çalıntı jetonları dönen vekil sunucularla tarıyor."
+    },
+    "newValue": {
+      "headline": "Kimlik doğrulamalı önizleme kapısı ve jeton bazlı hız sınırı",
+      "detail": "Ekipler test ortamlarını Access kapısı arkasına alıp okuma uçlarını oturum jetonuna göre kısıtlıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Cloudflare Cloudforce One ekibi](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/), saldırganların otonom saldırı çerçeveleriyle test ortamlarını ve API uçlarını hedef almasıyla 1 Aralık sonrası olay müdahale çağrılarının %3.000 arttığını açıkladı.",
+      "Sıradan HTTP hata yanıtları ajanların yüklerini saniyeler içinde düzeltmesini sağladığı için korumasız önizleme adresleri ve jeton sınırından yoksun uçlar doğrudan veri sızıntısına yol açıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Raporda paylaşılan bir vakada saldırgan ajan ana kapıda engellendikten sonra altı saat içinde 3.000 sıralı PR önizlemesini tarayıp 4.200 test raporu indirdi. Ardından korumasız varsayılan platform adresi üzerinden kimliksiz 141 oturum verisini çekti.",
+      "Geliştiricilerin hata ayıklama için bıraktığı API yanıtları da artık ajanlara yol gösteriyor. Bir ajan 35 Tor çıkış düğümü üzerinden 22 dakikada 415, 400 ve 500 hatalarını okuyarak parola güncelleme isteğini çalışan biçime soktu.",
+      "Cloudflare buna karşı her 10 dakikada bölge trafiğini kıyaslayan Autonomous WAF beta sürümünü açtı. Ekiplerin ise vakit kaybetmeden tüm test adreslerini kimlik duvarı arkasına alması ve hız sınırını IP yerine yetkilendirme başlığına bağlaması gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "PR önizlemelerini ve varsayılan bulut adreslerini kilitleyin",
+        "detail": "Tüm test, QA ve önizleme alt alan adlarını envantere alıp Edge Access doğrulaması olmadan erişime kapatın."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Jeton bazlı hız sınırı ve sade hata yanıtları kurun",
+        "detail": "Dışa aktarma uçlarını IP yerine Authorization jetonuna göre sınırlayın ve hata yanıtlarından şema ipuçlarını çıkarın."
+      }
+    ],
+    "watchOut": "Yalnızca kayıt tutan WAF kuralları yetersiz kalıyor çünkü otonom ajanlar insan incelemesi başlamadan saatler içinde binlerce belgeyi çekebiliyor."
+  },
+  "mentalModel": "Otonom saldırı ajanları test önizlemelerini ve ayrıntılı HTTP hatalarını ana güvenlik duvarını aşan yan kapılara dönüştürüyor."
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-562",
+  "translationKey": "cloudflare-agentic-cyber-attacks-defense-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Cloudflare",
+    "Cloudforce One"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Darché, B., Bourzikas, G., & De Stefano, T. (2026, December 22). Lessons from the front lines: Defending against AI-powered cyber attacks. Cloudflare Blog.",
+      "type": "Official Security Telemetry Report",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+    }
+  ],
+  "lang": "pt",
+  "slug": "cloudflare-registra-alta-de-3000-por-cento-em-incidentes-ciberneticos-com-ia",
+  "gundemTitle": "cloudflare registra salto de 3000 por cento em ataques com agentes de ia",
+  "title": "Cloudflare registra salto de 3.000% em incidentes cibernéticos com IA",
+  "subtitle": "Estruturas ofensivas com agentes trocam falhas SQL bloqueadas por prévias de PR, rotas padrão sem proxy e erros de lógica em APIs.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare aponta alta de 3.000% nos chamados desde 1º de dezembro",
+      "detail": "Atores maliciosos usam agentes autônomos para converter mensagens de erro HTTP em roteiros rápidos de ataque."
+    },
+    "commoditized": {
+      "headline": "Proteger apenas o domínio principal com limite por IP",
+      "detail": "Agentes varrem prévias sequenciais, URLs padrão expostas e tokens roubados usando proxies rotativos."
+    },
+    "newValue": {
+      "headline": "Borda com identidade em testes e limite por token",
+      "detail": "Equipes fecham ambientes de homologação com Access JWT e aplicam limites por cabeçalho de autorização."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A equipe [Cloudforce One da Cloudflare](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/) relatou um salto de 3.000% nos chamados de resposta a incidentes desde 1º de dezembro, com invasores usando agentes autônomos contra ambientes de teste e APIs.",
+      "Como os agentes ajustam seus ataques em segundos lendo códigos HTTP comuns, URLs de prévia desprotegidas e tokens sem teto por sessão passaram a expor dados reais."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Em um ataque documentado, o agente barrado no perímetro testou 3.000 prévias numeradas de PR em seis horas para baixar 4.200 relatórios. Em seguida, coletou 141 sessões sem login em um endereço padrão que estava fora do WAF.",
+      "Mensagens detalhadas de erro agora funcionam como guia técnico para o invasor. Usando 35 nós Tor rotativos, um agente leu respostas 415, 400 e 500 por 22 minutos até montar uma requisição válida de troca de senha.",
+      "A Cloudflare lançou o Autonomous WAF em beta fechado para detectar desvios a cada 10 minutos. Mesmo assim, times precisam fechar prévias atrás de autenticação na borda e vincular limites de taxa ao token Bearer."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Fechar prévias de PR e rotas padrão com Access",
+        "detail": "Mapear domínios de homologação e exigir validação de identidade na borda antes de liberar o tráfego à origem."
+      },
+      {
+        "timeframe": "30 dias",
+        "title": "Aplicar limites por token e enxugar respostas de erro",
+        "detail": "Restringir rotas de exportação por cabeçalho Authorization e remover dicas de estrutura interna dos erros HTTP."
+      }
+    ],
+    "watchOut": "Regras de WAF em modo apenas registro não contêm ataques agênticos que extraem milhares de registros horas antes da triagem humana."
+  },
+  "mentalModel": "Agentes ofensivos usam ambientes de prévia e erros HTTP verbosos como atalhos ao redor das defesas de produção."
+}

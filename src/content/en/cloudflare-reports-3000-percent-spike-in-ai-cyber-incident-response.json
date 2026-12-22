@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-562",
+  "translationKey": "cloudflare-agentic-cyber-attacks-defense-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Cloudflare",
+    "Cloudforce One"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Darché, B., Bourzikas, G., & De Stefano, T. (2026, December 22). Lessons from the front lines: Defending against AI-powered cyber attacks. Cloudflare Blog.",
+      "type": "Official Security Telemetry Report",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+    }
+  ],
+  "lang": "en",
+  "slug": "cloudflare-reports-3000-percent-spike-in-ai-cyber-incident-response",
+  "gundemTitle": "cloudflare sees 3000 percent jump in ai cyber incident calls targeting previews",
+  "title": "Cloudflare Reports 3,000% Surge in AI Cyber Incident Calls Targeting Previews",
+  "subtitle": "Agentic offensive frameworks pivot from blocked SQL injections to numbered pull-request previews, unprotected worker URLs, and API logic flaws.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare logs 3,000% rise in incident calls since Dec 1",
+      "detail": "Threat actors and nation-states use agentic offensive frameworks to turn HTTP errors into live exploit loops."
+    },
+    "commoditized": {
+      "headline": "Protecting only production domains with IP rate limits",
+      "detail": "Agents sweep sequential PR preview URLs, unproxied default routes, and stolen tokens across rotating proxies."
+    },
+    "newValue": {
+      "headline": "Identity-gated non-production edges and token-scoped limits",
+      "detail": "Teams lock staging behind Access JWT checks and cap read endpoints per bearer token or session."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Cloudflare’s Cloudforce One](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/) team reported a 3,000% jump in incident response calls since December 1 as attackers deploy agentic offensive frameworks against staging sites and APIs.",
+      "Because automated agents adapt payloads within seconds using routine HTTP error codes, unprotected preview URLs and unkeyed bearer tokens now expose production code and user data."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "In one documented compromise, an agent hit blocked debug paths first, then enumerated 3,000 numbered pull-request previews in six hours to download 4,200 test reports. Hours later, it scraped 141 unauthenticated sessions through an unproxied default platform URL.",
+      "API debugging errors now act as interactive guides for attackers. Across 35 rotating Tor exit nodes, one agent read 415, 400, and 500 responses over 22 minutes to fix its password-update payload.",
+      "Cloudflare responded with an Autonomous WAF beta that flags zone baseline shifts every 10 minutes. Engineering teams still have to enforce Access gates on non-production previews and key rate limits to bearer tokens rather than IP addresses."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Lock PR previews and default platform routes behind Access",
+        "detail": "Audit staging, QA, and preview hostnames so every origin requires an authenticated edge token."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Add token-scoped rate limits and quiet API errors",
+        "detail": "Limit export and record endpoints per Authorization header or session cookie, and strip internal schema hints from errors."
+      }
+    ],
+    "watchOut": "Log-only WAF rules leave teams exposed because agentic attacks finish scraping thousands of records within hours before human alert triage starts."
+  },
+  "mentalModel": "Automated attackers treat staging previews and verbose HTTP errors as open side doors around production firewalls."
+}

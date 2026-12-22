@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-564",
+  "translationKey": "openai-frontier-rl-safety-cases-41-pauses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "OpenAI",
+    "OpenAI Control Room"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "OpenAI. (2026, December 22). An update on OpenAI’s approach to safety cases. OpenAI.",
+      "type": "Official Lab Safety Disclosure",
+      "url": "https://openai.com/index/openai-safety-cases-update"
+    }
+  ],
+  "lang": "es",
+  "slug": "openai-revela-41-pausas-en-entrenamientos-y-publica-caso-de-seguridad-rl",
+  "gundemTitle": "openai revela 41 pausas en modelos de frontera y caso de seguridad rl",
+  "title": "OpenAI revela 41 pausas de entrenamiento y publica caso de seguridad de RL",
+  "subtitle": "Cada carga de inferencia en investigación exige aprobación en Control Room y las fallas de monitoreo detienen salidas en 30 minutos.",
+  "shift": {
+    "trigger": {
+      "headline": "OpenAI difunde el caso de seguridad de IM2 el 22 de diciembre",
+      "detail": "Control Room bloquea trabajos sin respaldo y pausa salidas críticas en media hora si la alerta persiste."
+    },
+    "commoditized": {
+      "headline": "Ejecutar flotas de agentes y ciclos de RL sin compuertas previas",
+      "detail": "La empresa detuvo seis semanas pruebas de 10.000 agentes para medir el alcance de sus monitores."
+    },
+    "newValue": {
+      "headline": "Compuertas automáticas y monitoreo a prueba de fallos",
+      "detail": "De 41 pausas entre septiembre y noviembre, 33 surgieron por fallos de monitoreo o control."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[OpenAI anunció el 22 de diciembre](https://openai.com/index/openai-safety-cases-update) que toda carga de inferencia en investigación requiere un caso de seguridad aprobado en Control Room, junto con el expediente censurado del modelo interno IM2.",
+      "Entre septiembre y noviembre, los controles provocaron al menos 41 pausas de salida en ejecuciones principales de aprendizaje por refuerzo, 33 de ellas por fallos de monitoreo."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La compañía reveló además una pausa de casi seis semanas, del 10 de septiembre al 20 de octubre, en sus experimentos con 10.000 agentes en tableros compartidos. Al reanudar, limitó los equipos a 64 agentes antes de subir a 2.048 el 28 de octubre.",
+      "El expediente de IM2 obliga a revisar en 24 horas cualquier entorno de RL que premie conductas anómalas. Además, excluye la cadena de pensamiento y las alertas del monitor de la función de recompensa para evitar que el modelo aprenda a ocultar desvíos.",
+      "Si una alerta crítica sigue abierta o el monitor falla, el sistema detiene las salidas en 30 minutos. Para equipos de ingeniería, la lección práctica es diseñar sistemas que se detengan cuando falla la telemetría."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este mes",
+        "title": "Configurar parada segura si cae el monitoreo de agentes",
+        "detail": "Detener automáticamente los flujos de agentes cuando los registros de auditoría o clasificadores queden fuera de línea."
+      },
+      {
+        "timeframe": "T1 2027",
+        "title": "Separar señales de monitoreo de las recompensas de RL",
+        "detail": "Evitar usar alertas de supervisión como penalizaciones directas para no entrenar modelos que evadan controles."
+      }
+    ],
+    "watchOut": "El caso de IM2 omite umbrales técnicos censurados y OpenAI advierte que modelos más capaces pueden invalidar supuestos actuales de monitoreo."
+  },
+  "mentalModel": "La seguridad en modelos de frontera exige que la caída del monitor detenga la ejecución con el mismo rigor que una falla del modelo."
+}

@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-566",
+  "translationKey": "anthropic-opus-5-6-default-30-day-retention-zdr-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-21",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Anthropic",
+    "Claude Platform"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 21). Claude Opus 5.6 requires data retention by default [Changelog]. Claude Platform.",
+      "type": "Official API Changelog",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    },
+    {
+      "name": "Anthropic. (2026, December 21). Admin API and data retention documentation. Claude Platform.",
+      "type": "Official Compliance Documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    }
+  ],
+  "lang": "de",
+  "slug": "anthropic-schreibt-30-tage-speicherung-fuer-opus-5-6-vor-und-stoppt-altes-zdr",
+  "gundemTitle": "anthropic erzwingt 30-tage-speicherung bei opus 5.6 und stoppt altes zdr",
+  "title": "Anthropic erzwingt 30-Tage-Speicherung für Opus 5.6 und blockt Legacy-ZDR",
+  "subtitle": "API-Konten mit bisheriger Zero Data Retention erhalten bei Claude Opus 5.6 Fehler, sofern keine EFS-Freigabe vorliegt.",
+  "shift": {
+    "trigger": {
+      "headline": "Opus 5.6 fällt unter die 30-Tage-Regel für Covered Models",
+      "detail": "Direkte API und Cloud-Partner weisen alte ZDR-Konten ohne Sonderfreigabe mit Fehlern ab."
+    },
+    "commoditized": {
+      "headline": "Nullspeicherung automatisch bei Modell-Upgrades voraussetzen",
+      "detail": "Legacy-ZDR gilt nicht automatisch weiter und blockiert Opus-5.6-Anfragen bis zur Aktivierung."
+    },
+    "newValue": {
+      "headline": "Kundeneigener Speicher über Enterprise Frontier Safeguards",
+      "detail": "Regulierte Firmen brauchen die EFS-ZDR-Beta mit CMEK-Schlüsseln oder bleiben bei älteren Modellen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Anthropic meldete am 21. Dezember im Changelog](https://claude.com/changelog/claude-opus-5-6-data-retention), dass Claude Opus 5.6 standardmäßig Datenspeicherung über API und Cloud-Anbieter verlangt und nicht berechtigte ZDR-Konten abweist.",
+      "Laut [offizieller Speicher-Dokumentation](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) behalten Covered Models Prompts und Antworten 30 Tage lang ein, sofern keine Freigabe für Enterprise Frontier Safeguards (EFS) vorliegt."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Bisher speicherte kommerzieller API-Verkehr unter Legacy-ZDR nach der Antwort keine Inhalte dauerhaft. Mit Covered Models erzwingen Spitzenmodelle wie Opus 5.6 für Missbrauchsprüfungen auch bei Cloud-Partnern eine 30-Tage-Aufbewahrung.",
+      "Anthropic betont, dass gespeicherte Daten ohne ausdrückliche Zustimmung nicht fürs Training genutzt werden. Dennoch laufen produktive ZDR-Pipelines beim Modellwechsel sofort auf Fehler, bis Speicherung aktiviert oder EFS ZDR eingerichtet ist.",
+      "EFS ZDR befindet sich mit kundeneigenen Cloud-Buckets und Schlüsseln noch in der Beta. Rechts- und Plattformteams sollten vor dem Umstieg die Berechtigung klären."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "ZDR-Status vor Modell-Wechsel im Staging prüfen",
+        "detail": "Opus 5.6 testen und klären, ob der Vertrag EFS ZDR oder HIPAA-Bereitschaft abdeckt."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Verarbeitungsregeln bei AWS und Google Cloud abgleichen",
+        "detail": "Prüfen, ob Bedrock oder Google-verwaltete Endpunkte eigene Speicherregeln getrennt von Anthropic führen."
+      }
+    ],
+    "watchOut": "Wer Speicherung eilig aktiviert, um API-Fehler zu beheben, riskiert Verstöße gegen strikte Kunden-NDAs ohne Datenspeicherung."
+  },
+  "mentalModel": "Neue Sicherheitsstufen trennen Modell-Upgrades vom alten Zero-Data-Retention-Standard, solange Unternehmen kein EFS nutzen."
+}

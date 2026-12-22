@@ -1,0 +1,82 @@
+{
+  "id": "SIG-2026-563",
+  "translationKey": "cisa-kev-servicenow-ai-platform-apple-zero-day-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "CISA",
+    "ServiceNow",
+    "Apple"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 22). CISA adds two known exploited vulnerabilities to catalog. U.S. Department of Homeland Security.",
+      "type": "Official Federal Security Advisory",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "ServiceNow. (2026, December 17). CVE-2026-138442: Unauthenticated sandbox escape in ServiceNow AI Platform. CVE Program.",
+      "type": "Official CVE Vulnerability Record",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
+    }
+  ],
+  "lang": "de",
+  "slug": "cisa-stuft-ausgenutzte-servicenow-ai-platform-luecke-und-apple-bug-als-aktiv-ein",
+  "gundemTitle": "cisa nimmt ausgenutzte servicenow-rce-luecke und apple-ios-fehler in kev auf",
+  "title": "CISA stuft ServiceNow-AI-Platform-RCE und Apple-Bug als aktiv ausgenutzt ein",
+  "subtitle": "Behörden und Unternehmen stehen unter Handlungsdruck durch einen kritischen Sandbox-Ausbruch bei ServiceNow und einen iOS-Fehler.",
+  "shift": {
+    "trigger": {
+      "headline": "CISA nimmt CVE-2026-138442 und CVE-2026-145459 am 22. Dezember auf",
+      "detail": "Aktive Angriffe betreffen unsichere Reflection bei ServiceNow und manipulierte Backups in Apple MobileBackup."
+    },
+    "commoditized": {
+      "headline": "Patches auf selbst gehosteten Workflow-Hubs verzögern",
+      "detail": "Ein unauthentifizierter Sandbox-Ausbruch öffnet direkten Zugriff auf IT-Tickets, Personaldaten und Zugangsdaten."
+    },
+    "newValue": {
+      "headline": "Schnelles Self-Hosted-Patching plus Suche nach Vorab-Kompromittierung",
+      "detail": "BOD 26-04 verlangt rasche Schließung exponierter Systeme und Prüfung auf frühere Zugriffe."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Am 22. Dezember setzte [CISA zwei aktiv ausgenutzte Schwachstellen](https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog) auf den KEV-Katalog: eine kritische Lücke in der [ServiceNow AI Platform](https://www.cve.org/CVERecord?id=CVE-2026-138442) sowie einen iOS-Fehler von Apple.",
+      "Da CVE-2026-138442 mit CVSS 9,3 eine Code-Ausführung ohne Anmeldung ermöglicht, müssen selbst gehostete ServiceNow-Instanzen umgehend aktualisiert und geprüft werden."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die ServiceNow-Lücke beruht auf unsicherer Reflection (CWE-470) und erlaubt Angreifern ohne Login den Ausbruch aus der Skript-Sandbox. Während ServiceNow gehostete Cloud-Instanzen automatisch gepatcht hat, müssen lokale Betreiber Updates für Yokohama, Zurich, Australia oder Brazil einspielen.",
+      "Zugleich listet CISA CVE-2026-145459 in Apple MobileBackup, bei dem eine präparierte SQLite-Datei vor iOS und iPadOS 27.3.1 beliebigen Code ausführt. Apple verweist auf Hinweise zu gezielten Angriffen gegen Einzelpersonen.",
+      "Gemäß Richtlinie BOD 26-04 müssen US-Bundesbehörden exponierte KEV-Fehler vorrangig schließen und prüfen, ob Angreifer bereits vor dem Patch eingedrungen sind."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Heute",
+        "title": "Patch-Stand eigener ServiceNow-Instanzen prüfen",
+        "detail": "Sicherstellen, dass alle On-Premises- und Partner-Umgebungen auf die korrigierten Stände aus KB3241765 aktualisiert sind."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "iOS 27.3.1 ausrollen und Vorab-Logs sichten",
+        "detail": "Geräte per MDM aktualisieren und ServiceNow-Protokolle auf verdächtige Skript-Ausführungen vor dem Update prüfen."
+      }
+    ],
+    "watchOut": "Automatische Cloud-Updates von ServiceNow schützen keine eigenen Server, und ein Patch entfernt keine bereits gesetzten Hintertüren."
+  },
+  "mentalModel": "Bei unauthentifizierten Sandbox-Ausbrüchen in zentralen KI-Plattformen gehören schnelles Patching und Log-Forensik untrennbar zusammen."
+}

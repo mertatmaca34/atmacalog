@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-562",
+  "translationKey": "cloudflare-agentic-cyber-attacks-defense-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Cloudflare",
+    "Cloudforce One"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Darché, B., Bourzikas, G., & De Stefano, T. (2026, December 22). Lessons from the front lines: Defending against AI-powered cyber attacks. Cloudflare Blog.",
+      "type": "Official Security Telemetry Report",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+    }
+  ],
+  "lang": "es",
+  "slug": "cloudflare-reporta-aumento-del-3000-por-ciento-en-ataques-ciberneticos-con-ia",
+  "gundemTitle": "cloudflare registra alza del 3000 por ciento en incidentes con agentes ofensivos",
+  "title": "Cloudflare reporta un alza del 3.000 % en incidentes cibernéticos impulsados por IA",
+  "subtitle": "Los marcos ofensivos con agentes pasan de inyecciones SQL bloqueadas a vistas previas de PR, rutas por defecto sin proxy y fallos lógicos.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare registra 3.000 % más llamadas de respuesta desde el 1 de diciembre",
+      "detail": "Actores maliciosos usan marcos agénticos para convertir errores HTTP comunes en guías de explotación."
+    },
+    "commoditized": {
+      "headline": "Blindar solo el dominio principal con límites por IP",
+      "detail": "Los agentes enumeran vistas previas secuenciales, rutas predeterminadas y tokens robados con proxies rotativos."
+    },
+    "newValue": {
+      "headline": "Bordes no productivos con identidad y límites por token",
+      "detail": "Los equipos protegen entornos de prueba con Access JWT y restringen exportaciones por credencial."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El equipo [Cloudforce One de Cloudflare](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/) informó un aumento del 3.000 % en llamadas de respuesta desde el 1 de diciembre ante ataques con marcos agénticos contra entornos de prueba y API.",
+      "Como los agentes ajustan sus cargas en segundos leyendo códigos de error HTTP, las vistas previas expuestas y los tokens sin límite por sesión abren fugas directas de datos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En un incidente documentado, un agente chocó con el perímetro principal y luego probó 3.000 vistas previas de PR en seis horas para descargar 4.200 informes. Después extrajo 141 sesiones sin autenticar desde una dirección predeterminada sin WAF.",
+      "Los mensajes de error también guían al atacante. Usando 35 nodos de salida Tor, otro agente leyó respuestas 415, 400 y 500 durante 22 minutos hasta armar una petición válida contra una API de contraseñas.",
+      "Cloudflare lanzó en beta cerrada su Autonomous WAF con análisis cada 10 minutos. Mientras tanto, los equipos deben cerrar rutas de prueba tras puertas de identidad y aplicar límites por encabezado Authorization."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Cerrar vistas previas y rutas por defecto con Access",
+        "detail": "Inventariar dominios de pruebas y exigir validación de identidad en el borde antes de llegar al origen."
+      },
+      {
+        "timeframe": "30 días",
+        "title": "Aplicar límites por token y reducir detalles de error",
+        "detail": "Restringir endpoints de exportación por credencial o cookie y eliminar pistas de esquema en fallos HTTP."
+      }
+    ],
+    "watchOut": "Las reglas WAF en modo solo registro llegan tarde cuando un agente extrae miles de documentos en pocas horas."
+  },
+  "mentalModel": "Los agentes ofensivos usan entornos de prueba y errores HTTP detallados como atajos para rodear las defensas de producción."
+}

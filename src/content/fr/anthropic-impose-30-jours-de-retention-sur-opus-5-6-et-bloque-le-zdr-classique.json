@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-566",
+  "translationKey": "anthropic-opus-5-6-default-30-day-retention-zdr-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-21",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Anthropic",
+    "Claude Platform"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 21). Claude Opus 5.6 requires data retention by default [Changelog]. Claude Platform.",
+      "type": "Official API Changelog",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    },
+    {
+      "name": "Anthropic. (2026, December 21). Admin API and data retention documentation. Claude Platform.",
+      "type": "Official Compliance Documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    }
+  ],
+  "lang": "fr",
+  "slug": "anthropic-impose-30-jours-de-retention-sur-opus-5-6-et-bloque-le-zdr-classique",
+  "gundemTitle": "anthropic impose 30 jours de retention sur opus 5.6 et bloque lancien zdr",
+  "title": "Anthropic impose 30 jours de rétention sur Opus 5.6 et bloque le ZDR classique",
+  "subtitle": "Les comptes API sans rétention historique reçoivent une erreur sur Claude Opus 5.6 faute d’éligibilité EFS.",
+  "shift": {
+    "trigger": {
+      "headline": "Opus 5.6 bascule sous la règle des 30 jours des Covered Models",
+      "detail": "L’API directe comme les fournisseurs cloud rejettent les comptes ZDR classiques non autorisés."
+    },
+    "commoditized": {
+      "headline": "Supposer que le zéro rétention suit automatiquement chaque version",
+      "detail": "Le ZDR hérité bloque les appels vers Opus 5.6 tant que la rétention n’est pas réactivée."
+    },
+    "newValue": {
+      "headline": "Stockage géré par le client via Enterprise Frontier Safeguards",
+      "detail": "Les équipes régulées doivent accéder à la bêta EFS ZDR avec clés CMEK ou garder les anciens modèles."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Anthropic a signalé le 21 décembre](https://claude.com/changelog/claude-opus-5-6-data-retention) que Claude Opus 5.6 exige une rétention des données par défaut sur son API et chez les hébergeurs cloud, renvoyant une erreur aux comptes ZDR non éligibles.",
+      "Selon la [documentation sur la rétention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), les modèles couverts conservent requêtes et réponses 30 jours sauf accès au programme Enterprise Frontier Safeguards (EFS)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Jusqu’ici, le trafic commercial sous ZDR historique ne conservait aucun échange au repos après réponse. Sous le régime des Covered Models, les modèles de pointe comme Opus 5.6 imposent 30 jours de stockage pour filtrer les abus, y compris sur le cloud.",
+      "Anthropic précise que ces journaux ne servent pas à l’entraînement sans accord explicite. Pour autant, les équipes qui changent simplement l’identifiant du modèle en production subissent des erreurs immédiates sans EFS ZDR.",
+      "EFS ZDR reste en bêta avec compartiments et clés de chiffrement détenus par le client. Les équipes juridiques et plateformes doivent vérifier leur éligibilité avant toute bascule."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Vérifier l’éligibilité ZDR avant de migrer vers Opus 5.6",
+        "detail": "Tester le modèle en préproduction et confirmer si le contrat inclut EFS ZDR ou la conformité HIPAA."
+      },
+      {
+        "timeframe": "30 jours",
+        "title": "Contrôler les clauses processeur sur AWS et Google Cloud",
+        "detail": "Vérifier si Bedrock ou les points d’accès gérés par Google appliquent des durées distinctes d’Anthropic."
+      }
+    ],
+    "watchOut": "Activer la rétention dans l’urgence pour lever l’erreur API peut enfreindre les engagements contractuels de non-conservation."
+  },
+  "mentalModel": "Les garanties de sûreté dissocient désormais les nouveaux modèles du ZDR classique tant que l’entreprise n’adopte pas EFS."
+}

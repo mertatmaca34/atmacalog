@@ -1,0 +1,82 @@
+{
+  "id": "SIG-2026-563",
+  "translationKey": "cisa-kev-servicenow-ai-platform-apple-zero-day-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "CISA",
+    "ServiceNow",
+    "Apple"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 22). CISA adds two known exploited vulnerabilities to catalog. U.S. Department of Homeland Security.",
+      "type": "Official Federal Security Advisory",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "ServiceNow. (2026, December 17). CVE-2026-138442: Unauthenticated sandbox escape in ServiceNow AI Platform. CVE Program.",
+      "type": "Official CVE Vulnerability Record",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
+    }
+  ],
+  "lang": "es",
+  "slug": "cisa-incluye-fallo-critico-de-servicenow-ai-platform-y-bug-de-apple-en-kev",
+  "gundemTitle": "cisa anade fallo rce explotado de servicenow ai platform y bug de apple al kev",
+  "title": "CISA incluye fallo explotado en ServiceNow AI Platform y error de Apple en KEV",
+  "subtitle": "Las agencias y empresas afrontan parches urgentes por una fuga de sandbox sin autenticar en ServiceNow y un fallo dirigido en iOS.",
+  "shift": {
+    "trigger": {
+      "headline": "CISA incorpora CVE-2026-138442 y CVE-2026-145459 al catálogo KEV",
+      "detail": "Se confirma explotación activa en la plataforma ServiceNow AI y en copias SQLite de Apple MobileBackup."
+    },
+    "commoditized": {
+      "headline": "Postergar parches en plataformas internas de automatización",
+      "detail": "Una fuga sin credenciales da ejecución remota directa sobre flujos de TI, recursos humanos y secretos."
+    },
+    "newValue": {
+      "headline": "Actualización inmediata en local y búsqueda de intrusiones previas",
+      "detail": "La directiva BOD 26-04 exige priorizar activos expuestos y verificar si hubo acceso antes del parche."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El 22 de diciembre, [CISA sumó dos fallos explotados](https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog) a su catálogo KEV: una brecha crítica en [ServiceNow AI Platform](https://www.cve.org/CVERecord?id=CVE-2026-138442) y una vulnerabilidad en Apple iOS y iPadOS.",
+      "Con una puntuación CVSS v4.0 de 9,3 y ejecución remota sin autenticar, las instancias autoalojadas de ServiceNow requieren parches inmediatos y revisión de registros."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El fallo de ServiceNow parte de reflexión insegura (CWE-470), permitiendo escapar del sandbox de scripts por red sin credenciales. El proveedor ya actualizó sus instancias en la nube, pero los clientes locales deben aplicar las versiones corregidas de Yokohama, Zurich, Australia o Brazil.",
+      "Junto a este aviso, CISA añadió CVE-2026-145459 en MobileBackup de Apple, donde una base SQLite manipulada ejecuta código antes de iOS y iPadOS 27.3.1 en ataques dirigidos contra personas concretas.",
+      "Bajo la directiva BOD 26-04, las agencias civiles estadounidenses deben remediar activos expuestos con rapidez y auditar si existió compromiso previo a la actualización."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Comprobar el nivel de parche en ServiceNow local",
+        "detail": "Confirmar que todas las instancias propias o gestionadas por socios aplican los parches del boletín KB3241765."
+      },
+      {
+        "timeframe": "Esta semana",
+        "title": "Desplegar iOS 27.3.1 y revisar registros previos",
+        "detail": "Forzar la actualización móvil por MDM y auditar logs de ServiceNow en busca de actividad anómala anterior al cierre."
+      }
+    ],
+    "watchOut": "Los parches automáticos en la nube de ServiceNow no cubren despliegues locales ni eliminan accesos ya logrados antes de actualizar."
+  },
+  "mentalModel": "Cuando una plataforma central de flujos con IA sufre ejecución remota sin credenciales, parchear y auditar intrusiones van de la mano."
+}

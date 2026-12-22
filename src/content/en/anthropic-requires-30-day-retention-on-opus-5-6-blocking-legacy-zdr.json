@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-566",
+  "translationKey": "anthropic-opus-5-6-default-30-day-retention-zdr-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-21",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Anthropic",
+    "Claude Platform"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 21). Claude Opus 5.6 requires data retention by default [Changelog]. Claude Platform.",
+      "type": "Official API Changelog",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    },
+    {
+      "name": "Anthropic. (2026, December 21). Admin API and data retention documentation. Claude Platform.",
+      "type": "Official Compliance Documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    }
+  ],
+  "lang": "en",
+  "slug": "anthropic-requires-30-day-retention-on-opus-5-6-blocking-legacy-zdr",
+  "gundemTitle": "anthropic enforces 30-day retention on opus 5.6 breaking legacy zdr calls",
+  "title": "Anthropic Enforces Default 30-Day Retention on Opus 5.6, Blocking Legacy ZDR",
+  "subtitle": "API organizations with legacy zero data retention receive request errors when switching to Claude Opus 5.6 unless approved for EFS.",
+  "shift": {
+    "trigger": {
+      "headline": "Opus 5.6 ships under Covered Models 30-day retention rule",
+      "detail": "Both direct Anthropic API calls and cloud provider endpoints reject legacy ZDR accounts without special approval."
+    },
+    "commoditized": {
+      "headline": "Assuming zero data retention carries over automatically to newer models",
+      "detail": "Legacy ZDR applies only to non-covered endpoints and fails on Opus 5.6 until retention is turned on."
+    },
+    "newValue": {
+      "headline": "Customer-owned storage under Enterprise Frontier Safeguards",
+      "detail": "Regulated teams must qualify for EFS ZDR beta buckets with CMEK keys or keep routing on older models."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Anthropic disclosed in its changelog](https://claude.com/changelog/claude-opus-5-6-data-retention) on December 21 that Claude Opus 5.6 requires data retention by default across direct APIs and cloud providers, returning errors for ineligible zero data retention (ZDR) accounts.",
+      "Per [Anthropic’s data retention documentation](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), Covered Models retain prompts and outputs for 30 days unless an enterprise qualifies for Enterprise Frontier Safeguards (EFS) ZDR."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Previously, commercial Claude API traffic stored no prompts or responses at rest under Legacy ZDR agreements. Under the Covered Models policy, frontier releases such as Opus 5.6 enforce 30-day retention for misuse checks even on cloud platforms.",
+      "Anthropic states retained conversation data is still excluded from model training without express permission. However, strict privacy teams upgrading model strings in production hit immediate API errors unless retention is enabled or EFS ZDR is provisioned.",
+      "EFS ZDR remains in beta using customer-held cloud buckets and customer-managed encryption keys. Legal and platform teams need to check eligibility before swapping production traffic to Opus 5.6."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Check ZDR eligibility before bumping model strings",
+        "detail": "Test Opus 5.6 in staging for ZDR accounts and verify whether your contract covers EFS ZDR or HIPAA readiness."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Review cloud processor terms on AWS and Google Cloud",
+        "detail": "Confirm whether Bedrock or Google-managed endpoints enforce separate retention rules from Anthropic-managed APIs."
+      }
+    ],
+    "watchOut": "Blindly toggling retention on to clear API errors may violate internal client NDAs or healthcare policies that depend on zero storage at rest."
+  },
+  "mentalModel": "Frontier safety tiers now decouple model upgrades from legacy zero-data-retention guarantees unless enterprises deploy EFS."
+}

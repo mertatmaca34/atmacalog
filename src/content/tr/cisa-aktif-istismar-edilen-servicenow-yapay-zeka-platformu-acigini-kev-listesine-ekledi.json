@@ -1,0 +1,82 @@
+{
+  "id": "SIG-2026-563",
+  "translationKey": "cisa-kev-servicenow-ai-platform-apple-zero-day-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "CISA",
+    "ServiceNow",
+    "Apple"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 22). CISA adds two known exploited vulnerabilities to catalog. U.S. Department of Homeland Security.",
+      "type": "Official Federal Security Advisory",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "ServiceNow. (2026, December 17). CVE-2026-138442: Unauthenticated sandbox escape in ServiceNow AI Platform. CVE Program.",
+      "type": "Official CVE Vulnerability Record",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
+    }
+  ],
+  "lang": "tr",
+  "slug": "cisa-aktif-istismar-edilen-servicenow-yapay-zeka-platformu-acigini-kev-listesine-ekledi",
+  "gundemTitle": "cisa aktif istismar edilen servicenow rce ve apple ios acigini kev listesine aldi",
+  "title": "CISA, Aktif İstismar Edilen ServiceNow AI Platform Açığını KEV Listesine Aldı",
+  "subtitle": "Kurumlar kimlik doğrulamasız ServiceNow kod çalıştırma açığı ve hedefli Apple iOS yedekleme hatası için acil yama ve iz taraması yapmak zorunda.",
+  "shift": {
+    "trigger": {
+      "headline": "CISA 22 Aralıkta iki kritik açığı KEV kataloğuna ekledi",
+      "detail": "ServiceNow AI Platform kum havuzu kaçışı ve Apple MobileBackup SQLite açığı aktif istismar kanıtıyla listelendi."
+    },
+    "commoditized": {
+      "headline": "Kurum içi iş akışı platformlarında yamayı bekletmek",
+      "detail": "Kimlik doğrulamasız kum havuzu kaçışları BT, İK ve entegrasyon sırlarına doğrudan erişim açıyor."
+    },
+    "newValue": {
+      "headline": "Hızlı yerinde yama ve yama öncesi sızma taraması",
+      "detail": "BOD 26-04 dışa açık sistemlerde acil güncellemenin yanında yama öncesi ihlal kontrolü zorunluluğu getiriyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[CISA 22 Aralık tarihli uyarısıyla](https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog) Bilinen İstismar Edilen Açıklar (KEV) listesine kritik bir [ServiceNow AI Platform açığını](https://www.cve.org/CVERecord?id=CVE-2026-138442) ve bir Apple iOS/iPadOS hatasını ekledi.",
+      "CVSS 9.3 puanlı CVE-2026-138442 kimlik doğrulaması olmadan uzaktan kod çalıştırmaya izin verdiği için kendi sunucusunu yöneten ekipler acil yama ve sızma kontrolüne yöneliyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "ServiceNow açığı güvenli olmayan yansıtma (CWE-470) hatasından kaynaklanıyor ve ağ üzerinden erişen saldırganın betik kum havuzundan çıkıp kod çalıştırmasına yol açıyor. ServiceNow bulut ortamlarını otomatik güncelledi ancak yerel kurulumların Yokohama, Zurich, Australia veya Brazil yamalarını elle geçmesi gerekiyor.",
+      "Listeye giren ikinci kayıt olan CVE-2026-145459 ise Apple MobileBackup içinde özel hazırlanmış bir SQLite veritabanının iOS 27.3.1 öncesi sürümlerde kod çalıştırmasına neden oluyor. Apple bu açığın belirli kişilere yönelik hedefli saldırılarda kullanılmış olabileceğini bildirdi.",
+      "BOD 26-04 yönergesi uyarınca federal kurumlar dışa açık KEV açıklarını hızla kapatmak ve yama uygulanmadan önce yetkisiz erişim olup olmadığını incelemek zorunda."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": "Yerel ServiceNow sunucularının yama seviyesini doğrulayın",
+        "detail": "Ortak yönetimindeki veya kurum içi tüm kurulumların KB3241765 uyumlu güncel sürümlere geçtiğinden emin olun."
+      },
+      {
+        "timeframe": "Bu Hafta",
+        "title": "iOS 27.3.1 güncellemesini dağıtın ve geçmiş kayıtları tarayın",
+        "detail": "MDM ile mobil filoyu güncelleyin ve ServiceNow günlüklerinde yama öncesi şüpheli betik çağrılarını inceleyin."
+      }
+    ],
+    "watchOut": "ServiceNow bulut güncellemeleri yerel ve iş ortağı kurulumlarını korumaz, ayrıca yama geçmek önceki bir sızmayı kendiliğinden temizlemez."
+  },
+  "mentalModel": "Kurumsal yapay zeka iş akışı merkezlerinde kimliksiz kod çalıştırma açığı çıktığında yama ile geçmiş iz taraması birlikte yürütülür."
+}

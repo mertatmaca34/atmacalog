@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-566",
+  "translationKey": "anthropic-opus-5-6-default-30-day-retention-zdr-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-21",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Anthropic",
+    "Claude Platform"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Anthropic. (2026, December 21). Claude Opus 5.6 requires data retention by default [Changelog]. Claude Platform.",
+      "type": "Official API Changelog",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    },
+    {
+      "name": "Anthropic. (2026, December 21). Admin API and data retention documentation. Claude Platform.",
+      "type": "Official Compliance Documentation",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    }
+  ],
+  "lang": "pt",
+  "slug": "anthropic-exige-retencao-de-30-dias-no-opus-5-6-e-barra-zdr-legado",
+  "gundemTitle": "anthropic exige retencao de 30 dias no opus 5.6 e barra chamadas zdr antigas",
+  "title": "Anthropic exige retenção de 30 dias no Opus 5.6 e barra ZDR legado",
+  "subtitle": "Contas de API com retenção zero antiga recebem erro ao chamar o Claude Opus 5.6 sem aprovação no programa EFS.",
+  "shift": {
+    "trigger": {
+      "headline": "Opus 5.6 entra na regra de 30 dias dos Covered Models",
+      "detail": "Tanto a API direta quanto provedores em nuvem recusam contas ZDR antigas sem autorização prévia."
+    },
+    "commoditized": {
+      "headline": "Presumir que a retenção zero segue automática em versões novas",
+      "detail": "O ZDR legado gera erro no Opus 5.6 até que a organização habilite a retenção padrão."
+    },
+    "newValue": {
+      "headline": "Armazenamento sob posse do cliente com Enterprise Frontier Safeguards",
+      "detail": "Equipes reguladas precisam entrar no beta EFS ZDR com chaves CMEK ou manter versões anteriores."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A [Anthropic informou no changelog de 21 de dezembro](https://claude.com/changelog/claude-opus-5-6-data-retention) que o Claude Opus 5.6 exige retenção padrão na API direta e na nuvem, retornando erro para contas ZDR sem permissão específica.",
+      "Pela [documentação de retenção de dados](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), modelos cobertos guardam prompts e respostas por 30 dias salvo adesão ao Enterprise Frontier Safeguards (EFS)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Antes, o tráfego comercial sob ZDR legado não ficava gravado em repouso após a entrega da resposta. Com a política de Covered Models, lançamentos de ponta como o Opus 5.6 exigem 30 dias de retenção para checagem de abusos mesmo em nuvens parceiras.",
+      "A empresa afirma que dados retidos seguem fora do treino de modelos sem aval expresso. Ainda assim, times que atualizam o nome do modelo em produção enfrentam falhas imediatas se não tiverem EFS ZDR ou retenção ligada.",
+      "O EFS ZDR segue em beta com buckets e chaves gerenciadas pelo próprio cliente. Jurídico e engenharia devem checar elegibilidade antes de trocar a rota."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Checar elegibilidade ZDR antes de atualizar o modelo",
+        "detail": "Testar o Opus 5.6 em homologação e confirmar se o contrato cobre EFS ZDR ou prontidão HIPAA."
+      },
+      {
+        "timeframe": "30 dias",
+        "title": "Revisar regras de dados na AWS e Google Cloud",
+        "detail": "Confirmar se Bedrock ou rotas gerenciadas pelo Google seguem prazos próprios distintos da API direta."
+      }
+    ],
+    "watchOut": "Ligar a retenção às pressas para eliminar o erro da API pode violar acordos de confidencialidade que proíbem gravação."
+  },
+  "mentalModel": "As camadas de segurança de ponta agora desligam atualizações de modelo do antigo ZDR até a empresa adotar o EFS."
+}
