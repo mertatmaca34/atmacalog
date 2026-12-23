@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-568",
+  "translationKey": "anthropic-oss-scanner-early-results-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Anthropic",
+    "Frontier Red Team"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Nasr, M., Barani, S., Shah, P., & Carlini, N. (2026, December 22). OSS Scanner: Early results and updates. Anthropic.",
+      "type": "Official Security Research Report",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+    }
+  ],
+  "lang": "en",
+  "slug": "anthropic-oss-scanner-reports-21337-patches-across-594-projects",
+  "gundemTitle": "anthropic oss scanner drives 21337 open source security patches across 594 projects",
+  "title": "Anthropic OSS Scanner Drives 21,337 Security Patches Across 594 Projects",
+  "subtitle": "Open-source maintainers fixed 36% of high-severity AI bug reports in a median of 4.7 days with lower revert rates.",
+  "shift": {
+    "trigger": {
+      "headline": "594 open-source projects enroll in opt-in OSS Scanner",
+      "detail": "Anthropic sent 85,077 automated vulnerability reports by Dec 15, leading to 21,337 merged fixes."
+    },
+    "commoditized": {
+      "headline": "Manual pre-disclosure triage as the main bottleneck",
+      "detail": "Automated batched reports with vetted patches replaced slow manual validation that capped six-month output."
+    },
+    "newValue": {
+      "headline": "Verified AI fix candidates shipped alongside bug alerts",
+      "detail": "84% of reports included Claude-vetted patches, cutting revert rates to 0.2% vs 2.3% for manual fixes."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[Anthropic’s Frontier Red Team reported](https://www.anthropic.com/research/oss-scanner-dec-2026) that 594 open-source repositories enrolled in its free OSS Scanner have patched 21,337 of 85,077 reported issues since October.",
+      "Because 84% of reports ship with vetted candidate patches, maintainers fixed 36% of high-severity findings in a median 4.7 days while lowering post-merge reverts."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Between April and October, Anthropic relied on external security firms to validate 1,338 manual reports, yielding 496 fixes. Switching to self-service batched reports in OSS Scanner let maintainers patch as many critical bugs in two weeks as in the prior six months.",
+      "External reviewers checked 100 December high-severity findings and confirmed 99 met disclosure standards, while scan depth nearly doubled from 369 to 734 findings on benchmark repositories.",
+      "Among merged fixes, unchanged Claude patches had a 0.2% revert rate compared with 2.3% for maintainer-written patches, and 85% resolved the flaw without new bugs. Anthropic is now adding GitHub Security Advisories and dependency alerts."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Enroll critical open-source repositories with threat models",
+        "detail": "Supply an accurate project threat model on enrollment so severity ratings align with real exposure."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Monitor transitive dependencies for advisory surges",
+        "detail": "Prepare CI triage workflows for higher-volume vulnerability disclosures across upstream packages."
+      }
+    ],
+    "watchOut": "Automated scanner output varies by roughly 11% across repeated runs, and 22% of human-rewritten patches or incomplete reviews still require regression tests."
+  },
+  "mentalModel": "Shipping vetted candidate fixes with vulnerability reports turns open-source security triage from backlog into steady merges."
+}
