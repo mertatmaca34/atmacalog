@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-586",
+  "translationKey": "cloudflare-tepd-multimodal-inference-disaggregation-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Cloudflare Blog",
+    "Cloudflare Workers AI",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "cloudflare-tepd-mimarisiyle-cok-modlu-gecikmeyi-yuzde-52-dusurdu",
+  "gundemTitle": "cloudflare tokenlestirme ve gorsel kodlamayi prefill sunucularindan ayirdi",
+  "title": "Cloudflare, TEPD Mimarisiyle Çok Modlu Model Gecikmesini Yarıya İndirdi",
+  "subtitle": "Tokenleştirme ve görsel kodlamayı prefill sunucularından ayıran yeni yapı, canlı trafikte ilk token gecikmesini yüzde 51,9 düşürdü.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare dört aşamalı TEPD çıkarım mimarisini Workers AI üzerinde açtı",
+      "detail": "Tokenleştirme ve görsel kodlama, prefill ve decode havuzlarından ayrı ölçekleniyor."
+    },
+    "commoditized": {
+      "headline": "CPU tokenleştirici ve görsel kodlayıcıyı prefill GPU düğümünde tutmak",
+      "detail": "Sabit görsel ağırlıklar KV önbellek alanını daraltıp yoğun isteklerde kuyruğu şişiriyor."
+    },
+    "newValue": {
+      "headline": "Önbellek tabanlı yönlendirme ile tekrarlı görsel kodlamayı atlamak",
+      "detail": "Rust tabanlı indeks eşleşen ön ekleri önceden bulup gereksiz GPU yükünü kesiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Cloudflare, Workers AI altyapısında [TEPD ayrıştırmasını](https://blog.cloudflare.com/tepd-disaggregation/) devreye alarak CPU tokenleştirme ve GPU görsel kodlama adımlarını prefill düğümlerinden ayırdı.",
+      "DeepSeek-V4.1-Flash-1214 canlı trafiğinde bu ayrım p95 ilk token süresini yüzde 51,9 azaltırken saniyedeki girdi token verimini yüzde 24,2 artırdı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Yalnızca prefill ve decode katmanlarını ayırmak, metin parçalama ve görsel işleme yükünü hala pahalı GPU belleğinde bırakıyordu. Cloudflare bunun yerine CPU tokenleştirici replikaları, dört tekil görsel kodlayıcı GPU ve 745 milyon anahtarı izleyen Rust tabanlı [KV Lookup](https://blog.cloudflare.com/tepd-disaggregation/) yönlendiricisini kurdu.",
+      "Yönlendirici istek dağıtmadan önce kesin token özetlerini bildiği için, önbellekteki görsellerin yüzde 92,36 oranında yeniden kodlanmasını önledi ve p99 bekleme süresini yarıya indirdi. Ekip ayrıca vLLM bellek sızıntısı yamasını da açık kaynağa gönderdi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Prefill düğümlerinde tokenleştirme ve görsel VRAM yükünü ölçün",
+        "detail": "Tek iş parçacıklı tokenleştiricinin veya boşta duran görsel ağırlıkların eşzamanlılığı kısıtlayıp kısıtlamadığını kontrol edin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Yeni GPU eklemeden önce önbellek farkındalıklı yönlendirmeyi deneyin",
+        "detail": "Çok turlu görsel sohbetleri sıcak ön ek taşıyan düğümlere yönlendirin ve vLLM ayrık kodlayıcı bayraklarını test edin."
+      }
+    ],
+    "watchOut": "Canlı veriler DeepSeek-V4.1-Flash-1214 için ölçüldü; görsel ızgarası piksel içeriğine bağlı modellerde boyutlandırma öncesi çözme gerekir."
+  },
+  "mentalModel": "Tokenleştirme ve görsel kodlamayı prefill GPU birimlerinden ayırmak, önbellek isabetlerini doğrudan gecikme ve bellek kazancına çevirir.",
+  "sources": [
+    {
+      "name": "Chatterjee, K., & Flansburg, K. (2026, December 23). Beyond prefill-decode: Scaling open-weight multimodal LLMs with TEPD disaggregation. Cloudflare Blog.",
+      "type": "Resmi Mühendislik Duyurusu",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/"
+    }
+  ]
+}

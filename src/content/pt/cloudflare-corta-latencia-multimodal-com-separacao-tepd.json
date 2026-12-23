@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-586",
+  "translationKey": "cloudflare-tepd-multimodal-inference-disaggregation-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Cloudflare Blog",
+    "Cloudflare Workers AI",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "cloudflare-corta-latencia-multimodal-com-separacao-tepd",
+  "gundemTitle": "cloudflare separa tokenizacao e visao do prefill na workers ai",
+  "title": "Cloudflare Reduz Latência Multimodal ao Separar Tokenização e Visão",
+  "subtitle": "Desacoplar tokenizadores em CPU e codificadores visuais do prefill derruba o tempo p95 ao primeiro token em 51,9%.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare ativa arquitetura TEPD em quatro estágios na Workers AI",
+      "detail": "Tokenização e codificação visual rodam em pools próprios antes de prefill e decode."
+    },
+    "commoditized": {
+      "headline": "Rodar tokenizadores e codificadores visuais dentro das GPUs de prefill",
+      "detail": "Pesos estáticos de visão reduzem o cache KV e filas de CPU atrasam lotes inteiros."
+    },
+    "newValue": {
+      "headline": "Roteamento por cache KV que pula imagens já processadas",
+      "detail": "Índice em Rust identifica prefixos ativos e evita chamadas repetidas ao codificador GPU."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Cloudflare lançou a separação [TEPD](https://blog.cloudflare.com/tepd-disaggregation/) na Workers AI, tirando a tokenização em CPU e a codificação visual em GPU dos pods de prefill.",
+      "No tráfego real do DeepSeek-V4.1-Flash-1214, a mudança cortou a latência p95 do primeiro token em 51,9% e elevou a vazão de entrada em 24,2%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Separar apenas prefill e decode ainda deixa o preparo de texto e imagens competindo por memória de GPU. A Cloudflare isolou a tokenização em CPUs, reservou quatro GPUs apenas para o codificador visual e criou o roteador em Rust [KV Lookup](https://blog.cloudflare.com/tepd-disaggregation/) para rastrear 745 milhões de chaves.",
+      "Com a sequência exata de tokens definida antes do agendamento, o sistema evita 92,36% das codificações repetidas de imagem em sessões longas e reduz pela metade a espera p99. A empresa também enviou uma correção de vazamento de memória ao vLLM."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Meça gargalos de tokenização e VRAM reservada para visão",
+        "detail": "Verifique se filas de CPU ou pesos visuais ociosos estão limitando a concorrência no seu prefill."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Adote roteamento sensível ao cache KV antes de comprar GPUs",
+        "detail": "Direcione sessões multimodais contínuas para nós com prefixos ativos e avalie o modo encoder no vLLM."
+      }
+    ],
+    "watchOut": "Os dados de produção vêm do DeepSeek-V4.1-Flash-1214; modelos cuja grade visual depende dos pixels ainda exigem leitura prévia."
+  },
+  "mentalModel": "Tirar tokenização e visão das GPUs de prefill transforma acertos de cache multimodal em economia imediata de latência.",
+  "sources": [
+    {
+      "name": "Chatterjee, K., & Flansburg, K. (2026, December 23). Beyond prefill-decode: Scaling open-weight multimodal LLMs with TEPD disaggregation. Cloudflare Blog.",
+      "type": "Publicação Oficial de Engenharia",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/"
+    }
+  ]
+}
