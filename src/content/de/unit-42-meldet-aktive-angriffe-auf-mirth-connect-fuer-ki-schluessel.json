@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-575",
+  "translationKey": "unit42-cve-2026-128050-mirth-connect-ai-key-harvesting-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "medicine"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Palo Alto Unit 42",
+    "CISA"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Goldshtein, L., Singer, G., & Weiner, G. (2026, December 22). First observed in-the-wild exploitation of CVE-2026-128050 for cloud and AI API key harvesting. Palo Alto Networks Unit 42.",
+      "type": "Active Exploitation Threat Intelligence",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt"
+    },
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 1). ICS medical advisory ICSA/ICSMA-26-335-01: NextGen Healthcare Mirth Connect, BridgeLink, and Open Integration Engine. CISA.",
+      "type": "Federal Medical Cybersecurity Advisory",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01"
+    }
+  ],
+  "lang": "de",
+  "slug": "unit-42-meldet-aktive-angriffe-auf-mirth-connect-fuer-ki-schluessel",
+  "gundemTitle": "unit 42 meldet angriffe auf mirth connect zur erbeutung von ki schluesseln",
+  "title": "Unit 42 Meldet Aktive Angriffe Auf Klinik-Lücke CVE-2026-128050 Für KI-Schlüssel",
+  "subtitle": "Angreifer nutzten den CVSS-9,8-Standardpasswortfehler in unter 13 Stunden, um AWS- und LLM-API-Tokens zu stehlen.",
+  "shift": {
+    "trigger": {
+      "headline": "Unit 42 beobachtet Live-Exploits auf Klinik-Integrationsserver",
+      "detail": "Angriffe starteten Stunden nach der Meldung ganz ohne öffentlichen Exploit-Code."
+    },
+    "commoditized": {
+      "headline": "Standardpasswörter und offene API-Ports auf HL7-Servern belassen",
+      "detail": "Ohne Rollenkontrolle erlauben Standarddaten beliebige Skriptausführung auf dem Host."
+    },
+    "newValue": {
+      "headline": "Deaktivierte Kanal-Skripte ab Werk und getrennte Secret-Verwaltung",
+      "detail": "Teams müssen sofort patchen und Cloud- sowie KI-Schlüssel rotieren."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Das Sicherheitsteam [Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt) meldet aktive Angriffe auf CVE-2026-128050, eine CVSS-9,8-Schwachstelle in Mirth Connect, BridgeLink und Open Integration Engine.",
+      "Erste Attacken folgten unter 13 Stunden nach der [CISA-Warnung](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01) und suchten gezielt nach SSH-Keys, AWS-Zugängen und LLM-API-Schlüsseln."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Integrations-Engines verbinden Labore und Klinikakten. Bleiben bei neuen Instanzen Standardpasswörter aktiv und API-Ports ohne Rollenkontrolle erreichbar, können Angreifer Kanäle anlegen und beliebige Befehle auf dem Server starten.",
+      "Laut Unit 42 startete der Dienst mcservice.exe direkt System-Shells, las Konfigurationsdateien aus und durchsuchte Rechner nach Cloud- und KI-Schlüsseln. Da noch kein öffentlicher Exploit vorlag, werteten Angreifer den Hinweis extrem schnell aus.",
+      "Updates auf Mirth Connect 4.7.0, BridgeLink 26.3.1 und Open Integration Engine 4.6.1 schalten Kanal-Skripte standardmäßig ab oder verschärfen Passwortregeln."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Sofort",
+        "title": "Integrationsserver patchen und Standardpasswörter ändern",
+        "detail": "Aktualisieren Sie auf Mirth Connect 4.7.0+, BridgeLink 26.3.1+ oder Open Integration Engine 4.6.1+."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "Cloud- und KI-API-Schlüssel auf betroffenen Hosts rotieren",
+        "detail": "Prüfen Sie Unterprozesse von mcservice.exe und sperren Sie unerlaubte Ausgänge."
+      }
+    ],
+    "watchOut": "Ein Passwortwechsel allein schützt nicht, falls API-Tokens bei offenem Port bereits abgegriffen wurden."
+  },
+  "mentalModel": "Gesundheits-Datendrehscheiben werden inzwischen gezielt nach Cloud- und KI-API-Schlüsseln durchkämmt."
+}

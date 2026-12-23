@@ -1,0 +1,81 @@
+{
+  "id": "SIG-2026-575",
+  "translationKey": "unit42-cve-2026-128050-mirth-connect-ai-key-harvesting-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "medicine"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "Palo Alto Unit 42",
+    "CISA"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Goldshtein, L., Singer, G., & Weiner, G. (2026, December 22). First observed in-the-wild exploitation of CVE-2026-128050 for cloud and AI API key harvesting. Palo Alto Networks Unit 42.",
+      "type": "Active Exploitation Threat Intelligence",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt"
+    },
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 1). ICS medical advisory ICSA/ICSMA-26-335-01: NextGen Healthcare Mirth Connect, BridgeLink, and Open Integration Engine. CISA.",
+      "type": "Federal Medical Cybersecurity Advisory",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01"
+    }
+  ],
+  "lang": "es",
+  "slug": "unit-42-detecta-explotacion-activa-mirth-connect-robo-claves-ia",
+  "gundemTitle": "unit 42 detecta ataques activos a mirth connect para robar claves ia",
+  "title": "Unit 42 Detecta Ataques Activos en Salud (CVE-2026-128050) para Robar Claves de IA",
+  "subtitle": "Los atacantes explotaron el fallo CVSS 9.8 en menos de 13 horas para extraer tokens de AWS y APIs de modelos.",
+  "shift": {
+    "trigger": {
+      "headline": "Unit 42 documenta robo activo de claves de IA vía CVE-2026-128050",
+      "detail": "Los ataques empezaron horas después del aviso oficial sin exploit público previo."
+    },
+    "commoditized": {
+      "headline": "Dejar contraseñas por defecto y puertos API expuestos en servidores HL7",
+      "detail": "Sin control de roles, cualquier acceso por defecto permite ejecutar scripts locales."
+    },
+    "newValue": {
+      "headline": "Actualizaciones sin scripts activos por defecto y rotación de secretos",
+      "detail": "Los hospitales deben parchar motores y aislar credenciales de nube e IA."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El equipo [Unit 42 de Palo Alto Networks](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt) reportó explotación activa de CVE-2026-128050, un fallo CVSS 9.8 en Mirth Connect, BridgeLink y Open Integration Engine.",
+      "Las intrusiones iniciaron menos de 13 horas después del [aviso médico de CISA](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01), buscando claves SSH, tokens de AWS y credenciales de LLM."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los motores de integración conectan laboratorios e historiales clínicos. Cuando conservan la clave de administrador inicial y exponen el puerto de API sin control de acceso por roles, un atacante puede crear canales que ejecutan código en el servidor.",
+      "La telemetría de Unit 42 muestra procesos de consola lanzados desde Mirth Connect leyendo configuraciones y rastreando claves de nube y servicios de IA. Sin prueba de concepto pública previa, los intrusos analizaron el boletín de inmediato.",
+      "Las versiones Mirth Connect 4.7.0, BridgeLink 26.3.1 y Open Integration Engine 4.6.1 desactivan scripts por defecto o endurecen contraseñas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Inmediato",
+        "title": "Actualizar motores de integración y cambiar claves iniciales",
+        "detail": "Migre a Mirth Connect 4.7.0+, BridgeLink 26.3.1+ u Open Integration Engine 4.6.1+."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Rotar credenciales de nube e IA almacenadas en servidores clínicos",
+        "detail": "Revise procesos hijos de mcservice.exe y bloquee tráfico saliente sospechoso."
+      }
+    ],
+    "watchOut": "Cambiar la contraseña no anula el riesgo si un atacante ya copió claves de API mientras el puerto estuvo expuesto."
+  },
+  "mentalModel": "Los puentes de datos clínicos también son objetivo directo para recolectar claves de nube e IA."
+}
