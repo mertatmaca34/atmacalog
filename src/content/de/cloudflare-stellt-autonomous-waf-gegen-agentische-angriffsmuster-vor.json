@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-583",
+  "translationKey": "cloudflare-autonomous-waf-agentic-attacks-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 81,
+  "sourcePlatforms": [
+    "Cloudflare Blog",
+    "Cloudflare Workers AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cejuela, J. M., Correa, D., & Molteni, D. (2026, December 22). Introducing Autonomous WAF: The attack is in the pattern. Cloudflare Blog.",
+      "type": "Offizielle Technik-Veröffentlichung",
+      "url": "https://blog.cloudflare.com/autonomous-waf/"
+    }
+  ],
+  "lang": "de",
+  "slug": "cloudflare-stellt-autonomous-waf-gegen-agentische-angriffsmuster-vor",
+  "gundemTitle": "cloudflare startet autonomous waf als closed beta gegen zustandsbehaftete ki-angriffe",
+  "title": "Cloudflare stellt Autonomous WAF gegen agentische Angriffsmuster vor",
+  "subtitle": "Die Closed-Beta-Schicht prüft Zonen-Baselines alle zehn Minuten per Workers AI und testet IP-freie Regeln gegen sieben Tage Traffic.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare startet Autonomous WAF am 22. Dezember als Closed Beta",
+      "detail": "Zehnminütige Zustandsanalyse erkennt mehrstufige Agenten-Scans jenseits klassischer Einzelsignaturen."
+    },
+    "commoditized": {
+      "headline": "Allein auf zustandslose Einzelprüfungen und IP-Sperren vertrauen",
+      "detail": "Angriffs-Frameworks rotieren Wohn-IPs sowie TLS-Fingerprints und tarnen Probes als normale Abfragen."
+    },
+    "newValue": {
+      "headline": "Wiederholungsgeprüfte Regeln über JA4-Fingerprints, ASNs und Pfadfolgen",
+      "detail": "Teams erhalten LLM-Entwürfe, die vorab gegen sieben Tage historischen Traffic getestet wurden."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Cloudflare hat [Autonomous WAF](https://blog.cloudflare.com/autonomous-waf/) in der Closed Beta gestartet, um alle zehn Minuten Angriffsmuster über den Zeitverlauf statt pro Einzelanfrage zu erkennen.",
+      "Die dreistufige Pipeline läuft komplett auf Cloudflare Workers AI und simuliert vorgeschlagene Regeln über sieben Tage Logdaten, bevor sie Alarm schlägt."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agentische Werkzeuge wie ARTEX verketten Scanner, lesen API-Routen aus JavaScript aus und wechseln während eines Angriffs Wohn-IPs und TLS-Signaturen. Cloudflare dokumentierte eine Login-Welle mit über einer Million Abfragen binnen einer Stunde, bei der zwei Drittel als menschlich eingestuft wurden.",
+      "Autonomous WAF kombiniert statistische Ausreißer-Heuristik, ein submillisekunden-schnelles ML-Filtermodell sowie unabhängige LLMs, die Header strikt als unzuverlässige Eingaben behandeln. Empfohlene Regeln stützen sich auf JA4, ASN und Pfade statt wechselnder IPs, bleiben in der Beta aber manuell freigabepflichtig."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Login- und API-Endpunkte auf verteilte Wohn-IP-Wellen prüfen",
+        "detail": "Testen Sie, ob bestehende Rate-Limits langsame Multi-IP-Scans mit unauffälligen Bot-Werten übersehen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "WAF-Regeln von Client-IPs auf JA4- und ASN-Signale umstellen",
+        "detail": "Validieren Sie Fingerprint-Regeln gegen historische Zugriffslogs, bevor automatische Blockierung greift."
+      }
+    ],
+    "watchOut": "Autonomous WAF befindet sich in der Closed Beta, benachrichtigt Betreiber per Regelvorschlag und blockiert standardmäßig keinen Traffic."
+  },
+  "mentalModel": "Sobald Angriffsagenten Anfragen über rotierende Wohn-IPs verteilen, erfordert wirksame Abwehr eine Musteranalyse über die Zeit."
+}

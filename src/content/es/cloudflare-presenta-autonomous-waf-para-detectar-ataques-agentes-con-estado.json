@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-583",
+  "translationKey": "cloudflare-autonomous-waf-agentic-attacks-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 81,
+  "sourcePlatforms": [
+    "Cloudflare Blog",
+    "Cloudflare Workers AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cejuela, J. M., Correa, D., & Molteni, D. (2026, December 22). Introducing Autonomous WAF: The attack is in the pattern. Cloudflare Blog.",
+      "type": "Lanzamiento técnico oficial",
+      "url": "https://blog.cloudflare.com/autonomous-waf/"
+    }
+  ],
+  "lang": "es",
+  "slug": "cloudflare-presenta-autonomous-waf-para-detectar-ataques-agentes-con-estado",
+  "gundemTitle": "cloudflare lanza autonomous waf en beta para detectar escaneos y ataques agenticos",
+  "title": "Cloudflare presenta Autonomous WAF frente a ataques agénticos",
+  "subtitle": "En beta cerrada, evalúa tráfico cada diez minutos con Workers AI y valida reglas sin IP contra siete días de historial antes de alertar.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare lanza Autonomous WAF en beta cerrada el 22 de diciembre",
+      "detail": "El análisis con estado cada diez minutos detecta secuencias agénticas invisibles para reglas por petición."
+    },
+    "commoditized": {
+      "headline": "Depender solo de firmas por solicitud y bloqueos por dirección IP",
+      "detail": "Marcos ofensivos rotan IPs residenciales y huellas TLS enviando sondas aisladas de apariencia normal."
+    },
+    "newValue": {
+      "headline": "Reglas validadas por repetición usando huellas JA4, ASN y rutas",
+      "detail": "Los equipos revisan mitigaciones redactadas por LLM y probadas contra siete días de registros previos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Cloudflare presentó [Autonomous WAF](https://blog.cloudflare.com/autonomous-waf/) en beta cerrada para detectar escaneos agénticos y ataques con estado cada diez minutos frente a la línea base de cada zona.",
+      "Todo el flujo corre en Cloudflare Workers AI y prueba cada regla sugerida sobre siete días de tráfico histórico antes de enviar una alerta al equipo."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Herramientas ofensivas como ARTEX encadenan escáneres, extraen rutas API desde JavaScript y rotan IPs residenciales y huellas TLS sobre la marcha. Cloudflare documentó un ataque residencial con más de un millón de intentos de acceso en menos de una hora donde dos tercios obtuvieron puntaje probable de humano.",
+      "Autonomous WAF responde con tres etapas: heurísticas estadísticas detectan anomalías, un modelo ML submilisegundo filtra picos legítimos y varios LLM votan sobre metadatos tratados como no confiables. Las reglas propuestas combinan huella JA4, ASN y rutas en lugar de IPs volátiles, manteniendo aprobación humana en beta."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Auditar accesos y API frente a inundaciones desde IPs residenciales",
+        "detail": "Verifica si tus límites actuales dejan pasar sondeos distribuidos con puntuaciones de bot aparentemente humanas."
+      },
+      {
+        "timeframe": "30 días",
+        "title": "Migrar reglas personalizadas de IPs hacia huellas JA4 y ASN",
+        "detail": "Evalúa reglas basadas en huella contra registros históricos antes de activar bloqueos automáticos."
+      }
+    ],
+    "watchOut": "Autonomous WAF está en beta cerrada y solo envía alertas con reglas recomendadas sin bloquear tráfico por defecto."
+  },
+  "mentalModel": "Cuando los agentes ofensivos reparten sondas entre IPs residenciales rotativas, la defensa exige analizar patrones entre peticiones."
+}

@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-583",
+  "translationKey": "cloudflare-autonomous-waf-agentic-attacks-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 81,
+  "sourcePlatforms": [
+    "Cloudflare Blog",
+    "Cloudflare Workers AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cejuela, J. M., Correa, D., & Molteni, D. (2026, December 22). Introducing Autonomous WAF: The attack is in the pattern. Cloudflare Blog.",
+      "type": "Official Engineering Release",
+      "url": "https://blog.cloudflare.com/autonomous-waf/"
+    }
+  ],
+  "lang": "en",
+  "slug": "cloudflare-unveils-autonomous-waf-to-catch-stateful-agentic-attacks",
+  "gundemTitle": "cloudflare introduces autonomous waf to detect stateful agentic web attacks",
+  "title": "Cloudflare Unveils Autonomous WAF to Catch Stateful Agentic Attacks",
+  "subtitle": "Closed-beta firewall layer analyzes ten-minute zone baselines with Workers AI to draft non-IP mitigation rules after seven-day replay checks.",
+  "shift": {
+    "trigger": {
+      "headline": "Cloudflare launches Autonomous WAF in closed beta on December 22",
+      "detail": "Stateful 10-minute baseline analysis catches multi-request agentic scans missed by single-packet rules."
+    },
+    "commoditized": {
+      "headline": "Relying solely on stateless per-request signatures and IP bans",
+      "detail": "Agentic frameworks rotate residential IPs and TLS fingerprints while issuing harmless-looking individual probes."
+    },
+    "newValue": {
+      "headline": "Replay-tested custom rules built on JA4 fingerprints, ASNs, and path sequences",
+      "detail": "Security teams review LLM-drafted mitigations verified against seven days of prior zone traffic."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Cloudflare introduced [Autonomous WAF](https://blog.cloudflare.com/autonomous-waf/) in closed beta, adding stateful ten-minute traffic analysis to detect agentic scanners and multi-step attacks that evade stateless request rules.",
+      "Every stage runs on Cloudflare Workers AI and replays candidate rules across seven days of historical traffic before alerting teams with a ready-to-deploy mitigation."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Offensive agent frameworks such as ARTEX chain scanners, parse client JavaScript for hidden API routes, and switch residential IPs or TLS fingerprints mid-run. Because each individual request returns a 404 or looks like ordinary login traffic, Cloudflare documented a residential flood exceeding one million login hits in under an hour where two-thirds scored as likely human.",
+      "Autonomous WAF counters this with a three-stage pipeline: statistical heuristics flag anomalies, a sub-millisecond ML scorer filters benign traffic bursts, and independent LLMs vote on summaries while treating headers as untrusted input. Recommended rules combine JA4 fingerprints, ASNs, and paths instead of volatile IPs, though human operators still approve deployment during beta."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit login and API endpoints for low-and-slow residential floods",
+        "detail": "Check whether your current rate limits miss multi-IP recon or credential probes with realistic bot scores."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Shift WAF custom rules from client IPs to JA4 and ASN signals",
+        "detail": "Test fingerprint-based rules against historical access logs before enabling automated blocking."
+      }
+    ],
+    "watchOut": "Autonomous WAF is currently in closed beta and only alerts owners with recommended rules rather than blocking traffic by default."
+  },
+  "mentalModel": "When offensive agents split probes across rotating residential IPs, defenders must detect multi-request patterns over time."
+}
