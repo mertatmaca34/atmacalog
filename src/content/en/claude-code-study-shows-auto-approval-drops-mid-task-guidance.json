@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-592",
+  "translationKey": "claude-code-auto-approval-supervision-loss-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv",
+    "Claude Code"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "claude-code-study-shows-auto-approval-drops-mid-task-guidance",
+  "gundemTitle": "auto-approval in coding agents silently cuts mid-task developer guidance",
+  "title": "Claude Code Study of 88,787 Tasks Shows Auto-Approval Drops Mid-Task Guidance",
+  "subtitle": "Replacing manual permission prompts with an LLM classifier cuts command blocks 5.7x and removes key specification moments.",
+  "shift": {
+    "trigger": {
+      "headline": "Study audits 1.14 million real Claude Code tool calls",
+      "detail": "Researchers compared default manual approvals against LLM-automated auto mode across 88,787 tasks."
+    },
+    "commoditized": {
+      "headline": "Treating permission prompts purely as safety checkboxes",
+      "detail": "Developers typed steering rules in 29 percent of refusals to fix scope, not danger."
+    },
+    "newValue": {
+      "headline": "Dedicated plan-steering checkpoints outside safety gates",
+      "detail": "Agent interfaces need low-friction ways to capture new requirements before execution runs away."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers analyzed 88,787 tasks and 1.14 million tool calls in [Claude Code](https://arxiv.org/abs/2612.36092v1) to measure what happens when an LLM classifier replaces human permission prompts.",
+      "Automated approval blocked ordinary commands 5.7 times less often than developers, silently removing a routine moment where users refine agent requirements mid-task."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Permission prompts look like security friction, yet session logs tell a different story. In default mode, developers refused 3.5 percent of file-edit prompts, and 29 percent of those refusals carried typed instructions.",
+      "Across 437 typed notes, 64 percent redirected the agent toward a better approach or sequence, while only 5 percent flagged danger. Nearly nine in ten stated requirements never written in the original prompt.",
+      "When 47 developers switched to auto mode, task refusals fell by 2.3 percentage points without any rise in plan feedback. Automating safety checks works best when interfaces preserve explicit pauses for course correction."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit auto-mode agent logs for silent drift",
+        "detail": "Review completed coding-agent runs to spot places where engineers reverted changes they previously caught at prompt gates."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Separate plan checkpoints from safety permissions",
+        "detail": "Add lightweight pre-execution diff summaries or scope confirmations so developers can steer work without manual command clicking."
+      }
+    ],
+    "watchOut": "The dataset covers Claude Code sessions from a single vendor workflow; refusal and steering rates may differ in IDE-inline tools."
+  },
+  "mentalModel": "Permission prompts double as live requirement checkpoints, so automating them away removes routine human steering.",
+  "sources": [
+    {
+      "name": "Chen, Z., Zhu, D., & Zheng, L. N. (2026, December 22). Who is watching now, LLM or human? How people supervise AI agents once approval is automated. arXiv.",
+      "type": "Empirical HCI Study",
+      "url": "https://arxiv.org/abs/2612.36092v1"
+    }
+  ]
+}

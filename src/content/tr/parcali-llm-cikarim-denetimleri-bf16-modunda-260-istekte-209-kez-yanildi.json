@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-595",
+  "translationKey": "sharded-llm-inference-verifier-bf16-seam-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "Qwen3-8B"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "parcali-llm-cikarim-denetimleri-bf16-modunda-260-istekte-209-kez-yanildi",
+  "gundemTitle": "parcali llm cikarim denetiminde bf16 toleransi saldirilari gizliyor",
+  "title": "Parçalı LLM Çıkarım Denetimi BF16 Modunda 260 İsteğin 209 Tanesinde Atlatıldı",
+  "subtitle": "Düşük boyutlu iz düşüm kontrolleri 258 saldırıyı kaçırırken BF16 toleransı 209 saldırıyı gizledi ve Seam FP32 protokolünü getirdi.",
+  "shift": {
+    "trigger": {
+      "headline": "Parçalı LLM çıkarım doğrulayıcılarına karşı yeni saldırılar denendi",
+      "detail": "Hem düşük boyutlu iz düşümler hem tam BF16 kontrolleri 260 istekte 200 üzeri manipülasyonu kaçırdı."
+    },
+    "commoditized": {
+      "headline": "Dağıtık çıkarımda sıkıştırılmış özetlere veya BF16 esnekliğine güvenmek",
+      "detail": "Dürüst GPU birimleri arasındaki kayan nokta farkı saldırganlara çıktı bozma alanı açıyor."
+    },
+    "newValue": {
+      "headline": "Seam protokolü ile FP32 taahhüt ve rastgele tam yeniden oynatma",
+      "detail": "Denetimi FP32 hassasiyetine çıkarmak başarılı saldırıları 209 düzeyinden sıfıra indirdi."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Yeni bir güvenlik çalışması, parçalı LLM çıkarımı denetleyen doğrulayıcıların [Qwen3-8B](https://arxiv.org/abs/2612.38215v1) üzerinde BF16 hassasiyetinde veya düşük boyutlu iz düşümde manipülasyonu yakalayamadığını gösterdi.",
+      "BF16 sayısal toleransı 260 isteğin 209 tanesinde zararlı değişimi gizlerken, hesaplama ve yeniden oynatmayı FP32 düzeyine taşımak kaçak oranını sıfırladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Dağıtık çıkarım ağları model katmanlarını dış sunuculara bölüp rastgele bölümleri yeniden hesaplayarak hile arar. Dürüst GPU kartları bile kayan nokta aritmetiğinde ufak farklar ürettiği için doğrulayıcılar belirli bir tolerans payı tanır.",
+      "Araştırmacılar iki açık tespit etti. Düşük boyutlu doğrusal iz düşümler kör bir alt uzay bırakarak 260 isteğin 232 ile 258 kadarında çıktıyı bozdu. Tam aktivasyonu BF16 ile karşılaştırmak bile sayısal esneklik yüzünden 209 istekte zarar eşiğini aşmaya izin verdi.",
+      "Üç modelde yapılan FP32 testlerinde en büyük sapma eşiğin altmışta birinin altında kaldı. Önerilen [Seam](https://arxiv.org/abs/2612.38215v1) protokolü rastgele denetim öncesi FP32 çıktı taahhüdü alıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Dağıtık çıkarım doğrulama eşiklerini gözden geçirin",
+        "detail": "Doğrulama hattınızın düşük boyutlu iz düşüm veya geniş BF16 aktivasyon toleransına dayanıp dayanmadığını kontrol edin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Kritik iş yüklerinde FP32 denetim maliyetini ölçün",
+        "detail": "Sıkı doğruluk garantisi gereken isteklerde FP32 taahhüt katmanının gecikme etkisini test edin."
+      }
+    ],
+    "watchOut": "Ön baskı, çok büyük öncü modellerde tam FP32 çalıştırmanın üretim veri akışına getireceği hız kaybını ölçmüyor."
+  },
+  "mentalModel": "Doğrulayıcının dürüst BF16 düğümlere tanıdığı sayısal tolerans, denetim FP32 düzeyine çıkana kadar saldırgana açık alan bırakır.",
+  "sources": [
+    {
+      "name": "Xu, W., Wang, T., Meng, W., Cao, B., & Wu, X. (2026, December 23). What verifiers miss and what they must tolerate in sharded LLM inference. arXiv.",
+      "type": "Güvenlik Ön Baskısı",
+      "url": "https://arxiv.org/abs/2612.38215v1"
+    }
+  ]
+}

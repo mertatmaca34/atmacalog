@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-595",
+  "translationKey": "sharded-llm-inference-verifier-bf16-seam-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "Qwen3-8B"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "auditorias-inferencia-llm-fragmentada-fallan-en-209-de-260-prompts-bf16",
+  "gundemTitle": "la tolerancia numerica en bf16 oculta manipulaciones en inferencia fragmentada",
+  "title": "Auditorías de Inferencia Fragmentada Fallan en 209 de 260 Prompts BF16 Hasta Usar FP32",
+  "subtitle": "Las proyecciones de baja dimensión omiten hasta 258 ataques y el margen BF16 oculta 209, lo que impulsa el protocolo FP32 Seam.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudio prueba ataques contra verificadores de inferencia distribuida",
+      "detail": "Las comprobaciones por proyección y en BF16 dejan pasar más de 200 manipulaciones de 260."
+    },
+    "commoditized": {
+      "headline": "Confiar en proyecciones comprimidas o tolerancias amplias en BF16",
+      "detail": "El ruido numérico entre GPU honestas da margen suficiente para alterar salidas sin saltar alertas."
+    },
+    "newValue": {
+      "headline": "Compromiso y repetición aleatoria en FP32 con el protocolo Seam",
+      "detail": "Pasar las auditorías a FP32 reduce los ataques exitosos de 209 sobre 260 prompts a cero."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio de seguridad demuestra que los verificadores de inferencia LLM fragmentada no detectan manipulaciones sutiles en [Qwen3-8B](https://arxiv.org/abs/2612.38215v1) cuando operan en BF16 o con proyecciones reducidas.",
+      "Aunque el margen de error BF16 dejó pasar 209 de 260 prompts dañinos, ejecutar el compromiso y la repetición en FP32 redujo los ataques exitosos a cero."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Las redes distribuidas reparten capas de un modelo entre proveedores externos y repiten segmentos al azar para detectar trampas. Como incluso GPU honestas arrojan pequeñas diferencias de coma flotante, el verificador debe tolerar cierto desvío.",
+      "Los autores hallaron dos brechas concretas: las proyecciones lineales de baja dimensión dejan un subespacio ciego con 232 a 258 ataques exitosos de 260, y la comparación completa en BF16 sigue permitiendo superar el umbral de daño en 209 de 260 prompts.",
+      "En FP32 sobre tres modelos, el peor ataque quedó por debajo de 1/60 del umbral. El protocolo [Seam](https://arxiv.org/abs/2612.38215v1) exige comprometer salidas en FP32 antes de auditar."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Revisar márgenes numéricos en inferencia verificable",
+        "detail": "Comprueba si tus nodos distribuidos validan activaciones con bocetos de baja dimensión o umbrales BF16 permisivos."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Medir el coste de auditoría FP32 en cargas críticas",
+        "detail": "Evalúa el impacto en latencia de exigir cálculo FP32 para consultas que necesiten verificación estricta."
+      }
+    ],
+    "watchOut": "Este preprint no detalla el coste completo de rendimiento al forzar cálculo FP32 en modelos frontera de mayor tamaño."
+  },
+  "mentalModel": "La holgura numérica concedida a nodos honestos en BF16 se convierte en margen de ataque hasta subir la auditoría a FP32.",
+  "sources": [
+    {
+      "name": "Xu, W., Wang, T., Meng, W., Cao, B., & Wu, X. (2026, December 23). What verifiers miss and what they must tolerate in sharded LLM inference. arXiv.",
+      "type": "Preprint de Seguridad",
+      "url": "https://arxiv.org/abs/2612.38215v1"
+    }
+  ]
+}

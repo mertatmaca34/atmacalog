@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-595",
+  "translationKey": "sharded-llm-inference-verifier-bf16-seam-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "Qwen3-8B"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "verteilte-llm-inferenz-pruefungen-scheitern-an-209-von-260-bf16-prompts",
+  "gundemTitle": "bf16-toleranz in verteilter llm-inferenz verdeckt gezielte manipulationen",
+  "title": "Prüfungen verteilter LLM-Inferenz scheitern in BF16 bei 209 von 260 Prompts bis FP32",
+  "subtitle": "Niedrigdimensionale Projektionen übersehen bis zu 258 Angriffe und BF16-Toleranz versteckt 209, weshalb Seam auf FP32 umstellt.",
+  "shift": {
+    "trigger": {
+      "headline": "Studie greift Prüfverfahren für verteilte LLM-Inferenz an",
+      "detail": "Projektionschecks und BF16-Vollvergleiche lassen jeweils über 200 von 260 Manipulationen durch."
+    },
+    "commoditized": {
+      "headline": "Komprimierte Projektionen oder großzügige BF16-Toleranzen bei Audits",
+      "detail": "Gleitkomma-Abweichungen zwischen ehrlichen GPUs bieten Angreifern Spielraum für schädliche Eingriffe."
+    },
+    "newValue": {
+      "headline": "FP32-Commitments und Stichproben-Replay mit dem Seam-Protokoll",
+      "detail": "Mit FP32 sinken erfolgreiche Manipulationen von 209 von 260 Prompts auf null."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine Sicherheitsstudie zeigt, dass Prüfer für geteilte LLM-Inferenz auf [Qwen3-8B](https://arxiv.org/abs/2612.38215v1) feine Manipulationen übersehen, wenn sie mit BF16 oder reduzierten Projektionen arbeiten.",
+      "Während BF16-Toleranzen 209 von 260 manipulierten Prompts durchließen, senkte das Ausführen und Nachrechnen in FP32 die Erfolgsquote der Angriffe auf null."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Verteilte Inferenznetze lagern Modellschichten an fremde Anbieter aus und prüfen Stichproben per Nachberechnung. Weil selbst ehrliche GPUs minimale Gleitkomma-Differenzen erzeugen, muss jeder Prüfer kleine Abweichungen dulden.",
+      "Die Forschenden fanden zwei Schwachstellen: Niedrigdimensionale Projektionen lassen einen blinden Unterraum mit 232 bis 258 erfolgreichen Angriffen aus 260 Prompts, und selbst volle Aktivierungstests in BF16 lassen 209 von 260 schädlichen Änderungen durch.",
+      "Unter FP32 blieb der stärkste Angriff über drei Modelle hinweg unter einem Sechzigstel der Schadensschwelle. Das Protokoll [Seam](https://arxiv.org/abs/2612.38215v1) setzt deshalb auf FP32-Festlegung vor der Stichprobe."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Prüftoleranzen verteilter Inferenz-Pipelines prüfen",
+        "detail": "Kontrolliere, ob deine Verifikationsschicht auf Projektionsskizzen oder weiten BF16-Schwellwerten basiert."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "FP32-Auditkosten für sensible Workloads messen",
+        "detail": "Teste den Latenzaufschlag einer FP32-Prüfstufe für Anfragen mit strengen Integritätsanforderungen."
+      }
+    ],
+    "watchOut": "Das Preprint misst noch keine vollständigen Durchsatzverluste von FP32 bei sehr großen Frontier-Modellen im Dauerbetrieb."
+  },
+  "mentalModel": "Jede Rechentoleranz für ehrliche BF16-Knoten schafft freien Spielraum für Manipulationen, solange Audits nicht auf FP32 wechseln.",
+  "sources": [
+    {
+      "name": "Xu, W., Wang, T., Meng, W., Cao, B., & Wu, X. (2026, December 23). What verifiers miss and what they must tolerate in sharded LLM inference. arXiv.",
+      "type": "Sicherheits-Preprint",
+      "url": "https://arxiv.org/abs/2612.38215v1"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-596",
+  "translationKey": "multi-agent-diagnostic-production-error-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "medicine"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "Production Multi-Agent Ops"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "90-step-multi-agent-audit-finds-synthesis-failures-dominate-production",
+  "gundemTitle": "production audit of 70+ agents shows synthesis errors beat tool bugs",
+  "title": "90-Step Multi-Agent Diagnostic Audit Finds Synthesis Failures Dominate Production",
+  "subtitle": "Tracing hundreds of weekly incidents across 70+ agents shows attention gaps outnumber missing tools while LLM judges vary by 0.10 F1.",
+  "shift": {
+    "trigger": {
+      "headline": "Production audit tracks 90+ step workflow with 70+ agents",
+      "detail": "Human case closures provide free ground truth across hundreds of weekly diagnostic runs."
+    },
+    "commoditized": {
+      "headline": "Relying on stochastic LLM judges to verify agent safety trajectories",
+      "detail": "LLM extraction varied by ±0.10 F1 across draws, masking real system behavior."
+    },
+    "newValue": {
+      "headline": "Resolution-linked error graphs and deterministic pre-action classifiers",
+      "detail": "A deterministic classifier cut variance to ±0.005 while pinpointing synthesis bottlenecks."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Engineers deployed a three-level evaluation framework on a production diagnostic system spanning [90 steps and 70 agents](https://arxiv.org/abs/2612.38007v1), turning routine human case closures into free ground truth.",
+      "Causal tracing showed attention and synthesis failures dominated real-world errors, while LLM-based trajectory verifiers fluctuated by ±0.10 F1 across identical runs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Teams running complex agent graphs rarely know which subagent broke a recommendation until a human resolves the ticket. By aligning causal chains against final human resolutions, the framework grouped faults into Knowledge, Reach, Attention, and Plumbing.",
+      "Attention failures—where agents missed or mis-synthesized facts already present in context—drove most errors, pointing teams toward synthesis logic over extra tools. Pre-action safety checks also exposed a surprise: LLM verifiers swung by ±0.10 F1 across draws.",
+      "Replacing LLM extraction with a deterministic classifier cut variance to ±0.005, though inter-verifier agreement still fell from kappa 0.631 to 0.431 on granular fault classes."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Log human ticket closures as ground truth",
+        "detail": "Pair every multi-agent recommendation with the final human resolution record so accuracy becomes an automatic time series."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Replace non-deterministic safety judges with fixed rules",
+        "detail": "Audit pre-action LLM verifiers for draw-to-draw variance and move deterministic trajectory checks into code."
+      }
+    ],
+    "watchOut": "The study covers one large infrastructure diagnostic deployment, and inter-verifier agreement on exact failure classes remained moderate at kappa 0.431."
+  },
+  "mentalModel": "Multi-agent failures stem mostly from synthesis drops rather than missing tools, and evaluation judges need deterministic stability.",
+  "sources": [
+    {
+      "name": "Elmokashfi, A., & Costanzo, S. (2026, December 22). Where does the error live? A three-level framework for evaluating multi-agent workflows in production. arXiv.",
+      "type": "Production Systems Preprint",
+      "url": "https://arxiv.org/abs/2612.38007v1"
+    }
+  ]
+}
