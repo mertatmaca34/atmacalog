@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-608",
+  "translationKey": "rust-1-101-0-stabilizes-optimize-trim-paths-syncview-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "Rust Official Blog",
+    "Cargo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "rust-1-101-0-stabilisiert-funktionsoptimierung-trim-paths-und-syncview",
+  "gundemTitle": "rust 1.101.0 stabilisiert funktionsoptimierung, trim-paths und syncview",
+  "title": "Rust 1.101.0 stabilisiert Funktionsoptimierung, trim-paths und SyncView",
+  "subtitle": "Das stabile Release bringt #[optimize(...)], Pfadbereinigung nach RFC 3127, git-CLI-Abruf und kostenloses SyncView-Teilen.",
+  "shift": {
+    "trigger": {
+      "headline": "Das Rust-Team veröffentlicht Rust 1.101.0 auf dem Stable-Kanal",
+      "detail": "Stabilisiert #[optimize(size/speed/none)], Cargo trim-paths, build.profile und std::sync::SyncView."
+    },
+    "commoditized": {
+      "headline": "Eigene Pfad-Wrapper und einheitliche Optimierungsflags pro Crate",
+      "detail": "Lokale Dateipfade lassen sich nativ bereinigen und einzelne Funktionen gezielt abstimmen."
+    },
+    "newValue": {
+      "headline": "Reproduzierbare Builds mit statisch geprüftem Thread-Zugriff",
+      "detail": "SyncView teilt sichere Felder ohne Mutex, während Cargo SSH-Setups direkt über git nutzt."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Das Rust-Team hat [Rust 1.101.0](https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/) veröffentlicht und dabei Cargos Option `trim-paths` aus RFC 3127 sowie die Funktionsattribute `#[optimize(size)]`, `#[optimize(speed)]` und `#[optimize(none)]` stabilisiert.",
+      "Im produktiven Einsatz entfernt `trim-paths` lokale Home-Verzeichnisse für mehr Datenschutz und reproduzierbare Builds, während `std::sync::SyncView` datenrassenfreies Teilen ohne Laufzeit-Mutex ermöglicht."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Fast zehn Jahre nach dem ersten Vorschlag bereinigt `trim-paths = \"object\"` Benutzernamen und Arbeitsverzeichnisse aus Release-Artefakten. Cargo lädt Git-Abhängigkeiten nun standardmäßig über das installierte `git`-CLI und nutzt dadurch vorhandene SSH-Regeln.",
+      "In der Standardbibliothek löst `SyncView<T>` ein häufiges Problem bei Typen mit innerer Veränderlichkeit wie `mpsc::Receiver`: Threads lesen unveränderliche Felder per `&T` ohne Sperre, während Schreibzugriffe eindeutig über `&mut T` abgesichert bleiben.",
+      "Neu sind zudem `build.profile` und `install.profile` im Vorfeld schnellerer Dev-Builds mit weniger Debug-Infos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "trim-paths im Release-Profil aktivieren",
+        "detail": "Teste trim-paths = \"object\" unter [profile.release] zusammen mit Crash-Reportern und Debuggern."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "build.profile bei Bedarf an vollen Symbolen festlegen",
+        "detail": "Setze build.profile = \"debug\" in .cargo/config.toml und prüfe die git-CLI-Verfügbarkeit in CI-Containern."
+      }
+    ],
+    "watchOut": "Die Attribute #[optimize(...)] greifen bei -C opt-level=0 nicht und dienen dem Compiler lediglich als Hinweis ohne feste Garantie."
+  },
+  "mentalModel": "Rust 1.101.0 macht Pfadbereinigung, Funktionsoptimierung und sperrenfreies SyncView zum eingebauten Standard.",
+  "sources": [
+    {
+      "name": "The Rust Release Team. (2026, December 24). Announcing Rust 1.101.0. The Rust Programming Language Blog.",
+      "type": "Offizielles Sprach-Release",
+      "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+    }
+  ]
+}

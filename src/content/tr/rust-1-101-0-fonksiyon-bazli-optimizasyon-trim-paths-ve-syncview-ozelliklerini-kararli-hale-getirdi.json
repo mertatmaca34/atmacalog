@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-608",
+  "translationKey": "rust-1-101-0-stabilizes-optimize-trim-paths-syncview-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "Rust Official Blog",
+    "Cargo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "rust-1-101-0-fonksiyon-bazli-optimizasyon-trim-paths-ve-syncview-ozelliklerini-kararli-hale-getirdi",
+  "gundemTitle": "rust 1.101.0 fonksiyon optimizasyonu, trim-paths ve syncview ozelliklerini yayinladi",
+  "title": "Rust 1.101.0 Fonksiyon Bazlı Optimizasyon, trim-paths ve SyncView Özelliklerini Yayınladı",
+  "subtitle": "Yeni kararlı sürüm #[optimize(...)] özniteliklerini, RFC 3127 yol temizliğini, git CLI indirmeyi ve sıfır maliyetli SyncView yapısını getiriyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Rust Sürüm Ekibi Rust 1.101.0 sürümünü kararlı kanalda yayımladı",
+      "detail": "#[optimize(size/speed/none)], Cargo trim-paths, build.profile ve std::sync::SyncView kararlı oldu."
+    },
+    "commoditized": {
+      "headline": "Yerel dosya yollarını temizleyen özel betikler ve tek tip paket derleme ayarları",
+      "detail": "Ekipler derleme çıktılarından yerel klasörleri ayıklayıp tek tek fonksiyonları ayarlayabiliyor."
+    },
+    "newValue": {
+      "headline": "Derleme anında doğrulanan kilitsiz paylaşım ve tekrarlanabilir çıktılar",
+      "detail": "SyncView gereksiz mutex yükünü kaldırırken Cargo doğrudan sistemin SSH ve git ayarlarını kullanıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Rust Sürüm Ekibi [Rust 1.101.0](https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/) sürümünü yayımlayarak Cargo için RFC 3127 `trim-paths` seçeneğini ve fonksiyon bazlı `#[optimize(size)]`, `#[optimize(speed)]`, `#[optimize(none)]` özniteliklerini kararlı hale getirdi.",
+      "Üretim ortamlarında `trim-paths` derleme çıktılarındaki kullanıcı klasörlerini gizleyip tekrarlanabilirliği artırırken, `std::sync::SyncView` iş parçacıkları arasında ek çalışma zamanı maliyeti olmadan güvenli alan paylaşımı sağlıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "İlk talepten neredeyse on yıl sonra gelen `trim-paths = \"object\"` ayarı, yayın ikili dosyalarına sızan kullanıcı adı ve yerel dizin yollarını temizliyor. Cargo ayrıca git bağımlılıklarını varsayılan olarak sistemdeki `git` CLI ile çekmeye geçerek SSH kimlik doğrulama sorunlarını azaltıyor.",
+      "Standart kütüphaneye eklenen `SyncView<T>` ise `mpsc::Receiver` gibi türler içeren yapılardaki ödünç alma kısıtını çözüyor: iş parçacıkları salt okunur alanlara `&T` ile kilitsiz erişirken değişebilir alana yalnızca tekil `&mut T` erişimi veriliyor.",
+      "Cargo tarafında eklenen `build.profile` ve `install.profile` seçenekleri, geliştirme derlemelerini hızlandırmak için planlanan değişiklikler öncesinde denetim sunuyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Sürüm Cargo profillerinde trim-paths ayarını deneyin",
+        "detail": "[profile.release] altında trim-paths = \"object\" seçeneğini hata raporlama ve profil araçlarıyla test edin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Tam hata ayıklama gerekiyorsa build.profile sabitleyin",
+        "detail": ".cargo/config.toml içinde build.profile = \"debug\" tanımlayın ve derleme konteynerlerinde git CLI kurulumunu doğrulayın."
+      }
+    ],
+    "watchOut": "Fonksiyon bazlı #[optimize(...)] öznitelikleri -C opt-level=0 ayarında çalışmaz ve derleyiciye kesin garanti yerine ipucu verir."
+  },
+  "mentalModel": "Rust 1.101.0 tekrarlanabilir yol temizliğini, fonksiyon bazlı optimizasyonu ve kilitsiz SyncView paylaşımını yerleşik standart yapıyor.",
+  "sources": [
+    {
+      "name": "The Rust Release Team. (2026, December 24). Announcing Rust 1.101.0. The Rust Programming Language Blog.",
+      "type": "Resmi Dil Sürümü",
+      "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+    }
+  ]
+}
