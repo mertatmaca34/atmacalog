@@ -305,14 +305,14 @@ export function findAaModelMatch(entries, modelName) {
   );
   if (exact) return exact;
 
-  // Fallback: target words (including single digits like "4", "5") all present in entry name
-  const tokens = target.split(' ').filter((w) => w.length >= 2 || /^\d+$/.test(w));
-  if (!tokens.length) return null;
-
+  // Version-safe prefix fallback: allow trailing variant/effort words (e.g., "(max)", "Preview"),
+  // while rejecting version collisions (e.g., "GLM-5" vs "GLM-5.4" or "Claude Fable 5" vs "Claude Fable 5.2").
   const partialMatches = entries
     .filter((e) => {
       const hay = normalizeModelKey(e.name);
-      return tokens.every((tok) => hay.includes(tok));
+      if (!hay.startsWith(target + ' ')) return false;
+      const rest = hay.slice(target.length + 1);
+      return !/^(?:\d|v\d)/i.test(rest);
     })
     .sort((a, b) => b.indexScore - a.indexScore);
 

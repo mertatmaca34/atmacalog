@@ -47,6 +47,7 @@ export interface RegistryModelRecord {
   indexScore: number | null;
   effortLabel: EffortLabel | null;
   blendedPriceUsd?: number | null;
+  archivedFromAa?: boolean;
   translationKey: string;
   highlight: Record<Lang, string>;
 }
@@ -143,7 +144,7 @@ export const RANKING_BENCHMARK_META = {
 const RAW_MODELS = (registryData.models as RegistryModelRecord[]).slice();
 
 export const MODEL_RELEASES: ModelReleaseEntry[] = RAW_MODELS.filter(
-  (m): m is ModelReleaseEntry => typeof m.indexScore === 'number'
+  (m): m is ModelReleaseEntry => typeof m.indexScore === 'number' && !m.archivedFromAa
 )
   .map((m) => ({
     ...m,
@@ -156,7 +157,7 @@ export const ALL_TRACKED_MODELS: RegistryModelRecord[] = [...RAW_MODELS].sort(
 );
 
 export const TRACKED_PENDING_MODELS: RegistryModelRecord[] = ALL_TRACKED_MODELS.filter(
-  (m) => typeof m.indexScore !== 'number'
+  (m) => typeof m.indexScore !== 'number' && !m.archivedFromAa
 );
 
 const TRACKED_COUNT = MODEL_RELEASES.length;
@@ -206,10 +207,10 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
   en: {
     pageTitle: 'Best AI Models Ranking (2026) - AtmacaLog',
     metaDescription:
-      'Live Artificial Analysis Intelligence Index v5 leaderboard ranking top frontier and open-weight AI models in 2026.',
+      'Live Artificial Analysis Intelligence Index v5.1 leaderboard ranking top frontier and open-weight AI models in 2026.',
     eyebrow: 'BEST AI MODELS',
     title: 'Best AI Models Leaderboard',
-    subtitle: `Current standings across ${TRACKED_COUNT} scored model launches on Artificial Analysis Intelligence Index v5`,
+    subtitle: `Current standings across ${TRACKED_COUNT} scored model launches on Artificial Analysis Intelligence Index v5.1`,
     navLabel: 'Best AI Models',
     fullViewLink: 'Full view',
     collapseAria: 'Collapse ranking chart',
@@ -239,11 +240,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       platform: 'Provider',
       latencyCost: 'Latency · Cost',
       date: 'Released',
-      score: 'AA Index v5',
+      score: 'AA Index v5.1',
     },
     methodology: {
       title: 'How Best AI Models Is Ranked',
-      body: 'Each step isolates only the frontier models already shipped up to that release date, ranking them by highest published top-effort composite score on the Artificial Analysis Intelligence Index v5 / v5.0.1.',
+      body: 'Each step isolates only the frontier models already shipped up to that release date, ranking them by highest published top-effort composite score on the Artificial Analysis Intelligence Index v5.1.',
       pillars: [
         '25% Knowledge Work (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
         '25% Coding (FrontierCode-AA 2.0, Terminal-Bench)',
@@ -261,10 +262,10 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
   es: {
     pageTitle: 'Mejores Modelos de IA (2026) - AtmacaLog',
     metaDescription:
-      'Clasificación actualizada de los mejores modelos de IA según Artificial Analysis Intelligence Index v5 en 2026.',
+      'Clasificación actualizada de los mejores modelos de IA según Artificial Analysis Intelligence Index v5.1 en 2026.',
     eyebrow: 'MEJORES MODELOS',
     title: 'Clasificación de los Mejores Modelos de IA',
-    subtitle: `Posiciones actuales de ${TRACKED_COUNT} modelos evaluados en Artificial Analysis Intelligence Index v5`,
+    subtitle: `Posiciones actuales de ${TRACKED_COUNT} modelos evaluados en Artificial Analysis Intelligence Index v5.1`,
     navLabel: 'Mejores Modelos',
     fullViewLink: 'Vista completa',
     collapseAria: 'Contraer gráfico de ranking',
@@ -294,11 +295,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       platform: 'Proveedor',
       latencyCost: 'Latencia · Coste',
       date: 'Salida',
-      score: 'AA Index v5',
+      score: 'AA Index v5.1',
     },
     methodology: {
       title: 'Cómo Se Calcula el Ranking de Mejores Modelos',
-      body: 'Cada paso incluye únicamente los modelos publicados hasta esa fecha y los ordena según la puntuación compuesta de máximo esfuerzo verificada en Artificial Analysis Intelligence Index v5 / v5.0.1.',
+      body: 'Cada paso incluye únicamente los modelos publicados hasta esa fecha y los ordena según la puntuación compuesta de máximo esfuerzo verificada en Artificial Analysis Intelligence Index v5.1.',
       pillars: [
         '25% Trabajo de Conocimiento (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
         '25% Programación (FrontierCode-AA 2.0, Terminal-Bench)',
@@ -316,10 +317,10 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
   de: {
     pageTitle: 'Beste KI-Modelle Rangliste (2026) - AtmacaLog',
     metaDescription:
-      'Aktuelle Rangliste der besten KI-Modelle im Artificial Analysis Intelligence Index v5.',
+      'Aktuelle Rangliste der besten KI-Modelle im Artificial Analysis Intelligence Index v5.1.',
     eyebrow: 'BESTE KI-MODELLE',
     title: 'Rangliste der besten KI-Modelle',
-    subtitle: `Aktuelle Platzierung über ${TRACKED_COUNT} bewertete Modelle im Artificial Analysis Intelligence Index v5`,
+    subtitle: `Aktuelle Platzierung über ${TRACKED_COUNT} bewertete Modelle im Artificial Analysis Intelligence Index v5.1`,
     navLabel: 'Beste KI-Modelle',
     fullViewLink: 'Vollansicht',
     collapseAria: 'Ranking-Diagramm einklappen',
@@ -349,11 +350,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       platform: 'Plattform',
       latencyCost: 'Latenz · Preis',
       date: 'Start',
-      score: 'AA Index v5',
+      score: 'AA Index v5.1',
     },
     methodology: {
       title: 'Aufbau der Beste-KI-Modelle-Rangliste',
-      body: 'Jeder Zeitschritt berücksichtigt ausschließlich die bis zu diesem Datum veröffentlichten Modelle und sortiert sie nach ihrem Top-Effort-Wert im Artificial Analysis Intelligence Index v5 / v5.0.1.',
+      body: 'Jeder Zeitschritt berücksichtigt ausschließlich die bis zu diesem Datum veröffentlichten Modelle und sortiert sie nach ihrem Top-Effort-Wert im Artificial Analysis Intelligence Index v5.1.',
       pillars: [
         '25 % Wissensarbeit (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
         '25 % Coding (FrontierCode-AA 2.0, Terminal-Bench)',
@@ -371,10 +372,10 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
   fr: {
     pageTitle: 'Meilleurs Modèles IA (2026) - AtmacaLog',
     metaDescription:
-      'Classement actualisé des meilleurs modèles d’IA selon l’Artificial Analysis Intelligence Index v5.',
+      'Classement actualisé des meilleurs modèles d’IA selon l’Artificial Analysis Intelligence Index v5.1.',
     eyebrow: 'MEILLEURS MODÈLES',
     title: 'Classement des Meilleurs Modèles IA',
-    subtitle: `Classement actuel des ${TRACKED_COUNT} modèles évalués sur l’Artificial Analysis Intelligence Index v5`,
+    subtitle: `Classement actuel des ${TRACKED_COUNT} modèles évalués sur l’Artificial Analysis Intelligence Index v5.1`,
     navLabel: 'Meilleurs Modèles',
     fullViewLink: 'Vue complète',
     collapseAria: 'Réduire le graphique',
@@ -404,11 +405,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       platform: 'Fournisseur',
       latencyCost: 'Latence · Coût',
       date: 'Sortie',
-      score: 'AA Index v5',
+      score: 'AA Index v5.1',
     },
     methodology: {
       title: 'Méthodologie des Meilleurs Modèles',
-      body: 'Chaque étape ne retient que les modèles déjà disponibles à cette date et les classe selon leur score composite maximal publié sur l’Artificial Analysis Intelligence Index v5 / v5.0.1.',
+      body: 'Chaque étape ne retient que les modèles déjà disponibles à cette date et les classe selon leur score composite maximal publié sur l’Artificial Analysis Intelligence Index v5.1.',
       pillars: [
         '25 % Travail de connaissance (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
         '25 % Code (FrontierCode-AA 2.0, Terminal-Bench)',
@@ -426,10 +427,10 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
   pt: {
     pageTitle: 'Melhores Modelos de IA (2026) - AtmacaLog',
     metaDescription:
-      'Classificação atualizada dos melhores modelos de IA no Artificial Analysis Intelligence Index v5.',
+      'Classificação atualizada dos melhores modelos de IA no Artificial Analysis Intelligence Index v5.1.',
     eyebrow: 'MELHORES MODELOS',
     title: 'Ranking dos Melhores Modelos de IA',
-    subtitle: `Classificação atual de ${TRACKED_COUNT} modelos avaliados no Artificial Analysis Intelligence Index v5`,
+    subtitle: `Classificação atual de ${TRACKED_COUNT} modelos avaliados no Artificial Analysis Intelligence Index v5.1`,
     navLabel: 'Melhores Modelos',
     fullViewLink: 'Visão completa',
     collapseAria: 'Recolher gráfico de ranking',
@@ -459,11 +460,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       platform: 'Provedor',
       latencyCost: 'Latência · Custo',
       date: 'Data',
-      score: 'AA Index v5',
+      score: 'AA Index v5.1',
     },
     methodology: {
       title: 'Como o Ranking de Melhores Modelos É Calculado',
-      body: 'Cada etapa considera apenas os modelos já lançados até aquela data, ordenando pela pontuação composta de esforço máximo no Artificial Analysis Intelligence Index v5 / v5.0.1.',
+      body: 'Cada etapa considera apenas os modelos já lançados até aquela data, ordenando pela pontuação composta de esforço máximo no Artificial Analysis Intelligence Index v5.1.',
       pillars: [
         '25% Trabalho de Conhecimento (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
         '25% Programação (FrontierCode-AA 2.0, Terminal-Bench)',
@@ -481,10 +482,10 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
   tr: {
     pageTitle: 'En İyi Yapay Zeka Modelleri Sıralaması (2026) - AtmacaLog',
     metaDescription:
-      'Artificial Analysis Intelligence Index v5 sonuçlarına göre en iyi yapay zeka modellerinin güncel sıralaması.',
+      'Artificial Analysis Intelligence Index v5.1 sonuçlarına göre en iyi yapay zeka modellerinin güncel sıralaması.',
     eyebrow: 'EN İYİ MODELLER',
     title: 'En İyi Yapay Zeka Modelleri Sıralaması',
-    subtitle: `Artificial Analysis Intelligence Index v5 ile puanlanan ${TRACKED_COUNT} modelin güncel sıralaması`,
+    subtitle: `Artificial Analysis Intelligence Index v5.1 ile puanlanan ${TRACKED_COUNT} modelin güncel sıralaması`,
     navLabel: 'En İyi Modeller',
     fullViewLink: 'Tam görünüm',
     collapseAria: 'Sıralama grafiğini daralt',
@@ -514,11 +515,11 @@ export const RANKING_COPY: Record<Lang, RankingCopy> = {
       platform: 'Sağlayıcı',
       latencyCost: 'Gecikme · Ücret',
       date: 'Çıkış',
-      score: 'AA Index v5',
+      score: 'AA Index v5.1',
     },
     methodology: {
       title: 'En İyi Modeller Sıralaması Nasıl Hesaplandı?',
-      body: 'Her zaman adımında yalnızca o tarihe kadar piyasaya çıkmış modeller dahil edilir ve Artificial Analysis Intelligence Index v5 / v5.0.1 en yüksek akıl yürütme (max/xhigh/high) bileşik puanına göre sıralanır.',
+      body: 'Her zaman adımında yalnızca o tarihe kadar piyasaya çıkmış modeller dahil edilir ve Artificial Analysis Intelligence Index v5.1 en yüksek akıl yürütme (max/xhigh/high) bileşik puanına göre sıralanır.',
       pillars: [
         '%25 Bilgi İşi (AA-Briefcase, AutomationBench-AA, GDP.pdf)',
         '%25 Kodlama (FrontierCode-AA 2.0, Terminal-Bench)',
@@ -561,8 +562,8 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       tabLabel: 'Text & Reasoning (LLM)',
       eyebrow: 'BEST AI MODELS · LLM',
       title: 'Best Text & Reasoning AI Models',
-      subtitle: 'Composite capability leaderboard on Artificial Analysis Intelligence Index v5',
-      scoreLabel: 'AA Index v5',
+      subtitle: 'Composite capability leaderboard on Artificial Analysis Intelligence Index v5.1',
+      scoreLabel: 'AA Index v5.1',
     },
     video: {
       tabLabel: 'Video',
@@ -605,8 +606,8 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       tabLabel: 'Texto y Razonamiento (LLM)',
       eyebrow: 'MEJORES MODELOS · LLM',
       title: 'Mejores Modelos de Texto y Razonamiento',
-      subtitle: 'Clasificación compuesta en Artificial Analysis Intelligence Index v5',
-      scoreLabel: 'AA Index v5',
+      subtitle: 'Clasificación compuesta en Artificial Analysis Intelligence Index v5.1',
+      scoreLabel: 'AA Index v5.1',
     },
     video: {
       tabLabel: 'Video',
@@ -649,8 +650,8 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       tabLabel: 'Text & Reasoning (LLM)',
       eyebrow: 'BESTE KI-MODELLE · LLM',
       title: 'Beste Text- & Reasoning-KI-Modelle',
-      subtitle: 'Gesamtrangliste nach Artificial Analysis Intelligence Index v5',
-      scoreLabel: 'AA Index v5',
+      subtitle: 'Gesamtrangliste nach Artificial Analysis Intelligence Index v5.1',
+      scoreLabel: 'AA Index v5.1',
     },
     video: {
       tabLabel: 'Video',
@@ -693,8 +694,8 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       tabLabel: 'Texte & Raisonnement (LLM)',
       eyebrow: 'MEILLEURS MODÈLES · LLM',
       title: 'Meilleurs Modèles Texte & Raisonnement',
-      subtitle: 'Classement composite sur Artificial Analysis Intelligence Index v5',
-      scoreLabel: 'AA Index v5',
+      subtitle: 'Classement composite sur Artificial Analysis Intelligence Index v5.1',
+      scoreLabel: 'AA Index v5.1',
     },
     video: {
       tabLabel: 'Vidéo',
@@ -737,8 +738,8 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       tabLabel: 'Texto e Raciocínio (LLM)',
       eyebrow: 'MELHORES MODELOS · LLM',
       title: 'Melhores Modelos de Texto e Raciocínio',
-      subtitle: 'Ranking composto no Artificial Analysis Intelligence Index v5',
-      scoreLabel: 'AA Index v5',
+      subtitle: 'Ranking composto no Artificial Analysis Intelligence Index v5.1',
+      scoreLabel: 'AA Index v5.1',
     },
     video: {
       tabLabel: 'Vídeo',
@@ -781,8 +782,8 @@ export const MODEL_CATEGORY_COPY: Record<Lang, Record<ModelRankingCategory, Cate
       tabLabel: 'Dil Modelleri (LLM)',
       eyebrow: 'EN İYİ MODELLER · LLM',
       title: 'En İyi Dil ve Akıl Yürütme Modelleri',
-      subtitle: 'Artificial Analysis Intelligence Index v5 sonuçlarına göre güncel LLM sıralaması',
-      scoreLabel: 'AA Index v5',
+      subtitle: 'Artificial Analysis Intelligence Index v5.1 sonuçlarına göre güncel LLM sıralaması',
+      scoreLabel: 'AA Index v5.1',
     },
     video: {
       tabLabel: 'Video Modelleri',
@@ -1197,7 +1198,7 @@ export function getLatestModelReleases(
       category: 'llm',
       releaseDate: m.releaseDate,
       dateLabel: formatSignalDate(m.releaseDate, lang),
-      scoreLabel: typeof m.indexScore === 'number' ? `${m.indexScore}` : copy.pendingBadge,
+      scoreLabel: typeof m.indexScore === 'number' ? `${m.indexScore}` : m.archivedFromAa ? '—' : copy.pendingBadge,
       publisherUrl: resolveModelPublisherUrl(m.id, m.lab, m.translationKey, sourceByTkey),
       articleHref: slug ? `/${lang}/${slug}/` : null,
     });
@@ -1321,47 +1322,47 @@ export const VALUE_RANKING_COPY: Record<Lang, ValueRankingCopy> = {
   en: {
     tabLabel: 'Best Value',
     eyebrow: 'PRICE / PERFORMANCE',
-    chartTitle: 'Price vs. Performance Frontier (USD / 1M Tokens vs. AA Index v5)',
-    chartSubtitle: 'Log-scale blended cost against Intelligence Index v5. Dashed line connects Pareto-optimal models.',
+    chartTitle: 'Price vs. Performance Frontier (USD / 1M Tokens vs. AA Index v5.1)',
+    chartSubtitle: 'Log-scale blended cost against Intelligence Index v5.1. Dashed line connects Pareto-optimal models.',
     listTitle: 'Best Value AI Models',
     xAxisLabel: 'Blended Price ($ / 1M tokens, log)',
-    yAxisLabel: 'AA Index v5',
+    yAxisLabel: 'AA Index v5.1',
     paretoLegend: 'Pareto Frontier',
     otherLegend: 'Tracked Models',
     priceCol: 'Price ($/1M)',
-    scoreCol: 'AA Index v5',
+    scoreCol: 'AA Index v5.1',
     valueCol: 'Value (Pts/$)',
     paretoBadge: 'Frontier',
-    formulaNote: 'Ranked by Intelligence Index v5 points per $1 / 1M blended tokens from Artificial Analysis.',
+    formulaNote: 'Ranked by Intelligence Index v5.1 points per $1 / 1M blended tokens from Artificial Analysis.',
   },
   es: {
     tabLabel: 'Mejor Calidad/Precio',
     eyebrow: 'CALIDAD / PRECIO',
-    chartTitle: 'Frontera Calidad-Precio (USD / 1M tokens vs. AA Index v5)',
-    chartSubtitle: 'Coste mixto (escala logarítmica) frente al Intelligence Index v5. La línea marca la frontera de Pareto.',
+    chartTitle: 'Frontera Calidad-Precio (USD / 1M tokens vs. AA Index v5.1)',
+    chartSubtitle: 'Coste mixto (escala logarítmica) frente al Intelligence Index v5.1. La línea marca la frontera de Pareto.',
     listTitle: 'Modelos con Mejor Calidad/Precio',
     xAxisLabel: 'Precio mixto ($ / 1M tokens, log)',
-    yAxisLabel: 'AA Index v5',
+    yAxisLabel: 'AA Index v5.1',
     paretoLegend: 'Frontera Pareto',
     otherLegend: 'Otros modelos',
     priceCol: 'Precio ($/1M)',
-    scoreCol: 'AA Index v5',
+    scoreCol: 'AA Index v5.1',
     valueCol: 'Valor (Pts/$)',
     paretoBadge: 'Frontera',
-    formulaNote: 'Ordenado por puntos AA Index v5 por cada $1 / 1M de tokens mixtos.',
+    formulaNote: 'Ordenado por puntos AA Index v5.1 por cada $1 / 1M de tokens mixtos.',
   },
   de: {
     tabLabel: 'Preis-Leistung',
     eyebrow: 'PREIS / LEISTUNG',
-    chartTitle: 'Preis-Leistungs-Diagramm (USD / 1M Tokens vs. AA Index v5)',
-    chartSubtitle: 'Mischpreis (logarithmisch) gegen Intelligence Index v5. Gestrichelte Linie zeigt die Pareto-Front.',
+    chartTitle: 'Preis-Leistungs-Diagramm (USD / 1M Tokens vs. AA Index v5.1)',
+    chartSubtitle: 'Mischpreis (logarithmisch) gegen Intelligence Index v5.1. Gestrichelte Linie zeigt die Pareto-Front.',
     listTitle: 'Top Preis-Leistungs-Modelle',
     xAxisLabel: 'Mischpreis ($ / 1M Tokens, log)',
-    yAxisLabel: 'AA Index v5',
+    yAxisLabel: 'AA Index v5.1',
     paretoLegend: 'Pareto-Front',
     otherLegend: 'Weitere Modelle',
     priceCol: 'Preis ($/1M)',
-    scoreCol: 'AA Index v5',
+    scoreCol: 'AA Index v5.1',
     valueCol: 'Wert (Pkt/$)',
     paretoBadge: 'Front',
     formulaNote: 'Sortiert nach Intelligence-Index-Punkten pro 1 $ / 1M Mischtokens.',
@@ -1369,49 +1370,49 @@ export const VALUE_RANKING_COPY: Record<Lang, ValueRankingCopy> = {
   fr: {
     tabLabel: 'Rapport Qualité/Prix',
     eyebrow: 'QUALITÉ / PRIX',
-    chartTitle: 'Courbe Qualité-Prix (USD / 1M jetons vs. AA Index v5)',
-    chartSubtitle: 'Coût mixte (échelle log) face à Intelligence Index v5. Pointillés : frontière de Pareto.',
+    chartTitle: 'Courbe Qualité-Prix (USD / 1M jetons vs. AA Index v5.1)',
+    chartSubtitle: 'Coût mixte (échelle log) face à Intelligence Index v5.1. Pointillés : frontière de Pareto.',
     listTitle: 'Meilleurs Modèles Qualité/Prix',
     xAxisLabel: 'Prix mixte ($ / 1M jetons, log)',
-    yAxisLabel: 'AA Index v5',
+    yAxisLabel: 'AA Index v5.1',
     paretoLegend: 'Frontière Pareto',
     otherLegend: 'Autres modèles',
     priceCol: 'Prix ($/1M)',
-    scoreCol: 'AA Index v5',
+    scoreCol: 'AA Index v5.1',
     valueCol: 'Ratio (Pts/$)',
     paretoBadge: 'Frontière',
-    formulaNote: 'Classé par points Intelligence Index v5 par dollar / 1M de jetons mixtes.',
+    formulaNote: 'Classé par points Intelligence Index v5.1 par dollar / 1M de jetons mixtes.',
   },
   pt: {
     tabLabel: 'Custo-Benefício',
     eyebrow: 'CUSTO / BENEFÍCIO',
-    chartTitle: 'Fronteira Custo-Benefício (USD / 1M tokens vs. AA Index v5)',
-    chartSubtitle: 'Preço misto (escala log) vs. Intelligence Index v5. Linha pontilhada mostra a fronteira de Pareto.',
+    chartTitle: 'Fronteira Custo-Benefício (USD / 1M tokens vs. AA Index v5.1)',
+    chartSubtitle: 'Preço misto (escala log) vs. Intelligence Index v5.1. Linha pontilhada mostra a fronteira de Pareto.',
     listTitle: 'Melhores Modelos Custo-Benefício',
     xAxisLabel: 'Preço misto ($ / 1M tokens, log)',
-    yAxisLabel: 'AA Index v5',
+    yAxisLabel: 'AA Index v5.1',
     paretoLegend: 'Fronteira Pareto',
     otherLegend: 'Outros modelos',
     priceCol: 'Preço ($/1M)',
-    scoreCol: 'AA Index v5',
+    scoreCol: 'AA Index v5.1',
     valueCol: 'Valor (Pts/$)',
     paretoBadge: 'Fronteira',
-    formulaNote: 'Classificado por pontos AA Index v5 por cada US$ 1 / 1M de tokens mistos.',
+    formulaNote: 'Classificado por pontos AA Index v5.1 por cada US$ 1 / 1M de tokens mistos.',
   },
   tr: {
     tabLabel: 'En F/P Modeller',
     eyebrow: 'FİYAT / PERFORMANS',
-    chartTitle: 'Fiyat / Performans Grafiği ($ / 1M Token vs. AA Index v5)',
+    chartTitle: 'Fiyat / Performans Grafiği ($ / 1M Token vs. AA Index v5.1)',
     chartSubtitle: 'Karma token maliyeti (log ölçek) ve zeka puanı. Kesikli çizgi her fiyat bandındaki en verimli Pareto sınırını gösterir.',
     listTitle: 'En F/P Modeller',
     xAxisLabel: 'Karma Fiyat ($ / 1M token, log)',
-    yAxisLabel: 'AA Index v5',
+    yAxisLabel: 'AA Index v5.1',
     paretoLegend: 'Pareto Sınırı (En Verimli)',
     otherLegend: 'Diğer Modeller',
     priceCol: 'Fiyat ($/1M)',
-    scoreCol: 'AA Index v5',
+    scoreCol: 'AA Index v5.1',
     valueCol: 'F/P (Puan/$)',
     paretoBadge: 'Verimli',
-    formulaNote: 'Sıralama, Artificial Analysis karma $1/1M token maliyeti başına düşen AA Index v5 puanına göredir.',
+    formulaNote: 'Sıralama, Artificial Analysis karma $1/1M token maliyeti başına düşen AA Index v5.1 puanına göredir.',
   },
 };

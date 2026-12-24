@@ -98,49 +98,67 @@ export function upsertModelRegistryEntry(entry, registryPath = DEFAULT_REGISTRY_
 export function findVerifiedAaMetricMatch(aaEntries, model) {
   if (!Array.isArray(aaEntries) || !aaEntries.length || !model?.name) return null;
   const target = normalizeModelKey(model.name);
+  if (!target) return null;
   const exact = aaEntries.find(
     (e) => normalizeModelKey(e.name) === target || normalizeModelKey(e.rawName) === target
   );
-  if (exact) return exact;
-
-  const trimmedTarget = normalizeModelKey(model.name.replace(/[- ](?:max|pro)$/i, ''));
-  if (trimmedTarget && typeof model.indexScore === 'number') {
-    const scoreMatched = aaEntries.find(
-      (e) => normalizeModelKey(e.name) === trimmedTarget && e.indexScore === model.indexScore
-    );
-    if (scoreMatched) return scoreMatched;
-  }
-  return null;
+  return exact || null;
 }
 
 export function syncExistingPendingModelsWithAa(aaEntries, registryPath = DEFAULT_REGISTRY_PATH) {
   if (!Array.isArray(aaEntries) || !aaEntries.length) return { updated: [] };
   const registry = loadModelRegistry(registryPath);
   const updated = [];
+  const archiveCutoffMs = 14 * 86_400_000;
+  const nowMs = Date.now();
 
   for (const model of registry.models || []) {
-    if (typeof model.indexScore !== 'number') {
-      const match = findAaModelMatch(aaEntries, model.name);
-      if (match && typeof match.indexScore === 'number') {
+    const match =
+      findVerifiedAaMetricMatch(aaEntries, model) ||
+      (!model.archivedFromAa && typeof model.indexScore !== 'number'
+        ? findAaModelMatch(aaEntries, model.name)
+        : null);
+
+    if (match && typeof match.indexScore === 'number') {
+      const nextEffort = match.effortLabel || model.effortLabel || 'high';
+      const nextPrice =
+        typeof match.blendedPriceUsd === 'number' && match.blendedPriceUsd > 0
+          ? match.blendedPriceUsd
+          : model.blendedPriceUsd;
+      const changed =
+        model.indexScore !== match.indexScore ||
+        model.effortLabel !== nextEffort ||
+        (nextPrice !== undefined && model.blendedPriceUsd !== nextPrice) ||
+        Boolean(model.archivedFromAa);
+
+      if (changed) {
         model.indexScore = match.indexScore;
-        model.effortLabel = match.effortLabel || model.effortLabel || 'high';
-        if (typeof match.blendedPriceUsd === 'number' && match.blendedPriceUsd > 0) {
-          model.blendedPriceUsd = match.blendedPriceUsd;
-        }
-        updated.push({ id: model.id, name: model.name, indexScore: match.indexScore, blendedPriceUsd: model.blendedPriceUsd ?? null });
+        model.effortLabel = nextEffort;
+        if (nextPrice !== undefined) model.blendedPriceUsd = nextPrice;
+        delete model.archivedFromAa;
+        updated.push({
+          id: model.id,
+          name: model.name,
+          indexScore: model.indexScore,
+          blendedPriceUsd: model.blendedPriceUsd ?? null,
+        });
       }
       continue;
     }
 
-    const metricMatch = findVerifiedAaMetricMatch(aaEntries, model);
-    if (
-      metricMatch &&
-      typeof metricMatch.blendedPriceUsd === 'number' &&
-      metricMatch.blendedPriceUsd > 0 &&
-      model.blendedPriceUsd !== metricMatch.blendedPriceUsd
-    ) {
-      model.blendedPriceUsd = metricMatch.blendedPriceUsd;
-      updated.push({ id: model.id, name: model.name, indexScore: model.indexScore, blendedPriceUsd: model.blendedPriceUsd });
+    if (aaEntries.length >= 30 && typeof model.indexScore === 'number') {
+      const releaseMs = Date.parse(model.releaseDate || '');
+      if (Number.isFinite(releaseMs) && nowMs - releaseMs >= archiveCutoffMs) {
+        model.archivedFromAa = true;
+        model.indexScore = null;
+        model.effortLabel = null;
+        updated.push({
+          id: model.id,
+          name: model.name,
+          indexScore: null,
+          archivedFromAa: true,
+        });
+      }
     }
   }
 

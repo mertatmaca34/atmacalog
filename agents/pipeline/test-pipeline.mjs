@@ -334,6 +334,15 @@ assert.equal(aaParsed[0].name, 'Claude Fable 5.2');
 assert.equal(aaParsed[0].indexScore, 65);
 assert.equal(findAaModelMatch(aaParsed, 'Amazon Ergo')?.indexScore, 38);
 assert.equal(findAaModelMatch(aaParsed, 'Gemini 4 Live'), null, 'Digit-distinct model must not mismatch');
+assert.equal(findAaModelMatch(aaParsed, 'Claude Fable 5'), null, 'Must not confuse Claude Fable 5 with Claude Fable 5.2');
+assert.equal(
+  findAaModelMatch(
+    [{ rawName: 'GLM-5.4 Max', name: 'GLM-5.4', indexScore: 37, effortLabel: 'max', blendedPriceUsd: 6.57 }],
+    'GLM-5'
+  ),
+  null,
+  'Must not confuse GLM-5 with GLM-5.4'
+);
 
 assert.equal(
   looksLikeModelLaunchSignal({
@@ -379,6 +388,38 @@ upsertModelRegistryEntry(
 const synced = syncExistingPendingModelsWithAa(aaParsed, tmpRegPath);
 assert.equal(synced.updated.length, 1);
 assert.equal(synced.updated[0].indexScore, 38);
+
+upsertModelRegistryEntry(
+  {
+    id: 'claude-fable-5-2',
+    name: 'Claude Fable 5.2',
+    shortName: 'Fable 5.2',
+    lab: 'Anthropic',
+    labColor: '#D97757',
+    releaseDate: '2026-11-09',
+    indexScore: 65,
+    effortLabel: 'max',
+    blendedPriceUsd: 32.63,
+    translationKey: 'anthropic-claude-fable-5-2-launch',
+    highlight: { en: 'e', es: 's', de: 'd', fr: 'f', pt: 'p', tr: 't' },
+  },
+  tmpRegPath
+);
+const recalibrated = syncExistingPendingModelsWithAa(
+  [
+    {
+      rawName: 'Claude Fable 5.2 Max, Default Fallback',
+      name: 'Claude Fable 5.2',
+      indexScore: 62,
+      effortLabel: 'max',
+      blendedPriceUsd: 32.67,
+    },
+  ],
+  tmpRegPath
+);
+assert.equal(recalibrated.updated.length, 1, 'Should update already-scored model on live AA recalibration');
+assert.equal(recalibrated.updated[0].indexScore, 62);
+assert.equal(recalibrated.updated[0].blendedPriceUsd, 32.67);
 fs.unlinkSync(tmpRegPath);
 
 const missingVerdictModel = {
