@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-600",
+  "translationKey": "nvidia-nemotron-dory2-4b-looped-llm-launch-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "NVIDIA Nemotron Labs",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "nvidia-releases-dory-2-4b-looped-open-model-scaling-compute-in-place",
+  "gundemTitle": "nvidia ships open 4b looped model dory 2.0 matching 35b coding and math rivals",
+  "title": "NVIDIA Releases Dory 2.0 4B Open Model With Elastic Inference Loops",
+  "subtitle": "A single 4B checkpoint scales from one to four latent loops per token, lifting SWE-bench Verified from 47.1 to 65.5.",
+  "verdict": {
+    "score": "4B · Pending AA Index",
+    "label": "Looped Open-Weight Tier",
+    "summary": "Dory 2.0 4B scales compute per request across 1 to 4 loops without adding parameters or KV cache memory, beating several 26B–35B baselines.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "Not yet ranked"
+      },
+      {
+        "metric": "13-Bench Avg (NeMo)",
+        "candidate": "58.6 (4-loop)",
+        "baseline": "43.3 (1-loop)"
+      },
+      {
+        "metric": "AIME25 / SWE-bench",
+        "candidate": "94.6 / 65.5 (K=4)",
+        "baseline": "92.0 / 69.9 (Qwen3.6 35B)"
+      },
+      {
+        "metric": "Context & KV Memory",
+        "candidate": "256K · 1-loop KV",
+        "baseline": "OpenMDW-1.1 · BF16/GGUF"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NVIDIA releases Dory 2.0 4B weights in BF16, NVFP4, and GGUF",
+      "detail": "Commercial OpenMDW-1.1 release supports 256K context and elastic 1 to 4 loop budgets."
+    },
+    "commoditized": {
+      "headline": "Hosting separate model tiers for fast versus deep reasoning routes",
+      "detail": "One 4B checkpoint dynamically adjusts reasoning depth per API call without extra VRAM."
+    },
+    "newValue": {
+      "headline": "Latent-loop inference with last-loop KV caching and self-drafting",
+      "detail": "Four loops cut output tokens 44% and draft-at-one-loop speeds decoding up to 1.78x."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "NVIDIA Nemotron Labs released [Dory 2.0 4B](https://research.nvidia.com/labs/nemotron/dory2.0/), an open-weight hybrid model that reruns a shared block of layers up to four times per token instead of adding parameters.",
+      "Weights in BF16, NVFP4, and GGUF formats on [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16) let teams dial compute per request on a single 4B footprint while competing with 26B to 35B models."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Standard test-time scaling emits thousands of extra output tokens, inflating latency. Dory 2.0 combines attention with Gated DeltaProduct layers and runs deeper loops in latent space, cutting generated tokens by 34% at two loops and 44% at four loops.",
+      "Two architectural touches make deployment practical. Last-loop KV caching keeps attention memory locked at the one-loop size across all loop counts, and self-speculative decoding drafts with one loop while verifying at four for up to 1.78x faster output.",
+      "At two loops, estimated cost per solved task drops below one loop on 10 of 13 NVIDIA benchmarks. Teams using local runtimes will still need looped-execution support before standard drop-in GGUF servers run it natively."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark two-loop vs four-loop latency on internal tasks",
+        "detail": "Pull the BF16 or NVFP4 checkpoint to test where K=2 saves cost over K=1 on coding and extraction queues."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Track runtime support for looped inference graphs",
+        "detail": "Verify vLLM and llama.cpp support for last-loop KV caching before moving edge workloads from standard 4B checkpoints."
+      }
+    ],
+    "watchOut": "Artificial Analysis has not scored Dory 2.0 4B yet, and local GGUF inference requires specialized looped-layer engine patches."
+  },
+  "mentalModel": "Reusing weights across latent loops lets one 4B checkpoint trade speed for 35B-class reasoning on demand.",
+  "sources": [
+    {
+      "name": "Ladhak, F., Acharya, S., Renduchintala, A., Chmiel, B., Serano, S. A., Sun, S., Puvvada, K. C., & Ginsburg, B. (2026, December 22). Dory2.0 4B: A looped language model that teaches itself. NVIDIA Nemotron Labs.",
+      "type": "Official Model Release",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+    },
+    {
+      "name": "NVIDIA. (2026, December 22). NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 model card. Hugging Face.",
+      "type": "Official Model Weights",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+    }
+  ]
+}

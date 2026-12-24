@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-600",
+  "translationKey": "nvidia-nemotron-dory2-4b-looped-llm-launch-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "NVIDIA Nemotron Labs",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "nvidia-lanza-dory-2-4b-modelo-abierto-con-bucles-elasticos",
+  "gundemTitle": "nvidia lanza dory 2.0 4b abierto con bucles que compite con modelos de 35b",
+  "title": "NVIDIA Lanza el Modelo Abierto Dory 2.0 4B con Bucles Elásticos de Inferencia",
+  "subtitle": "Un único modelo de 4B escala de uno a cuatro bucles por token, elevando SWE-bench Verified de 47,1 a 65,5.",
+  "verdict": {
+    "score": "4B · Pendiente AA",
+    "label": "Modelo Abierto en Bucle",
+    "summary": "Dory 2.0 4B ajusta el cómputo entre 1 y 4 bucles sin sumar parámetros ni memoria KV, compitiendo con modelos de 26B–35B.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pendiente índice AA",
+        "baseline": "Aún sin clasificar"
+      },
+      {
+        "metric": "Media 13 pruebas (NeMo)",
+        "candidate": "58.6 (4 bucles)",
+        "baseline": "43.3 (1 bucle)"
+      },
+      {
+        "metric": "AIME25 / SWE-bench",
+        "candidate": "94.6 / 65.5 (K=4)",
+        "baseline": "92.0 / 69.9 (Qwen3.6 35B)"
+      },
+      {
+        "metric": "Contexto y caché KV",
+        "candidate": "256K · KV 1 bucle",
+        "baseline": "OpenMDW-1.1 · BF16/GGUF"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NVIDIA publica Dory 2.0 4B en formatos BF16, NVFP4 y GGUF",
+      "detail": "La licencia comercial OpenMDW-1.1 ofrece 256K de contexto y 1 a 4 bucles por petición."
+    },
+    "commoditized": {
+      "headline": "Desplegar modelos separados para respuestas rápidas o complejas",
+      "detail": "Un mismo punto de control de 4B gradúa la profundidad sin ampliar la VRAM."
+    },
+    "newValue": {
+      "headline": "Bucles latentes con caché KV fija y autoverificación rápida",
+      "detail": "Cuatro bucles recortan tokens de salida un 44 % y aceleran la decodificación hasta 1,78x."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "NVIDIA Nemotron Labs presentó [Dory 2.0 4B](https://research.nvidia.com/labs/nemotron/dory2.0/), un modelo híbrido de pesos abiertos que reutiliza un bloque de capas hasta cuatro veces por token en lugar de añadir parámetros.",
+      "Disponible en [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16) en BF16, NVFP4 y GGUF, permite ajustar el presupuesto de cómputo por consulta manteniendo una huella de 4B."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Escalar el razonamiento generando más texto suele disparar la latencia. Dory 2.0 combina atención con capas Gated DeltaProduct para iterar en el espacio latente, reduciendo los tokens generados en un 34 % con dos bucles y 44 % con cuatro.",
+      "El diseño resuelve dos trabas operativas: la caché KV del último bucle mantiene constante el uso de memoria y la decodificación autoespeculativa redacta en un bucle y verifica en cuatro, logrando hasta 1,78x más velocidad.",
+      "Con dos bucles, el costo por tarea resuelta cae por debajo de un bucle en 10 de 13 pruebas. Quienes ejecuten GGUF en local necesitarán ramas compatibles con capas recurrentes."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Comparar latencia y costo con 2 frente a 4 bucles",
+        "detail": "Pruebe el modelo en BF16 o NVFP4 para verificar cuánto ahorra K=2 en flujos de código."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Vigilar soporte en motores de inferencia locales",
+        "detail": "Confirme compatibilidad con caché KV de último bucle en vLLM o llama.cpp antes de migrar."
+      }
+    ],
+    "watchOut": "Artificial Analysis aún no ha puntuado a Dory 2.0 4B, y la ejecución local en GGUF exige soporte específico para bucles."
+  },
+  "mentalModel": "Reutilizar pesos en bucles latentes permite a un modelo de 4B escalar hacia razonamiento de clase 35B bajo demanda.",
+  "sources": [
+    {
+      "name": "Ladhak, F., Acharya, S., Renduchintala, A., Chmiel, B., Serano, S. A., Sun, S., Puvvada, K. C., & Ginsburg, B. (2026, December 22). Dory2.0 4B: A looped language model that teaches itself. NVIDIA Nemotron Labs.",
+      "type": "Lanzamiento Oficial de Modelo",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+    },
+    {
+      "name": "NVIDIA. (2026, December 22). NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 model card. Hugging Face.",
+      "type": "Pesos Oficiales del Modelo",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+    }
+  ]
+}

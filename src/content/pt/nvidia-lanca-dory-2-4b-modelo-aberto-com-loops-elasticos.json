@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-600",
+  "translationKey": "nvidia-nemotron-dory2-4b-looped-llm-launch-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "NVIDIA Nemotron Labs",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "nvidia-lanca-dory-2-4b-modelo-aberto-com-loops-elasticos",
+  "gundemTitle": "nvidia lanca dory 2.0 4b aberto com loops que rivaliza com modelos de 35b",
+  "title": "NVIDIA Lança Modelo Aberto Dory 2.0 4B com Loops Elásticos de Inferência",
+  "subtitle": "Um único checkpoint de 4B escala de um a quatro loops por token e eleva o SWE-bench Verified de 47,1 para 65,5.",
+  "verdict": {
+    "score": "4B · AA Pendente",
+    "label": "Modelo Aberto em Loop",
+    "summary": "O Dory 2.0 4B ajusta o cálculo entre 1 e 4 loops sem aumentar parâmetros ou memória KV, competindo com rivais de 26B–35B.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "AA Index pendente",
+        "baseline": "Ainda não ranqueado"
+      },
+      {
+        "metric": "Média 13 testes (NeMo)",
+        "candidate": "58.6 (4 loops)",
+        "baseline": "43.3 (1 loop)"
+      },
+      {
+        "metric": "AIME25 / SWE-bench",
+        "candidate": "94.6 / 65.5 (K=4)",
+        "baseline": "92.0 / 69.9 (Qwen3.6 35B)"
+      },
+      {
+        "metric": "Contexto e cache KV",
+        "candidate": "256K · KV 1 loop",
+        "baseline": "OpenMDW-1.1 · BF16/GGUF"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NVIDIA libera pesos do Dory 2.0 4B em BF16, NVFP4 e GGUF",
+      "detail": "Licença comercial OpenMDW-1.1 traz janela de 256K e 1 a 4 loops por requisição."
+    },
+    "commoditized": {
+      "headline": "Manter modelos distintos para respostas rápidas e raciocínio pesado",
+      "detail": "Um único modelo de 4B regula a profundidade de cálculo sem gastar mais VRAM."
+    },
+    "newValue": {
+      "headline": "Loops latentes com cache KV fixo e autodecodificação rápida",
+      "detail": "Quatro loops cortam tokens gerados em 44% e aceleram a decodificação em até 1,78x."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A NVIDIA Nemotron Labs lançou o [Dory 2.0 4B](https://research.nvidia.com/labs/nemotron/dory2.0/), um modelo híbrido aberto que reexecuta um bloco compartilhado até quatro vezes por token em vez de somar parâmetros.",
+      "Publicado no [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16) em BF16, NVFP4 e GGUF, o modelo permite dosar computação por chamada em uma pegada de 4B competindo com modelos de 26B a 35B."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Escalar raciocínio gerando longas cadeias de texto costuma elevar a latência. O Dory 2.0 combina atenção e camadas Gated DeltaProduct para iterar no espaço latente, reduzindo os tokens de saída em 34% com dois loops e 44% com quatro.",
+      "Dois recursos tornam o uso viável em produção: o cache KV do último loop mantém a memória travada no tamanho de um loop, e a decodificação especulativa própria rascunha em um loop e valida em quatro com ganho de até 1,78x.",
+      "Com dois loops, o custo por tarefa resolvida cai abaixo de um loop em 10 de 13 benchmarks. Servidores GGUF locais ainda exigem suporte específico para camadas em loop."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Testar latência entre dois e quatro loops em tarefas reais",
+        "detail": "Baixe o modelo BF16 ou NVFP4 e meça onde K=2 supera K=1 em custo por acerto."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Acompanhar suporte nativo para grafos em loop",
+        "detail": "Valide compatibilidade de vLLM e llama.cpp com cache KV de último loop antes de migrar."
+      }
+    ],
+    "watchOut": "O Dory 2.0 4B ainda aguarda nota no Artificial Analysis e exige patches de execução em loop para rodar em GGUF local."
+  },
+  "mentalModel": "Reaproveitar pesos em loops latentes permite que um modelo de 4B entregue precisão de 35B sob demanda.",
+  "sources": [
+    {
+      "name": "Ladhak, F., Acharya, S., Renduchintala, A., Chmiel, B., Serano, S. A., Sun, S., Puvvada, K. C., & Ginsburg, B. (2026, December 22). Dory2.0 4B: A looped language model that teaches itself. NVIDIA Nemotron Labs.",
+      "type": "Lançamento Oficial de Modelo",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+    },
+    {
+      "name": "NVIDIA. (2026, December 22). NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 model card. Hugging Face.",
+      "type": "Pesos Oficiais do Modelo",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+    }
+  ]
+}

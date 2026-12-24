@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-600",
+  "translationKey": "nvidia-nemotron-dory2-4b-looped-llm-launch-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "NVIDIA Nemotron Labs",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "nvidia-tek-4b-agda-dongusel-hesaplama-sunan-dory-2-modelini-yayimladi",
+  "gundemTitle": "nvidia tek 4b agda 35b sinifi kod ve matematik skoruna ulasan dory 2.0 modelini acti",
+  "title": "NVIDIA İstek Başına Döngü Ölçekleyen Açık Ağırlıklı Dory 2.0 4B Modelini Yayımladı",
+  "subtitle": "Tek 4B kontrol noktası jeton başına bir ila dört gizli döngü çalıştırarak SWE-bench Verified skorunu 47,1 den 65,5 e çıkarıyor.",
+  "verdict": {
+    "score": "4B · AA Bekleniyor",
+    "label": "Döngüsel Açık Model",
+    "summary": "Dory 2.0 4B parametre veya KV önbelleği büyütmeden 1 ila 4 döngü arasında hesaplama ölçekleyerek 26B–35B rakiplerle yarışıyor.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "AA Puanı Bekleniyor",
+        "baseline": "Henüz listelenmedi"
+      },
+      {
+        "metric": "13 Kıyas Ort. (NeMo)",
+        "candidate": "58.6 (4 döngü)",
+        "baseline": "43.3 (1 döngü)"
+      },
+      {
+        "metric": "AIME25 / SWE-bench",
+        "candidate": "94.6 / 65.5 (K=4)",
+        "baseline": "92.0 / 69.9 (Qwen3.6 35B)"
+      },
+      {
+        "metric": "Bağlam ve KV Belleği",
+        "candidate": "256K · 1 döngü KV",
+        "baseline": "OpenMDW-1.1 · BF16/GGUF"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NVIDIA Dory 2.0 4B ağırlıklarını BF16, NVFP4 ve GGUF olarak açtı",
+      "detail": "Ticari OpenMDW-1.1 lisansı 256K bağlam ve 1 ila 4 döngü bütçesi sunuyor."
+    },
+    "commoditized": {
+      "headline": "Hızlı ve derin akıl yürütme için ayrı boyutlu modeller barındırmak",
+      "detail": "Tek 4B model, ek VRAM tüketmeden istek başına düşünme derinliğini ayarlıyor."
+    },
+    "newValue": {
+      "headline": "Son-döngü KV önbelleği ve kendi içinde taslak doğrulama",
+      "detail": "Dört döngü çıktı jetonlarını yüzde 44 azaltıyor ve tek döngülü taslak 1,78 kat hız sağlıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "NVIDIA Nemotron Labs, parametre eklemek yerine ortak bir katman bloğunu jeton başına dört kez çalıştırabilen açık ağırlıklı [Dory 2.0 4B](https://research.nvidia.com/labs/nemotron/dory2.0/) modelini duyurdu.",
+      "[Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16) üzerinde BF16, NVFP4 ve GGUF biçimleriyle açılan model, tek 4B bellek iziyle 26B ve 35B sınıfı rakiplere yaklaşıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Geleneksel akıl yürütme modelleri binlerce ek çıktı jetonu üreterek gecikmeyi şişirir. Dory 2.0, dikkat katmanlarını Gated DeltaProduct bloklarıyla birleştirip gizli uzayda döngü kuruyor; böylece iki döngüde yüzde 34, dört döngüde yüzde 44 daha az jeton üretiyor.",
+      "Üretim dağıtımını kolaylaştıran iki özellik öne çıkıyor. Son-döngü KV önbelleklemesi tüm döngülerde bellek boyutunu tek döngü düzeyinde tutuyor, öz-spekülatif çözümleme ise 1 döngüde taslak çıkarıp 4 döngüde doğrulayarak 1,78 kata kadar hız kazandırıyor.",
+      "İki döngü ayarı 13 kıyaslamanın 10 unda çözülen görev başına maliyeti tek döngünün altına düşürdü. Yerel GGUF sunucuları kullanan ekiplerin ise döngüsel katman yamalarını beklemesi gerekecek."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "İki ve dört döngü gecikmesini kendi iş yükünüzde ölçün",
+        "detail": "BF16 veya NVFP4 sürümünü indirip kodlama kuyruklarında K=2 nin tek döngüye göre maliyet avantajını test edin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Çıkarım motorlarında döngüsel destek yamalarını izleyin",
+        "detail": "Uç sunucuları taşımadan önce vLLM ve llama.cpp sürümlerinde son-döngü KV önbellek desteğini doğrulayın."
+      }
+    ],
+    "watchOut": "Model henüz Artificial Analysis v5 puanı almadı ve yerel GGUF çalıştırımı için döngüsel katman destekli özel motor dalları gerekiyor."
+  },
+  "mentalModel": "Aynı katmanları gizli döngülerde yeniden kullanmak tek bir 4B modele gerektiğinde 35B sınıfı doğruluk kazandırıyor.",
+  "sources": [
+    {
+      "name": "Ladhak, F., Acharya, S., Renduchintala, A., Chmiel, B., Serano, S. A., Sun, S., Puvvada, K. C., & Ginsburg, B. (2026, December 22). Dory2.0 4B: A looped language model that teaches itself. NVIDIA Nemotron Labs.",
+      "type": "Resmi Model Sürümü",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+    },
+    {
+      "name": "NVIDIA. (2026, December 22). NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 model card. Hugging Face.",
+      "type": "Resmi Model Ağırlıkları",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-600",
+  "translationKey": "nvidia-nemotron-dory2-4b-looped-llm-launch-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "NVIDIA Nemotron Labs",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "nvidia-veroeffentlicht-offenes-4b-modell-dory-2-mit-elastischen-schleifen",
+  "gundemTitle": "nvidia startet offenes 4b-modell dory 2.0 mit bis zu vier rechenschleifen",
+  "title": "NVIDIA Veröffentlicht Offenes Modell Dory 2.0 4B mit Elastischen Rechenschleifen",
+  "subtitle": "Ein einzelner 4B-Checkpoint skaliert von ein auf vier Schleifen pro Token und hebt SWE-bench Verified von 47,1 auf 65,5.",
+  "verdict": {
+    "score": "4B · AA Ausstehend",
+    "label": "Offenes Schleifen-Modell",
+    "summary": "Dory 2.0 4B skaliert Rechenzeit über 1 bis 4 Schleifen ohne zusätzliche Parameter oder KV-Speicher und misst sich mit 26B–35B-Modellen.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "AA-Index ausstehend",
+        "baseline": "Noch nicht gelistet"
+      },
+      {
+        "metric": "13-Bench-Schnitt (NeMo)",
+        "candidate": "58.6 (4 Schleifen)",
+        "baseline": "43.3 (1 Schleife)"
+      },
+      {
+        "metric": "AIME25 / SWE-bench",
+        "candidate": "94.6 / 65.5 (K=4)",
+        "baseline": "92.0 / 69.9 (Qwen3.6 35B)"
+      },
+      {
+        "metric": "Kontext & KV-Speicher",
+        "candidate": "256K · 1-Schleife KV",
+        "baseline": "OpenMDW-1.1 · BF16/GGUF"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NVIDIA liefert Dory 2.0 4B in BF16, NVFP4 und GGUF aus",
+      "detail": "Die OpenMDW-1.1-Lizenz bietet 256K Kontext und 1 bis 4 Schleifen je Anfrage."
+    },
+    "commoditized": {
+      "headline": "Getrennte Modellgrößen für schnelle und tiefe Aufgaben betreiben",
+      "detail": "Ein einzelner 4B-Checkpoint steuert die Denktiefe dynamisch ohne mehr VRAM."
+    },
+    "newValue": {
+      "headline": "Latente Rechenschleifen mit festem KV-Cache und Selbst-Drafting",
+      "detail": "Vier Schleifen sparen 44 % Ausgabe-Tokens und beschleunigen das Decoding bis zu 1,78x."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "NVIDIA Nemotron Labs hat [Dory 2.0 4B](https://research.nvidia.com/labs/nemotron/dory2.0/) veröffentlicht, ein offenes Hybridmodell, das einen gemeinsamen Layer-Block bis zu viermal pro Token durchläuft.",
+      "Die Gewichte in BF16, NVFP4 und GGUF auf [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16) erlauben dynamische Rechenbudgets auf einem 4B-Footprint auf Augenhöhe mit 26B- bis 35B-Modellen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Klassisches Reasoning erzeugt lange Textketten und treibt die Latenz hoch. Dory 2.0 kombiniert Attention mit Gated-DeltaProduct-Schichten im latenten Raum und senkt Ausgabe-Tokens bei zwei Schleifen um 34 %, bei vier Schleifen um 44 %.",
+      "Zwei Details erleichtern den Betrieb: Last-Loop-KV-Caching hält den Attention-Speicher auf dem Ein-Schleifen-Niveau, und Self-Speculative-Decoding entwirft mit einer Schleife und prüft mit vier für bis zu 1,78x Tempo.",
+      "Bei zwei Schleifen sinken die Kosten pro gelöster Aufgabe in 10 von 13 Benchmarks unter eine Schleife. Lokale GGUF-Server brauchen dafür noch Patches für Schleifenausführung."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Zwei gegen vier Schleifen im eigenen Code-Workflow testen",
+        "detail": "Prüfen Sie per BF16 oder NVFP4, wo K=2 geringere Gesamtkosten als K=1 liefert."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Laufzeit-Patches für Schleifen-Inferenz beobachten",
+        "detail": "Testen Sie vLLM- und llama.cpp-Unterstützung für Last-Loop-KV-Caching vor dem Produktiveinsatz."
+      }
+    ],
+    "watchOut": "Für Dory 2.0 4B liegt noch kein Artificial-Analysis-Score vor, und lokales GGUF benötigt angepasste Schleifen-Engines."
+  },
+  "mentalModel": "Wiederverwendete Schichten in latenten Schleifen geben einem 4B-Modell bei Bedarf die Tiefe eines 35B-Modells.",
+  "sources": [
+    {
+      "name": "Ladhak, F., Acharya, S., Renduchintala, A., Chmiel, B., Serano, S. A., Sun, S., Puvvada, K. C., & Ginsburg, B. (2026, December 22). Dory2.0 4B: A looped language model that teaches itself. NVIDIA Nemotron Labs.",
+      "type": "Offizielle Modellveröffentlichung",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+    },
+    {
+      "name": "NVIDIA. (2026, December 22). NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 model card. Hugging Face.",
+      "type": "Offizielle Modellgewichte",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+    }
+  ]
+}

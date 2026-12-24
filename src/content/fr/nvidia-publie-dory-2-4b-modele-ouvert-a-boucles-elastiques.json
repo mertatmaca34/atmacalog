@@ -1,0 +1,108 @@
+{
+  "id": "SIG-2026-600",
+  "translationKey": "nvidia-nemotron-dory2-4b-looped-llm-launch-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "NVIDIA Nemotron Labs",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "nvidia-publie-dory-2-4b-modele-ouvert-a-boucles-elastiques",
+  "gundemTitle": "nvidia lance dory 2.0 4b ouvert a boucles rivalisant avec des modeles 35b",
+  "title": "NVIDIA Publie Dory 2.0 4B, Modèle Ouvert à Boucles Élastiques d’Inférence",
+  "subtitle": "Un seul point de contrôle 4B passe de une à quatre boucles par jeton, hissant SWE-bench Verified de 47,1 à 65,5.",
+  "verdict": {
+    "score": "4B · AA En Attente",
+    "label": "Modèle Ouvert en Boucle",
+    "summary": "Dory 2.0 4B module le calcul sur 1 à 4 boucles sans ajouter de paramètres ni de mémoire KV, rivalisant avec des modèles 26B–35B.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Score AA en attente",
+        "baseline": "Pas encore classé"
+      },
+      {
+        "metric": "Moyenne 13 tests (NeMo)",
+        "candidate": "58.6 (4 boucles)",
+        "baseline": "43.3 (1 boucle)"
+      },
+      {
+        "metric": "AIME25 / SWE-bench",
+        "candidate": "94.6 / 65.5 (K=4)",
+        "baseline": "92.0 / 69.9 (Qwen3.6 35B)"
+      },
+      {
+        "metric": "Contexte et cache KV",
+        "candidate": "256K · KV 1 boucle",
+        "baseline": "OpenMDW-1.1 · BF16/GGUF"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "NVIDIA publie Dory 2.0 4B en BF16, NVFP4 et GGUF",
+      "detail": "La licence commerciale OpenMDW-1.1 couvre 256K jetons et 1 à 4 boucles par requête."
+    },
+    "commoditized": {
+      "headline": "Maintenir plusieurs tailles de modèles selon la difficulté",
+      "detail": "Un unique modèle 4B ajuste sa profondeur de calcul sans mémoire VRAM supplémentaire."
+    },
+    "newValue": {
+      "headline": "Boucles latentes à cache KV fixe et autodrafting rapide",
+      "detail": "Quatre boucles réduisent les jetons produits de 44 % et accélèrent le décodage jusqu’à 1,78x."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "NVIDIA Nemotron Labs a lancé [Dory 2.0 4B](https://research.nvidia.com/labs/nemotron/dory2.0/), un modèle hybride ouvert qui réexécute un bloc partagé jusqu’à quatre fois par jeton sans grossir en paramètres.",
+      "Proposé en BF16, NVFP4 et GGUF sur [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16), il permet d’ajuster le calcul par requête sur une empreinte 4B face à des rivaux 26B–35B."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Raisonner en générant de longues chaînes de texte alourdit la latence. Dory 2.0 associe attention et couches Gated DeltaProduct pour itérer dans l’espace latent, réduisant la sortie de 34 % à deux boucles et 44 % à quatre.",
+      "Deux mécanismes facilitent le déploiement : le cache KV de dernière boucle fige la mémoire au niveau d’une boucle, et l’auto-spéculation ébauche en une boucle puis vérifie en quatre avec un gain allant jusqu’à 1,78x.",
+      "À deux boucles, le coût par tâche résolue passe sous celui d’une boucle sur 10 tests sur 13. En local, les serveurs GGUF exigent encore une prise en charge des boucles."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Comparer les modes à 2 et 4 boucles sur vos tâches",
+        "detail": "Testez les poids BF16 ou NVFP4 pour vérifier où K=2 réduit le coût réel face à K=1."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Suivre l’intégration moteur des graphes en boucle",
+        "detail": "Validez la prise en charge vLLM et llama.cpp du cache KV de dernière boucle avant déploiement."
+      }
+    ],
+    "watchOut": "Artificial Analysis n’a pas encore noté Dory 2.0 4B, et l’inférence GGUF locale nécessite des correctifs moteur dédiés."
+  },
+  "mentalModel": "Réutiliser les mêmes poids en boucles latentes offre à un modèle 4B la précision d’un 35B à la demande.",
+  "sources": [
+    {
+      "name": "Ladhak, F., Acharya, S., Renduchintala, A., Chmiel, B., Serano, S. A., Sun, S., Puvvada, K. C., & Ginsburg, B. (2026, December 22). Dory2.0 4B: A looped language model that teaches itself. NVIDIA Nemotron Labs.",
+      "type": "Publication Officielle de Modèle",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+    },
+    {
+      "name": "NVIDIA. (2026, December 22). NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 model card. Hugging Face.",
+      "type": "Poids Officiels du Modèle",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+    }
+  ]
+}
