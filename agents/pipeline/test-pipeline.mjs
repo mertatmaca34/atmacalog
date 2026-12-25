@@ -258,6 +258,48 @@ assert.ok(slopRes.errors.some((e) => e.includes('numbered template header')), 'S
 assert.ok(slopRes.errors.some((e) => e.includes('em-dash')), 'Should block Turkish em-dashes');
 assert.ok(slopRes.errors.some((e) => e.includes('boilerplate prefix')), 'Should block boilerplate mentalModel prefixes');
 
+// 8b. Turkish calque & missing-apostrophe guards
+const trTranscreationDraft = {
+  ...sloppyDraft,
+  id: 'SIG-2026-998',
+  translationKey: 'test-tr-calques',
+  slug: 'test-tr-calques',
+  title: 'Test başlığı öncü ajan durumlu akış %89,7sinde kaldı',
+  subtitle: 'Ajanlar %78i oranında hata verdi ve v2yi geçemedi.',
+  shift: {
+    trigger: { headline: 'Kısa tetikleyici', detail: 'Detay cümlesi burada yer alıyor.' },
+    commoditized: { headline: 'Kısa sıradanlaşan', detail: 'Detay cümlesi burada yer alıyor.' },
+    newValue: { headline: 'Kısa yeni değer', detail: 'Yeni akışlar kuruldu.' },
+  },
+  deepDive: {
+    analysis: [
+      'İlk paragraf doğal ve temiz biçimde yazıldı.',
+      'İkinci paragraf da doğrudan anlaşılıyor.',
+    ],
+    actionItems: [
+      { timeframe: 'Bugün', title: 'İlk aksiyon', detail: 'Kontrolleri tamamla.' },
+      { timeframe: 'Bu hafta', title: 'İkinci aksiyon', detail: 'Sonucu gözden geçir.' },
+    ],
+    watchOut: 'Ek kontrol gerekiyor.',
+  },
+  mentalModel: 'Testlerde doğrulama yapmak gerekiyor.',
+};
+const trCalqueRes = validateSignalObject(trTranscreationDraft, 'tr/test-tr-calques.json');
+assert.ok(trCalqueRes.errors.some((e) => e.includes('durumlu akış')), 'Should block calque "durumlu akış"');
+assert.ok(trCalqueRes.errors.some((e) => e.includes('öncü ajan')), 'Should block calque "öncü ajan"');
+assert.ok(
+  trCalqueRes.errors.some((e) => e.includes('missing Turkish apostrophe') && e.includes('%89,7sinde')),
+  'Should block missing apostrophe in %89,7sinde'
+);
+assert.ok(
+  trCalqueRes.errors.some((e) => e.includes('missing Turkish apostrophe') && e.includes('%78i')),
+  'Should block missing single-letter apostrophe in %78i'
+);
+assert.ok(
+  trCalqueRes.errors.some((e) => e.includes('missing Turkish apostrophe') && e.includes('v2yi')),
+  'Should block missing apostrophe in v2yi'
+);
+
 // 9. 6-month original-date resolution (backfill items keep their real date)
 assert.equal(resolveSignalPublishedDate('2026-08-15', '2026-12-01', 180), '2026-08-15', 'Should preserve original date within 6 months');
 assert.equal(resolveSignalPublishedDate('2026-12-25', '2026-12-01', 180), '2026-12-01', 'Should clamp future date to today');

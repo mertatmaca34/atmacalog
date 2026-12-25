@@ -47,20 +47,23 @@ async function adaptSingleLanguage(llm, canonicalEn, lang) {
   const trExtraGuide =
     lang === 'tr'
       ? `
-TURKISH CRISP MORNING-BRIEF RULES ("SABAH ÖZETİ" — ZERO BLOAT, ZERO TRANSLATIONESE):
-- Tell it like a clear, crisp daily morning summary ("Sabah Özeti") — short, effortless to read, straight to the point, never overwhelming the reader with jammed stats.
+TURKISH NATIVE EDITORIAL TRANSCREATION ("ÇEVİRİ DEĞİL, YENİDEN YAZIM" — ZERO TRANSLATIONESE):
+- Forget the English sentence structure completely and rewrite natively as a Turkish editor writes a crisp morning brief ("Sabah Özeti") — natural, clear, direct, effortless to read.
+- HEADLINES: Use Turkish sentence case (capitalize only the first word, proper nouns, and abbreviations). NEVER mirror English Title-Case paper headlines like "... Öncü Ajanların Sayfaların Yüzde 71ini Geçip Durumlu Akışların Yüzde 89,7sinde Kaldığını Gösterdi" or "55 yazarlı ekip ...".
+- PLAIN-LANGUAGE OPENING: In \`fieldPulse.summary[0]\`, explain what the study/product/ruling actually did in plain everyday Turkish before giving percentages or counts.
 - NEVER use em-dashes ("—") in Turkish prose; use regular commas, periods, or parentheses instead.
 - Keep \`fieldPulse.summary\` to EXACTLY 2 short, clean paragraphs (what happened + why it matters). Keep \`deepDive.analysis\` to 2-3 tight paragraphs (~75-125 words total) with ZERO numbered template labels ("1. Yanlış anlaşılan şey:", etc.).
-- NEVER use translated-English Turkish phrases: "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "şirket içi hukuk ekipleri", "mühendislik birimi", "ciro bazlı yaptırımlar".
+- STRICTLY BAN calques and translation-ese: "öncü ajan", "durumlu akış", "durumlu web akışı", "tam yığın", "sayfaları geçmek", "yazarlı ekip", "tartışma kopması", "maruziyetli meslek", "kara kutu tersine mühendislik", "kritik bir yanılgı oluştu", "pratik koruma üretmiyor", "süreçleri dönüştürüyor", "önem arz ediyor", "denetime tabi", "şirket içi hukuk ekipleri", "mühendislik birimi", "ciro bazlı yaptırımlar". Use natural everyday Turkish equivalents instead.
+- STRICT TURKISH APOSTROPHES (TDK): ALWAYS put an apostrophe before suffixes on numbers, percentages, years, version tags, and proper nouns (\`%71'ini\`, \`%89,7'sinde\`, \`%21,8'de\`, \`2026'da\`, \`v2'yi\`, \`Grok 4.6'ya\`).
 - NEVER use dramatic "X değil, Y" contrasts ("Sözleşmede değil API'de", "Metin özetlemek değil, kanıt üretmek").
-- Match this exact benchmark tone and compactness:
+- Match these exact benchmark examples:
 ${GOLD_STANDARD_TR_EXAMPLE}
 `.trim()
       : `
-NATIVE CRISP MORNING-BRIEF REGISTER FOR ${LANG_NAMES[lang]}:
-- Rewrite natively as a crisp, effortless executive morning brief in ${LANG_NAMES[lang]} — NEVER translate word-for-word from English and NEVER drown the reader in bloated detail.
+NATIVE EDITORIAL TRANSCREATION FOR ${LANG_NAMES[lang]}:
+- Forget English sentence structure and rewrite natively as a crisp, effortless executive morning brief in ${LANG_NAMES[lang]} — NEVER translate word-for-word from English, NEVER mimic English Title-Case academic headlines, and open \`fieldPulse.summary[0]\` with plain-language context before metrics.
 - Keep \`fieldPulse.summary\` to 2 concise bullets and \`deepDive.analysis\` to 2-3 tight paragraphs (~75-125 words total) with ZERO numbered template labels.
-- Ban dramatic "Not X, but Y" contrast crutches and bureaucratic department phrasing; keep prose light, clear, and direct.
+- Ban literal calques, dramatic "Not X, but Y" contrast crutches, and bureaucratic department phrasing; keep prose light, clear, and direct.
 `.trim();
 
   const prompt = `

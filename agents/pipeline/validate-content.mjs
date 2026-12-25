@@ -43,6 +43,14 @@ const BANNED_CLICHES = [
   'önem arz ediyor',
   'denetlenebilir etiketleme kanıtı',
   'ciro bazlı yaptırımlar',
+  'durumlu akış',
+  'durumlu web akış',
+  'tam yığın',
+  'öncü ajan',
+  'yazarlı ekip',
+  'tartışma kopma',
+  'maruziyetli meslek',
+  'kara kutu tersine mühendislik',
   // French
   'changer la donne',
   'révolutionnaire',
@@ -303,6 +311,22 @@ export function validateSignalObject(signal, fileLabel) {
     errors.push(
       `${fileLabel}: contains banned em-dash ("—") in Turkish text. Use commas, periods, or parentheses instead.`
     );
+  }
+
+  if (signal.lang === 'tr') {
+    const missingApostrophePatterns = [
+      /(?:^|[\s([{"'“])(?:%|yüzde\s+)?\d+(?:[.,]\d+)?(?:ini|ını|unu|ünü|sini|sını|sunu|sünü|sinde|sında|sunda|sünde|inde|ında|unde|ünde|inden|ından|unden|ünden|ünde|unda|den|dan|ten|tan|de|da|te|ta|ye|ya|yi|yı|yu|yü|si|sı|su|sü)(?=$|[\s.,;:!?)\]}"”])/gi,
+      /(?:^|[\s([{"'“])%\d+(?:[.,]\d+)?[iıuüea](?=$|[\s.,;:!?)\]}"”])/gi,
+      /\bv\d+(?:\.\d+)?(?:yi|yı|yu|yü|ye|ya|de|da|den|dan|nin|nın|nun|nün)(?=$|[\s.,;:!?)\]}"”])/gi,
+    ];
+    for (const pattern of missingApostrophePatterns) {
+      const hits = fullTextPlain.match(pattern) || [];
+      if (hits.length > 0) {
+        errors.push(
+          `${fileLabel}: missing Turkish apostrophe before suffix ("${hits[0].trim()}"). Use TDK apostrophe style (e.g., %71'ini, %89,7'sinde, 2026'da, v2'yi).`
+        );
+      }
+    }
   }
 
   if (signal.profession === 'psychology' || signal.profession === 'medicine') {

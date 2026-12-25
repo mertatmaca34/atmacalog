@@ -678,6 +678,8 @@ export const TRUSTED_PRIMARY_DOMAINS = [
 
 export const GOLD_STANDARD_TR_EXAMPLE = `
 GOLD-STANDARD STYLE BENCHMARK (TURKISH — CRISP MORNING BRIEF / SABAH ÖZETİ VOICE, ZERO BLOAT):
+
+Example A (Policy / General):
 title:
 "Beyaz Saray'da yapay zeka zirvesi: Kritik altyapı ve siber güvenlik masada"
 subtitle:
@@ -694,6 +696,19 @@ deepDive.analysis:
 ]
 mentalModel:
 "Otonom ajanlar kritik sistemlere bağlandıkça güvenlik standartları şirket içi tercih olmaktan çıkıp zorunluluğa dönüşüyor."
+
+Example B (Technical / Research Benchmark — plain-language context first, Turkish sentence case, proper apostrophes):
+title:
+"WebsiteBench: Yapay zeka ajanları tekil sayfaları kurabiliyor, etkileşimli akışlarda zorlanıyor"
+subtitle:
+"Kaynak koda bakmadan tarayıcıdan 70 siteyi yeniden kurmaya çalışan sekiz model, testlerin çoğunda genel başarıda düşük kaldı."
+fieldPulse.summary:
+[
+  "[WebsiteBench](https://arxiv.org/abs/2612.39766v1) araştırmacıları, sekiz gelişmiş kodlama ajanına kaynak kod vermeden yalnızca tarayıcıda 16 saat gezip 70 web uygulamasını baştan kurma görevi verdi ve çıktıları 46.916 gizli testle ölçtü.",
+  "En başarılı model olan Claude Opus 5.5 tekil sayfaların %71,2'sini doğru oluşturdu, ancak oturum ve veri kaydı gerektiren çok adımlı işlemlerde başarı %21,8'de kaldı; genel puanlar %7,3 ile %26,1 aralığındaydı."
+]
+mentalModel:
+"Kodlama ajanları sayfa tasarımını iyi kopyalıyor ama çok adımlı işlemlerde ve veri kaydında çoğunlukla takılıyor."
 `.trim();
 
 export const EDITORIAL_CHARTER = `
@@ -712,6 +727,20 @@ ATMACALOG EDITORIAL CHARTER (NON-NEGOTIABLE):
    - CRISP DERİN ANALİZ (\`deepDive.analysis\`): Write 2 to 3 tight, natural human paragraphs (~75-125 words total) that add real context beyond the summary without repeating numbers already shown in \`shift\` or \`verdict\`.
    - SHORT TAKEAWAY (\`mentalModel\`): MUST be ONE truly short, clean, direct sentence (~10-18 words, max 150 chars) with NO boilerplate prefix ("Yani özetle:", "Bottom line:"), NO slangy lecturing, and NO semicolon-crammed double sentences.
    - TECHNICAL TERM LINKING (SELECTIVE): Put verified Markdown links \`[Term](https://...)\` ONLY on 1-2 genuinely unfamiliar key terms or the primary announcement in \`fieldPulse.summary\` and \`deepDive.analysis\`, explaining unfamiliar terms in plain words right beside them.
+
+1B. NATIVE EDITORIAL TRANSCREATION (ÇEVİRİ DEĞİL, YENİDEN YAZIM):
+   - NEVER translate English headlines or sentences word-for-word. Forget the English sentence structure completely and rewrite the facts natively as a seasoned editor in that language would explain them to a reader over morning coffee.
+   - TURKISH HEADLINES & CASE: Use natural Turkish sentence case (only the first word, proper nouns, and abbreviations capitalized — e.g. \`"WebsiteBench: Yapay zeka ajanları tekil sayfaları kurabiliyor, etkileşimli akışlarda zorlanıyor"\`). NEVER mirror English Title-Case paper headlines like \`"... Öncü Ajanların Sayfaların Yüzde 71ini Geçip Durumlu Akışların Yüzde 89,7sinde Kaldığını Gösterdi"\`, \`"55 yazarlı ekip ..."\`, or \`"694 Kişilik Çalışma ... Gösterdi"\`.
+   - PLAIN-LANGUAGE OPENING FIRST: In \`fieldPulse.summary[0]\`, explain what the study/product/ruling actually DID in plain everyday words BEFORE citing percentages or sample sizes. Never start with author headcounts ("55 yazarlı ekip") or dry jargon.
+   - TURKISH CALQUE BLOCKLIST (BAD -> GOOD):
+     * \`öncü ajan\` / \`öncü model\` -> \`gelişmiş kodlama ajanı\` / \`yeni nesil model\`
+     * \`durumlu akış\` / \`durumlu web akışı\` -> \`çok adımlı etkileşimli akış\` / \`oturum ve veri kaydı gerektiren işlemler\`
+     * \`tam yığın\` -> \`uçtan uca web uygulaması\` / \`ön yüz ve arka yüz birlikte\`
+     * \`sayfaları geçmek\` -> \`tekil sayfaları doğru oluşturmak\`
+     * \`tartışma kopması\` -> \`tartışmanın sertleşmesi\` / \`raydan çıkması\`
+     * \`maruziyetli meslek\` -> \`yapay zekadan etkilenen meslek\`
+     * \`kara kutu tersine mühendislik\` -> \`kaynak koda bakmadan dışarıdan gözlemle yeniden kurma\`
+   - STRICT TURKISH APOSTROPHES (TDK): ALWAYS put an apostrophe before suffixes attached to numbers, percentages, years, version labels, and proper nouns: \`%71'ini\`, \`%89,7'sinde\`, \`%21,8'de\`, \`2026'da\`, \`v2'yi\`, \`Claude'u\`, \`Grok 4.6'ya\`. Never write \`71ini\`, \`%89,7sinde\`, \`%78i\`, \`2026da\`, or \`v2yi\`.
 
 2. AUDIENCE-SCOPE MATCHING (CRITICAL):
    - ALWAYS match who you address to who the news actually affects:
