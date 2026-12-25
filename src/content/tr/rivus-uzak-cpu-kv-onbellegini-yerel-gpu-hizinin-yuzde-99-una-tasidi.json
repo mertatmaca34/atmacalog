@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-622",
+  "translationKey": "rivus-remote-cpu-kv-cache-gpu-speed-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "Tsinghua / Infra Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "rivus-uzak-cpu-kv-onbellegini-yerel-gpu-hizinin-yuzde-99-una-tasidi",
+  "gundemTitle": "rivus uzak cpu kv onbellegini yerel gpu hizinin %95,4-99,7 sine tasidi",
+  "title": "Rivus, uzak CPU KV önbelleğini yerel GPU hızına yaklaştırdı",
+  "subtitle": "PagedAttention RDMA parçalanmasını çözen sistem, 128K bağlama kadar ilk token süresini 19,9 kata varan oranda düşürüyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Rivus, uzak CPU belleğinden yerel GPU'nun %95,4-%99,7 hızını aldı",
+      "detail": "16K–128K bağlamlarda katman bazlı RDMA aktarımını ön doldurma hesabıyla örtüştürüyor."
+    },
+    "commoditized": {
+      "headline": "Bekleyen bağlam önbellekleri için pahalı GPU HBM belleği ayırmak",
+      "detail": "Uzak sunucu RAM'i, uzun oturumları gecikme cezası yaşatmadan taşıyabiliyor."
+    },
+    "newValue": {
+      "headline": "Parçalanmasız RDMA aktarımı ve hesaplama penceresine göre zamanlama",
+      "detail": "Mooncake, LMCache ve FlexKV'ye kıyasla 3,13 kata kadar daha yüksek iş hacmi sağlıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sistem araştırmacıları, tüm KV dikkat önbelleğini uzak CPU belleğinde tutmasına rağmen 16K–128K uzunluklarda yerel GPU HBM performansının %95,4 ile %99,7'sini koruyan [Rivus](https://arxiv.org/abs/2612.40458v1) mimarisini duyurdu.",
+      "GLM-5.3, DeepSeek-V4-Pro ve Llama 4 Maverick üzerinde test edilen sistem, Mooncake, LMCache ve FlexKV'ye göre ilk token gecikmesini 19,9 kata kadar azaltıp iş hacmini 3,13 kata çıkardı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "KV önbelleğini ucuz CPU belleğine taşımak, PagedAttention'ın blokları küçük RDMA parçalarına bölmesi nedeniyle GPU çalışmasını yavaşlatıyordu. Rivus bu parçalanmayı ortadan kaldırıyor, katman aktarımını ön doldurma hesabının arkasına gizliyor ve bant genişliğini tam zamanında yetecek düzeye çekiyor.",
+      "%66,7 ile %98,5 önbellek isabet oranında çalışan kümeler, eşzamanlı trafik altında bile yerel HBM tepki süresini koruyor. Altyapı ekipleri yalnızca bellek yetmediği için fazladan GPU satın almak zorunda kalmıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Uzun bağlam önbelleklerinin HBM payını ölçün",
+        "detail": "Çıkarım kümenizde GPU belleğinin ne kadarının aktif hesaplama yerine bekleyen oturumlara ayrıldığını inceleyin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Çok turlu iş yüklerinde RDMA CPU aktarımını deneyin",
+        "detail": "32K–128K bağlamlı ajan akışlarında katman örtüştürmeli KV aktarımını Mooncake veya LMCache ile kıyaslayın."
+      }
+    ],
+    "watchOut": "Hız kazanımı yüksek hızlı RDMA ağı ve yüksek önbellek isabet oranı gerektiriyor; sıfırdan gelen istemler yine tam ön doldurma hesabı yapıyor."
+  },
+  "mentalModel": "RDMA parçalanmasını gidermek, ucuz uzak CPU belleğini uzun bağlamlı çıkarım için gerçek HBM alternatifine dönüştürüyor.",
+  "sources": [
+    {
+      "name": "Zhu, Z., Lin, H., Wang, Y., Zhou, Y., Zhang, Q., Li, X., Li, Z., Chen, K., Ma, J., Zhou, C., Fu, X., Zhang, J., Hong, K., Yu, C., Li, B., Dai, G., & Wang, Y. (2026, 24 Aralık). Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed. arXiv.",
+      "type": "Sistem Ön Baskısı",
+      "url": "https://arxiv.org/abs/2612.40458v1"
+    }
+  ]
+}

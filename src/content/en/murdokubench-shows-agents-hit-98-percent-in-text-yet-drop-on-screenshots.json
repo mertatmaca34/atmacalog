@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-625",
+  "translationKey": "murdokubench-multimodal-screenshot-vs-text-reasoning-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "Multimodal Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "murdokubench-shows-agents-hit-98-percent-in-text-yet-drop-on-screenshots",
+  "gundemTitle": "murdokubench: agents solve 98% of text puzzles yet fall to 47-71% on screenshots",
+  "title": "MurdokuBench Shows Agents Hit 98% in Text Yet Drop on Screenshots",
+  "subtitle": "Across 1,000 paired floor-plan puzzles, multimodal models solved 98.1% to 98.7% via text but fell to 47.3% to 71.0% on visual boards.",
+  "shift": {
+    "trigger": {
+      "headline": "MurdokuBench compares 1,000 identical puzzles in text and screenshots",
+      "detail": "Same logic collapses when models must read rooms and icons from UI images instead of text."
+    },
+    "commoditized": {
+      "headline": "Naive self-transcription prompts before visual agent reasoning",
+      "detail": "Asking a model to transcribe its own screenshot yields zero net gain (+3.75 / -2.50 points)."
+    },
+    "newValue": {
+      "headline": "Structured state representations alongside visual UI views",
+      "detail": "Passing an accurate scene description lifts screenshot solve rates by 33 to 59 percentage points."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers built [MurdokuBench](https://arxiv.org/abs/2612.41301v1), pairing 1,000 floor-plan logic puzzles with identical text descriptions where AI agents can edit the board and execute code.",
+      "Three frontier models solved 98.1% to 98.7% of puzzles in text, yet dropped to 47.3% to 71.0% when working from screenshots, exposing a sharp visual state-parsing bottleneck."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The failure stems from reading visual layouts rather than logical deduction. On 160 medium and hard puzzles, supplying an accurate description beside the first screenshot boosted solve rates by 33 to 59 percentage points.",
+      "Asking the model to transcribe the screenshot itself barely moved scores (+3.75 points for Qwen3.8 and -2.50 for Qwen4). A solver check showed Qwen3.8 solved 18 more cases when its transcription preserved the unique solution and 12 fewer when errors crept in."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Expose structured DOM or layout metadata to UI agents",
+        "detail": "Stop relying on raw screenshots alone for grid, diagram, or floor-plan workflows when structured coordinates exist."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Validate model-generated transcriptions before planning",
+        "detail": "Run deterministic schema or constraint checks whenever agents convert visual states into text."
+      }
+    ],
+    "watchOut": "Evaluation covers three models on grid-based floor-plan logic puzzles rather than open-ended natural photography."
+  },
+  "mentalModel": "Visual agents fail mostly at reading the screen accurately, and unverified self-transcription cannot fix broken perception.",
+  "sources": [
+    {
+      "name": "Yan, K., Yang, Z., & Liu, H. (2026, December 24). MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions. arXiv.",
+      "type": "Multimodal Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.41301v1"
+    }
+  ]
+}

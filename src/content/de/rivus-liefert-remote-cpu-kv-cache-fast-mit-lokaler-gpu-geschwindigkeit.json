@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-622",
+  "translationKey": "rivus-remote-cpu-kv-cache-gpu-speed-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "Tsinghua / Infra Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "rivus-liefert-remote-cpu-kv-cache-fast-mit-lokaler-gpu-geschwindigkeit",
+  "gundemTitle": "rivus liefert remote-cpu-kv-cache mit 95,4-99,7% lokaler gpu-leistung",
+  "title": "Rivus Liefert Remote-CPU-KV-Cache Fast mit Lokaler GPU-Leistung",
+  "subtitle": "Ohne PagedAttention-RDMA-Fragmentierung sinkt die Zeit bis zum ersten Token um bis zu 19,9x bei bis zu 3,13x höherem Durchsatz.",
+  "shift": {
+    "trigger": {
+      "headline": "Rivus erreicht 95,4% bis 99,7% lokaler GPU-Leistung aus Remote-RAM",
+      "detail": "Überlagert schichtweise RDMA-Transfers direkt mit der Prefill-Berechnung bis 128K Token."
+    },
+    "commoditized": {
+      "headline": "Teuren GPU-HBM-Speicher nur für ruhende Kontext-Caches vorhalten",
+      "detail": "Günstiger Remote-CPU-RAM übernimmt lange Sitzungen ohne spürbare Latenzstrafe."
+    },
+    "newValue": {
+      "headline": "Fragmentierungsfreie RDMA-Steuerung im Rechenfenster",
+      "detail": "Erzielt bis zu 3,13x höheren Prefill-Durchsatz als Mooncake, LMCache und FlexKV."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forscher haben mit [Rivus](https://arxiv.org/abs/2612.40458v1) ein verteiltes KV-Cache-System vorgestellt, das den gesamten Cache im entfernten CPU-RAM hält und dennoch 95,4% bis 99,7% der lokalen GPU-Leistung bewahrt.",
+      "Auf GLM-5.3, DeepSeek-V4-Pro und Llama 4 Maverick verkürzt Rivus die Zeit bis zum ersten Token um bis zu 19,9x und schlägt Mooncake, LMCache und FlexKV beim Durchsatz um bis zu 3,13x."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Bisher bremste CPU-Offloading die Inferenz aus, weil PagedAttention Speicherblöcke in winzige RDMA-Stücke zerreißt und GPU-Läufe stört. Rivus beseitigt diese Fragmentierung, schiebt Transfers schichtweise hinter die Prefill-Mathematik und begrenzt die Bandbreite passgenau.",
+      "Bei 16K- bis 128K-Präfixen und Cache-Trefferraten von 66,7% bis 98,5% bleibt die Latenz nahe am lokalen HBM-Niveau. Infrastrukturteams skalieren lange Agenten-Kontexte, ohne zusätzliche GPUs allein wegen Speichermangel zu kaufen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "HBM-Verbrauch durch lange Präfix-Caches messen",
+        "detail": "Prüfen, welcher Anteil des GPU-Speichers im Cluster lediglich auf inaktive Kontext-Caches entfällt."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Schichtweises RDMA-Offloading auf Langkontext testen",
+        "detail": "Überlagerte KV-Transfers auf 32K–128K-Workloads gegen Mooncake oder LMCache benchmarken."
+      }
+    ],
+    "watchOut": "Die Gewinne setzen schnelle RDMA-Netze und hohe Cache-Trefferraten voraus; kalte Anfragen benötigen weiterhin volles Prefill."
+  },
+  "mentalModel": "Ohne RDMA-Fragmentierung wird günstiger Remote-CPU-RAM zum vollwertigen KV-Speicher für lange Kontexte.",
+  "sources": [
+    {
+      "name": "Zhu, Z., Lin, H., Wang, Y., Zhou, Y., Zhang, Q., Li, X., Li, Z., Chen, K., Ma, J., Zhou, C., Fu, X., Zhang, J., Hong, K., Yu, C., Li, B., Dai, G., & Wang, Y. (2026, 24. Dezember). Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed. arXiv.",
+      "type": "System-Preprint",
+      "url": "https://arxiv.org/abs/2612.40458v1"
+    }
+  ]
+}

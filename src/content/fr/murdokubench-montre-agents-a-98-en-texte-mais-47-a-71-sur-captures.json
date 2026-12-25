@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-625",
+  "translationKey": "murdokubench-multimodal-screenshot-vs-text-reasoning-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "Multimodal Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "murdokubench-montre-agents-a-98-en-texte-mais-47-a-71-sur-captures",
+  "gundemTitle": "murdokubench: les agents reussissent a 98% en texte mais tombent a 47-71% en image",
+  "title": "MurdokuBench Montre des Agents à 98% en Texte mais 47%–71% sur Captures",
+  "subtitle": "Sur 1 000 énigmes de plans appariées, trois modèles atteignent 98,1%–98,7% par texte contre 47,3%–71,0% à partir de captures d'écran.",
+  "shift": {
+    "trigger": {
+      "headline": "MurdokuBench compare 1 000 énigmes identiques en texte et en capture",
+      "detail": "La même logique chute dès que l'agent doit lire pièces et repères dans une image."
+    },
+    "commoditized": {
+      "headline": "Demander au modèle d'auto-transcrire l'écran avant de raisonner",
+      "detail": "L'auto-transcription n'apporte aucun gain net (+3,75 et -2,50 points en moyenne)."
+    },
+    "newValue": {
+      "headline": "Coupler l'état structuré à la vue graphique de l'interface",
+      "detail": "Fournir une description exacte dès la première image relève le succès de 33 à 59 points."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs ont conçu [MurdokuBench](https://arxiv.org/abs/2612.41301v1), associant 1 000 énigmes de plans d'étage à leur version textuelle exacte, avec possibilité de modifier le plateau et d'exécuter du code.",
+      "Trois modèles ont résolu 98,1% à 98,7% des cas en texte mais chuté à 47,3%–71,0% sur captures d'écran, révélant un goulot majeur d'extraction visuelle."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "L'échec vient de la lecture visuelle du plan plutôt que de la déduction logique. Sur 160 énigmes moyennes et difficiles, joindre une description exacte à la première capture a fait grimper la réussite de 33 à 59 points.",
+      "À l'inverse, laisser le modèle transcrire lui-même l'image change à peine le score (+3,75 points pour Qwen3.8, -2,50 pour Qwen4). Qwen3.8 a résolu 18 cas de plus lorsque sa transcription restait exacte, mais 12 de moins dès qu'elle dérivait."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Fournir le DOM ou des coordonnées aux agents d'interface",
+        "detail": "Évitez le tout-capture sur grilles, schémas ou plans dès qu'un état structuré est disponible."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Valider mécaniquement les transcriptions visuelles",
+        "detail": "Contrôlez les contraintes de schéma avant qu'un agent ne raisonne sur sa propre lecture d'écran."
+      }
+    ],
+    "watchOut": "Le banc porte sur trois modèles et des plans logiques en grille plutôt que sur des scènes photo ouvertes."
+  },
+  "mentalModel": "Les agents visuels butent d'abord sur la lecture de l'écran, et l'auto-transcription non vérifiée ne corrige pas l'erreur.",
+  "sources": [
+    {
+      "name": "Yan, K., Yang, Z., & Liu, H. (2026, 24 décembre). MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions. arXiv.",
+      "type": "Benchmark Multimodal",
+      "url": "https://arxiv.org/abs/2612.41301v1"
+    }
+  ]
+}

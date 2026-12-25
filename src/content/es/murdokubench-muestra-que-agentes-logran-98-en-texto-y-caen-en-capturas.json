@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-625",
+  "translationKey": "murdokubench-multimodal-screenshot-vs-text-reasoning-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "Multimodal Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "murdokubench-muestra-que-agentes-logran-98-en-texto-y-caen-en-capturas",
+  "gundemTitle": "murdokubench: agentes resuelven 98% en texto pero caen a 47-71% en capturas",
+  "title": "MurdokuBench Muestra que Agentes Logran 98% en Texto y Caen en Capturas",
+  "subtitle": "En 1.000 puzles emparejados de planos, tres modelos resolvieron 98,1%–98,7% por texto pero cayeron al 47,3%–71,0% con imágenes.",
+  "shift": {
+    "trigger": {
+      "headline": "MurdokuBench compara 1.000 puzles idénticos en texto y pantalla",
+      "detail": "La misma lógica falla cuando el agente debe leer estancias e iconos desde capturas visuales."
+    },
+    "commoditized": {
+      "headline": "Pedir al propio modelo que transcriba la captura antes de razonar",
+      "detail": "La autotranscripción arrojó ganancias nulas en promedio (+3,75 y -2,50 puntos)."
+    },
+    "newValue": {
+      "headline": "Entregar estado estructurado junto a la interfaz visual",
+      "detail": "Añadir una descripción precisa de la primera imagen elevó la resolución entre 33 y 59 puntos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un nuevo estudio presentó [MurdokuBench](https://arxiv.org/abs/2612.41301v1), emparejando 1.000 puzles lógicos de planos en versión visual y en texto plano donde los agentes editan el tablero y ejecutan código.",
+      "Tres modelos resolvieron del 98,1% al 98,7% en formato texto, pero cayeron al 47,3%–71,0% en interfaz de capturas, revelando un cuello de botella al leer diseños visuales."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El problema radica en interpretar el plano visual, no en deducir la solución. En 160 puzles medios y difíciles, adjuntar una descripción exacta junto a la primera captura disparó el acierto entre 33 y 59 puntos porcentuales.",
+      "En cambio, dejar que el modelo transcriba su propia imagen casi no cambió el resultado (+3,75 puntos en Qwen3.8 y -2,50 en Qwen4). Qwen3.8 acertó 18 casos más cuando acertó la transcripción, pero falló 12 más cuando introdujo errores."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Pasar metadatos DOM o de coordenadas a agentes visuales",
+        "detail": "Evita depender solo de capturas en cuadrículas, diagramas o planos cuando exista un estado estructurado."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Validar transcripciones visuales con reglas deterministas",
+        "detail": "Comprueba la consistencia del esquema antes de dejar que un agente planifique sobre su propia lectura."
+      }
+    ],
+    "watchOut": "La prueba evalúa tres modelos sobre planos lógicos en cuadrícula, no fotografías abiertas del mundo real."
+  },
+  "mentalModel": "Los agentes multimodales fallan sobre todo al leer la interfaz, y autotranscribirse sin verificación no corrige el error.",
+  "sources": [
+    {
+      "name": "Yan, K., Yang, Z., & Liu, H. (2026, 24 de diciembre). MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions. arXiv.",
+      "type": "Preprint Multimodal",
+      "url": "https://arxiv.org/abs/2612.41301v1"
+    }
+  ]
+}

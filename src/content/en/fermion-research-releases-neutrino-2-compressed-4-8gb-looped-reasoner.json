@@ -1,0 +1,112 @@
+{
+  "id": "SIG-2026-620",
+  "translationKey": "fermion-neutrino-2-compressed-looped-reasoner-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Fermion Research",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "fermion-research-releases-neutrino-2-compressed-4-8gb-looped-reasoner",
+  "gundemTitle": "fermion releases neutrino-2: 26.4b looped reasoner compressed 11x to 4.8 gb",
+  "title": "Fermion Research Releases Neutrino-2 With 4.8 GB Looped Weights",
+  "subtitle": "Built on Inkling-2-Mini, the compressed 26.4B reasoning model keeps 98.8% accuracy and exceeds 100 tok/s on a fanless MacBook Air.",
+  "verdict": {
+    "score": "Pending AA Index",
+    "label": "Compressed 26.4B Local Reasoner",
+    "summary": "Neutrino-2 shrinks a 26.4B looped reasoner to 4.80 GB while keeping 98.8% of official accuracy and running 131K context in 6.3 GB RAM.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "Not ranked (Inkling-2-Mini)"
+      },
+      {
+        "metric": "Checkpoint Size",
+        "candidate": "4.80 GB (10.87x smaller)",
+        "baseline": "19.53 GB official release"
+      },
+      {
+        "metric": "9-Benchmark Avg",
+        "candidate": "86.97% (98.8% retained)",
+        "baseline": "88.01% (Inkling-2-Mini)"
+      },
+      {
+        "metric": "Throughput & Memory",
+        "candidate": "102.1 tok/s M5 Air · 6.3 GB",
+        "baseline": "2,073 tok/s on 1x H100"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Fermion Research ships Neutrino-2 weights and speculative head",
+      "detail": "Compresses the 26.4B looped Inkling-2-Mini model from 52.14 GB 16-bit down to 4.80 GB."
+    },
+    "commoditized": {
+      "headline": "Oversized cloud clusters for routine coding and math reasoning",
+      "detail": "A 4.80 GB local model matches or tops 119B and 675B peers on science and tool calling."
+    },
+    "newValue": {
+      "headline": "Looped-weight compression paired with compact KV memory",
+      "detail": "Fermion-KV fits a full 131K context window inside 6.3 GB RAM on a 16 GB laptop."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Fermion Research released [Neutrino-2](https://www.fermionresearch.com/research/neutrino-2/), compressing Thinking Machines Lab's 26.4B looped reasoning model Inkling-2-Mini down to 4.80 GB with weights hosted on [Hugging Face](https://huggingface.co/FermionResearch/Neutrino-2).",
+      "Across nine reasoning, coding, and tool-use benchmarks, the compressed build keeps 98.8% of full-release accuracy while sustaining 102.1 tokens per second on a fanless 16 GB Apple M5 MacBook Air."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Looped models reuse core layers repeatedly per token, so ordinary sub-2-bit quantization compounds errors across long chains of thought. Neutrino-2 preserves the full reasoning loop at roughly a tenth of its 16-bit footprint and finishes 11,689 prompts without repetition loops.",
+      "Paired with a 131 MB speculative decoding head and Fermion-KV cache compression, the model holds a 131,072-token window in 6.3 GB of laptop memory and hits 2,073 tokens per second on a single H100."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Test Neutrino-2 on local Apple Silicon or CUDA agent queues",
+        "detail": "Run the fermion-research CLI on private coding and function-calling prompts to verify latency and JSON reliability."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Check commercial thresholds and Artificial Analysis scoring",
+        "detail": "Review Fermion Community License 1.1 revenue limits and track independent AA Index v5 verification."
+      }
+    ],
+    "watchOut": "Free commercial use under Fermion Community License 1.1 caps out at $1M revenue and $1M funding, and Artificial Analysis has not ranked it yet."
+  },
+  "mentalModel": "Preserving looped reasoning layers during extreme compression brings 26B-class coding and math onto fanless laptops.",
+  "sources": [
+    {
+      "name": "Fermion Research. (2026, December 23). Neutrino-2: Frontier 26B reasoning in 4.8 GB. Fermion Research.",
+      "type": "Official Release Report",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/"
+    },
+    {
+      "name": "Fermion Research. (2026, December 23). FermionResearch/Neutrino-2 model weights and benchmarks. Hugging Face.",
+      "type": "Official Model Weights",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December 25). LLM leaderboard intelligence index v5 benchmarks. Artificial Analysis.",
+      "type": "Independent Benchmark Leaderboard",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+  ]
+}
