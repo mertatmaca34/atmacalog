@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-626",
+  "translationKey": "shared-2kb-cross-layer-kv-cache-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "shared-2kb-token-kv-cache-cuts-gpu-memory-72x",
+  "gundemTitle": "2kb token compresses llm kv cache 64-72x inside a fused triton kernel",
+  "title": "Shared 2 KB Token Cache Shrinks Long-Context GPU Memory up to 72x",
+  "subtitle": "Compressing all layers into one shared int4 code lets a single 24 GB GPU hold 64 concurrent 32K sessions.",
+  "shift": {
+    "trigger": {
+      "headline": "Fused Triton kernel attends directly to a shared 2 KB int4 KV code",
+      "detail": "Compresses every token across all layers 64–72x without ever unpacking back to bf16."
+    },
+    "commoditized": {
+      "headline": "Paying 147 KB per token in uncompressed bf16 KV memory",
+      "detail": "Ordinary 24 GB cards hit out-of-memory errors after just two to four 32K requests."
+    },
+    "newValue": {
+      "headline": "One-GPU KL healing with frozen model weights and direct int4 reads",
+      "detail": "Delivers 2.0–5.25x higher peak throughput while keeping 98.8–99.3% LongBench accuracy."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A new [arXiv study](https://arxiv.org/abs/2612.40502) compresses every layer’s attention keys and values for a token into a single shared 2 KB int4 code, cutting KV cache size 64 to 72x while a fused Triton kernel reads it directly.",
+      "Because model weights stay frozen and a small linear codec trains on one GPU in hours, teams can serve up to 64 concurrent 32K-token sessions on a single 24 GB L4 card instead of four."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Long-context serving quickly runs out of memory because bf16 caching consumes 147 KB per token on Qwen3-4B. Most compression tricks decompress values before attention, which still burns memory bandwidth.",
+      "Here each transformer layer reads only a small cyclic slice of the shared 2 KB code, reducing per-layer memory traffic 2.67x below bf16. Across Qwen3-4B and Llama-3.1-8B-Instruct, it retains 98.8% to 99.3% of exact LongBench accuracy and composes with SnapKV down to 1 KB per token."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Measure concurrency limits on 32K agent workloads",
+        "detail": "Check how many parallel long-context sessions your current 24 GB or 48 GB GPUs drop due to KV cache limits."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Test fused int4 KV kernels against bf16 baselines",
+        "detail": "Evaluate accuracy retention on domain needle-in-a-haystack and multi-turn coding prompts before swapping serving stacks."
+      }
+    ],
+    "watchOut": "Results are verified on 4B and 8B dense models so far; larger MoE architectures and production vLLM integrations still need validation."
+  },
+  "mentalModel": "Reading shared compressed KV codes directly inside attention turns modest 24 GB GPUs into high-concurrency long-context servers.",
+  "sources": [
+    {
+      "name": "Bicsi, L. (2026, December 24). The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache. arXiv.",
+      "type": "Systems Preprint",
+      "url": "https://arxiv.org/abs/2612.40502"
+    }
+  ]
+}

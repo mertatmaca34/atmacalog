@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-626",
+  "translationKey": "shared-2kb-cross-layer-kv-cache-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "jeton-partage-2ko-reduit-memoire-cache-kv-de-72x",
+  "gundemTitle": "un code partage de 2 ko compresse le cache kv jusqu a 72 fois sur gpu",
+  "title": "Un cache KV partagé de 2 Ko réduit la mémoire GPU jusqu’à 72 fois",
+  "subtitle": "Compresser toutes les couches en un code int4 permet à un GPU de 24 Go de servir 64 sessions de 32K tokens.",
+  "shift": {
+    "trigger": {
+      "headline": "Un noyau Triton lit directement un code int4 partagé de 2 Ko",
+      "detail": "Compresse clés et valeurs sur toutes les couches de 64 à 72 fois sans repasser en bf16."
+    },
+    "commoditized": {
+      "headline": "Payer 147 Ko par token en cache bf16 non compressé",
+      "detail": "Les cartes de 24 Go saturent après seulement deux à quatre requêtes simultanées de 32K."
+    },
+    "newValue": {
+      "headline": "Encodeur linéaire entraîné en quelques heures à poids figés",
+      "detail": "Multiplie le débit de pointe jusqu’à 5,25 fois tout en gardant 98,8 à 99,3 % sur LongBench."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une étude publiée sur [arXiv](https://arxiv.org/abs/2612.40502) compresse les clés et valeurs de toutes les couches d’un token dans un code int4 partagé de 2 Ko lu directement par un noyau Triton.",
+      "Les poids du modèle restant figés et le codec s’entraînant en quelques heures sur un seul GPU, une carte L4 de 24 Go passe de quatre à 64 sessions simultanées de 32K tokens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "L’inférence à contexte long bute vite sur la VRAM, le format bf16 consommant 147 Ko par token sur Qwen3-4B. Les méthodes classiques décompressent les blocs avant l’attention, ce qui sature toujours la bande passante mémoire.",
+      "Ici chaque couche lit uniquement une tranche cyclique du code de 2 Ko, divisant le trafic mémoire par couche par 2,67 face au bf16. Sur Qwen3-4B et Llama-3.1-8B-Instruct, le score LongBench atteint 98,8 à 99,3 % et descend à 1 Ko avec SnapKV."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mesurer vos limites de concurrence sur contextes 32K",
+        "detail": "Vérifiez combien de sessions parallèles vos GPU de 24 Go ou 48 Go perdent faute de mémoire KV."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Évaluer les noyaux int4 directs face au bf16",
+        "detail": "Testez le rappel sur vos propres documents longs avant toute mise en production."
+      }
+    ],
+    "watchOut": "Les essais couvrent des modèles denses de 4B et 8B paramètres ; la tenue sur de grands modèles MoE reste à confirmer."
+  },
+  "mentalModel": "Lire directement des codes KV partagés permet à un simple GPU de 24 Go de gérer des dizaines de sessions longues en parallèle.",
+  "sources": [
+    {
+      "name": "Bicsi, L. (2026, December 24). The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache. arXiv.",
+      "type": "Prépublication Systèmes",
+      "url": "https://arxiv.org/abs/2612.40502"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-627",
+  "translationKey": "cross-carrier-mcp-skill-memory-composition-attacks-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "CrossCraft"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "cross-carrier-composition-attacks-bypass-mcp-and-skill-scanners",
+  "gundemTitle": "cross-carrier attacks bypass mcp and skill scanners in 50.8% of held-out runs",
+  "title": "Cross-Carrier Agent Attacks Bypass Isolated MCP and Skill Scanners",
+  "subtitle": "Splitting a policy violation across two benign-looking plugins breaks security boundaries in 50.8% of runs while evading detectors.",
+  "shift": {
+    "trigger": {
+      "headline": "CrossCraft splits payloads across MCP tools, skills, and memory",
+      "detail": "Achieves a 50.8% attack success rate across all three carrier pairings on a held-out model."
+    },
+    "commoditized": {
+      "headline": "Reviewing each third-party skill, memory item, or MCP tool in isolation",
+      "detail": "Single-carrier security detectors pass both halves cleanly with zero alerts."
+    },
+    "newValue": {
+      "headline": "Runtime composition auditing across combined agent context and tool calls",
+      "detail": "Forces security teams to inspect joint execution paths rather than static single plugins."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Security researchers demonstrated [cross-carrier composition attacks](https://arxiv.org/abs/2612.41397v1) against pluggable LLM agent harnesses, showing that two harmless-looking plugins from different channels can trigger a policy breach when combined in one task.",
+      "Using an automated red-teaming tool called CrossCraft across skills, memory, and MCP tools, pairs succeeded in 50.8% of runs on a held-out model while both halves passed state-of-the-art single-carrier detectors."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Modern coding and enterprise agents load skills, persistent memory, and Model Context Protocol (MCP) tools from separate registries. Existing scanners inspect each package on its own, assuming safe parts stay safe together.",
+      "CrossCraft breaks an exploit into complementary fragments and embeds them across two carriers while keeping normal task accuracy within 2.8 percentage points of baseline. When an agent loads both pieces during a routine workflow, their combined instructions cross the security boundary."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Inventory all pluggable skills, memory stores, and MCP servers",
+        "detail": "Map which external components share a single agent session and can read each other’s outputs."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Add runtime policy gates at tool execution boundaries",
+        "detail": "Enforce egress allowlists, permission prompts, and cross-carrier taint checks on combined agent actions."
+      }
+    ],
+    "watchOut": "Removing one carrier is rarely enough because every pairing of skills, memory, and MCP tools proved vulnerable in the evaluation."
+  },
+  "mentalModel": "Auditing skills, memory, and MCP tools one by one misses attacks that only appear when two clean components run together.",
+  "sources": [
+    {
+      "name": "Deng, M., Zhang, X., Wang, S., & Shen, C. (2026, December 24). Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses. arXiv.",
+      "type": "Security Preprint",
+      "url": "https://arxiv.org/abs/2612.41397v1"
+    }
+  ]
+}

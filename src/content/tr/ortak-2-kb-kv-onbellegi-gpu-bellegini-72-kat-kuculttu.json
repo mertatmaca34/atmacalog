@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-626",
+  "translationKey": "shared-2kb-cross-layer-kv-cache-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "ortak-2-kb-kv-onbellegi-gpu-bellegini-72-kat-kuculttu",
+  "gundemTitle": "ortak 2 kb int4 kodu uzun baglam kv onbellegini tek gpu da 72 kata kadar kuculttu",
+  "title": "Ortak 2 KB KV önbelleği, uzun bağlamda GPU belleğini 72 kata kadar küçülttü",
+  "subtitle": "Tüm katmanların anahtar ve değerlerini tek int4 kodunda tutan yöntem, 24 GB GPU kapasitesini 64 paralel oturuma çıkarıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Triton çekirdeği ortak 2 KB int4 kodunu açmadan okuyor",
+      "detail": "Tüm katmanları bf16 formatına döndürmeden 64 ile 72 kat arasında sıkıştırıyor."
+    },
+    "commoditized": {
+      "headline": "Token başına 147 KB bf16 bellek ayırmak",
+      "detail": "24 GB bellekli kartlar yalnızca iki ila dört adet 32K oturumda dolup taşıyor."
+    },
+    "newValue": {
+      "headline": "Model ağırlıklarına dokunmadan tek GPU üzerinde hızlı uyum",
+      "detail": "LongBench doğruluğunun %98,8 ile %99,3’ünü koruyarak tepe iş hacmini 5,25 kata çıkarıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Yeni bir [arXiv çalışması](https://arxiv.org/abs/2612.40502), bir modelin tüm katmanlarındaki dikkat anahtarlarını ve değerlerini her token için ortak 2 KB int4 koduna sıkıştırıp Triton çekirdeğiyle doğrudan okuttu.",
+      "Model ağırlıkları sabit kalırken tek GPU üzerinde birkaç saatte eğitilen bu kodlayıcı sayesinde, 24 GB L4 kartı dört yerine 64 paralel 32K oturumunu aynı anda taşıyabildi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Uzun bağlamlı çıkarımda bellek hızla tükeniyor; örneğin Qwen3-4B modelinde bf16 önbelleği token başına 147 KB yer kaplıyor. Klasik sıkıştırma yöntemleri hesaplama öncesi veriyi yeniden açtığı için bellek yolu tıkanmaya devam ediyordu.",
+      "Bu tasarımda her katman 2 KB kodun yalnızca kendi döngüsel dilimini okuyor ve katman başı bellek trafiği bf16’nın 2,67 kat altına iniyor. Qwen3-4B ve Llama-3.1-8B-Instruct modellerinde LongBench başarısı %98,8 ile %99,3 aralığında kalıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "32K ajan oturumlarında paralel kapasiteyi ölçün",
+        "detail": "Mevcut 24 GB veya 48 GB kartlarınızda kaç uzun oturumun bellek sınırı yüzünden reddedildiğini kaydedin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Doğrudan int4 dikkat çekirdeğini bf16 ile kıyaslayın",
+        "detail": "Canlı çıkarım hattına geçmeden önce uzun belge arama testlerinde doğruluk kaybı olmadığını doğrulayın."
+      }
+    ],
+    "watchOut": "Ölçümler şimdilik 4B ve 8B yoğun modellerle sınırlı; büyük MoE yapıları ve vLLM entegrasyonu ayrıca test edilmeli."
+  },
+  "mentalModel": "Sıkıştırılmış KV kodunu açmadan doğrudan okumak, mütevazı 24 GB kartları çoklu uzun bağlam sunucusuna dönüştürüyor.",
+  "sources": [
+    {
+      "name": "Bicsi, L. (2026, December 24). The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache. arXiv.",
+      "type": "Sistem Ön Baskısı",
+      "url": "https://arxiv.org/abs/2612.40502"
+    }
+  ]
+}

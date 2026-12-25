@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-626",
+  "translationKey": "shared-2kb-cross-layer-kv-cache-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "geteilter-2kb-kv-cache-senkt-gpu-speicher-um-das-72-fache",
+  "gundemTitle": "2-kb-kv-code komprimiert langen kontextspeicher bis zu 72-fach auf einer gpu",
+  "title": "Geteilter 2-KB-KV-Cache senkt GPU-Speicherbedarf bis zu 72-fach",
+  "subtitle": "Ein gemeinsamer int4-Code über alle Schichten ermöglicht 64 parallele 32K-Sitzungen auf einer 24-GB-GPU.",
+  "shift": {
+    "trigger": {
+      "headline": "Triton-Kernel greift direkt auf gemeinsamen 2-KB-int4-Code zu",
+      "detail": "Komprimiert Keys und Values über alle Schichten 64- bis 72-fach ohne Rückwandlung in bf16."
+    },
+    "commoditized": {
+      "headline": "Unkomprimierte bf16-Caches mit 147 KB pro Token auf Einzelkarten",
+      "detail": "Normale 24-GB-Karten stoßen bei langen 32K-Kontexten schon nach zwei bis vier Sitzungen an Grenzen."
+    },
+    "newValue": {
+      "headline": "Trainierbarer Leichtgewicht-Encoder bei eingefrorenen Modellgewichten",
+      "detail": "Erreicht bis zu 5,25-fachen Spitzendurchsatz bei 98,8 bis 99,3 % LongBench-Genauigkeit."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine neue Arbeit auf [arXiv](https://arxiv.org/abs/2612.40502) verdichtet Keys und Values aller Modellschichten pro Token in einen 2 KB großen int4-Code, den ein Triton-Kernel direkt während der Attention liest.",
+      "Da die Modellgewichte eingefroren bleiben und der kleine Codec in wenigen Stunden auf einer GPU trainiert wird, bewältigt eine 24-GB-L4-Karte bis zu 64 parallele 32K-Sitzungen statt vier."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lange Kontextfenster scheitern im Betrieb meist am KV-Speicher, weil bf16 auf Qwen3-4B rund 147 KB pro Token belegt. Herkömmliche Kompressionsverfahren entpacken die Daten vor der Berechnung und bremsen dadurch den Speicherbus.",
+      "Beim neuen Ansatz liest jede Schicht nur einen zyklischen Ausschnitt des 2-KB-Codes, was den Speicherverkehr pro Schicht um das 2,67-Fache senkt. Auf Qwen3-4B und Llama-3.1-8B-Instruct bleiben 98,8 bis 99,3 % der LongBench-Leistung erhalten."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Parallele 32K-Kapazität im eigenen Cluster prüfen",
+        "detail": "Ermitteln Sie, ab wie vielen gleichzeitigen Agenten-Sitzungen Ihre 24-GB- oder 48-GB-GPUs volllaufen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Direkte int4-Attention gegen bf16-Baselines testen",
+        "detail": "Prüfen Sie bei langen Retrieval-Aufgaben die Trefferquote, bevor Sie Inferenz-Engines umstellen."
+      }
+    ],
+    "watchOut": "Die bisherigen Messungen decken 4B- und 8B-Modelle ab; große MoE-Netze und vLLM-Integrationen müssen erst noch nachgewiesen werden."
+  },
+  "mentalModel": "Direktes Rechnen auf gemeinsam komprimierten KV-Codes macht einfache 24-GB-GPUs für lange Parallelsitzungen praxistauglich.",
+  "sources": [
+    {
+      "name": "Bicsi, L. (2026, December 24). The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache. arXiv.",
+      "type": "System-Preprint",
+      "url": "https://arxiv.org/abs/2612.40502"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-627",
+  "translationKey": "cross-carrier-mcp-skill-memory-composition-attacks-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "CrossCraft"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "ataques-de-composicao-cruzada-contornam-filtros-de-mcp-e-skills",
+  "gundemTitle": "ataques cruzados entre mcp, memoria e skills vencem defesas em 50,8% dos testes",
+  "title": "Ataques combinados entre MCP e skills burlam scanners isolados",
+  "subtitle": "Dividir uma violação entre dois plugins aparentemente limpos atinge 50,8% de sucesso sem disparar detectores individuais.",
+  "shift": {
+    "trigger": {
+      "headline": "CrossCraft divide a carga entre ferramentas MCP, skills e memória",
+      "detail": "Alcança 50,8% de sucesso nas três combinações avaliadas em um modelo separado."
+    },
+    "commoditized": {
+      "headline": "Auditar cada skill, memória ou servidor MCP de forma isolada",
+      "detail": "Detectores atuais aprovam as duas metades individualmente sem gerar alertas."
+    },
+    "newValue": {
+      "headline": "Bloqueio em tempo de execução sobre ações combinadas do agente",
+      "detail": "Exige políticas na fronteira das ferramentas além da triagem estática de pacotes."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores revelaram [ataques de composição cruzada](https://arxiv.org/abs/2612.41397v1) em agentes modulares: dois componentes inofensivos de canais diferentes rompem barreiras de segurança ao atuar juntos na mesma tarefa.",
+      "Com a ferramenta CrossCraft aplicada a skills, memória e MCP, os pares tiveram sucesso em 50,8% das execuções em um modelo de teste, passando ilesos pelos melhores detectores individuais."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agentes atuais conectam skills, memória persistente e ferramentas MCP de terceiros em uma mesma sessão. Os sistemas de defesa costumam verificar cada pacote sozinho, assumindo que partes seguras continuam seguras juntas.",
+      "O CrossCraft separa a violação em fragmentos complementares entre dois canais e reduz a taxa normal da tarefa em apenas 2,8 pontos percentuais. Quando o agente carrega ambos na execução, o limite de segurança é quebrado."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Mapear skills, memórias e servidores MCP por sessão",
+        "detail": "Liste quais extensões externas compartilham contexto e podem influenciar chamadas umas das outras."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Implantar travas de política em tempo de execução",
+        "detail": "Exija listas de permissão de rede e controle de fluxo no momento em que o agente aciona ferramentas."
+      }
+    ],
+    "watchOut": "Restringir apenas um canal não resolve, pois todas as duplas entre skills, memória e MCP falharam nos testes."
+  },
+  "mentalModel": "Validar cada plugin de agente sozinho deixa passar falhas que só surgem quando dois módulos limpos rodam juntos.",
+  "sources": [
+    {
+      "name": "Deng, M., Zhang, X., Wang, S., & Shen, C. (2026, December 24). Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses. arXiv.",
+      "type": "Preprint de Segurança",
+      "url": "https://arxiv.org/abs/2612.41397v1"
+    }
+  ]
+}

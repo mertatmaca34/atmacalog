@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-626",
+  "translationKey": "shared-2kb-cross-layer-kv-cache-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "token-compartido-2kb-reduce-memoria-cache-kv-72x",
+  "gundemTitle": "codigo compartido de 2 kb comprime cache kv hasta 72 veces en una gpu de 24 gb",
+  "title": "Caché KV compartida de 2 KB reduce hasta 72 veces la memoria en GPU",
+  "subtitle": "Comprimir todas las capas en un código int4 permite atender 64 sesiones de 32K tokens en una sola GPU de 24 GB.",
+  "shift": {
+    "trigger": {
+      "headline": "Un kernel Triton lee directamente un código int4 compartido de 2 KB",
+      "detail": "Comprime claves y valores de todas las capas entre 64 y 72 veces sin descomprimir a bf16."
+    },
+    "commoditized": {
+      "headline": "Reservar 147 KB por token en memoria bf16 sin compresión",
+      "detail": "Las GPU de 24 GB se quedan sin memoria con apenas dos o cuatro sesiones paralelas de 32K."
+    },
+    "newValue": {
+      "headline": "Codificador lineal ligero entrenado en horas sin tocar los pesos base",
+      "detail": "Multiplica el rendimiento pico hasta 5,25 veces reteniendo hasta el 99,3 % de precisión."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio en [arXiv](https://arxiv.org/abs/2612.40502) comprime las claves y valores de todas las capas por token en un único código int4 compartido de 2 KB que un kernel Triton lee directamente.",
+      "Como los pesos del modelo permanecen congelados y el códec se entrena en pocas horas con una sola GPU, una tarjeta L4 de 24 GB pasa de cuatro a 64 sesiones simultáneas de 32K tokens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El despliegue de contextos largos suele chocar contra la memoria disponible, ya que el formato bf16 exige 147 KB por token en Qwen3-4B. Descomprimir los bloques antes de calcular la atención seguía saturando el ancho de banda.",
+      "Con este diseño cada capa lee un fragmento cíclico del código de 2 KB, reduciendo el tráfico por capa 2,67 veces frente a bf16. En Qwen3-4B y Llama-3.1-8B-Instruct conserva entre el 98,8 % y el 99,3 % en LongBench y llega a 1 KB por token junto a SnapKV."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Auditar el límite de sesiones largas en tus GPU",
+        "detail": "Mide cuántas conversaciones paralelas de 32K puedes sostener hoy antes de agotar la memoria VRAM."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Comparar atención directa en int4 frente a bf16",
+        "detail": "Valida la recuperación de datos largos en tus propios prompts antes de integrarlo en producción."
+      }
+    ],
+    "watchOut": "Las pruebas publicadas cubren modelos de 4B y 8B parámetros; aún falta verificar el comportamiento en arquitecturas MoE grandes."
+  },
+  "mentalModel": "Atender directamente códigos KV comprimidos convierte una GPU modesta de 24 GB en un servidor capaz de sostener decenas de sesiones largas.",
+  "sources": [
+    {
+      "name": "Bicsi, L. (2026, December 24). The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache. arXiv.",
+      "type": "Preprint de Sistemas",
+      "url": "https://arxiv.org/abs/2612.40502"
+    }
+  ]
+}

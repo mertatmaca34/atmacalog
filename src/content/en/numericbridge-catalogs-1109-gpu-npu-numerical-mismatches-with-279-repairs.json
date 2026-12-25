@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-631",
+  "translationKey": "numericbridge-gpu-npu-numerical-discrepancies-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "NumericBridge"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "numericbridge-catalogs-1109-gpu-npu-numerical-mismatches-with-279-repairs",
+  "gundemTitle": "numericbridge logs 1,109 gpu-npu numerical mismatches and 279 repairs across 21 projects",
+  "title": "NumericBridge Catalogs 1,109 GPU-NPU Numerical Mismatches and 279 Validated Repairs",
+  "subtitle": "An open-source agent framework diagnoses floating-point drift across inference, SFT, and RL stacks and has already submitted 45 upstream patches.",
+  "shift": {
+    "trigger": {
+      "headline": "NumericBridge automates root-cause fixes between GPU and NPU stacks",
+      "detail": "Documents 1,109 cases, 677 issues, and 279 validated repairs across 21 projects."
+    },
+    "commoditized": {
+      "headline": "Manual kernel-by-kernel debugging during hardware stack migrations",
+      "detail": "Agents adapt both environments, isolate divergence, and draft verified pull requests."
+    },
+    "newValue": {
+      "headline": "Shared regression library for cross-accelerator numeric parity",
+      "detail": "Lets engineering teams reuse proven fixes when porting training or inference off GPUs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Infrastructure researchers released [NumericBridge](https://arxiv.org/abs/2612.41334v1), an open-source framework where an agent takes a natural-language bug report, aligns GPU and NPU environments, isolates numerical drift, and drafts an upstream fix.",
+      "By December 2026, the community cataloged 1,109 discrepancy cases, 677 issues, and 279 validated repairs across inference, fine-tuning, and RL, resulting in 45 pull requests across 21 projects."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Porting models from CUDA GPUs onto alternative NPU accelerators often shifts token probabilities and training gradients silently across software versions. Reproducing those differences across heterogeneous driver stacks takes heavy engineering time.",
+      "NumericBridge stores measured cases, regression tests, and verified patches in a shared registry so agents reuse past fixes on new bugs. Three of the 45 upstream patches are already merged, giving multi-vendor infra teams a practical parity baseline."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Run cross-stack numeric parity checks before NPU cutovers",
+        "detail": "Compare logits and gradient norms on representative batches whenever switching hardware stacks."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Adopt shared kernel-regression tests in CI pipelines",
+        "detail": "Integrate documented GPU-vs-NPU edge cases into automated release checks for serving engines."
+      }
+    ],
+    "watchOut": "Only three of 45 upstream pull requests are merged so far, so production teams still need local patches or pinned versions."
+  },
+  "mentalModel": "Automated cross-stack testing and shared fix registries turn GPU-to-NPU debugging from ad-hoc firefighting into repeatable engineering.",
+  "sources": [
+    {
+      "name": "Xie, X., Yu, Z., Zhang, R., Feng, Y., Yuan, P., Zhang, Y., ... Wang, B. (2026, December 24). NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale. arXiv.",
+      "type": "Infrastructure Preprint",
+      "url": "https://arxiv.org/abs/2612.41334v1"
+    }
+  ]
+}
