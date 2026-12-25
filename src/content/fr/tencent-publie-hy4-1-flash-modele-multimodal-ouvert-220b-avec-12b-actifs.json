@@ -1,0 +1,107 @@
+{
+  "id": "SIG-2026-615",
+  "translationKey": "tencent-hy4-1-flash-open-multimodal-launch-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Tencent",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "tencent-publie-hy4-1-flash-modele-multimodal-ouvert-220b-avec-12b-actifs",
+  "gundemTitle": "tencent publie hy4.1 flash en poids ouverts: 220b total, 12b actifs, contexte 1m",
+  "title": "Tencent Publie Hy4.1 Flash avec 12B Paramètres Actifs et Contexte 1M",
+  "subtitle": "Ce MoE multimodal ouvert ajoute 63,5B en tables Engram et un décodeur spéculatif intégré, atteignant 74,9% sur OSWorld 2.1.",
+  "verdict": {
+    "score": "Pending AA Index",
+    "label": "Multimodal Ouvert & Agents",
+    "summary": "Hy4.1 Flash associe 12B paramètres actifs à un contexte 1M et au module DFly2.1, gagnant 6,8 points sur OSWorld 2.1.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "32 (Tencent Hy4)"
+      },
+      {
+        "metric": "Paramètres Actifs / Totaux",
+        "candidate": "12B / 220B (avec Engram)",
+        "baseline": "MoE épars + 63,5B Engram"
+      },
+      {
+        "metric": "OSWorld 2.1",
+        "candidate": "74,9%",
+        "baseline": "68,1% (Hy4 flash)"
+      },
+      {
+        "metric": "Contexte & Décodage Spéculatif",
+        "candidate": "1M · DFly2.1 intégré",
+        "baseline": "1M (Tencent Hy4)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Tencent publie Hy4.1 Flash et sa version INT4 sur Hugging Face",
+      "detail": "Combine LatentMoE, attention hybride 1:3 éparse et à fenêtre glissante, et 63,5B en tables Engram."
+    },
+    "commoditized": {
+      "headline": "Modèles denses coûteux pour le frontend et l'automatisation bureautique",
+      "detail": "12B paramètres actifs offrent un meilleur pilotage d'interface au tarif de Hy4 flash."
+    },
+    "newValue": {
+      "headline": "Déporter les motifs lexicaux vers des tables de hachage Engram",
+      "detail": "Le partage du cache KV avec le décodeur DFly2.1 de 0,85B maintient la vitesse sur contextes longs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Tencent a publié [Hy4.1 Flash](https://huggingface.co/tencent/Hy4.1-flash) et sa variante quantifiée INT4 en poids ouverts pour le code, le frontend et le pilotage d'interface.",
+      "Sur une fenêtre de 1M jetons, le modèle active environ 12B paramètres par jeton et atteint 74,9% sur OSWorld 2.1 sans hausse de prix par rapport à Hy4 flash."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Plutôt que de tout loger dans les couches transformer, l'architecture répartit 220B poids entre une base [LatentMoE](https://huggingface.co/tencent/Hy4.1-flash) de 155,5B et 63,5B de tables Engram. L'alternance d'attention éparse IndexPool et de fenêtres de 512 jetons limite la mémoire.",
+      "Un décodeur spéculatif intégré de 0,85B nommé DFly2.1 réutilise le cache KV cible. Les équipes peuvent basculer entre réflexion élevée et réponse directe sous vLLM ou SGLang, même si la base reste derrière Hy4 Base sur MMLU."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Tester Hy4.1 Flash-INT4 sur le frontend et les agents GUI",
+        "detail": "Évaluer les configurations vLLM et SGLang sur la génération d'interfaces et la navigation dans les deux modes."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Vérifier la licence et le classement Artificial Analysis",
+        "detail": "Examiner la licence propriétaire tencent-hy-license et attendre l'indice AA v5 avant tout déploiement critique."
+      }
+    ],
+    "watchOut": "Hy4.1 Flash repose sur une licence spécifique Tencent plutôt qu'Apache 2.0 et n'est pas encore classé sur Artificial Analysis."
+  },
+  "mentalModel": "Externaliser les motifs fixes dans des tables Engram élargit un modèle ouvert sans ralentir l'inférence active.",
+  "sources": [
+    {
+      "name": "Tencent Hunyuan. (2026, 24 décembre). tencent/Hy4.1-flash model card and technical benchmarks. Hugging Face.",
+      "type": "Poids Officiels de Modèle",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash"
+    },
+    {
+      "name": "Artificial Analysis. (2026, 25 décembre). LLM leaderboard intelligence index v5 benchmarks. Artificial Analysis.",
+      "type": "Classement Indépendant",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+  ]
+}

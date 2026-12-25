@@ -1,0 +1,107 @@
+{
+  "id": "SIG-2026-615",
+  "translationKey": "tencent-hy4-1-flash-open-multimodal-launch-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Tencent",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "tencent-releases-hy4-1-flash-220b-open-weight-multimodal-model-with-12b-active",
+  "gundemTitle": "tencent releases open-weight hy4.1 flash: 220b total, 12b active, 1m context",
+  "title": "Tencent Releases Hy4.1 Flash With 12B Active Weights and 1M Context",
+  "subtitle": "The open-weight multimodal MoE adds 63.5B Engram memory tables and a built-in speculative drafter, reaching 74.9% on OSWorld 2.1.",
+  "verdict": {
+    "score": "Pending AA Index",
+    "label": "Open-Weight Multimodal & Agent Tier",
+    "summary": "Hy4.1 Flash pairs 12B active weights with 1M context and a built-in DFly2.1 drafter, lifting OSWorld 2.1 computer-use scores by 6.8 points.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "32 (Tencent Hy4)"
+      },
+      {
+        "metric": "Active / Total Params",
+        "candidate": "12B / 220B (with Engram)",
+        "baseline": "Sparse MoE + 63.5B Engram"
+      },
+      {
+        "metric": "OSWorld 2.1",
+        "candidate": "74.9%",
+        "baseline": "68.1% (Hy4 flash)"
+      },
+      {
+        "metric": "Context & Speculative Draft",
+        "candidate": "1M · Built-in DFly2.1",
+        "baseline": "1M (Tencent Hy4)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Tencent ships Hy4.1 Flash and INT4 weights on Hugging Face",
+      "detail": "Combines LatentMoE, 1:3 sparse/sliding-window hybrid attention, and 63.5B Engram lookup tables."
+    },
+    "commoditized": {
+      "headline": "Heavy dense models for everyday frontend and desktop agent loops",
+      "detail": "12B active weights deliver stronger GUI control and UI coding at Hy4 flash price levels."
+    },
+    "newValue": {
+      "headline": "Offloading pattern recall to hash-based Engram tables",
+      "detail": "Reusing KV caches with the 0.85B DFly2.1 drafter keeps long-context decoding fast on local servers."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Tencent published [Hy4.1 Flash](https://huggingface.co/tencent/Hy4.1-flash) and its INT4 quantized checkpoint as open-weight multimodal models built for coding, frontend generation, and desktop automation.",
+      "Across a 1M-token window, the model activates roughly 12B parameters per token while reaching 74.9% on OSWorld 2.1 without raising Hy4 flash pricing."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Instead of packing every fact into transformer layers, the architecture splits 220B total weights across a 155.5B [LatentMoE](https://huggingface.co/tencent/Hy4.1-flash) backbone and 63.5B bigram and trigram Engram tables. Alternating sparse IndexPool attention with 512-token sliding windows keeps long-context memory bounded.",
+      "Deployment relies on a built-in 0.85B speculative drafter named DFly2.1 that reuses target KV caches. Teams can toggle reasoning between high effort and direct responses in vLLM or SGLang, though base few-shot scores trail Hy4 Base on MMLU."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark Hy4.1 Flash-INT4 on frontend and GUI agent queues",
+        "detail": "Test the vLLM and SGLang recipes on internal UI generation and browser-use tasks using both reasoning modes."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Check license terms and Artificial Analysis scoring",
+        "detail": "Review the custom tencent-hy-license terms and wait for independent AA Index v5 scores before production routing."
+      }
+    ],
+    "watchOut": "Hy4.1 Flash uses a custom Tencent Hy License rather than Apache 2.0, and Artificial Analysis has not ranked it yet."
+  },
+  "mentalModel": "Splitting static pattern lookup into Engram tables lets an open-weight model scale knowledge without slowing active inference.",
+  "sources": [
+    {
+      "name": "Tencent Hunyuan. (2026, December 24). tencent/Hy4.1-flash model card and technical benchmarks. Hugging Face.",
+      "type": "Official Model Weights",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December 25). LLM leaderboard intelligence index v5 benchmarks. Artificial Analysis.",
+      "type": "Independent Benchmark Leaderboard",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+  ]
+}

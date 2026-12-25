@@ -1,0 +1,107 @@
+{
+  "id": "SIG-2026-615",
+  "translationKey": "tencent-hy4-1-flash-open-multimodal-launch-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Tencent",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "tencent-12b-aktif-agirlikli-ve-1m-baglamli-hy4-1-flash-modelini-yayimladi",
+  "gundemTitle": "tencent acik agirlikli hy4.1 flashi yayimladi: 220b toplam, 12b aktif, 1m baglam",
+  "title": "Tencent 12B Aktif Ağırlıklı ve 1M Bağlamlı Hy4.1 Flash Modelini Yayımladı",
+  "subtitle": "Açık ağırlıklı çok modlu MoE modeli, 63,5B Engram tabloları ve yerleşik spekülatif hızlandırıcıyla OSWorld 2.1 testinde %74,9 puana ulaştı.",
+  "verdict": {
+    "score": "Pending AA Index",
+    "label": "Açık Ağırlıklı Çok Modlu Ajan",
+    "summary": "Hy4.1 Flash 12B aktif parametreyi 1M bağlam ve DFly2.1 modülüyle birleştirerek OSWorld 2.1 puanını 6,8 puan artırdı.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "32 (Tencent Hy4)"
+      },
+      {
+        "metric": "Aktif / Toplam Parametre",
+        "candidate": "12B / 220B (Engram dahil)",
+        "baseline": "Seyrek MoE + 63,5B Engram"
+      },
+      {
+        "metric": "OSWorld 2.1",
+        "candidate": "%74,9",
+        "baseline": "%68,1 (Hy4 flash)"
+      },
+      {
+        "metric": "Bağlam ve Hızlı Taslak",
+        "candidate": "1M · Yerleşik DFly2.1",
+        "baseline": "1M (Tencent Hy4)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Tencent, Hy4.1 Flash ve INT4 sürümlerini Hugging Face üzerinde açtı",
+      "detail": "LatentMoE, 1:3 seyrek ve kayan pencere hibrit dikkati ile 63,5B Engram tablolarını birleştiriyor."
+    },
+    "commoditized": {
+      "headline": "Önyüz ve masaüstü ajan döngüleri için büyük yoğun modeller çalıştırmak",
+      "detail": "12B aktif ağırlık, Hy4 flash fiyat seviyesinde daha güçlü arayüz ve kod üretimi sunuyor."
+    },
+    "newValue": {
+      "headline": "Kalıp belleğini hash tabanlı Engram tablolarına taşımak",
+      "detail": "0,85B DFly2.1 taslak modülünün KV önbelleğini paylaşması yerel sunucularda uzun bağlamı hızlandırıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Tencent, kodlama, önyüz geliştirme ve masaüstü otomasyonu için tasarlanan açık ağırlıklı [Hy4.1 Flash](https://huggingface.co/tencent/Hy4.1-flash) modelini ve INT4 nicelenmiş sürümünü yayımladı.",
+      "1M token bağlam penceresinde token başına yaklaşık 12B parametre çalıştıran model, Hy4 flash fiyat düzeyini korurken OSWorld 2.1 kıyaslamasında %74,9 başarıya ulaştı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mimari tüm bilgiyi dönüştürücü katmanlara yığmak yerine 220B toplam ağırlığı 155,5B [LatentMoE](https://huggingface.co/tencent/Hy4.1-flash) omurgası ile 63,5B ikili ve üçlü kelime Engram tablolarına bölüyor. IndexPool seyrek dikkati ile 512 tokenlık kayan pencerelerin dönüşümlü çalışması bellek kullanımını sınırlıyor.",
+      "Üretim tarafında hedef KV önbelleğini yeniden kullanan 0,85B DFly2.1 spekülatif hızlandırıcı yer alıyor. Ekipler vLLM veya SGLang üzerinde yüksek akıl yürütme ile doğrudan yanıt arasında geçiş yapabiliyor, ancak temel sürüm MMLU testinde Hy4 Base gerisinde kalıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Hy4.1 Flash-INT4 sürümünü önyüz ve ajan akışlarında deneyin",
+        "detail": "vLLM ve SGLang kurulumlarını her iki düşünme modunda arayüz üretimi ve tarayıcı görevlerinde test edin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Lisans şartlarını ve Artificial Analysis puanını bekleyin",
+        "detail": "Özel tencent-hy-license koşullarını inceleyin ve canlı trafiği yönlendirmeden önce bağımsız AA Index v5 ölçümünü görün."
+      }
+    ],
+    "watchOut": "Hy4.1 Flash Apache 2.0 yerine özel Tencent Hy License ile geliyor ve henüz Artificial Analysis sıralamasına girmedi."
+  },
+  "mentalModel": "Sabit kalıpları Engram tablolarına ayırmak, aktif çıkarımı yavaşlatmadan açık modeli büyütmeyi sağlıyor.",
+  "sources": [
+    {
+      "name": "Tencent Hunyuan. (2026, 24 Aralık). tencent/Hy4.1-flash model card and technical benchmarks. Hugging Face.",
+      "type": "Resmi Model Ağırlıkları",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash"
+    },
+    {
+      "name": "Artificial Analysis. (2026, 25 Aralık). LLM leaderboard intelligence index v5 benchmarks. Artificial Analysis.",
+      "type": "Bağımsız Kıyaslama Sıralaması",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+  ]
+}
