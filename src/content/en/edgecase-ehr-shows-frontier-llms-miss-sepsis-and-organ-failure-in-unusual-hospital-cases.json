@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-632",
+  "translationKey": "edgecase-ehr-llms-fail-anomalous-hospital-admissions-2026",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hebrew University",
+    "Allen Institute for AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "edgecase-ehr-shows-frontier-llms-miss-sepsis-and-organ-failure-in-unusual-hospital-cases",
+  "gundemTitle": "edgecase-ehr: frontier llms fall to 16.7% sepsis precision on rare admissions",
+  "title": "EdgeCase-EHR Finds Frontier LLMs Struggle on Unusual Hospital Admissions",
+  "subtitle": "Tested across 4,831 reconstructed admission notes without hindsight cues, GPT-6.3 Astra hits just 16.7%–20.4% precision on sepsis and organ failure.",
+  "shift": {
+    "trigger": {
+      "headline": "EdgeCase-EHR evaluates 15 LLMs on 4,831 atypical hospital records",
+      "detail": "GPT-6.3 Astra scores 16.7%–20.4% precision on sepsis and acute organ failure, matching a simple TF-IDF baseline."
+    },
+    "commoditized": {
+      "headline": "Retrospective medical case quizzes with hidden discharge hindsight",
+      "detail": "Cleaning post-admission clues from notes strips away inflated zero-shot diagnostic scores."
+    },
+    "newValue": {
+      "headline": "Domain fine-tuning on open clinical weights and temporal-leakage audits",
+      "detail": "Fine-tuned Qwen3.5 and MedGemma models reach 37.4%–45.8% F1 on acute organ failure."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers from the Hebrew University, Ai2, and Microsoft built [EdgeCase-EHR](https://arxiv.org/abs/2612.41423v1), turning 4,831 unusual medical case reports into realistic hospital admission notes with hindsight clues stripped out.",
+      "Across 15 evaluated language models, even GPT-6.3 Astra reached only 16.7% to 20.4% precision on sepsis and acute organ failure, roughly tying a classic keyword baseline."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Medical benchmarks often leak final test results and discharge diagnoses back into prompts. Using a verified pipeline called [Case2EHR](https://arxiv.org/abs/2612.41423v1), the authors removed post-admission hindsight from June–November 2026 Open Access case reports so models only saw what clinicians knew at intake.",
+      "In that zero-shot setting, GPT-6.3 Astra scored 32.2% F1 on acute organ failure, barely ahead of TF-IDF at 31.6%. No prompted model matched a patient's full discharge diagnosis list in more than 11.9% of admissions, and models missed most mechanistic insights.",
+      "Fine-tuning smaller open models such as Qwen3.5-9B, Qwen3.5-27B, and MedGemma 27B changed the curve, pushing acute organ failure F1 to 37.4%–45.8% and doubling MedGemma's diagnosis accuracy."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Treat zero-shot triage alerts cautiously on atypical patients",
+        "detail": "Do not rely on uncalibrated general LLMs to rule out sepsis or organ failure when admission histories look unusual."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Audit clinical eval sets for retrospective note leakage",
+        "detail": "Check internal hospital benchmarks to confirm discharge summaries and follow-up labs are excluded before scoring admission models."
+      }
+    ],
+    "watchOut": "EdgeCase-EHR reconstructs admission notes from published case reports, which over-represent rare anomalies compared with routine ward traffic."
+  },
+  "mentalModel": "Removing hindsight clues drops frontier LLMs to keyword-baseline accuracy on rare admissions, while targeted fine-tuning restores gains.",
+  "sources": [
+    {
+      "name": "Littor, M., Naik, A., Horvitz, E., & Hope, T. (2026, December 24). At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases. arXiv.",
+      "type": "Preprint Benchmark",
+      "url": "https://arxiv.org/abs/2612.41423v1"
+    }
+  ]
+}

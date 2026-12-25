@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-636",
+  "translationKey": "github-qubot-offline-learning-loops-analytics-agent-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "GitHub Engineering",
+    "GitHub Copilot"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "github-qubot-offline-learning-loops-lift-hard-analytics-agent-accuracy-by-20-points",
+  "gundemTitle": "github qubot: nightly query loops lift hard analytics accuracy by 20 points",
+  "title": "GitHub Improves Internal Analytics Agent by 20 Points With Between-Request Learning Loops",
+  "subtitle": "Instead of fine-tuning weights or stuffing chat prompts, GitHub runs nightly SQL/KQL curation and weekly Copilot session-log PRs to fix stale catalogs and skills.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub shares Qubot Season Two architecture for self-improving data agents",
+      "detail": "Offline nightly query curation raises accuracy on hard analytics tasks by about 20 percentage points."
+    },
+    "commoditized": {
+      "headline": "Dumping raw query logs or uncurated chat transcripts into runtime agent prompts",
+      "detail": "Raw logs waste tokens and pollute context with noisy dashboard refreshes and stale SQL."
+    },
+    "newValue": {
+      "headline": "Offline query fingerprinting paired with weekly automated PRs against agent docs",
+      "detail": "Agents learn reusable patterns and fix broken catalog paths without slowing live user requests."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "GitHub Engineering detailed how [Qubot](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/), its internal Copilot analytics agent, now runs two automated learning loops between user requests instead of searching months of logs at runtime.",
+      "In GitHub's offline evaluation suite, enabling the nightly curated query library lifted accuracy on hard analytics questions by roughly 20 percentage points without adding noticeable latency."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Every night, Qubot scans recent SQL and KQL history from human analysts, strips out scheduled dashboard refreshes, fingerprints parameterized patterns so repeats collapse into one entry, and ranks candidates by multi-user adoption and cost.",
+      "An agent summarizes each surviving query by business intent rather than syntax, creating a partitioned lookup table that shows Qubot which warehouse tables to join when hard questions arrive.",
+      "A second weekly Copilot automation audits Qubot's own session logs to catch silent retries and stale catalog paths, opening focused pull requests to patch agent instructions and documentation."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Mine agent retry logs for silent catalog bugs",
+        "detail": "Review recent failed tool calls even in sessions that eventually succeeded to spot stale table paths or schema mismatches."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Build a fingerprinted intent index of human queries",
+        "detail": "Strip scheduled jobs and deduplicate human ad hoc SQL/KQL by query shape before exposing examples to internal agents."
+      }
+    ],
+    "watchOut": "GitHub reported the 20-point lift on its internal offline evaluation suite without publishing raw dataset sizes or failure-rate baselines."
+  },
+  "mentalModel": "Enterprise agents improve faster when noisy logs are curated into fingerprinted intent libraries and doc PRs between requests.",
+  "sources": [
+    {
+      "name": "Tschuemperlin, T. (2026, December 22). What if your data analytics agent can learn in between requests? The GitHub Blog.",
+      "type": "Engineering Case Study",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+    }
+  ]
+}

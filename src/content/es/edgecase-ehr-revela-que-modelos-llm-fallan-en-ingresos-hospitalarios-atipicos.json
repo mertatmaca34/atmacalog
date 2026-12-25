@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-632",
+  "translationKey": "edgecase-ehr-llms-fail-anomalous-hospital-admissions-2026",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hebrew University",
+    "Allen Institute for AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "edgecase-ehr-revela-que-modelos-llm-fallan-en-ingresos-hospitalarios-atipicos",
+  "gundemTitle": "edgecase-ehr: los llm caen al 16,7% de precisión en sepsis ante casos raros",
+  "title": "EdgeCase-EHR revela que los grandes modelos fallan ante ingresos hospitalarios atípicos",
+  "subtitle": "Evaluado sobre 4.831 notas de ingreso sin pistas retrospectivas, GPT-6.3 Astra apenas alcanza entre 16,7% y 20,4% de precisión en sepsis y fallo orgánico.",
+  "shift": {
+    "trigger": {
+      "headline": "EdgeCase-EHR evalúa 15 modelos en 4.831 historiales clínicos atípicos",
+      "detail": "GPT-6.3 Astra obtiene 16,7%–20,4% de precisión en sepsis y fallo orgánico agudo, igualando a una línea base TF-IDF."
+    },
+    "commoditized": {
+      "headline": "Pruebas clínicas retrospectivas con pistas ocultas del alta médica",
+      "detail": "Eliminar los datos posteriores al ingreso acaba con los puntajes inflados en evaluación sin ajuste."
+    },
+    "newValue": {
+      "headline": "Ajuste fino sobre modelos abiertos y auditorías contra fugas temporales",
+      "detail": "Qwen3.5 y MedGemma ajustados alcanzan entre 37,4% y 45,8% de F1 en fallo orgánico agudo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de la Universidad Hebrea, Ai2 y Microsoft crearon [EdgeCase-EHR](https://arxiv.org/abs/2612.41423v1), transformando 4.831 reportes de casos clínicos inusuales en notas de ingreso realistas sin pistas posteriores.",
+      "Al evaluar 15 modelos lingüísticos, incluso GPT-6.3 Astra logró solo entre 16,7% y 20,4% de precisión en sepsis y fallo orgánico agudo, empatando con un método estadístico simple."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchas evaluaciones médicas filtran resultados finales dentro del texto de entrada. Con el flujo [Case2EHR](https://arxiv.org/abs/2612.41423v1), el equipo limpió datos retrospectivos de casos publicados entre junio y noviembre de 2026 para mostrar solo la información disponible al ingreso.",
+      "Sin ajuste previo, GPT-6.3 Astra obtuvo 32,2% de F1 en fallo orgánico agudo frente a 31,6% de TF-IDF. Ningún modelo acertó la lista completa de diagnósticos de alta en más del 11,9% de los ingresos.",
+      "En cambio, el ajuste fino de modelos abiertos como Qwen3.5-9B, Qwen3.5-27B y MedGemma 27B elevó el F1 en fallo orgánico a 37,4%–45,8% y duplicó la precisión diagnóstica de MedGemma."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Desconfiar de alertas cero-shot en cuadros atípicos",
+        "detail": "Evita usar modelos generales sin ajuste para descartar sepsis o fallo orgánico cuando el cuadro clínico sea poco común."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Auditar conjuntos de prueba médicos por fugas temporales",
+        "detail": "Verifica que las evaluaciones hospitalarias excluyan notas de evolución y diagnósticos finales antes de puntuar modelos."
+      }
+    ],
+    "watchOut": "EdgeCase-EHR reconstruye notas a partir de casos clínicos publicados, donde las anomalías raras pesan mucho más que en urgencias habituales."
+  },
+  "mentalModel": "Sin pistas retrospectivas, los grandes modelos rinden como un filtro básico en casos raros; el ajuste clínico específico marca la diferencia.",
+  "sources": [
+    {
+      "name": "Littor, M., Naik, A., Horvitz, E., & Hope, T. (2026, December 24). At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases. arXiv.",
+      "type": "Preprint Científico",
+      "url": "https://arxiv.org/abs/2612.41423v1"
+    }
+  ]
+}

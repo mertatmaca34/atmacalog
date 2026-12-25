@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-635",
+  "translationKey": "repair-the-repair-coding-agent-regression-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv",
+    "AAMAS 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "repair-the-repair-les-agents-de-code-peinent-a-corriger-leurs-regressions",
+  "gundemTitle": "repair-the-repair : seulement 11,9%-23,9% de reprise au premier essai",
+  "title": "Les agents de code peinent à réparer leurs régressions sans défaire le correctif initial",
+  "subtitle": "Sur le banc Repair-the-Repair retenu à AAMAS 2027 couvrant 67 succès partiels de SWE-bench, la reprise complète au premier passage n'atteint que 11,9% à 23,9%.",
+  "shift": {
+    "trigger": {
+      "headline": "Une étude AAMAS 2027 lance Repair-the-Repair sur 67 patchs partiels",
+      "detail": "Qwen3-Coder, Gemini 3 Flash et MiniMax M2.5 n'obtiennent que 11,9% à 23,9% en Recovery@1."
+    },
+    "commoditized": {
+      "headline": "Considérer un succès partiel aux tests comme un correctif presque achevé",
+      "detail": "Résoudre le bug visé tout en cassant d'anciens tests bloque souvent l'agent dans un état fragile."
+    },
+    "newValue": {
+      "headline": "Retours arrière Git par jalons et consignes de reprise à double contrainte",
+      "detail": "Les boucles CI doivent annuler les états intermédiaires dégradés plutôt que d'empiler des rustines."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs de l'Université des sciences et technologies de Hanoï ont créé [Repair-the-Repair](https://arxiv.org/abs/2612.41320v1), accepté aux Findings d'AAMAS 2027, à partir de 67 situations réelles où un agent répare un bug mais casse des tests existants.",
+      "Sur Qwen3-Coder, Gemini 3 Flash et MiniMax M2.5, les modèles n'ont satisfait les deux exigences du premier coup que dans 11,9% à 23,9% des cas."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Des bancs comme SWE-bench ne jugent que le résultat final, masquant les blocages à mi-parcours. Sur 43 tickets analysés, les agents ont le plus souvent préservé le correctif ciblé tout en laissant la régression non résolue.",
+      "Formuler explicitement les deux obligations améliore la correction des régressions de façon régulière, mais le succès global reste variable selon la famille de modèles.",
+      "Sur 14 tickets testés depuis plusieurs états intermédiaires, l'issue dépend fortement du code déjà modifié, montrant qu'un rollback propre vaut souvent mieux qu'une retouche."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Ajouter des points de retour Git dans les boucles d'agents",
+        "detail": "Annulez les patchs partiels qui créent des régressions après un premier échec de reprise plutôt que d'empiler des corrections."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Joindre tests cibles et journaux de régression en CI",
+        "detail": "Transmettez ensemble les deux jeux d'échecs à l'agent afin qu'il ne corrige pas une panne en restaurant l'autre."
+      }
+    ],
+    "watchOut": "L'évaluation mesure la reprise en un essai (Recovery@1) à température 0 sur trois modèles intermédiaires, hors boucles longues de modèles frontière."
+  },
+  "mentalModel": "Un patch qui corrige le bug visé tout en cassant d'anciens tests est souvent plus dur à sauver qu'un redémarrage après rollback.",
+  "sources": [
+    {
+      "name": "Anh, L. H. N., & Luong, H. V. D. (2026, December 24). Patch-Conditioned Regression Recovery from Partial Success in Coding Agents. arXiv.",
+      "type": "Article de Conférence à Comité de Lecture",
+      "url": "https://arxiv.org/abs/2612.41320v1"
+    }
+  ]
+}

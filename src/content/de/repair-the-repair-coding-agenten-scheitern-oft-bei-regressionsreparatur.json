@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-635",
+  "translationKey": "repair-the-repair-coding-agent-regression-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv",
+    "AAMAS 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "repair-the-repair-coding-agenten-scheitern-oft-bei-regressionsreparatur",
+  "gundemTitle": "repair-the-repair: coding-agenten erreichen bei regressionen nur 11,9%-23,9%",
+  "title": "Coding-Agenten scheitern oft daran, Regressionen ohne Verlust des Fixes zu beheben",
+  "subtitle": "Im AAMAS-2027-Benchmark Repair-the-Repair mit 67 Teilerfolgen auf SWE-bench gelingt die vollständige Reparatur im ersten Anlauf nur zu 11,9% bis 23,9%.",
+  "shift": {
+    "trigger": {
+      "headline": "AAMAS-2027-Studie stellt Repair-the-Repair für 67 Teil-Patches vor",
+      "detail": "Qwen3-Coder, Gemini 3 Flash und MiniMax M2.5 erreichen bei Recovery@1 lediglich 11,9% bis 23,9%."
+    },
+    "commoditized": {
+      "headline": "Teilerfolge bei Code-Tests als beinahe gelöste Agenten-Läufe werten",
+      "detail": "Wer den gewünschten Bug fixt, aber alte Tests bricht, landet oft in fragilen Zwischenzuständen."
+    },
+    "newValue": {
+      "headline": "Saubere Git-Rollbacks und Prompts mit expliziter Doppel-Bedingung",
+      "detail": "CI-Schleifen sollten defekte Zwischen-Patches zurückrollen statt endlos darauf aufzubauen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende der Hanoi University of Science and Technology haben [Repair-the-Repair](https://arxiv.org/abs/2612.41320v1) für Findings of AAMAS 2027 vorgelegt und 67 echte Zwischenstände untersucht, in denen ein Patch das Zielproblem löste, aber alte Tests brach.",
+      "Über Qwen3-Coder, Gemini 3 Flash und MiniMax M2.5 hinweg gelang es Modellen im ersten Anlauf nur in 11,9% bis 23,9% der Fälle, beides zugleich zu reparieren."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Benchmarks wie SWE-bench werten meist nur das Endergebnis aus und übersehen instabile Zwischenstände. Über 43 untersuchte Aufgaben hinweg behielten Modelle meist den ursprünglichen Fix bei und ließen die Regression ungelöst.",
+      "Wurden beide Pflichten explizit im Prompt benannt, stieg zwar die Reparaturquote der Regressionen durchweg, doch der Gesamterfolg hing stark von der jeweiligen Modellfamilie ab.",
+      "Bei 14 Aufgaben mit mehreren Zwischenständen entschied der erzeugte Patch-Zustand über Erfolg oder Scheitern, sodass ein sauberer Revert oft besser abschneidet als Nachbessern."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Git-Checkpoints in Agenten-Schleifen verankern",
+        "detail": "Rollen Sie Teil-Patches mit neuen Regressionen nach einem fehlgeschlagenen Reparaturversuch zurück, statt weitere Edits aufzuschichten."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Ziel- und Regressionstests gemeinsam an CI-Prompts übergeben",
+        "detail": "Übergeben Sie fehlerhafte Regression-Logs zusammen mit den ursprünglichen Abnahmetests, um Hin-und-her-Fixes zu stoppen."
+      }
+    ],
+    "watchOut": "Die Studie prüft nur Einmal-Wiederherstellung (Recovery@1) bei Temperatur 0 auf drei Mittelklasse-Modellen statt langer Mehrrunden-Agenten."
+  },
+  "mentalModel": "Ein Patch, der das Zielproblem löst, aber bestehende Tests bricht, lässt sich oft schwerer retten als ein sauberer Neustart nach Rollback.",
+  "sources": [
+    {
+      "name": "Anh, L. H. N., & Luong, H. V. D. (2026, December 24). Patch-Conditioned Regression Recovery from Partial Success in Coding Agents. arXiv.",
+      "type": "Begutachteter Konferenzbeitrag",
+      "url": "https://arxiv.org/abs/2612.41320v1"
+    }
+  ]
+}

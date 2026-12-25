@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-635",
+  "translationKey": "repair-the-repair-coding-agent-regression-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv",
+    "AAMAS 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "repair-the-repair-agentes-de-codigo-fallan-al-corregir-regresiones-sin-romper-parches",
+  "gundemTitle": "repair-the-repair: agentes logran solo 11,9%-23,9% al reparar regresiones",
+  "title": "Los agentes de código fallan al corregir regresiones sin deshacer sus propios arreglos",
+  "subtitle": "En el benchmark Repair-the-Repair aceptado en AAMAS 2027 sobre 67 parches parciales de SWE-bench, la recuperación completa al primer intento queda entre 11,9% y 23,9%.",
+  "shift": {
+    "trigger": {
+      "headline": "Un estudio de AAMAS 2027 publica Repair-the-Repair con 67 estados parciales",
+      "detail": "Qwen3-Coder, Gemini 3 Flash y MiniMax M2.5 solo logran entre 11,9% y 23,9% en Recovery@1."
+    },
+    "commoditized": {
+      "headline": "Asumir que un parche con fallos parciales está casi resuelto para un agente",
+      "detail": "Corregir el error pedido rompiendo pruebas previas suele atrapar al agente en ediciones frágiles."
+    },
+    "newValue": {
+      "headline": "Reversiones limpias por puntos de control y prompts con doble restricción",
+      "detail": "Los flujos de CI necesitan deshacer estados intermedios dañados en lugar de apilar parches."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de la Universidad de Ciencia y Tecnología de Hanói publicaron [Repair-the-Repair](https://arxiv.org/abs/2612.41320v1), aceptado en Findings of AAMAS 2027, con 67 estados reales donde un agente corrigió un fallo pero rompió pruebas previas.",
+      "Al evaluar Qwen3-Coder, Gemini 3 Flash y MiniMax M2.5, los modelos cumplieron ambas condiciones al primer intento en apenas entre 11,9% y 23,9% de los casos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Pruebas como SWE-bench miden solo el resultado final y ocultan qué ocurre cuando una edición intermedia deja el código a medias. En 43 incidencias analizadas, los agentes conservaron casi siempre el arreglo original dejando rota la regresión.",
+      "Explicitar ambos objetivos en el prompt aumentó de forma constante la reparación de regresiones, aunque el éxito total dependió de cada familia de modelos.",
+      "En 14 incidencias con múltiples estados intermedios, el resultado varió según el parche creado por el agente, mostrando que revertir a un punto limpio supera a seguir parcheando."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Incorporar puntos de control git en bucles de agentes",
+        "detail": "Revierte parches parciales que introduzcan regresiones tras un intento fallido en lugar de acumular ediciones sobre código dañado."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Incluir pruebas de regresión y objetivo juntas en CI",
+        "detail": "Entrega al agente tanto los registros de regresión como las pruebas iniciales para evitar que intercambie un fallo por otro."
+      }
+    ],
+    "watchOut": "El estudio mide recuperación en un único intento (Recovery@1) con temperatura 0 en tres modelos intermedios, no bucles largos con modelos frontera."
+  },
+  "mentalModel": "Un parche que arregla el fallo pedido pero rompe pruebas previas suele ser más difícil de rescatar que volver atrás y empezar limpio.",
+  "sources": [
+    {
+      "name": "Anh, L. H. N., & Luong, H. V. D. (2026, December 24). Patch-Conditioned Regression Recovery from Partial Success in Coding Agents. arXiv.",
+      "type": "Artículo de Conferencia Revisado por Pares",
+      "url": "https://arxiv.org/abs/2612.41320v1"
+    }
+  ]
+}

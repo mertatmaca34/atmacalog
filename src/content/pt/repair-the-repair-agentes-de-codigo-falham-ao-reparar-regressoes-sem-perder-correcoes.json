@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-635",
+  "translationKey": "repair-the-repair-coding-agent-regression-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv",
+    "AAMAS 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "repair-the-repair-agentes-de-codigo-falham-ao-reparar-regressoes-sem-perder-correcoes",
+  "gundemTitle": "repair-the-repair: agentes atingem só 11,9%-23,9% ao corrigir regressões",
+  "title": "Agentes de código falham ao corrigir regressões sem desfazer o conserto anterior",
+  "subtitle": "No benchmark Repair-the-Repair aceito na AAMAS 2027 com 67 acertos parciais do SWE-bench, a recuperação completa na primeira tentativa fica entre 11,9% e 23,9%.",
+  "shift": {
+    "trigger": {
+      "headline": "Artigo da AAMAS 2027 lança Repair-the-Repair com 67 estados parciais",
+      "detail": "Qwen3-Coder, Gemini 3 Flash e MiniMax M2.5 atingem apenas 11,9% a 23,9% em Recovery@1."
+    },
+    "commoditized": {
+      "headline": "Tratar acertos parciais em testes como tarefas quase concluídas pelo agente",
+      "detail": "Consertar o bug pedido quebrando testes antigos costuma prender o agente em edições frágeis."
+    },
+    "newValue": {
+      "headline": "Checkpoints de reversão no Git e prompts com dupla obrigação explícita",
+      "detail": "Pipelines de CI precisam desfazer estados intermediários ruins em vez de empilhar remendos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores da Universidade de Ciência e Tecnologia de Hanói lançaram o [Repair-the-Repair](https://arxiv.org/abs/2612.41320v1), aceito no Findings da AAMAS 2027, reunindo 67 estados reais em que um agente corrigiu o alvo mas quebrou testes prévios.",
+      "Avaliando Qwen3-Coder, Gemini 3 Flash e MiniMax M2.5, os modelos resolveram ambas as exigências de primeira em apenas 11,9% a 23,9% das tentativas."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Avaliações como o SWE-bench olham apenas para o desfecho e escondem armadilhas no meio do caminho. Em 43 problemas analisados, os agentes costumavam manter o conserto principal deixando a regressão aberta.",
+      "Explicitar os dois objetivos no prompt elevou de forma consistente a taxa de reparo das regressões, embora a recuperação total ainda varie por família de modelos.",
+      "Em 14 tarefas testadas a partir de múltiplos estados intermediários, o resultado mudou conforme o patch criado antes, mostrando que reverter a edição supera remendar para frente."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Adotar checkpoints Git para reverter desvios do agente",
+        "detail": "Desfaça patches parciais que criem regressões após uma tentativa falha em vez de acumular novas edições sobre código instável."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Unir testes de regressão e alvo nos prompts de CI",
+        "detail": "Envie os logs da regressão junto aos testes originais de aceitação para impedir que o agente troque um erro por outro."
+      }
+    ],
+    "watchOut": "O estudo mede recuperação em tentativa única (Recovery@1) com temperatura 0 em três modelos intermediários, fora de loops longos."
+  },
+  "mentalModel": "Um patch que resolve o erro pedido mas quebra testes antigos costuma ser mais difícil de salvar do que recomeçar após um rollback limpo.",
+  "sources": [
+    {
+      "name": "Anh, L. H. N., & Luong, H. V. D. (2026, December 24). Patch-Conditioned Regression Recovery from Partial Success in Coding Agents. arXiv.",
+      "type": "Artigo de Conferência Revisado por Pares",
+      "url": "https://arxiv.org/abs/2612.41320v1"
+    }
+  ]
+}

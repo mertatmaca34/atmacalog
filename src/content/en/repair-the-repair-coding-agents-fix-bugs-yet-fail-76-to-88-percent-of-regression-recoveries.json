@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-635",
+  "translationKey": "repair-the-repair-coding-agent-regression-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv",
+    "AAMAS 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "repair-the-repair-coding-agents-fix-bugs-yet-fail-76-to-88-percent-of-regression-recoveries",
+  "gundemTitle": "repair-the-repair: coding agents hit only 11.9%-23.9% recovery@1 on regressions",
+  "title": "Coding Agents Struggle to Fix Test Regressions Without Undoing Working Patches",
+  "subtitle": "On the AAMAS 2027 Repair-the-Repair benchmark of 67 partial-success SWE-bench states, first-pass recovery succeeds only 11.9% to 23.9% of the time.",
+  "shift": {
+    "trigger": {
+      "headline": "AAMAS 2027 paper introduces Repair-the-Repair across 67 partial-success patches",
+      "detail": "Qwen3-Coder, Gemini 3 Flash, and MiniMax M2.5 reach only 11.9% to 23.9% Recovery@1."
+    },
+    "commoditized": {
+      "headline": "Treating partial test passes as nearly solved coding-agent trajectories",
+      "detail": "Fixing the requested bug while breaking one existing test often traps agents in fragile edits."
+    },
+    "newValue": {
+      "headline": "Checkpoint rollbacks and explicit dual-obligation recovery prompts",
+      "detail": "Teams need repository-state resilience benchmarks and clean patch rollbacks before second attempts."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers from Hanoi University of Science and Technology introduced [Repair-the-Repair](https://arxiv.org/abs/2612.41320v1), a benchmark accepted to Findings of AAMAS 2027 that captures 67 real coding-agent states where a patch fixed the target bug but broke existing tests.",
+      "Across Qwen3-Coder, Gemini 3 Flash, and MiniMax M2.5, models recovered both requirements on the first pass only 11.9% to 23.9% of the time."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Benchmarks like SWE-bench usually judge an agent only at the finish line, hiding what happens mid-run when an edit creates a partial success. Across 43 underlying issues, models far more often kept the target fix while leaving the regression broken than broke the fix while repairing tests.",
+      "Explicitly instructing agents to satisfy both obligations raised regression repair rates consistently, though complete recovery still varied by model family.",
+      "On 14 issues tested from multiple intermediate patches, success depended heavily on the messy state the agent had created, proving that rolling back bad intermediate edits can beat patching forward."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Add git checkpoint rollbacks to coding-agent loops",
+        "detail": "Revert partial patches that introduce regressions after one failed recovery pass instead of letting agents stack fragile repairs."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "State both fix and regression constraints in CI repair prompts",
+        "detail": "Pass failing regression logs alongside the original acceptance tests so agents do not trade one broken behavior for another."
+      }
+    ],
+    "watchOut": "The benchmark evaluates single-attempt recovery (Recovery@1) at temperature 0 across three mid-tier models rather than multi-turn frontier agent loops."
+  },
+  "mentalModel": "A coding patch that fixes the target issue while breaking existing tests is often harder to salvage than starting from a clean revert.",
+  "sources": [
+    {
+      "name": "Anh, L. H. N., & Luong, H. V. D. (2026, December 24). Patch-Conditioned Regression Recovery from Partial Success in Coding Agents. arXiv.",
+      "type": "Peer-Reviewed Conference Paper",
+      "url": "https://arxiv.org/abs/2612.41320v1"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-632",
+  "translationKey": "edgecase-ehr-llms-fail-anomalous-hospital-admissions-2026",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hebrew University",
+    "Allen Institute for AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "edgecase-ehr-montre-les-limites-des-llm-sur-les-admissions-hospitalieres-atypiques",
+  "gundemTitle": "edgecase-ehr : les llm plafonnent à 16,7% de précision sur le sepsis atypique",
+  "title": "EdgeCase-EHR révèle les limites des grands modèles face aux admissions atypiques",
+  "subtitle": "Sur 4 831 dossiers d'admission nettoyés de tout indice rétrospectif, GPT-6.3 Astra n'atteint que 16,7% à 20,4% de précision sur le sepsis et la défaillance d'organe.",
+  "shift": {
+    "trigger": {
+      "headline": "EdgeCase-EHR teste 15 LLM sur 4 831 dossiers hospitaliers inhabituels",
+      "detail": "GPT-6.3 Astra plafonne à 16,7%–20,4% de précision sur le sepsis, au niveau d'un modèle TF-IDF."
+    },
+    "commoditized": {
+      "headline": "Évaluations médicales rétrospectives biaisées par les données de sortie",
+      "detail": "Retirer les indices ultérieurs fait chuter les scores sans réglage obtenus sur des cas cliniques."
+    },
+    "newValue": {
+      "headline": "Affinage ciblé de modèles ouverts et contrôle des fuites temporelles",
+      "detail": "Qwen3.5 et MedGemma affinés atteignent 37,4%–45,8% de score F1 sur les défaillances aiguës."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs de l'Université hébraïque, d'Ai2 et de Microsoft ont bâti [EdgeCase-EHR](https://arxiv.org/abs/2612.41423v1) en convertissant 4 831 cas cliniques rares en notes d'admission réalistes, purgées de tout indice ultérieur.",
+      "Parmi 15 modèles évalués, même GPT-6.3 Astra n'a obtenu que 16,7% à 20,4% de précision sur le sepsis et les défaillances d'organes, faisant jeu égal avec une méthode statistique simple."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les bancs d'essai médicaux laissent souvent filtrer des résultats finaux dans l'énoncé initial. Avec le pipeline [Case2EHR](https://arxiv.org/abs/2612.41423v1), l'équipe a reconstitué des cas publiés entre juin et novembre 2026 en ne conservant que les données connues à l'admission.",
+      "Sans réentraînement, GPT-6.3 Astra atteint 32,2% de F1 sur les défaillances d'organes contre 31,6% pour TF-IDF. Aucun modèle n'a retrouvé l'ensemble des diagnostics finaux dans plus de 11,9% des dossiers.",
+      "À l'inverse, l'affinage de modèles ouverts comme Qwen3.5-9B, Qwen3.5-27B et MedGemma 27B hisse le F1 entre 37,4% et 45,8% et double la justesse diagnostique de MedGemma."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Encadrer le triage zéro-shot sur les tableaux atypiques",
+        "detail": "Ne vous appuyez pas sur un LLM généraliste non calibré pour écarter un sepsis lorsque la présentation initiale semble inhabituelle."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Vérifier l'absence de fuite temporelle dans vos tests",
+        "detail": "Contrôlez vos jeux d'évaluation internes pour exclure tout compte rendu de sortie avant de noter un modèle d'admission."
+      }
+    ],
+    "watchOut": "EdgeCase-EHR s'appuie sur des cas publiés, qui surreprésentent les anomalies rares par rapport au flux courant des urgences."
+  },
+  "mentalModel": "Sans indices de sortie, les grands modèles retombent au niveau d'un tri lexical sur les cas rares ; l'affinage clinique restaure l'avantage.",
+  "sources": [
+    {
+      "name": "Littor, M., Naik, A., Horvitz, E., & Hope, T. (2026, December 24). At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases. arXiv.",
+      "type": "Prépublication Scientifique",
+      "url": "https://arxiv.org/abs/2612.41423v1"
+    }
+  ]
+}
