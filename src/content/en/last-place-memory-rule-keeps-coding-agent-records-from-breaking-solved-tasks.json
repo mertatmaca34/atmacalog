@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-645",
+  "translationKey": "last-place-memory-bounded-net-loss-coding-agents-2026",
+  "lang": "en",
+  "slug": "last-place-memory-rule-keeps-coding-agent-records-from-breaking-solved-tasks",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "bad memory patches cut coding agent solves 44% until last-place budget",
+  "title": "Prepaid Loss Budgets Keep Coding Agent Memory From Breaking Solved Tasks",
+  "subtitle": "Showing retrieved fixes up front can cut coding success by 44% to 78%, whereas holding memory until tests fail caps worst-case regressions.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Yildiz Technical University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "New study measures how bad memory records harm coding agents",
+      "detail": "Pre-task retrieval of flawed or mismatched patches cut HumanEvalFix pass rates up to 78% on small open models."
+    },
+    "commoditized": {
+      "headline": "Injecting similar past fixes into every coding prompt by default",
+      "detail": "Even patches from the closest similar function reduced solved tasks by 23% on Qwen3.5-4B and 42% on Qwen2.5-1.5B."
+    },
+    "newValue": {
+      "headline": "Memory-free attempts first, plus budget-capped last-place retries",
+      "detail": "Using memory only after failed retries added +0.461 solved MBPP+ tasks per failure while capping worst-case loss."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Engineering teams often feed past bug-fix tickets into coding agents on the first prompt so they avoid repeating mistakes. A new [coding-agent memory study](https://arxiv.org/abs/2612.41406v1) shows that flawed or mismatched records frequently break tasks the model could already solve alone.",
+      "Using a 'last-place' rule that tries without memory first and caps unverified overrides via a prepaid budget kept replayed worst-case net losses to 4.0 functions instead of 30.8, while boosting MBPP+ recovery."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Across 108 HumanEvalFix functions, injecting an incorrect patch before the first try dropped solved tasks by 44% on Qwen3.5-4B (from 56.5% to 31.5%) and 78% on Qwen2.5-1.5B (from 33.3% to 7.4%). Even retrieving the fix for the closest similar function lowered pass rates by 23% and 42%.",
+      "To preserve baseline wins, the author runs memory-free attempts and retries first. Only after every clean run fails tests does the agent see one stored record in a fresh context, governed by a shared loss budget until human review or hidden tests run.",
+      "On 274 MBPP+ functions, Qwen3.5-4B gained a net +0.461 solved tasks per failed issue over a plain retry, while a budget of 5 limited worst-case loss across 400 replayed streams."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Delay past-ticket retrieval until memory-free runs fail",
+        "detail": "Keep initial coding-agent attempts free of similarity-retrieved fixes so models do not copy mismatched patches into solvable tasks."
+      },
+      {
+        "timeframe": "Architecture",
+        "title": "Rate-limit memory overrides that pass only local tests",
+        "detail": "Cap how many memory-assisted patches can land between human or hidden-suite audits to bound silent regression risk."
+      }
+    ],
+    "watchOut": "All empirical runs evaluated 1.5B and 4B open-weight models without tool loops, so exact gain ratios on frontier cloud coding agents remain untested."
+  },
+  "mentalModel": "Coding agents should exhaust memory-free retries before reading past fixes, so retrieved mistakes cannot undo solvable work.",
+  "sources": [
+    {
+      "name": "Iscan, M. (2026, December 24). Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss. arXiv.",
+      "type": "Preprint Research Paper",
+      "url": "https://arxiv.org/abs/2612.41406v1"
+    }
+  ]
+}

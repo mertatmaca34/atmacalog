@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-642",
+  "translationKey": "faers-agentic-pharmacovigilance-hematologic-cancers-2026",
+  "lang": "en",
+  "slug": "faers-agentic-audit-shows-drug-safety-spikes-miss-clinical-evidence",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "20.7m fda drug reports audited: statistical spikes miss trial proof",
+  "title": "Audit of 20.7M FDA Safety Reports Shows AI Agents Can Filter Drug Signal Noise",
+  "subtitle": "Statistical spikes in adverse-event databases rarely track published trial evidence, pushing pharmacovigilance teams toward multi-agent literature checks.",
+  "sourcePlatforms": [
+    "arXiv q-bio.QM",
+    "IEEE BigData 2026"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "IEEE BigData 2026 system audits 5,223 cancer drug signals",
+      "detail": "Researchers combined DuckDB analytics over 20.7M FDA FAERS reports with two agents checking PubMed and ClinicalTrials.gov."
+    },
+    "commoditized": {
+      "headline": "Triaging post-market drug alerts by raw disproportionality scores",
+      "detail": "External evidence support showed negligible correlation with ROR, PRR, or EBGM spike strength across blood cancer cohorts."
+    },
+    "newValue": {
+      "headline": "Deterministic six-factor profiling paired with cited agent checks",
+      "detail": "Automated validation passed 5,220 of 5,223 signals while separating supported risks from gaps needing clinical review."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pharmacovigilance teams flag thousands of suspected drug side effects from FDA spontaneous reports each year, yet raw statistical spikes rarely show whether clinical studies back them up. Researchers at Kansas State University and Cleveland Clinic built an [agentic safety pipeline](https://arxiv.org/abs/2612.41316v1) over 20.7 million FAERS records.",
+      "Across 5,223 candidate signals in myeloma, leukemia, and lymphoma, two LLM agents matched findings against PubMed and ClinicalTrials.gov with 99.9% validation completion. External evidence backed roughly 41% to 44% of core links, showing virtually zero tie to raw reporting-odds spikes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Standard safety screening relies on ratios such as ROR and EBGM to spot drugs reported unusually often alongside adverse events. In oncology, background illness severity and multi-drug regimens distort those ratios and swamp review teams.",
+      "The researchers compressed 112.85 GiB of raw JSON into Parquet and DuckDB files totaling 177.88 GiB, cutting storage well below a 477 GiB PostgreSQL setup and running core queries under 0.9 seconds. Six deterministic tools profiled timing, class patterns, co-medications, and FDA labels before two GPT-6-Luna agents checked external trials.",
+      "External literature backed 41.3% of myeloma, 43.5% of leukemia, and 43.3% of lymphoma associations, while 54.6% to 56.8% remained not evaluable due to missing trial detail rather than refuted safety."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Stop ranking drug-safety queues by disproportionality alone",
+        "detail": "Pair statistical signal flags with deterministic co-medication, disease-context, and label checks before assigning manual clinical review."
+      },
+      {
+        "timeframe": "Architecture",
+        "title": "Enforce deterministic validation on literature-checking agents",
+        "detail": "Require automated schema and citation checks so agents flag unsupported claims instead of extrapolating causal drug risk."
+      }
+    ],
+    "watchOut": "Between 5.7% and 10.0% of completed investigations still contained individual statements that failed full automated grounding checks."
+  },
+  "mentalModel": "Raw reporting spikes cannot separate drug harm from disease noise without structured context and automated trial verification.",
+  "sources": [
+    {
+      "name": "Sholehrasa, H., Xu, X., Raza, S., Caragea, D., Shaukat, M. T., Anwer, F., & Jaberi-Douraki, M. (2026, December 24). Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers. arXiv (Accepted at IEEE BigData 2026).",
+      "type": "Peer-Reviewed Conference Paper",
+      "url": "https://arxiv.org/abs/2612.41316v1"
+    }
+  ]
+}

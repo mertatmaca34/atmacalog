@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-645",
+  "translationKey": "last-place-memory-bounded-net-loss-coding-agents-2026",
+  "lang": "es",
+  "slug": "regla-de-memoria-en-ultimo-lugar-evita-que-agentes-rompan-codigo-resuelto",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "parches en memoria bajan 44% aciertos de agentes salvo con tope de perdida",
+  "title": "Presupuestos de pérdida evitan que la memoria dañe a los agentes de código",
+  "subtitle": "Mostrar arreglos previos al inicio recorta los aciertos entre 44% y 78%, mientras reservar la memoria tras fallar las pruebas acota regresiones.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Yildiz Technical University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Nuevo estudio mide cuánto dañan los registros erróneos a los agentes",
+      "detail": "Inyectar parches fallidos o ajenos antes del primer intento redujo el éxito en HumanEvalFix hasta un 78%."
+    },
+    "commoditized": {
+      "headline": "Insertar arreglos similares al principio de cada prompt de código",
+      "detail": "Incluso el parche de la función más parecida redujo las soluciones un 23% en Qwen3.5-4B y un 42% en Qwen2.5-1.5B."
+    },
+    "newValue": {
+      "headline": "Intentos sin memoria primero y reintento final con presupuesto límite",
+      "detail": "Usar memoria solo tras fallar pruebas sumó +0,461 aciertos por fallo en MBPP+ y acotó la pérdida máxima."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Muchos equipos pasan historiales de fallos previos desde el primer mensaje para orientar a sus agentes de programación. Un nuevo [estudio sobre memoria en agentes](https://arxiv.org/abs/2612.41406v1) revela que un registro inadecuado suele arruinar tareas que el modelo resolvería solo.",
+      "Ejecutar primero intentos sin memoria y abrir un registro solo si fallan todas las pruebas bajo un presupuesto prepagado limitó la pérdida máxima a 4,0 funciones frente a 30,8 sin control."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En 108 funciones de HumanEvalFix, entregar un parche incorrecto antes de empezar redujo las soluciones en un 44% en Qwen3.5-4B (del 56,5% al 31,5%) y en un 78% en Qwen2.5-1.5B (del 33,3% al 7,4%). Incluso la reparación de la función más similar bajó los aciertos un 23% y un 42%.",
+      "El autor protege el rendimiento base agotando primero los intentos limpios. Solo tras fallar todas las pruebas pasa un registro en un contexto nuevo, sujeto a un cupo máximo hasta la revisión humana o pruebas ocultas.",
+      "En 274 funciones de MBPP+, este último intento aportó +0,461 funciones resueltas por fallo respecto a otro reintento, y un presupuesto de 5 contuvo las pérdidas en 400 secuencias."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Diferir la recuperación de tickets hasta que fallen los intentos limpios",
+        "detail": "Evitar inyectar arreglos históricos en el primer intento para que el agente no copie soluciones ajenas en tareas simples."
+      },
+      {
+        "timeframe": "Arquitectura",
+        "title": "Limitar parches guiados por memoria que solo pasan pruebas locales",
+        "detail": "Fijar un cupo máximo entre auditorías humanas o baterías ocultas para acotar regresiones silenciosas."
+      }
+    ],
+    "watchOut": "Todas las pruebas evaluaron modelos abiertos de 1,5B y 4B sin uso de herramientas, por lo que la ganancia exacta en modelos frontera sigue sin medirse."
+  },
+  "mentalModel": "Los agentes de código deben agotar sus intentos sin memoria antes de consultar arreglos previos para no estropear tareas resolubles.",
+  "sources": [
+    {
+      "name": "Iscan, M. (2026, December 24). Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss. arXiv.",
+      "type": "Artículo Preprint de Investigación",
+      "url": "https://arxiv.org/abs/2612.41406v1"
+    }
+  ]
+}

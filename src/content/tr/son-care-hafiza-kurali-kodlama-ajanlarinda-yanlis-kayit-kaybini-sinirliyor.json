@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-645",
+  "translationKey": "last-place-memory-bounded-net-loss-coding-agents-2026",
+  "lang": "tr",
+  "slug": "son-care-hafiza-kurali-kodlama-ajanlarinda-yanlis-kayit-kaybini-sinirliyor",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "yanlis hafiza yamasi kodlama ajaninin cozumunu %44 dusurdu: son care kurali",
+  "title": "Son çare hafıza kuralı kodlama ajanlarının bildiği görevleri bozmasını önlüyor",
+  "subtitle": "Eski yamaları ilk denemede modele göstermek çözümü %44 ile %78 arasında düşürürken, hafızayı testler başarısız olunca açmak kaybı sınırlıyor.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Yıldız Teknik Üniversitesi"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Yeni çalışma eski hata kayıtlarının ajanlara verdiği zararı ölçtü",
+      "detail": "İlk deneme öncesi verilen hatalı veya uyumsuz yamalar küçük açık modellerde HumanEvalFix başarısını %78'e kadar düşürdü."
+    },
+    "commoditized": {
+      "headline": "Benzer eski çözümleri her kodlama isteminin başına eklemek",
+      "detail": "En benzer işlevin yaması bile Qwen3.5-4B'de çözümü %23, Qwen2.5-1.5B'de %42 oranında azalttı."
+    },
+    "newValue": {
+      "headline": "Önce hafızasız denemeler, ardından kayıp bütçeli son çare kaydı",
+      "detail": "Hafızayı yalnız başarısız denemelerden sonra açmak MBPP+'ta net +0,461 ek çözüm getirdi ve en kötü kaybı frenledi."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Yazılım ekipleri aynı hatayı tekrarlamasın diye kodlama ajanlarına geçmiş çözüm kayıtlarını daha ilk adımda veriyor. Yeni bir [kodlama ajanı hafıza çalışması](https://arxiv.org/abs/2612.41406v1), uyumsuz kayıtların ajanın tek başına çözebileceği görevleri bile sıkça bozduğunu gösterdi.",
+      "Modeli önce hafızasız çalıştırıp eski kaydı yalnızca tüm testler başarısız olunca bütçe sınırı içinde açan 'son çare' kuralı, tekrarlanan akışlarda en kötü net kaybı 30,8 işlevden 4,0 işleve indirdi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "HumanEvalFix'teki 108 işlevde ilk deneme öncesi hatalı bir yama gösterildiğinde çözüm oranı Qwen3.5-4B'de %44 (%56,5'ten %31,5'e), Qwen2.5-1.5B'de ise %78 (%33,3'ten %7,4'e) geriledi. En benzer başka bir işlevin doğru yaması bile başarıyı sırasıyla %23 ve %42 düşürdü.",
+      "Araştırmacı bu kaybı önlemek için önce hafızasız üretim ve temiz tekrar denemeleri çalıştırıyor. Eski kayıt yalnızca tüm temiz denemeler testte kalırsa tek seferlik temiz bağlamda veriliyor ve gizli test ya da insan onayına kadar ortak bir kayıp bütçesiyle sınırlanıyor.",
+      "MBPP+'taki 274 işlevde bu son çare adımı Qwen3.5-4B'ye düz tekrara kıyasla başarısız görev başına net +0,461 çözüm ekledi; 400 akışta 5 birimlik bütçe kaybı sıkı biçimde sınırladı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Geçmiş kayıt aramalarını temiz denemeler kalana dek erteleyin",
+        "detail": "Modelin kolayca çözebileceği görevlere yanlış kalıp kopyalamasını önlemek için ilk denemeleri hafızasız başlatın."
+      },
+      {
+        "timeframe": "Mimari",
+        "title": "Yalnız yerel testi geçen hafıza yamalarına bütçe sınırı koyun",
+        "detail": "İnsan incelemesi veya gizli testler öncesinde hafıza destekli değişiklik sayısını üst sınırla kilitleyin."
+      }
+    ],
+    "watchOut": "Tüm deneyler araç döngüsü olmadan 1,5B ve 4B açık ağırlıklı modellerde yapıldığı için büyük bulut modellerindeki kesin kazanç oranı henüz ölçülmedi."
+  },
+  "mentalModel": "Kodlama ajanları geçmiş kayıtları ancak hafızasız denemeler tükendiğinde okumalı; böylece eski hatalar çözülebilen işi bozmaz.",
+  "sources": [
+    {
+      "name": "Iscan, M. (2026, December 24). Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss. arXiv.",
+      "type": "Ön Baskı Araştırma Makalesi",
+      "url": "https://arxiv.org/abs/2612.41406v1"
+    }
+  ]
+}

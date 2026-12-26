@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-645",
+  "translationKey": "last-place-memory-bounded-net-loss-coding-agents-2026",
+  "lang": "pt",
+  "slug": "regra-de-memoria-em-ultimo-lugar-impede-agentes-de-quebrar-codigo-resolvido",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "memoria errada derruba em 44% acertos de agentes sem teto de perda",
+  "title": "Orçamento de perda evita que memória de agentes estrague código já resolvido",
+  "subtitle": "Mostrar correções antigas no início corta acertos em 44% a 78%, enquanto guardar a memória para após falhas nos testes limita regressões.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Yildiz Technical University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Estudo mede quanto registros ruins prejudicam agentes de código",
+      "detail": "Exibir correções erradas ou de outra função antes da primeira tentativa reduziu acertos no HumanEvalFix em até 78%."
+    },
+    "commoditized": {
+      "headline": "Injetar correções parecidas no primeiro prompt por padrão",
+      "detail": "Até o reparo da função mais semelhante reduziu tarefas resolvidas em 23% no Qwen3.5-4B e 42% no Qwen2.5-1.5B."
+    },
+    "newValue": {
+      "headline": "Tentativas sem memória antes e último recurso com teto de perda",
+      "detail": "Abrir a memória só após falhas rendeu +0,461 acerto no MBPP+ por erro e segurou perdas máximas no pior cenário."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Times costumam passar registros de correções antigas já no primeiro comando de agentes de código. Um novo [estudo sobre memória de agentes](https://arxiv.org/abs/2612.41406v1) mostra que registros inadequados costumam quebrar tarefas que o modelo resolveria sozinho.",
+      "Rodar tentativas sem memória primeiro e liberar um registro só quando todos os testes falham, sob um orçamento fixo de perda, reduziu a perda máxima simulada de 30,8 para 4,0 funções."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Em 108 funções do HumanEvalFix, mostrar um patch incorreto antes do início derrubou os acertos em 44% no Qwen3.5-4B (56,5% para 31,5%) e 78% no Qwen2.5-1.5B (33,3% para 7,4%). Até o conserto da função mais próxima cortou a taxa em 23% e 42%.",
+      "Para preservar o acerto limpo, o autor esgota antes as tentativas sem memória. Só após todas falharem nos testes o agente recebe um registro em contexto limpo, sob orçamento compartilhado até revisão humana ou testes ocultos.",
+      "Em 274 funções do MBPP+, essa última chance somou +0,461 solução líquida por falha, e orçamento 5 conteve perdas em 400 fluxos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Adiar busca em tickets até que tentativas limpas falhem",
+        "detail": "Iniciar as primeiras rodadas sem busca por similaridade para o agente não copiar correções impróprias em tarefas fáceis."
+      },
+      {
+        "timeframe": "Arquitetura",
+        "title": "Limitar patches guiados por memória antes de testes ocultos",
+        "detail": "Definir um teto de alterações apoiadas em histórico entre revisões humanas ou suítes fechadas para conter regressões."
+      }
+    ],
+    "watchOut": "Os experimentos usaram modelos abertos de 1,5B e 4B sem ciclo de ferramentas; o ganho exato em agentes de fronteira ainda precisa de medição."
+  },
+  "mentalModel": "Agentes de código devem esgotar tentativas sem memória antes de ler reparos antigos para não estragar soluções próprias.",
+  "sources": [
+    {
+      "name": "Iscan, M. (2026, December 24). Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss. arXiv.",
+      "type": "Artigo Preprint de Pesquisa",
+      "url": "https://arxiv.org/abs/2612.41406v1"
+    }
+  ]
+}

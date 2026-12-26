@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-645",
+  "translationKey": "last-place-memory-bounded-net-loss-coding-agents-2026",
+  "lang": "fr",
+  "slug": "regle-de-memoire-en-dernier-recours-evite-de-casser-le-code-resolu-des-agents",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "de mauvais correctifs en memoire reduisent de 44 % les succes d'agents",
+  "title": "Des budgets de perte empêchent la mémoire de casser le code réussi par les agents",
+  "subtitle": "Injecter d'anciens correctifs d'emblée fait chuter les succès de 44 % à 78 %, alors que différer la mémoire après échec plafonne les pertes.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Yildiz Technical University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Une étude mesure la casse causée par des souvenirs inadaptés",
+      "detail": "Fournir un mauvais correctif avant le premier essai a réduit les réussites sur HumanEvalFix jusqu'à 78 %."
+    },
+    "commoditized": {
+      "headline": "Injecter d'office des tickets passés similaires dans le premier prompt",
+      "detail": "Même le correctif de la fonction la plus proche a réduit les réussites de 23 % sur Qwen3.5-4B et 42 % sur 1.5B."
+    },
+    "newValue": {
+      "headline": "Essais sans mémoire d'abord puis ultime tentative sous budget fixe",
+      "detail": "N'ouvrir la mémoire qu'après échec aux tests ajoute +0,461 tâche MBPP+ par échec tout en bornant la perte."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Les équipes fournissent souvent d'anciens correctifs dès le premier prompt de leurs agents de code pour éviter de répéter des erreurs. Une nouvelle [étude sur la mémoire des agents](https://arxiv.org/abs/2612.41406v1) montre qu'un souvenir inadapté fait échouer des tâches pourtant solubles sans aide.",
+      "Exécuter d'abord des essais vierges puis n'ouvrir un ticket qu'après échec complet, sous un budget de perte prépayé, a ramené la perte maximale rejouée à 4,0 fonctions contre 30,8 sans garde-fou."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Sur 108 fonctions HumanEvalFix, insérer un correctif erroné avant le premier essai a fait chuter la réussite de 44 % sur Qwen3.5-4B (56,5 % à 31,5 %) et de 78 % sur Qwen2.5-1.5B (33,3 % à 7,4 %). Même la solution de la fonction la plus voisine a coûté 23 % et 42 %.",
+      "L'auteur protège l'acquis en épuisant d'abord les essais sans mémoire. Un seul dossier n'est injecté en contexte propre qu'après échec de tous les tests, sous un plafond partagé jusqu'à revue humaine ou suite cachée.",
+      "Sur 274 fonctions MBPP+, cet ultime essai apporte +0,461 résolution nette par échec, et un budget de 5 contient les pertes sur 400 flux."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Retarder le rappel de tickets jusqu'à l'échec des essais vierges",
+        "detail": "Lancer les premières tentatives sans recherche par similarité pour éviter de copier un mauvais correctif sur une tâche simple."
+      },
+      {
+        "timeframe": "Architecture",
+        "title": "Plafonner les patchs issus de la mémoire avant revue cachée",
+        "detail": "Limiter le nombre de modifications aidées par la mémoire entre deux audits humains ou batteries de tests cachés."
+      }
+    ],
+    "watchOut": "Les essais portent sur des modèles ouverts de 1,5B et 4B sans boucle d'outils ; le gain exact sur de grands agents cloud reste à vérifier."
+  },
+  "mentalModel": "Un agent de code doit épuiser ses essais sans mémoire avant de lire d'anciens correctifs pour ne pas gâcher le travail acquis.",
+  "sources": [
+    {
+      "name": "Iscan, M. (2026, December 24). Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss. arXiv.",
+      "type": "Prépublication de Recherche",
+      "url": "https://arxiv.org/abs/2612.41406v1"
+    }
+  ]
+}

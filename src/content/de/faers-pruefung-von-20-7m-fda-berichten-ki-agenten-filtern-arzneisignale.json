@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-642",
+  "translationKey": "faers-agentic-pharmacovigilance-hematologic-cancers-2026",
+  "lang": "de",
+  "slug": "faers-pruefung-von-20-7m-fda-berichten-ki-agenten-filtern-arzneisignale",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "20,7 mio fda-berichte geprueft: statistik-ausschlaege verpassen studien",
+  "title": "Analyse von 20,7 Mio. FDA-Meldungen filtert Arzneisignale per Agenten-Pipeline",
+  "subtitle": "Statistische Ausschläge bei Nebenwirkungen korrelieren kaum mit klinischer Studienlage und lenken Teams zu gestützten Agentenprüfungen.",
+  "sourcePlatforms": [
+    "arXiv q-bio.QM",
+    "IEEE BigData 2026"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "IEEE-BigData-2026-Studie prüft 5.223 Krebsmedikament-Signale",
+      "detail": "Forschende koppelten DuckDB-Analysen über 20,7 Mio. FAERS-Daten mit zwei Agenten für PubMed und ClinicalTrials.gov."
+    },
+    "commoditized": {
+      "headline": "Arzneisignale rein nach Disproportionalitätswerten priorisieren",
+      "detail": "Die Stärke von ROR-, PRR- und EBGM-Werten zeigte fast keinen Zusammenhang mit externer klinischer Evidenz."
+    },
+    "newValue": {
+      "headline": "Sechsstufiges deterministisches Profil plus belegte Agentenprüfung",
+      "detail": "99,9 % von 5.223 Signalen bestanden die automatische Prüfung und trennten belegte Risiken von Evidenzlücken."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pharmakovigilanz-Teams sichten jährlich tausende Verdachtssignale aus spontanen FDA-Meldungen, doch rohe Statistikwerte verraten kaum, ob Studien diese belegen. Teams der Kansas State University und der Cleveland Clinic entwickelten eine [agentengestützte Prüfpipeline](https://arxiv.org/abs/2612.41316v1) für 20,7 Millionen FAERS-Datensätze.",
+      "Über 5.223 Signale bei Myelom, Leukämie und Lymphom schlossen 99,9 % die Validierung ab. Externe Evidenz stützte 41,3 % bis 43,5 % der Kernassoziationen, während die Korrelation mit statistischen Meldespitzen nahezu null betrug."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Klassisches Screening nutzt Kennzahlen wie ROR oder EBGM, um auffällige Meldehäufigkeiten aufzuspüren. In der Hämatoonkologie verzerren Grunderkrankungen und Begleittherapien diese Werte erheblich.",
+      "Das Team verdichtete 112,85 GiB JSON in ein 177,88 GiB großes Parquet-DuckDB-Lager statt rund 477 GiB PostgreSQL und führte Abfragen unter 0,9 Sekunden aus. Sechs deterministische Module prüften Zeitverlauf, Begleitmedikation und FDA-Labels vor dem Literaturabgleich durch zwei GPT-6-Luna-Agenten.",
+      "Rund 41,3 % bis 43,5 % der Signale fanden externe Studienbelege, während 54,6 % bis 56,8 % mangels spezifischer Literatur als nicht bewertbar galten."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Prüflisten nicht allein nach Meldequoten sortieren",
+        "detail": "Statistische Signale vor der ärztlichen Bewertung zwingend um Krankheitskontext, Begleittherapien und Fachinfos ergänzen."
+      },
+      {
+        "timeframe": "Architektur",
+        "title": "Literatur-Agenten strikt deterministisch gegenprüfen",
+        "detail": "Automatisierte Zahlen- und Quellenprüfungen vorschalten, damit Agenten Evidenzlücken markieren statt Kausalität abzuleiten."
+      }
+    ],
+    "watchOut": "Bei 5,7 % bis 10,0 % der abgeschlossenen Läufe scheiterten einzelne Teilaussagen weiterhin an der automatischen Quellenprüfung."
+  },
+  "mentalModel": "Rohe Meldespitzen trennen Arzneischäden erst dann vom Krankheitsrauschen, wenn Kontextprofile und Studienabgleiche zusammenwirken.",
+  "sources": [
+    {
+      "name": "Sholehrasa, H., Xu, X., Raza, S., Caragea, D., Shaukat, M. T., Anwer, F., & Jaberi-Douraki, M. (2026, December 24). Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers. arXiv (Accepted at IEEE BigData 2026).",
+      "type": "Begutachteter Konferenzbeitrag",
+      "url": "https://arxiv.org/abs/2612.41316v1"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-645",
+  "translationKey": "last-place-memory-bounded-net-loss-coding-agents-2026",
+  "lang": "de",
+  "slug": "speicher-als-letztes-mittel-begrenzt-fehlerverluste-bei-coding-agenten",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "gundemTitle": "falsche speicher-patches senken coding-agenten um 44 % ohne verlustbudget",
+  "title": "Verlustbudgets verhindern, dass Agenten-Speicher gelösten Code zerstört",
+  "subtitle": "Früh eingeblendete Alt-Patches drücken Lösungsraten um 44 % bis 78 %, während Speicherabruf erst nach Testfehlern Verluste streng deckelt.",
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Yildiz Technical University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Neue Studie misst Schaden fehlerhafter Speicher-Einträge im Code",
+      "detail": "Vor dem Erstversuch gezeigte Fehl-Patches senkten HumanEvalFix-Erfolge bei kleinen Modellen um bis zu 78 %."
+    },
+    "commoditized": {
+      "headline": "Ähnliche Altlösungen standardmäßig in jeden ersten Prompt laden",
+      "detail": "Selbst der Patch der ähnlichsten Nachbarfunktion drückte gelöste Aufgaben um 23 % bei Qwen3.5-4B und 42 % bei 1.5B."
+    },
+    "newValue": {
+      "headline": "Erst speicherfreie Versuche, dann budgetierter Letztversuch",
+      "detail": "Speicher nur nach Fehlschlägen brachte +0,461 MBPP+-Lösungen pro Fehler und begrenzte Maximalverluste."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Entwicklungsteams speisen alte Bugfix-Tickets oft direkt in den ersten Prompt von Coding-Agenten ein. Eine neue [Studie zum Agenten-Speicher](https://arxiv.org/abs/2612.41406v1) belegt, dass unpassende Einträge regelmäßig Aufgaben ruinieren, die das Modell allein gelöst hätte.",
+      "Erst speicherfrei zu arbeiten und ein Altdokument nur nach gescheiterten Tests unter einem vorab gesetzten Verlustbudget einzublenden, begrenzte den Maximalverlust auf 4,0 statt 30,8 Funktionen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Über 108 HumanEvalFix-Funktionen senkte ein fehlerhafter Patch vor dem ersten Lauf die Erfolgsquote um 44 % bei Qwen3.5-4B (56,5 % auf 31,5 %) und 78 % bei Qwen2.5-1.5B (33,3 % auf 7,4 %). Selbst der Fix der ähnlichsten Funktion kostete 23 % beziehungsweise 42 %.",
+      "Der Autor schützt Basiserfolge, indem er erst saubere Läufe und Wiederholungen erzwingt. Nur wenn alle Tests scheitern, folgt ein sauberer Letztversuch mit einem Datensatz unter einem Verlustkonto bis zur menschlichen oder verdeckten Prüfung.",
+      "Auf 274 MBPP+-Funktionen brachte das +0,461 gelöste Aufgaben je Fehlversuch, und ein Budget von 5 deckelte Verluste über 400 Abläufe."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Ticket-Abruf bis zum Fehlschlag sauberer Versuche verzögern",
+        "detail": "Erste Coding-Läufe ohne Ähnlichkeitstreffer starten, damit Agenten keine unpassenden Patches in lösbare Aufgaben kopieren."
+      },
+      {
+        "timeframe": "Architektur",
+        "title": "Speichergestützte Patches vor verdeckten Tests kontingentieren",
+        "detail": "Anzahl unbestätigter Speicher-Fixes zwischen menschlichen Reviews oder versteckten Suiten hart begrenzen."
+      }
+    ],
+    "watchOut": "Alle Tests liefen auf offenen 1,5B- und 4B-Modellen ohne Tool-Schleifen; exakte Zugewinne bei großen Cloud-Agenten sind noch ungeprüft."
+  },
+  "mentalModel": "Coding-Agenten sollten Altkorrekturen erst lesen, wenn speicherfreie Versuche scheitern, damit fremde Fehler keine Lösungen verderben.",
+  "sources": [
+    {
+      "name": "Iscan, M. (2026, December 24). Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss. arXiv.",
+      "type": "Preprint-Forschungsarbeit",
+      "url": "https://arxiv.org/abs/2612.41406v1"
+    }
+  ]
+}

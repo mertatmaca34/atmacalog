@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-642",
+  "translationKey": "faers-agentic-pharmacovigilance-hematologic-cancers-2026",
+  "lang": "fr",
+  "slug": "audit-faers-20-7m-rapports-fda-agents-filtrent-signaux-medicaments",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "gundemTitle": "audit de 20,7m de rapports fda: les pics statistiques ratent les essais",
+  "title": "L'audit de 20,7M de rapports FDA filtre le bruit de pharmacovigilance par agents",
+  "subtitle": "Les pics statistiques d'effets indésirables coïncident rarement avec la littérature clinique, poussant les équipes vers une vérification multi-agents.",
+  "sourcePlatforms": [
+    "arXiv q-bio.QM",
+    "IEEE BigData 2026"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Une étude IEEE BigData 2026 audite 5 223 signaux en oncologie",
+      "detail": "Les chercheurs couplent DuckDB sur 20,7M de rapports FAERS avec deux agents interrogeant PubMed et ClinicalTrials.gov."
+    },
+    "commoditized": {
+      "headline": "Trier les alertes médicamenteuses par simple disproportion statistique",
+      "detail": "Les preuves cliniques externes montrent une corrélation quasi nulle avec l'intensité des scores ROR, PRR ou EBGM."
+    },
+    "newValue": {
+      "headline": "Profilage déterministe en six axes et corroboration par agents",
+      "detail": "La validation automatique aboutit sur 99,9 % des 5 223 signaux tout en isolant les lacunes documentaires."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La pharmacovigilance génère chaque année des milliers d'alertes à partir des déclarations FDA, mais les pics bruts ne disent pas si des essais cliniques les confirment. Des chercheurs de Kansas State University et de la Cleveland Clinic ont bâti un [pipeline agentique](https://arxiv.org/abs/2612.41316v1) sur 20,7 millions de dossiers FAERS.",
+      "Sur 5 223 signaux candidats dans le myélome, la leucémie et le lymphome, 99,9 % ont passé la validation automatisée. La littérature externe étaye 41,3 % à 43,5 % des liens principaux, sans corrélation notable avec la force statistique brute."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Le criblage classique s'appuie sur des ratios comme ROR et EBGM pour repérer les déclarations fréquentes. En hématologie maligne, la gravité des pathologies et les polythérapies faussent ces signaux et saturent les analystes.",
+      "L'équipe a converti 112,85 GiB de JSON en 177,88 GiB de fichiers Parquet et DuckDB contre environ 477 GiB sous PostgreSQL, exécutant les requêtes clés sous 0,9 seconde. Six modules déterministes ont profilé temporalité, comédications et notices FDA avant l'analyse par deux agents GPT-6-Luna.",
+      "Si 41,3 % à 43,5 % des signaux reçoivent un appui bibliographique, 54,6 % à 56,8 % restent non évaluables faute d'études spécifiques."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce Mois",
+        "title": "Ne plus classer les signaux par seule disproportion statistique",
+        "detail": "Enrichir chaque alerte avec le contexte pathologique, les comédications et les notices avant toute revue clinique."
+      },
+      {
+        "timeframe": "Architecture",
+        "title": "Encadrer les agents de revue par des contrôles déterministes",
+        "detail": "Imposer une validation automatique des chiffres et citations afin d'éviter toute extrapolation causale infondée."
+      }
+    ],
+    "watchOut": "Entre 5,7 % et 10,0 % des dossiers validés comportaient encore des énoncés isolés recalés au contrôle d'ancrage complet."
+  },
+  "mentalModel": "Les pics de déclaration ne séparent le risque médicamenteux du bruit clinique qu'avec un contexte structuré et une vérification bibliographique.",
+  "sources": [
+    {
+      "name": "Sholehrasa, H., Xu, X., Raza, S., Caragea, D., Shaukat, M. T., Anwer, F., & Jaberi-Douraki, M. (2026, December 24). Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers. arXiv (Accepted at IEEE BigData 2026).",
+      "type": "Article de Conférence à Comité de Lecture",
+      "url": "https://arxiv.org/abs/2612.41316v1"
+    }
+  ]
+}
