@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-640",
+  "translationKey": "embodiedperf-gpu-coexecution-runtime-robotics-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.RO",
+    "Columbia University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "embodiedperf-ve-policy-backbone-robot-kontrol-gecikmesini-5-8-kat-azaltiyor",
+  "gundemTitle": "policy backbone ortak gpu uzerindeki robot gecikmesini 5,8 kat dusurdu",
+  "title": "EmbodiedPerf ortak GPU çakışmasını ortaya çıkardı, robot tepki gecikmesi 5,8 kat düştü",
+  "subtitle": "Üst düzey görsel planlama ile denge kontrolünü aynı GPU'da koordine etmek insansı iniş başarısını 50 denemede 28'den 47'ye taşıdı.",
+  "shift": {
+    "trigger": {
+      "headline": "Columbia, Georgia Tech ve Harvard ortak EmbodiedPerf paketini yayınladı",
+      "detail": "Görev bazlı gecikme ve enerji ölçümünü standartlaştırıp paylaşımlı GPU için Policy Backbone çalışma zamanını sundu."
+    },
+    "commoditized": {
+      "headline": "Robot modellerinin hızını tek başına yalıtılmış testlerle ölçmek",
+      "detail": "Tekil hız ölçümleri, planlayıcı ile kontrolcü aynı GPU'yu paylaştığında oluşan denge gecikmelerini gizliyor."
+    },
+    "newValue": {
+      "headline": "Policy Backbone ile çakışmasız GPU zamanlaması",
+      "detail": "Jetson Thor'da P99 kontrol gecikmesini 5,8 kat azaltıp kapalı devre iniş başarısını 28/50'den 47/50'ye çıkardı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Columbia, Georgia Tech ve Harvard araştırmacıları [EmbodiedPerf](https://arxiv.org/abs/2612.40954) çalışmasıyla, robotlardaki tekil model testlerinin üst düzey planlayıcı ile denge kontrolcüsü arasındaki GPU çakışmasını gizlediğini gösterdi.",
+      "Geliştirilen Policy Backbone çalışma zamanı GPU paylaşımını düzenleyerek Jetson Thor'da kontrol P99 gecikmesini 5,8 kat düşürdü ve insansı robot iniş başarısını 50 denemede 28'den 47'ye çıkardı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Modern robotlar OpenHLM gibi ağır görsel dil planlayıcılarını SONIC gibi hızlı tam vücut kontrolcüleriyle aynı kart üzerinde çalıştırıyor. GPU paylaşımı koordine edilmediğinde planlama çağrıları kritik denge döngüsünü geciktiriyor.",
+      "EmbodiedPerf tek tip görev ölçüm sözleşmesinin yanında optimizasyon etkilerini gecikmede %11,2 ve enerjide %3,1 hata payı içinde öngören bir performans modeli sunuyor.",
+      "Policy Backbone alttaki modelleri değiştirmeden P99 kontrol tepki süresini NVIDIA Jetson Thor'da 5,8 kat, H100'de 3,0 kat ve Jetson Orin'de 2,8 kat iyileştirdi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Ortak GPU yükü altında kontrol döngüsü P99 gecikmesini ölçün",
+        "detail": "Tekil kare hızı yerine görsel model ve motor kontrolü aynı anda çalışırken oluşan kuyruk gecikmelerini izleyin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Gerçek zamanlı kontrol çekirdeklerine GPU önceliği tanımlayın",
+        "detail": "Uç cihazlarda ağır akıl yürütme çağrılarının denge kontrolünü bekletmesini önleyen zamanlama katmanı kurun."
+      }
+    ],
+    "watchOut": "28'den 47'ye çıkan iniş başarısı kapalı devre benzetimde ölçüldü; gerçek eyleyici donanımında ayrıca doğrulanması gerekiyor."
+  },
+  "mentalModel": "Robot modellerini tek başına ölçmek, planlayıcı ile denge kontrolcüsü aynı GPU'da çakıştığında doğan gecikmeyi gizliyor.",
+  "sources": [
+    {
+      "name": "Zhang, Y., Qian, J., Zhu, Y., Wang, Z., Jabbour, J., & Wan, Z. (2026, December 24). From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf. arXiv.",
+      "type": "Araştırma Ön Baskısı",
+      "url": "https://arxiv.org/abs/2612.40954"
+    }
+  ]
+}

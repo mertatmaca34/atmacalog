@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-637",
+  "translationKey": "masif-multi-agent-information-flow-control-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "medicine",
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "IEEE SaTML 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "masif-bloque-infection-de-prompts-entre-agents-par-tracage-global",
+  "gundemTitle": "masif reduit infection de prompts entre agents de 61,2% a 0,6%",
+  "title": "MASIF stoppe les infections entre agents là où les défenses locales cèdent",
+  "subtitle": "Le contrôle isolé perd ses marqueurs au passage de relais ; le suivi global ramène le succès des attaques près de zéro.",
+  "shift": {
+    "trigger": {
+      "headline": "Un article IEEE SaTML 2027 expose la faille des relais multi-agents",
+      "detail": "FIDES échoue entre agents, alors que MASIF limite les attaques entre 0,0% et 0,6% sur trois modèles ouverts."
+    },
+    "commoditized": {
+      "headline": "Protéger chaque agent séparément contre les injections externes",
+      "detail": "Le marquage local disparaît dès qu’un sous-agent résume un document piégé pour un collègue privilégié."
+    },
+    "newValue": {
+      "headline": "Stockage global par références opaques et frontières typées",
+      "detail": "Bloquer le texte libre externe hors des contextes sensibles réduit l’infection à zéro avec des règles d’arguments."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs de RWTH Aachen montrent que les [défenses mono-agent](https://arxiv.org/abs/2612.37946) cèdent dès que plusieurs assistants s’échangent des messages, car l’étiquette de donnée non fiable disparaît au transfert.",
+      "Sur 14 715 exécutions de leur banc Massette, l’architecture MASIF maintient les attaques à 0,0% dans huit cas sur neuf et à 0,6% en clinique."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Des approches comme FIDES ou CaMeL bloquent l’injection de prompts au sein d’un outil unique. En revanche, lorsqu’un assistant secondaire lit une page piégée et transmet un compte rendu, l’agent destinataire traite ce message comme fiable.",
+      "MASIF empêche tout texte externe brut d’atteindre le contexte d’un agent privilégié. Les agents s’échangent des références opaques via un registre partagé, et les agents non fiables passent par des schémas stricts.",
+      "En ajoutant une règle d’intégrité sur les outils médicaux avec Gemma-4-31B, les attaques tombent de 3 sur 509 à 0 sur 487, pour seulement 4 blocages sur 105 tâches saines."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Auditer la confiance entre agents de la chaîne",
+        "detail": "Ne plus considérer les messages venus d’agents lecteurs de web ou de fichiers comme des consignes fiables."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Isoler les données externes par références opaques",
+        "detail": "Mettre en place des schémas typés entre rôles et vérifier l’intégrité avant chaque écriture critique."
+      }
+    ],
+    "watchOut": "Le contrôle strict sur les outils cliniques a bloqué 3,8% des cas légitimes tirés directement de résultats de laboratoire."
+  },
+  "mentalModel": "Une défense conçue pour un seul agent cède au premier relais si la traçabilité des données s’arrête à sa frontière.",
+  "sources": [
+    {
+      "name": "Flüh, M., Erdönmez, T., Lohmöller, J., Kim, S.-Y., Geisler, S., Truhn, D., Wehrle, K., & Pennekamp, J. (2026, December 22). Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems. arXiv.",
+      "type": "Publication Acceptée (IEEE SaTML 2027)",
+      "url": "https://arxiv.org/abs/2612.37946"
+    }
+  ]
+}

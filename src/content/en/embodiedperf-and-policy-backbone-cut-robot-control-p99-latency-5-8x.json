@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-640",
+  "translationKey": "embodiedperf-gpu-coexecution-runtime-robotics-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.RO",
+    "Columbia University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "embodiedperf-and-policy-backbone-cut-robot-control-p99-latency-5-8x",
+  "gundemTitle": "policy backbone cuts robot control p99 latency 5.8x on shared gpus",
+  "title": "EmbodiedPerf Shows Shared GPU Contention Breaks Robot Control and Cuts P99 5.8x",
+  "subtitle": "Coordinating high-level vision policies and low-level controllers on one GPU boosts humanoid landings from 28 to 47 of 50 trials.",
+  "shift": {
+    "trigger": {
+      "headline": "Columbia, Georgia Tech, and Harvard release EmbodiedPerf suite",
+      "detail": "Standardizes task-level latency and energy contracts alongside Policy Backbone GPU scheduling across edge and server hardware."
+    },
+    "commoditized": {
+      "headline": "Benchmarking standalone robot model inference speeds in isolation",
+      "detail": "Standalone inference metrics hide severe control tail delays when high-level planners contend for the same GPU."
+    },
+    "newValue": {
+      "headline": "Interference-aware GPU co-execution with Policy Backbone",
+      "detail": "Cuts control P99 latency up to 5.8x on Jetson Thor and lifts closed-loop humanoid landings from 28/50 to 47/50."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers from Columbia University, Georgia Tech, and Harvard released [EmbodiedPerf](https://arxiv.org/abs/2612.40954), showing that standalone model benchmarks miss GPU contention between high-level robot policies and low-level balance controllers.",
+      "Their Policy Backbone runtime coordinates shared GPU execution, cutting control P99 latency up to 5.8x on Jetson Thor and lifting humanoid landing success from 28 to 47 of 50 trials."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Robots increasingly run heavy vision-language planners like OpenHLM alongside fast whole-body controllers like SONIC on a single onboard chip. Uncoordinated GPU sharing stalls critical control loops even when average model throughput looks healthy.",
+      "EmbodiedPerf pairs a unified task-level measurement contract with a performance model that predicts optimization impacts within 11.2% for latency and 3.1% for energy.",
+      "Across hardware targets, Policy Backbone reduced control P99 response times by up to 5.8x on NVIDIA Jetson Thor, 3.0x on H100, and 2.8x on Jetson Orin without modifying underlying policies."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Measure control-loop P99 latency during planner co-execution",
+        "detail": "Stop relying on standalone policy FPS numbers and profile tail delays when vision planners and controllers share a GPU."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Add priority GPU scheduling between planners and controllers",
+        "detail": "Isolate or schedule high-frequency motor-control kernels ahead of high-level reasoning calls on edge robotics hardware."
+      }
+    ],
+    "watchOut": "The 28-to-47 landing jump comes from closed-loop simulation, so teams still need physical hardware validation on target actuators."
+  },
+  "mentalModel": "Isolated inference benchmarks hide GPU contention that stalls robot balance loops until planner and controller share a coordinated schedule.",
+  "sources": [
+    {
+      "name": "Zhang, Y., Qian, J., Zhu, Y., Wang, Z., Jabbour, J., & Wan, Z. (2026, December 24). From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf. arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.40954"
+    }
+  ]
+}

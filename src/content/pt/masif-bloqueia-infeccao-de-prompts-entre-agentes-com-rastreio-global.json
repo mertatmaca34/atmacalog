@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-637",
+  "translationKey": "masif-multi-agent-information-flow-control-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "medicine",
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "IEEE SaTML 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "masif-bloqueia-infeccao-de-prompts-entre-agentes-com-rastreio-global",
+  "gundemTitle": "masif reduz infeccao entre agentes de 61,2% para ate 0,6%",
+  "title": "MASIF barra infecção entre agentes onde proteções locais falham",
+  "subtitle": "Controles isolados perdem rótulos de risco na troca de mensagens; rastreio global reduz ataques a quase zero.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudo da IEEE SaTML 2027 expõe falhas no repasse entre agentes",
+      "detail": "Defesas locais como FIDES falham entre agentes, enquanto o MASIF mantém ataques entre 0,0% e 0,6%."
+    },
+    "commoditized": {
+      "headline": "Filtrar injeções apenas dentro de cada agente individual",
+      "detail": "O rastreio local perde efeito quando um auxiliar resume dados externos para um colega com privilégios."
+    },
+    "newValue": {
+      "headline": "Armazenamento global com referências opacas e esquemas rígidos",
+      "detail": "Impedir texto externo livre em contextos privilegiados zera ataques ao validar argumentos nas ferramentas."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores da RWTH Aachen mostraram que [defesas de agente único](https://arxiv.org/abs/2612.37946) falham quando assistentes trocam mensagens, pois o rótulo de origem não confiável se perde no caminho.",
+      "Em 14.715 execuções no novo benchmark Massette, a arquitetura MASIF manteve ataques em 0,0% em oito de nove cenários e em 0,6% na área clínica."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Sistemas como FIDES e CaMeL contêm injeções de prompt dentro de um único assistente. Porém, se um subagente lê um documento adulterado e envia um resumo ao colega, o receptor trata a mensagem interna como segura.",
+      "O MASIF impede que texto externo chegue ao contexto de agentes privilegiados. Os participantes trocam referências opacas em um repositório global, e agentes sem confiança só falam por esquemas fechados.",
+      "Ao exigir checagem de integridade em ferramentas médicas com Gemma-4-31B, os ataques caíram de 3 em 509 para 0 em 487 testes, travando só 4 de 105 tarefas legítimas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Revisar confiança nos canais entre agentes",
+        "detail": "Tratar resumos vindos de agentes que leem páginas web ou laudos externos como dados não confiáveis."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Adotar referências opacas e validação de esquema",
+        "detail": "Manter textos externos fora do prompt privilegiado e exigir integridade antes de ações sensíveis."
+      }
+    ],
+    "watchOut": "Regras rígidas nos argumentos bloquearam 3,8% das execuções médicas válidas quando o dado vinha direto de exames."
+  },
+  "mentalModel": "Proteções pensadas para um agente falham em equipe se os rótulos de origem não cruzarem cada troca de mensagem.",
+  "sources": [
+    {
+      "name": "Flüh, M., Erdönmez, T., Lohmöller, J., Kim, S.-Y., Geisler, S., Truhn, D., Wehrle, K., & Pennekamp, J. (2026, December 22). Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems. arXiv.",
+      "type": "Artigo Aceito (IEEE SaTML 2027)",
+      "url": "https://arxiv.org/abs/2612.37946"
+    }
+  ]
+}

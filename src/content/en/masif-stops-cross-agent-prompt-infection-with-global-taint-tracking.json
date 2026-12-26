@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-637",
+  "translationKey": "masif-multi-agent-information-flow-control-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "medicine",
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "IEEE SaTML 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "masif-stops-cross-agent-prompt-infection-with-global-taint-tracking",
+  "gundemTitle": "masif cuts cross-agent prompt infection from 61.2% to 0.6%",
+  "title": "MASIF Stops Multi-Agent Prompt Infection Where Single-Agent Defenses Break",
+  "subtitle": "Single-agent information-flow controls lose taint labels at handoffs, letting attacks hit 61.2% until global tracking cuts them near zero.",
+  "shift": {
+    "trigger": {
+      "headline": "IEEE SaTML 2027 paper exposes multi-agent information-flow leaks",
+      "detail": "Single-agent defenses like FIDES lose untrusted labels across inter-agent messages, while MASIF keeps attacks at 0.0% to 0.6%."
+    },
+    "commoditized": {
+      "headline": "Wrapping individual agents with local prompt-injection filters",
+      "detail": "Local taint tracking breaks as soon as a compromised helper agent summarizes external data for a privileged peer."
+    },
+    "newValue": {
+      "headline": "Global variable stores with opaque references and schema boundaries",
+      "detail": "Keeping raw untrusted strings out of privileged context windows cuts cross-agent infections to zero with sink integrity rules."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Security researchers at RWTH Aachen showed that [single-agent prompt defenses](https://arxiv.org/abs/2612.37946) fail once AI assistants pass messages to each other, because untrusted labels vanish at the boundary.",
+      "Across 14,715 runs on their new Massette benchmark, their MASIF architecture kept cross-agent attacks at 0.0% in eight of nine model-suite pairs and 0.6% on medical tasks."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Teams often rely on tools like FIDES or CaMeL to block indirect prompt injection inside a single assistant. When an unprivileged helper agent reads a poisoned lab report or web page and forwards a message, the receiving agent treats that summary as trusted.",
+      "MASIF prevents raw external text from ever entering a trusted agent prompt. Agents pass opaque variable references backed by a global store, while untrusted workers communicate only through strict schema boundaries.",
+      "Adding an argument integrity rule on sensitive medical recording tools dropped remaining attack success on Gemma-4-31B from 3 of 509 runs to 0 of 487, blocking only 4 of 105 benign tasks."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit trust labels on inter-agent message channels",
+        "detail": "Treat summaries arriving from web-reading or document-parsing subagents as tainted rather than trusted instructions."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Route untrusted agent outputs through typed schemas",
+        "detail": "Pass external blobs by reference and enforce integrity checks before privileged tools write records or send messages."
+      }
+    ],
+    "watchOut": "Strict argument integrity gates blocked 3.8% of clean clinical runs when agents derived diagnoses directly from untrusted lab text."
+  },
+  "mentalModel": "Prompt defenses built for one agent fail across agent handoffs unless taint labels and schemas span the whole system.",
+  "sources": [
+    {
+      "name": "Flüh, M., Erdönmez, T., Lohmöller, J., Kim, S.-Y., Geisler, S., Truhn, D., Wehrle, K., & Pennekamp, J. (2026, December 22). Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems. arXiv.",
+      "type": "Peer-Reviewed Paper (IEEE SaTML 2027)",
+      "url": "https://arxiv.org/abs/2612.37946"
+    }
+  ]
+}

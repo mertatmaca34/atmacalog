@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-640",
+  "translationKey": "embodiedperf-gpu-coexecution-runtime-robotics-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.RO",
+    "Columbia University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "embodiedperf-reduz-latencia-p99-de-controle-robotico-em-5-8x",
+  "gundemTitle": "policy backbone reduz em 5,8x latencia p99 em controle robotico",
+  "title": "EmbodiedPerf expõe disputas de GPU em robôs e corta latência P99 em 5,8x",
+  "subtitle": "Coordenar visão e controle motor na mesma GPU eleva pousos humanoides de 28 para 47 em 50 tentativas.",
+  "shift": {
+    "trigger": {
+      "headline": "Columbia, Georgia Tech e Harvard lançam suíte EmbodiedPerf",
+      "detail": "Padroniza latência e energia por tarefa e apresenta o runtime Policy Backbone para GPUs compartilhadas."
+    },
+    "commoditized": {
+      "headline": "Medir inferência de políticas robóticas de forma isolada",
+      "detail": "Métricas soltas escondem travamentos de controle quando o planejador disputa a mesma GPU embarcada."
+    },
+    "newValue": {
+      "headline": "Escalonamento coordenado de GPU com Policy Backbone",
+      "detail": "Corta a latência P99 em até 5,8x na Jetson Thor e eleva pousos bem-sucedidos de 28/50 para 47/50."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores de Columbia, Georgia Tech e Harvard mostraram com o [EmbodiedPerf](https://arxiv.org/abs/2612.40954) que testes isolados escondem disputas de GPU entre políticas visuais e controladores de equilíbrio.",
+      "O runtime Policy Backbone coordena o uso compartilhado da GPU, cortando o P99 de controle em até 5,8x na Jetson Thor e elevando pousos de 28 para 47 em 50 testes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Robôs modernos executam planejadores pesados como OpenHLM ao lado de controladores rápidos como SONIC em um único chip. Sem coordenação, chamadas visuais atrasam o loop motor em momentos críticos.",
+      "O EmbodiedPerf traz um contrato único de medição por tarefa e um modelo que prevê latência e energia com erros máximos de 11,2% e 3,1%.",
+      "Em hardware real, o Policy Backbone reduziu o P99 de controle em até 5,8x na Jetson Thor, 3,0x na H100 e 2,8x na Jetson Orin."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir latência P99 do controle sob carga compartilhada",
+        "detail": "Avaliar atrasos de cauda no controlador enquanto o planejador visual usa a mesma GPU, além do FPS isolado."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Adotar prioridade de GPU para malhas de controle motor",
+        "detail": "Separar ou coordenar filas de execução para impedir que inferência pesada trave respostas em tempo real."
+      }
+    ],
+    "watchOut": "O salto de 28 para 47 pousos ocorreu em simulação fechada e ainda exige validação física nos atuadores reais."
+  },
+  "mentalModel": "Testar modelos robóticos isoladamente esconde a disputa por GPU que atrasa o equilíbrio até que um escalonador coordene ambos.",
+  "sources": [
+    {
+      "name": "Zhang, Y., Qian, J., Zhu, Y., Wang, Z., Jabbour, J., & Wan, Z. (2026, December 24). From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf. arXiv.",
+      "type": "Pré-print de Pesquisa",
+      "url": "https://arxiv.org/abs/2612.40954"
+    }
+  ]
+}

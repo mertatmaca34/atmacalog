@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-640",
+  "translationKey": "embodiedperf-gpu-coexecution-runtime-robotics-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.RO",
+    "Columbia University"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "embodiedperf-und-policy-backbone-senken-roboter-p99-latenz-um-5-8x",
+  "gundemTitle": "policy backbone senkt roboter-kontrolllatenz p99 um bis zu 5,8x",
+  "title": "EmbodiedPerf zeigt GPU-Konflikte in Robotern und senkt P99-Latenz um 5,8x",
+  "subtitle": "Koordinierte GPU-Ausführung von Planer und Steuerung hebt Humanoid-Landungen von 28 auf 47 von 50 Versuchen.",
+  "shift": {
+    "trigger": {
+      "headline": "Columbia, Georgia Tech und Harvard veröffentlichen EmbodiedPerf",
+      "detail": "Standardisiert Aufgaben-Latenz sowie Energie und koordiniert geteilte GPUs über die Runtime Policy Backbone."
+    },
+    "commoditized": {
+      "headline": "Isolierte Einzelmessungen von Robotik-Modellen ohne Systemlast",
+      "detail": "Reine Inferenzwerte verdecken starke Verzögerungsspitzen, sobald mehrere Steuerungen um dieselbe GPU ringen."
+    },
+    "newValue": {
+      "headline": "Konfliktfreie GPU-Planung mit Policy Backbone auf Robotik-Chips",
+      "detail": "Verkürzt P99-Reaktionszeiten auf Jetson Thor bis zu 5,8-fach und steigert Landeerfolge von 28/50 auf 47/50."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende von Columbia, Georgia Tech und Harvard zeigen mit [EmbodiedPerf](https://arxiv.org/abs/2612.40954), dass isolierte Modelltests GPU-Engpässe zwischen Planungs-KI und schneller Bewegungssteuerung übersehen.",
+      "Ihre Runtime Policy Backbone stimmt gemeinsame GPU-Zugriffe ab, senkt die P99-Kontrolllatenz auf Jetson Thor bis zu 5,8-fach und hebt Humanoid-Landungen von 28 auf 47 von 50."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Autonome Roboter betreiben oft schwere Sprach-Bild-Modelle wie OpenHLM parallel zu schnellen Ganzkörper-Reglern wie SONIC auf einem Bordchip. Ohne Koordination blockieren hohe Rechenspitzen die Balance-Schleife.",
+      "EmbodiedPerf definiert einheitliche Aufgaben-Metriken und liefert ein Leistungsmodell, das Latenz- und Energieeffekte auf 11,2% beziehungsweise 3,1% genau vorhersagt.",
+      "Policy Backbone drückte die P99-Kontrolllatenz ohne Modellumbau um bis zu 5,8x auf Jetson Thor, 3,0x auf H100 und 2,8x auf Jetson Orin."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Kontroll-Latenz P99 im Parallelbetrieb messen",
+        "detail": "Steuerschleifen nicht isoliert testen, sondern Verzögerungsspitzen bei aktiver Planer-Last erfassen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "GPU-Scheduling zugunsten der Echtzeitsteuerung einführen",
+        "detail": "Niedrigstufige Regelkreise über koordinierte Laufzeiten gegenüber schweren Policy-Aufrufen priorisieren."
+      }
+    ],
+    "watchOut": "Der Sprung von 28 auf 47 Landungen stammt aus geschlossener Simulation und ersetzt keine physischen Hardwaretests."
+  },
+  "mentalModel": "Isolierte Modell-Benchmarks verschleiern GPU-Staus, die Roboter im Betrieb aus dem Gleichgewicht bringen, bis Laufzeiten sie koordinieren.",
+  "sources": [
+    {
+      "name": "Zhang, Y., Qian, J., Zhu, Y., Wang, Z., Jabbour, J., & Wan, Z. (2026, December 24). From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf. arXiv.",
+      "type": "Forschungs-Preprint",
+      "url": "https://arxiv.org/abs/2612.40954"
+    }
+  ]
+}
