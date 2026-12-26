@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-649",
+  "translationKey": "clinevolve-safety-gated-clinical-agents-2026",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv",
+    "Clinical AI Safety"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Xi, S., Hu, S., Wang, S., Safari, M., Hu, M., Xie, Q., Yang, C., del Balzo, L., Chen, Z., & Yang, X. (2026, 24 décembre). Beyond target-score optimization: Safety-gated recursive self-improvement of clinical AI agents (arXiv:2612.41292v1). arXiv.",
+      "type": "Prépublication Clinique",
+      "url": "https://arxiv.org/abs/2612.41292v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "clinevolve-reduit-erreurs-cliniques-avec-sas-de-securite",
+  "gundemTitle": "clinevolve abaisse les erreurs cliniques a 23,3 % sous sas de securite",
+  "title": "ClinEvolve réduit les erreurs de protocole clinique grâce à des sas de sécurité",
+  "subtitle": "Sur 2 400 cas abdominaux aigus, les agents auto-modifiants n'ont évité les régressions qu'en validant chaque retouche sur dossiers réservés.",
+  "shift": {
+    "trigger": {
+      "headline": "ClinEvolve teste l'auto-réparation d'agents cliniques sur 2 400 patients",
+      "detail": "Un méta-agent isolé ne valide une réécriture clinique ou de son propre code qu'après passage sur cohorte réservée."
+    },
+    "commoditized": {
+      "headline": "L'optimisation aveugle sur score moyen en IA médicale",
+      "detail": "Retirer les sas augmente le score brut mais double presque la part de décisions justes devenues fausses."
+    },
+    "newValue": {
+      "headline": "Des mises à jour bornées par la régression sur cohortes indépendantes",
+      "detail": "La recherche guidée par lignage réduit les erreurs de 32,6 % à 23,3 % tout en contenant les nouveaux écarts."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs ont présenté [ClinEvolve](https://arxiv.org/abs/2612.41292v1), un cadre isolé où un agent clinique réécrit ses règles de décision et son propre module de correction uniquement si des dossiers patients réservés valident le changement.",
+      "Sur 2 400 urgences abdominales, ce contrôle a ramené les écarts aux protocoles de 32,6 % à 23,3 %, alors que supprimer les sas doublait presque les nouvelles erreurs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Laisser un agent médical se corriger comporte un piège : réparer une erreur peut casser d'autres cas sans alerte. Avec sas de sécurité et archive de versions, ClinEvolve a contenu les nouvelles erreurs à 10,1 %, proche des 9,7 % de variance d'un agent inchangé.",
+      "L'équipe a vérifié que le mécanisme de correction progressait lui aussi. Même après suppression des programmes spécialisés, le module réécrit a réduit les erreurs d'un agent neuf de 10,5 points contre 7,3 pour l'original, et a tenu sur un autre modèle comme en environnement DSE."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce Mois-ci",
+        "title": "Imposer des tests de non-régression sur les agents cliniques",
+        "detail": "Mesurer combien de cas auparavant corrects basculent en erreur avant de déployer toute révision de prompt ou de règle."
+      },
+      {
+        "timeframe": "T1 2027",
+        "title": "Tester la généralisation sur des pathologies écartées",
+        "detail": "Vérifier que les améliorations tiennent sur des maladies absentes du jeu de réglage avant toute expérimentation hospitalière."
+      }
+    ],
+    "watchOut": "Ce travail reste une prépublication arXiv sur données rétrospectives et simulateur DSE, sans essai clinique prospectif."
+  },
+  "mentalModel": "Un agent médical auto-évolutif doit être jugé aux décisions sûres qu'il casse lors d'une retouche, pas au seul score moyen."
+}

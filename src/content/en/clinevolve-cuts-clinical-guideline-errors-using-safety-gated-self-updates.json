@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-649",
+  "translationKey": "clinevolve-safety-gated-clinical-agents-2026",
+  "editorId": "selin-med",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "medicine",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv",
+    "Clinical AI Safety"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Xi, S., Hu, S., Wang, S., Safari, M., Hu, M., Xie, Q., Yang, C., del Balzo, L., Chen, Z., & Yang, X. (2026, December 24). Beyond target-score optimization: Safety-gated recursive self-improvement of clinical AI agents (arXiv:2612.41292v1). arXiv.",
+      "type": "Preprint Clinical Benchmark",
+      "url": "https://arxiv.org/abs/2612.41292v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "clinevolve-cuts-clinical-guideline-errors-using-safety-gated-self-updates",
+  "gundemTitle": "clinevolve cuts clinical guideline errors to 23.3% with held-out safety gates",
+  "title": "ClinEvolve Cuts Clinical Guideline Errors With Held-Out Safety Gates",
+  "subtitle": "Across 2,400 acute abdominal cases, self-modifying clinical agents reduced guideline mistakes only when held-out patient checks blocked regressions.",
+  "shift": {
+    "trigger": {
+      "headline": "ClinEvolve tests safety-gated clinical agent self-repair across 2,400 cases",
+      "detail": "A sandboxed meta-agent updates clinical code and its own repair rules only after passing held-out patient gates."
+    },
+    "commoditized": {
+      "headline": "Unconstrained target-score hill climbing on medical agent prompts",
+      "detail": "Dropping safety gates raised raw target gains but nearly doubled newly broken treatment decisions on existing cases."
+    },
+    "newValue": {
+      "headline": "Regression-bounded self-improvement audited on held-out clinical cohorts",
+      "detail": "Lineage-guided search cuts errors from 32.6% to 23.3% while holding new errors near baseline run-to-run noise."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers introduced [ClinEvolve](https://arxiv.org/abs/2612.41292v1), a sandboxed framework where a clinical AI agent rewrites both its decision code and its own repair procedure only when edits clear safety checks on held-out patients.",
+      "Across 2,400 acute abdominal cases, the gated system cut treatment-guideline errors from 32.6% to 23.3%, whereas removing safety gates nearly doubled newly introduced clinical errors."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Clinical agent updates carry hidden risk because fixing one diagnostic failure can quietly break previously safe cases. With safety gates and version archives active, ClinEvolve kept newly incorrect decisions at 10.1%, close to an unchanged agent's 9.7% rerun noise.",
+      "The researchers also verified that the repair procedure itself improved rather than merely memorizing fixes. Even after wiping every evolved task program, the updated repairer lowered errors in a fresh agent by 10.5 percentage points versus 7.3 for the original, and generalized across backbones, unseen diseases, and an independent EHR simulator."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Add regression gates to clinical prompt and tool updates",
+        "detail": "Track how many previously correct patient cases flip to wrong answers before shipping any medical workflow update."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Evaluate clinical agent edits on held-out disease cohorts",
+        "detail": "Test whether agent tuning generalizes beyond the conditions used during optimization before touching hospital staging."
+      }
+    ],
+    "watchOut": "ClinEvolve is an arXiv preprint tested on retrospective abdominal records and EHR benchmarks, not a prospective hospital trial."
+  },
+  "mentalModel": "Self-improving clinical AI must be judged by the safe decisions an update breaks, not just average score gains."
+}

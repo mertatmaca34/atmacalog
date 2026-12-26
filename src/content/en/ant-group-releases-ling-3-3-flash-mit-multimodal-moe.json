@@ -1,0 +1,113 @@
+{
+  "id": "SIG-2026-646",
+  "translationKey": "inclusionai-ling-3-3-flash-release-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Ant Group",
+    "Hugging Face",
+    "Artificial Analysis"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "inclusionAI. (2026, December 25). Ling-3.3-flash model card and benchmarks. Hugging Face.",
+      "type": "Official Model Release",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December 26). Artificial Analysis Intelligence Index v5 leaderboard. Artificial Analysis.",
+      "type": "Independent Benchmark Leaderboard",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+  ],
+  "lang": "en",
+  "slug": "ant-group-releases-ling-3-3-flash-mit-multimodal-moe",
+  "gundemTitle": "ant group open-sources ling-3.3-flash hitting 41 on aa index under mit",
+  "title": "Ant Group Releases Ling-3.3-flash: MIT Multimodal MoE Hits 41 on AA Index",
+  "subtitle": "The 560B open-weight model activates 25B parameters per token across a 1M context window and jumps 11 points over its predecessor.",
+  "verdict": {
+    "score": "AA Index 41 · MIT",
+    "label": "Open Multimodal MoE",
+    "summary": "Ling-3.3-flash scores 41 on Artificial Analysis Intelligence Index v5.1.1 under an MIT license, edging out DeepSeek V4.1 Flash (40) and Qwen4 (39).",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5.1",
+        "candidate": "41 (Ling-3.3-flash)",
+        "baseline": "30 (Ling-3.2) · 40 (DeepSeek V4.1)"
+      },
+      {
+        "metric": "Terminal-Bench-Science 0.1",
+        "candidate": "39.0%",
+        "baseline": "19.1% (Ling-3.2-flash)"
+      },
+      {
+        "metric": "AutomationBench-AA",
+        "candidate": "78.7",
+        "baseline": "64.4 (Ling-3.2-flash)"
+      },
+      {
+        "metric": "AA-Omniscience Hallucination",
+        "candidate": "20.8% (34.0% accuracy)",
+        "baseline": "34.7% (31.8% accuracy)"
+      },
+      {
+        "metric": "Weights & License",
+        "candidate": "25B/560B · 1M ctx · MIT",
+        "baseline": "39 (Qwen4) · 37 (Mistral 5 Flash)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "inclusionAI open-sources Ling-3.3-flash and its DSpark drafter on Hugging Face",
+      "detail": "The MIT-licensed release pairs a 560B MoE (25B active) with a 1M context window for text, image, and visual clip tasks."
+    },
+    "commoditized": {
+      "headline": "Closed-weight mid-tier Flash APIs for long-document automation",
+      "detail": "An open MIT checkpoint now beats Qwen4 and matches DeepSeek V4.1 Flash on independent reasoning and workflow suites."
+    },
+    "newValue": {
+      "headline": "Hybrid-linear attention plus speculative DSpark decoding for high throughput",
+      "detail": "Teams can self-host 1M-context multimodal agents while cutting hallucinations by 40% over Ling-3.2-flash."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ant Group's inclusionAI team open-sourced [Ling-3.3-flash](https://huggingface.co/inclusionAI/Ling-3.3-flash) under an MIT license, shipping a native multimodal model for text, image, and video inputs across a 1-million-token context window.",
+      "Without increasing active parameter count, the checkpoint reaches 41 on the [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) Intelligence Index, overtaking DeepSeek V4.1 Flash and Qwen4 for self-hosted agent pipelines."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The architectural lift comes from a 72-layer hybrid-linear MoE stack combining 63 KDA linear-attention layers with 9 compressed sparse attention layers. That layout lets teams process million-token documents and visual streams without blowing past 25B active parameters per token.",
+      "Alongside raw reasoning gains on HLE Diamond and GDP.pdf, AA-Omniscience hallucination rates dropped from 34.7% to 20.8%. Teams planning local deployment still need serious cluster memory: SGLang and vLLM recipes target eight 141GB H200/B200 GPUs or four GB300 nodes, paired with the Ling-3.3-flash-dspark draft model for faster decoding."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark Ling-3.3-flash against current open Flash routers",
+        "detail": "Test the MIT weights on document extraction and multi-step tool tasks where DeepSeek V4.1 Flash or Qwen4 currently sit."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Test SGLang or vLLM with DSpark speculative decoding",
+        "detail": "Measure token throughput and memory headroom across your 1M-context workloads before migrating production queues."
+      }
+    ],
+    "watchOut": "Despite 25B active weights, the 560B total footprint still demands eight 141GB GPUs or four GB300s to serve full 1M-context workloads."
+  },
+  "mentalModel": "Open MIT Flash weights now match top closed mid-tier APIs on million-token reasoning and factual reliability."
+}
