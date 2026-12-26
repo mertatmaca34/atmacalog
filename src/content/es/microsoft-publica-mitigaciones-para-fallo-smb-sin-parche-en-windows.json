@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-654",
+  "translationKey": "microsoft-smb-aes-gmac-nonce-reuse-cve-2026-126983",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Microsoft MSRC",
+    "Samba",
+    "BleepingComputer"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Microsoft Security Response Center. (2026, December 23). ADV260003: Windows SMB signing nonce-reuse vulnerability (CVE-2026-126983). Microsoft.",
+      "type": "Vendor Security Advisory",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003"
+    },
+    {
+      "name": "Metzmacher, S. (2026, December 10). CVE-2026-126983: AES-128-GMAC signing reuses nonces on SMB3 session binds. Samba Security Announcements.",
+      "type": "Protocol Security Advisory",
+      "url": "https://www.samba.org/samba/security/CVE-2026-126983.html"
+    },
+    {
+      "name": "Gatlan, S. (2026, December 24). Microsoft shares mitigations for unpatched Windows SMB flaw. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+    }
+  ],
+  "lang": "es",
+  "slug": "microsoft-publica-mitigaciones-para-fallo-smb-sin-parche-en-windows",
+  "gundemTitle": "microsoft advierte fallo smb sin parche en windows con riesgo de pantalla azul rdma",
+  "title": "Microsoft advierte fallo SMB sin parche en Windows con riesgo en RDMA",
+  "subtitle": "La reutilización de nonces en AES-GMAC permite falsificar firmas sin credenciales, y una mitigación provoca fallos 0x27 en servidores RDMA.",
+  "shift": {
+    "trigger": {
+      "headline": "MSRC ADV260003 alerta sobre CVE-2026-126983 en Windows",
+      "detail": "El fallo en AES-128-GMAC permite a atacantes en red falsificar tráfico SMB 3.1.1 firmado en Windows 23H2+ y Server 2022/2025."
+    },
+    "commoditized": {
+      "headline": "Firma SMB con AES-GMAC por defecto en entornos multicanal",
+      "detail": "Samba eliminó AES-128-GMAC en la versión 4.25.3 tras el hallazgo conjunto con OpenAI Security Research sobre la especificación MS-SMB2."
+    },
+    "newValue": {
+      "headline": "Cifrado SMB obligatorio en nodos RDMA y segmentación del puerto 445",
+      "detail": "Los administradores deben separar nodos RDMA antes de mitigar porque forzar AES-CMAC causa pantallas azules 0x27."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft advirtió en [MSRC ADV260003](https://msrc.microsoft.com/update-guide/vulnerability/ADV260003) sobre un fallo sin parche en SMB 3.1.1 (CVE-2026-126983, CVSS 8.1) donde reutilizar nonces en AES-128-GMAC permite falsificar firmas y modificar archivos sin credenciales.",
+      "Mientras [Samba](https://www.samba.org/samba/security/CVE-2026-126983.html) ya corrigió sus servidores Linux, las [mitigaciones en Windows](https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/) exigen cuidado porque forzar AES-CMAC provoca pantallas azules 0x27 en equipos RDMA."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El problema nace en el propio diseño del protocolo MS-SMB2, reportado por el equipo de Samba y OpenAI Security Research. Al enlazar una sesión SMB a un canal adicional, los identificadores de mensaje vuelven a empezar bajo la misma clave AES-128-GMAC, revelando datos para falsificar peticiones válidas en ataques de intermediario.",
+      "Samba retiró por completo AES-128-GMAC en las versiones 4.25.3, 4.24.10 y 4.23.14, pero Windows 11 23H2+ y Server 2022/2025 siguen esperando parche. Hasta entonces, conviene inventariar los servidores con RDMA aparte y exigir cifrado SMB en lugar de desactivar AES-GMAC."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Separar servidores RDMA y exigir cifrado SMB",
+        "detail": "Aplicar cifrado SMB obligatorio en nodos RDMA para evitar errores 0x27 y limitar el puerto TCP 445 a subredes confiables."
+      },
+      {
+        "timeframe": "Inmediato",
+        "title": "Actualizar Samba Linux a 4.25.3, 4.24.10 o 4.23.14",
+        "detail": "Eliminar configuraciones que fuercen solo AES-128-GMAC en smb.conf para evitar bloqueos de conexión tras el parche."
+      }
+    ],
+    "watchOut": "Exigir cifrado SMB desconecta clientes heredados anteriores a SMB 3.0 y Microsoft aún no dio fecha de parche."
+  },
+  "mentalModel": "Para mitigar el fallo SMB sin parche en Windows hay que aislar los equipos RDMA con cifrado para evitar bloqueos del sistema."
+}

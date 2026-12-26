@@ -1,0 +1,86 @@
+{
+  "id": "SIG-2026-654",
+  "translationKey": "microsoft-smb-aes-gmac-nonce-reuse-cve-2026-126983",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "Microsoft MSRC",
+    "Samba",
+    "BleepingComputer"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Microsoft Security Response Center. (2026, December 23). ADV260003: Windows SMB signing nonce-reuse vulnerability (CVE-2026-126983). Microsoft.",
+      "type": "Vendor Security Advisory",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003"
+    },
+    {
+      "name": "Metzmacher, S. (2026, December 10). CVE-2026-126983: AES-128-GMAC signing reuses nonces on SMB3 session binds. Samba Security Announcements.",
+      "type": "Protocol Security Advisory",
+      "url": "https://www.samba.org/samba/security/CVE-2026-126983.html"
+    },
+    {
+      "name": "Gatlan, S. (2026, December 24). Microsoft shares mitigations for unpatched Windows SMB flaw. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+    }
+  ],
+  "lang": "tr",
+  "slug": "microsoft-yamasiz-windows-smb-acigi-icin-rdma-cokme-uyarisi-paylasti",
+  "gundemTitle": "microsoft yamasiz windows smb acigi icin rdma mavi ekran uyarisi yayinladi",
+  "title": "Microsoft, yamasız Windows SMB açığı için RDMA çökme uyarısı paylaştı",
+  "subtitle": "AES-GMAC hatası ağ üzerinden imzalı dosya işlemlerini taklit ettiriyor; geçici önlemlerden biri RDMA sunucularını mavi ekrana düşürüyor.",
+  "shift": {
+    "trigger": {
+      "headline": "MSRC ADV260003 Windows sistemlerinde CVE-2026-126983 açığını duyurdu",
+      "detail": "Protokol düzeyindeki AES-128-GMAC hatası, Windows 23H2+ ve Server 2022/2025 üzerinde yetkisiz dosya erişimine kapı aralıyor."
+    },
+    "commoditized": {
+      "headline": "Çok kanallı dosya sunucularında varsayılan AES-GMAC imzalaması",
+      "detail": "Samba ekibi ve OpenAI Security Research bildiriminin ardından Samba, 4.25.3 sürümünde AES-128-GMAC desteğini tamamen kaldırdı."
+    },
+    "newValue": {
+      "headline": "RDMA sunucularda zorunlu SMB şifrelemesi ve 445 portu izolasyonu",
+      "detail": "AES-CMAC geçici çözümünün 0x27 mavi ekran hatası vermesi nedeniyle yöneticilerin önce RDMA düğümlerini ayırması gerekiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Microsoft, [MSRC ADV260003](https://msrc.microsoft.com/update-guide/vulnerability/ADV260003) duyurusunda SMB 3.1.1 protokolünde yamasız bir açık (CVE-2026-126983, CVSS 8,1) bulunduğunu ve AES-128-GMAC tek seferlik sayı tekrarının parola olmadan sahte imza üretmeye izin verdiğini açıkladı.",
+      "[Samba](https://www.samba.org/samba/security/CVE-2026-126983.html) Linux sürümlerini yamarken, [Windows önlemleri](https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/) dikkat gerektiriyor; çünkü AES-CMAC seçeneğine zorlamak RDMA donanımlı sistemlerde 0x27 mavi ekran çökmesine yol açıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Samba geliştiricileri ve OpenAI Security Research tarafından raporlanan sorun doğrudan MS-SMB2 protokol tasarımından kaynaklanıyor. Açık bir SMB oturumu ikinci bir ağ kanalına bağlandığında mesaj numaraları aynı AES-128-GMAC anahtarıyla baştan başlıyor ve araya giren saldırganın dosya okuyup değiştirmesini sağlıyor.",
+      "Samba 4.25.3, 4.24.10 ve 4.23.14 sürümlerinde AES-128-GMAC tamamen kaldırılırken Windows 11 23H2+ ve Server 2022/2025 henüz yama bekliyor. Yöneticilerin güncelleme çıkana kadar RDMA kümelerini ayırıp imza düşürmek yerine zorunlu SMB şifrelemesini seçmesi gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "RDMA sunucularını ayırın ve SMB şifrelemesini zorunlu kılın",
+        "detail": "0x27 mavi ekran riskini önlemek için RDMA makinelerde yalnızca SMB şifrelemesini açın ve TCP 445 portunu güvenilir ağlarla sınırlayın."
+      },
+      {
+        "timeframe": "Hemen",
+        "title": "Linux Samba sunucularını 4.25.3, 4.24.10 veya 4.23.14’e güncelleyin",
+        "detail": "Bağlantı kesintisini önlemek için smb.conf dosyasında yalnızca AES-128-GMAC’e izin veren özel satırları kaldırın."
+      }
+    ],
+    "watchOut": "SMB şifrelemesini zorunlu tutmak SMB 3.0 öncesi eski istemcilerin bağlantısını keser; Windows yaması için henüz tarih verilmedi."
+  },
+  "mentalModel": "Yamasız Windows SMB açığında RDMA sunucularını mavi ekrana düşürmemek için imza düşürmek yerine SMB şifrelemesi zorunlu tutulmalıdır."
+}

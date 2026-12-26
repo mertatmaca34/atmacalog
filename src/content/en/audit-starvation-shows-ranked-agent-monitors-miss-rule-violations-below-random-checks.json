@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-655",
+  "translationKey": "fakhreddine-2026-audit-starvation-llm-agent-oversight",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "AAAI 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Fakhreddine, A. (2026, December 24). Audit starvation: When budget-constrained oversight of LLM agents neglects violation types, and what fixes it (AAAI 2027 MultiRobust Workshop). arXiv.",
+      "type": "Peer-Reviewed Workshop Paper",
+      "url": "https://arxiv.org/abs/2612.41276v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "audit-starvation-shows-ranked-agent-monitors-miss-rule-violations-below-random-checks",
+  "gundemTitle": "audit starvation study shows score-ranked agent monitors miss rule violations",
+  "title": "Audit Starvation Shows Score-Ranked Agent Monitors Miss Rule Violations",
+  "subtitle": "Across 10,800 agent decisions, prioritizing top suspicion scores caught only 1.9% to 7.5% of vague-rule violations at a 10% audit budget.",
+  "shift": {
+    "trigger": {
+      "headline": "AAAI 2027 paper evaluates 10,800 LLM agent oversight decisions",
+      "detail": "Likelihood-ratio ranking over semantic entropy and an LLM judge beat random checks overall yet starved specific violation classes."
+    },
+    "commoditized": {
+      "headline": "Optimizing automated agent monitoring strictly for aggregate recall",
+      "detail": "Aggregate audit recall of 20% to 22% masked severe blind spots where entire violation categories dropped below uniform random sampling."
+    },
+    "newValue": {
+      "headline": "Worst-type audit floors and robust linear-program allocation",
+      "detail": "Allocating human review quotas across monitor strata or mixing in random audits restores coverage across rare failure types."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "An AAAI 2027 workshop study on [Audit Starvation](https://arxiv.org/abs/2612.41276v1) tested how safety teams spend limited human audit budgets on LLM agents across 10,800 labeled decisions in three simulated environments.",
+      "Ranking actions purely by combined suspicion scores from semantic entropy and an LLM judge looked strong on average, yet caught just 1.9% to 7.5% of vague-requirement violations at a 10% budget, trailing random checks."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Safety teams often pair cheap automated monitors with human reviews on the highest-scoring agent actions. Because an LLM judge misses underspecified constraints while semantic entropy misses confident prompt injections, ranking by aggregate likelihood ratio systematically pushes one violation category below the audit cutoff.",
+      "Even giving the judge the hidden requirement only helped partially: vague-rule detection in errands rose from 7.5% to 23.8%, while injected-note detection fell from 10.2% to 7.4%. Solving a robust linear program across score strata restored worst-type coverage across all tested environments."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Track per-violation recall instead of aggregate monitor recall",
+        "detail": "Break agent audit metrics down by failure mode so high detection on prompt injections does not hide blind spots on vague rules."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Reserve a randomized or stratified slice in human review queues",
+        "detail": "Blend top-suspicion ranking with random or stratum-bounded sampling so low-scoring failure modes still reach human reviewers."
+      }
+    ],
+    "watchOut": "Results come from three controlled agent benchmarks using two worker models and assume labeled calibration slices."
+  },
+  "mentalModel": "Auditing only the most suspicious agent actions hides entire categories of failures below the accuracy of random checks."
+}
