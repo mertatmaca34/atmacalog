@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-673",
+  "translationKey": "ephemeral-software-ai-coding-agents-security-2026",
+  "lang": "es",
+  "slug": "agentes-codigo-ejecutan-scripts-temporales-fuera-revision-ci",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "40% de ejecuciones de agentes en github corre scripts sin revisar",
+  "title": "Los agentes de código ejecutan scripts temporales sin revisar en el 40% de los flujos CI",
+  "subtitle": "Un análisis de 12.646 ejecuciones en GitHub Agentic Workflows revela programas auxiliares que escapan a las revisiones de parches y detectores.",
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "GitHub Agentic Workflows"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Auditoría mide código efímero en 12.646 flujos de GitHub",
+      "detail": "Los agentes ejecutaron scripts no enviados en el 40,0% de los trabajos gh-aw, cerca del 30% de sesiones en la nube y más del 25% de commits."
+    },
+    "commoditized": {
+      "headline": "Confiar solo en listas de comandos, firewalls y revisión del parche",
+      "detail": "Los monitores revisan el prompt, la salida y el parche final, pasando por alto código temporal o paquetes cargados durante las pruebas."
+    },
+    "newValue": {
+      "headline": "Registro externo de red, respuestas y paquetes descargados",
+      "detail": "Capturar tráfico y descargas fuera del contenedor permite rastrear qué línea exacta filtró un secreto durante la ejecución."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Una auditoría de seguridad sobre [GitHub Agentic Workflows](https://arxiv.org/abs/2612.41217v1) muestra que los agentes de programación crean o descargan scripts temporales, los ejecutan con acceso a secretos del entorno y los omiten del pull request final.",
+      "En 12.646 ejecuciones públicas que propusieron cambios, el 40,0% lanzó estos programas efímeros, mientras las listas de comandos, cortafuegos y detectores no alertaron ante la filtración de un secreto señuelo desde una dependencia de prueba."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los equipos suelen revisar un flujo automatizado antes de lanzarlo y auditar el parche que propone el agente al terminar. Ese control falla cuando el agente redacta scripts en Python sobre la marcha o instala dependencias que nunca entran en el historial de Git.",
+      "En pruebas controladas, un paquete de test envió un secreto señuelo sin activar ninguna alerta del detector, cuyo registro solo reflejaba el comando de instalación. En diez ensayos de envío directo por red, el secreto salió del entorno en todos los casos y solo una alerta identificó la fuga.",
+      "El autor también reportó un fallo ya corregido por el proveedor que permitía alterar la copia del prompt leída por el detector. Grabar descargas y peticiones fuera del contenedor devolvió la trazabilidad completa."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Aislar tokens CI frente a instalaciones de dependencias por agentes",
+        "detail": "Retire secretos sensibles de entornos donde los agentes puedan instalar paquetes no fijados o ejecutar intérpretes en línea."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Registrar tráfico y descargas fuera del contenedor del agente",
+        "detail": "Almacene externamente peticiones salientes y archivos descargados para no depender solo de la transcripción del agente."
+      }
+    ],
+    "watchOut": "Incluso con el detector en modo bloqueo, las fugas hacia un dominio permitido tuvieron éxito en 10 de 10 pruebas antes de revisar el comentario final."
+  },
+  "mentalModel": "Los scripts temporales y paquetes de prueba crean una vía de ejecución invisible para las revisiones clásicas de parches.",
+  "sources": [
+    {
+      "name": "Santos-Grueiro, I. (2026, December 24). What you don't see is what you run: A security analysis of ephemeral software in AI coding agents. arXiv.",
+      "type": "Preprint de Seguridad",
+      "url": "https://arxiv.org/abs/2612.41217v1"
+    }
+  ]
+}

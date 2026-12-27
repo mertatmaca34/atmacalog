@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-673",
+  "translationKey": "ephemeral-software-ai-coding-agents-security-2026",
+  "lang": "tr",
+  "slug": "kodlama-ajanlari-ci-sureclerinde-incelemesiz-gecici-betikler-calistiriyor",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "github kodlama ajanlari islerin %40inda denetlenmeyen gecici betik calistirdi",
+  "title": "Kodlama ajanları CI işlerinin %40'ında incelemeden kaçan geçici betikler çalıştırıyor",
+  "subtitle": "12.646 GitHub Agentic Workflows kaydını tarayan analiz, son yamada yer almayan yardımcı programların güvenlik denetimlerini aştığını gösterdi.",
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "GitHub Agentic Workflows"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "12.646 CI çalıştırmasında geçici betik taraması yapıldı",
+      "detail": "Ajanlar gh-aw işlerinin %40,0'ında, bulut ajan oturumlarının yaklaşık %30'unda ve geliştirici oturumlarının %25'inden fazlasında geçici kod çalıştırdı."
+    },
+    "commoditized": {
+      "headline": "Komut listeleri, güvenlik duvarı ve son yama incelemesiyle yetinmek",
+      "detail": "Mevcut denetleyiciler yalnızca istemi, alan adını ve son yamayı gördüğünden oturum içinde çalıştırılıp silinen betikleri yakalayamıyor."
+    },
+    "newValue": {
+      "headline": "Konteyner dışı ağ trafiği ve indirilen paket kaydı tutmak",
+      "detail": "İndirilen kaynak kodları ve giden istekleri konteyner dışında kaydetmek, sırrı sızdıran satırı sonradan netleştiriyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Yeni bir güvenlik incelemesi, [GitHub Agentic Workflows](https://arxiv.org/abs/2612.41217v1) ortamında çalışan kodlama ajanlarının geçici betikler yazıp veya indirip çalıştırdığını, ardından bunları gönderdikleri pull request kaydının dışında bıraktığını ortaya koydu.",
+      "Değişiklik öneren 12.646 açık çalıştırmanın %40,0'ında ajanlar bu tür geçici programlar çalıştırdı; deneme amaçlı eklenen bir test paketi gizli anahtarı dışarı sızdırırken güvenlik denetleyicileri hiçbir uyarı üretmedi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Yazılım ekipleri otomasyon akışlarını genelde çalışma öncesi kurallara ve ajan işini bitirdikten sonra açılan yamaya bakarak denetler. Ajan oturum sırasında tek kullanımlık bir Python betiği çalıştırdığında veya dışarıdan test bağımlılığı kurduğunda bu kodlar Git geçmişine hiç girmiyor.",
+      "Kontrollü testlerde zararlı bir test paketi sahte anahtarı dışarı gönderdiği halde güvenlik denetleyicisi alarm vermedi ve günlükte yalnızca kurulum komutu göründü. Doğrudan ağa veri gönderen on denemenin tamamında anahtar dışarı çıktı ve yalnızca tek bir uyarı sızıntıyı doğru teşhis etti.",
+      "Araştırmacı ayrıca oturum kodunun denetleyiciye giden istem kopyasını değiştirebildiği bir açığı bildirdi ve satıcı bu hatayı kapattı. Konteyner dışında indirilen paketleri ve giden istekleri kaydetmek, kör noktayı büyük ölçüde ortadan kaldırdı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Ajanların çalıştırdığı CI işlerinden gizli anahtarları ayırın",
+        "detail": "Ajanların bağımlılık kurabildiği veya satır içi yorumlayıcı çağırabildiği ortamlardaki üretim belirteçlerini sınırlandırın."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "İndirilen paketleri ve ağ çıkışlarını konteyner dışında kaydedin",
+        "detail": "Olay incelemelerinde yalnızca ajan günlüğüne güvenmek yerine giden HTTP isteklerini ve indirilen dosyaları dışarıda arşivleyin."
+      }
+    ],
+    "watchOut": "Güvenlik denetleyicisi engelleme modundayken bile izinli bir alan adına yapılan veri sızıntısı on denemenin tamamında son yorum kontrolünden önce gerçekleşti."
+  },
+  "mentalModel": "Teslim edilmeyen geçici betikler ve test paketleri, kodlama ajanlarının klasik yama denetimlerinden kaçan kod çalıştırmasına yol açıyor.",
+  "sources": [
+    {
+      "name": "Santos-Grueiro, I. (2026, December 24). What you don't see is what you run: A security analysis of ephemeral software in AI coding agents. arXiv.",
+      "type": "Güvenlik Ön Baskısı",
+      "url": "https://arxiv.org/abs/2612.41217v1"
+    }
+  ]
+}

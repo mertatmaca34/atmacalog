@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-673",
+  "translationKey": "ephemeral-software-ai-coding-agents-security-2026",
+  "lang": "fr",
+  "slug": "agents-code-executent-scripts-temporaires-hors-revue-ci",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "40% des taches agentiques github executent des scripts non revus",
+  "title": "Les agents de code exécutent des scripts temporaires non revus dans 40 % des tâches CI",
+  "subtitle": "Un audit de 12 646 exécutions sur GitHub Agentic Workflows montre que ces scripts échappent aux revues de patch et aux détecteurs.",
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "GitHub Agentic Workflows"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Audit du code éphémère sur 12 646 exécutions GitHub",
+      "detail": "Les agents ont lancé des scripts absents du patch dans 40,0 % des jobs gh-aw, environ 30 % des sessions cloud et plus de 25 % des commits."
+    },
+    "commoditized": {
+      "headline": "S'en remettre aux listes de commandes, pare-feu et revues de PR",
+      "detail": "Les moniteurs inspectent le prompt, les hôtes et le diff final, mais ratent le code exécuté en session ou via des paquets de test."
+    },
+    "newValue": {
+      "headline": "Journalisation externe du trafic, des réponses et des téléchargements",
+      "detail": "Capturer les paquets téléchargés et les requêtes hors du conteneur permet d'identifier la ligne exacte d'une fuite de secret."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une étude sur [GitHub Agentic Workflows](https://arxiv.org/abs/2612.41217v1) révèle que les agents de programmation écrivent ou téléchargent des scripts temporaires, les exécutent avec accès aux secrets CI puis les omettent du correctif soumis.",
+      "Dans 40,0 % de 12 646 exécutions publiques proposant du code, ces programmes éphémères ont été lancés, tandis que pare-feu, filtres de commandes et détecteurs n'ont pas repéré une fuite simulée via une dépendance de test."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes valident d'ordinaire le workflow avant exécution, puis relisent le correctif proposé par l'agent. Ce modèle échoue dès que l'agent exécute des scripts Python jetables ou installe des dépendances qui n'apparaissent jamais dans le dépôt.",
+      "Lors d'essais contrôlés, un paquet de test piégé a exfiltré un secret factice sans déclencher aucune alerte, le journal n'affichant que la commande d'installation. Sur dix tests de fuite réseau directe, le secret a quitté l'environnement à chaque fois et une seule alerte a identifié l'incident.",
+      "Le chercheur a aussi signalé une faille, corrigée depuis par l'éditeur, permettant au code en session d'altérer la copie du prompt lue par le détecteur. L'enregistrement hors conteneur restaure la traçabilité."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Isoler les secrets CI des installations déclenchées par agents",
+        "detail": "Retirez les jetons sensibles des tâches où les agents peuvent installer des paquets non figés ou lancer des scripts à la volée."
+      },
+      {
+        "timeframe": "Ce Mois-ci",
+        "title": "Capturer trafic et téléchargements hors du conteneur",
+        "detail": "Archivez les requêtes sortantes et les sources téléchargées à l'extérieur afin de ne pas dépendre du seul journal de l'agent."
+      }
+    ],
+    "watchOut": "Même en mode blocage, l'exfiltration vers un hôte autorisé a réussi dans 10 essais sur 10 avant la vérification finale du commentaire."
+  },
+  "mentalModel": "Les scripts jetables et paquets de test offrent aux agents de code une exécution invisible aux revues classiques de pull requests.",
+  "sources": [
+    {
+      "name": "Santos-Grueiro, I. (2026, December 24). What you don't see is what you run: A security analysis of ephemeral software in AI coding agents. arXiv.",
+      "type": "Prépublication Sécurité",
+      "url": "https://arxiv.org/abs/2612.41217v1"
+    }
+  ]
+}

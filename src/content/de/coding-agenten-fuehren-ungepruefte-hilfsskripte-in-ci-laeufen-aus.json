@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-673",
+  "translationKey": "ephemeral-software-ai-coding-agents-security-2026",
+  "lang": "de",
+  "slug": "coding-agenten-fuehren-ungepruefte-hilfsskripte-in-ci-laeufen-aus",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "40% aller github-agentenlaeufe starten ungesichtete hilfsskripte",
+  "title": "Coding-Agenten führen in 40 % der CI-Läufe ungeprüfte temporäre Skripte aus",
+  "subtitle": "Eine Analyse von 12.646 Läufen in GitHub Agentic Workflows zeigt Hilfscode, der weder im Pull Request noch in Sicherheitsprotokollen erscheint.",
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "GitHub Agentic Workflows"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Sicherheitsaudit misst flüchtige Skripte in 12.646 CI-Läufen",
+      "detail": "Agenten starteten in 40,0 % der gh-aw-Läufe, rund 30 % der Cloud-Agenten-Sitzungen und über 25 % der Commits nicht übermittelten Code."
+    },
+    "commoditized": {
+      "headline": "Vertrauen auf Befehlslisten, Firewalls und finale Patch-Reviews",
+      "detail": "Monitore prüfen nur Prompt, Hostnamen und den fertigen Patch und übersehen Skripte oder Testpakete aus der laufenden Sitzung."
+    },
+    "newValue": {
+      "headline": "Externe Aufzeichnung von Netzwerk, Antworten und Downloads",
+      "detail": "Protokolle außerhalb des Agenten-Containers sichern heruntergeladenen Code und zeigen exakt, welche Zeile Secrets abfließen ließ."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine Sicherheitsstudie zu [GitHub Agentic Workflows](https://arxiv.org/abs/2612.41217v1) belegt, dass Coding-Agenten regelmäßig temporäre Skripte schreiben oder nachladen, sie mit Zugriff auf CI-Secrets ausführen und im finalen Pull Request weglassen.",
+      "In 40,0 % von 12.646 öffentlichen Läufen mit Änderungsvorschlägen starteten Agenten solche Programme, während Befehlslisten, Firewalls und Bedrohungsdetektoren ein Testpaket mit Secret-Abfluss unbemerkt durchließen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Teams sichern automatisierte Workflows meist durch eine Vorabprüfung der Definition und ein Review des späteren Patches ab. Diese Kontrolle greift nicht, wenn Agenten während der Sitzung Python-Hilfsskripte starten oder Testpakete installieren, die nie im Repository landen.",
+      "In einem kontrollierten Test sandte eine manipulierte Testabhängigkeit ein Dummy-Secret nach außen, ohne dass der Detektor anschlug; das Log zeigte lediglich den Installationsbefehl. Bei zehn direkten Netzwerktests verließ das Secret jedes Mal den Runner, und nur ein Alarm benannte das Leck korrekt.",
+      "Zudem meldete der Autor eine inzwischen geschlossene Lücke, über die Sitzungscode die Prompt-Kopie des Detektors verändern konnte. Externe Mitschnitte außerhalb des Containers schlossen diese Lücke."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "CI-Secrets von Paketinstallationen durch Agenten trennen",
+        "detail": "Entfernen Sie sensible Tokens aus Jobs, in denen Agenten ungepinnte Abhängigkeiten installieren oder Inline-Skripte starten dürfen."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Downloads und Ausgänge außerhalb des Containers protokollieren",
+        "detail": "Erfassen Sie ausgehenden HTTP-Verkehr und geladene Quelldateien extern, statt sich auf Agenten-Transkripte zu verlassen."
+      }
+    ],
+    "watchOut": "Selbst im Block-Modus gelang der Abfluss an einen erlaubten Zielhost in allen zehn Versuchen, bevor die Abschlussprüfung den Kommentar las."
+  },
+  "mentalModel": "Temporäre Skripte und geladene Pakete eröffnen Coding-Agenten einen Ausführungspfad jenseits klassischer Patch-Reviews.",
+  "sources": [
+    {
+      "name": "Santos-Grueiro, I. (2026, December 24). What you don't see is what you run: A security analysis of ephemeral software in AI coding agents. arXiv.",
+      "type": "Sicherheits-Preprint",
+      "url": "https://arxiv.org/abs/2612.41217v1"
+    }
+  ]
+}

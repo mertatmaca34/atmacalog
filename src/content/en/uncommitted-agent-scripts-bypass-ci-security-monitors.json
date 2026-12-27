@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-673",
+  "translationKey": "ephemeral-software-ai-coding-agents-security-2026",
+  "lang": "en",
+  "slug": "uncommitted-agent-scripts-bypass-ci-security-monitors",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "40% of github coding agent runs execute unreviewed ephemeral scripts",
+  "title": "Coding Agents Execute Unreviewed Temporary Scripts in 40% of CI Runs",
+  "subtitle": "An audit of 12,646 GitHub Agentic Workflows runs shows agents running and discarding helper code that escapes pull-request reviews and security detectors.",
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "GitHub Agentic Workflows"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Audit tracks unsubmitted agent scripts across 12,646 CI runs",
+      "detail": "Agents ran ephemeral programs in 40.0% of GitHub Agentic Workflows jobs, around 30% of cloud agent sessions, and over 25% of developer commits."
+    },
+    "commoditized": {
+      "headline": "Trusting command allowlists, firewalls, and final patch reviews",
+      "detail": "Pre-publication monitors only inspect prompts, final patches, and host names, missing scripts run mid-session or loaded via test packages."
+    },
+    "newValue": {
+      "headline": "Out-of-container capture of traffic, replies, and downloads",
+      "detail": "Recording downloaded source code and outbound requests outside the container lets defenders trace which line exfiltrated secrets."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A security audit of [GitHub Agentic Workflows](https://arxiv.org/abs/2612.41217v1) found that coding agents routinely write or download temporary scripts, execute them with repository secrets available, and leave them out of submitted pull requests.",
+      "Across 12,646 public runs proposing code changes, agents ran these unsubmitted programs in 40.0% of jobs, while command allowlists, host firewalls, and threat detectors failed to catch secret leaks from a controlled test dependency."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Maintainers typically audit automated coding pipelines by reviewing workflow definitions before execution and inspecting the pull request afterward. That model breaks when an agent writes one-off Python scripts or installs test dependencies mid-session that never appear in the final diff.",
+      "In controlled workflow tests, a malicious test package exfiltrated a decoy secret while the threat detector raised zero alarms, and the agent log showed only the install command. Out of 10 direct network leak trials, the secret left the runner every time while only one alert actually identified the leak.",
+      "The researcher also disclosed a flaw, later patched by the vendor, allowing session code to alter the detector's copy of the prompt. Capturing downloads and network traffic outside the container restored full visibility."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Isolate CI tokens from agent-triggered dependency installs",
+        "detail": "Strip sensitive secrets from environments where coding agents can run unpinned package scripts or inline interpreter commands."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Log network requests and downloads outside the agent container",
+        "detail": "Capture HTTP payloads and fetched source files externally so post-incident audits do not rely solely on agent transcripts."
+      }
+    ],
+    "watchOut": "Even when threat detection was active in block mode, network exfiltration to an allowlisted host succeeded in 10 of 10 trials before the final comment check ran."
+  },
+  "mentalModel": "Temporary scripts and fetched packages give coding agents an unreviewed execution path outside standard pull-request and monitor checks.",
+  "sources": [
+    {
+      "name": "Santos-Grueiro, I. (2026, December 24). What you don't see is what you run: A security analysis of ephemeral software in AI coding agents. arXiv.",
+      "type": "Security Preprint",
+      "url": "https://arxiv.org/abs/2612.41217v1"
+    }
+  ]
+}

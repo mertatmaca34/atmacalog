@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-673",
+  "translationKey": "ephemeral-software-ai-coding-agents-security-2026",
+  "lang": "pt",
+  "slug": "agentes-codigo-executam-scripts-temporarios-fora-revisao-ci",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "gundemTitle": "40% das execucoes de agentes no github rodam scripts sem revisao",
+  "title": "Agentes de código executam scripts temporários sem revisão em 40% dos fluxos de CI",
+  "subtitle": "Auditoria de 12.646 execuções no GitHub Agentic Workflows mostra código auxiliar omitido dos pull requests e invisível aos monitores.",
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "GitHub Agentic Workflows"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "shift": {
+    "trigger": {
+      "headline": "Auditoria mede código efêmero em 12.646 fluxos do GitHub",
+      "detail": "Agentes rodaram programas não enviados em 40,0% das tarefas gh-aw, cerca de 30% das sessões na nuvem e mais de 25% de commits."
+    },
+    "commoditized": {
+      "headline": "Confiar apenas em listas de comandos, firewalls e revisão do patch",
+      "detail": "Monitores leem o prompt, o host e o diff final, deixando passar scripts temporários ou pacotes carregados durante os testes."
+    },
+    "newValue": {
+      "headline": "Registro externo de rede, respostas e pacotes baixados",
+      "detail": "Capturar downloads e requisições fora do contêiner permite apontar qual linha exata vazou um segredo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Uma análise de segurança no [GitHub Agentic Workflows](https://arxiv.org/abs/2612.41217v1) mostra que agentes de código criam ou baixam scripts temporários, executam com acesso a segredos de CI e os deixam fora do pull request final.",
+      "Em 12.646 execuções públicas que propuseram alterações, 40,0% rodaram programas efêmeros, e tanto firewalls quanto detectores de ameaças falharam em barrar um vazamento simulado por dependência de teste."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mantenedores costumam revisar a definição do fluxo antes de rodar e inspecionar o código enviado pelo agente ao final. Essa barreira falha quando o agente executa scripts Python descartáveis ou instala dependências que nunca entram no histórico do Git.",
+      "Em testes controlados, um pacote de teste vazou um segredo simulado sem gerar alerta no detector, cujo log registrava apenas o comando de instalação. Em dez ensaios de envio direto pela rede, o segredo saiu em todos e apenas um alerta identificou o vazamento.",
+      "O pesquisador também reportou uma falha já corrigida pelo fornecedor que permitia alterar a cópia do prompt lida pelo detector. Gravar downloads e tráfego fora do contêiner devolveu a rastreabilidade."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Isolar segredos de CI de instalações feitas por agentes",
+        "detail": "Remova tokens sensíveis de ambientes onde agentes podem instalar pacotes não fixados ou executar scripts inline."
+      },
+      {
+        "timeframe": "Este Mês",
+        "title": "Registrar tráfego e downloads fora do contêiner do agente",
+        "detail": "Armazene externamente requisições de rede e arquivos baixados para não depender apenas da transcrição do agente."
+      }
+    ],
+    "watchOut": "Mesmo com o detector em modo bloqueio, o envio para um host permitido teve êxito em 10 de 10 testes antes da checagem do comentário final."
+  },
+  "mentalModel": "Scripts descartáveis e pacotes de teste criam uma rota de execução fora do alcance das revisões tradicionais de código.",
+  "sources": [
+    {
+      "name": "Santos-Grueiro, I. (2026, December 24). What you don't see is what you run: A security analysis of ephemeral software in AI coding agents. arXiv.",
+      "type": "Preprint de Segurança",
+      "url": "https://arxiv.org/abs/2612.41217v1"
+    }
+  ]
+}
