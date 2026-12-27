@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-663",
+  "translationKey": "cs-if-code-switching-instruction-following-benchmark-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "UCLA",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Kumar, R., & Hsieh, C.-J. (2026, December 24). Drift is easy, parsing is hard: Diagnosing and fixing instruction following under code-switching. arXiv.",
+      "type": "Research Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.41238v1"
+    },
+    {
+      "name": "Kumar, R. (2026, December 24). CS-IF benchmark and constraint verifiers. GitHub.",
+      "type": "Open-Source Benchmark Repository",
+      "url": "https://github.com/RamnathKumar181/CS-IF"
+    }
+  ],
+  "lang": "pt",
+  "slug": "mistura-de-idiomas-derruba-cumprimento-de-regras-em-llms-ate-56-pontos",
+  "gundemTitle": "benchmark cs-if mostra queda de 24 a 56 pontos ao misturar idiomas",
+  "title": "Benchmark CS-IF mostra que misturar idiomas derruba obediência a regras em 24 a 56 pontos",
+  "subtitle": "Em 5.977 conversas bilíngues, todos os 13 modelos falharam ao alternar línguas no mesmo prompt, com quedas maiores nos modelos de ponta.",
+  "shift": {
+    "trigger": {
+      "headline": "CS-IF testa 13 modelos em 5.977 pares bilíngues auditados",
+      "detail": "Todos os modelos perderam de 24,0 a 56,1 pontos percentuais ao misturar idiomas; o o1 caiu 56,1 pontos e o GPT-5.5 recuou 35,8."
+    },
+    "commoditized": {
+      "headline": "Testes apenas em inglês e instruções simples de idioma",
+      "detail": "Pedir resposta em inglês recupera no máximo 23% da perda e não resolve erros de leitura das restrições do prompt."
+    },
+    "newValue": {
+      "headline": "Autodestilação com respostas verificadas dos pares em inglês",
+      "detail": "Ajustar o modelo usando suas próprias saídas corretas em inglês recupera de 90% a 93% do desempenho e funciona em pares inéditos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores da UCLA criaram o [CS-IF](https://arxiv.org/abs/2612.41238v1), um benchmark com 5.977 diálogos que compara prompts com mistura de idiomas a versões idênticas em inglês, apontando quedas de 24 a 56 pontos nos 13 modelos avaliados.",
+      "No conjunto, 45,4% das execuções aprovadas em inglês falharam quando o usuário alternou línguas, revelando fragilidade oculta em produtos multilíngues."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O estudo separa os erros entre desvio de idioma (responder na língua errada) e falha de interpretação (descumprir regras de formato ou palavras proibidas). Modelos mais capazes sofreram as maiores perdas: o o1 caiu de 79,3% para 23,2% e o GPT-5.5 recuou de 80,0% para 44,2%, principalmente por desvio em espanhol, francês e russo.",
+      "Em modelos abertos como Qwen3-14B, Llama-3.1-8B e Phi-4, as falhas de interpretação dominaram em pares dravídicos por causa de negações nativas. Pedir respostas em inglês recuperou até 23% da lacuna, enquanto o ajuste fino sobre respostas verificadas em inglês recuperou de 90% a 93%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Testar restrições em prompts reais com mistura de idiomas",
+        "detail": "Valide saídas JSON, limites de tamanho e regras de negação em consultas que combinem inglês e termos locais."
+      },
+      {
+        "timeframe": "Este Mês",
+        "title": "Aplicar autodestilação em modelos abertos com pares em inglês",
+        "detail": "Use respostas verificadas das versões em inglês como alvo de ajuste fino para recuperar adesão a regras em diálogos bilíngues."
+      }
+    ],
+    "watchOut": "Os diálogos foram gerados sinteticamente com revisão de nativos, e modelos fechados via API não permitem aplicar autodestilação diretamente."
+  },
+  "mentalModel": "Notas altas em inglês escondem falhas graves de obediência sempre que usuários reais misturam dois idiomas."
+}

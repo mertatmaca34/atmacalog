@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-663",
+  "translationKey": "cs-if-code-switching-instruction-following-benchmark-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "UCLA",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Kumar, R., & Hsieh, C.-J. (2026, December 24). Drift is easy, parsing is hard: Diagnosing and fixing instruction following under code-switching. arXiv.",
+      "type": "Research Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.41238v1"
+    },
+    {
+      "name": "Kumar, R. (2026, December 24). CS-IF benchmark and constraint verifiers. GitHub.",
+      "type": "Open-Source Benchmark Repository",
+      "url": "https://github.com/RamnathKumar181/CS-IF"
+    }
+  ],
+  "lang": "es",
+  "slug": "alternancia-de-idiomas-reduce-obediencia-de-modelos-hasta-56-puntos",
+  "gundemTitle": "benchmark cs-if muestra caida de 24 a 56 puntos al mezclar idiomas",
+  "title": "El benchmark CS-IF revela caídas de 24 a 56 puntos al mezclar dos idiomas en un prompt",
+  "subtitle": "En 5.977 conversaciones bilingües, los 13 modelos evaluados fallaron reglas cuando el usuario alternó lenguas; los más potentes perdieron más.",
+  "shift": {
+    "trigger": {
+      "headline": "CS-IF evalúa 13 modelos en 5.977 pares bilingües verificados",
+      "detail": "Todos los modelos cayeron entre 24,0 y 56,1 puntos al mezclar idiomas; o1 bajó 56,1 puntos y GPT-5.5 cayó 35,8."
+    },
+    "commoditized": {
+      "headline": "Evaluaciones solo en inglés y reglas simples de idioma en el prompt",
+      "detail": "Pedir al modelo que responda en inglés apenas recupera un 23% de la brecha y no corrige los fallos al interpretar restricciones."
+    },
+    "newValue": {
+      "headline": "Autodestilación con respuestas verificadas de pares en inglés",
+      "detail": "Reentrenar el modelo con sus propias salidas válidas en inglés recupera del 90% al 93% de la pérdida y generaliza a otros idiomas."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de UCLA crearon [CS-IF](https://arxiv.org/abs/2612.41238v1), un banco de 5.977 conversaciones que compara peticiones bilingües mezcladas con gemelos exactos en inglés, y hallaron caídas de 24 a 56 puntos porcentuales en los 13 modelos probados.",
+      "El 45,4% de las ejecuciones aprobó en inglés pero falló al mezclar idiomas, demostrando que las pruebas monolingües ocultan una fragilidad severa en usuarios reales."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El equipo dividió los fallos en deriva lingüística (responder en el idioma equivocado) y error de análisis (incumplir restricciones de formato o palabras prohibidas). Paradójicamente, los modelos más capaces sufrieron mayores caídas: o1 pasó de 79,3% a 23,2% y GPT-5.5 de 80,0% a 44,2%, sobre todo por deriva en español, francés y ruso.",
+      "En modelos abiertos como Qwen3-14B, Llama-3.1-8B y Phi-4, predominó el error de análisis en lenguas dravídicas debido a negaciones nativas. Pedir en el prompt que responda en inglés solo recuperó hasta un 23%, mientras que ajustar el modelo con sus respuestas verificadas en inglés recuperó entre el 90% y el 93%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Evaluar asistentes con prompts bilingües mezclados",
+        "detail": "Pruebe reglas de formato JSON, longitud y exclusión de términos usando consultas reales donde el usuario mezcle inglés y otro idioma."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Aplicar autodestilación con pares en inglés para modelos propios",
+        "detail": "Genere salidas verificadas sobre la versión en inglés de cada instrucción y utilícelas para ajustar el modelo abierto en peticiones mixtas."
+      }
+    ],
+    "watchOut": "Los ejemplos de CS-IF se generaron sintéticamente con auditoría de hablantes nativos y los usuarios de APIs cerradas no pueden reentrenar modelos propietarios directamente."
+  },
+  "mentalModel": "Los buenos puntajes en inglés ocultan fallos graves de cumplimiento apenas un usuario mezcla dos idiomas."
+}

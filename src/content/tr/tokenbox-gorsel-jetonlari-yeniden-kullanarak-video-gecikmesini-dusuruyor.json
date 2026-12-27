@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-664",
+  "translationKey": "tokenbox-vision-token-reuse-vllm-serving-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lim, J., Lee, Y., Lim, H., Chung, S., Han, D., & Kim, J. (2026, December 24). TokenBox: Reusing vision tokens for fast and efficient VLM serving. arXiv.",
+      "type": "Systems Research Preprint",
+      "url": "https://arxiv.org/abs/2612.40534v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "tokenbox-gorsel-jetonlari-yeniden-kullanarak-video-gecikmesini-dusuruyor",
+  "gundemTitle": "tokenbox vllm icinde gorsel jetonlari yeniden kullanarak video gecikmesini %45,6 azaltti",
+  "title": "TokenBox, vLLM içinde görsel jetonları yeniden kullanarak video gecikmesini %45,6’ya kadar düşürüyor",
+  "subtitle": "Hafif görsel jetonları KV önbelleğiyle birlikte tutan sistem, video ajanlarında karelerin yeniden işlenmesini azaltıp 7 kat daha az yer kaplıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "TokenBox, vLLM’ye hibrit görsel jeton ve KV yönetimi ekliyor",
+      "detail": "Dört video iş yükünde ilk jeton süresi %45,6’ya kadar kısalıyor, yararlı çıktı hızı ise 1,9 kata kadar artıyor."
+    },
+    "commoditized": {
+      "headline": "Tek isteme ve tek modele kilitlenen ağır KV önbellekleri",
+      "detail": "Geleneksel KV ve gömme önbellekleri çok sayıda eş zamanlı video ajanında belleği hızla dolduruyor ve paylaşılamıyor."
+    },
+    "newValue": {
+      "headline": "Görsel jetonlar ile KV blokları arasında dinamik bellek paylaşımı",
+      "detail": "Sunucu her istekte KV bloğunu hazır mı çekeceğine yoksa kayıtlı görsel jetonlardan hızlıca mı hesaplayacağına karar veriyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Araştırmacılar, aynı video karelerini defalarca işleyen eş zamanlı video ajanlarındaki darboğazı çözmek için vLLM sunucusuna [TokenBox](https://arxiv.org/abs/2612.40534v1) adlı yeni bir önbellek yöneticisi ekledi.",
+      "Küçük görsel jetonları KV önbelleğiyle birlikte yöneten sistem, ilk yanıt gecikmesini %45,6’ya kadar düşürürken aynı isabet oranını 7 kata kadar daha az depolama alanıyla yakaladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mevcut görsel-dil sunucuları, çok sayıda kullanıcıyı bellek içinde tutamayacak kadar büyük KV veya gömme önbelleklerine yaslanıyor ve istem ya da model değiştiğinde bu veriyi yeniden kullanamıyor. Görsel jetonlar ise çok daha az yer kaplıyor ve farklı istemler ile modeller arasında paylaşılabiliyor.",
+      "TokenBox iki katmanı birlikte yöneterek yük değiştikçe alanı paylaştırıyor ve her çağrıda hazır KV’yi okumak ile görsel jetondan yeniden üretmek arasında seçim yapıyor. Dört video iş yükünde sistem, en güçlü rakibine göre 1,9 kata kadar daha yüksek iş hacmi sundu."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Video ajanlarında kare yeniden işleme maliyetini ölçün",
+        "detail": "Aynı video klibine yönelen paralel istemlerin ilk yanıt süresinin ne kadarını görsel kodlayıcıda harcadığını çıkarın."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "Görsel jeton önbelleğini istem bazlı KV alanından ayırın",
+        "detail": "Ortak video içeriklerini küçük görsel jetonlar halinde saklayarak bellek taşmasını ve gereksiz GPU tekrarlarını azaltın."
+      }
+    ],
+    "watchOut": "Bulgular dört video senaryosuyla vLLM üzerinde test edilen bir arXiv ön baskısına dayanıyor; tek seferlik görsel sorgularda kazanım daha sınırlı kalır."
+  },
+  "mentalModel": "Ağır KV blokları yerine kompakt görsel jetonları önbellekte tutmak, video sunucularında aynı karelerin tekrar işlenmesini önlüyor."
+}

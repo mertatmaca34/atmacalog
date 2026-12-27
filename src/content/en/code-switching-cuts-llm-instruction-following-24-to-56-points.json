@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-663",
+  "translationKey": "cs-if-code-switching-instruction-following-benchmark-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "UCLA",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Kumar, R., & Hsieh, C.-J. (2026, December 24). Drift is easy, parsing is hard: Diagnosing and fixing instruction following under code-switching. arXiv.",
+      "type": "Research Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.41238v1"
+    },
+    {
+      "name": "Kumar, R. (2026, December 24). CS-IF benchmark and constraint verifiers. GitHub.",
+      "type": "Open-Source Benchmark Repository",
+      "url": "https://github.com/RamnathKumar181/CS-IF"
+    }
+  ],
+  "lang": "en",
+  "slug": "code-switching-cuts-llm-instruction-following-24-to-56-points",
+  "gundemTitle": "cs-if benchmark finds code-switching cuts llm rule-following 24 to 56 points",
+  "title": "CS-IF Benchmark Finds Code-Switching Cuts Model Rule-Following by 24 to 56 Points",
+  "subtitle": "Across 5,977 bilingual conversations, all 13 tested models broke constraints when users mixed English with another language—and stronger models lost the most.",
+  "shift": {
+    "trigger": {
+      "headline": "CS-IF tests 13 models on 5,977 paired bilingual conversations",
+      "detail": "Every tested model dropped 24.0 to 56.1 points when prompts mixed English with another language, with o1 losing 56.1 points and GPT-5.5 losing 35.8."
+    },
+    "commoditized": {
+      "headline": "English-only IFEval scores and simple \"reply in English\" prompts",
+      "detail": "Instructing models to answer in English recovers at most 23% of the performance gap and fails to fix underlying constraint-parsing bugs."
+    },
+    "newValue": {
+      "headline": "Self-distillation on verified English-twin responses",
+      "detail": "Fine-tuning a model on its own verified outputs from English twin prompts recovers 90% to 93% of lost accuracy across unseen language pairs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "UCLA researchers built [CS-IF](https://arxiv.org/abs/2612.41238v1), a 5,977-conversation benchmark pairing bilingual mixed-language prompts with identical English twins, and found all 13 evaluated models lost 24 to 56 percentage points in instruction following.",
+      "Overall, 45.4% of test runs passed in English yet failed when users mixed languages, showing that high English scores mask severe multilingual fragility in production."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The researchers split failures into two distinct bugs: language drift (answering in the wrong language) and constraint parsing failure (missing format or ban rules regardless of language). Surprisingly, frontier systems lost more overall—o1 dropped from 79.3% to 23.2% and GPT-5.5 fell from 80.0% to 44.2%—mostly due to language drift on French, Spanish, and Russian pairs.",
+      "On open-weight models like Qwen3-14B, Llama-3.1-8B, and Phi-4, parsing failure dominated Dravidian pairs, often triggered by native negation words. Simply adding a prompt rule to answer in English closed at most 23% of the gap, whereas fine-tuning models on verified answers to their own English twins recovered 90% to 93% of the drop."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Test multilingual assistants on code-switched constraint prompts",
+        "detail": "Run JSON, length, and lexical-ban checks against mixed-language user queries instead of relying on English-only eval suites."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Use English-twin self-distillation for bilingual fine-tuning",
+        "detail": "Pair code-switched user prompts with verified outputs from English twin runs to recover constraint adherence without sacrificing language control."
+      }
+    ],
+    "watchOut": "CS-IF prompts were synthetically generated and validated on a 900-rating native-speaker sample, and closed-model weights cannot be self-distilled directly by API users."
+  },
+  "mentalModel": "Strong English benchmark scores hide severe constraint failures whenever real users mix two languages in one prompt."
+}

@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-664",
+  "translationKey": "tokenbox-vision-token-reuse-vllm-serving-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lim, J., Lee, Y., Lim, H., Chung, S., Han, D., & Kim, J. (2026, December 24). TokenBox: Reusing vision tokens for fast and efficient VLM serving. arXiv.",
+      "type": "Systems Research Preprint",
+      "url": "https://arxiv.org/abs/2612.40534v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "tokenbox-reutiliza-tokens-visuales-en-vllm-y-reduce-latencia-45-por-ciento",
+  "gundemTitle": "tokenbox reutiliza tokens visuales en vllm y reduce latencia de video hasta 45,6%",
+  "title": "TokenBox reutiliza tokens visuales en vLLM y recorta la latencia en video hasta un 45,6%",
+  "subtitle": "Guardar tokens visuales compactos junto a cachés KV permite reutilizar fotogramas entre prompts y modelos con hasta 7 veces menos espacio.",
+  "shift": {
+    "trigger": {
+      "headline": "TokenBox integra caché híbrida de visión y KV en vLLM",
+      "detail": "En cuatro cargas de video, reduce el tiempo al primer token hasta un 45,6% y eleva el rendimiento útil hasta 1,9 veces."
+    },
+    "commoditized": {
+      "headline": "Cachés KV aisladas atadas a un solo prompt o modelo",
+      "detail": "Las cachés tradicionales consumen demasiada memoria y resultan difíciles de reutilizar cuando varios agentes consultan el mismo video."
+    },
+    "newValue": {
+      "headline": "Reparto dinámico entre tokens visuales y bloques KV",
+      "detail": "Los servidores deciden por petición si leen la caché KV o recalculan rápido desde tokens visuales ya almacenados."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un equipo de sistemas integró [TokenBox](https://arxiv.org/abs/2612.40534v1) en vLLM para evitar que agentes de video concurrentes vuelvan a procesar una y otra vez los mismos fotogramas.",
+      "Al almacenar tokens visuales compactos junto a la caché KV, el sistema redujo el tiempo al primer token hasta un 45,6% e igualó la tasa de aciertos usando hasta 7 veces menos almacenamiento."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Las plataformas actuales de modelos visión-lenguaje dependen de cachés KV o de embeddings que crecen demasiado para retenerse entre muchos usuarios y pierden validez si cambian el prompt o el modelo. Los tokens visuales son mucho más pequeños y permanecen reutilizables entre distintas consultas.",
+      "TokenBox administra ambos niveles de forma conjunta, ajusta la capacidad según la carga y decide por solicitud cuándo recuperar bloques KV o recomputarlos desde los tokens visuales. En cuatro pruebas de video sobre vLLM alcanzó hasta 1,9 veces más capacidad útil que la mejor alternativa."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir el coste de recodificar fotogramas en agentes de video",
+        "detail": "Perfile cuánta latencia inicial y memoria GPU se pierden al repetir pasadas del codificador visual sobre el mismo archivo."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Separar el almacenamiento de tokens visuales de la caché KV",
+        "detail": "Conserve representaciones visuales compactas entre consultas para sostener mayor concurrencia sin saturar la memoria del servidor."
+      }
+    ],
+    "watchOut": "El trabajo es un preprint de arXiv probado en cuatro cargas de video sobre vLLM; el beneficio baja en imágenes únicas sin relecturas."
+  },
+  "mentalModel": "Guardar tokens visuales ligeros en lugar de enormes bloques KV permite reutilizar video entre múltiples agentes y prompts."
+}

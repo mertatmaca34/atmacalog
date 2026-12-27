@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-663",
+  "translationKey": "cs-if-code-switching-instruction-following-benchmark-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "UCLA",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Kumar, R., & Hsieh, C.-J. (2026, December 24). Drift is easy, parsing is hard: Diagnosing and fixing instruction following under code-switching. arXiv.",
+      "type": "Research Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.41238v1"
+    },
+    {
+      "name": "Kumar, R. (2026, December 24). CS-IF benchmark and constraint verifiers. GitHub.",
+      "type": "Open-Source Benchmark Repository",
+      "url": "https://github.com/RamnathKumar181/CS-IF"
+    }
+  ],
+  "lang": "fr",
+  "slug": "alternance-codique-fait-chuter-suivi-instructions-ia-24-a-56-points",
+  "gundemTitle": "le benchmark cs-if mesure une chute de 24 a 56 points en code-switching",
+  "title": "CS-IF : mélanger deux langues dans un prompt fait chuter le suivi des consignes de 24 à 56 points",
+  "subtitle": "Sur 5 977 dialogues bilingues, les 13 modèles testés échouent davantage dès que l’utilisateur mêle l’anglais à une autre langue.",
+  "shift": {
+    "trigger": {
+      "headline": "CS-IF évalue 13 modèles sur 5 977 paires bilingues vérifiées",
+      "detail": "Chaque modèle perd de 24,0 à 56,1 points en alternance codique ; o1 chute de 56,1 points et GPT-5.5 de 35,8 points."
+    },
+    "commoditized": {
+      "headline": "Benchmarks purement anglophones et consignes simples de langue",
+      "detail": "Demander au modèle de répondre en anglais comble au maximum 23 % de l’écart sans corriger l’analyse des contraintes."
+    },
+    "newValue": {
+      "headline": "Auto-distillation sur les réponses anglaises vérifiées",
+      "detail": "Réentraîner un modèle sur ses propres sorties validées en anglais restaure 90 % à 93 % de la précision sur de nouvelles paires."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs de l’UCLA ont conçu [CS-IF](https://arxiv.org/abs/2612.41238v1), un banc de 5 977 conversations comparant des requêtes bilingues mixtes à leurs équivalents anglais, révélant une baisse de 24 à 56 points sur les 13 modèles évalués.",
+      "Au total, 45,4 % des essais réussis en anglais échouent dès qu’une autre langue est mêlée au prompt, exposant une fragilité majeure en production."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "L’étude distingue la dérive linguistique (répondre dans la mauvaise langue) de l’échec d’analyse (ignorer une contrainte de format ou d’exclusion). Fait notable, les modèles les plus avancés perdent le plus : o1 tombe de 79,3 % à 23,2 % et GPT-5.5 de 80,0 % à 44,2 %, surtout par dérive sur le français, l’espagnol et le russe.",
+      "Chez les modèles ouverts comme Qwen3-14B, Llama-3.1-8B et Phi-4, l’erreur d’analyse domine sur les langues dravidiennes, souvent à cause des négations locales. Exiger une réponse en anglais ne rattrape que 23 % au plus, tandis qu’un affinage par auto-distillation sur les jumeaux anglais récupère 90 % à 93 %."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Tester vos contraintes sur des prompts bilingues mixtes",
+        "detail": "Vérifiez le respect des formats JSON, des limites de mots et des interdictions lexicales lorsque les utilisateurs mélangent deux langues."
+      },
+      {
+        "timeframe": "Ce Mois-ci",
+        "title": "Appliquer l’auto-distillation à partir de jumeaux anglais",
+        "detail": "Collectez les réponses vérifiées de votre modèle ouvert sur les versions anglaises puis réentraînez-le sur les requêtes mixtes."
+      }
+    ],
+    "watchOut": "Le jeu de données repose sur une génération synthétique auditée par des locuteurs natifs, et les modèles propriétaires fermés ne permettent pas l’auto-distillation directe."
+  },
+  "mentalModel": "De bons scores en anglais masquent des pertes sévères de conformité dès que les utilisateurs mêlent deux langues."
+}

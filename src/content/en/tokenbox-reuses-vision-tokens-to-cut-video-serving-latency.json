@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-664",
+  "translationKey": "tokenbox-vision-token-reuse-vllm-serving-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lim, J., Lee, Y., Lim, H., Chung, S., Han, D., & Kim, J. (2026, December 24). TokenBox: Reusing vision tokens for fast and efficient VLM serving. arXiv.",
+      "type": "Systems Research Preprint",
+      "url": "https://arxiv.org/abs/2612.40534v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "tokenbox-reuses-vision-tokens-to-cut-video-serving-latency",
+  "gundemTitle": "tokenbox reuses vision tokens in vllm to cut video serving latency 45.6 percent",
+  "title": "TokenBox Reuses Vision Tokens in vLLM to Cut Video Serving Latency up to 45.6%",
+  "subtitle": "Storing compact vision tokens alongside KV caches lets video-agent servers reuse frames across prompts and models with 7x less storage.",
+  "shift": {
+    "trigger": {
+      "headline": "TokenBox adds hybrid vision-token and KV-cache scheduling to vLLM",
+      "detail": "Across four video workloads, TokenBox cuts mean time to first token by up to 45.6% and boosts goodput up to 1.9x over prior caching."
+    },
+    "commoditized": {
+      "headline": "Standalone KV caches that break across prompts and models",
+      "detail": "Large prompt-bound KV and embedding caches exceed memory limits quickly when concurrent video agents inspect shared footage."
+    },
+    "newValue": {
+      "headline": "Dynamic cache splitting between vision tokens and KV entries",
+      "detail": "Serving teams can keep compact vision tokens across requests and recompute KV entries selectively when storage tightens."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers integrated [TokenBox](https://arxiv.org/abs/2612.40534v1) into vLLM to solve a bottleneck in video-understanding agents, where concurrent requests repeatedly re-encode identical video frames.",
+      "By storing lightweight vision tokens alongside KV caches and dynamically choosing when to fetch or recompute, TokenBox cut mean time to first token by up to 45.6% and used up to 7x less storage."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Standard multimodal serving stacks rely on KV caches or embedding caches that consume too much memory to retain across many users and cannot be shared easily when prompts or target models change. Vision tokens are compact enough to keep in memory and stay reusable across both prompts and model variants.",
+      "TokenBox manages both tiers jointly, shifting storage allocation as traffic changes and deciding per request whether to read a cached KV block or recompute from saved vision tokens. In four video-serving evaluations on vLLM, that scheduler sustained up to 1.9x higher goodput than the strongest baseline."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Measure frame re-encoding overhead in video-agent pipelines",
+        "detail": "Profile how much TTFT and GPU memory go to repeated vision-encoder passes when multiple prompts target the same video clip."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Evaluate compact vision-token caching for multi-prompt VLM clusters",
+        "detail": "Separate vision-token storage from prompt-specific KV blocks so shared media assets survive cache eviction."
+      }
+    ],
+    "watchOut": "Results come from an arXiv preprint evaluated on four video workloads inside vLLM; gains will be smaller on single-pass image queries without repeated frame access."
+  },
+  "mentalModel": "Caching compact vision tokens instead of huge prompt-locked KV blocks lets video-agent servers reuse frames across requests."
+}

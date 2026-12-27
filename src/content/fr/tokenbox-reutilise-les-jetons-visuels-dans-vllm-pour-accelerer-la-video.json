@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-664",
+  "translationKey": "tokenbox-vision-token-reuse-vllm-serving-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "vLLM"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lim, J., Lee, Y., Lim, H., Chung, S., Han, D., & Kim, J. (2026, December 24). TokenBox: Reusing vision tokens for fast and efficient VLM serving. arXiv.",
+      "type": "Systems Research Preprint",
+      "url": "https://arxiv.org/abs/2612.40534v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "tokenbox-reutilise-les-jetons-visuels-dans-vllm-pour-accelerer-la-video",
+  "gundemTitle": "tokenbox reutilise les jetons visuels dans vllm et reduit la latence video de 45,6%",
+  "title": "TokenBox réutilise les jetons visuels dans vLLM pour réduire la latence vidéo de 45,6 %",
+  "subtitle": "Stocker des jetons visuels compacts aux côtés des caches KV permet de réutiliser les images entre prompts et modèles avec 7 fois moins de stockage.",
+  "shift": {
+    "trigger": {
+      "headline": "TokenBox unifie jetons visuels et cache KV dans vLLM",
+      "detail": "Sur quatre charges vidéo, le délai du premier jeton baisse jusqu’à 45,6 % et le débit utile grimpe jusqu’à 1,9 fois."
+    },
+    "commoditized": {
+      "headline": "Caches KV isolés liés à un seul prompt ou modèle",
+      "detail": "Les caches KV et d’embeddings classiques saturent vite la mémoire dès que plusieurs agents vidéo lisent les mêmes séquences."
+    },
+    "newValue": {
+      "headline": "Arbitrage dynamique entre lecture KV et recalcul visuel",
+      "detail": "Le serveur répartit l’espace selon la charge et choisit par requête entre charger le KV ou recalculer depuis les jetons visuels."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs ont intégré [TokenBox](https://arxiv.org/abs/2612.40534v1) dans vLLM pour éviter que les agents vidéo concurrents ne recalculent sans cesse les mêmes images.",
+      "En conservant de petits jetons visuels avec le cache KV, TokenBox réduit la latence initiale jusqu’à 45,6 % et atteint le même taux de succès avec jusqu’à 7 fois moins d’espace."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les moteurs multimodaux actuels s’appuient sur des caches KV ou d’embeddings trop volumineux pour de nombreux utilisateurs simultanés et difficiles à réutiliser si le prompt ou le modèle change. À l’inverse, les jetons visuels restent légers et exploitables entre requêtes distinctes.",
+      "TokenBox gère les deux niveaux ensemble, ajuste leur quota selon le trafic et décide pour chaque appel s’il vaut mieux lire le KV en cache ou le recalculer à partir des jetons visuels. Évalué sur quatre scénarios vidéo dans vLLM, il soutient jusqu’à 1,9 fois le débit utile de référence."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mesurer le coût de réencodage des trames dans vos flux vidéo",
+        "detail": "Identifiez la part de latence et de VRAM consommée par des passages répétés d’encodeur visuel sur des clips partagés."
+      },
+      {
+        "timeframe": "Ce Mois-ci",
+        "title": "Séparer le cache des jetons visuels des blocs KV par prompt",
+        "detail": "Conservez les jetons visuels compacts pour absorber la concurrence multi-agents sans saturer le stockage GPU."
+      }
+    ],
+    "watchOut": "Les mesures proviennent d’une prépublication arXiv sur quatre charges vidéo dans vLLM ; le gain sera moindre pour des images consultées une seule fois."
+  },
+  "mentalModel": "Mettre en cache des jetons visuels compacts plutôt que de lourds blocs KV permet de partager la vidéo entre prompts et modèles."
+}
