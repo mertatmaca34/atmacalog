@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-672",
+  "translationKey": "streamfork-parallel-streaming-video-reasoning-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "StreamFork"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Qin, Y., Li, B., Zimmermann, R., & Fei, H. (2026, December 24). StreamFork: Ultra-fast parallel streaming video reasoning. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.41453v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "streamfork-senkt-video-aufrufe-beim-streaming-um-bis-zu-99-prozent",
+  "gundemTitle": "streamfork senkt video-aufrufe im streaming um bis zu 99,4 prozent",
+  "title": "StreamFork senkt Aufrufe im Streaming-Video-Reasoning um bis zu 99,4 %",
+  "subtitle": "Ein leichter Monitor plus geteilter Frame-Cache beschleunigt 16 parallele Videoströme um das 8,36-Fache.",
+  "shift": {
+    "trigger": {
+      "headline": "4B-Monitor und AV-Fork Attention trennen Warten vom Antworten",
+      "detail": "StreamFork kodiert jedes Bild nur einmal und ruft den Responder nur bei Bedarf auf, was die Erstalarm-Quote um 13,5 Punkte hebt."
+    },
+    "commoditized": {
+      "headline": "Volle Sprachdekodierung bei jedem ereignislosen Videobild",
+      "detail": "Bisherige Assistenten verschwenden Rechenzeit auf stille Frames und kodieren denselben Stream für parallele Anfragen doppelt."
+    },
+    "newValue": {
+      "headline": "Gemeinsamer Bild-Cache mit exakten Anfrage-Zweigen",
+      "detail": "Aufrufe an OneStreamer-4B sinken um 41,4 % bis 99,4 %, die Update-Zeit fällt um Faktor 3,53 und 16 Ströme laufen 8,36x schneller."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende haben mit [StreamFork](https://arxiv.org/abs/2612.41453v1) ein zweistufiges System für Live-Video-Assistenten entwickelt, bei dem ein leichter 4B-Monitor Updates ohne Textdekodierung bewertet und den Haupt-Responder nur bei Bedarf startet.",
+      "Über vier proaktive Benchmarks sanken die Aufrufe an OneStreamer-4B um 41,4 % bis 99,4 %, die Erstalarm-Genauigkeit auf OmniMMI-PA stieg von 50,5 % auf 64,0 % und 16 parallele Anfragen liefen 8,36-mal schneller."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Proaktive Video-Assistenten entscheiden bei jedem Frame, ob sie schweigen oder eingreifen, doch Antworten sind selten. Herkömmliche Systeme rufen trotzdem jedes Mal den vollen Generator auf und verarbeiten denselben Videostrom bei mehreren Beobachtern mehrfach neu.",
+      "StreamFork kodiert jedes Update einmalig in einen begrenzten Cache und trennt parallele Anfragen über AV-Fork Attention arithmetisch exakt voneinander. Auf ProactiveVideoQA sank die Bedienzeit pro Update um das 3,53-Fache, sodass sich Mehrkanal-Videoüberwachung deutlich günstiger skalieren lässt."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Decoder-Last durch stille Videoframes erfassen",
+        "detail": "Miss bei Live-Video-Agenten, wie viel GPU-Zeit auf ereignislose Warteframes statt auf echte Antworten entfällt."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Frame-Kodierung über parallele Beobachter teilen",
+        "detail": "Teste entkoppelte Monitor-Gates und verzweigte Caches, sobald mehrere Aufgaben denselben Videostrom auswerten."
+      }
+    ],
+    "watchOut": "Die Preprint-Messungen basieren auf OneStreamer-4B und vier Benchmarks; Produktivläufe mit proprietären Videomodellen stehen noch aus."
+  },
+  "mentalModel": "Ein vorgeschalteter Monitor mit geteiltem Bild-Cache verhindert, dass Live-Video-KI bei stillen Bildern teure GPU-Leistung verbrennt."
+}

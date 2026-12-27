@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-670",
+  "translationKey": "worldgpt-geometry-grounded-video-synthesis-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "WorldGPT"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Jiang, M., Tan, Z., Guan, J., Ji, D., Zhu, Q., Chen, T., ... Hao, Y. (2026, December 24). WorldGPT: Geometry-grounded video synthesis with revisit consistency and input fidelity. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.41293v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "worldgpt-cuts-video-scene-drift-with-geometry-memory",
+  "gundemTitle": "worldgpt cuts video scene drift 64.9 percent with geometry-grounded memory",
+  "title": "WorldGPT Cuts Video Scene Drift by 64.9% Using Geometry-Grounded Appearance Memory",
+  "subtitle": "Addressing memory by 3D scene coordinates boosts hand accuracy 21.27 points and text precision 10.35 points over Wan control.",
+  "shift": {
+    "trigger": {
+      "headline": "3D geometry-addressed memory stabilizes video revisits",
+      "detail": "WorldGPT uses known 3D scene geometry and region-aware supervision across 24K training pairs to stop hands, text, and revisited rooms from drifting."
+    },
+    "commoditized": {
+      "headline": "Frame-only video synthesis that forgets rooms when cameras return",
+      "detail": "Pixel-space control models re-invent lighting, signage, and hands whenever a camera leaves and returns to a scene."
+    },
+    "newValue": {
+      "headline": "Consistent 3D-anchored video edits and reliable hand/text fidelity",
+      "detail": "Compared with Wan control, WorldGPT cuts static revisit RGB error 64.9% and lifts hand keypoint PCK by 21.27 percentage points."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers introduced [WorldGPT](https://arxiv.org/abs/2612.41293v1), a geometry-grounded video synthesis framework and 24K-example dataset that locks hands, scene text, and revisited camera views onto executable 3D scene coordinates.",
+      "Over the baseline Wan control model, WorldGPT raised hand keypoint accuracy by 21.27 percentage points, lifted text exact-match by 10.35 points, and cut cross-segment RGB drift by 64.9% on static scenes and 62.0% on dynamic scenes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Video generation models driven by 3D scene programs still struggle with two recurring production defects: tiny regions like hands or signs blur out, and objects change appearance when the camera pans back. WorldGPT tackles small structures with region-aware flow-matching supervision and anchors visual history directly to 3D surface correspondences.",
+      "Because appearance memory queries known 3D geometry with validity filtering instead of re-estimating depth from generated pixels, error no longer compounds across cuts. Designers can also run local object and text edits directly through scene controls without regenerating an entire sequence."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Evaluate 3D-anchored pipelines for multi-shot AI video",
+        "detail": "Test scene-program workflows against pixel-only video generators on shots that revisit rooms, signage, or character hands."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Keep explicit scene geometry alongside generated video assets",
+        "detail": "Store camera trajectories and surface meshes in production pipelines so local edits reuse verified appearance memory."
+      }
+    ],
+    "watchOut": "The paper evaluates against Wan control on its own 24K-example suite; broader comparisons against commercial closed video models are not included."
+  },
+  "mentalModel": "Anchoring video memory to 3D scene geometry stops cameras from hallucinating a different room every time they pan back."
+}

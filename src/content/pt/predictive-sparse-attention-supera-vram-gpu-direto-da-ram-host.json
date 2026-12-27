@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-671",
+  "translationKey": "predictive-sparse-attention-host-kv-prefetch-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "PSA"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Fream, M., Cho, S. A., Beckmann, N., & Lucia, B. (2026, December 23). Keys before queries: Predicting key importance for long-context LLM inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.40067v1"
+    }
+  ],
+  "lang": "pt",
+  "slug": "predictive-sparse-attention-supera-vram-gpu-direto-da-ram-host",
+  "gundemTitle": "predictive sparse attention supera vram da gpu em 1,6x usando ram",
+  "title": "Predictive Sparse Attention bate atenção densa em VRAM por 1,6x usando RAM do host",
+  "subtitle": "Buscar chaves KV da próxima camada na memória da CPU mantém RULER e HELMET dentro de 1,2 ponto até 128K tokens.",
+  "shift": {
+    "trigger": {
+      "headline": "Preditores entre camadas antecipam chaves KV antes da consulta",
+      "detail": "O PSA usa escores pré-softmax de uma camada para buscar na RAM as chaves da próxima sem alterar os pesos do modelo."
+    },
+    "commoditized": {
+      "headline": "Seleção esparsa presa à espera da consulta atual",
+      "detail": "Escolher chaves só após calcular a query coloca transferências CPU-GPU no caminho crítico da decodificação."
+    },
+    "newValue": {
+      "headline": "Cache KV em RAM superando atenção densa em memória de GPU",
+      "detail": "No Gemma 4 31B em 32K de contexto numa H100, o PSA na RAM entrega 1,6x a vazão da atenção densa em VRAM."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores criaram o [Predictive Sparse Attention (PSA)](https://arxiv.org/abs/2612.40067v1), método pós-treino que prevê quais chaves KV a camada seguinte usará e as busca na RAM do servidor enquanto a camada atual roda.",
+      "No Gemma 4 31B com contexto de 32K em uma H100, manter o cache KV na RAM via PSA rendeu 1,6x mais vazão do que a atenção densa na VRAM, mantendo RULER e HELMET a até 1,2 ponto."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Servir janelas longas esbarra no limite de capacidade e banda da memória da GPU para guardar o cache KV. Métodos esparsos tradicionais dependem da query atual para escolher chaves, deixando a GPU ociosa durante leituras na RAM. O PSA treina preditores pequenos em janelas de 16K que generalizam até 128K tokens sem mexer nos pesos originais.",
+      "Ao sobrepor a leitura na memória do host ao cálculo da camada anterior, a latência de barramento sai do gargalo principal. Times de infraestrutura passam a descarregar caches KV para RAM barata sem aceitar quedas severas de velocidade."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mês",
+        "title": "Mapear gargalos de VRAM por cache KV em janela longa",
+        "detail": "Identifique serviços de 32K a 128K tokens limitados por memória HBM e não por capacidade computacional."
+      },
+      {
+        "timeframe": "Neste Trimestre",
+        "title": "Testar pré-busca preditiva no descarregamento para RAM",
+        "detail": "Avalie preditores leves entre camadas frente à atenção densa em VRAM medindo retenção em RULER e HELMET."
+      }
+    ],
+    "watchOut": "Os testes do preprint cobrem Gemma 4 31B em uma H100 a 32K de contexto; uso multi-GPU e concorrência pesada ainda não foram medidos."
+  },
+  "mentalModel": "Antecipar chaves KV uma camada antes esconde o atraso da RAM do servidor e faz a memória comum bater a VRAM na decodificação."
+}

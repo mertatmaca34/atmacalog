@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-671",
+  "translationKey": "predictive-sparse-attention-host-kv-prefetch-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "PSA"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Fream, M., Cho, S. A., Beckmann, N., & Lucia, B. (2026, December 23). Keys before queries: Predicting key importance for long-context LLM inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.40067v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "predictive-sparse-attention-beats-gpu-kv-cache-from-host-ram",
+  "gundemTitle": "predictive sparse attention beats gpu kv cache speed 1.6x from host ram",
+  "title": "Predictive Sparse Attention Beats Dense GPU Memory Throughput 1.6x From Host RAM",
+  "subtitle": "Prefetching next-layer KV keys from CPU memory while the current layer runs keeps accuracy within 1.2 points up to 128K context.",
+  "shift": {
+    "trigger": {
+      "headline": "Cross-layer score predictors prefetch KV keys before queries form",
+      "detail": "PSA uses layer N pre-softmax scores to fetch layer N+1 keys from host RAM while layer N computes, without altering LLM weights."
+    },
+    "commoditized": {
+      "headline": "Query-dependent sparse selection stalled on PCIe memory fetch",
+      "detail": "Waiting for the current layer query before picking keys puts host-memory transfers straight on the decoding critical path."
+    },
+    "newValue": {
+      "headline": "Host-RAM KV storage outperforming GPU-resident dense attention",
+      "detail": "On Gemma 4 31B at 32K context on one H100, host-memory PSA delivers 1.6x the throughput of dense GPU-memory attention."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers introduced [Predictive Sparse Attention (PSA)](https://arxiv.org/abs/2612.40067v1), a post-training technique that predicts which KV-cache keys the next layer needs and prefetches them from host CPU memory while the current layer runs.",
+      "On Gemma 4 31B at 32K context on a single H100 GPU, storing the KV cache in host RAM with PSA achieved 1.6x the decoding throughput of dense attention in GPU memory while keeping RULER and HELMET scores within 1.2 points."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Long-context serving hits a wall because KV caches exhaust expensive GPU memory and bandwidth. Most sparse-attention methods still compute the current query first to pick top keys, which leaves the GPU idle during slow CPU-to-GPU fetches. PSA breaks that dependency by training tiny predictors on 16K-token windows to forecast layer N+1 key importance from layer N pre-softmax scores.",
+      "Those predictors generalize cleanly to 128K tokens without touching base model weights. For infrastructure teams running large open-weight models on limited H100s, offloading KV caches to cheaper host RAM no longer requires accepting severe decoding slowdowns."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Profile KV-cache VRAM ceilings on long-context deployments",
+        "detail": "Identify serving workloads capped at 32K to 128K tokens by GPU HBM capacity rather than compute FLOPs."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Evaluate predictive KV prefetching for host-memory offloading",
+        "detail": "Test lightweight cross-layer predictors against dense VRAM serving and measure RULER/HELMET retention on production models."
+      }
+    ],
+    "watchOut": "Preprint benchmarks cover Gemma 4 31B on one H100 at 32K context; multi-GPU tensor-parallel and multi-tenant batch interference remain untested."
+  },
+  "mentalModel": "Predicting next-layer KV keys early hides CPU-to-GPU transfer latency and lets host RAM beat dense GPU-memory decoding."
+}

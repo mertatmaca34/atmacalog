@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-672",
+  "translationKey": "streamfork-parallel-streaming-video-reasoning-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "StreamFork"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Qin, Y., Li, B., Zimmermann, R., & Fei, H. (2026, December 24). StreamFork: Ultra-fast parallel streaming video reasoning. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.41453v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "streamfork-canli-video-akil-yurutmede-cagrilari-azaltti",
+  "gundemTitle": "streamfork canli video model cagrisini yuzde 99,4e kadar azaltti",
+  "title": "StreamFork, canlı video akışında model çağrılarını %99,4’e kadar azalttı",
+  "subtitle": "Hafif bir izleyici ve paylaşımlı kare önbelleği kullanan sistem, 16 eşzamanlı yayında 8,36 kat hız artışı sağladı.",
+  "shift": {
+    "trigger": {
+      "headline": "Hafif izleyici ve AV-Fork Attention bekleme ile yanıtı ayırdı",
+      "detail": "StreamFork her kareyi tek kez kodlayıp yanıtlayıcıyı yalnızca gerektiğinde tetikliyor ve ilk uyarı doğruluğunu 13,5 puan artırıyor."
+    },
+    "commoditized": {
+      "headline": "Sessiz her video karesinde tam yanıt üreticisini çalıştırmak",
+      "detail": "Mevcut canlı video asistanları boş karelerde tam model çalıştırıyor ve eşzamanlı isteklerde aynı kareleri tekrar kodluyor."
+    },
+    "newValue": {
+      "headline": "Tek geçişli paylaşımlı önbellek ve kesin dallanma",
+      "detail": "OneStreamer-4B çağrıları %41,4 ile %99,4 arasında azalırken 16 eşzamanlı yayında izleme 8,36 kat hızlandı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Araştırmacılar, canlı video asistanlarında her kareyi hafif bir 4B görsel izleyiciyle puanlayıp ana yanıtlayıcıyı yalnızca gerektiğinde devreye alan çift aşamalı [StreamFork](https://arxiv.org/abs/2612.41453v1) mimarisini duyurdu.",
+      "Dört proaktif testte sistem OneStreamer-4B çağrılarını %41,4'ten %99,4'e kadar düşürdü, OmniMMI-PA ilk uyarı doğruluğunu %50,5'ten %64,0'a çıkardı ve 16 eşzamanlı yayını 8,36 kat hızlandırdı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Canlı video asistanları sürenin büyük bölümünü sessizce bekleyerek geçiriyor, ancak yaygın tasarımlar her yeni karede tam yanıt üreticisini çalıştırıyor. Üstelik aynı yayını birden fazla istek izlediğinde, her izleyici aynı görüntü karelerini baştan kodlayarak ek yük çıkarıyor.",
+      "StreamFork her güncellemeyi sınırlı bir ortak önbelleğe tek kez işliyor ve AV-Fork Attention ile her eşzamanlı isteğe ayrı dal açıyor. ProactiveVideoQA testinde güncelleme başına süreyi 3,53 kat azaltan yapı, çok kanallı canlı video servislerinin maliyetini düşürmek için pratik bir yol sunuyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Ay",
+        "title": "Canlı video akışlarında boş kare maliyetini ölçün",
+        "detail": "Görsel dil modellerinizin gerçek yanıt üretimi yerine tepkisiz bekleme karelerinde ne kadar GPU zamanı harcadığını çıkarın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Aynı yayını izleyen isteklerde kare kodlamasını birleştirin",
+        "detail": "Tek bir video akışında birden çok görev çalışıyorsa ortak önbellekli ve dallanmış dikkat mimarilerini test edin."
+      }
+    ],
+    "watchOut": "Sonuçlar OneStreamer-4B ve dört proaktif test seti üzerindeki ön baskı verilerine dayanıyor; kapalı ticari modellerdeki kararlılık henüz doğrulanmadı."
+  },
+  "mentalModel": "Sessiz kareleri hafif ve ortak önbellekli bir izleyiciyle süzmek, canlı video asistanlarının gereksiz GPU tüketmesini engelliyor."
+}

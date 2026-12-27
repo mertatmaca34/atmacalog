@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-671",
+  "translationKey": "predictive-sparse-attention-host-kv-prefetch-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "PSA"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Fream, M., Cho, S. A., Beckmann, N., & Lucia, B. (2026, December 23). Keys before queries: Predicting key importance for long-context LLM inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.40067v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "praediktive-sparse-attention-uebertrifft-gpu-kv-cache-aus-host-ram",
+  "gundemTitle": "praediktive sparse attention uebertrifft gpu-speicher 1,6x aus host-ram",
+  "title": "Predictive Sparse Attention schlägt GPU-VRAM-Durchsatz 1,6x direkt aus Host-RAM",
+  "subtitle": "Das Vorabladen nächster KV-Schlüssel aus dem CPU-Speicher hält RULER und HELMET bis 128K Kontext innerhalb von 1,2 Punkten.",
+  "shift": {
+    "trigger": {
+      "headline": "Schichtübergreifende Prädiktoren laden KV-Schlüssel vorab",
+      "detail": "PSA nutzt Pre-Softmax-Werte von Schicht N, um Schlüssel für Schicht N+1 aus dem Host-RAM zu laden, ohne Gewichte zu ändern."
+    },
+    "commoditized": {
+      "headline": "Abfrageabhängige Auswahl auf dem kritischen PCIe-Pfad",
+      "detail": "Wer erst auf die aktuelle Query wartet, bremst jede Token-Erzeugung mit Wartezeit auf den Arbeitsspeicher aus."
+    },
+    "newValue": {
+      "headline": "Host-RAM-KV-Cache schneller als dichte GPU-Attention",
+      "detail": "Bei Gemma 4 31B mit 32K Kontext auf einer H100 erreicht PSA aus Host-RAM den 1,6-fachen Durchsatz dichter VRAM-Attention."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Mit [Predictive Sparse Attention (PSA)](https://arxiv.org/abs/2612.40067v1) schlagen Forschende ein Post-Training-Verfahren vor, das benötigte KV-Schlüssel der nächsten Schicht vorhersagt und parallel zur laufenden Schicht aus dem Host-RAM lädt.",
+      "Auf einer einzelnen H100 erreichte Gemma 4 31B bei 32K Kontext mit Host-RAM-KV-Cache den 1,6-fachen Durchsatz dichter GPU-Attention und verlor auf RULER sowie HELMET maximal 1,2 Punkte."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lange Kontextfenster scheitern im Betrieb meist an knappem GPU-Speicher für den KV-Cache. Bisherige Sparse-Verfahren ermitteln relevante Schlüssel erst nach Berechnung der aktuellen Query, wodurch teure PCIe-Transfers die GPU ausbremsen. PSA trainiert winzige Prädiktoren auf 16K-Fenstern, die ohne Änderung der Modellgewichte bis 128K Token verallgemeinern.",
+      "Da die Datenübertragung während der vorherigen Schicht im Hintergrund läuft, verschwindet die Host-Speicher-Latenz aus dem kritischen Pfad. Für Infrastrukturteams mit begrenzten H100-Karten wird günstiger Host-RAM dadurch zur schnelleren Alternative bei Langtext-Serving."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diesen Monat",
+        "title": "VRAM-Engpässe durch KV-Caches bei Langtexten messen",
+        "detail": "Prüfe, welche Deployments zwischen 32K und 128K Token durch HBM-Größe statt Rechenleistung begrenzt werden."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Schichtübergreifendes Prefetching für CPU-Offloading testen",
+        "detail": "Vergleiche leichte Prädiktoren gegen dichte VRAM-Bedienung und kontrolliere Qualitätsabweichungen auf RULER und HELMET."
+      }
+    ],
+    "watchOut": "Das Preprint misst Gemma 4 31B auf einer einzelnen H100 bei 32K Kontext; Multi-GPU-Betrieb und hohe Batch-Lasten sind noch offen."
+  },
+  "mentalModel": "Wer KV-Schlüssel eine Schicht im Voraus aus dem Host-RAM lädt, versteckt Transferzeiten und schlägt dichten GPU-Speicher im Durchsatz."
+}

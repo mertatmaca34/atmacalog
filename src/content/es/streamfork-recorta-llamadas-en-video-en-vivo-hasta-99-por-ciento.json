@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-672",
+  "translationKey": "streamfork-parallel-streaming-video-reasoning-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "StreamFork"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Qin, Y., Li, B., Zimmermann, R., & Fei, H. (2026, December 24). StreamFork: Ultra-fast parallel streaming video reasoning. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.41453v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "streamfork-recorta-llamadas-en-video-en-vivo-hasta-99-por-ciento",
+  "gundemTitle": "streamfork recorta llamadas en video en vivo hasta 99,4 por ciento",
+  "title": "StreamFork recorta hasta un 99,4% las llamadas en razonamiento de video en vivo",
+  "subtitle": "Un monitor ligero y caché compartida aceleran 8,36x la vigilancia simultánea de 16 flujos y suben la precisión de alerta.",
+  "shift": {
+    "trigger": {
+      "headline": "Monitor 4B y AV-Fork Attention separan espera de respuesta",
+      "detail": "StreamFork codifica cada fotograma una vez y solo activa el generador al detectar evento, subiendo 13,5 puntos la primera alerta."
+    },
+    "commoditized": {
+      "headline": "Invocar el decodificador completo en cada fotograma sin eventos",
+      "detail": "Los asistentes proactivos malgastan cómputo evaluando silencios y recodificando los mismos cuadros para cada petición."
+    },
+    "newValue": {
+      "headline": "Caché única compartida con ramas exactas por solicitud",
+      "detail": "Reduce de 41,4% a 99,4% las llamadas a OneStreamer-4B, baja 3,53x el tiempo por actualización y acelera 8,36x con 16 flujos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores desarrollaron [StreamFork](https://arxiv.org/abs/2612.41453v1), una arquitectura dual para video en continuo donde un monitor visual de 4B evalúa actualizaciones sin decodificar texto y solo llama al modelo principal cuando hace falta responder.",
+      "En cuatro pruebas proactivas redujo las llamadas a OneStreamer-4B entre 41,4% y 99,4%, elevó la primera alerta en OmniMMI-PA de 50,5% a 64,0% y aceleró 8,36x la monitorización con 16 peticiones concurrentes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Un asistente de video en tiempo real pasa casi todo el tiempo esperando en silencio, pero los diseños habituales ejecutan el generador completo en cada actualización. Además, cuando varias tareas vigilan el mismo flujo, cada monitor vuelve a codificar exactamente los mismos fotogramas.",
+      "StreamFork codifica cada actualización una sola vez en una caché acotada y usa AV-Fork Attention para dar a cada solicitud una rama privada con aritmética exacta. En ProactiveVideoQA redujo el tiempo por actualización en 3,53x, abriendo margen para escalar copilotos de video sin multiplicar GPUs."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mes",
+        "title": "Medir el gasto GPU en fotogramas silenciosos de video",
+        "detail": "Calcula qué fracción del cómputo en tus agentes visuales se consume esperando sin emitir respuestas útiles."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Unificar la codificación de video entre tareas concurrentes",
+        "detail": "Evalúa monitores ligeros sin decodificación y cachés ramificadas cuando varias consultas observen una misma transmisión."
+      }
+    ],
+    "watchOut": "El trabajo es un preprint centrado en OneStreamer-4B y cuatro bancos proactivos; su comportamiento en producción con modelos propietarios no está probado."
+  },
+  "mentalModel": "Separar la vigilancia continua de la generación completa evita quemar GPU decodificando silencios en asistentes de video en vivo."
+}

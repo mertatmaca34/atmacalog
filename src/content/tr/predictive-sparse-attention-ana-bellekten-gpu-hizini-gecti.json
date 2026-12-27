@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-671",
+  "translationKey": "predictive-sparse-attention-host-kv-prefetch-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "PSA"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Fream, M., Cho, S. A., Beckmann, N., & Lucia, B. (2026, December 23). Keys before queries: Predicting key importance for long-context LLM inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.40067v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "predictive-sparse-attention-ana-bellekten-gpu-hizini-gecti",
+  "gundemTitle": "predictive sparse attention ana bellekten gpu hizini 1,6 kat gecti",
+  "title": "Predictive Sparse Attention, ana bellekten çalışıp GPU belleğindeki yoğun dikkati 1,6 kat geçti",
+  "subtitle": "Bir sonraki katmanın KV anahtarlarını sistem RAM’inden önceden getiren yöntem, 128K bağlama kadar doğruluğu 1,2 puan içinde koruyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Katmanlar arası öngörücüler KV anahtarlarını sorgudan önce çekiyor",
+      "detail": "PSA, bir katmanın softmax öncesi skorlarını kullanıp sonraki katmanın anahtarlarını model ağırlıklarını değiştirmeden RAM’den getiriyor."
+    },
+    "commoditized": {
+      "headline": "Sorgu hesaplanana kadar bekleyen klasik seyrek dikkat seçimi",
+      "detail": "Anahtar seçimi mevcut sorguyu beklediğinde CPU-GPU veri aktarımı doğrudan üretim hızını kilitliyor."
+    },
+    "newValue": {
+      "headline": "GPU belleğini aşan hızda ana bellek KV önbelleği",
+      "detail": "Tek H100 üzerinde 32K bağlamlı Gemma 4 31B modelinde ana bellekten PSA, GPU belleğindeki yoğun dikkate göre 1,6 kat hız verdi."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Araştırmacılar, bir katman çalışırken sonraki katmanın gereksinim duyacağı KV önbelleği anahtarlarını öngörüp ana CPU belleğinden önceden getiren [Predictive Sparse Attention (PSA)](https://arxiv.org/abs/2612.40067v1) yöntemini yayımladı.",
+      "Tek H100 GPU üzerinde 32K bağlamda Gemma 4 31B ile yapılan testte KV önbelleğini sistem RAM'inde tutan PSA, GPU belleğindeki yoğun dikkatten 1,6 kat daha yüksek hız verirken RULER ve HELMET skorlarını 1,2 puan aralığında tuttu."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Uzun bağlamlarda dil modellerini sınırlayan ana etken, KV önbelleğinin pahalı GPU belleğini ve bant genişliğini hızla doldurması. Mevcut seyrek dikkat yöntemlerinin çoğu hangi anahtarların çekileceğini seçmek için o anki sorguyu beklediğinden, aktarım süresince GPU boş bekliyor. PSA ise 16K penceresinde eğitilen küçük öngörücülerle ağırlıklara dokunmadan 128K tokene kadar aynı uyumu sürdürüyor.",
+      "Önceki katman hesaplanırken sonraki katmanın anahtarları arka planda taşındığı için veri yolu gecikmesi gizleniyor. Kısıtlı H100 kapasitesiyle büyük açık model çalıştıran ekipler, artık KV önbelleğini ucuz sistem RAM'ine taşırken hız kaybını kabullenmek zorunda kalmayabilir."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Ay",
+        "title": "Uzun bağlam servislerinde VRAM sınırlarını ölçün",
+        "detail": "32K ile 128K token arasındaki iş yüklerinizden hangilerinin işlem gücü yerine HBM bellek sınırına takıldığını çıkarın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "RAM aktarımında öngörülü KV ön yüklemeyi deneyin",
+        "detail": "Katmanlar arası hafif öngörücüleri yoğun GPU servisiyle kıyaslayın ve RULER/HELMET doğruluk kaybını doğrulayın."
+      }
+    ],
+    "watchOut": "Ön baskı ölçümleri yalnızca tek H100 kartında ve 32K bağlamlı Gemma 4 31B üzerinde yapıldı; çoklu GPU ve yoğun eşzamanlı istek davranışları henüz sınanmadı."
+  },
+  "mentalModel": "Sonraki katmanın KV anahtarlarını bir adım önceden tahmin etmek, sistem RAM’inden okumayı GPU belleği kadar hızlı hale getiriyor."
+}

@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-672",
+  "translationKey": "streamfork-parallel-streaming-video-reasoning-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.CV",
+    "StreamFork"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Qin, Y., Li, B., Zimmermann, R., & Fei, H. (2026, December 24). StreamFork: Ultra-fast parallel streaming video reasoning. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.41453v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "streamfork-cuts-streaming-video-responder-calls-up-to-99-percent",
+  "gundemTitle": "streamfork cuts streaming video responder calls up to 99.4 percent",
+  "title": "StreamFork Cuts Streaming Video Responder Calls Up to 99.4% With Parallel Attention",
+  "subtitle": "Decoupling a lightweight visual monitor from a shared frame cache speeds 16 concurrent video streams by 8.36x.",
+  "shift": {
+    "trigger": {
+      "headline": "Lightweight monitor and AV-Fork Attention split wait from reply",
+      "detail": "StreamFork encodes each video update once and lets a 4B monitor gate when the frozen responder runs, raising alert accuracy 13.5 points."
+    },
+    "commoditized": {
+      "headline": "Re-running full answer decoders on every silent video frame",
+      "detail": "Proactive video assistants waste compute decoding silence and re-encoding identical frames for parallel user queries."
+    },
+    "newValue": {
+      "headline": "Single-pass shared caches and exact-arithmetic request branches",
+      "detail": "Calls to OneStreamer-4B drop 41.4% to 99.4%, ProactiveVideoQA latency falls 3.53x, and 16-stream monitoring accelerates 8.36x."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers built [StreamFork](https://arxiv.org/abs/2612.41453v1), a dual-system streaming video architecture where a 4B visual monitor scores updates without text decoding and triggers a full responder only when action is needed.",
+      "Across four proactive benchmarks, StreamFork cut OneStreamer-4B calls by 41.4% to 99.4%, raised OmniMMI-PA first-alert accuracy from 50.5% to 64.0%, and sped monitoring 8.36x across 16 concurrent streams."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Live video assistants spend most of their runtime waiting silently rather than speaking, yet conventional pipelines invoke the full answer generator on every frame update. Worse, when multiple users or tasks watch the same feed, separate monitors encode the exact same frames repeatedly.",
+      "StreamFork avoids both wastes by encoding each frame once into a bounded shared cache while AV-Fork Attention isolates each request on a private branch that matches standalone inference in exact arithmetic. On ProactiveVideoQA, update service time dropped 3.53x, showing live video copilots can scale without linear GPU multiplication."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Audit silent-frame decoder costs on live video agents",
+        "detail": "Measure what share of video VLM GPU cycles goes to no-op waiting frames versus actual triggered responses."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Share frame encoding across concurrent stream watchers",
+        "detail": "Test decoupled monitor-responder gating and branched attention caches when serving multiple queries over one live video feed."
+      }
+    ],
+    "watchOut": "Benchmarks are from a December 24 preprint centered on OneStreamer-4B and four proactive datasets; end-to-end production stability across proprietary models is unverified."
+  },
+  "mentalModel": "Gating full decoding behind a lightweight shared-cache monitor stops live video AI from burning GPUs on silent frames."
+}

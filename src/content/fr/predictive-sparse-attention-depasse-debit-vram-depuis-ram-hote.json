@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-671",
+  "translationKey": "predictive-sparse-attention-host-kv-prefetch-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "PSA"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Fream, M., Cho, S. A., Beckmann, N., & Lucia, B. (2026, December 23). Keys before queries: Predicting key importance for long-context LLM inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.40067v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "predictive-sparse-attention-depasse-debit-vram-depuis-ram-hote",
+  "gundemTitle": "predictive sparse attention depasse la vram gpu de 1,6x depuis la ram",
+  "title": "Predictive Sparse Attention dépasse de 1,6x le débit GPU depuis la RAM hôte",
+  "subtitle": "Précharger les clés KV de la couche suivante depuis la RAM maintient la précision à moins de 1,2 point jusqu’à 128K jetons.",
+  "shift": {
+    "trigger": {
+      "headline": "Des prédicteurs inter-couches préchargent les clés KV avant la requête",
+      "detail": "PSA exploite les scores pré-softmax d’une couche pour rapatrier depuis la RAM les clés utiles à la suivante sans modifier les poids."
+    },
+    "commoditized": {
+      "headline": "Sélection éparse bloquée par l’attente de la requête courante",
+      "detail": "Attendre le calcul de la requête avant de choisir les clés place les transferts CPU-GPU sur le chemin critique."
+    },
+    "newValue": {
+      "headline": "Cache KV en RAM plus rapide que l’attention dense en VRAM",
+      "detail": "Sur Gemma 4 31B à 32K de contexte sur une H100, PSA en RAM hôte offre 1,6x le débit de l’attention dense en mémoire GPU."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs ont présenté [Predictive Sparse Attention (PSA)](https://arxiv.org/abs/2612.40067v1), une méthode post-entraînement qui prédit les clés KV nécessaires à la couche suivante et les précharge depuis la RAM pendant le calcul en cours.",
+      "Sur Gemma 4 31B à 32K jetons sur une seule H100, placer le cache KV en RAM hôte avec PSA atteint 1,6x le débit de l’attention dense en VRAM, à moins de 1,2 point sur RULER et HELMET."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "L’inférence en contexte long bute sur la capacité et la bande passante mémoire requises par le cache KV. Les méthodes éparses classiques attendent la requête courante pour sélectionner les clés, laissant le GPU patienter pendant les transferts depuis l’hôte. PSA contourne ce blocage grâce à de petits prédicteurs entraînés sur 16K jetons et généralisables jusqu’à 128K sans toucher aux poids.",
+      "En masquant le transfert mémoire derrière l’exécution de la couche précédente, le déchargement sur RAM cesse d’être un compromis lent. Les équipes d’infrastructure peuvent ainsi servir des contextes étendus sur moins de GPU sans sacrifier le débit."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce Mois-Ci",
+        "title": "Repérer les services bridés par la VRAM du cache KV",
+        "detail": "Listez vos charges de 32K à 128K jetons limitées par la mémoire HBM plutôt que par la puissance de calcul."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Tester le préchargement prédictif sur déchargement RAM",
+        "detail": "Comparez de légers prédicteurs inter-couches face à l’attention dense en VRAM et vérifiez les scores RULER et HELMET."
+      }
+    ],
+    "watchOut": "Les essais portent sur Gemma 4 31B sur une H100 à 32K jetons ; le multi-GPU et les forts lots concurrents restent à évaluer."
+  },
+  "mentalModel": "Prédire les clés KV une couche plus tôt masque la latence de la RAM hôte et bat l’attention dense logée en VRAM."
+}

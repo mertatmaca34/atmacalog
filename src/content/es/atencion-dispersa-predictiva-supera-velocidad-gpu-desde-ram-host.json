@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-671",
+  "translationKey": "predictive-sparse-attention-host-kv-prefetch-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "PSA"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Fream, M., Cho, S. A., Beckmann, N., & Lucia, B. (2026, December 23). Keys before queries: Predicting key importance for long-context LLM inference. arXiv.",
+      "type": "Technical Preprint",
+      "url": "https://arxiv.org/abs/2612.40067v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "atencion-dispersa-predictiva-supera-velocidad-gpu-desde-ram-host",
+  "gundemTitle": "atencion dispersa predictiva logra 1,6x mas rendimiento desde ram del host",
+  "title": "La atención dispersa predictiva supera en 1,6x el rendimiento de la memoria GPU desde RAM",
+  "subtitle": "Precargar claves KV de la siguiente capa desde memoria CPU mantiene la precisión a menos de 1,2 puntos hasta 128K tokens.",
+  "shift": {
+    "trigger": {
+      "headline": "Predictores entre capas anticipan claves KV antes de la consulta",
+      "detail": "PSA usa puntuaciones previas al softmax de una capa para traer de RAM las claves de la siguiente sin cambiar los pesos del modelo."
+    },
+    "commoditized": {
+      "headline": "Selección dispersa bloqueada esperando la consulta actual",
+      "detail": "Elegir claves tras calcular la consulta deja la transferencia CPU-GPU en la ruta crítica de cada token."
+    },
+    "newValue": {
+      "headline": "Caché KV en RAM del host más rápida que atención densa en VRAM",
+      "detail": "En Gemma 4 31B a 32K contexto sobre una H100, PSA en memoria anfitriona alcanza 1,6x la velocidad de decodificación densa en GPU."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores presentaron [Predictive Sparse Attention (PSA)](https://arxiv.org/abs/2612.40067v1), un método posterior al entrenamiento que predice qué claves KV necesitará la siguiente capa y las precarga desde la RAM del servidor mientras se ejecuta la capa actual.",
+      "En Gemma 4 31B a 32K de contexto sobre una GPU H100, mantener la caché KV en RAM del host con PSA dio 1,6x más rendimiento de decodificación que la atención densa en VRAM, quedando a menos de 1,2 puntos en RULER y HELMET."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La inferencia en contextos largos choca contra la capacidad y el ancho de banda de la memoria GPU para almacenar la caché KV. Muchos esquemas dispersos dependen de la consulta actual para seleccionar claves, lo que frena la GPU esperando lecturas desde memoria principal. PSA entrena pequeños predictores en ventanas de 16K que generalizan hasta 128K tokens sin tocar los pesos del modelo.",
+      "Al solapar la transferencia desde RAM con el cómputo de la capa previa, la latencia de bus deja de dominar la generación. Para equipos que sirven modelos de 30B+ en pocas GPU, descargar la caché KV a memoria del sistema pasa de ser un sacrificio lento a una ganancia neta."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Mes",
+        "title": "Auditar límites de VRAM por caché KV en contexto largo",
+        "detail": "Detecta despliegues de 32K a 128K tokens frenados por memoria de GPU más que por capacidad de cálculo."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Probar precarga predictiva al descargar KV hacia RAM",
+        "detail": "Evalúa predictores ligeros entre capas frente al servicio denso en VRAM midiendo calidad en RULER y HELMET."
+      }
+    ],
+    "watchOut": "Las pruebas del preprint cubren Gemma 4 31B en una sola H100 a 32K tokens; falta validar lotes concurrentes y paralelismo multi-GPU."
+  },
+  "mentalModel": "Anticipar qué claves KV usará la capa siguiente oculta la latencia de la RAM y supera a la atención densa en VRAM."
+}
