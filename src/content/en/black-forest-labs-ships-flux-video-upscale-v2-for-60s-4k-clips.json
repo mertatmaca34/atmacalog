@@ -1,0 +1,113 @@
+{
+  "id": "SIG-2026-658",
+  "translationKey": "bfl-flux-video-upscale-v2-60s-4k-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Black Forest Labs",
+    "Runware"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Black Forest Labs. (2026, December 22). FLUX Video Upscale V2 API documentation. Black Forest Labs.",
+      "type": "Official Technical Documentation",
+      "url": "https://docs.bfl.ai/flux_tools/flux_video_upscale"
+    },
+    {
+      "name": "Black Forest Labs. (2026, December 22). FLUX Video Tools API pricing. Black Forest Labs.",
+      "type": "Official Rate Card",
+      "url": "https://bfl.ai/pricing"
+    },
+    {
+      "name": "Runware. (2026, December 22). FLUX Video Upscaler V2 model guide. Runware Docs.",
+      "type": "Inference Partner Listing",
+      "url": "https://runware.ai/docs/models/bfl-flux-3-upscaler/guides"
+    }
+  ],
+  "lang": "en",
+  "slug": "black-forest-labs-ships-flux-video-upscale-v2-for-60s-4k-clips",
+  "gundemTitle": "bfl ships flux video upscale v2 with 60s clips, 5x creative 4k, and 2x faster precise mode",
+  "title": "Black Forest Labs Ships FLUX Video Upscale V2 With 60-Second 4K Support",
+  "subtitle": "The updated FLUX 3 video upscaler triples clip duration, adds 5x single-pass 480p-to-4K scaling, and cuts Precise runtime in half at V1 pricing.",
+  "verdict": {
+    "score": "$0.035–$0.05/MP·s",
+    "label": "FLUX Video Upscale V2 Specs",
+    "summary": "Triples clip length to 60 seconds and adds 5x Creative scaling while doubling Precise speed at unchanged V1 rates.",
+    "comparisons": [
+      {
+        "metric": "Max Clip Length",
+        "candidate": "60s at 30 fps",
+        "baseline": "20s (V1 limit)"
+      },
+      {
+        "metric": "Creative Upscale",
+        "candidate": "Up to 5x (480p to 4K)",
+        "baseline": "Up to 3x (V1)"
+      },
+      {
+        "metric": "Precise Speed",
+        "candidate": "Up to 2x faster (20s 4K)",
+        "baseline": "1x baseline (V1)"
+      },
+      {
+        "metric": "BFL API Price",
+        "candidate": "$0.035 / $0.05 per MP·s",
+        "baseline": "Unchanged from V1"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Black Forest Labs releases FLUX Video Upscale V2",
+      "detail": "Both new v2 and legacy v1 endpoints now serve V2 with 60s audio-synced clips and 13.75 MP frame caps."
+    },
+    "commoditized": {
+      "headline": "20-second clip chunking and manual 24 fps resampling",
+      "detail": "Creative pipelines no longer have to split 30–60 second commercial edits or strip native 30 fps motion."
+    },
+    "newValue": {
+      "headline": "Mode-split finishing for brand fidelity versus generative texture",
+      "detail": "Teams pair Precise mode for faces and logos with Creative mode for 480p-to-4K generative footage repair."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Black Forest Labs rolled out [FLUX Video Upscale V2](https://docs.bfl.ai/flux_tools/flux_video_upscale) across its API and partners, expanding single-request super-resolution from 20-second clips up to 60-second audio-synced videos at up to 30 fps.",
+      "Existing integrations on the v1 endpoint upgrade automatically at unchanged [BFL pricing](https://bfl.ai/pricing), giving post-production teams faster identity-safe sharpening or single-pass 480p-to-4K restoration without re-cutting scenes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Short clip limits previously forced motion designers to slice 30-to-60-second social and commercial spots into 20-second chunks, risking seam flicker and audio drift. Extending the envelope to a full minute at native 30 fps lets teams upscale complete edits in one pass.",
+      "Separating Precise and Creative modes addresses the main production risk of diffusion upscalers: hallucinated faces and warped product labels. Precise mode locks reference fidelity up to 3x and runs up to twice as fast as V1, whereas Creative mode pushes 5x scaling for raw generated shots.",
+      "Because the legacy v1 route silently maps to V2 with the same schema, existing studio scripts inherit the speed and quality gains without code rewrites."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Switch brand and product shots to creativity: 0",
+        "detail": "Verify that Precise mode preserves product labels and faces before rendering full 60-second commercial cuts."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Move final-cut upscaling to the post-edit stage",
+        "detail": "Send edited and trimmed sequences under 2560x1440 rather than raw takes since BFL bills per delivered megapixel-second."
+      }
+    ],
+    "watchOut": "Input clips above 30 fps are thinned to 25 or 30 fps, and sources exceeding 2560x1440 or 60 seconds are rejected."
+  },
+  "mentalModel": "One-minute, audio-synced upscaling turns AI video finishing from short-clip patchwork into a single post-production pass."
+}

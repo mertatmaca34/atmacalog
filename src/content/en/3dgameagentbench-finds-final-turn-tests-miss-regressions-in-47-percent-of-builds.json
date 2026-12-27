@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-661",
+  "translationKey": "3dgameagentbench-multi-turn-coding-agent-regressions-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "arXiv cs.AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Xiao, Y., Zhang, W., Wang, Q., Zhang, D., Lian, Z., Chen, R., Tian, Y., Wang, H., Ren, H., Lin, H., & 83 coauthors. (2026, December 24). 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements. arXiv.",
+      "type": "Software Engineering Benchmark",
+      "url": "https://arxiv.org/abs/2612.41291"
+    }
+  ],
+  "lang": "en",
+  "slug": "3dgameagentbench-finds-final-turn-tests-miss-regressions-in-47-percent-of-builds",
+  "gundemTitle": "3dgameagentbench: 47% of coding-agent builds passing final tests fail earlier active rules",
+  "title": "3DGameAgentBench Shows Final-Turn Tests Miss Earlier Failures in 47% of Builds",
+  "subtitle": "Tracking 65 browser games across 529 evolving prompts reveals top coding agents swap leaderboard spots once prior requirements are retested.",
+  "shift": {
+    "trigger": {
+      "headline": "3DGameAgentBench evaluates 1,525 multi-turn builds across 25 agent setups",
+      "detail": "Of 53 builds passing every final-turn check, 25 failed at least one earlier active requirement."
+    },
+    "commoditized": {
+      "headline": "Scoring multi-turn coding agents solely on the latest user prompt",
+      "detail": "Final-only checks hide silent regressions while naive static test suites penalize intentional feature changes."
+    },
+    "newValue": {
+      "headline": "History-aware regression suites tied to active requirements",
+      "detail": "Replayable multi-turn checks catch dropped features and reorder the top two coding-agent configurations."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A benchmark called [3DGameAgentBench](https://arxiv.org/abs/2612.41291) tracked 65 browser-based 3D games across 529 evolving user requests, evaluating 1,525 saved builds from 25 coding-agent setups as features were added, changed, or withdrawn.",
+      "Among 53 builds that passed every final-turn test, 25 broke at least one earlier requirement that still applied, and retesting active prior rules swapped the top two ranked agent setups."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Real software dialogues rarely freeze specifications at turn one. Users ask for new mechanics, adjust rules mid-stream, and drop earlier ideas, creating a testing trap: checking only the final turn misses broken features, while keeping old tests unchanged punishes valid edits.",
+      "History-resolved test selection fixes that blind spot by updating expected behavior from the prompt log. Interestingly, agents are good at adopting new edits—72 of 76 runs met a new rule immediately and preserved it—yet frequently break unrelated older logic.",
+      "For engineering teams building coding-agent harnesses, turn-by-turn regression replay matters as much as raw final-prompt pass rates."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Maintain active-requirement test suites per conversation turn",
+        "detail": "Update or retire assertions only when a user withdraws a rule, keeping earlier active behaviors under CI coverage."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Re-rank internal agent harnesses with regression replay",
+        "detail": "Measure multi-turn retention alongside final-turn completion before promoting a default model or prompt setup."
+      }
+    ],
+    "watchOut": "The benchmark covers browser-based 3D game projects, so regression rates in large enterprise monorepos may differ."
+  },
+  "mentalModel": "Checking only the final prompt misses silent regressions in nearly half of passing multi-turn coding-agent builds."
+}

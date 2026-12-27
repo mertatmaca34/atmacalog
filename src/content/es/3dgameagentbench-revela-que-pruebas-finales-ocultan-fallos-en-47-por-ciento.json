@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-661",
+  "translationKey": "3dgameagentbench-multi-turn-coding-agent-regressions-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "arXiv cs.AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Xiao, Y., Zhang, W., Wang, Q., Zhang, D., Lian, Z., Chen, R., Tian, Y., Wang, H., Ren, H., Lin, H., & 83 coauthors. (2026, December 24). 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements. arXiv.",
+      "type": "Software Engineering Benchmark",
+      "url": "https://arxiv.org/abs/2612.41291"
+    }
+  ],
+  "lang": "es",
+  "slug": "3dgameagentbench-revela-que-pruebas-finales-ocultan-fallos-en-47-por-ciento",
+  "gundemTitle": "3dgameagentbench: el 47% de builds aprobadas al final rompe reglas previas",
+  "title": "3DGameAgentBench muestra que las pruebas finales ocultan regresiones en el 47% de las entregas",
+  "subtitle": "El seguimiento de 65 juegos en 529 peticiones cambiantes invierte el podio de agentes al reevaluar requisitos previos vigentes.",
+  "shift": {
+    "trigger": {
+      "headline": "3DGameAgentBench analiza 1.525 compilaciones de 25 agentes en diálogo",
+      "detail": "De 53 entregas que superaron todas las pruebas del último turno, 25 fallaron en algún requisito anterior."
+    },
+    "commoditized": {
+      "headline": "Evaluar agentes de código solo frente a la última instrucción",
+      "detail": "Los tests finales ocultan regresiones silenciosas y las baterías fijas penalizan cambios pedidos por el usuario."
+    },
+    "newValue": {
+      "headline": "Suites dinámicas guiadas por el historial de requisitos activos",
+      "detail": "Reejecutar pruebas ajustadas al historial detecta roturas y cambia a los dos mejores agentes del ranking."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El banco de pruebas [3DGameAgentBench](https://arxiv.org/abs/2612.41291) evaluó 65 juegos web 3D a lo largo de 529 peticiones cambiantes, revisando 1.525 compilaciones de 25 configuraciones de agentes mientras se añadían o retiraban requisitos.",
+      "De 53 entregas que pasaron todas las pruebas del turno final, 25 fallaron al menos una regla previa aún vigente, y sumar esas comprobaciones intercambió los dos primeros puestos del ranking."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En proyectos reales, el usuario rara vez entrega la especificación cerrada desde el primer mensaje. Cuando modifica o retira funciones sobre la marcha, probar solo el último paso oculta funciones rotas, mientras mantener tests rígidos castiga cambios válidos.",
+      "Vincular la batería de pruebas al historial resuelve el dilema. En un ensayo sobre 19 cambios de regla, 72 de 76 ejecuciones aplicaron y conservaron el nuevo criterio hasta el final; el fallo real aparece al romper lógica previa no relacionada.",
+      "Para quienes diseñan flujos con agentes, medir la retención entre turnos pesa tanto como la tasa de éxito final."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Actualizar aserciones según el historial de cambios",
+        "detail": "Retirar solo las pruebas de reglas revocadas y mantener activas las comprobaciones de requisitos previos vigentes."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Evaluar agentes por regresión multiturno en CI",
+        "detail": "Comparar tus configuraciones internas no solo en el último prompt, sino reejecutando pruebas tras cada iteración."
+      }
+    ],
+    "watchOut": "La muestra se centra en juegos 3D de navegador, por lo que la tasa de regresión en monorrepos empresariales puede variar."
+  },
+  "mentalModel": "Probar solo la última petición oculta regresiones en casi la mitad de las entregas multiturno que parecen pasar."
+}

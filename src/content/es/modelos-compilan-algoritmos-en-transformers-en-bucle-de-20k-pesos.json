@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-660",
+  "translationKey": "looped-weight-space-programming-llm-written-transformers-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "arXiv cs.AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Elsayed, A., Heakl, A., Shaker, A., Khan, F., & Khan, S. (2026, December 24). Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning. arXiv.",
+      "type": "Research Paper",
+      "url": "https://arxiv.org/abs/2612.41432"
+    }
+  ],
+  "lang": "es",
+  "slug": "modelos-compilan-algoritmos-en-transformers-en-bucle-de-20k-pesos",
+  "gundemTitle": "transformers escritos por llm logran 100% en maze-hard frente a 0% del gradiente",
+  "title": "Modelos compilan algoritmos deterministas en bloques de 20.000 pesos en bucle",
+  "subtitle": "La programación en espacio de pesos logra 100% en Maze-Hard frente al 0% del descenso de gradiente y escala a laberintos de 100.000x100.000.",
+  "shift": {
+    "trigger": {
+      "headline": "Programación en espacio de pesos reemplaza cadenas largas de texto",
+      "detail": "Un LLM escribe un paso exacto en los 20.000 parámetros de un bloque que se repite hasta resolver la entrada."
+    },
+    "commoditized": {
+      "headline": "Entrenar razonamiento algorítmico largo solo por descenso de gradiente",
+      "detail": "Ni un modelo 16 veces más ancho superó el 0% en Maze-Hard, mientras el bloque compilado logró 100% por $1–$37."
+    },
+    "newValue": {
+      "headline": "Circuitos exactos para razonamiento largo e interpretabilidad",
+      "detail": "Los pesos escritos generalizan a tamaños extremos y sirven como banco conocido para probar optimizadores."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un equipo investigador presentó la [programación en espacio de pesos en bucle](https://arxiv.org/abs/2612.41432), donde un modelo de lenguaje escribe un paso algorítmico directamente en 20.000 parámetros de un bloque transformer en lugar de ejecutar todo en texto.",
+      "Al repetir ese bloque determinista las veces necesarias, la red resolvió el 100% de Maze-Hard frente al 0% del entrenamiento por gradiente, escaló hasta cuadrículas de 100.000 por 100.000 y superó ocho pruebas más por $1 a $37 en tokens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los modelos de lenguaje explican muy bien un algoritmo pero suelen descarrilar cuando deben simular cientos de pasos en tokens. Compilar la regla de transición dentro de los pesos convierte la propia arquitectura en una máquina de estados estable.",
+      "La brecha frente al entrenamiento clásico sorprende por su tamaño. Incluso ampliando 16 veces el ancho de la red entrenada con más cómputo que las referencias fuertes, la optimización por gradiente siguió en 0% en Maze-Hard.",
+      "Los autores publican código y pesos para que los laboratorios usen estos circuitos exactos como referencia controlada al auditar métodos de interpretabilidad."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Probar sondas de interpretabilidad con pesos conocidos",
+        "detail": "Usar los checkpoints liberados como referencia exacta para medir si tus herramientas detectan circuitos reales."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Sacar bucles deterministas fuera del flujo de tokens",
+        "detail": "Mover cálculos largos y exactos hacia rutinas compiladas o verificadores en vez de gastar miles de tokens de razonamiento."
+      }
+    ],
+    "watchOut": "El enfoque aplica a problemas algorítmicos con reglas formales claras, no a tareas abiertas en lenguaje natural."
+  },
+  "mentalModel": "Si el modelo escribe un paso exacto en pesos en bucle en lugar de texto, 20.000 parámetros rinden más que redes entrenadas."
+}

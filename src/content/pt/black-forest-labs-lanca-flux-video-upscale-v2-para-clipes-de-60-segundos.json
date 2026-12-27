@@ -1,0 +1,113 @@
+{
+  "id": "SIG-2026-658",
+  "translationKey": "bfl-flux-video-upscale-v2-60s-4k-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-22",
+  "readTimeMinutes": 1,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Black Forest Labs",
+    "Runware"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Black Forest Labs. (2026, December 22). FLUX Video Upscale V2 API documentation. Black Forest Labs.",
+      "type": "Official Technical Documentation",
+      "url": "https://docs.bfl.ai/flux_tools/flux_video_upscale"
+    },
+    {
+      "name": "Black Forest Labs. (2026, December 22). FLUX Video Tools API pricing. Black Forest Labs.",
+      "type": "Official Rate Card",
+      "url": "https://bfl.ai/pricing"
+    },
+    {
+      "name": "Runware. (2026, December 22). FLUX Video Upscaler V2 model guide. Runware Docs.",
+      "type": "Inference Partner Listing",
+      "url": "https://runware.ai/docs/models/bfl-flux-3-upscaler/guides"
+    }
+  ],
+  "lang": "pt",
+  "slug": "black-forest-labs-lanca-flux-video-upscale-v2-para-clipes-de-60-segundos",
+  "gundemTitle": "bfl lanca flux video upscale v2 com clipes de 60s e escala 4k 5x",
+  "title": "Black Forest Labs lança FLUX Video Upscale V2 para clipes de 60 segundos em 4K",
+  "subtitle": "A nova versão triplica a duração aceita, amplia de 480p para 4K em uma passada e dobra a velocidade no modo preciso pelo mesmo preço.",
+  "verdict": {
+    "score": "$0.035–$0.05/MP·s",
+    "label": "Resumo FLUX Video Upscale V2",
+    "summary": "Triplica o limite para 60 segundos e chega a 5x no modo Criativo dobrando a velocidade precisa sem reajuste.",
+    "comparisons": [
+      {
+        "metric": "Duração máxima",
+        "candidate": "60 s a 30 fps",
+        "baseline": "20 s (limite V1)"
+      },
+      {
+        "metric": "Escala Criativa",
+        "candidate": "Até 5x (480p a 4K)",
+        "baseline": "Até 3x (V1)"
+      },
+      {
+        "metric": "Velocidade Precisa",
+        "candidate": "Até 2x mais rápida",
+        "baseline": "Base 1x (V1)"
+      },
+      {
+        "metric": "Preço API BFL",
+        "candidate": "$0.035 / $0.05 por MP·s",
+        "baseline": "Igual à V1"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Black Forest Labs libera o FLUX Video Upscale V2",
+      "detail": "Tanto o endpoint v2 quanto o v1 antigo já respondem pela V2 com áudio sincronizado até 60 segundos."
+    },
+    "commoditized": {
+      "headline": "Fatiar comerciais de um minuto em trechos de 20 segundos",
+      "detail": "Equipes de criação deixam de cortar cenas e reamostrar manualmente para 24 fps antes da entrega em 4K."
+    },
+    "newValue": {
+      "headline": "Escolha clara entre fidelidade de marca e reconstrução visual",
+      "detail": "O modo Preciso preserva rostos e rótulos enquanto o Criativo restaura texturas a partir de 480p."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Black Forest Labs liberou o [FLUX Video Upscale V2](https://docs.bfl.ai/flux_tools/flux_video_upscale) em sua API e em parceiros como a Runware, ampliando o limite por requisição de 20 para 60 segundos a até 30 fps com áudio sincronizado.",
+      "Chamadas antigas no endpoint v1 são migradas automaticamente sem mudança na [tabela da BFL](https://bfl.ai/pricing), permitindo finalizar peças comerciais em 4K de uma só vez."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O teto anterior de 20 segundos obrigava estúdios a fatiar vídeos de redes sociais e campanhas, arriscando diferenças de brilho entre trechos e perda de sincronia. Subir para um minuto inteiro resolve a finalização contínua.",
+      "Dividir o fluxo entre os modos Preciso e Criativo ataca o principal risco de super-resolução generativa: deformar rostos ou logotipos. O modo Preciso vai até 3x com o dobro de velocidade da V1, enquanto o Criativo chega a 5x para reconstruir cenas geradas.",
+      "Como a rota legada v1 mantém exatamente o mesmo contrato JSON, pipelines existentes ganham qualidade e velocidade sem alterar código."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Aplicar creativity: 0 em rostos e produtos",
+        "detail": "Confirmar que o modo Preciso mantém rótulos e feições intactos antes de rodar clipes longos de 60 segundos."
+      },
+      {
+        "timeframe": "Este mês",
+        "title": "Rodar o upscale somente após o corte final",
+        "detail": "Enviar apenas trechos editados abaixo de 2560x1440 para evitar custo extra com sobras, já que a cobrança usa megapixels entregues."
+      }
+    ],
+    "watchOut": "Clipes acima de 30 fps são reduzidos para 25 ou 30 fps, e arquivos maiores que 2560x1440 ou 60 segundos são recusados."
+  },
+  "mentalModel": "Elevar o limite para um minuto com áudio sincronizado transforma o acabamento de vídeo por IA em etapa única de pós-produção."
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-661",
+  "translationKey": "3dgameagentbench-multi-turn-coding-agent-regressions-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "arXiv cs.AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Xiao, Y., Zhang, W., Wang, Q., Zhang, D., Lian, Z., Chen, R., Tian, Y., Wang, H., Ren, H., Lin, H., & 83 coauthors. (2026, December 24). 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements. arXiv.",
+      "type": "Software Engineering Benchmark",
+      "url": "https://arxiv.org/abs/2612.41291"
+    }
+  ],
+  "lang": "fr",
+  "slug": "3dgameagentbench-tests-finaux-manquent-regressions-dans-47-pour-cent-des-builds",
+  "gundemTitle": "3dgameagentbench: 47% des builds valides au dernier tour cassent d anciennes regles",
+  "title": "3DGameAgentBench révèle que les tests finaux manquent des régressions dans 47% des builds",
+  "subtitle": "Le suivi de 65 jeux sur 529 consignes évolutives inverse les deux premiers agents dès qu’on reteste les règles antérieures.",
+  "shift": {
+    "trigger": {
+      "headline": "3DGameAgentBench évalue 1 525 builds sur 25 configurations d’agents",
+      "detail": "Sur 53 builds validant tous les tests du dernier tour, 25 échouent sur une règle précédente toujours active."
+    },
+    "commoditized": {
+      "headline": "Noter les agents de code uniquement sur le dernier prompt",
+      "detail": "Les tests finaux masquent les régressions silencieuses tandis que les suites figées pénalisent les révisions voulues."
+    },
+    "newValue": {
+      "headline": "Jeux de tests pilotés par l’historique des exigences actives",
+      "detail": "Rejouer les vérifications actives selon l’historique révèle les casses et modifie le classement de tête."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le benchmark [3DGameAgentBench](https://arxiv.org/abs/2612.41291) a suivi 65 jeux 3D sur navigateur à travers 529 demandes évolutives, analysant 1 525 builds issus de 25 configurations d’agents au fil d’ajouts et de retraits de règles.",
+      "Parmi 53 builds réussissant tous les tests finaux, 25 ont cassé au moins une exigence antérieure toujours valide, inversant les deux premiers du classement après ajout des tests d’historique."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En pratique, un cahier des charges évolue au fil de la conversation. Tester uniquement le dernier état laisse passer des fonctions cassées, mais conserver tous les anciens tests sans tri sanctionne les changements demandés par l’utilisateur.",
+      "Déduire les assertions actives à partir de l’historique corrige ce biais. Sur 19 changements de règle étudiés à part, 72 essais sur 76 ont bien appliqué et gardé la nouveauté jusqu’à la livraison ; le vrai point faible reste la préservation de l’existant.",
+      "Pour les équipes d’ingénierie, mesurer la non-régression multi-tours compte autant que le taux de réussite final."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Lier vos suites de tests à l’historique des consignes",
+        "detail": "Ne retirer une assertion que lorsqu’une règle est annulée, en maintenant la couverture sur tout l’acquis actif."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Classer vos agents sur la tenue multi-tours",
+        "detail": "Rejouer les vérifications intermédiaires sur les builds enregistrés avant de choisir un agent de code par défaut."
+      }
+    ],
+    "watchOut": "Le banc porte sur des jeux 3D web, si bien que les taux de régression peuvent différer sur de grands dépôts d’entreprise."
+  },
+  "mentalModel": "Tester uniquement la dernière requête masque des régressions silencieuses dans près de la moitié des builds jugés conformes."
+}

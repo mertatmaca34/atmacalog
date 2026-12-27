@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-661",
+  "translationKey": "3dgameagentbench-multi-turn-coding-agent-regressions-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 1,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 75,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "arXiv cs.AI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Xiao, Y., Zhang, W., Wang, Q., Zhang, D., Lian, Z., Chen, R., Tian, Y., Wang, H., Ren, H., Lin, H., & 83 coauthors. (2026, December 24). 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements. arXiv.",
+      "type": "Software Engineering Benchmark",
+      "url": "https://arxiv.org/abs/2612.41291"
+    }
+  ],
+  "lang": "pt",
+  "slug": "3dgameagentbench-mostra-que-testes-finais-ignoram-regressoes-em-47-por-cento",
+  "gundemTitle": "3dgameagentbench: 47% dos builds aprovados no fim falham em regras anteriores",
+  "title": "3DGameAgentBench mostra que testes finais ignoram regressões em 47% dos builds",
+  "subtitle": "Acompanhamento de 65 jogos em 529 pedidos mutáveis inverte o topo do ranking ao retestar requisitos antigos ainda válidos.",
+  "shift": {
+    "trigger": {
+      "headline": "3DGameAgentBench avalia 1.525 builds em 25 configurações de agentes",
+      "detail": "Entre 53 builds que passaram em todos os testes finais, 25 falharam em pelo menos um requisito anterior ativo."
+    },
+    "commoditized": {
+      "headline": "Pontuar agentes de código apenas pela última instrução",
+      "detail": "Checagens finais escondem regressões silenciosas, enquanto suítes estáticas punem alterações pedidas pelo usuário."
+    },
+    "newValue": {
+      "headline": "Testes guiados pelo histórico de requisitos vigentes",
+      "detail": "Reexecutar verificações alinhadas ao diálogo revela quebras ocultas e troca os dois líderes do ranking."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "O benchmark [3DGameAgentBench](https://arxiv.org/abs/2612.41291) acompanhou 65 jogos 3D em navegador ao longo de 529 pedidos em diálogo, avaliando 1.525 builds de 25 configurações de agentes enquanto regras eram criadas, alteradas ou removidas.",
+      "Dos 53 builds aprovados em todos os testes da rodada final, 25 quebraram ao menos uma exigência anterior ainda ativa, fazendo os dois melhores agentes trocarem de posição no placar."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Em projetos reais, requisitos mudam no meio da conversa. Se a avaliação olha só para a última rodada, regressões passam despercebidas; se mantém todos os testes antigos intactos, acaba penalizando mudanças legítimas.",
+      "Selecionar os testes conforme o histórico de pedidos resolve esse impasse. Num recorte com 19 trocas de regra, 72 de 76 execuções adotaram e mantiveram a nova regra até a entrega; o gargalo real está em não quebrar o código anterior.",
+      "Para equipes que montam fluxos com agentes de programação, medir retenção ao longo dos turnos importa tanto quanto a entrega final."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Atualizar asserções conforme o histórico de pedidos",
+        "detail": "Desativar testes somente quando o requisito for revogado, preservando a cobertura sobre regras antigas válidas."
+      },
+      {
+        "timeframe": "Este mês",
+        "title": "Ranear agentes internos por regressão multiturno",
+        "detail": "Reexecutar checagens de rodadas anteriores nos builds salvos antes de padronizar um modelo ou harness."
+      }
+    ],
+    "watchOut": "Os dados vêm de jogos 3D web, então taxas de regressão podem variar em monorrepos corporativos maiores."
+  },
+  "mentalModel": "Testar apenas o último comando esconde regressões silenciosas em quase metade dos builds multiturno aprovados."
+}
