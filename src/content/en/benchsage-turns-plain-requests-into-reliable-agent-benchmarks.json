@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-687",
+  "translationKey": "benchsage-executable-agent-benchmarks-plain-language-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "BenchSage"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Tang, Y., & Yang, Y. (2026, December 24). BenchSage: Building executable agent benchmarks from plain-language requests. arXiv.",
+      "type": "Agent Evaluation Preprint",
+      "url": "https://arxiv.org/abs/2612.40707"
+    }
+  ],
+  "lang": "en",
+  "slug": "benchsage-turns-plain-requests-into-reliable-agent-benchmarks",
+  "gundemTitle": "benchsage builds executable agent benchmarks that break 100 percent baseline ties",
+  "title": "BenchSage Builds Executable Agent Benchmarks That Break Automated Baseline Ties",
+  "subtitle": "Distilling 1,167 benchmark repositories into 269 skills lets a four-agent pipeline replace saturated auto-evals and expose silent failures.",
+  "shift": {
+    "trigger": {
+      "headline": "BenchSage automates benchmark design with 269 skills",
+      "detail": "HKUST researchers paired distilled benchmark workflows with four agents for planning, plan review, building, and verification."
+    },
+    "commoditized": {
+      "headline": "Single-pass LLM benchmark generators that top out",
+      "detail": "Existing auto-builders gave most models above 81% on coding, and AutoBencher scored 9 of 14 models at a flat 100%."
+    },
+    "newValue": {
+      "headline": "Separating coding and science agents by failure mode",
+      "detail": "Independent verification spreads scores 41.4% to 90.9% and flags premature test stops alongside silent data-cleaning skips."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "HKUST researchers introduced [BenchSage](https://arxiv.org/abs/2612.40707), an automated pipeline that turns a plain-language request into an executable agent benchmark using 269 skills distilled from 1,167 prior papers and repositories across 15 domains.",
+      "Across 30 benchmark suites and 8,400 evaluations of 14 frontier models, baseline auto-generators produced near-zero ranking reliability, whereas BenchSage spread scores cleanly and uncovered silent errors."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Existing benchmark generators rely on one agent to invent and grade tasks, producing weak tests where AutoBencher awarded 9 of 14 models 100% on coding and Cronbach's alpha turned negative on 8 of 18 baseline suites. Separating planning, plan review, environment setup, and execution checks lifted coding scores across a 50.0% to 86.7% range and scientific discovery across 41.4% to 90.9%.",
+      "Under an independent GPT-6 Astra checklist audit, BenchSage reached 83.7% validity on coding and 77.3% on scientific discovery, with split-half reliability reaching 0.67 and 0.85. Trajectory logs showed why agents still slip: coding models stop once existing tests pass and break edge cases, while data-science scripts finish cleanly yet contradict their own output."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Separate benchmark writers from execution verifiers",
+        "detail": "When generating internal agent evaluations, assign distinct reviewer and verifier passes instead of letting one prompt write and validate tests."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Audit silent contradictions in data-analysis agents",
+        "detail": "Check final agent claims directly against stdout artifacts and intermediate tables rather than treating exit code zero as success."
+      }
+    ],
+    "watchOut": "Tasks were capped at 20 items per suite across two domains, and overall validity still relies on an LLM judge checklist alongside IRT metrics."
+  },
+  "mentalModel": "Automated agent benchmarks only rank models reliably when task design and execution verification run as separate checks."
+}
