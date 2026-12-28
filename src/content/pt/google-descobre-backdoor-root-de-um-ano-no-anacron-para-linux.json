@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-688",
+  "translationKey": "debian-anacron-cve-2026-159651-root-backdoor-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Openwall oss-security",
+    "Ubuntu Security",
+    "BleepingComputer"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Schaezlein, C. (2026, December 24). backdoor in upstream anacron since Dec 2025. Openwall oss-security.",
+      "type": "Official Security Disclosure",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+    },
+    {
+      "name": "Canonical Ltd. (2026, December 25). USN-9926-1: Anacron vulnerability. Ubuntu Security Notices.",
+      "type": "Vendor Security Advisory",
+      "url": "https://ubuntu.com/security/notices/USN-9926-1"
+    },
+    {
+      "name": "Abrams, L. (2026, December 25). Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+    }
+  ],
+  "lang": "pt",
+  "slug": "google-descobre-backdoor-root-de-um-ano-no-anacron-para-linux",
+  "gundemTitle": "google revela backdoor root de um ano no anacron afetando ubuntu 26.10 e kali",
+  "title": "Google descobre backdoor root de um ano no Anacron afetando Ubuntu 26.10 e Kali",
+  "subtitle": "Registrado como CVE-2026-159651, o código oculto em uma mensagem de erro permitia executar payloads em /tmp como administrador.",
+  "shift": {
+    "trigger": {
+      "headline": "Google expõe backdoor oculto no pacote Anacron",
+      "detail": "Charlie Schaezlein revelou a CVE-2026-159651, plantada no Debian Anacron 2.3-46 até 2.3-53 desde dezembro de 2025."
+    },
+    "commoditized": {
+      "headline": "Confiar em correções pequenas de utilitários Linux",
+      "detail": "O autor abriu o chamado, enviou o patch de verificação de hash e escondeu um resumo SHA-256 em Base64 num texto de erro."
+    },
+    "newValue": {
+      "headline": "Atualização imediata e revisão de commits",
+      "detail": "Equipes com Ubuntu 26.10, Debian testing e Kali precisam instalar 2.3-53.1 ou 2.3-50ubuntu1.1 e auditar imagens."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores da Google Security encontraram um backdoor oculto há um ano no pacote [Anacron do Debian](https://www.openwall.com/lists/oss-security/2026/12/24/12), atingindo as versões 2.3-46 a 2.3-53 no Ubuntu 26.10, Debian testing e Kali Linux.",
+      "Listada como [CVE-2026-159651](https://ubuntu.com/security/notices/USN-9926-1), a falha permite executar um arquivo específico de 4 KB em `/tmp` como `root`, enquanto Debian 13 Stable (`2.3-43`) e Ubuntu LTS não foram afetados."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O Anacron executa tarefas agendadas atrasadas em máquinas que não ficam ligadas o tempo todo. Em dezembro de 2025, um colaborador abriu o bug #1120956 e enviou um commit alegando validar hashes de scripts, espalhando o backdoor entre o parser e a função de e-mail.",
+      "Quando surge um arquivo `/tmp/anacron-XXXXXXX`, o binário decodifica um hash SHA-256 em Base64 escondido em `readtab.c`. Se houver correspondência, `setup_mail` roda o conteúdo como `root` sem registrar logs, levando Debian (`2.3-53.1`) e Canonical (`2.3-50ubuntu1.1`) a reverter o código."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Atualizar hosts Ubuntu 26.10, Kali e Debian testing",
+        "detail": "Aplique imediatamente os pacotes corrigidos 2.3-50ubuntu1.1 no Ubuntu 26.10 e 2.3-53.1 no Debian e Kali."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Auditar imagens de contêineres criadas em 2026",
+        "detail": "Verifique ambientes de CI e estações Linux para garantir que versões entre 2.3-46 e 2.3-53 foram removidas."
+      }
+    ],
+    "watchOut": "A exploração exige acesso local e um arquivo compatível com o SHA-256 privado do invasor, cujo payload original ainda não foi encontrado."
+  },
+  "mentalModel": "Utilitários Linux discretos podem esconder backdoors por meses, exigindo correção rápida e auditoria rigorosa de contribuições."
+}

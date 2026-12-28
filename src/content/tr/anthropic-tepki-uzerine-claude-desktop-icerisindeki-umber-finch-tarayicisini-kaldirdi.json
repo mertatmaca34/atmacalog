@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-690",
+  "translationKey": "anthropic-removes-umber-finch-claude-desktop-scanner-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "BleepingComputer",
+    "GitHub / LiteLoaderCC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Toulas, B. (2026, December 28). Anthropic removes Claude app system scanner after privacy backlash. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+    },
+    {
+      "name": "LiteLoaderCC. (2026, December 28). What Does Claude Actually See? A field guide to client-side risk-control reporting in Claude Desktop, Claude Code CLI, and the Android APK. GitHub.",
+      "type": "Technical Reverse-Engineering Report",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report"
+    },
+    {
+      "name": "LayoutXML. (2026, December 28). Umber-Finch-check: Check whether Claude Desktop's hidden device check ran on your computer. GitHub.",
+      "type": "Open-Source Verification Tool",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check"
+    }
+  ],
+  "lang": "tr",
+  "slug": "anthropic-tepki-uzerine-claude-desktop-icerisindeki-umber-finch-tarayicisini-kaldirdi",
+  "gundemTitle": "anthropic tepkiler uzerine claude desktop icindeki gizli umber finch tarayicisini kaldirdi",
+  "title": "Anthropic, gizlilik tepkisi üzerine Claude Desktop içindeki Umber Finch tarayıcısını kaldırdı",
+  "subtitle": "Geliştiricilerin 20.3155.1 sürümünde 153 sistem sorgusu yapan şifreli modülü ortaya çıkarmasının ardından 20.3155.2 güncellemesiyle kod silindi.",
+  "shift": {
+    "trigger": {
+      "headline": "Umber Finch modülü 20.3155.2 sürümünde silindi",
+      "detail": "25 ve 28 Aralık arasındaki teknik incelemelerden sonra Anthropic testi durdurdu ve umber-finch.bin dosyasını Windows ile macOS'tan çıkardı."
+    },
+    "commoditized": {
+      "headline": "Masaüstü yapay zeka uygulamalarında gizli cihaz taraması",
+      "detail": "Oturum açtıktan sonra uzaktan çözülen şifreli modüller, sohbet içeriğine bakmasa bile geliştirici güvenini sarsıyor."
+    },
+    "newValue": {
+      "headline": "Şeffaf güvenlik denetimi ve yerel kayıt kontrolü",
+      "detail": "Kurumsal ekipler artık masaüstü yapay zeka istemcilerinin dışarıya ne gönderdiğini yerel araçlarla doğrudan doğruluyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Anthropic, geliştiricilerin 20.3155.1 sürümünü inceleyip gizli cihaz tarayıcısını ortaya çıkarmasının ardından [Umber Finch](https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/) modülünü Claude Desktop 20.3155.2 güncellemesiyle uygulamadan kaldırdı.",
+      "Anthropic mühendisi Addy Osmani testin sohbetleri okumadan hesap çiftliklerini ve yetkisiz satıcıları yakalamaya dönük olduğunu söyledi; ancak [LiteLoaderCC teknik raporu](https://github.com/LiteLoaderCC/claude-risk-control-report) modülün 153 yerel sistem sorgusuyla 136 alan topladığını belgeledi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Windows sürümünde 255.597 baytlık `resources/umber-finch.bin` dosyası içinde bekleyen modül, giriş sonrası `/device_check_token` ucundan gelen AES-256-GCM anahtarıyla 61 KB boyutunda bir WebAssembly tarayıcısını açıyordu. Laboratuvar testlerinde modülün donanım kimliği, TPM anahtarı, antivirüs durumu, açık TCP portları, yüklü DLL listesi ve basılan tuşları kaydetmeden 5 saniyelik klavye ile fare etkinlik sayısını topladığı görüldü.",
+      "20.3155.2 sürümünde yapılan bayt düzeyindeki kontrollerde `umber-finch.bin` dosyasının ve `4002574122` numaralı uzaktan anahtarın Windows ile macOS paketlerinden tamamen silindiği doğrulandı. Geliştiriciler ayrıca kayıt dosyalarını tarayan [Umber-Finch-check](https://github.com/LayoutXML/Umber-Finch-check) aracını yayımladı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": "Claude Desktop uygulamasını 20.3155.2 sürümüne yükseltin",
+        "detail": "Şirket içindeki Windows ve macOS bilgisayarların umber-finch.bin içermeyen 20.3155.2 veya daha yeni sürüme geçtiğini doğrulayın."
+      },
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Yerel kayıtları ve yapay zeka istemci izinlerini denetleyin",
+        "detail": "Hassas geliştirici cihazlarında geçmiş etkinlik izlerini kontrol edin ve satıcılardan kötüye kullanım telemetrisi şeffaflığı isteyin."
+      }
+    ],
+    "watchOut": "Umber Finch modülünün kaldırılması diğer masaüstü telemetri kanallarını ve Claude Code CLI istek üst bilgilerini değiştirmiyor; eski kayıtlar günlük döngüsünde silinmiş olabilir."
+  },
+  "mentalModel": "Kodlama istemcilerinin içine gizlenen şifreli cihaz tarayıcıları, kötüye kullanımı önlemek için yazılsa bile kurum güvenini zedeler."
+}

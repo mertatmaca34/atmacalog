@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-689",
+  "translationKey": "cisa-kev-sonicwall-sma1000-movable-type-rocket-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "CISA",
+    "MITRE CVE"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 28). CISA Adds Three Known Exploited Vulnerabilities to Catalog. CISA.",
+      "type": "Official Cybersecurity Advisory",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "CVE Program. (2026, December 28). CVE-2026-152654: SonicWall SMA 1000 REST API authentication bypass (SNWLID-2026-0024). MITRE CVE.",
+      "type": "Official Vulnerability Record",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152654"
+    }
+  ],
+  "lang": "de",
+  "slug": "cisa-warnt-vor-aktiv-ausgenutzten-luecken-in-sonicwall-sma1000",
+  "gundemTitle": "cisa stuft luecken in sonicwall sma1000, movable type und rocket als aktiv ausgenutzt ein",
+  "title": "CISA meldet aktiv ausgenutzte Sicherheitslücken in SonicWall SMA 1000, Movable Type und Rocket",
+  "subtitle": "Gemäß Direktive BOD 26-04 müssen Admins kritische Authentifizierungs- und Code-Injection-Lücken an exponierten Systemen sofort schließen.",
+  "shift": {
+    "trigger": {
+      "headline": "CISA ergänzt KEV-Katalog um drei aktive Exploits",
+      "detail": "Am 28. Dezember nahm die Behörde CVE-2026-152654, CVE-2026-139968 und CVE-2026-155261 nach belegten Angriffen auf."
+    },
+    "commoditized": {
+      "headline": "Verwaltungs-APIs am Netzwerkrand exponiert lassen",
+      "detail": "Ungeschützte REST- und WebSocket-Schnittstellen auf VPN-Appliances öffnen Angreifern den direkten Weg ins interne Netz."
+    },
+    "newValue": {
+      "headline": "Sofort-Patches plus Forensik auf Altkompromittierung",
+      "detail": "BOD 26-04 verlangt schnelle Absicherung exponierter Systeme sowie eine Prüfung, ob Angreifer bereits vor dem Update eindrangen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Die US-Cybersicherheitsbehörde CISA hat am 28. Dezember drei aktiv ausgenutzte Schwachstellen für SonicWall SMA 1000, Six Apart Movable Type und Rocket Terminal Emulator in ihren [KEV-Katalog](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog) aufgenommen.",
+      "Gemäß der [Direktive BOD 26-04](https://cveawg.mitre.org/api/cve/CVE-2026-152654) müssen Behörden und Unternehmen öffentlich erreichbare Instanzen vorrangig patchen und auf frühere Zugriffe prüfen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Besonders kritisch ist CVE-2026-152654 (CVSS 9,8) bei SonicWall SMA 1000 bis Firmware 12.4.3-03670. Der von Vlad Stolyarov bei Anthropic Defense Threats gemeldete Fehler in der REST-Verwaltungs-API erlaubt das Auslesen von Konfigurationen, Sicherheitsänderungen und bei offenem SSH die Systemübernahme.",
+      "Zudem listet CISA die Code-Injection CVE-2026-139968 in Movable Type (CVSS 9,3; behoben in 9.3.3, 9.0.13 und 8.8.9) sowie CVE-2026-155261 in Rocket Terminal Emulator Web Edition 10.x (CVSS 7,2) für unauthentifizierte WebSocket-TCP-Verbindungen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Sofort",
+        "title": "SonicWall SMA 1000 isolieren und patchen",
+        "detail": "Spielen Sie Hotfix 12.4.3-04052 oder neuer ein und trennen Sie Management- und SSH-Ports vom öffentlichen Internet."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "Movable Type und Rocket TE Web aktualisieren",
+        "detail": "Bringen Sie Movable Type auf 9.3.3, 9.0.13 oder 8.8.9, patchen Sie Rocket TE Web 10.x und prüfen Sie Sitzungsprotokolle."
+      }
+    ],
+    "watchOut": "Ein Update allein genügt nach BOD 26-04 nicht: Prüfen Sie Appliance-Konfigurationen und interne Logs auf Spuren früherer Kompromittierungen."
+  },
+  "mentalModel": "Aktiv ausgenutzte Lücken in VPN-APIs und Web-Gateways verwandeln Randkomponenten direkt in interne Einfallstore."
+}

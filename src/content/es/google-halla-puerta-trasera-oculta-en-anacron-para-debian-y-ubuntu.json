@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-688",
+  "translationKey": "debian-anacron-cve-2026-159651-root-backdoor-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Openwall oss-security",
+    "Ubuntu Security",
+    "BleepingComputer"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Schaezlein, C. (2026, December 24). backdoor in upstream anacron since Dec 2025. Openwall oss-security.",
+      "type": "Official Security Disclosure",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+    },
+    {
+      "name": "Canonical Ltd. (2026, December 25). USN-9926-1: Anacron vulnerability. Ubuntu Security Notices.",
+      "type": "Vendor Security Advisory",
+      "url": "https://ubuntu.com/security/notices/USN-9926-1"
+    },
+    {
+      "name": "Abrams, L. (2026, December 25). Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+    }
+  ],
+  "lang": "es",
+  "slug": "google-halla-puerta-trasera-oculta-en-anacron-para-debian-y-ubuntu",
+  "gundemTitle": "google halla puerta trasera root de un ano en anacron para ubuntu 26.10 y kali",
+  "title": "Google halla una puerta trasera root de un año en Anacron para Ubuntu 26.10 y Kali",
+  "subtitle": "Registrada como CVE-2026-159651, la falla oculta en un mensaje de error permitía ejecutar archivos específicos en /tmp con permisos de administrador.",
+  "shift": {
+    "trigger": {
+      "headline": "Google revela una puerta trasera oculta en Anacron",
+      "detail": "Charlie Schaezlein expuso el fallo CVE-2026-159651, introducido en Debian Anacron 2.3-46 a 2.3-53 desde el 18 de diciembre de 2025."
+    },
+    "commoditized": {
+      "headline": "Aceptar parches menores de utilidades sin auditar",
+      "detail": "El autor abrió el fallo y envió el código de corrección, ocultando un hash SHA-256 en Base64 dentro de una cadena de error."
+    },
+    "newValue": {
+      "headline": "Actualización urgente y revisión de commits",
+      "detail": "Los equipos con Ubuntu 26.10, Debian testing y Kali deben instalar 2.3-53.1 o 2.3-50ubuntu1.1 y auditar contenedores recientes."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de Google Security detectaron una puerta trasera oculta durante un año en el paquete [Anacron de Debian](https://www.openwall.com/lists/oss-security/2026/12/24/12), afectando las versiones 2.3-46 a 2.3-53 en Ubuntu 26.10, Debian testing y Kali Linux.",
+      "Identificada como [CVE-2026-159651](https://ubuntu.com/security/notices/USN-9926-1), la trampa permite ejecutar un archivo de 4 KB en `/tmp` como `root`, aunque Debian 13 Stable (`2.3-43`) y Ubuntu LTS quedaron fuera de riesgo."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Anacron ejecuta tareas programadas pendientes en equipos que no permanecen encendidos todo el día. En diciembre de 2025, un colaborador externo registró el reporte #1120956 y propuso un cambio para verificar hashes criptográficos, repartiendo la puerta trasera entre el analizador y el aviso por correo.",
+      "Al detectar un archivo `/tmp/anacron-XXXXXXX`, el binario decodifica un hash SHA-256 en Base64 escondido en `readtab.c`. Si coincide, `setup_mail` lo ejecuta como `root` sin dejar rastro en registros, por lo que Debian (`2.3-53.1`) y Canonical (`2.3-50ubuntu1.1`) revirtieron el cambio de inmediato."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Actualizar equipos con Ubuntu 26.10, Kali y Debian testing",
+        "detail": "Instala los paquetes corregidos 2.3-50ubuntu1.1 en Ubuntu 26.10 o 2.3-53.1 en Debian y Kali mediante el gestor del sistema."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Auditar imágenes de CI y estaciones Linux recientes",
+        "detail": "Comprueba imágenes base y entornos efímeros construidos en 2026 para descartar versiones vulnerables de Anacron."
+      }
+    ],
+    "watchOut": "La explotación requiere acceso local y conocer la carga exacta cuyo hash SHA-256 privado espera el binario; el payload original aún no se ha recuperado."
+  },
+  "mentalModel": "Los paquetes Linux pequeños también pueden ocultar puertas traseras durante meses, haciendo vital auditar parches y actualizar de inmediato."
+}

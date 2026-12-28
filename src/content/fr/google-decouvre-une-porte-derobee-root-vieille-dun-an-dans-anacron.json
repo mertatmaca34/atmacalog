@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-688",
+  "translationKey": "debian-anacron-cve-2026-159651-root-backdoor-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Openwall oss-security",
+    "Ubuntu Security",
+    "BleepingComputer"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Schaezlein, C. (2026, December 24). backdoor in upstream anacron since Dec 2025. Openwall oss-security.",
+      "type": "Official Security Disclosure",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+    },
+    {
+      "name": "Canonical Ltd. (2026, December 25). USN-9926-1: Anacron vulnerability. Ubuntu Security Notices.",
+      "type": "Vendor Security Advisory",
+      "url": "https://ubuntu.com/security/notices/USN-9926-1"
+    },
+    {
+      "name": "Abrams, L. (2026, December 25). Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+    }
+  ],
+  "lang": "fr",
+  "slug": "google-decouvre-une-porte-derobee-root-vieille-dun-an-dans-anacron",
+  "gundemTitle": "google revele une porte derobee root vieille dun an dans anacron sur ubuntu 26.10",
+  "title": "Google découvre une porte dérobée root vieille d'un an dans Anacron sur Ubuntu 26.10 et Kali",
+  "subtitle": "Suivie sous CVE-2026-159651, la faille dissimulée dans un message d'erreur permettait d'exécuter une charge depuis /tmp avec les droits root.",
+  "shift": {
+    "trigger": {
+      "headline": "Google expose une porte dérobée dans Anacron",
+      "detail": "Charlie Schaezlein a révélé CVE-2026-159651, cachée dans Debian Anacron 2.3-46 à 2.3-53 depuis le 18 décembre 2025."
+    },
+    "commoditized": {
+      "headline": "Valider sans méfiance de petits correctifs système",
+      "detail": "Le contributeur a signalé le bogue puis fourni le correctif, dissimulant une empreinte SHA-256 en Base64 dans une erreur."
+    },
+    "newValue": {
+      "headline": "Mises à jour rapides et audit des paquets Linux",
+      "detail": "Les systèmes Ubuntu 26.10, Debian testing et Kali doivent installer 2.3-53.1 ou 2.3-50ubuntu1.1 et vérifier leurs images."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs de Google Security ont découvert une porte dérobée active depuis un an dans le paquet [Anacron de Debian](https://www.openwall.com/lists/oss-security/2026/12/24/12), touchant les versions 2.3-46 à 2.3-53 sur Ubuntu 26.10, Debian testing et Kali Linux.",
+      "Référencée [CVE-2026-159651](https://ubuntu.com/security/notices/USN-9926-1), cette intrusion permet d'exécuter un fichier de 4 Ko dans `/tmp` en tant que `root`, tandis que Debian 13 Stable (`2.3-43`) et Ubuntu LTS restent épargnés."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Anacron exécute les tâches différées sur les machines qui ne fonctionnent pas en continu. En décembre 2025, un contributeur a ouvert le ticket #1120956 et soumis un correctif censé vérifier le hachage des scripts, tout en cachant la porte dérobée dans l'analyseur et les alertes mail.",
+      "Lorsqu'un fichier `/tmp/anacron-XXXXXXX` apparaît, le binaire décode une empreinte SHA-256 en Base64 cachée dans `readtab.c`. Si le fichier correspond, `setup_mail` l'exécute avec les droits `root` sans journalisation, poussant Debian (`2.3-53.1`) et Canonical (`2.3-50ubuntu1.1`) à annuler ce code."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Aujourd'hui",
+        "title": "Mettre à jour Ubuntu 26.10, Kali et Debian testing",
+        "detail": "Appliquez sans délai les paquets corrigés 2.3-50ubuntu1.1 sur Ubuntu 26.10 et 2.3-53.1 sur Debian et Kali."
+      },
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Contrôler les images de conteneurs récentes",
+        "detail": "Inspectez vos environnements de compilation et postes de travail créés en 2026 pour écarter les versions 2.3-46 à 2.3-53."
+      }
+    ],
+    "watchOut": "L'exploitation exige un accès local et un fichier correspondant exactement au SHA-256 privé de l'attaquant, dont la charge utile reste inconnue."
+  },
+  "mentalModel": "Un utilitaire Linux banal peut cacher une porte dérobée pendant un an, rendant la veille sur les paquets et les correctifs indispensable."
+}

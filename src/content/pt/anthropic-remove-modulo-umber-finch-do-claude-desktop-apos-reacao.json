@@ -1,0 +1,85 @@
+{
+  "id": "SIG-2026-690",
+  "translationKey": "anthropic-removes-umber-finch-claude-desktop-scanner-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "BleepingComputer",
+    "GitHub / LiteLoaderCC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Toulas, B. (2026, December 28). Anthropic removes Claude app system scanner after privacy backlash. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+    },
+    {
+      "name": "LiteLoaderCC. (2026, December 28). What Does Claude Actually See? A field guide to client-side risk-control reporting in Claude Desktop, Claude Code CLI, and the Android APK. GitHub.",
+      "type": "Technical Reverse-Engineering Report",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report"
+    },
+    {
+      "name": "LayoutXML. (2026, December 28). Umber-Finch-check: Check whether Claude Desktop's hidden device check ran on your computer. GitHub.",
+      "type": "Open-Source Verification Tool",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check"
+    }
+  ],
+  "lang": "pt",
+  "slug": "anthropic-remove-modulo-umber-finch-do-claude-desktop-apos-reacao",
+  "gundemTitle": "anthropic apaga modulo oculto umber finch do claude desktop 20.3155.2",
+  "title": "Anthropic remove scanner oculto Umber Finch do Claude Desktop após reação sobre privacidade",
+  "subtitle": "Engenharia reversa expôs um módulo criptografado com 153 consultas ao sistema antes da remoção na compilação 20.3155.2.",
+  "shift": {
+    "trigger": {
+      "headline": "Umber Finch removido no Claude Desktop 20.3155.2",
+      "detail": "Após revelações entre 25 e 28 de dezembro, a Anthropic desligou o teste e excluiu umber-finch.bin no Windows e macOS."
+    },
+    "commoditized": {
+      "headline": "Telemetria antifraude opaca em aplicativos de IA",
+      "detail": "Distribuir binários criptografados liberados remotamente após login mina a confiança técnica mesmo sem ler conversas."
+    },
+    "newValue": {
+      "headline": "Auditorias locais e controle visível de telemetria",
+      "detail": "Equipes de segurança passaram a inspecionar clientes de IA locais e validar atualizações limpas com scripts abertos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Anthropic removeu um módulo não documentado de inspeção chamado [Umber Finch](https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/) na versão 20.3155.2 do Claude Desktop, depois que desenvolvedores analisaram a compilação 20.3155.1 e expuseram suas coletas.",
+      "Addy Osmani, da Anthropic, afirmou que o teste buscava bloquear fazendas de contas e revendedores sem ler chats, mas o [relatório técnico da LiteLoaderCC](https://github.com/LiteLoaderCC/claude-risk-control-report) mostrou 153 consultas nativas cobrindo 136 campos do sistema."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Empacotado em `resources/umber-finch.bin` (255.597 bytes no Windows), o componente ficava inativo até o login, quando `/device_check_token` podia enviar uma chave AES-256-GCM para abrir o WebAssembly de 61 KB. Os testes registraram coleta de IDs de hardware, chaves TPM, antivírus, portas TCP, DLLs carregadas e contagens de teclado e mouse por cinco segundos sem gravar teclas digitadas.",
+      "Checagens byte a byte confirmaram que a versão 20.3155.2 removeu `umber-finch.bin` e a flag `4002574122` no Windows e macOS. A comunidade também lançou o [Umber-Finch-check](https://github.com/LayoutXML/Umber-Finch-check) para checar rastros em logs locais."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Atualizar o Claude Desktop para 20.3155.2 ou superior",
+        "detail": "Confirme que máquinas Windows e macOS gerenciadas rodam a compilação 20.3155.2 sem o arquivo umber-finch.bin."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Auditar logs locais e regras de telemetria de IA",
+        "detail": "Execute verificações locais em máquinas sensíveis e cobre documentação clara de controles antifraude dos fornecedores."
+      }
+    ],
+    "watchOut": "A remoção do Umber Finch não altera outros canais de telemetria do Claude Desktop nem metadados do Claude Code CLI, e a rotação de logs pode apagar registros antigos."
+  },
+  "mentalModel": "Scanners ocultos e criptografados dentro de clientes de IA destroem a confiança corporativa mesmo quando miram apenas revendedores."
+}

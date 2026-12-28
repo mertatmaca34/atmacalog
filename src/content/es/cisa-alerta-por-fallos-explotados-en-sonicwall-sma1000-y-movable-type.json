@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-689",
+  "translationKey": "cisa-kev-sonicwall-sma1000-movable-type-rocket-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "CISA",
+    "MITRE CVE"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 28). CISA Adds Three Known Exploited Vulnerabilities to Catalog. CISA.",
+      "type": "Official Cybersecurity Advisory",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "CVE Program. (2026, December 28). CVE-2026-152654: SonicWall SMA 1000 REST API authentication bypass (SNWLID-2026-0024). MITRE CVE.",
+      "type": "Official Vulnerability Record",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152654"
+    }
+  ],
+  "lang": "es",
+  "slug": "cisa-alerta-por-fallos-explotados-en-sonicwall-sma1000-y-movable-type",
+  "gundemTitle": "cisa anade al catalogo kev fallos explotados en sonicwall sma1000, movable type y rocket",
+  "title": "CISA incluye fallos explotados de SonicWall SMA 1000, Movable Type y Rocket en su catálogo KEV",
+  "subtitle": "Bajo la directiva BOD 26-04, los equipos deben priorizar los parches críticos de omisión de autenticación e inyección de código.",
+  "shift": {
+    "trigger": {
+      "headline": "CISA suma tres ataques activos al catálogo KEV",
+      "detail": "El 28 de diciembre añadió CVE-2026-152654, CVE-2026-139968 y CVE-2026-155261 tras confirmar explotación activa."
+    },
+    "commoditized": {
+      "headline": "Dejar APIs de gestión perimetral sin aislamiento",
+      "detail": "Interfaces REST y WebSocket sin autenticación permiten leer configuraciones o abrir túneles hacia redes internas."
+    },
+    "newValue": {
+      "headline": "Parcheo perimetral y búsqueda de intrusiones previas",
+      "detail": "BOD 26-04 exige remediar activos expuestos y comprobar si hubo acceso no autorizado antes de aplicar el parche."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La agencia estadounidense CISA incorporó el 28 de diciembre tres vulnerabilidades activamente explotadas a su [catálogo KEV](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog), afectando a equipos SonicWall SMA 1000, Six Apart Movable Type y Rocket Terminal Emulator.",
+      "Conforme a la [directiva BOD 26-04](https://cveawg.mitre.org/api/cve/CVE-2026-152654), las agencias y organizaciones deben priorizar los activos expuestos a internet y verificar posibles compromisos previos al parche."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El fallo más grave, CVE-2026-152654 (CVSS 9,8), afecta a SonicWall SMA 1000 con firmware 12.4.3-03670 y anteriores. Hallado por Vlad Stolyarov, del equipo Defense Threats de Anthropic, permite leer configuraciones, cambiar ajustes de seguridad y tomar el control del sistema si SSH está accesible.",
+      "La alerta añade también la inyección de código CVE-2026-139968 en Movable Type (CVSS 9,3, corregida en 9.3.3, 9.0.13 y 8.8.9) y CVE-2026-155261 en Rocket Terminal Emulator Web Edition 10.x (CVSS 7,2), que abre conexiones TCP por WebSocket sin autenticación."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "De Inmediato",
+        "title": "Aislar y actualizar consolas SonicWall SMA 1000",
+        "detail": "Instala el hotfix 12.4.3-04052 o superior y bloquea el acceso público a los puertos de gestión y SSH."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Actualizar Movable Type y Rocket TE Web",
+        "detail": "Aplica las versiones 9.3.3, 9.0.13 u 8.8.9 de Movable Type, actualiza Rocket TE Web 10.x y revisa registros de sesión."
+      }
+    ],
+    "watchOut": "Aplicar el parche no basta por sí solo: revisa las configuraciones de los equipos y los registros internos para descartar intrusiones previas."
+  },
+  "mentalModel": "Cuando los fallos en consolas VPN y pasarelas web se explotan activamente, el borde de red se vuelve una puerta directa."
+}

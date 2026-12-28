@@ -1,0 +1,77 @@
+{
+  "id": "SIG-2026-689",
+  "translationKey": "cisa-kev-sonicwall-sma1000-movable-type-rocket-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "CISA",
+    "MITRE CVE"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 28). CISA Adds Three Known Exploited Vulnerabilities to Catalog. CISA.",
+      "type": "Official Cybersecurity Advisory",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "CVE Program. (2026, December 28). CVE-2026-152654: SonicWall SMA 1000 REST API authentication bypass (SNWLID-2026-0024). MITRE CVE.",
+      "type": "Official Vulnerability Record",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152654"
+    }
+  ],
+  "lang": "pt",
+  "slug": "cisa-alerta-sobre-falhas-exploradas-no-sonicwall-sma1000-e-movable-type",
+  "gundemTitle": "cisa inclui falhas exploradas no sonicwall sma1000, movable type e rocket no catalogo kev",
+  "title": "CISA alerta para falhas ativamente exploradas no SonicWall SMA 1000, Movable Type e Rocket",
+  "subtitle": "Sob a diretriz BOD 26-04, equipes devem priorizar correções críticas de bypass de autenticação e injeção de código em ativos expostos.",
+  "shift": {
+    "trigger": {
+      "headline": "CISA inclui três falhas ativas no catálogo KEV",
+      "detail": "Em 28 de dezembro, adicionou CVE-2026-152654, CVE-2026-139968 e CVE-2026-155261 após confirmação de ataques."
+    },
+    "commoditized": {
+      "headline": "Manter APIs de gestão perimetral acessíveis na rede",
+      "detail": "Interfaces REST e WebSocket sem autenticação em gateways e sistemas web abrem acesso direto à rede interna."
+    },
+    "newValue": {
+      "headline": "Correção urgente e checagem de invasões prévias",
+      "detail": "A BOD 26-04 exige mitigar ativos expostos e auditar se houve comprometimento antes da aplicação do patch."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A agência americana CISA adicionou em 28 de dezembro três vulnerabilidades com exploração ativa ao [catálogo KEV](https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog), atingindo appliances SonicWall SMA 1000, Six Apart Movable Type e Rocket Terminal Emulator.",
+      "Pela [diretriz BOD 26-04](https://cveawg.mitre.org/api/cve/CVE-2026-152654), órgãos e empresas devem corrigir sistemas expostos com prioridade e verificar sinais de invasão anterior."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O item mais crítico, CVE-2026-152654 (CVSS 9,8), afeta o SonicWall SMA 1000 até o firmware 12.4.3-03670. Descoberta por Vlad Stolyarov, da Anthropic Defense Threats, a falha na API REST permite ler configurações, alterar políticas e assumir o sistema caso o SSH esteja acessível.",
+      "O alerta inclui ainda a injeção de código CVE-2026-139968 no Movable Type (CVSS 9,3, corrigida em 9.3.3, 9.0.13 e 8.8.9) e a falha CVE-2026-155261 no Rocket Terminal Emulator Web Edition 10.x (CVSS 7,2), que abre conexões TCP via WebSocket sem autenticação."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Imediatamente",
+        "title": "Isolar e atualizar consoles SonicWall SMA 1000",
+        "detail": "Instale o hotfix 12.4.3-04052 ou posterior e bloqueie acesso público às portas de gestão e SSH."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Atualizar Movable Type e Rocket TE Web",
+        "detail": "Migre o Movable Type para 9.3.3, 9.0.13 ou 8.8.9, corrija o Rocket TE Web 10.x e audite registros de conexão."
+      }
+    ],
+    "watchOut": "Apenas atualizar não basta sob a BOD 26-04; verifique configurações e logs internos para descartar invasões anteriores ao patch."
+  },
+  "mentalModel": "Falhas ativas em APIs de VPN e pontes web transformam sistemas de borda em pontos de entrada imediatos."
+}

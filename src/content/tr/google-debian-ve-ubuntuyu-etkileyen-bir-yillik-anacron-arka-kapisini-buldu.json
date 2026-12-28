@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-688",
+  "translationKey": "debian-anacron-cve-2026-159651-root-backdoor-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Openwall oss-security",
+    "Ubuntu Security",
+    "BleepingComputer"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Schaezlein, C. (2026, December 24). backdoor in upstream anacron since Dec 2025. Openwall oss-security.",
+      "type": "Official Security Disclosure",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+    },
+    {
+      "name": "Canonical Ltd. (2026, December 25). USN-9926-1: Anacron vulnerability. Ubuntu Security Notices.",
+      "type": "Vendor Security Advisory",
+      "url": "https://ubuntu.com/security/notices/USN-9926-1"
+    },
+    {
+      "name": "Abrams, L. (2026, December 25). Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+    }
+  ],
+  "lang": "tr",
+  "slug": "google-debian-ve-ubuntuyu-etkileyen-bir-yillik-anacron-arka-kapisini-buldu",
+  "gundemTitle": "google ubuntu 26.10 ve kalide bir yildir gizlenen root arka kapisini ortaya cikardi",
+  "title": "Google, Ubuntu 26.10 ve Kali Linux'ta bir yıldır gizlenen root arka kapısını ortaya çıkardı",
+  "subtitle": "CVE-2026-159651 kodlu açıkta, Debian Anacron hata mesajına gizlenen kodun /tmp üzerinden yönetici yetkisiyle komut çalıştırabildiği görüldü.",
+  "shift": {
+    "trigger": {
+      "headline": "Google, Anacron paketinde gizli arka kapıyı buldu",
+      "detail": "Charlie Schaezlein, 18 Aralık 2025'ten beri Debian Anacron 2.3-46 ile 2.3-53 arası sürümlerde gizlenen CVE-2026-159651 açığını açıkladı."
+    },
+    "commoditized": {
+      "headline": "Küçük Linux hata yamalarına sorgusuz güvenmek",
+      "detail": "Saldırgan önce hata kaydı açıp ardından düzeltme yaması gönderdi ve hata metnine Base64 kodlu SHA-256 özeti gizledi."
+    },
+    "newValue": {
+      "headline": "Acil paket güncellemesi ve kod geçmişi denetimi",
+      "detail": "Ubuntu 26.10, Debian testing ve Kali kullanan ekipler 2.3-53.1 veya 2.3-50ubuntu1.1 yamasını geçip eski imajları taramalı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Google Security araştırmacıları, Debian tabanlı sistemlerde zamanlanmış görevleri yürüten [Anacron paketinde](https://www.openwall.com/lists/oss-security/2026/12/24/12) bir yıldır gizlenen tedarik zinciri arka kapısı tespit etti; açık 2.3-46 ile 2.3-53 arası sürümleri ve Ubuntu 26.10, Debian testing ile Kali Linux dağıtımlarını etkiliyor.",
+      "[CVE-2026-159651](https://ubuntu.com/security/notices/USN-9926-1) koduyla izlenen açık, yerel kullanıcının `/tmp` dizinine yerleştirdiği belirli bir 4 KB dosyayı `root` yetkisiyle çalıştırmasına imkan tanıyor; Debian 13 Stable (`2.3-43`) ve Ubuntu LTS sürümleri ise etkilenmiyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Anacron, sürekli açık kalmayan bilgisayarlarda kaçırılan zamanlanmış görevleri çalıştıran standart bir Linux aracı. Aralık 2025'te dışarıdan bir geliştirici #1120956 numaralı hata kaydını açıp görev dosyaları için hash doğrulaması eklediğini öne sürerek arka kapıyı ayrıştırma ve e-posta bildirim işlevlerine yaydı.",
+      "Sistemde `/tmp/anacron-XXXXXXX` dosyası bulunduğunda paket, `readtab.c` içindeki hata metnine gömülü Base64 SHA-256 özetini çözüyor. Eşleşme sağlandığında `setup_mail` işlevi dosyayı kayıt tutmadan `root` olarak çalıştırıyor; Debian (`2.3-53.1`) ve Canonical (`2.3-50ubuntu1.1`) yamayı geri alarak açığı kapattı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": "Ubuntu 26.10, Kali ve Debian testing sistemlerini güncelleyin",
+        "detail": "Ubuntu 26.10 üzerinde 2.3-50ubuntu1.1, Debian testing ve Kali üzerinde ise 2.3-53.1 paket sürümüne hemen geçin."
+      },
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Son bir yılda üretilen Linux imajlarını tarayın",
+        "detail": "Geliştirici bilgisayarları ve CI konteynerlerinde 2.3-46 ile 2.3-53 arası Anacron sürümlerinin kalmadığını doğrulayın."
+      }
+    ],
+    "watchOut": "Açığın sömürülmesi yerel erişim ve saldırganın gizli SHA-256 özetine tam uyan bir dosya gerektiriyor; özgün saldırı yükü ise henüz ele geçirilemedi."
+  },
+  "mentalModel": "Küçük Linux araçlarındaki zararsız görünen hata yamaları bile aylarca gizli kalabilen root arka kapıları taşıyabiliyor."
+}

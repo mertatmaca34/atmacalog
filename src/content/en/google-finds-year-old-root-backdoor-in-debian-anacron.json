@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-688",
+  "translationKey": "debian-anacron-cve-2026-159651-root-backdoor-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Openwall oss-security",
+    "Ubuntu Security",
+    "BleepingComputer"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Schaezlein, C. (2026, December 24). backdoor in upstream anacron since Dec 2025. Openwall oss-security.",
+      "type": "Official Security Disclosure",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+    },
+    {
+      "name": "Canonical Ltd. (2026, December 25). USN-9926-1: Anacron vulnerability. Ubuntu Security Notices.",
+      "type": "Vendor Security Advisory",
+      "url": "https://ubuntu.com/security/notices/USN-9926-1"
+    },
+    {
+      "name": "Abrams, L. (2026, December 25). Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+    }
+  ],
+  "lang": "en",
+  "slug": "google-finds-year-old-root-backdoor-in-debian-anacron",
+  "gundemTitle": "google finds year-old root backdoor in debian anacron affecting ubuntu 26.10",
+  "title": "Google Finds Year-Old Root Backdoor in Debian Anacron Affecting Ubuntu 26.10 and Kali",
+  "subtitle": "Tracked as CVE-2026-159651, malicious code hidden inside an error message allowed a matching /tmp payload to run as root until emergency patches landed.",
+  "shift": {
+    "trigger": {
+      "headline": "Google exposes hidden root backdoor in Anacron",
+      "detail": "Charlie Schaezlein disclosed CVE-2026-159651, planted in upstream Debian Anacron 2.3-46 through 2.3-53 since December 18, 2025."
+    },
+    "commoditized": {
+      "headline": "Trusting small utility bugfix commits on sight",
+      "detail": "The attacker filed a bug report, submitted the matching hash-check patch, and concealed a Base64 SHA-256 trigger in an error string."
+    },
+    "newValue": {
+      "headline": "Urgent upgrades and package-commit auditing",
+      "detail": "Ubuntu 26.10, Debian testing, and Kali Linux teams must apply 2.3-53.1 or 2.3-50ubuntu1.1 and inspect /tmp and package diffs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Google Security researchers uncovered a year-old supply-chain backdoor in Debian's [Anacron package](https://www.openwall.com/lists/oss-security/2026/12/24/12), a standard Linux task scheduler, affecting versions 2.3-46 through 2.3-53 across Ubuntu 26.10, Debian testing, and Kali Linux.",
+      "Tracked as [CVE-2026-159651](https://ubuntu.com/security/notices/USN-9926-1), the hidden code lets a local user with a specific 4 KB file in `/tmp` execute commands as `root`, while Debian 13 Stable (`2.3-43`) and Ubuntu LTS remain unaffected."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Anacron runs missed scheduled jobs on desktops and laptops that do not stay powered on continuously. In December 2025, an external contributor filed Debian bug #1120956 and submitted a commit ostensibly adding cryptographic hash checks for job scripts while hiding the backdoor across parsing and mail-notification functions.",
+      "When Anacron checks `/tmp/anacron-XXXXXXX`, it decodes a Base64 SHA-256 digest tucked inside a debug error string in `readtab.c`. If the file matches, `setup_mail` executes it as `root` while suppressing log output, prompting Debian (`2.3-53.1`) and Canonical (`2.3-50ubuntu1.1`) to revert the commit immediately."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Today",
+        "title": "Patch Ubuntu 26.10, Kali, and Debian testing hosts",
+        "detail": "Run system updates to install Anacron 2.3-50ubuntu1.1 on Ubuntu 26.10 or 2.3-53.1 on Debian and Kali builds."
+      },
+      {
+        "timeframe": "This Week",
+        "title": "Check developer workstations for stale Anacron binaries",
+        "detail": "Verify container images and CI runners built over the past year to ensure unpatched 2.3-46 through 2.3-53 packages are absent."
+      }
+    ],
+    "watchOut": "Exploitation requires local access and a payload matching the attacker's private SHA-256 digest, and investigators have not recovered the original stager."
+  },
+  "mentalModel": "Small Linux utility updates can hide year-long root backdoors, making rapid patching and commit provenance checks essential."
+}

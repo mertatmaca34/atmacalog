@@ -1,0 +1,83 @@
+{
+  "id": "SIG-2026-688",
+  "translationKey": "debian-anacron-cve-2026-159651-root-backdoor-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 88,
+  "sourcePlatforms": [
+    "Openwall oss-security",
+    "Ubuntu Security",
+    "BleepingComputer"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Schaezlein, C. (2026, December 24). backdoor in upstream anacron since Dec 2025. Openwall oss-security.",
+      "type": "Official Security Disclosure",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+    },
+    {
+      "name": "Canonical Ltd. (2026, December 25). USN-9926-1: Anacron vulnerability. Ubuntu Security Notices.",
+      "type": "Vendor Security Advisory",
+      "url": "https://ubuntu.com/security/notices/USN-9926-1"
+    },
+    {
+      "name": "Abrams, L. (2026, December 25). Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux. BleepingComputer.",
+      "type": "Security News Report",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+    }
+  ],
+  "lang": "de",
+  "slug": "google-entdeckt-ein-jahr-alte-root-backdoor-in-anacron-unter-linux",
+  "gundemTitle": "google entdeckt ein jahr alte root-backdoor in anacron fuer ubuntu 26.10 und kali",
+  "title": "Google entdeckt ein Jahr alte Root-Backdoor in Debian Anacron für Ubuntu 26.10 und Kali",
+  "subtitle": "Der als CVE-2026-159651 geführte Schadcode versteckte einen Payload-Hash in einer Fehlermeldung und ermöglichte Root-Rechte über /tmp.",
+  "shift": {
+    "trigger": {
+      "headline": "Google deckt versteckte Root-Backdoor in Anacron auf",
+      "detail": "Charlie Schaezlein meldete CVE-2026-159651 in Debian Anacron 2.3-46 bis 2.3-53, eingeschleust am 18. Dezember 2025."
+    },
+    "commoditized": {
+      "headline": "Ungeprüftes Vertrauen in kleine Bugfix-Commits",
+      "detail": "Der Angreifer meldete den Fehler selbst, lieferte den Patch nach und verbarg einen Base64-SHA-256-Hash im Fehlertext."
+    },
+    "newValue": {
+      "headline": "Sofortige Updates und Prüfung von Paket-Diffs",
+      "detail": "Teams mit Ubuntu 26.10, Debian testing und Kali müssen auf 2.3-53.1 oder 2.3-50ubuntu1.1 aktualisieren und Images prüfen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Sicherheitsforscher von Google haben in Debians [Anacron-Paket](https://www.openwall.com/lists/oss-security/2026/12/24/12) eine ein Jahr alte Lieferketten-Backdoor entdeckt, die Versionen 2.3-46 bis 2.3-53 auf Ubuntu 26.10, Debian testing und Kali Linux betrifft.",
+      "Die Lücke [CVE-2026-159651](https://ubuntu.com/security/notices/USN-9926-1) erlaubt die Ausführung einer passenden 4-KB-Datei aus `/tmp` mit Root-Rechten, während Debian 13 Stable (`2.3-43`) und Ubuntu LTS nicht betroffen sind."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Anacron holt geplante Aufgaben auf Systemen nach, die nicht rund um die Uhr laufen. Im Dezember 2025 eröffnete ein externer Beitragender Bug #1120956 und reichte scheinbar eine Hash-Prüfung ein, verteilte die Backdoor jedoch über Konfigurationsparser und Mail-Versand.",
+      "Findet Anacron eine Datei unter `/tmp/anacron-XXXXXXX`, dekodiert es einen Base64-SHA-256-Hash aus einer Debug-Meldung in `readtab.c`. Bei Übereinstimmung startet `setup_mail` den Inhalt ohne Logeintrag als Root, weshalb Debian (`2.3-53.1`) und Canonical (`2.3-50ubuntu1.1`) den Commit sofort rückgängig machten."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Heute",
+        "title": "Ubuntu 26.10, Kali und Debian testing patchen",
+        "detail": "Installieren Sie umgehend Paketversion 2.3-50ubuntu1.1 unter Ubuntu 26.10 sowie 2.3-53.1 unter Debian und Kali."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "Container-Images und CI-Runner überprüfen",
+        "detail": "Prüfen Sie in den letzten zwölf Monaten gebaute Linux-Images auf verwundbare Anacron-Pakete zwischen 2.3-46 und 2.3-53."
+      }
+    ],
+    "watchOut": "Für die Ausnutzung sind lokaler Zugriff sowie der unbekannte Original-Payload erforderlich, der exakt zum hinterlegten SHA-256-Hash passt."
+  },
+  "mentalModel": "Selbst unscheinbare Linux-Hilfsprogramme können monatelang Backdoors verbergen, weshalb schnelle Updates und Code-Reviews Pflicht bleiben."
+}
