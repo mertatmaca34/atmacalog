@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-684",
+  "translationKey": "geo-distributed-llm-training-wan-egress-cost-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "vTrainNet"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Karanjai, R., Lu, Y., Yang, J., Xu, L., & Shi, W. (2026, December 23). The cost of going wide: LLM training across geo-distributed GPU networks. arXiv.",
+      "type": "Preprint Systems Study",
+      "url": "https://arxiv.org/abs/2612.39967v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "wan-egress-und-latenz-verhindern-kostendeckung-bei-verteiltem-llm-training",
+  "gundemTitle": "wan egress und latenz bremsen geoverteiltes 530b llm training aus",
+  "title": "WAN-Egress und Latenz verhindern Kostenvorteile bei geoverteiltem LLM-Training",
+  "subtitle": "Eine Profil-Simulation von 530B-Training zeigt 28% bis 226% Zusatzkosten durch Cloud-Datentransfer selbst ohne interkontinentale Netzstaus.",
+  "shift": {
+    "trigger": {
+      "headline": "vTrainNet simuliert 530B-Training über WAN-Cluster",
+      "detail": "Forschende erweiterten das CUDA-Modell vTrain um TCP-Weitverkehrsstrecken und Cloud-Egress-Preise für 3 bis 17 Standorte."
+    },
+    "commoditized": {
+      "headline": "Verstreute Billig-GPUs fürs Pretraining bündeln",
+      "detail": "Niedrigere Stundensätze verpuffen schnell durch anbieterübergreifende Transfergebühren und Wartepausen in der Pipeline."
+    },
+    "newValue": {
+      "headline": "Regionale Bündelung oder klare Rabatt-Untergrenze",
+      "detail": "Infrastrukturteams berechnen den nötigen GPU-Rabatt vorab, bevor sie synchrone 3D-Parallelität geografisch aufteilen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Wer dichtes Pretraining eines 530B-Sprachmodells über entfernte Rechenzentren verteilt, zahlt laut einer [vTrainNet-Analyse](https://arxiv.org/abs/2612.39967v1) heftig bei Transfergebühren und Pipeline-Verzögerungen drauf.",
+      "Bei Multi-Provider-Tarifen erhöht der Datenabfluss das Einzelstandort-Budget an drei Standorten um 28% und an siebzehn um 226%, sodass sich verstreute Cluster kaum noch rechnen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Um Stromlimits einzelner Großstandorte zu umgehen, prüfen Teams oft günstigere GPUs in fernen Regionen. Auf Megatron-Turing NLG 530B verlangsamen drei Standorte das Training innerhalb einer Region um das 1,00- bis 1,07-Fache, quer durch die USA bis 1,60-Fach und über drei Kontinente bis 4,77-Fach.",
+      "Selbst wenn optimierter Transport die Rechenzeit überlappt und die globale Verlangsamung auf das 1,23-Fache drückt, greift das Egress-Limit. Drei globale Standorte brauchen noch 42% GPU-Rabatt bei optimiertem Netz oder 85% mit Standard-TCP, während siebzehn Anbieter-Standorte nie rentabel werden."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Egress-Kosten vor GPU-Preisvergleichen einpreisen",
+        "detail": "Transfergebühren zwischen Cloud-Anbietern direkt neben den Stundenpreis stellen, sobald verteilte Trainingscluster geprüft werden."
+      },
+      {
+        "timeframe": "Dieses Quartal",
+        "title": "Synchrone 3D-Parallelität in einer Region halten",
+        "detail": "Standortübergreifende Läufe nur über private Glasfaser ohne Egress-Tarif oder für asynchrone Aufgaben ohne engen Pipeline-Takt nutzen."
+      }
+    ],
+    "watchOut": "Die Zahlen stammen aus profilgetriebener Simulation und Emulation von Megatron-Turing NLG 530B statt aus Live-Läufen; private Netze ohne Egress verändern die Bilanz."
+  },
+  "mentalModel": "Günstigere Remote-GPUs rechnen sich im synchronen LLM-Pretraining selten, sobald Cloud-Egress und WAN-Latenz greifen."
+}

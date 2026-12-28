@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-684",
+  "translationKey": "geo-distributed-llm-training-wan-egress-cost-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.DC",
+    "vTrainNet"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Karanjai, R., Lu, Y., Yang, J., Xu, L., & Shi, W. (2026, December 23). The cost of going wide: LLM training across geo-distributed GPU networks. arXiv.",
+      "type": "Preprint Systems Study",
+      "url": "https://arxiv.org/abs/2612.39967v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "veri-cikis-ucretleri-dagitik-gpu-aglarinda-llm-egitiminin-maliyetini-katliyor",
+  "gundemTitle": "dagitik gpu aglarinda veri cikis ucretleri llm egitimini pahali kilıyor",
+  "title": "Veri çıkış ücretleri ve gecikme, dağınık GPU ağlarında LLM eğitimini pahalı kılıyor",
+  "subtitle": "530 milyar parametreli eğitim simülasyonu, çok bölgeli bulut veri aktarımının tek merkez bütçesine %28 ile %226 ek yük bindirdiğini gösteriyor.",
+  "shift": {
+    "trigger": {
+      "headline": "vTrainNet çok merkezli 530B eğitimini modelledi",
+      "detail": "Araştırmacılar, CUDA izli vTrain aracını geniş alan TCP aktarımı ve bulut veri çıkış faturalarıyla 3 ila 17 merkez için genişletti."
+    },
+    "commoditized": {
+      "headline": "Ucuz dağınık GPU kiralamaya güvenmek",
+      "detail": "Saatlik kart fiyatı düşük görünse de sağlayıcılar arası veri çıkış ücreti ve gecikme beklemeleri tasarrufu hızla eritiyor."
+    },
+    "newValue": {
+      "headline": "Bölge içi kümeler veya yüksek indirim eşiği",
+      "detail": "Altyapı ekipleri senkron eğitimi merkezlere bölmeden önce net veri çıkışı ve başabaş indirim oranını hesaplayabiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Büyük dil modeli ön eğitimini farklı şehir veya kıtalardaki bulut veri merkezlerine bölmek, [vTrainNet](https://arxiv.org/abs/2612.39967v1) modellemesine göre ağır veri aktarım faturalarına ve işlem hattı beklemelerine yol açıyor.",
+      "Çoklu sağlayıcı tarifelerinde veri çıkış maliyeti tek merkezin bütçesine üç merkezde %28, on yedi merkezde %226 ekliyor; bu da dağınık kümelerin kârlı olmasını zorlaştırıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Tek veri merkezindeki enerji sınırlarını aşmak için ekipler uzak bölgelerden daha ucuz GPU kiralamayı değerlendiriyor. Megatron-Turing NLG 530B üzerinde yapılan ölçümler, üç merkezli eğitimin aynı bölgede 1,00 ile 1,07 kat, ABD genelinde 1,01 ile 1,60 kat, üç kıta arasında ise 1,23 ile 4,77 kat yavaşladığını ortaya koydu.",
+      "Ağ ayarlarıyla aktarım hesaplamayla örtüşüp üç kıta yavaşlaması 1,23 kata indirilse bile bu kez bulut çıkış faturası belirleyici oluyor. Başabaş noktası için ayarlı hatta %42, ayarsız TCP'de ise %85 GPU indirimi gerekiyor; on yedi merkezli kurulum ise hiçbir koşulda maliyetini çıkarmıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Dağınık küme hesabına veri çıkışını ekleyin",
+        "detail": "Çok bölgeli veya ikincil pazar GPU kiralamalarını kıyaslarken saatlik kart ücretinin yanına sağlayıcılar arası aktarım bedelini yazın."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Senkron 3B paralelliği tek bölgede tutun",
+        "detail": "Sıkı senkron ön eğitim yerine bölgeler arası bölünmeyi yalnızca ücretsiz özel fiber hatlara veya asenkron işlere ayırın."
+      }
+    ],
+    "watchOut": "Bulgular canlı kıtalar arası 530B eğitiminden değil profil tabanlı simülasyon ve emülasyondan geliyor; çıkış ücreti olmayan özel ağlarda tablo değişebilir."
+  },
+  "mentalModel": "Bulut veri çıkış ücretleri ve ağ gecikmesi hesaba katıldığında ucuz uzak GPU kiralamak senkron LLM eğitiminde nadiren avantaj sağlar."
+}
