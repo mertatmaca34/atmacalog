@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2026-681",
+  "translationKey": "mit-isolated-lean-checks-openai-full-bsd-proofs-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-27",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "student"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "MIT Math",
+    "GitHub (openai/math)"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sutherland, A. V. (2026, December 27). Verification files for Lean proofs of the Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields and related results. MIT Mathematics.",
+      "type": "Independent Formal Verification Log",
+      "url": "https://math.mit.edu/~drew/full-bsd"
+    },
+    {
+      "name": "OpenAI. (2026, December 25). openai/math release history: Family 387 (Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields). GitHub.",
+      "type": "Official Preprint Repository",
+      "url": "https://github.com/openai/math/blob/main/history.md#december-25-2026"
+    }
+  ],
+  "lang": "en",
+  "slug": "mit-isolated-checks-pass-70-of-88-runs-on-openai-full-bsd-lean-proofs",
+  "gundemTitle": "mit isolated lean checks pass 70 of 88 runs on openai full bsd proofs",
+  "title": "MIT Isolated Checks Pass 70 of 88 Runs on OpenAI Full BSD Proofs",
+  "subtitle": "Independent Lean kernels audit 2.74 million lines of AI-generated proofs for the strong Birch and Swinnerton-Dyer formula while peer review awaits.",
+  "shift": {
+    "trigger": {
+      "headline": "Family 387 and MIT isolated checks land Dec 25–27",
+      "detail": "OpenAI added full leading-coefficient BSD claims and MIT verified 70 of 88 kernel checks across 11 Lean exports."
+    },
+    "commoditized": {
+      "headline": "Trusting self-hosted or unexported proof builds",
+      "detail": "Large 18,097-module builds require separate air-gapped AWS machines and multi-kernel checks to prevent cache spoofing."
+    },
+    "newValue": {
+      "headline": "Air-gapped ndjson kernel verification pipelines",
+      "detail": "Formal-methods teams still must audit whether Lean challenge statements actually match the mathematical claims in prose."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "MIT mathematician Andrew Sutherland reported on December 27 that isolated Lean checks have passed [70 of 88 verification runs](https://math.mit.edu/~drew/full-bsd) across OpenAI's newly posted proofs for the full Birch and Swinnerton-Dyer formula.",
+      "Building on [December 19 rank-only drafts](https://github.com/openai/math/blob/main/history.md#december-25-2026), OpenAI's December 25 update adds 11 Lean challenges spanning 2.74 million lines of code, though human mathematical review has yet to confirm the theorem statements."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Unlike OpenAI's December 19 Family 386 release that left the L-function's leading Taylor coefficient open, Family 387 claims the strong BSD formula for elliptic curves over the rationals and abelian varieties over number fields. Importing 18,097 Lean modules above Mathlib, two challenges—the elliptic curve Riemann hypothesis and monodromy independence—already passed all eight checks.",
+      "The remaining nine challenges are finishing sequential re-runs on 384 GB AWS instances in isolated zones after comparator and Lean's paranoid kernel each demanded over 150 GB of memory side by side. Sutherland stressed a critical limit: kernels only check OpenAI's formal challenge files under standard axioms, leaving humans to verify whether those definitions match classical mathematics."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Inspect challenge definitions before citing results",
+        "detail": "Check whether the formal Lean statements in scope 387 match standard arithmetic-geometry definitions before treating them as settled."
+      },
+      {
+        "timeframe": "Ongoing",
+        "title": "Adopt two-machine isolated checks for large Lean exports",
+        "detail": "Separate network-cut build hosts from independent check machines and budget over 150 GB RAM per kernel on million-line proofs."
+      }
+    ],
+    "watchOut": "Kernel passes only validate formal consistency against OpenAI's own challenge statements; peer review of the papers and definitions remains open."
+  },
+  "mentalModel": "Isolated Lean kernels can audit millions of AI proof lines, yet human mathematicians must still verify what the formalized statements actually mean."
+}

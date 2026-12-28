@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-680",
+  "translationKey": "steergen-data-temporal-policy-corrective-feedback-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "UIUC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Banerjee, D., Sunder, H., Xu, C., & Singh, G. (2026, December 23). Don't just flag errors, show models a way forward: SteerGen: Steering LLM agents with data-temporal policies. arXiv.",
+      "type": "Research Preprint & Formal Verification Study",
+      "url": "https://arxiv.org/abs/2612.39241"
+    }
+  ],
+  "lang": "es",
+  "slug": "steergen-guia-agentes-con-feedback-politicas-en-milisegundos",
+  "gundemTitle": "steergen eleva hasta 18,4 puntos el acierto de agentes mediante guardarrailes correctivos",
+  "title": "SteerGen guía a los agentes de herramientas con avisos de cumplimiento en milisegundos",
+  "subtitle": "Sustituir los bloqueos binarios por pasos previos precalculados mejora la tasa de éxito hasta en 18,4 puntos porcentuales.",
+  "shift": {
+    "trigger": {
+      "headline": "UIUC presenta SteerGen y WO-TDL el 23 de diciembre",
+      "detail": "Evaluado con seis modelos en tau2-bench (164 tareas) y MANTRA (153 casos) sin ninguna infracción."
+    },
+    "commoditized": {
+      "headline": "Rechazos secos de sí o no y solvers SMT lentos",
+      "detail": "Un bloqueo sin contexto hace que los modelos repitan llamadas erróneas o abandonen la tarea antes de tiempo."
+    },
+    "newValue": {
+      "headline": "Controles en milisegundos con pasos correctivos",
+      "detail": "Tablas precalculadas verifican cada acción al instante y sugieren argumentos válidos o llamadas previas necesarias."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de UIUC presentaron el 23 de diciembre [SteerGen](https://arxiv.org/abs/2612.39241), una capa de control en tiempo de ejecución que sustituye los rechazos secos a un agente por instrucciones concretas para corregir el rumbo.",
+      "Probado en seis modelos desde Qwen3-8B hasta GPT-6 Sol, eliminó infracciones por diseño y subió la finalización de tareas hasta 18,4 puntos porcentuales en tau2-bench y 17,0 puntos en MANTRA."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los agentes de soporte o reservas deben respetar secuencias estrictas entre herramientas, como autenticar al usuario antes de emitir un reembolso. Los filtros actuales suelen usar solvers SMT que se agotan o devuelven un rechazo sin detalles, atrapando en bucles a los modelos rápidos de menor coste.",
+      "SteerGen formaliza estas normas en lógica temporal WO-TDL, apoyada en datos que no cambian durante la sesión, como el identificador del cliente. Al compilar tablas fuera de línea, el control en vivo tarda milisegundos y devuelve los pasos previos exactos, aportando hasta 16,3 puntos extra frente a un bloqueo simple."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Revisar bloqueos en registros de agentes en producción",
+        "detail": "Medir cuántas veces un rechazo de permisos provoca bucles repetidos o abandono en modelos económicos como Luna o Qwen."
+      },
+      {
+        "timeframe": "Este Trimestre",
+        "title": "Añadir pasos previos en las respuestas de error",
+        "detail": "Ajustar el middleware de herramientas para indicar qué acción previa falta o qué argumentos válidos desbloquean el flujo."
+      }
+    ],
+    "watchOut": "WO-TDL logra rapidez asumiendo que datos clave como usuario o precio no cambian una vez fijados; flujos mutables quedan fuera de este esquema."
+  },
+  "mentalModel": "Un filtro de políticas deja de frenar al agente cuando cada rechazo le indica el paso previo exacto para completar la tarea."
+}

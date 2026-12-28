@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-680",
+  "translationKey": "steergen-data-temporal-policy-corrective-feedback-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "UIUC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Banerjee, D., Sunder, H., Xu, C., & Singh, G. (2026, December 23). Don't just flag errors, show models a way forward: SteerGen: Steering LLM agents with data-temporal policies. arXiv.",
+      "type": "Research Preprint & Formal Verification Study",
+      "url": "https://arxiv.org/abs/2612.39241"
+    }
+  ],
+  "lang": "pt",
+  "slug": "steergen-orienta-agentes-ferramentas-feedback-milissegundos",
+  "gundemTitle": "steergen eleva precisao de agentes em ate 18,4 pontos com travas corretivas",
+  "title": "SteerGen orienta agentes de ferramentas com feedback corretivo em milissegundos",
+  "subtitle": "Trocar bloqueios secos por pré-requisitos pré-calculados aumenta a conclusão de tarefas em até 18,4 pontos percentuais.",
+  "shift": {
+    "trigger": {
+      "headline": "UIUC publica SteerGen e WO-TDL em 23 de dezembro",
+      "detail": "Avaliado em seis modelos no tau2-bench (164 tarefas) e MANTRA (153 casos) com zero violações de regra."
+    },
+    "commoditized": {
+      "headline": "Recusas binárias e checagens lentas por solver SMT",
+      "detail": "Bloquear uma chamada sem explicação faz o agente repetir erros ou desistir no meio da sessão."
+    },
+    "newValue": {
+      "headline": "Verificação sem solver e roteiro de correção imediato",
+      "detail": "Tabelas pré-calculadas validam chamadas em milissegundos e apontam argumentos válidos ou etapas anteriores."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores da UIUC apresentaram em 23 de dezembro o [SteerGen](https://arxiv.org/abs/2612.39241), uma trava de execução que troca recusas secas a chamadas de ferramentas por instruções corretivas claras.",
+      "Testado em seis modelos, de Qwen3-8B a GPT-6 Sol, o método zerou violações de política e elevou a taxa de conclusão em até 18,4 pontos percentuais no tau2-bench e 17,0 pontos no MANTRA."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agentes de suporte e reservas precisam seguir ordens rígidas entre ferramentas, como autenticar o cliente antes de autorizar um reembolso. Guardrails atuais usam solvers SMT que podem falhar por tempo ou só devolvem um não seco, travando modelos mais baratos.",
+      "O SteerGen descreve regras na lógica WO-TDL, apoiada no fato de que dados como usuário e preço não mudam na transação. Compilar tabelas offline reduz a checagem ao vivo para milissegundos e informa quais passos prévios faltam, rendendo até 16,3 pontos acima do bloqueio simples."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir falhas pós-recusa nos logs dos agentes",
+        "detail": "Verificar com que frequência bloqueios de permissão levam modelos econômicos a repetir chamadas ou encerrar tarefas."
+      },
+      {
+        "timeframe": "Neste Trimestre",
+        "title": "Incluir pré-requisitos nas respostas de bloqueio",
+        "detail": "Adaptar o middleware de ferramentas para indicar etapas ausentes ou parâmetros aceitos em vez de erros genéricos."
+      }
+    ],
+    "watchOut": "A velocidade do WO-TDL depende de assumir que identificadores e valores da transação permanecem fixos após registrados."
+  },
+  "mentalModel": "Travas de segurança guiam o agente quando cada bloqueio aponta exatamente o passo anterior necessário para cumprir a regra."
+}

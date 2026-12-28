@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-680",
+  "translationKey": "steergen-data-temporal-policy-corrective-feedback-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "UIUC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Banerjee, D., Sunder, H., Xu, C., & Singh, G. (2026, December 23). Don't just flag errors, show models a way forward: SteerGen: Steering LLM agents with data-temporal policies. arXiv.",
+      "type": "Research Preprint & Formal Verification Study",
+      "url": "https://arxiv.org/abs/2612.39241"
+    }
+  ],
+  "lang": "fr",
+  "slug": "steergen-guide-agents-outils-retours-politiques-millisecondes",
+  "gundemTitle": "steergen augmente de 18,4 points la reussite des agents via des retours correctifs",
+  "title": "SteerGen guide les agents outillés avec des retours correctifs en millisecondes",
+  "subtitle": "Remplacer les refus secs par des prérequis précalculés augmente le taux de réussite des tâches jusqu’à 18,4 points.",
+  "shift": {
+    "trigger": {
+      "headline": "UIUC publie SteerGen et WO-TDL le 23 décembre",
+      "detail": "Testé sur six modèles avec tau2-bench (164 tâches) et MANTRA (153 cas) sans aucune violation de règle."
+    },
+    "commoditized": {
+      "headline": "Blocages binaires et solveurs SMT lents en direct",
+      "detail": "Un simple refus laisse les agents sans repère et provoque des boucles d’erreurs ou des abandons rapides."
+    },
+    "newValue": {
+      "headline": "Contrôle sans solveur et pistes d’action immédiates",
+      "detail": "Des tables précalculées valident les appels en millisecondes et indiquent les étapes préalables requises."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une équipe de l’UIUC a présenté le 23 décembre [SteerGen](https://arxiv.org/abs/2612.39241), un garde-fou qui remplace les refus secs d’appels d’outils par des indications précises pour remettre l’agent sur la bonne voie.",
+      "Évalué sur six modèles de Qwen3-8B à GPT-6 Sol, le système a bloqué toute infraction par construction tout en gagnant jusqu’à 18,4 points sur tau2-bench et 17,0 points sur MANTRA."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les agents de support ou de réservation doivent respecter des séquences strictes, comme authentifier le client avant d’accorder un remboursement. Les filtres classiques reposent sur des solveurs SMT parfois incomplets ou renvoient un refus muet qui bloque les modèles économiques.",
+      "SteerGen exprime ces règles en logique WO-TDL, fondée sur le fait que l’identifiant ou le prix restent fixes durant la transaction. Précompiler les vérifications réduit le contrôle en ligne à quelques millisecondes et fournit les actions préalables exactes, ajoutant jusqu’à 16,3 points face à un refus binaire."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Analyser les refus d’outils dans vos journaux",
+        "detail": "Repérer la part des échecs où un modèle léger abandonne ou répète la même requête après un blocage."
+      },
+      {
+        "timeframe": "Ce Trimestre",
+        "title": "Enrichir les messages d’erreur du middleware",
+        "detail": "Renvoyer les prérequis manquants ou les arguments autorisés au lieu d’un simple code d’interdiction."
+      }
+    ],
+    "watchOut": "La décidabilité rapide de WO-TDL suppose que les valeurs clés d’une transaction ne changent plus une fois enregistrées."
+  },
+  "mentalModel": "Un garde-fou oriente l’agent dès que chaque blocage précise la séquence préalable qui rend l’action conforme."
+}

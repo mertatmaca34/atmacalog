@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-680",
+  "translationKey": "steergen-data-temporal-policy-corrective-feedback-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "UIUC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Banerjee, D., Sunder, H., Xu, C., & Singh, G. (2026, December 23). Don't just flag errors, show models a way forward: SteerGen: Steering LLM agents with data-temporal policies. arXiv.",
+      "type": "Research Preprint & Formal Verification Study",
+      "url": "https://arxiv.org/abs/2612.39241"
+    }
+  ],
+  "lang": "tr",
+  "slug": "steergen-ajanlara-milisaniyeler-icinde-duzeltici-kural-geri-bildirimi-veriyor",
+  "gundemTitle": "steergen duzeltici kural filtresiyle ajan basarisini 18,4 puan artirdi",
+  "title": "SteerGen, ajanlara milisaniyeler içinde düzeltici kural geri bildirimi veriyor",
+  "subtitle": "Sert ret mesajları yerine eksik ön adımları önceden hesaplayıp sunan sistem, görev tamamlamayı 18,4 puana kadar artırıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "UIUC ekibi SteerGen ve WO-TDL çalışmasını yayımladı",
+      "detail": "23 Aralık çalışması altı modelle tau2-bench (164 görev) ve MANTRA (153 vaka) üzerinde sıfır kural ihlaliyle test edildi."
+    },
+    "commoditized": {
+      "headline": "Gerekçesiz ret kararları ve yavaş SMT çözücüleri",
+      "detail": "Neden reddedildiğini açıklamayan güvenlik katmanları, ajanların döngüye girmesine veya görevi yarım bırakmasına yol açıyor."
+    },
+    "newValue": {
+      "headline": "Milisaniyede çalışan yol gösterici kural tabloları",
+      "detail": "Çevrimdışı hesaplanan tablolar hatalı araç çağrısını durdurup geçerli argümanları veya eksik adımları anında iletiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "UIUC araştırmacıları, araç kullanan yapay zeka ajanları iş kurallarına takıldığında kuru bir ret yanıtı yerine somut düzeltme adımı sunan [SteerGen](https://arxiv.org/abs/2612.39241) sistemini 23 Aralık'ta paylaştı.",
+      "Qwen3-8B'den GPT-6 Sol'a kadar altı modelde denenen yaklaşım, kural ihlallerini tamamen önlerken tau2-bench testinde başarıyı 18,4 puan, MANTRA testinde ise 17,0 puan artırdı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Müşteri hizmetleri ve rezervasyon ajanlarının iade yapmadan önce kimlik doğrulaması gibi katı işlem sıralarına uyması gerekiyor. Mevcut denetim katmanları çalışma anında yavaş SMT çözücülere takılıyor ya da yalnızca engelleme mesajı döndürerek ucuz modelleri kilitliyor.",
+      "SteerGen, işlem boyunca değişmeyen kullanıcı kimliği ve sipariş tutarı gibi değerlere dayanan WO-TDL kural dilini kullanıyor. Kurallar önceden tabloya çevrildiği için çalışma anı kontrolü milisaniyeler sürüyor ve eksik ön adımı söyleyen yönlendirme, tek başına engellemeye göre 16,3 puana varan ek kazanç sağlıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Üretim ajan günlüklerinde ret döngülerini ölçün",
+        "detail": "Araç izin engellerinin özellikle küçük ve orta ölçekli modellerde ne sıklıkla tekrar hatasına veya vazgeçmeye yol açtığını inceleyin."
+      },
+      {
+        "timeframe": "Bu Çeyrek",
+        "title": "Kural hatalarına eksik ön adım bilgisi ekleyin",
+        "detail": "Araç doğrulama katmanını, genel hata metni yerine hangi önceki çağrının veya parametrenin gerektiğini bildirecek biçimde güncelleyin."
+      }
+    ],
+    "watchOut": "WO-TDL dilinin hızlı çalışması, işlem sırasında yazılan kimlik ve fiyat gibi verilerin sonradan değişmemesi varsayımına dayanıyor."
+  },
+  "mentalModel": "Ajan güvenlik katmanı, engellediği her hatalı adımın yerine geçerli ön koşulu söyleyerek modeli doğru yola sokuyor."
+}

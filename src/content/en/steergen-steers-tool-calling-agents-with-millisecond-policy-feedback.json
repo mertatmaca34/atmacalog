@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-680",
+  "translationKey": "steergen-data-temporal-policy-corrective-feedback-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-23",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "UIUC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Banerjee, D., Sunder, H., Xu, C., & Singh, G. (2026, December 23). Don't just flag errors, show models a way forward: SteerGen: Steering LLM agents with data-temporal policies. arXiv.",
+      "type": "Research Preprint & Formal Verification Study",
+      "url": "https://arxiv.org/abs/2612.39241"
+    }
+  ],
+  "lang": "en",
+  "slug": "steergen-steers-tool-calling-agents-with-millisecond-policy-feedback",
+  "gundemTitle": "steergen boosts tool-calling agent accuracy up to 18.4 points via corrective guardrails",
+  "title": "SteerGen Steers Tool-Calling Agents With Millisecond Policy Feedback",
+  "subtitle": "Replacing blunt yes-or-no guardrails with precomputed prerequisite hints lifts task completion by up to 18.4 percentage points.",
+  "shift": {
+    "trigger": {
+      "headline": "UIUC publishes SteerGen and WO-TDL on Dec 23",
+      "detail": "Evaluated across six models on tau2-bench (164 tasks) and MANTRA (153 cases) with zero policy violations."
+    },
+    "commoditized": {
+      "headline": "Boolean tool rejections and slow SMT runtime checks",
+      "detail": "Plain refusal messages leave agents guessing and often cause repeated errors or early task abandonment."
+    },
+    "newValue": {
+      "headline": "Solver-free policy guards with corrective next steps",
+      "detail": "Precomputed tables check calls in milliseconds and return exact prerequisite steps or valid arguments on failure."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "UIUC researchers introduced [SteerGen](https://arxiv.org/abs/2612.39241) on December 23, a runtime guardrail that replaces blunt tool rejections with concrete corrective instructions when an AI agent breaks workflow rules.",
+      "Tested across six models from Qwen3-8B to GPT-6 Sol, SteerGen blocked rule violations by construction while lifting completion accuracy by up to 18.4 percentage points on tau2-bench and 17.0 points on MANTRA."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Production support and booking agents must obey strict ordering and identity rules across multi-step tool calls, such as verifying a customer before issuing a refund. Existing guardrails either rely on slow SMT solvers that time out or return a bare rejection, leaving cheaper worker models stuck in loops.",
+      "SteerGen models these rules in write-once temporal data logic (WO-TDL), where key values like user IDs stay fixed during a transaction. Compiling policy tables offline keeps runtime checks down to milliseconds without an SMT solver, and returns exact prerequisite tool calls or alternative arguments that add up to 16.3 points over plain refusals."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit guardrail rejections in production agent logs",
+        "detail": "Check how often tool blocks cause worker models like Qwen3-8B or Luna tiers to repeat calls or give up mid-session."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Return actionable prerequisites from policy checks",
+        "detail": "Update tool-validation middleware to specify missing prior steps or valid argument bounds instead of generic error strings."
+      }
+    ],
+    "watchOut": "WO-TDL guarantees decidability by assuming transaction identifiers and prices remain fixed once written, so dynamic mutable rules require separate handling."
+  },
+  "mentalModel": "Agent guardrails double as navigation when rejections tell the model which prerequisite step restores a compliant path."
+}
