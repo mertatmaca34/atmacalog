@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-697",
+  "translationKey": "intent-debt-cognitive-debt-pre-coding-review-llm-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv",
+    "Empirical Software Engineering"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "pre-coding-spec-review-lifts-agent-accuracy-to-83-percent-yet-developer-blind-spots-persist",
+  "gundemTitle": "pre-coding agent review lifts accuracy to 83.3% yet developers misapply written rules",
+  "title": "Pre-Coding Agent Reviews Lift Spec Accuracy to 83.3% Yet Leave Blind Spots",
+  "subtitle": "Across 24 developers and 504 coding runs, reviewing source-linked agent plans closes missing rules while confidence outpaces understanding.",
+  "shift": {
+    "trigger": {
+      "headline": "Study tracks 24 developers reviewing agent specs across 504 runs",
+      "detail": "Participants inspected prose and source-linked plans across ten tasks and three models before any code was generated."
+    },
+    "commoditized": {
+      "headline": "Assuming a complete written plan means developers grasp every rule",
+      "detail": "Developers answered 11 item pairs wrong twice even though ten of those rules were already stated in full."
+    },
+    "newValue": {
+      "headline": "Concrete call-level predictions paired with boundary condition tests",
+      "detail": "Review tools must compare what a developer predicts for a specific call against both the spec and generated patch."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "An empirical [study](https://arxiv.org/abs/2612.41683v1) tracked 24 developers reviewing pre-coding plans for LLM coding agents across 504 attempts to measure whether fixing specs also fixes developer comprehension.",
+      "Two rounds of source-linked review raised complete constraint coverage to 70 of 72 items and lifted developer accuracy from 51.4% to 83.3%, yet blind spots persisted on boundary conditions."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Spec-first workflows for coding agents assume that once missing rules are written down, humans and models share the same mental picture. Across ten tasks, developers flagged 48 gaps or contradictions, and 37 next-round specs stated the missing rule cleanly.",
+      "Even when specs were complete, cognitive debt stayed behind. On 11 repeated error pairs where ten rules were fully written out, developer confidence still climbed from 31.2% to 55.6% despite wrong answers. Worse, task criteria matched 20 of 24 core behaviors but only 4 of 25 edge-case boundary conditions."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Sprint",
+        "title": "Ask developers to predict edge-case outputs before accepting plans",
+        "detail": "Pair source-linked agent plans with one concrete input-output check on boundary conditions instead of reading prose alone."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Audit agent specs specifically for missing boundary constraints",
+        "detail": "Add an explicit boundary-condition checklist to plan-mode reviews since core behaviors pass far more often than edge cases."
+      }
+    ],
+    "watchOut": "The experiment evaluated 24 participants across ten controlled tasks, so large-codebase team dynamics may differ."
+  },
+  "mentalModel": "Writing clearer agent specs eliminates missing requirements faster than it fixes false confidence in developer comprehension.",
+  "sources": [
+    {
+      "name": "Liu, H., Zhang, M., Li, N., & Li, J. (2026, December 25). Intent debt paid, cognitive debt remains: An empirical study of developer understanding and intent traceability in pre-coding review for LLM coding agents. arXiv.",
+      "type": "Empirical Software Engineering Study (Preprint)",
+      "url": "https://arxiv.org/abs/2612.41683v1"
+    }
+  ]
+}
