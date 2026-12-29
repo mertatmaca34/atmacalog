@@ -1,0 +1,119 @@
+{
+  "id": "SIG-2026-708",
+  "translationKey": "simeron-marlin-4b-recurrent-kv-looped-llm-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub",
+    "arXiv"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sarantinos, K., & Sarantinos, G. (2026, 29 décembre). SimeronAI/Marlin-4B model card and evaluation logs. Hugging Face.",
+      "type": "Publication Officielle",
+      "url": "https://huggingface.co/SimeronAI/Marlin-4B"
+    },
+    {
+      "name": "Simeron Technologies. (2026, 29 décembre). Marlin: Parameter-free recurrent KV memory for looped language models. GitHub.",
+      "type": "Dépôt Officiel",
+      "url": "https://github.com/simeronAI/marlin"
+    },
+    {
+      "name": "Sarantinos, K., & Sarantinos, G. (2026, 26 décembre). Marlin: Recurrent KV memory for looped language models. arXiv.",
+      "type": "Prépublication",
+      "url": "https://arxiv.org/abs/2612.39723"
+    }
+  ],
+  "lang": "fr",
+  "slug": "simeron-publie-marlin-4b-et-9b-avec-memoire-kv-recurrente-sans-parametres",
+  "gundemTitle": "simeron publie marlin-4b de 2,6 go a 66% de moyenne a 115 tok/s",
+  "title": "Simeron publie Marlin-4B et 9B avec mémoire KV récurrente sans paramètres",
+  "subtitle": "Le modèle Apache-2.0 de 2,6 Go atteint 66,0% sur six benchmarks à 114,9 jetons par seconde sur Apple Silicon sans poids ajoutés.",
+  "verdict": {
+    "score": "AA en attente · 66%",
+    "label": "LLM Bouclé Compact Local",
+    "summary": "Marlin-4B atteint 66,0% sur six tests en 2,6 Go à 114,9 tok/s sur Apple M4 Max, en attente d'évaluation Artificial Analysis.",
+    "comparisons": [
+      {
+        "metric": "Moyenne 6 Examens",
+        "candidate": "66,0% (Marlin-4B)",
+        "baseline": "63,9% (Gemma 3 12B) · 68,8% (Qwen3.5-9B)"
+      },
+      {
+        "metric": "GPQA Diamond (Pass@1)",
+        "candidate": "54,0% (4B) · 62,1% (9B)",
+        "baseline": "35,4% (Gemma 3 12B) · 49,5% (Qwen3.5-9B)"
+      },
+      {
+        "metric": "HumanEval / MATH-500",
+        "candidate": "86,6% / 71,8% (4B)",
+        "baseline": "84,2% / 77,4% (Gemma 3 12B)"
+      },
+      {
+        "metric": "Taille 4-Bit et Décodage",
+        "candidate": "2,6 Go · 11,2 s (114,9 tok/s)",
+        "baseline": "7,5 Go · 37,9 s (Gemma 3 12B)"
+      },
+      {
+        "metric": "Indice AA / Licence",
+        "candidate": "En attente · Apache-2.0",
+        "baseline": "Marlin-4B-Dory (OpenMDW-1.1)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Simeron AI diffuse les poids Marlin-4B, Marlin-9B et Marlin-4B-Dory",
+      "detail": "La sortie associe des poids GGUF et PyTorch Apache-2.0 aux journaux bruts d'évaluation et au papier arXiv v2."
+    },
+    "commoditized": {
+      "headline": "Les modèles locaux de 12B à 24B pour coder vite sur ordinateur portable",
+      "detail": "Un modèle 4B de 2,6 Go devance Gemma 3 12B sur GPQA Diamond et la moyenne des six tests à plus de triple vitesse."
+    },
+    "newValue": {
+      "headline": "Projection d'embeddings sans paramètres vers des emplacements KV préfixes",
+      "detail": "La mémoire latente récurrente corrige la composition à deux sauts sous un plafond strict de 512 emplacements."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Simeron AI a publié [Marlin-4B](https://huggingface.co/SimeronAI/Marlin-4B) et Marlin-9B sous licence Apache-2.0 avec leur [code PyTorch](https://github.com/simeronAI/marlin), dotant les modèles bouclés d'une mémoire KV récurrente sans aucun paramètre supplémentaire.",
+      "Occupant seulement 2,6 Go sur Apple M4 Max à 114,9 jetons par seconde, Marlin-4B obtient 66,0% en moyenne sur six benchmarks, dépassant Gemma 3 12B trois fois plus vite."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les transformeurs bouclés économisent la mémoire en réutilisant les mêmes couches, mais leurs états dérivent et échouent sur les tâches inédites à deux sauts. Marlin projette ces états sur les embeddings d'entrée avec mise à l'échelle RMS avant de les écrire en cache KV après BOS.",
+      "Sur 243 tâches inédites à deux sauts réparties sur quatre architectures bouclées, un réglage court fait passer la précision stricte de 0,0% à 98,4%–99,6%. Sans modèle enseignant, l'auto-distillation sur NVIDIA Dory 2.0-4B relève aussi MATH-500 de 21,4% à 70,0%.",
+      "L'article [arXiv](https://arxiv.org/abs/2612.39723) signale toutefois une saturation des emplacements fixes sur GSM8K et CRUXEval, et aucun score indépendant Artificial Analysis n'existe encore."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Tester le GGUF Marlin-4B sur vos tâches locales de code",
+        "detail": "Lancez le fichier de 2,6 Go via Ollama ou llama.cpp face à vos modèles locaux 8B–14B sur vos propres dépôts."
+      },
+      {
+        "timeframe": "Ce Mois-ci",
+        "title": "Contrôler le plafond de 512 emplacements sur longs raisonnements",
+        "detail": "Vérifiez avant migration que les emplacements fixes ne saturent pas sur vos chaînes mathématiques ou de débogage complexes."
+      }
+    ],
+    "watchOut": "Tous les scores proviennent des journaux des auteurs sans validation Artificial Analysis, et la phase 2 a surappris sur 60 chaînes grecques."
+  },
+  "mentalModel": "Des emplacements KV sans paramètres permettent à des modèles de 2,6 Go de rivaliser avec des modèles 12B–24B trois fois plus vite."
+}

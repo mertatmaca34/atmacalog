@@ -1,0 +1,119 @@
+{
+  "id": "SIG-2026-708",
+  "translationKey": "simeron-marlin-4b-recurrent-kv-looped-llm-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub",
+    "arXiv"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sarantinos, K., & Sarantinos, G. (2026, December 29). SimeronAI/Marlin-4B model card and evaluation logs. Hugging Face.",
+      "type": "Official Model Release",
+      "url": "https://huggingface.co/SimeronAI/Marlin-4B"
+    },
+    {
+      "name": "Simeron Technologies. (2026, December 29). Marlin: Parameter-free recurrent KV memory for looped language models. GitHub.",
+      "type": "Official Repository",
+      "url": "https://github.com/simeronAI/marlin"
+    },
+    {
+      "name": "Sarantinos, K., & Sarantinos, G. (2026, December 26). Marlin: Recurrent KV memory for looped language models. arXiv.",
+      "type": "Preprint Paper",
+      "url": "https://arxiv.org/abs/2612.39723"
+    }
+  ],
+  "lang": "en",
+  "slug": "simeron-releases-marlin-4b-and-9b-recurrent-kv-memory-looped-llms",
+  "gundemTitle": "simeron releases marlin-4b hitting 66% exam average in 2.6 gb at 115 tok/s",
+  "title": "Simeron Releases Marlin-4B and Marlin-9B With Parameter-Free Loop Memory",
+  "subtitle": "The Apache-2.0 2.6 GB model reaches 66.0% across six benchmarks at 114.9 tokens per second on Apple Silicon without added weights.",
+  "verdict": {
+    "score": "Pending AA · 66.0%",
+    "label": "Compact Looped Edge LLM",
+    "summary": "Marlin-4B averages 66.0% across six reasoning and coding suites in 2.6 GB at 114.9 tok/s on Apple M4 Max, awaiting Artificial Analysis verification.",
+    "comparisons": [
+      {
+        "metric": "6-Exam Mean (GPQA/MATH/Code)",
+        "candidate": "66.0% (Marlin-4B)",
+        "baseline": "63.9% (Gemma 3 12B) · 68.8% (Qwen3.5-9B)"
+      },
+      {
+        "metric": "GPQA Diamond (Pass@1)",
+        "candidate": "54.0% (4B) · 62.1% (9B)",
+        "baseline": "35.4% (Gemma 3 12B) · 49.5% (Qwen3.5-9B)"
+      },
+      {
+        "metric": "HumanEval / MATH-500",
+        "candidate": "86.6% / 71.8% (4B)",
+        "baseline": "84.2% / 77.4% (Gemma 3 12B)"
+      },
+      {
+        "metric": "4-Bit Size & Est. Decode",
+        "candidate": "2.6 GB · 11.2 s (114.9 tok/s)",
+        "baseline": "7.5 GB · 37.9 s (Gemma 3 12B)"
+      },
+      {
+        "metric": "AA Index v5 / License",
+        "candidate": "Pending AA · Apache-2.0",
+        "baseline": "Marlin-4B-Dory (OpenMDW-1.1)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Simeron AI ships Marlin-4B, Marlin-9B, and Marlin-4B-Dory weights",
+      "detail": "The release pairs Apache-2.0 GGUF and PyTorch checkpoints with raw benchmark logs and arXiv paper v2."
+    },
+    "commoditized": {
+      "headline": "12B to 24B local models for fast laptop coding and math queries",
+      "detail": "A 2.6 GB 4B checkpoint now clears Gemma 3 12B on GPQA Diamond and 6-exam average at over triple the decode speed."
+    },
+    "newValue": {
+      "headline": "Parameter-free embedding projection into dedicated prefix KV memory",
+      "detail": "Recurrent latent slots fix multi-hop failures in looped models while keeping inference bounded inside 512 silent slots."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Simeron AI released [Marlin-4B](https://huggingface.co/SimeronAI/Marlin-4B) and Marlin-9B under Apache-2.0 alongside [open PyTorch code](https://github.com/simeronAI/marlin), turning compact looped language models into fast local reasoners without adding architectural parameters.",
+      "Running in 2.6 GB on an Apple M4 Max at 114.9 tokens per second, Marlin-4B averages 66.0% across six math and coding benchmarks, edging past Gemma 3 12B while decoding over three times faster."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Looped transformers save memory by reusing the same layers across iterations, yet hidden states drift off the input embedding manifold and break unseen multi-hop reasoning. Marlin adds two parameter-free steps: it projects intermediate states onto a top-k convex blend of input embeddings with RMS scaling, then writes those slots into KV memory after BOS.",
+      "On four open looped backbones across 243 unseen two-hop composition tasks, brief fine-tuning lifted strict accuracy from 0.0% to between 98.4% and 99.6%. A zero-teacher self-distilled variant on NVIDIA Dory 2.0-4B also boosted fast MATH-500 from 21.4% to 70.0%.",
+      "Still, the [arXiv paper](https://arxiv.org/abs/2612.39723) reports clear limits: fixed recurrent slots saturate on GSM8K and CRUXEval without tuning, and results await independent Artificial Analysis testing."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Benchmark Marlin-4B GGUF on your local edge workloads",
+        "detail": "Run the 2.6 GB checkpoint in Ollama or llama.cpp against your current 8B–14B local baseline on real repository prompts."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Verify multi-step accuracy before replacing larger models",
+        "detail": "Test whether the 512-slot silent thinking cap holds up on your domain tasks since fixed slots can saturate on longer math chains."
+      }
+    ],
+    "watchOut": "All benchmark numbers come from the authors' own zero-shot logs without independent Artificial Analysis scores yet, and Phase 2 overfit on 60 low-resource Greek chains."
+  },
+  "mentalModel": "Zero-parameter recurrent KV slots let 2.6 GB local models rival 12B–24B dense models at triple the decode speed."
+}

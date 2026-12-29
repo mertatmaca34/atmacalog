@@ -1,0 +1,119 @@
+{
+  "id": "SIG-2026-707",
+  "translationKey": "inclusionai-llada3-live-full-duplex-speech-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "arXiv",
+    "GitHub",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, H., Chen, K., Chen, X., et al. (2026, 28. Dezember). LLaDA3.0-Live: Listening, speaking, and delegating in real-time full duplex. arXiv.",
+      "type": "Technischer Bericht",
+      "url": "https://arxiv.org/abs/2612.44721"
+    },
+    {
+      "name": "Inclusion AI. (2026, 28. Dezember). LLaDA3.0-Live open-source model weights and inference runtime. GitHub.",
+      "type": "Offizielles Repository",
+      "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
+    },
+    {
+      "name": "Inclusion AI. (2026, 28. Dezember). inclusionAI/LLaDA3.0-Live model card. Hugging Face.",
+      "type": "Offizieller Modell-Release",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+    }
+  ],
+  "lang": "de",
+  "slug": "ant-group-veroeffentlicht-llada3-0-live-offenes-vollduplex-sprachmodell",
+  "gundemTitle": "ant group öffnet vollduplex-sprachmodell llada3.0-live unter apache-2.0",
+  "title": "Ant Group veröffentlicht LLaDA3.0-Live als offenes Vollduplex-Sprachmodell",
+  "subtitle": "Das Apache-2.0-Modell aktiviert 1,3B MoE-Parameter, erzielt 94,3 Punkte bei AA Conversational Dynamics und reagiert live auf Unterbrechungen.",
+  "verdict": {
+    "score": "AA Conv 94.3 · Apache",
+    "label": "Offenes Vollduplex-Audio",
+    "summary": "LLaDA3.0-Live erreicht 94,3/100 bei Artificial Analysis Conversational Dynamics mit rund 10 ms Startlatenz und Apache-2.0-Gewichten.",
+    "comparisons": [
+      {
+        "metric": "AA Conversational Dynamics",
+        "candidate": "94,3 (LLaDA3.0-Live)",
+        "baseline": "91 (Gemini Live Duplex 1) · 90 (Phonic 1.1)"
+      },
+      {
+        "metric": "Full-Duplex-Bench v1.5",
+        "candidate": "600 ms Stopp / 990 ms Antwort",
+        "baseline": "Turn-APIs warten auf Stille"
+      },
+      {
+        "metric": "Full-Duplex-Bench v3",
+        "candidate": "53,0% Pass@1 (3 Backends)",
+        "baseline": "Asynchrone Agenten-Delegation"
+      },
+      {
+        "metric": "Backbone & Audiolatenz",
+        "candidate": "7,9B MoE (1,3B aktiv) · ~10 ms",
+        "baseline": "2,63 Tok/Pass selbstspekulativ"
+      },
+      {
+        "metric": "Gewichte & Lizenz",
+        "candidate": "Apache-2.0 (EN/ZH)",
+        "baseline": "Proprietäre Voice-APIs"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Inclusion AI von Ant Group öffnet LLaDA3.0-Live unter Apache-2.0",
+      "detail": "Der Release kombiniert einen 7,9B-MoE-Thinker (1,3B aktiv) mit einem 24-kHz-Talker und SGLang-Runtime."
+    },
+    "commoditized": {
+      "headline": "Halbduplex-Sprachbots, die bei Zwischenrufen stocken",
+      "detail": "Geschlossene Echtzeit-APIs sind für simultanes Zuhören, Unterbrechen und Subsekunden-Reaktion nicht mehr alternativlos."
+    },
+    "newValue": {
+      "headline": "Selbstgehostete Vollduplex-Sprache plus Hintergrund-Delegation",
+      "detail": "Nutzer können laufende Desktop- oder Suchaufgaben per Sprache umsteuern, ohne das Gespräch abzubrechen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ant Groups Team Inclusion AI hat mit [LLaDA3.0-Live](https://github.com/inclusionAI/LLaDA3.0-Live) ein offenes Vollduplex-Sprachmodell unter Apache-2.0 für Englisch und Chinesisch veröffentlicht, das gleichzeitig zuhört, spricht und Aufgaben delegiert.",
+      "Mit einem 7,9B-MoE-Backbone bei nur 1,3B aktiven Parametern erreicht es 94,3 Punkte in [Artificial Analysis](https://arxiv.org/abs/2612.44721) Conversational Dynamics und liefert den ersten Audio-Frame nach rund 10 Millisekunden."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die Architektur trennt Dialog und Werkzeugausführung über eine Thinker–Talker-Pipeline. Der Thinker vereint autoregressives Dekodieren und Block-Diffusion im selben Backbone, erreicht 2,63 Tokens pro Forward-Pass und schafft per CUDA Graph 426,33 Text-Tokens pro Sekunde.",
+      "Weil Gesprächsfluss und Hintergrund-Agent entkoppelt sind, stoppt das System im Schnitt 600 ms nach einer Unterbrechung und antwortet 990 ms später, während Tool-Parameter vor der Ausführung geprüft werden.",
+      "Beim Einsatz der [Hugging-Face-Gewichte](https://huggingface.co/inclusionAI/LLaDA3.0-Live) bleiben zwei Grenzen zu beachten: Die Dialektsteuerung erreichte nur 58,40%, und gleichzeitige SGLang-Sessions erfordern zwei GPUs."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Unterbrechungslatenz auf einer Einzel-GPU messen",
+        "detail": "Vergleichen Sie Stoppzeit und englische Sprachqualität im lokalen Web-Demo direkt mit Ihrem aktuellen Cloud-Voice-Endpunkt."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Delegierte Tool-Parameter strikt vorab validieren",
+        "detail": "Trennen Sie Rohtranskripte und Steuer-Tags konsequent vom Audio-Stream und prüfen Sie jede externe Aktion vor Ausführung."
+      }
+    ],
+    "watchOut": "Die Dialektkontrolle schnitt mit 58,40% am schwächsten ab, und das Modell unterstützt bislang nur Englisch und Chinesisch ohne mitgelieferte Such-Backends."
+  },
+  "mentalModel": "Offene Apache-2.0-Sprachgewichte bringen Vollduplex-Dialoge im Subsekundenbereich auf eigene GPU-Server."
+}

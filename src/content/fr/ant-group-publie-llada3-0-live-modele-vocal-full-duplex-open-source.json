@@ -1,0 +1,119 @@
+{
+  "id": "SIG-2026-707",
+  "translationKey": "inclusionai-llada3-live-full-duplex-speech-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "arXiv",
+    "GitHub",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, H., Chen, K., Chen, X., et al. (2026, 28 décembre). LLaDA3.0-Live: Listening, speaking, and delegating in real-time full duplex. arXiv.",
+      "type": "Rapport Technique",
+      "url": "https://arxiv.org/abs/2612.44721"
+    },
+    {
+      "name": "Inclusion AI. (2026, 28 décembre). LLaDA3.0-Live open-source model weights and inference runtime. GitHub.",
+      "type": "Dépôt Officiel",
+      "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
+    },
+    {
+      "name": "Inclusion AI. (2026, 28 décembre). inclusionAI/LLaDA3.0-Live model card. Hugging Face.",
+      "type": "Publication Officielle",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+    }
+  ],
+  "lang": "fr",
+  "slug": "ant-group-publie-llada3-0-live-modele-vocal-full-duplex-open-source",
+  "gundemTitle": "ant group libere llada3.0-live modele vocal full-duplex sous apache-2.0",
+  "title": "Ant Group publie LLaDA3.0-Live, un modèle vocal full-duplex open source",
+  "subtitle": "Le modèle Apache-2.0 active 1,3B paramètres MoE, atteint 94,3 sur AA Conversational Dynamics et gère les interruptions en direct.",
+  "verdict": {
+    "score": "AA Conv 94.3 · Apache",
+    "label": "Voix Full-Duplex Ouverte",
+    "summary": "LLaDA3.0-Live obtient 94,3/100 sur Artificial Analysis Conversational Dynamics avec une latence audio de 10 ms sous licence Apache-2.0.",
+    "comparisons": [
+      {
+        "metric": "AA Conversational Dynamics",
+        "candidate": "94,3 (LLaDA3.0-Live)",
+        "baseline": "91 (Gemini Live Duplex 1) · 90 (Phonic 1.1)"
+      },
+      {
+        "metric": "Full-Duplex-Bench v1.5",
+        "candidate": "600 ms arrêt / 990 ms reprise",
+        "baseline": "Les API séquentielles attendent"
+      },
+      {
+        "metric": "Full-Duplex-Bench v3",
+        "candidate": "53,0% Pass@1 (3 moteurs)",
+        "baseline": "Délégation asynchrone d'agents"
+      },
+      {
+        "metric": "Architecture et Latence",
+        "candidate": "7,9B MoE (1,3B actifs) · ~10 ms",
+        "baseline": "2,63 tok/passe auto-spéculatif"
+      },
+      {
+        "metric": "Poids et Licence",
+        "candidate": "Apache-2.0 (EN/ZH)",
+        "baseline": "API vocales propriétaires"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Inclusion AI d'Ant Group publie LLaDA3.0-Live sous licence Apache-2.0",
+      "detail": "Le modèle associe un Thinker MoE 7,9B (1,3B actifs) à un synthétiseur Talker 24 kHz et au runtime SGLang."
+    },
+    "commoditized": {
+      "headline": "Les assistants vocaux séquentiels bloqués dès qu'on les interrompt",
+      "detail": "Les API temps réel fermées n'ont plus l'exclusivité de l'écoute simultanée et de la reprise sous la seconde."
+    },
+    "newValue": {
+      "headline": "Voix full-duplex auto-hébergée avec délégation asynchrone d'agents",
+      "detail": "Les utilisateurs peuvent modifier par la voix une recherche ou une tâche bureau sans couper le dialogue."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "L'équipe Inclusion AI d'Ant Group a publié [LLaDA3.0-Live](https://github.com/inclusionAI/LLaDA3.0-Live), un modèle vocal full-duplex sous licence Apache-2.0 pour l'anglais et le chinois qui écoute tout en parlant et délègue des tâches.",
+      "Avec un squelette MoE de 7,9B n'activant que 1,3B paramètres, il atteint 94,3 sur [Artificial Analysis](https://arxiv.org/abs/2612.44721) Conversational Dynamics et diffuse sa première trame audio en environ 10 millisecondes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Le système sépare la parole de l'exécution grâce à une architecture Thinker–Talker. Thinker combine décodage autorégressif et diffusion par blocs pour générer en moyenne 2,63 jetons par passe et atteindre 426,33 jetons texte par seconde avec CUDA Graph.",
+      "En découplant le fil vocal des outils en arrière-plan, le modèle s'arrête en 600 ms lors d'une interruption et répond en 990 ms tout en validant les appels d'outils avant exécution.",
+      "Avant de déployer les poids [Hugging Face](https://huggingface.co/inclusionAI/LLaDA3.0-Live), deux limites s'imposent : le contrôle de dialecte plafonne à 58,40% et le service concurrent via SGLang demande deux GPU."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mesurer la latence d'interruption sur un GPU local",
+        "detail": "Comparez le temps d'arrêt et la prosodie anglaise de la démo web face à votre API vocale temps réel actuelle."
+      },
+      {
+        "timeframe": "Ce Mois-ci",
+        "title": "Valider les arguments d'outils avant toute exécution déléguée",
+        "detail": "Isolez les balises de contrôle du flux audio et vérifiez chaque paramètre extrait d'une commande vocale."
+      }
+    ],
+    "watchOut": "Le contrôle des dialectes reste limité à 58,40%, seules l'anglais et le chinois sont couverts, et l'application hôte doit fournir les connecteurs d'outils."
+  },
+  "mentalModel": "Les poids ouverts Apache-2.0 apportent l'interaction vocale full-duplex sous la seconde aux serveurs auto-hébergés."
+}

@@ -1,0 +1,119 @@
+{
+  "id": "SIG-2026-708",
+  "translationKey": "simeron-marlin-4b-recurrent-kv-looped-llm-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub",
+    "arXiv"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sarantinos, K., & Sarantinos, G. (2026, 29 Aralık). SimeronAI/Marlin-4B model card and evaluation logs. Hugging Face.",
+      "type": "Resmi Model Yayını",
+      "url": "https://huggingface.co/SimeronAI/Marlin-4B"
+    },
+    {
+      "name": "Simeron Technologies. (2026, 29 Aralık). Marlin: Parameter-free recurrent KV memory for looped language models. GitHub.",
+      "type": "Resmi Depo",
+      "url": "https://github.com/simeronAI/marlin"
+    },
+    {
+      "name": "Sarantinos, K., & Sarantinos, G. (2026, 26 Aralık). Marlin: Recurrent KV memory for looped language models. arXiv.",
+      "type": "Ön Baskı Makale",
+      "url": "https://arxiv.org/abs/2612.39723"
+    }
+  ],
+  "lang": "tr",
+  "slug": "simeron-ek-parametresiz-dongu-bellekli-marlin-4b-ve-9b-modellerini-yayimladi",
+  "gundemTitle": "simeron 2.6 gblık marlin-4b modelini apache-2.0 ile yayimladi",
+  "title": "Simeron, ek parametresiz döngü bellekli Marlin-4B ve Marlin-9B'yi yayımladı",
+  "subtitle": "2,6 GB boyutundaki Apache 2.0 lisanslı model, Apple Silicon üzerinde saniyede 114,9 tokenla altı testte %66,0 ortalama yakalıyor.",
+  "verdict": {
+    "score": "AA Bekliyor · %66,0",
+    "label": "Kompakt Döngülü Yerel LLM",
+    "summary": "Marlin-4B, 2,6 GB boyutu ve 114,9 tok/s hızıyla altı testte %66,0 ortalama yakalıyor; bağımsız AA Endeksi sonucu henüz eklenmedi.",
+    "comparisons": [
+      {
+        "metric": "6 Test Ortalaması",
+        "candidate": "%66,0 (Marlin-4B)",
+        "baseline": "%63,9 (Gemma 3 12B) · %68,8 (Qwen3.5-9B)"
+      },
+      {
+        "metric": "GPQA Diamond (Pass@1)",
+        "candidate": "%54,0 (4B) · %62,1 (9B)",
+        "baseline": "%35,4 (Gemma 3 12B) · %49,5 (Qwen3.5-9B)"
+      },
+      {
+        "metric": "HumanEval / MATH-500",
+        "candidate": "%86,6 / %71,8 (4B)",
+        "baseline": "%84,2 / %77,4 (Gemma 3 12B)"
+      },
+      {
+        "metric": "4-Bit Boyut ve Süre",
+        "candidate": "2,6 GB · 11,2 sn (114,9 tok/s)",
+        "baseline": "7,5 GB · 37,9 sn (Gemma 3 12B)"
+      },
+      {
+        "metric": "AA Endeksi / Lisans",
+        "candidate": "AA Bekliyor · Apache-2.0",
+        "baseline": "Marlin-4B-Dory (OpenMDW-1.1)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Simeron AI, Marlin-4B, Marlin-9B ve Marlin-4B-Dory ağırlıklarını açtı",
+      "detail": "Sürüm, Apache 2.0 lisanslı GGUF ve PyTorch ağırlıklarını ham test günlükleri ve makaleyle birlikte sunuyor."
+    },
+    "commoditized": {
+      "headline": "Hızlı yerel kodlama için 12B-24B arası ağır modelleri çalıştırmak",
+      "detail": "2,6 GB boyutundaki 4B ağırlıklar, GPQA Diamond ve altı test ortalamasında Gemma 3 12B'yi üç kat hızla geride bırakıyor."
+    },
+    "newValue": {
+      "headline": "Ek parametresiz gömme projeksiyonu ve ayrılmış KV önbellek yuvaları",
+      "detail": "Tekrarlanan KV yuvaları, döngülü modellerin çok adımlı çıkarım hatalarını çözerken düşünme bütçesini 512 yuvayla sınırlıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Simeron AI, mevcut mimariye hiç yeni ağırlık eklemeden küçük döngülü dil modellerini hızlı yerel akıl yürütme motorlarına çeviren [Marlin-4B](https://huggingface.co/SimeronAI/Marlin-4B) ve Marlin-9B modellerini Apache 2.0 lisansıyla [GitHub'da](https://github.com/simeronAI/marlin) yayımladı.",
+      "Apple M4 Max üzerinde yalnızca 2,6 GB bellekle saniyede 114,9 token üreten Marlin-4B, altı matematik ve kodlama testinde %66,0 ortalamaya ulaşarak Gemma 3 12B'yi üç katı aşan hızla geçti."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Aynı Transformer katmanlarını tekrar tekrar çalıştıran döngülü modeller bellekten tasarruf eder, ancak ara durumlar kaydığı için iki adımlı sorularda tökezler. Marlin ek parametre eklemeden ara çıktıları girdi gömme uzayına yansıtıp başlangıç belirtecinin ardından ayrılmış KV yuvalarına yazıyor.",
+      "Araştırmacılar dört açık döngülü modelde 243 yeni iki adımlı soruyu test etti ve kısa ince ayarla başarının %0,0'dan %98,4 ile %99,6 aralığına sıçradığını ölçtü. NVIDIA Dory 2.0-4B üzerinde dış öğretmen kullanmadan eğitilen sürüm de MATH-500 puanını %21,4'ten %70,0'a çıkardı.",
+      "Yine de [arXiv makalesi](https://arxiv.org/abs/2612.39723) sabit bellek yuvalarının GSM8K ve CRUXEval gibi görevlerde doygunluğa ulaştığını belirtiyor; bağımsız Artificial Analysis ölçümleri de henüz yayımlanmadı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Marlin-4B GGUF dosyasını yerel kodlama testlerinizde deneyin",
+        "detail": "2,6 GB'lık modeli Ollama veya llama.cpp ile çalıştırıp mevcut 8B-14B yerel modellerinizle yanıt süresi ve doğrulukta kıyaslayın."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "Uzun zincirli görevlerde 512 yuva sınırını doğrulayın",
+        "detail": "Büyük modelleri değiştirmeden önce kendi alanınızdaki çok adımlı matematik ve kod akışlarında sabit yuva doygunluğunu kontrol edin."
+      }
+    ],
+    "watchOut": "Tüm puanlar geliştirici ekibin kendi ham test kayıtlarına dayanıyor ve bağımsız Artificial Analysis doğrulaması henüz yok; ayrıca Phase 2 düşük kaynaklı 60 Yunanca zincirde aşırı uyum gösterdi."
+  },
+  "mentalModel": "Ek parametresiz KV bellek yuvaları, 2,6 GB'lık yerel modellerin 12B-24B rakiplerle üç kat hızda yarışmasını sağlıyor."
+}

@@ -1,0 +1,119 @@
+{
+  "id": "SIG-2026-707",
+  "translationKey": "inclusionai-llada3-live-full-duplex-speech-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "arXiv",
+    "GitHub",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, H., Chen, K., Chen, X., et al. (2026, December 28). LLaDA3.0-Live: Listening, speaking, and delegating in real-time full duplex. arXiv.",
+      "type": "Technical Report",
+      "url": "https://arxiv.org/abs/2612.44721"
+    },
+    {
+      "name": "Inclusion AI. (2026, December 28). LLaDA3.0-Live open-source model weights and inference runtime. GitHub.",
+      "type": "Official Repository",
+      "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
+    },
+    {
+      "name": "Inclusion AI. (2026, December 28). inclusionAI/LLaDA3.0-Live model card. Hugging Face.",
+      "type": "Official Model Release",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+    }
+  ],
+  "lang": "en",
+  "slug": "ant-group-releases-llada3-0-live-open-full-duplex-speech-model",
+  "gundemTitle": "ant group open-sources llada3.0-live full-duplex voice model with 10ms audio",
+  "title": "Ant Group Releases LLaDA3.0-Live, an Open Full-Duplex Speech-to-Speech Model",
+  "subtitle": "The Apache-2.0 voice model activates 1.3B MoE parameters, hits 94.3 on AA Conversational Dynamics, and handles live interruptions.",
+  "verdict": {
+    "score": "AA Conv 94.3 · Apache",
+    "label": "Open Full-Duplex Voice",
+    "summary": "LLaDA3.0-Live scores 94.3/100 on Artificial Analysis Conversational Dynamics with 10 ms first-frame speech latency and Apache-2.0 weights.",
+    "comparisons": [
+      {
+        "metric": "AA Conversational Dynamics",
+        "candidate": "94.3 (LLaDA3.0-Live)",
+        "baseline": "91 (Gemini Live Duplex 1) · 90 (Phonic 1.1)"
+      },
+      {
+        "metric": "Full-Duplex-Bench v1.5",
+        "candidate": "600 ms stop / 990 ms reply",
+        "baseline": "Turn-based APIs wait on silence"
+      },
+      {
+        "metric": "Full-Duplex-Bench v3",
+        "candidate": "53.0% Pass@1 (3 backends)",
+        "baseline": "Async agent voice delegation"
+      },
+      {
+        "metric": "Backbone & Audio Latency",
+        "candidate": "7.9B MoE (1.3B active) · ~10 ms",
+        "baseline": "2.63 tok/pass self-speculative"
+      },
+      {
+        "metric": "Weights & License",
+        "candidate": "Apache-2.0 (EN/ZH)",
+        "baseline": "Proprietary hosted voice APIs"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Ant Group's Inclusion AI open-sources LLaDA3.0-Live under Apache-2.0",
+      "detail": "The release pairs a 7.9B MoE Thinker (1.3B active) with a 24 kHz streaming Talker and SGLang deployment support."
+    },
+    "commoditized": {
+      "headline": "Half-duplex turn-based voice bots that freeze when users interrupt",
+      "detail": "Closed realtime APIs no longer hold a monopoly on backchanneling, barge-in handling, and sub-second voice recovery."
+    },
+    "newValue": {
+      "headline": "Self-hosted full-duplex speech plus background desktop agent delegation",
+      "detail": "Teams can keep speaking with users while updating search or computer-use tasks asynchronously by voice."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ant Group's Inclusion AI released [LLaDA3.0-Live](https://github.com/inclusionAI/LLaDA3.0-Live), an Apache-2.0 full-duplex speech-to-speech model for English and Chinese that listens, handles interruptions, and delegates background tasks in real time.",
+      "Using a 7.9B MoE backbone with only 1.3B active parameters, it reaches 94.3 on [Artificial Analysis](https://arxiv.org/abs/2612.44721) Conversational Dynamics and streams audio frames in roughly 10 milliseconds."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The model splits dialogue and execution across a Thinker–Talker pipeline. An encoder feeds 400 ms audio chunks into the Thinker, which jointly optimizes autoregressive and block-diffusion decoding for self-speculative generation averaging 2.63 tokens per forward pass, lifting CUDA Graph throughput to 426.33 text tokens per second.",
+      "Unlike turn-based voice wrappers, the runtime decouples conversation from long-running tools. Users can interrupt mid-sentence to revise a desktop or search task while the assistant replies within 990 ms and validates tool arguments before execution.",
+      "Teams testing the [Hugging Face weights](https://huggingface.co/inclusionAI/LLaDA3.0-Live) should still note two limits: dialect control scored lowest among six speech controls at 58.40%, and SGLang concurrent serving expects two GPUs."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Test barge-in and backchannel latency on single-GPU WebRTC",
+        "detail": "Benchmark interruption stop time and English prosody against your current hosted realtime voice endpoint."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Gate delegated tool arguments before execution",
+        "detail": "Follow the project's safety spec so raw speech transcripts never execute unverified tool calls or leak raw control tags into audio."
+      }
+    ],
+    "watchOut": "Dialect control lagged other speech controls at 58.40%, and the model only covers English and Chinese while leaving external search and tool executors to your app."
+  },
+  "mentalModel": "Open Apache-2.0 voice weights now bring sub-second interruption handling and async agent delegation to self-hosted stacks."
+}

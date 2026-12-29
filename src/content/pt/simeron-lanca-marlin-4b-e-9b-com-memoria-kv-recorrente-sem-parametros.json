@@ -1,0 +1,119 @@
+{
+  "id": "SIG-2026-708",
+  "translationKey": "simeron-marlin-4b-recurrent-kv-looped-llm-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "GitHub",
+    "arXiv"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Sarantinos, K., & Sarantinos, G. (2026, 29 de dezembro). SimeronAI/Marlin-4B model card and evaluation logs. Hugging Face.",
+      "type": "Lançamento Oficial",
+      "url": "https://huggingface.co/SimeronAI/Marlin-4B"
+    },
+    {
+      "name": "Simeron Technologies. (2026, 29 de dezembro). Marlin: Parameter-free recurrent KV memory for looped language models. GitHub.",
+      "type": "Repositório Oficial",
+      "url": "https://github.com/simeronAI/marlin"
+    },
+    {
+      "name": "Sarantinos, K., & Sarantinos, G. (2026, 26 de dezembro). Marlin: Recurrent KV memory for looped language models. arXiv.",
+      "type": "Preprint",
+      "url": "https://arxiv.org/abs/2612.39723"
+    }
+  ],
+  "lang": "pt",
+  "slug": "simeron-lanca-marlin-4b-e-9b-com-memoria-kv-recorrente-sem-parametros",
+  "gundemTitle": "simeron lanca marlin-4b de 2.6 gb com 66% de media a 115 tok/s",
+  "title": "Simeron lança Marlin-4B e Marlin-9B com memória KV recorrente sem parâmetros",
+  "subtitle": "O modelo Apache-2.0 de 2,6 GB alcança 66,0% em seis testes a 114,9 tokens por segundo no Apple Silicon sem pesos extras.",
+  "verdict": {
+    "score": "AA pendente · 66,0%",
+    "label": "LLM Compacto em Loop",
+    "summary": "O Marlin-4B marca 66,0% de média em seis testes em 2,6 GB a 114,9 tok/s no Apple M4 Max, ainda sem nota no índice AA.",
+    "comparisons": [
+      {
+        "metric": "Média em 6 Exames",
+        "candidate": "66,0% (Marlin-4B)",
+        "baseline": "63,9% (Gemma 3 12B) · 68,8% (Qwen3.5-9B)"
+      },
+      {
+        "metric": "GPQA Diamond (Pass@1)",
+        "candidate": "54,0% (4B) · 62,1% (9B)",
+        "baseline": "35,4% (Gemma 3 12B) · 49,5% (Qwen3.5-9B)"
+      },
+      {
+        "metric": "HumanEval / MATH-500",
+        "candidate": "86,6% / 71,8% (4B)",
+        "baseline": "84,2% / 77,4% (Gemma 3 12B)"
+      },
+      {
+        "metric": "Tamanho 4-Bit e Tempo",
+        "candidate": "2,6 GB · 11,2 s (114,9 tok/s)",
+        "baseline": "7,5 GB · 37,9 s (Gemma 3 12B)"
+      },
+      {
+        "metric": "Índice AA / Licença",
+        "candidate": "Pendente AA · Apache-2.0",
+        "baseline": "Marlin-4B-Dory (OpenMDW-1.1)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Simeron AI libera checkpoints Marlin-4B, Marlin-9B e Marlin-4B-Dory",
+      "detail": "O lançamento traz pesos GGUF e PyTorch Apache-2.0 com logs brutos de avaliação e artigo v2 no arXiv."
+    },
+    "commoditized": {
+      "headline": "Modelos locais de 12B a 24B para código e matemática rápida em notebooks",
+      "detail": "Um checkpoint 4B de 2,6 GB supera o Gemma 3 12B em GPQA Diamond e na média geral com mais do triplo de velocidade."
+    },
+    "newValue": {
+      "headline": "Projeção sem parâmetros para slots dedicados de memória KV",
+      "detail": "Slots recorrentes corrigem falhas de dois saltos mantendo o raciocínio limitado a 512 posições silenciosas."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Simeron AI liberou [Marlin-4B](https://huggingface.co/SimeronAI/Marlin-4B) e Marlin-9B sob licença Apache-2.0 com [código em PyTorch](https://github.com/simeronAI/marlin), transformando modelos compactos em loop em motores locais velozes sem adicionar parâmetros.",
+      "Ocupando 2,6 GB no Apple M4 Max a 114,9 tokens por segundo, o Marlin-4B alcança 66,0% de média em seis testes e supera o Gemma 3 12B com mais do triplo da velocidade."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Transformadores em loop economizam memória ao reutilizar camadas, mas os estados internos derivam e falham em raciocínio inédito de dois saltos. O Marlin projeta esses estados sobre embeddings de entrada com ajuste RMS e grava slots KV logo após o token BOS.",
+      "Em 243 tarefas inéditas de dois saltos em quatro modelos em loop, um ajuste breve elevou a acurácia estrita de 0,0% para 98,4%–99,6%. Sem modelo professor externo, a autodestilação no NVIDIA Dory 2.0-4B também subiu o MATH-500 rápido de 21,4% para 70,0%.",
+      "Ainda assim, o [preprint no arXiv](https://arxiv.org/abs/2612.39723) mostra saturação de slots fixos no GSM8K e CRUXEval, e faltam notas independentes no Artificial Analysis."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Testar o GGUF do Marlin-4B em fluxos locais de código",
+        "detail": "Execute o arquivo de 2,6 GB via Ollama ou llama.cpp contra sua linha de base local de 8B–14B em prompts reais."
+      },
+      {
+        "timeframe": "Este Mês",
+        "title": "Validar o limite de 512 slots em cadeias longas",
+        "detail": "Confirme se o teto de raciocínio silencioso atende suas tarefas matemáticas antes de substituir modelos maiores."
+      }
+    ],
+    "watchOut": "Todos os resultados vêm de logs próprios dos autores sem verificação no Artificial Analysis, e a fase 2 sofreu sobreajuste em 60 cadeias em grego."
+  },
+  "mentalModel": "Slots KV sem parâmetros permitem que modelos de 2,6 GB rivalizem com modelos 12B–24B com o triplo da velocidade."
+}
