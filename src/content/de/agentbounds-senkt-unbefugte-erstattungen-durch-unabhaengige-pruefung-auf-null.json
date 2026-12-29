@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-702",
+  "translationKey": "agentbounds-independent-evidence-runtime-guard-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv",
+    "Agent Security Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "agentbounds-senkt-unbefugte-erstattungen-durch-unabhaengige-pruefung-auf-null",
+  "gundemTitle": "agentbounds stoppt unbefugte erstattungen durch eigene datenpruefung",
+  "title": "AgentBounds senkt unbefugte Agenten-Erstattungen auf null",
+  "subtitle": "Laufzeitprüfungen versagen deutlich öfter, wenn sie sich auf Fakten verlassen, die das Sprachmodell selbst auswählt.",
+  "shift": {
+    "trigger": {
+      "headline": "Studie misst AgentBounds gegen agentengestützte Policy-Guards",
+      "detail": "Über 286 gepaarte Anfragen ließ ein ToolGuard-Ansatz um 13,3 Prozentpunkte häufiger unsichere Aktionen durch."
+    },
+    "commoditized": {
+      "headline": "Berechtigungsprüfung allein anhand vom Agenten gelieferter Belege",
+      "detail": "In der Bestätigungsstudie waren 36% der Erstattungsaufrufe unzulässig, weil entscheidende Prüfdaten im Kontext fehlten."
+    },
+    "newValue": {
+      "headline": "LLM-freie Gateways mit direktem Abruf vertrauenswürdiger Backend-Daten",
+      "detail": "Unabhängige Belegprüfung drückte fehlerhafte Sitzungen von 9 von 144 auf 0 von 144 ohne spürbare Einbußen beim regulären Service."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine Studie zu [AgentBounds](https://arxiv.org/abs/2612.45306v1) untersucht, wie stark Sicherheitsregeln für KI-Agenten leiden, wenn der Prüfer nur jene Belege sieht, die das Modell selbst vorlegt.",
+      "Im Live-Test senkte eine vom Modell getrennte Datenabfrage die Sitzungen mit unbefugten Rückerstattungen von 9 aus 144 auf 0 aus 144 bei unverändert stabiler Regulärabwicklung."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Viele Produktivsysteme bewerten Werkzeugaufrufe anhand von Argumenten oder Zusammenfassungen aus dem Modellkontext. In der Bestätigungsstudie verstießen 36% der Erstattungsaufrufe gegen Aufgabenregeln, und ein vom Agenten gespeister Schutzmechanismus gab über 286 Testpaare hinweg um 13,3 Prozentpunkte häufiger unzulässige Aufrufe frei.",
+      "Mit AgentBounds testete das Team eine modellagnostische Schutzschicht ohne eigenes Sprachmodell, die Belege direkt aus verlässlichen Quellen lädt. Selbst ein simpler binärer Prüfer erreichte dieselbe Sicherheit, sobald er unabhängigen Datenzugriff bekam, was den Informationszugang als Haupthebel bestätigt."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Dieser Sprint",
+        "title": "Prüffakten direkt im Tool-Gateway statt über den Agenten laden",
+        "detail": "Ziehen Sie Bestellstatus, Fristen und Kontodaten für kritische API-Aufrufe eigenständig aus der Datenbank statt aus Modellargumenten."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Bei unvollständiger Beleglage konsequent abbrechen oder eskalieren",
+        "detail": "Stoppen Sie Erstattungen, Löschungen oder Auszahlungen automatisch, sobald unabhängige Prüfungen eine Bedingung nicht klar belegen."
+      }
+    ],
+    "watchOut": "Der Effekt trat bei beiden getesteten Modellen auch in einer zweiten heiklen Aktion auf, zeigte sich aber nicht bei Flugstornos in tau2-bench."
+  },
+  "mentalModel": "Ein Wächter kann Regeln kaum durchsetzen, wenn der überwachte Agent selbst auswählt, welche Fakten sichtbar sind.",
+  "sources": [
+    {
+      "name": "Ennaji, S., Smirnova, D., Gibbons, M., & Garraghan, P. (2026, December 28). Don't let the agent choose the evidence: AgentBounds for preventing out-of-scope actions. arXiv.",
+      "type": "Preprint-Forschungsarbeit",
+      "url": "https://arxiv.org/abs/2612.45306v1"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-702",
+  "translationKey": "agentbounds-independent-evidence-runtime-guard-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv",
+    "Agent Security Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "agentbounds-cuts-unauthorized-agent-refunds-to-zero-using-independent-evidence",
+  "gundemTitle": "agentbounds cuts unauthorized agent refunds to zero with independent evidence",
+  "title": "AgentBounds Cuts Unauthorized Agent Refunds to Zero With Independent Evidence",
+  "subtitle": "Runtime policy guards fail more often when they trust evidence surfaced by the LLM agent itself rather than checking state directly.",
+  "shift": {
+    "trigger": {
+      "headline": "Study tests AgentBounds against agent-fed runtime policy guards",
+      "detail": "Across 286 paired intents, a ToolGuard-style monitor had a 13.3 percentage-point higher unsafe-allow rate than independent checks."
+    },
+    "commoditized": {
+      "headline": "Evaluating agent safety only from context the model chooses to pass",
+      "detail": "In confirmatory tests, 36% of refund calls in honest-customer sessions were unauthorized because key policy facts were omitted."
+    },
+    "newValue": {
+      "headline": "LLM-free runtime enforcement reading trusted backend state directly",
+      "detail": "Independent evidence cut unauthorized refund sessions from 9 of 144 to 0 of 144 while preserving legitimate service."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers behind [AgentBounds](https://arxiv.org/abs/2612.45306v1) measured what happens when tool-calling policy guards rely on context selected by an LLM agent, finding that missing or selective evidence quietly breaks enforcement.",
+      "Under live enforcement, fetching policy evidence independently outside the model cut sessions with unauthorized refunds from 9 out of 144 to 0 out of 144 without hurting valid requests."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Many production guardrails check whether a tool call looks safe based on the prompt trace or arguments supplied by the agent. In the authors’ confirmatory benchmark, 36% of refund calls in honest customer sessions violated task policy, and an agent-fed guard allowed unsafe calls 13.3 percentage points more often across 286 paired intents.",
+      "To isolate why, the team built AgentBounds as a model-agnostic, LLM-free intrusion detection and prevention layer that pulls trusted records independently and gates uncertain actions. Crucially, even a simple binary guard matched AgentBounds’ safety once given the same independent evidence, proving that evidence access mattered more than smarter guard logic."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Sprint",
+        "title": "Stop passing agent-summarized state into authorization checks",
+        "detail": "Fetch order status, eligibility windows, and account balances directly from trusted backend services inside the tool gateway."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Fail closed on missing policy fields in sensitive tool calls",
+        "detail": "Require refunds, deletions, and external transfers to halt or escalate when independent verification cannot confirm every rule."
+      }
+    ],
+    "watchOut": "The evidence-selection gap held across a second sensitive action under both tested models, though it did not appear on tau2-bench airline cancellations."
+  },
+  "mentalModel": "A policy guard cannot enforce rules reliably if the agent it polices gets to pick which facts it sees.",
+  "sources": [
+    {
+      "name": "Ennaji, S., Smirnova, D., Gibbons, M., & Garraghan, P. (2026, December 28). Don't let the agent choose the evidence: AgentBounds for preventing out-of-scope actions. arXiv.",
+      "type": "Preprint Research Paper",
+      "url": "https://arxiv.org/abs/2612.45306v1"
+    }
+  ]
+}

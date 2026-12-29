@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-702",
+  "translationKey": "agentbounds-independent-evidence-runtime-guard-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv",
+    "Agent Security Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "agentbounds-ramene-a-zero-les-remboursements-non-autorises-par-preuve-independante",
+  "gundemTitle": "agentbounds reduit a zero les remboursements abusifs par preuve directe",
+  "title": "AgentBounds annule les remboursements abusifs grâce aux preuves directes",
+  "subtitle": "Les garde-fous logiciels laissent passer plus d’erreurs lorsqu’ils jugent sur des indices sélectionnés par l’agent IA lui-même.",
+  "shift": {
+    "trigger": {
+      "headline": "Une étude mesure l’impact des preuves indépendantes avec AgentBounds",
+      "detail": "Sur 286 intentions appariées, un filtre nourri par l’agent a toléré 13,3 points de pourcentage d’actions risquées en plus."
+    },
+    "commoditized": {
+      "headline": "Vérifier les droits d’un outil à partir du seul contexte fourni par le LLM",
+      "detail": "Dans les tests de confirmation, 36% des appels de remboursement violaient les règles faute d’éléments complets."
+    },
+    "newValue": {
+      "headline": "Passerelles déterministes consultant directement les bases internes",
+      "detail": "L’accès indépendant aux données a ramené les sessions avec remboursement illégitime de 9 sur 144 à 0 sur 144."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Les concepteurs d’[AgentBounds](https://arxiv.org/abs/2612.45306v1) ont mesuré comment la sécurité d’exécution s’effrite lorsque le contrôleur de politique s’appuie sur les preuves remontées par l’agent lui-même.",
+      "En conditions réelles, récupérer les données de vérification indépendamment du modèle a fait chuter les sessions avec remboursements non autorisés de 9 sur 144 à 0 sur 144."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "De nombreux garde-fous valident un appel d’outil en lisant les arguments ou le résumé préparés par l’agent. Or, lors de l’étude de confirmation, 36% des demandes de remboursement sortaient du cadre autorisé, et un filtre alimenté par l’agent a affiché un taux d’acceptation fautif supérieur de 13,3 points sur 286 paires.",
+      "AgentBounds contourne ce biais avec une couche sans LLM qui collecte directement les registres de référence et bloque les cas incertains. Un simple vérificateur binaire a égalé cette fiabilité dès qu’on lui a donné les mêmes preuves externes, montrant que l’accès aux faits prime sur la sophistication du filtre."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce Sprint",
+        "title": "Interroger les bases métier directement depuis la passerelle d’outils",
+        "detail": "Ne laissez plus le modèle transmettre seul les statuts de commande ou plafonds; lisez ces champs côté serveur avant exécution."
+      },
+      {
+        "timeframe": "Ce Mois-ci",
+        "title": "Bloquer par défaut les actions critiques si une preuve manque",
+        "detail": "Suspendez tout remboursement, suppression ou virement dès que le moniteur indépendant ne parvient pas à confirmer chaque critère."
+      }
+    ],
+    "watchOut": "L’écart s’est répété sur une seconde opération sensible pour les deux modèles testés, mais n’est pas apparu sur les annulations aériennes de tau2-bench."
+  },
+  "mentalModel": "Un contrôle de sécurité perd son efficacité si l’agent surveillé choisit lui-même les faits soumis à examen.",
+  "sources": [
+    {
+      "name": "Ennaji, S., Smirnova, D., Gibbons, M., & Garraghan, P. (2026, December 28). Don't let the agent choose the evidence: AgentBounds for preventing out-of-scope actions. arXiv.",
+      "type": "Prépublication Scientifique",
+      "url": "https://arxiv.org/abs/2612.45306v1"
+    }
+  ]
+}

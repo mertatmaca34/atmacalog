@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-702",
+  "translationKey": "agentbounds-independent-evidence-runtime-guard-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv",
+    "Agent Security Research"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "agentbounds-reduce-a-cero-reembolsos-no-autorizados-con-evidencia-independiente",
+  "gundemTitle": "agentbounds reduce a cero reembolsos indebidos con evidencia independiente",
+  "title": "AgentBounds frena reembolsos indebidos al exigir evidencia independiente",
+  "subtitle": "Los filtros de seguridad fallan más cuando confían en los datos que selecciona el propio agente en lugar de consultar la base real.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudio compara AgentBounds con filtros alimentados por el agente",
+      "detail": "En 286 intenciones emparejadas, un monitor tipo ToolGuard permitió un 13,3 puntos porcentuales más de acciones inseguras."
+    },
+    "commoditized": {
+      "headline": "Validar permisos usando solo el contexto que resume el modelo",
+      "detail": "En pruebas confirmatorias, el 36% de llamadas de reembolso eran indebidas porque faltaban datos clave en la traza."
+    },
+    "newValue": {
+      "headline": "Controles sin LLM que leen el estado real desde el backend",
+      "detail": "La verificación independiente bajó las sesiones con reembolsos indebidos de 9 de 144 a 0 de 144 sin frenar el servicio legítimo."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Los autores de [AgentBounds](https://arxiv.org/abs/2612.45306v1) midieron qué ocurre cuando los guardianes de políticas de un agente dependen de los datos que el propio modelo decide mostrar.",
+      "En ejecución real, consultar las pruebas de forma independiente fuera del LLM redujo las sesiones con reembolsos no autorizados de 9 de cada 144 a 0 de 144 sin dañar los casos válidos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchos controles en producción evalúan si una llamada a herramienta es válida leyendo solo los argumentos o el resumen que entrega el agente. En el ensayo confirmatorio del equipo, el 36% de las peticiones de reembolso en sesiones normales violaba las reglas, y el filtro guiado por el agente dejó pasar 13,3 puntos más de casos indebidos.",
+      "Para aislar la causa, diseñaron una capa de prevención sin modelos de lenguaje que obtiene registros confiables por separado y bloquea casos dudosos. Un filtro binario simple igualó esa seguridad al recibir la misma evidencia independiente, confirmando que el origen del dato pesa más que la complejidad del guardia."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este Sprint",
+        "title": "Leer elegibilidad y saldos directo desde servicios internos en el gateway",
+        "detail": "Evite que las reglas de autorización acepten fechas o estados resumidos por el agente y consulte la base transaccional real."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Bloquear por defecto acciones sensibles con evidencia incompleta",
+        "detail": "Exija escalado humano o rechazo automático en reembolsos y borrados si el verificador independiente no confirma todos los requisitos."
+      }
+    ],
+    "watchOut": "La brecha se repitió en una segunda operación sensible con ambos modelos evaluados, pero no apareció en cancelaciones aéreas de tau2-bench."
+  },
+  "mentalModel": "Un control de seguridad falla si el mismo agente vigilado decide qué hechos llegan a la revisión.",
+  "sources": [
+    {
+      "name": "Ennaji, S., Smirnova, D., Gibbons, M., & Garraghan, P. (2026, December 28). Don't let the agent choose the evidence: AgentBounds for preventing out-of-scope actions. arXiv.",
+      "type": "Artículo Científico (Preprint)",
+      "url": "https://arxiv.org/abs/2612.45306v1"
+    }
+  ]
+}
