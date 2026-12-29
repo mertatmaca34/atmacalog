@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-716",
+  "translationKey": "fastrsi-non-intrusive-inference-engine-optimization-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "SGLang Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Wu, Y., Wang, L., Luo, J., Chen, W., Geng, H., Wu, W., Zhang, R., & Zhang, Y. (2026, 28 de dezembro). FastRSI technical report: Fast, non-intrusive recursive self-improvement on production inference engines. arXiv.",
+      "type": "Relatório Técnico",
+      "url": "https://arxiv.org/abs/2612.45300v1"
+    }
+  ],
+  "lang": "pt",
+  "slug": "fastrsi-acelera-inferencia-llm-em-producao-ate-3-89x-sem-reinicio-a-frio",
+  "gundemTitle": "fastrsi acelera inferencia llm em ate 3,89x sem reinicios a frio",
+  "title": "FastRSI acelera inferência LLM em produção em até 3,89x sem reinícios a frio",
+  "subtitle": "Adaptador removível troca escalonadores e grafos CUDA sobre pesos residentes e eleva a vazão do SGLang entre 11,7% e 42,9%.",
+  "shift": {
+    "trigger": {
+      "headline": "Ajuste em tempo real sem fork para motores SGLang e vLLM originais",
+      "detail": "FastRSI reconstrói escalonador, memória e grafos CUDA em 4,4 a 8,8 segundos mantendo pesos carregados."
+    },
+    "commoditized": {
+      "headline": "Reinícios completos de vários minutos a cada ajuste de kernel",
+      "detail": "Recarregar modelos MoE de 511 GB e recapturar grafos CUDA travava ciclos automáticos de otimização."
+    },
+    "newValue": {
+      "headline": "Simulação em relógio virtual aliada à certificação limpa oficial",
+      "detail": "Times dobram o ritmo de testes e promovem melhorias limpas sem sustentar forks próprios."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Engenheiros de sistemas apresentaram o [FastRSI](https://arxiv.org/abs/2612.45300v1), um invólucro removível que permite otimizar motores SGLang e vLLM originais sem longos reinícios a frio.",
+      "Trocar escalonadores e grafos CUDA sobre pesos residentes cai para 4,4 a 8,8 segundos e gera ganhos de 1,59x a 3,89x em produção com DeepSeek-V4.1-Flash."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Testar edições em escalonadores, pools de memória ou kernels GPU costuma exigir minutos recarregando pesos intactos. Aplicar patches ao vivo poupa tempo, mas arrisca repetir grafos CUDA defasados ou romper a compatibilidade com o código oficial.",
+      "O FastRSI resolve ambos os pontos com um adaptador de cinco métodos. Ele troca gerações do motor em 4,4 a 8,8 segundos no SGLang e em 13,6 a 30,2 segundos num MoE de 511 GB, enquanto o módulo RevaFX simula o escalonador em relógio virtual.",
+      "Em clusters RTX PRO 5000, H20 e H800, alcançou 2,26x a taxa de testes de reinícios a frio, elevou a vazão certificada em 11,7% a 42,9% e atingiu 5,30x em lote 128."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir o tempo gasto em reinícios nos testes de inferência",
+        "detail": "Registre quantos minutos se perdem recarregando pesos e capturando grafos durante otimizações de servidor."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Validar patches finais em processos limpos sem dependências extras",
+        "detail": "Exija certificação em início a frio no motor oficial antes de liberar ajustes de escalonador em produção."
+      }
+    ],
+    "watchOut": "Artefatos promovidos ainda dependem de certificação limpa em processo oficial, e os ganhos variam conforme hardware e tamanho de lote."
+  },
+  "mentalModel": "Trocar escalonadores sobre pesos residentes e certificar em processo limpo acelera motores de inferência sem criar forks."
+}

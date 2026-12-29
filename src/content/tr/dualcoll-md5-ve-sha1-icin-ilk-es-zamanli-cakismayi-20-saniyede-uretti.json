@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-714",
+  "translationKey": "dualcoll-first-md5-sha1-sha0-collisions-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "GitHub",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Dyer, K. P. (2026, 29 Aralık). dualcoll: The first collisions for MD5 + SHA-1 and MD5 + SHA-0. GitHub.",
+      "type": "Kriptanaliz Aracı",
+      "url": "https://github.com/kpdyer/dualcoll"
+    }
+  ],
+  "lang": "tr",
+  "slug": "dualcoll-md5-ve-sha1-icin-ilk-es-zamanli-cakismayi-20-saniyede-uretti",
+  "gundemTitle": "dualcoll md5 ve sha-1 icin ilk es zamanli cakismayi 20 saniyede uretti",
+  "title": "Dualcoll, MD5 + SHA-1 ve MD5 + SHA-0 için ilk eş zamanlı çakışmaları üretti",
+  "subtitle": "Açık kaynaklı SAT çözücü aracı, bilinen SHA-1 çakışmalı PDF'leri 16 CPU çekirdeğinde 20 saniyenin altında MD5 ile de çakışır hale getiriyor.",
+  "shift": {
+    "trigger": {
+      "headline": "MD5 ile SHA-1 ve SHA-0 için ilk pratik eş zamanlı çakışmalar yayımlandı",
+      "detail": "MIT lisanslı araç, 60 zincirli SHA-1 çakışması gerektiren eski teoriyi tek çakışma ve 2^31,5 MD5 işlemine indirdi."
+    },
+    "commoditized": {
+      "headline": "İki zayıf özeti yan yana kullanmanın bütünlüğü koruduğu varsayımı",
+      "detail": "Mevcut SHA-1 çakışmasının sonuna yaklaşık 50 özdeş blok eklemek, SHA-1'i bozmadan MD5 durum farkını sıfırlıyor."
+    },
+    "newValue": {
+      "headline": "Çift özetli dosya ve arşiv doğrulamalarının SHA-256 veya SHA-3'e taşınması",
+      "detail": "Eski yedekleme kayıtları, adli arşivler ve MD5 + SHA-1 kabul eden TLS 1.0/1.1 cihazları hızla temizlenmeli."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Kriptanaliz araştırmacısı Kevin Dyer, hem MD5 hem de SHA-1 veya SHA-0 altında aynı anda aynı özeti veren ilk dosya çiftlerini ve geçerli PDF'leri [dualcoll](https://github.com/kpdyer/dualcoll) deposuyla paylaştı.",
+      "Araç, 60 maliyetli SHA-1 çakışması aramak yerine 2017'deki SHAttered PDF çiftini 16 CPU çekirdeğinde 20 saniyenin altında MD5 ile de çakışacak biçimde genişletiyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "TLS 1.0 ve TLS 1.1 gibi eski protokoller, biri kırılsa bile diğeri korusun diye MD5 ile SHA-1 özetlerini birleştiriyordu. Önceki birleştirici saldırılar 60 ila 64 yeni SHA-1 çakışması gerektirdiği için pratikte uygulanamıyordu.",
+      "Dualcoll yöntemi tersine çeviriyor. Halihazırda SHA-1'de çakışan eşit uzunluklu iki dosyanın sonuna özdeş 64 baytlık bloklar ekleyerek SHA-1 iç durumunu kilitli tutuyor, ardından SAT çözücüyle yaklaşık 50 ortak blok içinde MD5'in 128 bitlik farkını kapatıyor.",
+      "GPU olmadan 16 CPU çekirdeğinde SHAttered PDF'lerini genişletmek 20 saniyenin altında sürerken, sıfırdan MD5 + SHA-0 PDF çifti 101,56 saniyede, 1.024 dosyalık çoklu çakışma ise yaklaşık on dakikada üretiliyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "MD5 + SHA-1 ikilisine güvenen doğrulama hatlarını tarayın",
+        "detail": "Arşiv listelerinde, adli kanıt depolarında veya eski güncelleyicilerde çift eski özet kabul eden kontrolleri tespit edin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Tüm statik dosya doğrulamalarını SHA-256 veya SHA-3'e geçirin",
+        "detail": "Eski çift özet kurallarını kaldırın ve hala TLS 1.0 veya 1.1 destekleyen uç noktaları kapatın."
+      }
+    ],
+    "watchOut": "Modern TLS 1.3 bu yöntemden etkilenmiyor ve eski canlı el sıkışmalar rastgele nonce karıştırıyor, ancak statik MD5 + SHA-1 dosya kontrolleri artık kırılmış durumda."
+  },
+  "mentalModel": "İki kırılmış özeti yan yana kullanmak artık statik dosyaları korumuyor; tek bir SHA-1 çakışması saniyeler içinde MD5'e de taşınıyor."
+}

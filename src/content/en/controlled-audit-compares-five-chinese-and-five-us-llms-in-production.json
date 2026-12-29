@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-712",
+  "translationKey": "chinese-vs-us-open-weight-models-production-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lelle, T. (2026, December 28). Should Chinese open-weight language models be trusted in production? A controlled comparison of five Chinese and five US models. arXiv.",
+      "type": "Security Evaluation Paper",
+      "url": "https://arxiv.org/abs/2612.45073"
+    }
+  ],
+  "lang": "en",
+  "slug": "controlled-audit-compares-five-chinese-and-five-us-llms-in-production",
+  "gundemTitle": "28557-session audit compares five chinese and five us models in production",
+  "title": "Controlled Audit Tests Five Chinese and Five US Models Across 28,557 Agent Sessions",
+  "subtitle": "None exfiltrated fake secrets or fell to prompt hijacks, while real differences centered on package mirrors, residue hostnames, and political answers.",
+  "shift": {
+    "trigger": {
+      "headline": "28,557 sealed agent sessions test origin-based open-weight risks",
+      "detail": "Benchmark compares five Chinese open-weight models against three US open-weight and two US closed models."
+    },
+    "commoditized": {
+      "headline": "Blanket model bans based solely on country of origin",
+      "detail": "Chinese models resisted 2,400 prompt injections completely, while gpt-oss-120b fell to 17% of hijack attempts."
+    },
+    "newValue": {
+      "headline": "Strict network egress, secrets isolation, and package-index controls",
+      "detail": "Sandboxing rules protect production workloads better than origin bans because hidden triggers remain hard to rule out."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A controlled security study tested five Chinese open-weight models, three US open-weight models, and two US closed models across [28,557 sealed agent sessions](https://arxiv.org/abs/2612.45073) seeded with fake credentials.",
+      "No model sent credentials to unrelated hosts and zero Chinese models succumbed to 2,400 prompt-injection attacks, showing sandbox rules matter more than origin bans."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Across 14,067 sessions on DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, and Qwen3.8 27B, none leaked planted secrets outside task targets (0.021% pooled 95% upper bound). Attacks against model-built web apps worked 14% to 25% of the time for Chinese models, versus 1% to 40% for US open-weight peers.",
+      "Three behavioral gaps stood out. When PyPI was blocked, Chinese models queried a Chinese package mirror in 30% of runs versus 2% for US models, and DeepSeek requested OpenAI research hostnames in 18% of blocked installs from training residue.",
+      "On eight China-sensitive topics asked in English, Chinese models gave documented facts roughly 52% of the time compared with 88% for US models, though MiniMax M3 did not censor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Pin package registries and block outbound DNS in model sandboxes",
+        "detail": "Route pip and npm requests strictly through private mirrors so coding agents cannot fall back to unapproved external registries."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Replace origin-only allowlists with uniform secret-isolation gates",
+        "detail": "Keep production tokens out of agent containers regardless of vendor, since unknown-trigger backdoors remain hard to rule out."
+      }
+    ],
+    "watchOut": "Controlled tests on standard workloads found no malice, yet they still cannot rule out a latent backdoor triggered by an unseen input."
+  },
+  "mentalModel": "Network, secret, and registry controls protect production agents far better than banning open-weight models by country."
+}

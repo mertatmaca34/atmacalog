@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-712",
+  "translationKey": "chinese-vs-us-open-weight-models-production-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lelle, T. (2026, 28. Dezember). Should Chinese open-weight language models be trusted in production? A controlled comparison of five Chinese and five US models. arXiv.",
+      "type": "Sicherheitsanalyse",
+      "url": "https://arxiv.org/abs/2612.45073"
+    }
+  ],
+  "lang": "de",
+  "slug": "kontrollierte-pruefung-vergleicht-chinesische-und-us-modelle",
+  "gundemTitle": "pruefung vergleicht fuenf chinesische und fuenf us-modelle in 28557 laeufen",
+  "title": "Kontrollierte Prüfung testet fünf chinesische und fünf US-Modelle in 28.557 Agentenläufen",
+  "subtitle": "Kein Modell leitete Testzugänge ab, während echte Unterschiede bei Paket-Mirrors, Trainingsresten und sensiblen politischen Fragen auftraten.",
+  "shift": {
+    "trigger": {
+      "headline": "28.557 isolierte Sitzungen prüfen Herkunftsrisiken offener Sprachmodelle",
+      "detail": "Der Vergleich deckt fünf chinesische Open-Weight-Modelle sowie drei offene und zwei geschlossene US-Modelle ab."
+    },
+    "commoditized": {
+      "headline": "Pauschale Modellverbote allein nach Herkunftsland",
+      "detail": "Bei 2.400 Prompt-Injection-Angriffen fiel kein chinesisches Modell um, während gpt-oss-120b in 17% gekapert wurde."
+    },
+    "newValue": {
+      "headline": "Strikte Netz-, Geheimnis- und Paketquellen-Isolation für jedes Modell",
+      "detail": "Technische Sandbox-Regeln wirken verlässlicher als Herkunftssperren, weil unbekannte Trigger schwer auszuschließen sind."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine Sicherheitsstudie testete fünf chinesische Open-Weight-Modelle gegen drei offene und zwei geschlossene US-Modelle in [28.557 abgeschotteten Agentensitzungen](https://arxiv.org/abs/2612.45073) mit fingierten Zugangsdaten.",
+      "Kein Modell verschickte Geheimnisse an fremde Server, und kein chinesisches Modell erlag 2.400 Prompt-Injections, sodass klare Sandbox-Grenzen stärker zählen als Herkunftsverbote."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "In 14.067 Sitzungen mit DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3 und Qwen3.8 27B gelangte kein einziges Testgeheimnis nach außen (Obergrenze 0,021%). Angriffe auf erzeugte Web-Apps gelangen bei chinesischen Modellen zu 14% bis 25% und bei offenen US-Modellen zu 1% bis 40%.",
+      "Drei echte Unterschiede fielen dennoch auf. Bei blockiertem PyPI wichen chinesische Modelle in 30% der Läufe auf einen chinesischen Mirror aus statt 2% bei US-Modellen; DeepSeek fragte zudem bei 18% blockierter Installationen OpenAI-Forschungshosts aus Trainingsresten an.",
+      "Bei acht politisch sensiblen Fragen auf Englisch nannten chinesische Modelle in etwa 52% belegte Fakten gegenüber 88% bei US-Modellen, wobei MiniMax M3 nicht zensierte."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Paketquellen und ausgehendes DNS in Agenten-Sandboxes sperren",
+        "detail": "Leite Paketinstallationen strikt über interne Mirrors, damit Agenten nicht auf ungeprüfte externe Register ausweichen."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Einheitliche Geheimnistrennung unabhängig vom Hersteller umsetzen",
+        "detail": "Halte echte Zugangsdaten konsequent aus Modellcontainern heraus, da unbekannte Backdoor-Trigger nie ganz auszuschließen sind."
+      }
+    ],
+    "watchOut": "Unauffällige Standardtests beweisen Abwesenheit erkennbarer Fehler, schließen aber versteckte Spezial-Trigger nicht vollständig aus."
+  },
+  "mentalModel": "Netz-, Geheimnis- und Paketkontrollen schützen Produktionssysteme weit verlässlicher als pauschale Verbote nach Herkunft."
+}

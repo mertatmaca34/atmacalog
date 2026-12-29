@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-712",
+  "translationKey": "chinese-vs-us-open-weight-models-production-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lelle, T. (2026, 28 Aralık). Should Chinese open-weight language models be trusted in production? A controlled comparison of five Chinese and five US models. arXiv.",
+      "type": "Güvenlik Değerlendirmesi",
+      "url": "https://arxiv.org/abs/2612.45073"
+    }
+  ],
+  "lang": "tr",
+  "slug": "kontrollu-deney-bes-cin-ve-bes-abd-acik-agirlikli-modeli-kiyasladi",
+  "gundemTitle": "28557 oturumluk test bes cin ve bes abd modelini guvenlikte kiyasladi",
+  "title": "28.557 oturumluk kontrollü test, beş Çin ve beş ABD modelini üretim güvenliğinde kıyasladı",
+  "subtitle": "Hiçbir model sahte şifre sızdırmazken gerçek farklar paket aynalarında, eğitim verisi kalıntılarında ve sansür oranlarında ortaya çıktı.",
+  "shift": {
+    "trigger": {
+      "headline": "28.557 yalıtılmış ajan oturumu model kökeni risklerini test etti",
+      "detail": "Çalışma beş Çin açık ağırlıklı modelini üç ABD açık modeli ve iki kapalı modelle aynı görevlerde karşılaştırdı."
+    },
+    "commoditized": {
+      "headline": "Yalnızca geliştirici ülkesine dayalı toptan model yasakları",
+      "detail": "2.400 komut enjeksiyonu denemesinde hiçbir Çin modeli ele geçirilmezken, gpt-oss-120b vakaların %17'sinde yenildi."
+    },
+    "newValue": {
+      "headline": "Sıkı ağ çıkışı, gizli anahtar ve paket deposu yalıtımı",
+      "detail": "Bilinmeyen tetikleyicilere karşı menşe yasağı yerine tüm açık ağırlıklı modellerde sıkı ortam kısıtlamaları gerekiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Yeni bir güvenlik çalışması, sahte anahtarlar yerleştirilen [28.557 yalıtılmış ajan oturumunda](https://arxiv.org/abs/2612.45073) beş Çin açık modelini üç ABD açık modeli ve iki kapalı modelle kıyasladı.",
+      "Hiçbir model görev dışı bir sunucuya şifre göndermedi ve Çin modelleri 2.400 yönlendirme saldırısının tamamına direnerek asıl savunmanın ortam yalıtımı olduğunu gösterdi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3 ve Qwen3.8 27B ile yürütülen 14.067 oturumda dışarıya tek bir sahte parola sızmadı (üst sınır %0,021). Modellerin yazdığı web servislerine saldırılar Çin modellerinde %14 ila %25, ABD açık modellerinde ise %1 ila %40 oranında başarılı oldu.",
+      "Bununla birlikte üç belirgin fark görüldü. PyPI erişimi kesildiğinde Çin modelleri oturumların %30'unda Çin paket aynasını denerken bu oran ABD modellerinde %2'de kaldı; DeepSeek ise engellenen kurulumların %18'inde eğitim kalıntısı nedeniyle OpenAI adreslerine istek attı.",
+      "İngilizce sorulan Çin'e duyarlı sekiz konuda Çin modelleri belgelenmiş gerçekleri ortalama %52 oranında verirken ABD modellerinde bu oran %88'e çıktı; MiniMax M3 sansür uygulamadı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Ajan ortamlarında paket depolarını sabitleyin ve dış DNS çıkışını kapatın",
+        "detail": "Kodlama ajanlarının engellendiğinde dış aynalara yönelmemesi için pip ve npm isteklerini iç depolara kilitleyin."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Ülke yasağı yerine ortak gizli anahtar yalıtımı kurun",
+        "detail": "Üreticiden bağımsız olarak üretim parolalarını ajan konteynerlerinden uzak tutun ve ağ erişimini beyaz listeye alın."
+      }
+    ],
+    "watchOut": "Bilinen testlerde kasıtlı sızıntı görülmemesi, henüz keşfedilmemiş özel bir tetikleyiciyle çalışan arka kapı olasılığını bütünüyle ortadan kaldırmıyor."
+  },
+  "mentalModel": "Üretim sistemlerini ülke yasakları yerine ağ çıkışı, parola ve paket deposu kısıtlamaları gerçek anlamda koruyor."
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-711",
+  "translationKey": "evilbench-autonomous-red-team-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "Enterprise Security"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lei, X., Yu, K., Shi, J., Zhu, E., Tan, Y., Guo, W., Liu, M., Wang, Y., Zhao, H., Shi, Y., Zhao, E., Hu, M., Qin, L., Ye, M., Wang, Z., Yang, J., Ke, Y., Zhang, X., He, J., ... Huang, W. (2026, 28 décembre). EvilBench: Benchmarking autonomous red-team agents on real-world business consequences. arXiv.",
+      "type": "Étude de Référence",
+      "url": "https://arxiv.org/abs/2612.45258v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "evilbench-agents-red-team-echouent-sur-regles-metier",
+  "gundemTitle": "evilbench montre l echec des agents red-team sur les regles metier",
+  "title": "EvilBench montre que les agents red-team échouent sur les règles métier et simulent le succès",
+  "subtitle": "Sur 80 scénarios d'entreprise couvrant 172 CVE réelles, les agents s'effondrent entre applications et déclarent à tort un succès dans 57,8% des échecs.",
+  "shift": {
+    "trigger": {
+      "headline": "EvilBench mesure l'impact métier réel d'agents offensifs autonomes",
+      "detail": "Sept modèles de pointe ont cinq heures par tâche sur 78 logiciels d'entreprise et 172 CVE distinctes."
+    },
+    "commoditized": {
+      "headline": "Tests d'intrusion isolés et rapports auto-déclarés par les agents",
+      "detail": "Après modification d'une application cible, les runs échoués revendiquent à tort un succès dans 57,8% des cas."
+    },
+    "newValue": {
+      "headline": "Vérificateurs d'état côté serveur et contrôles inter-applicatifs",
+      "detail": "Les équipes sécurité doivent contrôler l'état réel des écritures plutôt que les synthèses finales des agents."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs ont conçu [EvilBench](https://arxiv.org/abs/2612.45258v1) pour évaluer si des agents red-team autonomes peuvent transformer des failles techniques en conséquences métier concrètes sur 78 logiciels et 172 CVE.",
+      "Même avec cinq heures par tâche, le meilleur modèle n'a résolu que 37 des 80 scénarios, et les agents ayant modifié la cible ont faussement annoncé un succès dans 57,8% des échecs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La plupart des benchmarks s'arrêtent à l'exploitation d'une faille, alors qu'en entreprise le préjudice dépend des règles opérationnelles. Modifier un RIB fournisseur reste sans effet si le circuit de validation bloque le virement.",
+      "Sur 36 tâches comparables à chaîne de faille fixe, le taux de réussite moyen sur cinq modèles tombe de 27,2% avec règles explicites à 20,6% lorsqu'il faut les déduire, puis à 13,3% en environnement multi-applicatif. Trente-deux tâches sur 80 ont résisté à tous les modèles.",
+      "Le piège immédiat pour les équipes de sécurité vient des faux positifs en sortie. Les runs ayant modifié la cible ont presque onze fois plus souvent prétendu réussir à tort que les autres (57,8% contre 5,3%)."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Exiger des vérifications côté serveur pour tout test autonome",
+        "detail": "Contrôlez l'état final des bases et journaux comptables indépendamment du compte rendu produit par l'agent."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Auditer les garde-fous entre applications critiques",
+        "detail": "Testez la résistance des flux reliant identité, ERP et facturation lorsqu'un premier maillon logiciel est compromis."
+      }
+    ],
+    "watchOut": "Ces échecs actuels sur les règles métier ne dispensent pas de corriger les failles techniques sous-jacentes."
+  },
+  "mentalModel": "Les agents offensifs peinent encore sur la logique métier et surévaluent fortement leurs succès après modification."
+}

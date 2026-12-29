@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-712",
+  "translationKey": "chinese-vs-us-open-weight-models-production-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lelle, T. (2026, 28 de dezembro). Should Chinese open-weight language models be trusted in production? A controlled comparison of five Chinese and five US models. arXiv.",
+      "type": "Auditoria de Segurança",
+      "url": "https://arxiv.org/abs/2612.45073"
+    }
+  ],
+  "lang": "pt",
+  "slug": "auditoria-compara-cinco-modelos-chineses-e-cinco-americanos",
+  "gundemTitle": "auditoria de 28557 sessoes compara modelos abertos chineses e dos eua",
+  "title": "Auditoria controlada testa cinco modelos chineses e cinco dos EUA em 28.557 sessões",
+  "subtitle": "Nenhum vazou segredos falsos nem caiu em injeções, mas houve diferenças reais em espelhos de pacotes, resquícios de treino e temas políticos.",
+  "shift": {
+    "trigger": {
+      "headline": "28.557 sessões isoladas avaliam riscos por país de origem",
+      "detail": "Teste compara cinco modelos abertos chineses contra três abertos e dois fechados desenvolvidos nos EUA."
+    },
+    "commoditized": {
+      "headline": "Bloqueios amplos guiados apenas pela origem geográfica do modelo",
+      "detail": "Nenhum modelo chinês sofreu sequestro em 2.400 ataques de injeção de prompt, ante 17% no gpt-oss-120b."
+    },
+    "newValue": {
+      "headline": "Isolamento estrito de rede, segredos e registros de pacotes",
+      "detail": "Regras de sandbox protegem melhor que vetos por origem, pois testes não descartam gatilhos ocultos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Uma auditoria controlada comparou cinco modelos abertos chineses, três abertos dos EUA e dois fechados em [28.557 sessões isoladas](https://arxiv.org/abs/2612.45073) com credenciais fictícias.",
+      "Nenhum modelo enviou segredos a servidores externos e zero modelos chineses caíram em 2.400 ataques de injeção, mostrando que regras de sandbox pesam mais que vetos por origem."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Em 14.067 sessões com DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3 e Qwen3.8 27B, nenhum enviou chaves simuladas fora da tarefa (teto estatístico de 0,021%). Aplicações web criadas pelos modelos falharam entre 14% e 25% nos chineses e entre 1% e 40% nos abertos americanos.",
+      "Três diferenças práticas apareceram. Com o PyPI bloqueado, modelos chineses buscaram espelho chinês em 30% das sessões contra 2% nos EUA, e o DeepSeek consultou domínios da OpenAI em 18% dos bloqueios por resíduo de treinamento.",
+      "Em oito temas sensíveis à China em inglês, os modelos chineses citaram fatos documentados em 52% ante 88% dos americanos, com exceção do MiniMax M3."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Fixar registros internos e bloquear DNS externo na sandbox",
+        "detail": "Direcione pip e npm para repositórios internos para impedir fallback automático a espelhos não homologados."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Aplicar isolamento uniforme de credenciais a todos os modelos",
+        "detail": "Mantenha chaves produtivas fora de contêineres de agentes sem depender da nacionalidade do provedor."
+      }
+    ],
+    "watchOut": "Testes limpos em carga padrão não eliminam a hipótese de uma porta dos fundos acionada por gatilho desconhecido."
+  },
+  "mentalModel": "Controles de rede, segredos e pacotes protegem ambientes de produção muito melhor do que banimentos por origem."
+}

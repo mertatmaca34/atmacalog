@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-716",
+  "translationKey": "fastrsi-non-intrusive-inference-engine-optimization-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "SGLang Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Wu, Y., Wang, L., Luo, J., Chen, W., Geng, H., Wu, W., Zhang, R., & Zhang, Y. (2026, 28 de diciembre). FastRSI technical report: Fast, non-intrusive recursive self-improvement on production inference engines. arXiv.",
+      "type": "Informe Técnico",
+      "url": "https://arxiv.org/abs/2612.45300v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "fastrsi-acelera-motores-inferencia-llm-hasta-3-89x-sin-reinicios-en-frio",
+  "gundemTitle": "fastrsi acelera motores de inferencia hasta 3,89x sin reinicios en frio",
+  "title": "FastRSI acelera motores de inferencia LLM hasta 3,89x sin reinicios en frío de varios minutos",
+  "subtitle": "Un adaptador desmontable reemplaza planificadores y grafos CUDA sobre pesos residentes y eleva el rendimiento de SGLang entre 11,7% y 42,9%.",
+  "shift": {
+    "trigger": {
+      "headline": "Ajuste en caliente sin bifurcaciones para SGLang y vLLM originales",
+      "detail": "FastRSI reconstruye planificador, memoria y grafos CUDA en 4,4 a 8,8 segundos reutilizando pesos en memoria."
+    },
+    "commoditized": {
+      "headline": "Reinicios completos en frío tras cada ajuste de kernel o planificador",
+      "detail": "Recargar modelos MoE de 511 GB y recapturar grafos CUDA frenaba las búsquedas automáticas de rendimiento."
+    },
+    "newValue": {
+      "headline": "Simulación con reloj virtual combinada con certificación limpia final",
+      "detail": "Los equipos duplican la tasa de pruebas y promueven parches compatibles sin mantener ramas propias."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un equipo de infraestructura publicó [FastRSI](https://arxiv.org/abs/2612.45300v1), un entorno desmontable que permite optimizar motores SGLang y vLLM sin modificar su código ni sufrir largos reinicios en frío.",
+      "Al sustituir planificadores y grafos CUDA sobre pesos ya cargados, reconstruye en 4,4 a 8,8 segundos y logra mejoras en línea de 1,59x a 3,89x con DeepSeek-V4.1-Flash."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Cada prueba sobre un planificador, reserva de memoria o kernel GPU suele obligar a recargar pesos intactos durante minutos. Parchear en vivo ahorra tiempo, pero arriesga reproducir grafos CUDA obsoletos o romper la compatibilidad con el proyecto oficial.",
+      "FastRSI resuelve ambos problemas mediante un adaptador de cinco métodos. Reemplaza generaciones del motor en 4,4 a 8,8 segundos en suites SGLang y entre 13,6 y 30,2 segundos en un MoE de 511 GB, mientras RevaFX simula el planificador en reloj virtual para filtrar candidatos.",
+      "En clústeres RTX PRO 5000, H20 y H800 alcanzó 2,26x más pruebas por hora que reinicios en frío, elevó el rendimiento certificado entre 11,7% y 42,9% y llegó a 5,30x en lote 128."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir el tiempo perdido en reinicios dentro del tuning de inferencia",
+        "detail": "Registra cuántos minutos consumen la recarga de pesos y captura de grafos frente a la evaluación real."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Certificar parches optimizados en procesos limpios sin envoltorios",
+        "detail": "Exige siempre una validación final en frío sobre el motor oficial antes de llevar cambios a producción."
+      }
+    ],
+    "watchOut": "Los artefactos promovidos siguen requiriendo certificación limpia en frío y las ganancias varían según hardware, lote y modelo."
+  },
+  "mentalModel": "Reemplazar planificadores sobre pesos residentes y certificar en limpio acelera motores de inferencia sin bifurcar el proyecto."
+}

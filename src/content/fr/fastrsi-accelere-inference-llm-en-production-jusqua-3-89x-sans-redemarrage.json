@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-716",
+  "translationKey": "fastrsi-non-intrusive-inference-engine-optimization-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "SGLang Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Wu, Y., Wang, L., Luo, J., Chen, W., Geng, H., Wu, W., Zhang, R., & Zhang, Y. (2026, 28 décembre). FastRSI technical report: Fast, non-intrusive recursive self-improvement on production inference engines. arXiv.",
+      "type": "Rapport Technique",
+      "url": "https://arxiv.org/abs/2612.45300v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "fastrsi-accelere-inference-llm-en-production-jusqua-3-89x-sans-redemarrage",
+  "gundemTitle": "fastrsi accelere le service llm jusqu a 3,89x sans redemarrage a froid",
+  "title": "FastRSI accélère l'inférence LLM en production jusqu'à 3,89x sans redémarrages à froid",
+  "subtitle": "Un adaptateur amovible remplace ordonnanceurs et graphes CUDA sur poids résidents et dope le débit SGLang de 11,7% à 42,9%.",
+  "shift": {
+    "trigger": {
+      "headline": "Réglage à chaud sans fork pour moteurs SGLang et vLLM officiels",
+      "detail": "FastRSI reconstruit ordonnanceur, mémoire et graphes CUDA en 4,4 à 8,8 secondes sur poids déjà chargés."
+    },
+    "commoditized": {
+      "headline": "Redémarrages à froid de plusieurs minutes à chaque retouche noyau",
+      "detail": "Recharger un MoE de 511 Go et recapturer les graphes CUDA ralentissait l'exploration automatique de gains."
+    },
+    "newValue": {
+      "headline": "Rejeu d'ordonnanceur sur horloge virtuelle et certification propre",
+      "detail": "Les équipes doublent le rythme d'essais et livrent des correctifs compatibles amont sans maintenir de fork."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des ingénieurs ont présenté [FastRSI](https://arxiv.org/abs/2612.45300v1), une couche amovible permettant d'optimiser des moteurs SGLang et vLLM non modifiés sans redémarrages à froid coûteux.",
+      "En remplaçant ordonnanceurs et graphes CUDA sur poids résidents en 4,4 à 8,8 secondes, l'outil obtient des gains en ligne de 1,59x à 3,89x sur DeepSeek-V4.1-Flash."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Tester une retouche d'ordonnanceur, de mémoire ou de noyau GPU impose d'ordinaire plusieurs minutes de rechargement complet des poids. Le patch à chaud évite l'attente mais risque de rejouer des graphes CUDA périmés ou d'éloigner le code du dépôt amont.",
+      "FastRSI contourne ces deux écueils via un adaptateur à cinq méthodes. Il reconstruit une génération moteur en 4,4 à 8,8 secondes sur SGLang et en 13,6 à 30,2 secondes sur un MoE de 511 Go, tandis que RevaFX rejoue l'ordonnanceur Python sur horloge virtuelle avant d'engager les GPU.",
+      "Sur grappes RTX PRO 5000, H20 et H800, FastRSI a atteint 2,26x le rythme d'essais des redémarrages à froid, hissé le débit certifié de 11,7% à 42,9% et culminé à 5,30x en lot 128."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mesurer le coût des redémarrages dans vos boucles d'optimisation GPU",
+        "detail": "Chronométrez la part du budget absorbée par le rechargement des poids face aux mesures utiles de débit."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Certifier tout correctif retenu dans un processus amont vierge",
+        "detail": "Exigez une validation finale à froid sans dépendance d'enveloppe avant de déployer en production."
+      }
+    ],
+    "watchOut": "Les correctifs promus exigent toujours une validation finale à froid et les gains varient selon le matériel et la taille de lot."
+  },
+  "mentalModel": "Permuter l'ordonnanceur sur poids résidents puis certifier à neuf optimise l'inférence en production sans créer de fork."
+}

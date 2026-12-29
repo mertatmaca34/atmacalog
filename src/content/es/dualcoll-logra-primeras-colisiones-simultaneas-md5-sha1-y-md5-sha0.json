@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-714",
+  "translationKey": "dualcoll-first-md5-sha1-sha0-collisions-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "GitHub",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Dyer, K. P. (2026, 29 de diciembre). dualcoll: The first collisions for MD5 + SHA-1 and MD5 + SHA-0. GitHub.",
+      "type": "Criptoanálisis",
+      "url": "https://github.com/kpdyer/dualcoll"
+    }
+  ],
+  "lang": "es",
+  "slug": "dualcoll-logra-primeras-colisiones-simultaneas-md5-sha1-y-md5-sha0",
+  "gundemTitle": "dualcoll logra primeras colisiones simultaneas md5 y sha-1 en 20 segundos",
+  "title": "Dualcoll logra las primeras colisiones simultáneas para MD5 + SHA-1 y MD5 + SHA-0",
+  "subtitle": "El código abierto convierte colisiones SHA-1 previas en PDF válidos que colisionan también en MD5 en menos de 20 segundos con 16 núcleos.",
+  "shift": {
+    "trigger": {
+      "headline": "Primeras colisiones prácticas simultáneas en MD5 + SHA-1 y MD5 + SHA-0",
+      "detail": "La herramienta reduce el ataque combinador de 60 colisiones SHA-1 encadenadas a una sola más 2^31,5 pasos MD5."
+    },
+    "commoditized": {
+      "headline": "Creencia heredada de que combinar dos hashes débiles garantiza integridad",
+      "detail": "Añadir unos 50 bloques idénticos cancela la diferencia de estado en MD5 sin romper la colisión previa en SHA-1."
+    },
+    "newValue": {
+      "headline": "Migración de manifiestos y verificación documental hacia SHA-256 o SHA-3",
+      "detail": "Conviene auditar archivos forenses, instaladores antiguos y equipos TLS 1.0/1.1 que sigan confiando en MD5 junto a SHA-1."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "El investigador Kevin Dyer publicó [dualcoll](https://github.com/kpdyer/dualcoll), mostrando los primeros pares de archivos y PDF válidos que colisionan al mismo tiempo bajo MD5 y SHA-1 o MD5 y SHA-0.",
+      "En lugar de encadenar 60 colisiones SHA-1 costosas, la herramienta amplía los PDF de SHAttered de 2017 para igualar también MD5 en menos de 20 segundos con 16 núcleos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Protocolos antiguos como TLS 1.0 y 1.1 combinaban MD5 y SHA-1 bajo la idea de que si fallaba un algoritmo, el otro mantendría la seguridad. Los ataques combinadores previos exigían entre 60 y 64 colisiones SHA-1 nuevas, algo impracticable fuera de grandes clústeres.",
+      "Dualcoll invierte el orden. Parte de un único par que ya colisiona en SHA-1 y añade bloques idénticos de 64 bytes para conservar intacto el estado SHA-1, mientras un solver SAT cancela la diferencia de 128 bits en MD5 en unos 50 bloques compartidos.",
+      "En 16 núcleos de CPU y sin GPU, extender SHAttered lleva menos de 20 segundos, generar nuevos PDF MD5 + SHA-0 tarda 101,56 segundos y crear una multicolisión de 1.024 archivos lleva unos diez minutos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Revisar sistemas que validan archivos con MD5 + SHA-1",
+        "detail": "Localiza catálogos de copias de seguridad, repositorios legales o actualizadores antiguos que acepten ese doble resumen."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Exigir SHA-256 o SHA-3 en toda verificación estática",
+        "detail": "Retira los hashes heredados combinados y desactiva cualquier nodo residual con TLS 1.0 o 1.1."
+      }
+    ],
+    "watchOut": "TLS 1.3 no se ve afectado y TLS 1.0/1.1 mezclan nonces aleatorios, pero cualquier verificación estática basada en MD5 + SHA-1 queda rota."
+  },
+  "mentalModel": "Combinar dos hashes rotos ya no protege archivos estáticos: una colisión SHA-1 se extiende a MD5 en segundos."
+}

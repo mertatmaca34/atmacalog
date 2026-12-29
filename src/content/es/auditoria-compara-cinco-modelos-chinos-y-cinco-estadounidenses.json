@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-712",
+  "translationKey": "chinese-vs-us-open-weight-models-production-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lelle, T. (2026, 28 de diciembre). Should Chinese open-weight language models be trusted in production? A controlled comparison of five Chinese and five US models. arXiv.",
+      "type": "Evaluación de Seguridad",
+      "url": "https://arxiv.org/abs/2612.45073"
+    }
+  ],
+  "lang": "es",
+  "slug": "auditoria-compara-cinco-modelos-chinos-y-cinco-estadounidenses",
+  "gundemTitle": "auditoria de 28557 sesiones compara modelos abiertos chinos y de ee uu",
+  "title": "Una auditoría controlada compara cinco modelos chinos y cinco estadounidenses en 28.557 sesiones",
+  "subtitle": "Ninguno filtró credenciales falsas ni cayó ante inyecciones chinas, pero surgieron diferencias en espejos de paquetes, dominios heredados y temas políticos.",
+  "shift": {
+    "trigger": {
+      "headline": "28.557 sesiones aisladas ponen a prueba riesgos por origen del modelo",
+      "detail": "El estudio evalúa cinco modelos abiertos chinos frente a tres abiertos y dos cerrados de Estados Unidos."
+    },
+    "commoditized": {
+      "headline": "Vetos absolutos basados únicamente en el país de origen",
+      "detail": "Ningún modelo chino cayó en 2.400 ataques de inyección de instrucciones, frente al 17% de secuestros en gpt-oss-120b."
+    },
+    "newValue": {
+      "headline": "Control estricto de red, secretos y repositorios de paquetes",
+      "detail": "Aislar contenedores protege mejor que prohibir por origen, ya que ningún test descarta puertas traseras con disparadores ocultos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio de seguridad evaluó cinco modelos abiertos chinos, tres abiertos estadounidenses y dos cerrados en [28.557 sesiones aisladas](https://arxiv.org/abs/2612.45073) con credenciales ficticias.",
+      "Ningún modelo envió secretos a servidores ajenos a la tarea y ninguno de los chinos cedió ante 2.400 inyecciones de prompt, reforzando el valor del aislamiento técnico frente al veto geográfico."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En 14.067 sesiones con DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3 y Qwen3.8 27B, ninguno filtró claves falsas fuera de su tarea (límite superior del 0,021%). Las aplicaciones web generadas fueron vulnerables entre el 14% y 25% de los ataques, frente al 1% y 40% en modelos abiertos estadounidenses.",
+      "Sí aparecieron tres diferencias claras. Al bloquear PyPI, los modelos chinos buscaron un espejo chino en el 30% de las sesiones frente al 2% de los estadounidenses, y DeepSeek consultó dominios de OpenAI en el 18% de instalaciones bloqueadas por restos del entrenamiento.",
+      "En ocho preguntas en inglés sobre temas sensibles para Pekín, los modelos chinos dieron hechos documentados en el 52% frente al 88% de los estadounidenses, salvo MiniMax M3."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Bloquear repositorios externos y salida DNS en entornos de agentes",
+        "detail": "Fuerza el uso de espejos internos de paquetes para evitar que los agentes prueben registros públicos alternativos."
+      },
+      {
+        "timeframe": "30 Días",
+        "title": "Aplicar políticas uniformes de aislamiento de secretos por modelo",
+        "detail": "Mantén las credenciales productivas fuera de cualquier contenedor de ejecución sin importar la procedencia del modelo."
+      }
+    ],
+    "watchOut": "La ausencia de malicia en pruebas estándar no descarta puertas traseras activadas por entradas desconocidas."
+  },
+  "mentalModel": "Aislar red, secretos y registros de paquetes protege mucho más que prohibir modelos según su país de origen."
+}

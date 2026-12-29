@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-714",
+  "translationKey": "dualcoll-first-md5-sha1-sha0-collisions-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "GitHub",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Dyer, K. P. (2026, 29 décembre). dualcoll: The first collisions for MD5 + SHA-1 and MD5 + SHA-0. GitHub.",
+      "type": "Outil de Cryptanalyse",
+      "url": "https://github.com/kpdyer/dualcoll"
+    }
+  ],
+  "lang": "fr",
+  "slug": "dualcoll-prouve-premieres-collisions-simultanees-md5-sha1-et-md5-sha0",
+  "gundemTitle": "dualcoll produit premieres collisions simultanees md5 et sha-1 en 20 secondes",
+  "title": "Dualcoll réalise les premières collisions simultanées MD5 + SHA-1 et MD5 + SHA-0",
+  "subtitle": "Un outil open source étend des collisions SHA-1 existantes en PDF valides doublés sous MD5 en moins de 20 secondes sur 16 cœurs CPU.",
+  "shift": {
+    "trigger": {
+      "headline": "Premières collisions pratiques simultanées pour MD5 + SHA-1 et SHA-0",
+      "detail": "Le projet MIT ramène le coût combiné d'environ 60 collisions SHA-1 chaînées à une seule plus 2^31,5 opérations MD5."
+    },
+    "commoditized": {
+      "headline": "Hypothèse ancienne qu'associer deux empreintes faibles préserve l'intégrité",
+      "detail": "L'ajout d'environ 50 blocs identiques annule l'écart d'état MD5 tout en préservant la collision SHA-1 existante."
+    },
+    "newValue": {
+      "headline": "Migration des contrôles documentaires et archives vers SHA-256 ou SHA-3",
+      "detail": "Les manifestes anciens, outils forensiques et équipements TLS 1.0/1.1 reposant sur MD5 + SHA-1 doivent être remplacés."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Le chercheur Kevin Dyer a publié [dualcoll](https://github.com/kpdyer/dualcoll), démontrant les premières paires de fichiers et PDF valides qui entrent simultanément en collision sous MD5 et SHA-1 ou MD5 et SHA-0.",
+      "Au lieu d'enchaîner 60 collisions SHA-1 coûteuses, l'outil prolonge les PDF SHAttered de 2017 pour égaler aussi MD5 en moins de 20 secondes sur 16 cœurs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les protocoles TLS 1.0 et TLS 1.1 associaient MD5 et SHA-1 pour qu'une faiblesse dans une seule fonction ne suffise pas à forger une paire. Les attaques théoriques antérieures exigeaient 60 à 64 nouvelles collisions SHA-1, restant hors de portée pratique.",
+      "Dualcoll inverse l'approche. À partir d'une paire déjà en collision sous SHA-1, il ajoute des blocs identiques de 64 octets afin de figer l'état SHA-1 pendant qu'un solveur SAT résorbe l'écart MD5 sur environ 50 blocs partagés.",
+      "Sur 16 cœurs CPU sans GPU, étendre SHAttered prend moins de 20 secondes, générer des PDF MD5 + SHA-0 demande 101,56 secondes et produire 1.024 fichiers en multicollision prend environ dix minutes."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Recenser les contrôles d'intégrité encore basés sur MD5 + SHA-1",
+        "detail": "Repérez les manifestes d'archives, coffres de preuves ou anciens installeurs acceptant cette double empreinte."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Basculer toute vérification statique vers SHA-256 ou SHA-3",
+        "detail": "Retirez les doubles empreintes obsolètes et coupez les derniers services acceptant encore TLS 1.0 ou 1.1."
+      }
+    ],
+    "watchOut": "TLS 1.3 n'est pas concerné et les sessions TLS 1.0/1.1 mêlent des aléas, mais tout contrôle statique MD5 + SHA-1 est désormais rompu."
+  },
+  "mentalModel": "Associer deux empreintes cassées ne protège plus les fichiers statiques : une collision SHA-1 s'étend à MD5 en quelques secondes."
+}

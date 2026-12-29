@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-716",
+  "translationKey": "fastrsi-non-intrusive-inference-engine-optimization-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "SGLang Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Wu, Y., Wang, L., Luo, J., Chen, W., Geng, H., Wu, W., Zhang, R., & Zhang, Y. (2026, December 28). FastRSI technical report: Fast, non-intrusive recursive self-improvement on production inference engines. arXiv.",
+      "type": "Technical Report",
+      "url": "https://arxiv.org/abs/2612.45300v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "fastrsi-speeds-production-llm-serving-up-to-3-89x-without-cold-restarts",
+  "gundemTitle": "fastrsi tunes production llm engines up to 3.89x faster without cold restarts",
+  "title": "FastRSI Speeds Production LLM Serving up to 3.89x Without Multi-Minute Cold Restarts",
+  "subtitle": "A removable five-method adapter hot-swaps schedulers and CUDA graphs over resident weights to boost SGLang throughput 11.7% to 42.9%.",
+  "shift": {
+    "trigger": {
+      "headline": "Hot-swappable generation tuning for unmodified SGLang and vLLM engines",
+      "detail": "FastRSI swaps scheduler, memory pool, and CUDA graphs in 4.4–8.8 seconds over resident weights."
+    },
+    "commoditized": {
+      "headline": "Multi-minute cold worker restarts for every kernel or scheduler edit",
+      "detail": "Reloading 511 GB MoE weights and recapturing CUDA graphs stalled automated performance search loops."
+    },
+    "newValue": {
+      "headline": "Virtual-clock scheduler replay paired with clean upstream certification",
+      "detail": "Infra teams can double trial rates and promote pure upstream patches without maintaining custom forks."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Serving engineers released [FastRSI](https://arxiv.org/abs/2612.45300v1), a removable optimization wrapper that lets coding agents tune unmodified SGLang and vLLM inference engines without slow cold restarts.",
+      "Swapping schedulers and CUDA graphs over resident weights cuts rebuild time to 4.4–8.8 seconds and delivers 1.59x to 3.89x online LLM speedups on DeepSeek-V4.1-Flash."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "When engineers or coding agents test scheduler, memory-pool, or GPU kernel edits on large serving stacks, restarting workers wastes minutes reloading unchanged weights. Live patching avoids restarts yet risks stale CUDA graph replay or breaking upstream compatibility.",
+      "FastRSI avoids both traps through a five-method adapter. It rebuilds engine generations in 4.4 to 8.8 seconds on SGLang stress suites and 13.6 to 30.2 seconds on a 511 GB MoE, while its RevaFX model replays the Python scheduler on a virtual clock to rank edits before GPU runs.",
+      "Across RTX PRO 5000, H20, and H800 clusters, FastRSI reached 2.26x the trial rate of cold restarts, lifted certified online throughput 11.7% to 42.9%, and hit 5.30x speedups at batch 128."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Measure cold-restart overhead in automated GPU kernel tuning loops",
+        "detail": "Log how much wall-clock time weight reloads and CUDA graph captures consume during inference benchmarking."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Certify agent-proposed serving patches in fresh upstream workers",
+        "detail": "Require clean cold-start verification runs with zero wrapper dependencies before promoting tuned schedulers to production."
+      }
+    ],
+    "watchOut": "Promoted artifacts must still pass fresh upstream certification, and speedups vary sharply across hardware, batch size, and model architecture."
+  },
+  "mentalModel": "Hot-swapping schedulers over resident weights plus clean-start certification lets teams optimize production serving engines without maintaining forks."
+}

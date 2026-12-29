@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-716",
+  "translationKey": "fastrsi-non-intrusive-inference-engine-optimization-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "SGLang Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Wu, Y., Wang, L., Luo, J., Chen, W., Geng, H., Wu, W., Zhang, R., & Zhang, Y. (2026, 28 Aralık). FastRSI technical report: Fast, non-intrusive recursive self-improvement on production inference engines. arXiv.",
+      "type": "Teknik Rapor",
+      "url": "https://arxiv.org/abs/2612.45300v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "fastrsi-uretim-cikarim-motorlarini-soguk-baslatmadan-3-89x-hizlandirdi",
+  "gundemTitle": "fastrsi uretim cikarim motorlarini soguk baslatmadan 3,89x hizlandirdi",
+  "title": "FastRSI, üretim çıkarım motorlarını dakikalık soğuk başlatmalar olmadan 3,89 kata kadar hızlandırdı",
+  "subtitle": "Sökülebilir beş metotlu bağdaştırıcı, bellekteki ağırlıkları koruyarak zamanlayıcı ve CUDA grafiklerini yeniliyor ve SGLang verimini %42,9'a kadar artırıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Değiştirilmemiş SGLang ve vLLM motorları için sıcak nesil değişimi geliştirildi",
+      "detail": "FastRSI zamanlayıcı, bellek havuzu ve CUDA grafiklerini bellekteki ağırlıklar üzerinde 4,4 ila 8,8 saniyede yeniliyor."
+    },
+    "commoditized": {
+      "headline": "Her çekirdek veya zamanlayıcı denemesinde dakikalarca süren soğuk yeniden başlatma",
+      "detail": "511 GB'lık MoE ağırlıklarını her seferinde baştan yüklemek otomatik performans aramasını yavaşlatıyordu."
+    },
+    "newValue": {
+      "headline": "Sanal saatli zamanlayıcı simülasyonu ve bağımlılıksız temiz doğrulama",
+      "detail": "Altyapı ekipleri deneme hızını iki katına çıkarıp ana koda tam uyumlu yamalar üretebiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Altyapı mühendisleri, kodlama ajanlarının SGLang ve vLLM çıkarım motorlarını çatallamadan ve uzun soğuk başlatmalara takılmadan iyileştirebilmesi için [FastRSI](https://arxiv.org/abs/2612.45300v1) sistemini tanıttı.",
+      "Bellekteki ağırlıklar korunarak zamanlayıcı ve CUDA grafiklerini 4,4 ila 8,8 saniyede değiştirmek, DeepSeek-V4.1-Flash üzerinde 1,59 ila 3,89 kat çevrimiçi hızlanma sağladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Üretim sunucularında zamanlayıcı veya GPU çekirdeği üzerinde yapılan küçük bir değişikliği test etmek, değişmeyen model ağırlıklarının yeniden yüklenmesi nedeniyle dakikalar alıyor. Canlı yama yöntemleri ise bayat CUDA grafiklerini çalıştırma veya ana proje uyumluluğunu bozma riski taşıyor.",
+      "FastRSI bu iki sorunu beş metotlu sökülebilir bir arayüzle aşıyor. SGLang testlerinde motor neslini 4,4 ila 8,8 saniyede, 511 GB'lık MoE modelde 13,6 ila 30,2 saniyede yeniliyor; içindeki RevaFX modeli ise adayları GPU'ya göndermeden önce sanal saatle sıralıyor.",
+      "RTX PRO 5000, H20 ve H800 kümelerinde soğuk başlatmaya kıyasla 2,26 kat daha hızlı deneme yapıldı, onaylı çevrimiçi verim %11,7 ile %42,9 arasında arttı ve Batch-128'de hızlanma 5,30 kata çıktı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "GPU çekirdek ayar döngülerindeki soğuk başlatma kaybını ölçün",
+        "detail": "Çıkarım kıyaslamalarında ağırlık yükleme ve CUDA grafiği yakalama süresinin toplam deneme zamanındaki payını çıkarın."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Seçilen yamaları sıfırdan temiz ana süreçte onaylayın",
+        "detail": "Üretime almadan önce her zamanlayıcı değişikliğini ekstra sarmalayıcı olmadan temiz soğuk başlatmayla doğrulayın."
+      }
+    ],
+    "watchOut": "Seçilen iyileştirmelerin hala bağımlılıksız bir ana süreçte doğrulanması gerekiyor ve hız kazancı donanım ile yığın boyutuna göre değişebiliyor."
+  },
+  "mentalModel": "Ağırlıkları bellekte tutup zamanlayıcıyı yenilemek ve sonucu temiz süreçte onaylamak, motoru çatallamadan yüksek hız kazandırıyor."
+}

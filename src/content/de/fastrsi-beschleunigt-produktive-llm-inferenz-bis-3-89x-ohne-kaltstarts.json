@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-716",
+  "translationKey": "fastrsi-non-intrusive-inference-engine-optimization-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv",
+    "SGLang Benchmarks"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Wu, Y., Wang, L., Luo, J., Chen, W., Geng, H., Wu, W., Zhang, R., & Zhang, Y. (2026, 28. Dezember). FastRSI technical report: Fast, non-intrusive recursive self-improvement on production inference engines. arXiv.",
+      "type": "Technischer Bericht",
+      "url": "https://arxiv.org/abs/2612.45300v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "fastrsi-beschleunigt-produktive-llm-inferenz-bis-3-89x-ohne-kaltstarts",
+  "gundemTitle": "fastrsi beschleunigt llm-serving um bis zu 3,89x ohne kaltstarts",
+  "title": "FastRSI beschleunigt produktive LLM-Inferenz um bis zu 3,89x ohne minutenlange Kaltstarts",
+  "subtitle": "Ein entfernbarer Adapter tauscht Scheduler und CUDA-Graphen im laufenden Speicher und steigert den SGLang-Durchsatz um 11,7% bis 42,9%.",
+  "shift": {
+    "trigger": {
+      "headline": "Hot-Swap-Tuning ohne Forks für unveränderte SGLang- und vLLM-Engines",
+      "detail": "FastRSI baut Scheduler, Speicherpools und CUDA-Graphen auf residenten Gewichten in 4,4 bis 8,8 Sekunden neu."
+    },
+    "commoditized": {
+      "headline": "Minutenlange Prozess-Neustarts nach jeder kleinen Kernel- oder Scheduler-Änderung",
+      "detail": "Das erneute Laden eines 511-GB-MoE und neuer CUDA-Graphen bremste automatische Optimierungsschleifen massiv aus."
+    },
+    "newValue": {
+      "headline": "Virtuelle Scheduler-Wiedergabe kombiniert mit sauberer Upstream-Abnahme",
+      "detail": "Teams verdoppeln ihre Testfrequenz und übernehmen reine Upstream-Patches ohne eigene Engine-Forks."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Mit [FastRSI](https://arxiv.org/abs/2612.45300v1) stellen Systemingenieure einen entfernbaren Optimierungsaufsatz vor, der unveränderte SGLang- und vLLM-Engines ohne langwierige Kaltstarts feinabstimmt.",
+      "Der Austausch von Schedulern und CUDA-Graphen über residenten Gewichten verkürzt Umbauten auf 4,4 bis 8,8 Sekunden und bringt auf DeepSeek-V4.1-Flash 1,59x bis 3,89x Online-Tempo."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Jede Änderung an Scheduler, Speicherpool oder GPU-Kernel kostet normalerweise Minuten für Gewichts-Neustarts und CUDA-Graphen. Live-Patching spart diese Wartezeit, riskiert jedoch veraltete Graph-Zustände und inkompatible Eigenzweige.",
+      "FastRSI umgeht beides über einen Fünf-Methoden-Adapter. Er wechselt Engine-Generationen in 4,4 bis 8,8 Sekunden in SGLang-Suites sowie in 13,6 bis 30,2 Sekunden auf einem 511-GB-MoE, während RevaFX den Python-Scheduler vorab auf einer virtuellen Uhr prüft.",
+      "Auf RTX-PRO-5000-, H20- und H800-Clustern erreichte FastRSI 2,26x mehr Tests pro Zeit, steigerte zertifizierten Online-Durchsatz um 11,7% bis 42,9% und schaffte 5,30x bei Batch 128."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Kaltstart-Anteil in automatischen GPU-Tuning-Schleifen messen",
+        "detail": "Erfasse, wie viel Messzeit derzeit auf Gewichtsladen und CUDA-Graph-Aufnahme statt auf echte Durchsatztests entfällt."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Übernommene Serving-Patches immer sauber im Upstream-Prozess abnehmen",
+        "detail": "Führe vor dem Produktivgang zwingend einen frischen Kaltstartlauf ohne Optimierungs-Wrapper durch."
+      }
+    ],
+    "watchOut": "Produktiv übernommene Patches erfordern weiter einen sauberen Kaltstart-Test, und reale Gewinne schwanken je nach Hardware und Batchgröße."
+  },
+  "mentalModel": "Scheduler über residenten Gewichten zu tauschen und sauber gegenzuprüfen optimiert Serving-Engines ohne eigene Forks."
+}
