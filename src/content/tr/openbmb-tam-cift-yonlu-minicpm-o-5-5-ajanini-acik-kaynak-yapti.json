@@ -1,0 +1,119 @@
+{
+  "id": "SIG-2026-723",
+  "translationKey": "openbmb-minicpm-o-5-5-full-duplex-omni-agent-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "OpenBMB",
+    "Hugging Face",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "openbmb-tam-cift-yonlu-minicpm-o-5-5-ajanini-acik-kaynak-yapti",
+  "gundemTitle": "openbmb canli video ve sesli ajan minicpm-o 5.5i acti",
+  "title": "OpenBMB, tam çift yönlü çok modlu ajan MiniCPM-o 5.5'i açık kaynak yaptı",
+  "subtitle": "Apache 2.0 lisanslı 35B-A3B MoE model, canlı videoyu izlerken konuşuyor ve aynı anda araç çalıştırıyor.",
+  "verdict": {
+    "score": "76,6 Omni · Apache",
+    "label": "Açık Tam Çift Yönlü Ajan",
+    "summary": "MiniCPM-o 5.5, 100B altı tam çift yönlü testlerde 76,6 puanla öne çıkıyor ve M4 iPad üzerinde 7,58 GiB bellekle çalışıyor.",
+    "comparisons": [
+      {
+        "metric": "Omni-StreamingEval",
+        "candidate": "76,6 (MiniCPM-o 5.5)",
+        "baseline": "61,5 (Doubao-Seed-Realtime-1.0)"
+      },
+      {
+        "metric": "Full-Duplex-Bench v1.5",
+        "candidate": "86,4 (MiniCPM-o 5.5)",
+        "baseline": "80,1 (GPT-Live-1)"
+      },
+      {
+        "metric": "Full-Duplex-Bench v3",
+        "candidate": "60,0 (MiniCPM-o 5.5)",
+        "baseline": "59,0 (Gemini 4 Live)"
+      },
+      {
+        "metric": "Yerel Bellek (M4 iPad)",
+        "candidate": "7,58 GiB (%82 düşüş)",
+        "baseline": "42,4 GiB optimize edilmemiş"
+      },
+      {
+        "metric": "Mimari ve Lisans",
+        "candidate": "35B-A3B MoE · Apache-2.0",
+        "baseline": "AA Index bekleniyor"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "OpenBMB, MiniCPM-o 5.5 ağırlıklarını Apache 2.0 ile açtı",
+      "detail": "23 Aralık API çıkışının ardından 35B-A3B MoE model artık BF16, GGUF, AWQ ve GPTQ biçimlerinde indirilebiliyor."
+    },
+    "commoditized": {
+      "headline": "Araç çağırırken görüntüyü ve sesi durduran sıralı botlar",
+      "detail": "Kapalı gerçek zamanlı API'ler artık canlı video ve ses akışını kesmeden araç yöneten tek seçenek olmaktan çıktı."
+    },
+    "newValue": {
+      "headline": "Yerel cihazda konuşurken arka plan ajanı yönetebilme",
+      "detail": "Ekipler yerel donanımda canlı asistan çalıştırıp Codex veya Claude Code görevlerini eşzamanlı yönetebiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenBMB ve ModelBest, canlı video izlerken dinleyip konuşabilen ve araç çağırabilen 35B-A3B MoE yapılı [MiniCPM-o 5.5'in](https://huggingface.co/openbmb/MiniCPM-o-5_5) açık ağırlıklarını Apache 2.0 lisansıyla yayımladı.",
+      "Modelin [OmniAgent-Flow](https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md) zamanlaması söz kesmelere anlık tepki veriyor, Lookahead Expert Scheduling 2.0 ise M4 iPad bellek kullanımını %82 azaltarak 7,58 GiB düzeyine indiriyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mevcut sesli asistanların çoğu önce dinliyor, ardından düşünüp araç çalıştırıyor. MiniCPM-o 5.5, zaman bölmeli çoğullama kullanarak arka planda araçlar çalışırken bile kameradan gelen kareleri izlemeyi ve kullanıcı müdahalesini yakalamayı sürdürüyor.",
+      "CPM-o Desktop katmanı, ön yüzdeki sesli sohbeti uzun süren kodlama işlerinden ayırıyor. Böylece kullanıcı konuşmaya devam ederken AgentBus üzerinden Codex ve Claude Code oturumlarını başlatabiliyor, güncelleyebiliyor veya iptal edebiliyor.",
+      "[GitHub deposu](https://github.com/OpenBMB/MiniCPM-o) ilk günden vLLM-Omni, SGLang-Omni ve llama.cpp-omni desteği sunuyor. Ancak paylaşılan tam çift yönlü test skorlarının henüz bağımsız Artificial Analysis doğrulamasından geçmediğini not etmek gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Hedef donanımda GGUF gecikmesini ölçün",
+        "detail": "llama.cpp-omni ile kuantize sürümü kurup kare başına P95 karar gecikmesinin bir saniye altında kalıp kalmadığını test edin."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "DuFlex kurallarını ortam gürültüsüne göre ayarlayın",
+        "detail": "Modelin ne zaman sessiz araç çağrısı yapacağını tanımlayarak arka plan seslerinin yanlış masaüstü komutu tetiklemesini önleyin."
+      }
+    ],
+    "watchOut": "Tam çift yönlü skorlar OpenBMB'nin kendi ölçümlerine dayanıyor, bağımsız AA Index sonucu henüz yok ve resmi ağırlıklar ağırlıklı olarak İngilizce ile Çinceyi kapsıyor."
+  },
+  "mentalModel": "Açık 35B-A3B modeller artık canlı video, anlık söz kesme ve arka plan ajan yönetimini yerel cihazlara taşıyor.",
+  "sources": [
+    {
+      "name": "OpenBMB. (2026, 29 Aralık). openbmb/MiniCPM-o-5_5 model repository. Hugging Face.",
+      "type": "Resmi Model Yayını",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+    },
+    {
+      "name": "OpenBMB & ModelBest. (2026, 29 Aralık). MiniCPM-o 5.5 technical documentation. GitHub.",
+      "type": "Resmi Dokümantasyon",
+      "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md"
+    },
+    {
+      "name": "OpenBMB. (2026, 29 Aralık). MiniCPM-o repository and serving guides. GitHub.",
+      "type": "Resmi Depo",
+      "url": "https://github.com/OpenBMB/MiniCPM-o"
+    }
+  ]
+}

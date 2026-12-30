@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-725",
+  "translationKey": "mnembound-multi-tenant-agent-memory-recall-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv",
+    "ACSAC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "mnembound-mandantenfaehiger-agentenspeicher-erzeugt-99-prozent-fehler",
+  "gundemTitle": "mnembound zeigt 99,1 % falschverknuepfung bei mandanten-speicher",
+  "title": "MnemBound: Mandantenfähiger Agentenspeicher erzeugt in 99,1 % gemischter Abrufe Fiktionen",
+  "subtitle": "Die für ACSAC 2026 angenommene Studie über 14.400 Antworten zeigt, dass Fragment-Rechte gegen Kontext-Vermischung versagen.",
+  "shift": {
+    "trigger": {
+      "headline": "ACSAC-2026-Benchmark deckt Kompositionsfehler im Speicher auf",
+      "detail": "Gelangen Snippets mehrerer Mandanten ins Fenster, erfinden Modelle in 2.378 von 2.400 Fällen falsche Ereignisse."
+    },
+    "commoditized": {
+      "headline": "Zugriffsrechte pro Textstück und Prompt-Trennblöcke",
+      "detail": "Vorsichts-Prompts und getrennte Blöcke verhindern nicht, dass das Modell Fakten über Grenzen hinweg kombiniert."
+    },
+    "newValue": {
+      "headline": "Speicher-Backends mit verlässlichem Grenz-Nachweis",
+      "detail": "Retrieval-Systeme müssen strikt pro Mandant abrufen oder eine gemeinsame Herkunft ohne ID-Leck bestätigen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forschende aus Warwick und Hertfordshire stellen mit [MnemBound](https://arxiv.org/abs/2612.46914v1) einen für ACSAC 2026 angenommenen Benchmark vor, der logische Vermischungen im geteilten Agentenspeicher aufdeckt.",
+      "Über 14.400 Antworten zweier offener Modelle gab es bei isoliertem Abruf null Fehler, doch bei gemischten Kontexten verknüpfte das Modell in 2.378 von 2.400 Fällen (99,1 %) fremde Daten zu falschen Ereignissen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Entwickler sichern RAG- und Agentenspeicher meist auf Ebene einzelner Textstücke über Zugriffslisten und Herkunftskennungen. MnemBound zeigt die Lücke: Jedes Detail stammt aus einem gültigen Eintrag, doch die Kombination erfindet einen Vorgang über Mandantengrenzen hinweg.",
+      "Abwehrversuche direkt im Prompt scheiterten im Test. Weder strenge Anweisungen noch getrennte Textblöcke pro Mandant senkten die Fehlerquote von 99,1 % spürbar, sobald fremde Fragmente gemeinsam im Kontext lagen.",
+      "Auch nachträgliche Prüfungen greifen zu kurz, solange Herkunfts-IDs verschleiert bleiben. Nur der Speicher selbst kann verlässlich signalisieren, ob alle Belege aus derselben Grenze stammen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Speicherabrufe strikt auf einen Mandanten begrenzen",
+        "detail": "Prüfen Sie gemeinsame Vektorindizes, damit kein einzelner Agenten-Schritt Daten aus mehreren Mandanten zugleich erhält."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Grenz-Bestätigung in die Speicher-API einbauen",
+        "detail": "Liefern Sie ein signiertes Prüffeld für gemeinsame Mandantenzugehörigkeit mit, ohne konkrete Kunden-IDs offenzulegen."
+      }
+    ],
+    "watchOut": "Die 99,1 % messen das Modellverhalten bei bereits gemischten Kontexten an zwei offenen Modellen, nicht die Häufigkeit realer Routing-Fehler."
+  },
+  "mentalModel": "Zugriffsrechte pro Textfragment verhindern nicht, dass Agenten getrennte Mandantendaten im Prompt zu falschen Fakten verschmelzen.",
+  "sources": [
+    {
+      "name": "Jain, A., Pandey, A., & Chen, L. (2026, 29. Dezember). MnemBound: Fragment-faithful, event-false recall in multi-tenant agent memory. arXiv / ACSAC 2026.",
+      "type": "Konferenzpapier",
+      "url": "https://arxiv.org/abs/2612.46914v1"
+    }
+  ]
+}

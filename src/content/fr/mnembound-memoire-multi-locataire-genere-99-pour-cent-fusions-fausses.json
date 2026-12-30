@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-725",
+  "translationKey": "mnembound-multi-tenant-agent-memory-recall-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv",
+    "ACSAC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "mnembound-memoire-multi-locataire-genere-99-pour-cent-fusions-fausses",
+  "gundemTitle": "mnembound revele 99,1 % de faux recits en memoire multi-locataire",
+  "title": "MnemBound révèle 99,1 % de fabrications croisées dans la mémoire multi-locataire des agents",
+  "subtitle": "Acceptée à ACSAC 2026, l’étude sur 14 400 réponses montre que le contrôle par fragment échoue dès qu’un contexte mélange les sources.",
+  "shift": {
+    "trigger": {
+      "headline": "Un banc d’essai ACSAC 2026 mesure les erreurs de composition mémoire",
+      "detail": "Dès que des extraits de plusieurs locataires se côtoient, les modèles fabriquent des faits dans 2 378 essais sur 2 400."
+    },
+    "commoditized": {
+      "headline": "Permissions par fragment et balises par locataire dans le prompt",
+      "detail": "Les consignes de prudence et les blocs séparés n’empêchent pas le modèle de fusionner des dossiers distincts."
+    },
+    "newValue": {
+      "headline": "Des bases mémoire certifiant le partage d’une même frontière",
+      "detail": "Le moteur de recherche doit isoler strictement chaque requête ou attester la frontière commune sans exposer d’identifiant."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs de Warwick et du Hertfordshire publient [MnemBound](https://arxiv.org/abs/2612.46914v1), retenu à ACSAC 2026, exposant une faille de composition dans la mémoire multi-locataire où chaque extrait est valide mais le récit final faux.",
+      "Sur 14 400 réponses issues de deux modèles ouverts, l’isolation stricte produit zéro erreur, tandis qu’un contexte mixte déclenche 2 378 reconstructions invalides sur 2 400 essais (99,1 %)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les équipes sécurisent généralement le RAG au niveau du fragment via des droits d’accès et des identifiants de provenance. MnemBound prouve que cela ne protège pas contre la fusion sémantique : l’agent lit deux faits réels distincts et invente un événement qui les relie.",
+      "Les garde-fous textuels restent inefficaces. Ni les consignes strictes ni le découpage en blocs étiquetés par locataire n’ont réduit ce taux de 99,1 % une fois les preuves mélangées dans le prompt.",
+      "Une provenance opaque bloque aussi l’audit a posteriori puisque chaque élément renvoie à un vrai document. La base mémoire elle-même doit attester si les extraits partagent une unique frontière."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Verrouiller chaque tour sur un seul locataire",
+        "detail": "Auditez vos index vectoriels partagés pour garantir qu’aucun appel d’agent ne reçoive des extraits de frontières différentes."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Ajouter une attestation de frontière côté stockage",
+        "detail": "Renvoyez un indicateur fiable de frontière commune avec les résultats afin de bloquer toute synthèse mixte avant réponse."
+      }
+    ],
+    "watchOut": "Le taux de 99,1 % mesure le comportement une fois des extraits mixtes injectés sur deux modèles ouverts, et non la fréquence de fuite des routeurs."
+  },
+  "mentalModel": "Les droits par fragment n’empêchent pas les agents de fusionner des dossiers distincts en un événement inventé.",
+  "sources": [
+    {
+      "name": "Jain, A., Pandey, A., & Chen, L. (2026, 29 décembre). MnemBound: Fragment-faithful, event-false recall in multi-tenant agent memory. arXiv / ACSAC 2026.",
+      "type": "Article de Conférence",
+      "url": "https://arxiv.org/abs/2612.46914v1"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-725",
+  "translationKey": "mnembound-multi-tenant-agent-memory-recall-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv",
+    "ACSAC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "mnembound-cok-kiracili-ajan-belleginde-yuzde-99-capraz-uydurma-buldu",
+  "gundemTitle": "mnembound ajan belleginde yuzde 99,1 capraz uydurma tespit etti",
+  "title": "MnemBound, çok kiracılı ajan belleğinde %99,1 çapraz uydurma saptadı",
+  "subtitle": "ACSAC 2026'ya kabul edilen 14.400 yanıtlık test, parça bazlı yetki denetiminin bağlam karışmasını durduramadığını gösteriyor.",
+  "shift": {
+    "trigger": {
+      "headline": "ACSAC 2026 çalışması ajan belleğindeki birleştirme hatasını ölçtü",
+      "detail": "Farklı kiracılara ait parçalar aynı bağlama girdiğinde modeller 2.400 denemenin 2.378'inde olay uydurdu."
+    },
+    "commoditized": {
+      "headline": "Parça bazlı erişim kontrolü ve istem içi kiracı etiketleri",
+      "detail": "Uyarı istemleri ve kiracıya özel blok ayırma yöntemleri modellerin ayrı kayıtları birleştirmesini engelleyemiyor."
+    },
+    "newValue": {
+      "headline": "Tek sınır doğrulaması üreten bellek altyapıları",
+      "detail": "Arama katmanı sorguyu tek kiracıyla sınırlamalı ya da kiracı kimliğini sızdırmadan ortak sınır sinyali vermeli."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Warwick ve Hertfordshire üniversitelerinden araştırmacılar, ACSAC 2026'ya kabul edilen [MnemBound](https://arxiv.org/abs/2612.46914v1) çalışmasıyla çok kiracılı ajan belleklerinde her parçanın yetkili olmasına karşın nihai yanıtın uydurma çıkabildiğini gösterdi.",
+      "İki açık ağırlıklı modelin 14.400 yanıtında tek sınırlı arama sıfır hata verirken, karışık bağlamlarda modeller 2.400 denemenin 2.378'inde (%99,1) farklı kiracı kayıtlarını tek olay gibi birleştirdi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Mühendislik ekipleri RAG ve ajan belleklerini genellikle parça düzeyinde yetki ve kaynak etiketiyle koruyor. MnemBound bu korumanın birleşik çıkarımda çöktüğünü kanıtlıyor: ajan iki ayrı müşteriye ait gerçek parçaları okuyup aralarında var olmayan bir bağ kuruyor.",
+      "İstem düzeyindeki önlemler de işe yaramadı. Ne dikkatli olmayı öğütleyen komutlar ne de veriyi kiracı bloklarına bölmek, karışık kanıt bağlama girdikten sonra %99,1'lik hata oranını düşürebildi.",
+      "Kapalı kaynak etiketleri sonradan denetimi de yanıltıyor çünkü her cümle gerçek bir kayda dayanıyor. Güvenilir doğrulama için bellek deposunun, tüm parçaların aynı sınırdan gelip gelmediğini doğrudan bildirmesi gerekiyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Her ajan çağrısını tek kiracı kapsamıyla kilitleyin",
+        "detail": "Ortak vektör dizinlerini denetleyerek tek bir akıl yürütme adımına birden fazla kiracının kaydının girmesini engelleyin."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "Bellek API'sine ortak sınır doğrulaması ekleyin",
+        "detail": "Dönen parçalarla birlikte kiracı kimliğini açığa çıkarmadan ortak sınır bayrağı üreterek çapraz birleştirmeyi yanıt öncesi durdurun."
+      }
+    ],
+    "watchOut": "%99,1 oranı yönlendirme sıklığını değil, karışık kayıtlar iki açık modelin bağlamına ulaştığında ortaya çıkan birleştirme hatasını ölçüyor."
+  },
+  "mentalModel": "Parça düzeyindeki yetki kontrolleri, ajanların aynı istemdeki farklı müşteri kayıtlarını uydurma tek bir olayda birleştirmesini önleyemiyor.",
+  "sources": [
+    {
+      "name": "Jain, A., Pandey, A., & Chen, L. (2026, 29 Aralık). MnemBound: Fragment-faithful, event-false recall in multi-tenant agent memory. arXiv / ACSAC 2026.",
+      "type": "Hakemli Konferans Bildirisi",
+      "url": "https://arxiv.org/abs/2612.46914v1"
+    }
+  ]
+}

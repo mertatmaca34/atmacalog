@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-725",
+  "translationKey": "mnembound-multi-tenant-agent-memory-recall-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv",
+    "ACSAC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "mnembound-memoria-multilocatario-gera-99-por-cento-fusoes-falsas",
+  "gundemTitle": "mnembound aponta 99,1% de falhas cruzadas na memoria de agentes",
+  "title": "MnemBound aponta 99,1% de fabricações cruzadas na memória multilocatário de agentes",
+  "subtitle": "Aceito na ACSAC 2026, o teste com 14.400 respostas mostra que validar trechos não impede misturar fatos no contexto.",
+  "shift": {
+    "trigger": {
+      "headline": "Benchmark da ACSAC 2026 mede erro composicional na memória",
+      "detail": "Quando trechos de clientes distintos dividem o contexto, modelos inventam eventos em 2.378 de 2.400 testes."
+    },
+    "commoditized": {
+      "headline": "Permissões por trecho e blocos separados no prompt",
+      "detail": "Avisos de cautela e marcações por cliente não evitam que o modelo costure registros isolados."
+    },
+    "newValue": {
+      "headline": "Bancos de memória que atestam fronteira única de origem",
+      "detail": "O sistema de busca deve isolar cada consulta ou emitir sinal confiável de fronteira comum sem vazar IDs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores de Warwick e Hertfordshire apresentaram o [MnemBound](https://arxiv.org/abs/2612.46914v1), aceito na ACSAC 2026, revelando como agentes com memória compartilhada criam eventos falsos mesmo quando cada trecho recuperado é legítimo.",
+      "Em 14.400 respostas de dois modelos abertos, a busca isolada teve zero violações, mas contextos mistos geraram 2.378 lembranças cruzadas inválidas em 2.400 testes (99,1%)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Equipes costumam proteger fluxos RAG checando permissão e procedência por fragmento. O MnemBound mostra que isso falha na síntese: o agente lê dois registros reais distintos e fabrica um evento ligando ambos.",
+      "Barreiras no texto do prompt não seguraram o problema. Nem instruções rígidas nem a separação visual em blocos por locatário reduziram de forma relevante a taxa de 99,1% após a mistura entrar na janela.",
+      "A procedência opaca também atrapalha auditorias posteriores porque cada peça aponta para um dado real. A verificação exige que o próprio banco informe se todos os trechos pertencem à mesma fronteira."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Exigir escopo único de cliente por chamada",
+        "detail": "Revise índices compartilhados para garantir que nenhuma execução receba trechos de dois clientes no mesmo prompt."
+      },
+      {
+        "timeframe": "Este mês",
+        "title": "Emitir atestado de fronteira no armazenamento",
+        "detail": "Inclua um sinal verificável de fronteira comum nas buscas sem expor identificadores internos de cada locatário."
+      }
+    ],
+    "watchOut": "O índice de 99,1% mede a falha quando dados mistos já alcançam o contexto em dois modelos abertos, não a taxa de erro de roteamento."
+  },
+  "mentalModel": "Permissões por fragmento não impedem que o agente funda dados de clientes distintos em um fato inventado.",
+  "sources": [
+    {
+      "name": "Jain, A., Pandey, A., & Chen, L. (2026, 29 de dezembro). MnemBound: Fragment-faithful, event-false recall in multi-tenant agent memory. arXiv / ACSAC 2026.",
+      "type": "Artigo de Conferência",
+      "url": "https://arxiv.org/abs/2612.46914v1"
+    }
+  ]
+}

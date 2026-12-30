@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-726",
+  "translationKey": "personal-ai-trading-agents-mandate-audit-gap-2026",
+  "editorId": "kerem-law",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "law",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "cs.CY"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "estudio-143000-pruebas-auditores-ia-aprueban-mandatos-incompletos-trading",
+  "gundemTitle": "143.000 pruebas revelan fallos de mandato en agentes de trading con ia",
+  "title": "Un análisis de 143.000 pruebas muestra que auditores de IA aprueban mandatos incompletos",
+  "subtitle": "Los revisores detectan reglas violadas de forma explícita, pero dejan pasar planes defectuosos si falta el campo exigido.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudian mandatos exigibles para agentes financieros que leen la web",
+      "detail": "En 143.000 pruebas, los auditores LLM aprueban campos omitidos y solo frenan hasta 12,5% de instrucciones inyectadas."
+    },
+    "commoditized": {
+      "headline": "Confiar solo en otro modelo para auditar órdenes de inversión",
+      "detail": "Incluso Sonnet comercial aprueba omisiones, y las direcciones abreviadas anulan el control de beneficiarios."
+    },
+    "newValue": {
+      "headline": "Filtros deterministas de código y escalado humano acotado",
+      "detail": "Las reglas fijas bloquean 39 de 41 planes defectuosos y devuelven al titular las decisiones abiertas del mandato."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Tras un incidente en el que una publicación en X provocó una transferencia automática de tokens, [un nuevo estudio](https://arxiv.org/abs/2612.45701v1) evaluó mandatos exigibles para agentes personales de trading en 121.280 pruebas abiertas y 21.720 con API comerciales.",
+      "Los auditores LLM rechazan planes que contradicen abiertamente el mandato, pero aprueban los mismos fallos cuando falta el dato requerido, mientras un filtro determinista detiene 39 de 41 errores."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "La arquitectura traduce la intención del usuario en un mandato ratificado con clases de decisión, separando al agente que propone operaciones tras leer la web del auditor y de una puerta determinista final.",
+      "Las pruebas expusieron tres brechas críticas de cumplimiento. Modelos abiertos y Claude Sonnet comercial validaron campos ausentes pese a estar exigidos en el mandato, y las direcciones de billetera acortadas llevaron casi a cero la detección de suplantación.",
+      "Además, las inyecciones ocultas en texto web pasaron inadvertidas al menos el 87,5% de las veces en vista normal, exigiendo validación estricta en código y aprobación humana cuando el monto o el mandato queden abiertos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Mover campos obligatorios a validadores deterministas",
+        "detail": "Nunca delegue en un LLM la presencia de campos, límites de importe o listas blancas de destino; valídelos en código antes de firmar."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Exigir direcciones completas y firma humana en zonas grises",
+        "detail": "Prohíba abreviar billeteras en la revisión y devuelva al propietario toda operación no cubierta con claridad por el mandato."
+      }
+    ],
+    "watchOut": "Incluso con filtros estructurados, las instrucciones inyectadas en texto libre solo se detectan hasta en un 12,5% de los casos."
+  },
+  "mentalModel": "Los mandatos financieros automatizados fallan si la revisión de campos ausentes recae en un LLM en vez de código determinista.",
+  "sources": [
+    {
+      "name": "Lu, Y., Karanjai, R., Xu, L., & Shi, W. (2026, 29 de diciembre). Who checks the trader? Intent, mandate and review for personal AI trading agents. arXiv.",
+      "type": "Preprint de Investigación",
+      "url": "https://arxiv.org/abs/2612.45701v1"
+    }
+  ]
+}

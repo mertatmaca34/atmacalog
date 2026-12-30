@@ -1,0 +1,119 @@
+{
+  "id": "SIG-2026-723",
+  "translationKey": "openbmb-minicpm-o-5-5-full-duplex-omni-agent-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "OpenBMB",
+    "Hugging Face",
+    "GitHub"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "openbmb-veroeffentlicht-minicpm-o-5-5-vollduplex-omni-agent",
+  "gundemTitle": "openbmb oeffnet minicpm-o 5.5 als vollduplex-omni-agenten",
+  "title": "OpenBMB veröffentlicht MiniCPM-o 5.5 als offenen Vollduplex-Omni-Agenten",
+  "subtitle": "Das 35B-A3B-MoE-Modell unter Apache-2.0 verarbeitet Live-Video, Sprache und Tool-Aufrufe gleichzeitig auf lokaler Hardware.",
+  "verdict": {
+    "score": "76,6 Omni · Apache",
+    "label": "Offener Vollduplex-Agent",
+    "summary": "MiniCPM-o 5.5 führt Sub-100B-Vollduplex-Tests mit 76,6 auf Omni-StreamingEval an und läuft lokal auf einem M4 iPad mit 7,58 GiB.",
+    "comparisons": [
+      {
+        "metric": "Omni-StreamingEval",
+        "candidate": "76,6 (MiniCPM-o 5.5)",
+        "baseline": "61,5 (Doubao-Seed-Realtime-1.0)"
+      },
+      {
+        "metric": "Full-Duplex-Bench v1.5",
+        "candidate": "86,4 (MiniCPM-o 5.5)",
+        "baseline": "80,1 (GPT-Live-1)"
+      },
+      {
+        "metric": "Full-Duplex-Bench v3",
+        "candidate": "60,0 (MiniCPM-o 5.5)",
+        "baseline": "59,0 (Gemini 4 Live)"
+      },
+      {
+        "metric": "Lokaler Speicher (M4 iPad)",
+        "candidate": "7,58 GiB (-82 %)",
+        "baseline": "42,4 GiB unoptimiert"
+      },
+      {
+        "metric": "Architektur & Lizenz",
+        "candidate": "35B-A3B MoE · Apache-2.0",
+        "baseline": "AA Index ausstehend"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "OpenBMB gibt Apache-2.0-Gewichte für MiniCPM-o 5.5 frei",
+      "detail": "Nach dem API-Start am 23. Dezember erscheint das 35B-A3B-MoE-Modell nun in BF16, GGUF, AWQ und GPTQ."
+    },
+    "commoditized": {
+      "headline": "Turn-basierte Sprach-Wrapper mit blockierter Werkzeugausführung",
+      "detail": "Proprietäre Echtzeit-APIs sind für kontinuierliches Sehen, Zuhören und gleichzeitige Tool-Nutzung nicht mehr alternativlos."
+    },
+    "newValue": {
+      "headline": "Steuerbare lokale Duplex-Agenten mit Hintergrund-Delegation",
+      "detail": "Teams betreiben Live-Assistenten auf Edge-Geräten und steuern Codex oder Claude Code parallel im Hintergrund."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "OpenBMB und ModelBest haben die offenen Gewichte von [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5) unter Apache-2.0 veröffentlicht und vereinen Live-Video, Sprache, Denken und Tool-Aufrufe in einem 35B-A3B-MoE-Modell.",
+      "Über [OmniAgent-Flow](https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md) reagiert das System direkt auf Unterbrechungen, während Lookahead Expert Scheduling 2.0 den Speicherbedarf auf dem M4 iPad um 82 % auf 7,58 GiB senkt."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Herkömmliche Sprachagenten wechseln starr zwischen Zuhören, Planen und Werkzeugaufruf. MiniCPM-o 5.5 nutzt Zeitmultiplexing, um Videostreams weiter auszuwerten und Einwürfe zu erfassen, während Tools im Hintergrund laufen.",
+      "Die Umgebung CPM-o Desktop trennt das Live-Gespräch von längeren Aufgaben und steuert über AgentBus parallele Codex- oder Claude-Code-Sitzungen, ohne die Unterhaltung anzuhalten.",
+      "Das [GitHub-Release](https://github.com/OpenBMB/MiniCPM-o) unterstützt ab Start vLLM-Omni, SGLang-Omni und llama.cpp-omni, allerdings stammen die Duplex-Bestwerte bisher aus eigenen Tests ohne unabhängiges Artificial-Analysis-Ranking."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "GGUF-Latenz auf Zielhardware testen",
+        "detail": "Prüfen Sie das quantisierte Checkpoint-Modell in llama.cpp-omni und messen Sie die P95-Entscheidungslatenz unter einer Sekunde."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "DuFlex-Schutzregeln gegen Fehltrigger einrichten",
+        "detail": "Legen Sie in DuFlex fest, wann der Agent still handelt oder spricht, damit Hintergrundgeräusche keine Aktionen auslösen."
+      }
+    ],
+    "watchOut": "Die Vollduplex-Werte stammen aus internen OpenBMB-Benchmarks ohne Artificial-Analysis-Verifizierung und decken primär Englisch sowie Chinesisch ab."
+  },
+  "mentalModel": "Offene 35B-A3B-Modelle bringen Live-Video, Unterbrechungen in Echtzeit und Hintergrund-Delegation direkt auf lokale Geräte.",
+  "sources": [
+    {
+      "name": "OpenBMB. (2026, 29. Dezember). openbmb/MiniCPM-o-5_5 model repository. Hugging Face.",
+      "type": "Offizielles Modell-Release",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+    },
+    {
+      "name": "OpenBMB & ModelBest. (2026, 29. Dezember). MiniCPM-o 5.5 technical documentation. GitHub.",
+      "type": "Offizielle Dokumentation",
+      "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md"
+    },
+    {
+      "name": "OpenBMB. (2026, 29. Dezember). MiniCPM-o repository and serving guides. GitHub.",
+      "type": "Offizielles Repository",
+      "url": "https://github.com/OpenBMB/MiniCPM-o"
+    }
+  ]
+}

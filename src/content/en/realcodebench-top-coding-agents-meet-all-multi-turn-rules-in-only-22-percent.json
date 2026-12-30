@@ -1,0 +1,74 @@
+{
+  "id": "SIG-2026-727",
+  "translationKey": "realcodebench-multi-turn-coding-agent-lifecycle-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv",
+    "cs.SE"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "realcodebench-top-coding-agents-meet-all-multi-turn-rules-in-only-22-percent",
+  "gundemTitle": "realcodebench: top coding agent passes every multi-turn rule in only 22%",
+  "title": "RealCodeBench: Top Coding Agents Meet All Multi-Turn Requirements in Only 22% of Sessions",
+  "subtitle": "Despite scoring 88.81 out of 100 at the end, GPT-6.2 Sol still hits mid-session regressions and stale state.",
+  "shift": {
+    "trigger": {
+      "headline": "RealCodeBench evaluates 100 real multi-turn contributor-agent sessions",
+      "detail": "Scope-aware checks grade each turn against active requirements instead of only testing the final repository state."
+    },
+    "commoditized": {
+      "headline": "Judging coding agents solely by final-state benchmark scores",
+      "detail": "Nine evaluated agents hide high rework behind polished final scores when requirements shift mid-conversation."
+    },
+    "newValue": {
+      "headline": "Lifecycle-scored checks for intermediate regressions and constraints",
+      "detail": "Engineering teams can measure rework cost, stale context, and dropped rules across evolving pull requests."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers introduced [RealCodeBench](https://arxiv.org/abs/2612.46964v1), a 100-scenario interactive benchmark rebuilt from real developer-agent sessions where specs and runtime environments shift across turns.",
+      "Across nine coding agents, even top-ranked GPT-6.2 Sol scored 88.81 out of 100 on final state yet satisfied every active rule across all turns in just 22% of scenarios."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Single-shot benchmarks reward an agent as long as tests pass at the very end, ignoring broken intermediate builds or forgotten instructions along the way. RealCodeBench separates user intent changes from regressions by verifying each turn only against requirements disclosed up to that point.",
+      "That lifecycle lens exposes hidden maintenance drag. Agents routinely broke earlier constraints, acted on stale environment state, or introduced cross-turn regressions that forced developers to step in and clean up.",
+      "For engineering leads choosing models for daily IDE loops, final-state scores overstate autonomy by hiding how much supervision an agent needs over a full multi-turn task."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Track rework rate alongside pass rate in agent trials",
+        "detail": "Log how often developers revert broken intermediate patches or restate earlier constraints during multi-turn coding sessions."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Run per-turn test gates in automated coding loops",
+        "detail": "Require coding agents to execute affected tests after every requirement change rather than validating only before final handoff."
+      }
+    ],
+    "watchOut": "RealCodeBench covers 100 recorded scenarios and is flagged by the authors as a work-in-progress arXiv preprint."
+  },
+  "mentalModel": "High final-state scores hide how often coding agents break earlier rules and force rework across multi-turn tasks.",
+  "sources": [
+    {
+      "name": "Ren, M., Mo, G., Li, X., & Lou, J. (2026, December 29). RealCodeBench: Bridging the gap between coding agent benchmarks and real-world experience. arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.46964v1"
+    }
+  ]
+}

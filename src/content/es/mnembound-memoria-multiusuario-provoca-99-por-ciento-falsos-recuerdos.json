@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-725",
+  "translationKey": "mnembound-multi-tenant-agent-memory-recall-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv",
+    "ACSAC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "mnembound-memoria-multiusuario-provoca-99-por-ciento-falsos-recuerdos",
+  "gundemTitle": "mnembound revela 99,1% de fallos al mezclar memoria entre inquilinos",
+  "title": "MnemBound detecta un 99,1% de invenciones al mezclar memoria multiusuario en agentes",
+  "subtitle": "Aceptado en ACSAC 2026, el análisis de 14.400 respuestas prueba que validar fragmentos no evita mezclar hechos entre clientes.",
+  "shift": {
+    "trigger": {
+      "headline": "Un estudio de ACSAC 2026 mide errores de composición en memoria",
+      "detail": "Cuando fragmentos de distintos clientes coinciden en contexto, los modelos inventan hechos en 2.378 de 2.400 pruebas."
+    },
+    "commoditized": {
+      "headline": "Permisos por fragmento y bloques etiquetados en el prompt",
+      "detail": "Las instrucciones de cautela y el formato por cliente no impiden que el modelo fusione registros separados."
+    },
+    "newValue": {
+      "headline": "Almacenes que emiten señales fiables de frontera compartida",
+      "detail": "El motor de recuperación debe garantizar una sola frontera por consulta o certificar origen común sin filtrar identidades."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de Warwick y Hertfordshire presentaron [MnemBound](https://arxiv.org/abs/2612.46914v1), un trabajo aceptado en ACSAC 2026 que expone cómo la memoria multiusuario de los agentes mezcla datos válidos en eventos falsos.",
+      "En 14.400 respuestas de dos modelos abiertos, recuperar desde una sola frontera dio cero fallos, pero mezclar fragmentos generó 2.378 recuerdos cruzados inválidos sobre 2.400 casos (99,1%)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los equipos suelen proteger sus sistemas RAG comprobando permisos y procedencia en cada fragmento. MnemBound demuestra que eso no basta: aunque cada frase esté respaldada por un registro real, el modelo une datos de dos clientes en un suceso inexistente.",
+      "Las defensas en el prompt tampoco funcionaron. Ni las advertencias explícitas ni separar los datos en bloques marcados por inquilino redujeron de forma relevante el fallo del 99,1% una vez que la mezcla entró al contexto.",
+      "La trazabilidad opaca también falla en auditorías posteriores porque cada pieza apunta a un registro real. La verificación fiable exige que la base de memoria confirme si todos los fragmentos comparten frontera."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Aislar estrictamente las consultas de memoria por turno",
+        "detail": "Revise sus índices compartidos para impedir que una misma llamada al agente reciba fragmentos de distintos inquilinos."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Añadir atestación de frontera común en la API",
+        "detail": "Devuelva junto a cada recuperación una señal verificable de frontera única sin exponer identificadores de clientes."
+      }
+    ],
+    "watchOut": "La tasa del 99,1% mide qué ocurre cuando fragmentos mixtos llegan al contexto en dos modelos abiertos, no la frecuencia de errores de enrutamiento."
+  },
+  "mentalModel": "Los permisos por fragmento no impiden que un agente fusione registros de distintos clientes en un hecho falso.",
+  "sources": [
+    {
+      "name": "Jain, A., Pandey, A., & Chen, L. (2026, 29 de diciembre). MnemBound: Fragment-faithful, event-false recall in multi-tenant agent memory. arXiv / ACSAC 2026.",
+      "type": "Artículo de Conferencia",
+      "url": "https://arxiv.org/abs/2612.46914v1"
+    }
+  ]
+}

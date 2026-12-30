@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-725",
+  "translationKey": "mnembound-multi-tenant-agent-memory-recall-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv",
+    "ACSAC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "mnembound-finds-multi-tenant-agent-memory-triggers-99-percent-false-recalls",
+  "gundemTitle": "mnembound finds multi-tenant agent memory fabricates 99.1% of mixed recalls",
+  "title": "MnemBound Finds Multi-Tenant Agent Memory Causes 99.1% Cross-Tenant Fabrications",
+  "subtitle": "Accepted at ACSAC 2026, tests across 14,400 responses show valid fragment provenance fails once mixed records enter context.",
+  "shift": {
+    "trigger": {
+      "headline": "ACSAC 2026 benchmark audits compositional agent memory errors",
+      "detail": "When cross-tenant fragments reach context together, models fabricate false events in 2,378 of 2,400 trials."
+    },
+    "commoditized": {
+      "headline": "Fragment-level access checks and per-tenant prompt labels",
+      "detail": "Cautious system prompts and tenant block formatting fail to stop models from stitching separate records together."
+    },
+    "newValue": {
+      "headline": "Memory stores emitting trusted shared-boundary signals",
+      "detail": "Retrieval backends must enforce single-boundary isolation or verify shared boundaries without exposing tenant IDs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers at Warwick and Hertfordshire unveiled [MnemBound](https://arxiv.org/abs/2612.46914v1), an ACSAC 2026 benchmark exposing a compositional failure in multi-tenant agent memory where every retrieved snippet is authorized yet the combined answer is false.",
+      "Across 14,400 responses from two open-weight models, single-tenant retrieval produced zero boundary violations, while mixed-tenant contexts triggered 2,378 false merged events out of 2,400 trials (99.1%)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Engineers typically guard RAG and agent memory at the chunk level by checking permissions and attaching provenance IDs. MnemBound shows those checks miss compositional synthesis: an agent reads two real facts from separate tenants and invents one event linking them.",
+      "Prompt-level defenses did not hold up in testing. Neither explicit caution instructions nor separating memories into labeled per-tenant blocks meaningfully lowered the 99.1% failure rate once mixed evidence entered the prompt.",
+      "Opaque chunk provenance also breaks post-hoc audits because every claim maps back to a real stored snippet. Reliable checks require the memory store itself to attest whether all supporting fragments share one tenant boundary."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Enforce strict single-tenant retrieval scopes per turn",
+        "detail": "Audit shared memory indexes so a single agent reasoning call never mixes chunks from multiple tenant boundaries in one prompt."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Add store-level boundary attestation to memory APIs",
+        "detail": "Return a cryptographic or boolean same-boundary flag with retrieved snippets so verifiers catch cross-tenant merges before output."
+      }
+    ],
+    "watchOut": "The 99.1% rate measures behavior conditional on mixed chunks reaching context across two open-weight models, not how often production routers misroute queries."
+  },
+  "mentalModel": "Chunk-level permissions cannot stop agents from merging separate tenant records into false events inside one prompt.",
+  "sources": [
+    {
+      "name": "Jain, A., Pandey, A., & Chen, L. (2026, December 29). MnemBound: Fragment-faithful, event-false recall in multi-tenant agent memory. arXiv / ACSAC 2026.",
+      "type": "Peer-Reviewed Conference Paper",
+      "url": "https://arxiv.org/abs/2612.46914v1"
+    }
+  ]
+}
