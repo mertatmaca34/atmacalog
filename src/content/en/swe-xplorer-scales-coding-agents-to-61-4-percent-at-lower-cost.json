@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-720",
+  "translationKey": "swe-xplorer-iterative-tree-search-coding-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-28",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face Daily Papers"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "swe-xplorer-scales-coding-agents-to-61-4-percent-at-lower-cost",
+  "gundemTitle": "swe xplorer scales coding agents to 61 4 percent at lower cost",
+  "title": "SWE-Xplorer Scales Coding Agents to 61.4% on SWE-bench at Lower API Cost",
+  "subtitle": "Iterative tree search that merges matching code states lifts repair accuracy past single-path agents while cutting API spend 64.9% below SWE-Search.",
+  "shift": {
+    "trigger": {
+      "headline": "State-merging tree search breaks coding agent plateaus",
+      "detail": "SWE-Xplorer runs repeated search rounds that combine branches sharing identical code states before a final patch tournament."
+    },
+    "commoditized": {
+      "headline": "Blindly adding extra rollouts or independent tree branches",
+      "detail": "Prior SWE-Search stalled from 54.2% to 54.8% when scaling from three to five iterations."
+    },
+    "newValue": {
+      "headline": "Guided state consolidation paired with tournament patch selection",
+      "detail": "Sharing insights across equal code states turns extra test-time compute into higher bug-fix rates at lower cost."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers introduced [SWE-Xplorer](https://arxiv.org/abs/2612.44936), an open-source tree-search harness for coding agents that merges findings across paths reaching the same code state and picks the final fix via tournament.",
+      "On SWE-bench Verified with gpt-5-mini, expanding from three to five iterations lifted accuracy from 54.6% to 61.4% while cutting API cost 64.9% and runtime 32.2% below SWE-Search."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Giving a coding agent more steps often stalls because parallel branches repeat failed edits in isolation. SWE-Xplorer avoids redundant exploration by scoring paths within each round, pooling evidence whenever branches arrive at the same code state, and pruning weak routes.",
+      "Tested across three backbone models on SWE-bench Verified and Multilingual, the harness outperformed its single-path mini-SWE-agent base as well as Claude Code and OpenHands while spending less per repair."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Deduplicate agent branches by repository state hash",
+        "detail": "Merge diagnostic findings across parallel agent runs that reach identical file diffs instead of paying for duplicate retries."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Benchmark tournament patch selection on internal bug queues",
+        "detail": "Compare iterative tree search on smaller models against single-shot runs on pricier flagship tiers."
+      }
+    ],
+    "watchOut": "Benchmark gains center on repository issue benchmarks, and production codebases with slow integration suites may see smaller runtime savings."
+  },
+  "mentalModel": "Test-time search pays off for coding agents only when parallel branches merge shared repository states instead of repeating work.",
+  "sources": [
+    {
+      "name": "Dihan, M. L., Ali, M. E., & Parvez, M. R. (2026, December 28). SWE-Xplorer: Scaling coding agents through iterative tree search. arXiv.",
+      "type": "Research Paper",
+      "url": "https://arxiv.org/abs/2612.44936"
+    }
+  ]
+}

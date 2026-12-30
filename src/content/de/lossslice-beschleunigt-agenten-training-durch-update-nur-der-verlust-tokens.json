@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-721",
+  "translationKey": "lossslice-sparse-token-updates-shared-kv-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face Daily Papers"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "lossslice-beschleunigt-agenten-training-durch-update-nur-der-verlust-tokens",
+  "gundemTitle": "lossslice beschleunigt agenten training durch update nur der verlust tokens",
+  "title": "LossSlice beschleunigt Agenten-Training um bis zu 1,54x über reine Verlust-Tokens",
+  "subtitle": "Geteilte KV-Kontexte erlauben das Feinabstimmen der 9 % bis 15 % überwachten Agenten-Tokens ohne Gradientenverlust.",
+  "shift": {
+    "trigger": {
+      "headline": "LossSlice trennt Kontextzugriff von Token-Updates",
+      "detail": "In mehrstufigen Agenten-Logs tragen wegen langer Tool-Ausgaben nur 9 % bis 15 % der Positionen zum Verlust bei."
+    },
+    "commoditized": {
+      "headline": "Volles Schicht-Update über tausende reine Tool-Ausgaben",
+      "detail": "Herkömmliches Training berechnet jede Sequenzposition neu, obwohl kaum Positionen überwacht werden."
+    },
+    "newValue": {
+      "headline": "Sparsame obere Schicht-Updates auf geteilten KV-Caches",
+      "detail": "Obere Schichten lesen untere KV-Zustände und aktualisieren bei exakten Gradienten nur Verlustpositionen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In mehrstufigen Agenten-Korpora steuern lange Tool-Antworten dazu bei, dass nur 9 % bis 15 % aller Tokens in den Trainingsverlust fließen. [LossSlice](https://arxiv.org/abs/2612.46746) aktualisiert obere Shared-KV-Schichten gezielt nur dort.",
+      "Auf Gemma-4-E4B stieg das Tempo über drei Epochen um 1,47x bei Suche und 1,37x bei Code, während 32K-LoRA-Updates auf DeepSeek-V4.1-Flash 1,54x schneller liefen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Greifen obere Transformerschichten ausschließlich über geteilte Schlüssel und Werte auf den Kontext zu, verteilt LossSlice die restliche Arbeit verlustfrei auf GPUs. Auch Online-GRPO-Updates wurden um den Faktor 1,20x beschleunigt.",
+      "Tauschen obere Schichten zudem lokale Zustände aus, beseitigt ein wiederholtes Fenster auf DeepSeek-V4.1-Flash 94 % der Vorhersageabweichung nach Tool-Aufrufen."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Anteil überwachter Tokens in Agenten-Logs messen",
+        "detail": "Prüfen Sie in SFT- und RL-Läufen, wie viel Rechenzeit auf lange Tool-Ausgaben statt Aktionen entfällt."
+      },
+      {
+        "timeframe": "30 Tage",
+        "title": "Sparsame Updates bei 32K-LoRA- und GRPO-Jobs testen",
+        "detail": "Vergleichen Sie Shared-KV-Training mit LossSlice gegen Vollupdates auf langen Tool-Verläufen."
+      }
+    ],
+    "watchOut": "Exakte Gradienten gelten direkt für Shared-KV-Modelle; Architekturen mit lokalem oberen Austausch benötigen eine Fensterwiederholung."
+  },
+  "mentalModel": "Agenten-Training verschwendet Rechenzeit auf lange Tool-Logs, wenn Shared-KV-Schichten nur Verlust-Tokens aktualisieren müssen.",
+  "sources": [
+    {
+      "name": "Hong, Z., Li, S., Han, S., Ding, Y., Yuan, M., & Li, J. (2026, 29. Dezember). LossSlice: Decoupling context access from token updates in shared-KV transformers. arXiv.",
+      "type": "Forschungspapier",
+      "url": "https://arxiv.org/abs/2612.46746"
+    }
+  ]
+}

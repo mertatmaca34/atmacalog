@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-721",
+  "translationKey": "lossslice-sparse-token-updates-shared-kv-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face Daily Papers"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "lossslice-accelere-entrainement-agents-en-ciblant-les-tokens-de-perte",
+  "gundemTitle": "lossslice accelere entrainement agents en ciblant les tokens de perte",
+  "title": "LossSlice accélère l’entraînement des agents jusqu’à 1,54x en ciblant les tokens de perte",
+  "subtitle": "Le partage des caches KV inférieurs permet d’ajuster seulement les 9 % à 15 % de tokens supervisés sans altérer les gradients.",
+  "shift": {
+    "trigger": {
+      "headline": "LossSlice dissocie lecture du contexte et mise à jour des couches",
+      "detail": "Dans les traces d’agents multi-tours, seuls 9 % à 15 % des tokens contribuent à la perte d’entraînement."
+    },
+    "commoditized": {
+      "headline": "Recalculer chaque couche sur des milliers de retours d’outils",
+      "detail": "L’entraînement classique met à jour toute la séquence même lorsque l’essentiel du texte provient d’outils."
+    },
+    "newValue": {
+      "headline": "Mises à jour éparses sur caches KV partagés",
+      "detail": "Les couches hautes lisent les clés et valeurs basses tout en n’actualisant que les actions supervisées."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Dans les corpus d’agents multi-tours, les longues sorties d’outils réduisent à 9 %–15 % la part des tokens comptant dans la perte. [LossSlice](https://arxiv.org/abs/2612.46746) ne met à jour les couches Shared-KV hautes que sur ces positions.",
+      "Sur Gemma-4-E4B, le réglage fin gagne 1,47x en recherche et 1,37x en code, tandis que le LoRA 32K sur DeepSeek-V4.1-Flash accélère de 1,54x."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lorsque les couches supérieures lisent uniquement le contexte via le cache KV partagé, LossSlice conserve tous les gradients des paramètres et accélère aussi GRPO en ligne de 1,20x.",
+      "Quand les couches hautes échangent des états locaux, rejouer une fenêtre supprime 94 % de la divergence après appel d’outil sur DeepSeek-V4.1-Flash."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mesurer la part de tokens supervisés dans vos logs d’agents",
+        "detail": "Évaluez le coût absorbé par les longs retours d’outils face aux courtes actions du modèle."
+      },
+      {
+        "timeframe": "30 Jours",
+        "title": "Tester les mises à jour éparses sur LoRA 32K et GRPO",
+        "detail": "Comparez LossSlice sur architectures Shared-KV face à un entraînement complet sur séquences longues."
+      }
+    ],
+    "watchOut": "La conservation exacte des gradients suppose une architecture Shared-KV ; les échanges locaux en couches hautes exigent de rejouer une fenêtre."
+  },
+  "mentalModel": "Inutile de recalculer tout le journal d’outils quand les couches Shared-KV peuvent n’actualiser que les tokens d’action.",
+  "sources": [
+    {
+      "name": "Hong, Z., Li, S., Han, S., Ding, Y., Yuan, M., & Li, J. (2026, 29 décembre). LossSlice: Decoupling context access from token updates in shared-KV transformers. arXiv.",
+      "type": "Article de Recherche",
+      "url": "https://arxiv.org/abs/2612.46746"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-721",
+  "translationKey": "lossslice-sparse-token-updates-shared-kv-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face Daily Papers"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "lossslice-speeds-multi-turn-agent-training-by-updating-only-loss-tokens",
+  "gundemTitle": "lossslice speeds multi turn agent training by updating only loss tokens",
+  "title": "LossSlice Speeds Multi-Turn Agent Training up to 1.54x by Updating Only Loss Tokens",
+  "subtitle": "Sharing lower-layer KV context lets transformers fine-tune on the 9% to 15% of supervised agent tokens without losing gradient exactness.",
+  "shift": {
+    "trigger": {
+      "headline": "LossSlice decouples context reads from upper-layer token updates",
+      "detail": "Only 9% to 15% of tokens carry training loss in multi-turn agent logs filled with long tool outputs."
+    },
+    "commoditized": {
+      "headline": "Recomputing every layer across thousands of unmasked tool tokens",
+      "detail": "Standard training updates all sequence positions at every layer even when most positions are tool text."
+    },
+    "newValue": {
+      "headline": "Sparse upper-layer updates over shared KV caches",
+      "detail": "Upper layers read lower-layer keys and values while updating only supervised action tokens at full gradient fidelity."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In multi-turn agent datasets, long tool outputs mean only 9% to 15% of tokens actually enter the training loss, yet models still need full context. [LossSlice](https://arxiv.org/abs/2612.46746) updates upper Shared-KV layers on those supervised positions alone.",
+      "On Gemma-4-E4B, the method sped up three-epoch fine-tuning 1.47x on search and 1.37x on coding, while 32K LoRA runs on DeepSeek-V4.1-Flash accelerated 1.54x."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "When upper transformer layers read keys and values produced by lower layers, LossSlice traces dependencies from supervised positions and distributes remaining work across GPUs without altering parameter gradients. It also accelerated online GRPO policy updates by 1.20x.",
+      "Where upper layers exchange local states, replaying a single window on DeepSeek-V4.1-Flash removed 94% of the post-tool prediction drift caused by dropping local history."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Measure supervised-token ratio in agent training traces",
+        "detail": "Check how much compute goes to unmasked tool outputs versus short assistant actions in your RL or SFT corpora."
+      },
+      {
+        "timeframe": "30 Days",
+        "title": "Evaluate Shared-KV sparse updates on long-context fine-tunes",
+        "detail": "Test LossSlice on 32K LoRA and GRPO runs where tool logs dominate sequence length."
+      }
+    ],
+    "watchOut": "Exact gradient preservation requires Shared-KV transformer layouts, while architectures mixing local upper-layer states need window replay."
+  },
+  "mentalModel": "Agent training wastes compute updating long tool outputs when upper Shared-KV layers can read them and update only action tokens.",
+  "sources": [
+    {
+      "name": "Hong, Z., Li, S., Han, S., Ding, Y., Yuan, M., & Li, J. (2026, December 29). LossSlice: Decoupling context access from token updates in shared-KV transformers. arXiv.",
+      "type": "Research Paper",
+      "url": "https://arxiv.org/abs/2612.46746"
+    }
+  ]
+}

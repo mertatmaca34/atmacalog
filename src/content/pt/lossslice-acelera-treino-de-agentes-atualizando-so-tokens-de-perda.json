@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-721",
+  "translationKey": "lossslice-sparse-token-updates-shared-kv-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face Daily Papers"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "lossslice-acelera-treino-de-agentes-atualizando-so-tokens-de-perda",
+  "gundemTitle": "lossslice acelera treino de agentes atualizando so tokens de perda",
+  "title": "LossSlice acelera treino de agentes em até 1,54x atualizando só tokens de perda",
+  "subtitle": "Leitura de contexto em caches KV compartilhados permite treinar apenas os 9% a 15% de tokens supervisionados com gradientes exatos.",
+  "shift": {
+    "trigger": {
+      "headline": "LossSlice separa leitura de contexto da atualização superior",
+      "detail": "Em trilhas de agentes com ferramentas, apenas 9% a 15% dos tokens entram no cálculo da perda."
+    },
+    "commoditized": {
+      "headline": "Atualizar todas as camadas para longas saídas de ferramentas",
+      "detail": "O treino padrão recalcula cada posição em todas as camadas mesmo com supervisão concentrada em ações curtas."
+    },
+    "newValue": {
+      "headline": "Atualizações esparsas sobre caches KV compartilhados",
+      "detail": "Camadas altas leem chaves e valores inferiores e atualizam apenas posições supervisionadas mantendo os gradientes."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em bases de agentes multiturno, saídas longas de ferramentas fazem apenas 9% a 15% dos tokens entrarem na perda. O [LossSlice](https://arxiv.org/abs/2612.46746) atualiza camadas Shared-KV superiores somente nessas posições.",
+      "No Gemma-4-E4B, o ajuste fino acelerou 1,47x em busca e 1,37x em código, enquanto o LoRA de 32K no DeepSeek-V4.1-Flash ficou 1,54x mais rápido."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Quando camadas altas leem contexto via KV compartilhado, o LossSlice preserva integralmente os gradientes dos parâmetros e também acelera atualizações online de GRPO em 1,20x.",
+      "Em arquiteturas que trocam estados locais no topo, repetir uma única janela eliminou 94% da divergência pós-ferramenta no DeepSeek-V4.1-Flash."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir a fração de tokens supervisionados nos logs de agentes",
+        "detail": "Avalie quanto orçamento de GPU vai para retornos longos de ferramentas em vez de ações do modelo."
+      },
+      {
+        "timeframe": "30 Dias",
+        "title": "Testar LossSlice em ajustes LoRA de 32K e GRPO",
+        "detail": "Compare atualizações esparsas em modelos Shared-KV contra o treino integral em sequências extensas."
+      }
+    ],
+    "watchOut": "A equivalência exata de gradientes exige modelos Shared-KV; redes com troca local superior precisam repetir uma janela."
+  },
+  "mentalModel": "Treinar agentes não exige recalcular saídas inteiras de ferramentas quando camadas Shared-KV atualizam só tokens de ação.",
+  "sources": [
+    {
+      "name": "Hong, Z., Li, S., Han, S., Ding, Y., Yuan, M., & Li, J. (2026, 29 de dezembro). LossSlice: Decoupling context access from token updates in shared-KV transformers. arXiv.",
+      "type": "Artigo Científico",
+      "url": "https://arxiv.org/abs/2612.46746"
+    }
+  ]
+}

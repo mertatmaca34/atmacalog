@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2026-721",
+  "translationKey": "lossslice-sparse-token-updates-shared-kv-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hugging Face Daily Papers"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "lossslice-yalnizca-egitim-kaybina-giren-tokenlari-guncelleyerek-ajan-egitimini-hizlandirdi",
+  "gundemTitle": "lossslice yalnizca egitim kaybina giren tokenlari guncelleyerek ajan egitimini hizlandirdi",
+  "title": "LossSlice, yalnızca kayıp tokenlarını güncelleyerek ajan eğitimini 1,54 kat hızlandırdı",
+  "subtitle": "Çok adımlı ajan verilerinde kayba giren %9-%15’lik tokenlara odaklanan yöntem, gradyan doğruluğunu koruyarak 32K LoRA eğitimini hızlandırıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "LossSlice bağlam okuma ile üst katman güncellemesini ayırdı",
+      "detail": "Uzun araç çıktıları nedeniyle çok adımlı ajan kayıtlarında yalnızca %9 ile %15 arası token kayıp hesabına giriyor."
+    },
+    "commoditized": {
+      "headline": "Kayıp üretmeyen binlerce araç tokenını her katmanda güncellemek",
+      "detail": "Klasik ince ayar, sonraki adımlar için bağlam gerekse de tüm uzun diziyi baştan sona işlemek zorunda kalıyor."
+    },
+    "newValue": {
+      "headline": "Paylaşımlı KV belleği üzerinden seyrek üst katman güncellemesi",
+      "detail": "Üst katmanlar alt katmanların KV bağlamını okuyup yalnızca denetlenen eylem tokenlarını güncelleyerek gradyanları koruyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Çok adımlı ajan verilerinde uzun araç çıktıları yüzünden tokenların yalnızca %9-%15’i eğitim kaybına giriyor. [LossSlice](https://arxiv.org/abs/2612.46746), paylaşımlı KV katmanlarında bağlamı okuyup yalnızca denetlenen tokenları güncelleyerek bu israfı kesiyor.",
+      "Yöntem, Gemma-4-E4B ince ayarını aramada 1,47 kat, kodlamada 1,37 kat hızlandırırken DeepSeek-V4.1-Flash üzerindeki 32K LoRA eğitiminde 1,54 kat hız sağladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Üst katmanlar bağlamı alt katmanların ürettiği anahtar ve değerlerden okuduğunda, LossSlice parametre gradyanlarını hiç bozmadan hesaplamayı GPU’lara dağıtıyor. Yöntem çevrimiçi GRPO politika güncellemelerini de 1,20 kat hızlandırdı.",
+      "Yerel durum paylaşan yapılarda ise tek bir pencereyi yeniden oynatmak, araç sonrası tahmin sapmasının %94’ünü ortadan kaldırıyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Ajan eğitim verinizdeki kayıp token oranını ölçün",
+        "detail": "SFT ve RL kayıtlarınızda uzun araç çıktılarıyla kısa model yanıtlarının hesaplama payını çıkarın."
+      },
+      {
+        "timeframe": "30 Gün",
+        "title": "Uzun bağlamlı LoRA ve GRPO işlerinde LossSlice’ı deneyin",
+        "detail": "Paylaşımlı KV kullanan modellerde 32K ve üzeri ajan eğitim sürelerini mevcut tam eğitimle kıyaslayın."
+      }
+    ],
+    "watchOut": "Tam gradyan eşdeğerliği paylaşımlı KV mimarisi gerektiriyor; üst katmanda yerel durum tutan modellerde ek pencere tekrarı şart."
+  },
+  "mentalModel": "Ajan eğitiminde tüm araç çıktılarını yeniden hesaplamak yerine yalnızca kayba giren eylem tokenlarını güncellemek yeterli.",
+  "sources": [
+    {
+      "name": "Hong, Z., Li, S., Han, S., Ding, Y., Yuan, M., & Li, J. (2026, 29 Aralık). LossSlice: Decoupling context access from token updates in shared-KV transformers. arXiv.",
+      "type": "Araştırma Makalesi",
+      "url": "https://arxiv.org/abs/2612.46746"
+    }
+  ]
+}
