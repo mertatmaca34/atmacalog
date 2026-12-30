@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-738",
+  "translationKey": "echocua-lossless-token-screenshot-speculation-cua-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv",
+    "University of Waterloo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "echocua-reduit-jusqua-53-pour-cent-la-duree-des-agents-interface",
+  "gundemTitle": "echocua reduit jusqua 53,8% la duree des taches dagents sans perte",
+  "title": "EchoCUA réduit jusqu'à 53,8% le temps d'exécution des agents d'interface sans perte",
+  "subtitle": "L'Université de Waterloo réutilise les jetons répétitifs et chevauche les attentes d'écran avec une inférence anticipée.",
+  "shift": {
+    "trigger": {
+      "headline": "EchoCUA réunit spéculation de jetons et de captures",
+      "detail": "Publié le 29 décembre, il accélère le décodage de 1,55x à 3,09x et réduit les tâches de 39,7% à 53,8% sur OSWorld et MobileWorld."
+    },
+    "commoditized": {
+      "headline": "Régénérer des plans identiques et figer l'attente à 5 secondes",
+      "detail": "OpenCUA-7B répète 41% de ses jetons dans une tâche et les pauses fixes laissent le GPU inactif plus de 44,5% du temps."
+    },
+    "newValue": {
+      "headline": "Arbres hybrides et stabilisation visuelle chevauchée",
+      "detail": "EchoTree et EchoWait réduisent l'inactivité GPU de 41,1% à 81,3% tout en préservant le taux de réussite."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs de l'Université de Waterloo ont publié [EchoCUA](https://arxiv.org/abs/2612.47105v1) le 29 décembre, un moteur sans perte accélérant les agents desktop et mobiles sans modifier leurs sorties.",
+      "Sur OSWorld et MobileWorld, la réutilisation de réponses et l'inférence anticipée sur captures ont accéléré le décodage de 1,55x–3,09x et raccourci les tâches de 39,7%–53,8%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les agents d'interface ralentissent pour deux raisons : ils répètent les mêmes raisonnements (41% dans une tâche, 49% entre tâches sur OpenCUA-7B) et les pauses fixes immobilisent le GPU plus de 44,5% du temps.",
+      "EchoTree fusionne le cache de session et un petit modèle brouillon dans un arbre de 15 jetons vérifié en un passage, tandis qu'EchoWait détecte la fin d'animation et recycle les jetons annulés.",
+      "Sur poste de travail, l'inactivité GPU chute de 41,1% à 81,3% et devance la meilleure base spéculative de 12,1% à 27,8%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce sprint",
+        "title": "Mesurer la part des attentes fixes dans vos agents GUI",
+        "detail": "Identifier le temps perdu entre les clics et la capture de l'interface stabilisée."
+      },
+      {
+        "timeframe": "Architecture",
+        "title": "Remplacer les pauses fixes par une détection visuelle",
+        "detail": "Précharger le contexte partagé pendant la transition graphique au lieu de bloquer le GPU."
+      }
+    ],
+    "watchOut": "Le système reste une prépublication testée sur OSWorld et MobileWorld ; les API fermées n'autorisent pas l'injection d'arbres spéculatifs."
+  },
+  "mentalModel": "Réutiliser les sorties répétées et chevaucher les attentes visuelles divise presque par deux la latence des agents.",
+  "sources": [
+    {
+      "name": "Jian, X., Wu, Z., Gu, L., Pang, W., Lin, J., & Zhang, H. (2026, December 29). EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots (arXiv:2612.47105v1). arXiv.",
+      "type": "Prépublication Scientifique",
+      "url": "https://arxiv.org/abs/2612.47105v1"
+    }
+  ]
+}

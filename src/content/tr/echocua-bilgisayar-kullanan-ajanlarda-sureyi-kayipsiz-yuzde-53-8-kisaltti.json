@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-738",
+  "translationKey": "echocua-lossless-token-screenshot-speculation-cua-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv",
+    "University of Waterloo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "echocua-bilgisayar-kullanan-ajanlarda-sureyi-kayipsiz-yuzde-53-8-kisaltti",
+  "gundemTitle": "echocua bilgisayar ajanlarinda gorev suresini kayipsiz %53,8 kisaltti",
+  "title": "EchoCUA, bilgisayar kullanan ajanlarda görev süresini kayıpsız %53,8'e kadar kısalttı",
+  "subtitle": "Waterloo Üniversitesi ekibi tekrarlayan arayüz çıktılarını yeniden kullanıp ekran bekleme sürelerini GPU çıkarımıyla birleştirdi.",
+  "shift": {
+    "trigger": {
+      "headline": "EchoCUA token ve ekran görüntüsü spekülasyonunu birleştirdi",
+      "detail": "29 Aralık çalışması OSWorld ve MobileWorld testlerinde 1,55x–3,09x hızlanma ve %39,7–%53,8 daha kısa görev süresi gösterdi."
+    },
+    "commoditized": {
+      "headline": "Aynı arayüz adımlarını baştan üretip sabit 5 saniye beklemek",
+      "detail": "OpenCUA-7B görev içi tokenların %41'ini tekrarlarken sabit beklemeler GPU'yu sürenin %44,5'inden fazlasında boş bırakıyor."
+    },
+    "newValue": {
+      "headline": "Hibrit tahmin ağacı ve görsel dengeleme paralelliği",
+      "detail": "EchoTree ile EchoWait, başarı oranını koruyarak GPU boşta kalma süresini %41,1–%81,3 oranında azaltıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Waterloo Üniversitesi araştırmacıları, 29 Aralık'ta masaüstü ve mobil arayüz ajanlarını çıktı kalitesini bozmadan hızlandıran [EchoCUA](https://arxiv.org/abs/2612.47105v1) sistemini yayımladı.",
+      "OSWorld ve MobileWorld testlerinde tekrar eden metinlerin yeniden kullanımıyla erken ekran tahminini birleştiren sistem, kod çözmeyi 1,55x–3,09x hızlandırıp toplam görev süresini %39,7–%53,8 düşürdü."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Arayüz ajanları iki temel nedenle yavaşlıyor: adımlar arasında kalıp ifadeleri yineliyorlar (OpenCUA-7B'de görev içi %41, görevler arası %49 tekrar) ve sabit bekleme süreleri tek GPU'yu çalışma zamanının %44,5'inden fazla atıl tutuyor.",
+      "EchoTree, geçmiş yanıt önbelleğini hafif bir çapraz görev tahmincisiyle 15 tokenlık ağaçta birleştirip tek adımda doğruluyor. EchoWait ise ekran durulana kadar beklemeden ön çıkarım başlatıp iptal edilen tokenları geri dönüştürüyor.",
+      "Masaüstü testlerinde GPU boşta kalma oranı %41,1–%81,3 azalırken en hızlı rakip spekülatif yönteme kıyasla %12,1–%27,8 ek hız kazanıldı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu sprint",
+        "title": "Arayüz ajanlarınızdaki sabit bekleme kaybını ölçün",
+        "detail": "Tarayıcı veya masaüstü otomasyonlarında işlem sonrası bekleme süresinin toplam gecikmedeki payını çıkarın."
+      },
+      {
+        "timeframe": "Mimari",
+        "title": "Sabit uyku sürelerini ekran kararlılığı kontrolüyle değiştirin",
+        "detail": "Ekran güncellenirken paylaşılan bağlamı önceden belleğe alarak GPU beklemesini azaltın."
+      }
+    ],
+    "watchOut": "Yöntem henüz OSWorld ve MobileWorld üzerinde test edilmiş bir ön baskı; kapalı bulut API'leri üzerinde özel tahmin ağaçları çalıştırılamıyor."
+  },
+  "mentalModel": "Tekrarlayan arayüz kalıplarını önbelleğe alıp ekran beklemelerini paralel işlemek ajan hızını yaklaşık ikiye katlıyor.",
+  "sources": [
+    {
+      "name": "Jian, X., Wu, Z., Gu, L., Pang, W., Lin, J., & Zhang, H. (2026, December 29). EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots (arXiv:2612.47105v1). arXiv.",
+      "type": "Ön Baskı Araştırma Makalesi",
+      "url": "https://arxiv.org/abs/2612.47105v1"
+    }
+  ]
+}

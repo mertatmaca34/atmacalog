@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-738",
+  "translationKey": "echocua-lossless-token-screenshot-speculation-cua-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv",
+    "University of Waterloo"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "echocua-reduz-em-ate-53-por-cento-o-tempo-de-agentes-de-interface",
+  "gundemTitle": "echocua corta ate 53,8% do tempo de agentes de tela sem perder precisao",
+  "title": "EchoCUA reduz em até 53,8% o tempo de agentes de interface sem perda de precisão",
+  "subtitle": "Pesquisadores de Waterloo reaproveitam tokens repetitivos e sobrepõem pausas de tela com inferência antecipada na GPU.",
+  "shift": {
+    "trigger": {
+      "headline": "EchoCUA une especulação de tokens e capturas de tela",
+      "detail": "Artigo de 29 de dezembro mostra aceleração de 1,55x–3,09x e corte de 39,7%–53,8% no tempo no OSWorld e MobileWorld."
+    },
+    "commoditized": {
+      "headline": "Regerar planos repetidos e esperar pausas fixas de 5 segundos",
+      "detail": "O OpenCUA-7B repete 41% dos tokens por tarefa e esperas fixas deixam a GPU ociosa por mais de 44,5% da execução."
+    },
+    "newValue": {
+      "headline": "Árvores híbridas e estabilização visual paralela",
+      "detail": "EchoTree e EchoWait cortam a ociosidade da GPU em 41,1%–81,3% mantendo a mesma taxa de conclusão."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pesquisadores da Universidade de Waterloo apresentaram em 29 de dezembro o [EchoCUA](https://arxiv.org/abs/2612.47105v1), um sistema sem perdas que acelera agentes de interface sem alterar as decisões do modelo.",
+      "No OSWorld e no MobileWorld, combinar reaproveitamento de tokens com inferência antecipada de telas acelerou a decodificação em 1,55x–3,09x e cortou a duração total em 39,7%–53,8%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agentes de tela travam por dois gargalos práticos: repetem estruturas de raciocínio (41% na mesma tarefa e 49% entre tarefas no OpenCUA-7B) e pausas fixas mantêm uma GPU ociosa por mais de 44,5% do tempo.",
+      "O EchoTree junta respostas em cache e um rascunho leve numa árvore de 15 tokens validada em um único passo, enquanto o EchoWait monitora a estabilidade visual e recicla tokens cancelados.",
+      "Em agentes desktop, a ociosidade da GPU caiu 41,1%–81,3% e superou a melhor linha de base especulativa em 12,1%–27,8%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Neste sprint",
+        "title": "Medir o custo de esperas fixas em agentes de tela",
+        "detail": "Apurar quanto tempo total é gasto apenas aguardando atualizações visuais após cada clique."
+      },
+      {
+        "timeframe": "Arquitetura",
+        "title": "Trocar temporizadores fixos por estabilização visual",
+        "detail": "Fazer pré-carregamento do contexto compartilhado durante a transição de tela em vez de travar a GPU."
+      }
+    ],
+    "watchOut": "Trata-se de pré-impressão avaliada no OSWorld e MobileWorld; APIs fechadas não permitem plugar árvores especulativas próprias."
+  },
+  "mentalModel": "Reusar saídas repetidas e sobrepor esperas de tela reduz quase pela metade a latência de agentes GUI.",
+  "sources": [
+    {
+      "name": "Jian, X., Wu, Z., Gu, L., Pang, W., Lin, J., & Zhang, H. (2026, December 29). EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots (arXiv:2612.47105v1). arXiv.",
+      "type": "Artigo Pré-impresso de Pesquisa",
+      "url": "https://arxiv.org/abs/2612.47105v1"
+    }
+  ]
+}

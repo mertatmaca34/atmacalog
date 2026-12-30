@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-735",
+  "translationKey": "cisa-kev-trellix-hx-papercut-vcenter-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "CISA",
+    "MITRE CVE",
+    "Broadcom"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "cisa-trellix-hx-papercut-ve-vcenter-icin-8-aktif-istismari-listeledi",
+  "gundemTitle": "cisa trellix hx, papercut ve vcenter icin 8 aktif istismari listeledi",
+  "title": "CISA, Trellix HX, PaperCut ve VMware vCenter için 8 aktif istismarı listeledi",
+  "subtitle": "CISA'nın 30 Aralık'ta doğruladığı saldırıların ardından kurumların acil yama geçmesi ve geçmiş sızma kontrolü yapması gerekiyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Sekiz aktif açık KEV kataloğuna girdi",
+      "detail": "CISA 30 Aralık'ta üç Trellix HX Console açığını (CVSS 10,0'a kadar), dört PaperCut NG/MF hatasını ve bir VMware vCenter açığını ekledi."
+    },
+    "commoditized": {
+      "headline": "Yazıcı sunucularını ve uç nokta konsollarını düşük riskli görmek",
+      "detail": "Dışa açık yönetim arayüzleri, XML-RPC uçları ve PDF servisleri saldırganlara doğrudan kod çalıştırma yolu açıyor."
+    },
+    "newValue": {
+      "headline": "Risk öncelikli yama ve sızma taraması",
+      "detail": "BOD 26-04 yönergesi dışa açık kritik varlıkların hemen yamalanmasını ve önceki erişim izlerinin incelenmesini şart koşuyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "ABD Siber Güvenlik ve Altyapı Ajansı CISA, 30 Aralık'ta Trellix HX Console, PaperCut NG/MF ve Broadcom VMware vCenter ürünlerini etkileyen sekiz aktif açığı [KEV kataloğuna](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog) ekledi.",
+      "BOD 26-04 yönergesi kapsamında kamu kurumlarının tam kontrol riski taşıyan dışa açık sistemleri hemen yamalaması ve önceki sızma izlerini taraması isteniyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "En ağır tablo Trellix HX Console 10.0.5 sürümünde görülüyor. [CVE-2026-13403](https://cveawg.mitre.org/api/cve/CVE-2026-13403) (CVSS 10,0) kimlik doğrulaması olmadan PDF uç noktası üzerinden komut çalıştırmaya izin verirken, CVSS 9,2 puanlı iki ek açık yetkisiz dosya yüklenmesinin önünü açıyor.",
+      "Kurumsal baskı sunucuları da dört PaperCut NG/MF açığıyla hedefte bulunuyor. Zayıf XML-RPC doğrulaması (CVSS 9,3; 26.0.7 ve 25.0.14 ile kapatıldı) ile güvensiz veri serileştirme açığı (CVSS 9,2; 26.0.8 ve 25.0.15 ile giderildi) uzaktan kod çalıştırmaya yol açıyor.",
+      "Listede ayrıca Broadcom VMware vCenter içindeki sendmail iş akışında komut enjeksiyonuna izin veren CVE-2026-149566 (CVSS 7,2) yer alıyor ve düzeltmeler 9.1.2.0100 ile 8.0 U3n sürümlerinde sunuluyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hemen",
+        "title": "Trellix HX Console ve PaperCut sunucularını güncelleyin",
+        "detail": "Trellix HX 10.0.5 üzeri düzeltmeleri ve PaperCut 26.0.8 veya 25.0.15 sürümlerini kurup yönetim portlarını dış ağa kapatın."
+      },
+      {
+        "timeframe": "Bu hafta",
+        "title": "VMware vCenter yamalarını geçip logları inceleyin",
+        "detail": "Broadcom VMSA-2026-0012 güncellemelerini (9.1.2.0100 veya 8.0 U3n) uygulayın ve güvenlik dizinleriyle XML-RPC kayıtlarını denetleyin."
+      }
+    ],
+    "watchOut": "BOD 26-04 uyarınca yalnızca yama kurmak yeterli sayılmıyor; ekiplerin 30 Aralık öncesi olası sızma izlerini de doğrulaması gerekiyor."
+  },
+  "mentalModel": "Saldırganlar iç ağa doğrudan sızmak için güvenlik konsollarını ve baskı sunucularını hedef alıyor.",
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 30). CISA Adds Eight Known Exploited Vulnerabilities to Catalog. CISA.",
+      "type": "Resmi Siber Güvenlik Uyarısı",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "CVE Program. (2026, December 30). CVE-2026-13403: Trellix HX Console unauthenticated command execution and SSRF. MITRE CVE.",
+      "type": "Resmi Güvenlik Açığı Kaydı",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-13403"
+    },
+    {
+      "name": "Broadcom. (2026, December 18). VMSA-2026-0012.1: VMware ESX, vCenter, Workstation, Fusion, and Remote Console security advisory. Broadcom Support.",
+      "type": "Üretici Güvenlik Bülteni",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    }
+  ]
+}

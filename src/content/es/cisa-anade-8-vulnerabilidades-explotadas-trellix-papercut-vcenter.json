@@ -1,0 +1,87 @@
+{
+  "id": "SIG-2026-735",
+  "translationKey": "cisa-kev-trellix-hx-papercut-vcenter-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "CISA",
+    "MITRE CVE",
+    "Broadcom"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "cisa-anade-8-vulnerabilidades-explotadas-trellix-papercut-vcenter",
+  "gundemTitle": "cisa suma 8 fallos explotados en trellix hx, papercut y vcenter",
+  "title": "CISA alerta sobre 8 fallos activos en Trellix HX, PaperCut y VMware vCenter",
+  "subtitle": "Las agencias federales y equipos de TI deben aplicar parches urgentes y revisar registros tras la inclusión de ocho fallos en el catálogo KEV.",
+  "shift": {
+    "trigger": {
+      "headline": "Ocho CVE activos entran al catálogo KEV",
+      "detail": "El 30 de diciembre CISA incorporó tres fallos de Trellix HX Console (hasta CVSS 10.0), cuatro de PaperCut NG/MF y uno de VMware vCenter."
+    },
+    "commoditized": {
+      "headline": "Tratar servidores de impresión y consolas como herramientas secundarias",
+      "detail": "Los puntos finales XML-RPC, APIs administrativas y generadores PDF expuestos abren vías directas de ejecución remota."
+    },
+    "newValue": {
+      "headline": "Parcheo priorizado por riesgo y auditoría previa",
+      "detail": "Bajo la directiva BOD 26-04, los defensores deben corregir primero activos expuestos y verificar posibles intrusiones previas."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La agencia estadounidense CISA incorporó el 30 de diciembre ocho vulnerabilidades explotadas activamente a su [catálogo KEV](https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog), afectando a Trellix HX Console, PaperCut NG/MF y Broadcom VMware vCenter.",
+      "La directiva BOD 26-04 obliga a priorizar equipos expuestos que otorgan control total y a comprobar si hubo accesos previos al parche."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Trellix HX Console 10.0.5 concentra el mayor riesgo: [CVE-2026-13403](https://cveawg.mitre.org/api/cve/CVE-2026-13403) (CVSS 10.0) permite ejecutar comandos sin autenticación mediante un endpoint PDF, junto a dos omisiones de acceso de CVSS 9.2.",
+      "Los servidores de impresión PaperCut NG/MF enfrentan cuatro vulnerabilidades activas, encabezadas por autenticación XML-RPC débil (CVSS 9.3, corregida en 26.0.7 y 25.0.14) y deserialización insegura (CVSS 9.2, corregida en 26.0.8 y 25.0.15).",
+      "Completa la alerta CVE-2026-149566 (CVSS 7.2) en el flujo sendmail de VMware vCenter, resuelto en las versiones 9.1.2.0100 y 8.0 U3n."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "De inmediato",
+        "title": "Actualizar Trellix HX Console y PaperCut NG/MF",
+        "detail": "Superar la versión Trellix HX 10.0.5, instalar PaperCut 26.0.8 o 25.0.15 y bloquear el acceso externo a consolas administrativas."
+      },
+      {
+        "timeframe": "Esta semana",
+        "title": "Parchear VMware vCenter y auditar registros",
+        "detail": "Aplicar Broadcom VMSA-2026-0012 (9.1.2.0100 o 8.0 U3n) y revisar directorios de seguridad y logs XML-RPC en busca de intrusiones."
+      }
+    ],
+    "watchOut": "Según BOD 26-04, instalar la actualización no basta si los atacantes accedieron a consolas expuestas antes del 30 de diciembre."
+  },
+  "mentalModel": "Las consolas de seguridad y servidores de impresión expuestos son objetivos directos para tomar redes internas.",
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 30). CISA Adds Eight Known Exploited Vulnerabilities to Catalog. CISA.",
+      "type": "Aviso Oficial de Ciberseguridad",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "name": "CVE Program. (2026, December 30). CVE-2026-13403: Trellix HX Console unauthenticated command execution and SSRF. MITRE CVE.",
+      "type": "Registro Oficial de Vulnerabilidad",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-13403"
+    },
+    {
+      "name": "Broadcom. (2026, December 18). VMSA-2026-0012.1: VMware ESX, vCenter, Workstation, Fusion, and Remote Console security advisory. Broadcom Support.",
+      "type": "Boletín de Seguridad del Fabricante",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    }
+  ]
+}
