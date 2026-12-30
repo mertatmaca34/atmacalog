@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-733",
+  "translationKey": "unute-formally-verified-wasm-compiler-agentic-proofs-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-26",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "unute-premier-compilateur-wasm-verifie-formellement-vitesse-production",
+  "gundemTitle": "unute livre le premier compilateur wasm verifie formellement a vitesse de production",
+  "title": "Unute livre le premier compilateur WebAssembly formellement vérifié à vitesse quasi native",
+  "subtitle": "Réalisé en moins de trois mois avec des preuves générées par IA sur spécifications humaines, il égale wasm2c sur SPEC 2006.",
+  "shift": {
+    "trigger": {
+      "headline": "UC San Diego et UT Austin dévoilent le compilateur vérifié Unute",
+      "detail": "À 1,18 fois le temps natif sur SPEC CPU2006, Unute associe spécifications humaines et 50 000 lignes de preuves générées par agents."
+    },
+    "commoditized": {
+      "headline": "Subir des correctifs hebdomadaires pour isoler du code sous Wasm",
+      "detail": "Les équipes devaient jusqu’ici choisir entre interpréteurs vérifiés trop lents et compilateurs rapides exposés aux failles."
+    },
+    "newValue": {
+      "headline": "Des spécifications humaines pour cadrer les preuves d’agents IA",
+      "detail": "Un premier essai confié entièrement aux agents a produit 100 000 lignes de preuves valides mais sur des garanties subtilement fausses."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs de l’UC San Diego et d’UT Austin ont présenté [Unute](https://arxiv.org/abs/2612.42643), le premier compilateur WebAssembly formellement vérifié atteignant une vitesse de production à 1,18x du natif sur SPEC CPU2006 et 1,37x dans Firefox.",
+      "L’équipe a rédigé elle-même les 2 400 lignes de spécification après qu’un premier prototype entièrement confié à des agents eut passé tous les tests avec des garanties erronées."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Navigateurs et plateformes serverless compilent du code non fiable ou des agents vers WebAssembly pour l’isoler, mais des compilateurs non vérifiés comme Wasmtime publient des correctifs de sécurité presque chaque semaine.",
+      "En compilant Wasm 1.0 vers C via WasmCert-Coq et CompCert, les chercheurs ont écrit environ 4 000 lignes de compilateur en Rocq et fait générer 50 000 lignes de preuves par agents en vingt heures. Unute égale ainsi wasm2c tout en dépassant vWasm d’un facteur supérieur à deux.",
+      "Leur banc différentiel a aussi révélé des bogues dans Wasmtime, wasm2c, WAMR et Wasmi, rappelant qu’une batterie de tests verte ne remplace jamais une spécification humaine."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Garder la maîtrise humaine des spécifications formelles",
+        "detail": "Ne confiez jamais la rédaction des invariants de sécurité aux agents codeurs même si leurs preuves compilent sans erreur."
+      },
+      {
+        "timeframe": "T1 2027",
+        "title": "Tester des backends Wasm 1.0 vérifiés pour bacs à sable critiques",
+        "detail": "Évaluez Unute pour isoler des bibliothèques C ou des conteneurs d’agents ne dépendant pas encore des extensions SIMD."
+      }
+    ],
+    "watchOut": "Unute vise Wasm 1.0 sans extensions SIMD ni mémoire en bloc, et désactiver la normalisation NaN sort du périmètre prouvé."
+  },
+  "mentalModel": "Les agents génèrent des preuves formelles lourdes en quelques heures, mais l’humain doit écrire la spécification pour éviter une fausse garantie.",
+  "sources": [
+    {
+      "name": "Kashiwa, S., Rowley, S., Bonkowsky, D., Rindisbacher, V., Narayan, S., & Stefan, D. (2026, 26 décembre). A fast, formally verified, and trustworthy Wasm compiler. arXiv.",
+      "type": "Article Systèmes",
+      "url": "https://arxiv.org/abs/2612.42643"
+    }
+  ]
+}

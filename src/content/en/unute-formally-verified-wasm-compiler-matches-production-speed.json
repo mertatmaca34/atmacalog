@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-733",
+  "translationKey": "unute-formally-verified-wasm-compiler-agentic-proofs-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-26",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "unute-formally-verified-wasm-compiler-matches-production-speed",
+  "gundemTitle": "unute delivers first formally verified wasm compiler matching production speed",
+  "title": "Unute Delivers First Formally Verified Wasm Compiler at Near-Native Speed",
+  "subtitle": "Built in under three months with AI-generated proofs over human specs, the compiler matches wasm2c on SPEC 2006.",
+  "shift": {
+    "trigger": {
+      "headline": "UC San Diego and UT Austin release Unute verified Wasm compiler",
+      "detail": "Running at 1.18x native on SPEC CPU2006, Unute pairs human-written specs with 50 KLOC of agent-generated Rocq proofs."
+    },
+    "commoditized": {
+      "headline": "Accepting weekly sandbox CVEs as the price of fast Wasm execution",
+      "detail": "Production Wasm runtimes previously forced teams to choose between slow verified interpreters and buggy unverified JITs."
+    },
+    "newValue": {
+      "headline": "Human-authored specs guiding AI-generated compiler proofs",
+      "detail": "An earlier fully agentic 100 KLOC proof passed every test yet verified subtly wrong specs, proving humans must own specifications."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers at UC San Diego and UT Austin introduced [Unute](https://arxiv.org/abs/2612.42643), the first formally verified ahead-of-time WebAssembly compiler matching production speed at 1.18x native on SPEC CPU2006 and 1.37x native in Firefox’s font sandbox.",
+      "Rather than letting AI agents design everything, the team wrote a 2.4 KLOC specification themselves after an earlier agent-authored 100 KLOC proof passed every Wasm suite while proving broken guarantees."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Platforms from browsers to serverless clouds compile untrusted code and AI agents to WebAssembly expecting free sandboxing, yet unverified compilers like Wasmtime ship security patches nearly every week.",
+      "Targeting Wasm 1.0 to C over CompCert and WasmCert-Coq let humans implement Unute in roughly 4 KLOC of Rocq while offloading a 50 KLOC proof to agents in 20 hours. Unute runs comparable to wasm2c at 1.13x native and more than twice as fast as prior verified vWasm.",
+      "Crucially, their differential bug-finding harness also uncovered flaws across Wasmtime, wasm2c, WAMR, and Wasmi, showing why human-verified formal specifications matter more than green test suites."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Keep humans strictly in charge of formal specifications",
+        "detail": "Never delegate theorem statements or security invariants to coding agents even when generated proofs compile cleanly."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Evaluate verified Wasm 1.0 backends for high-risk sandboxes",
+        "detail": "Test Unute on untrusted C libraries or agent-execution isolates that do not yet depend on Wasm SIMD extensions."
+      }
+    ],
+    "watchOut": "Unute currently targets Wasm 1.0 without SIMD or bulk-memory extensions, and skipping NaN canonicalization steps outside its proof."
+  },
+  "mentalModel": "Agents can write the heavy verification proofs in hours, but humans must own the formal specification or risk proving the wrong property.",
+  "sources": [
+    {
+      "name": "Kashiwa, S., Rowley, S., Bonkowsky, D., Rindisbacher, V., Narayan, S., & Stefan, D. (2026, December 26). A fast, formally verified, and trustworthy Wasm compiler. arXiv.",
+      "type": "Systems Research Paper",
+      "url": "https://arxiv.org/abs/2612.42643"
+    }
+  ]
+}
