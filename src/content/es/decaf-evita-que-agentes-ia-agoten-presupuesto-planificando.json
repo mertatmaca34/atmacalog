@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-740",
+  "translationKey": "decaf-cost-based-dynamic-agentic-planning-budget-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "ICLR 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "decaf-evita-que-agentes-ia-agoten-presupuesto-planificando",
+  "gundemTitle": "decaf reduce 35% el gasto de tokens al planificar agentes",
+  "title": "DECAF evita que los agentes de IA agoten su presupuesto al planificar",
+  "subtitle": "Aceptado en ICLR 2027, el planificador reserva tokens de ejecución desde el inicio y supera búsquedas fijas con 0,65x coste.",
+  "shift": {
+    "trigger": {
+      "headline": "ICLR 2027 unifica búsqueda y ejecución bajo un único presupuesto",
+      "detail": "DECAF reserva margen para ejecutar antes de expandir rutas y contabiliza cada llamada en línea."
+    },
+    "commoditized": {
+      "headline": "Explorar árboles sin límite antes de ejecutar la primera acción",
+      "detail": "Los planificadores extensivos suelen consumir la cuota de tokens antes de completar llamadas reales."
+    },
+    "newValue": {
+      "headline": "Rutas con precio estimado y replanificación selectiva ante fallos",
+      "detail": "Al reproducir 100 pasos de AppWorld, replanificar elevó 12 puntos el éxito donde DECAF lo pidió."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Aceptado en ICLR 2027 el 30 de diciembre, [DECAF](https://arxiv.org/abs/2612.47551) coordina la planificación de agentes reservando fondos para ejecutar tareas antes de explorar ramas alternativas.",
+      "En cinco pruebas con presupuestos iguales gana en cuatro y empata en una, superando a TAPE por 4,2 puntos de precisión media usando 0,65 veces sus tokens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Muchos agentes fallan porque gastan casi toda su ventana de tokens evaluando planes hipotéticos y se quedan sin margen para ejecutar herramientas o corregir errores reales.",
+      "DECAF gestiona un único grafo de decisiones: bloquea primero el presupuesto de ejecución, valora el coste de cada ruta viable y solo solicita reparaciones cuando el avance real se desvía.",
+      "En 100 decisiones de AppWorld, replanificar en los puntos marcados por DECAF subió el éxito 12 puntos, frente a solo 1 punto en pasos estables."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Medir búsqueda y ejecución bajo un mismo límite",
+        "detail": "Reserve un mínimo de tokens para ejecutar herramientas antes de permitir rondas extra de razonamiento."
+      },
+      {
+        "timeframe": "Arquitectura",
+        "title": "Activar replanificación solo ante desvíos reales",
+        "detail": "Evite recalcular todo el plan en cada turno si el estado observado coincide con lo previsto."
+      }
+    ],
+    "watchOut": "Las pruebas se ejecutaron en entornos públicos controlados y no reflejan límites variables ni fallos de APIs corporativas."
+  },
+  "mentalModel": "Un buen agente asegura presupuesto para actuar antes de pensar y solo replanifica si falla el pronóstico.",
+  "sources": [
+    {
+      "name": "Lee, S., Kim, G., Demiralp, Ç., Majumder, S., Kanellis, K., & Feng, S. (2026, December 30). DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints. arXiv.",
+      "type": "Preprint Arbitrado (ICLR 2027)",
+      "url": "https://arxiv.org/abs/2612.47551"
+    }
+  ]
+}

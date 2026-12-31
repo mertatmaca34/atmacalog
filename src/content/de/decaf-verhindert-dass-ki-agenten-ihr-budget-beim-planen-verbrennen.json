@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-740",
+  "translationKey": "decaf-cost-based-dynamic-agentic-planning-budget-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "ICLR 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "decaf-verhindert-dass-ki-agenten-ihr-budget-beim-planen-verbrennen",
+  "gundemTitle": "decaf senkt planungskosten von ki-agenten um 35% bei mehr erfolg",
+  "title": "DECAF verhindert, dass KI-Agenten ihr Budget schon bei der Planung aufbrauchen",
+  "subtitle": "Für ICLR 2027 angenommen: Der Planer reserviert Ausführungstokens vorab und schlägt feste Suchen bei 0,65-fachen Kosten.",
+  "shift": {
+    "trigger": {
+      "headline": "ICLR-2027-Ansatz bündelt Suche und Ausführung in einem Budget",
+      "detail": "DECAF blockt Tokens für echte Aktionen vor der Graph-Expansion und bepreist jeden Pfad."
+    },
+    "commoditized": {
+      "headline": "Unbegrenzte Baumsuche vor dem ersten produktiven Tool-Aufruf",
+      "detail": "Suchlastige Agenten verbrauchen oft ihr Tokenlimit, bevor mehrstufige Aufgaben abgeschlossen sind."
+    },
+    "newValue": {
+      "headline": "Kostenbepreiste Pfade und gezieltes Neuplanen bei Abweichung",
+      "detail": "Bei 100 AppWorld-Schritten steigerte Neuplanung an DECAF-Markern den Erfolg um 12 Punkte statt 1 Punkt."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Die am 30. Dezember veröffentlichte und für ICLR 2027 angenommene Methode [DECAF](https://arxiv.org/abs/2612.47551) reserviert Ausführungsbudget für KI-Agenten, bevor diese Suchzweige erweitern.",
+      "Über fünf Benchmarks bei gleichem Budget gewinnt sie viermal, zieht einmal gleich und schlägt TAPE um 4,2 Prozentpunkte bei nur 0,65-fachem Tokenverbrauch."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Produktive Agenten scheitern oft daran, dass die Suche nach einem vermeintlich besseren Plan das gesamte Tokenkonto leert, bevor Werkzeuge sicher bis zum Ende ausgeführt werden.",
+      "DECAF steuert drei Entscheidungen über ein gemeinsames Budget: Ausführungsreserven vorab sichern, gangbare Pfade bepreisen und nur dann nachbessern, wenn Zwischenergebnisse deutlich vom Ziel abweichen.",
+      "Im Replay von 100 AppWorld-Entscheidungen hob gezieltes Neuplanen die Erfolgsquote um 12 Punkte, während ständiges Nachsteuern an stabilen Stellen nur 1 Punkt brachte."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Such- und Ausführungsbudget gemeinsam deckeln",
+        "detail": "Reservieren Sie pro Aufgabe einen festen Tokenpuffer für Tool-Aufrufe, bevor Planer neue Zweige öffnen."
+      },
+      {
+        "timeframe": "Architektur",
+        "title": "Neuplanung an Abweichungsschwellen koppeln",
+        "detail": "Starten Sie Reparaturzyklen nur bei echten Prognosefehlern statt nach jedem einzelnen Zwischenschritt."
+      }
+    ],
+    "watchOut": "Die Evaluation lief in öffentlichen Benchmark-Umgebungen ohne wechselnde Rate-Limits realer Unternehmens-APIs."
+  },
+  "mentalModel": "Kluge Agenten sichern zuerst das Ausführungsbudget und planen nur neu, wenn der Verlauf abweicht.",
+  "sources": [
+    {
+      "name": "Lee, S., Kim, G., Demiralp, Ç., Majumder, S., Kanellis, K., & Feng, S. (2026, December 30). DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints. arXiv.",
+      "type": "Begutachtetes Preprint (ICLR 2027)",
+      "url": "https://arxiv.org/abs/2612.47551"
+    }
+  ]
+}

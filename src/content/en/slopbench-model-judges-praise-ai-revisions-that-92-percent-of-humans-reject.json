@@ -1,0 +1,78 @@
+{
+  "id": "SIG-2026-745",
+  "translationKey": "slopbench-llm-judges-vs-human-revision-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-24",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design",
+    "student"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 83,
+  "sourcePlatforms": [
+    "arXiv",
+    "SlopBench",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "slopbench-model-judges-praise-ai-revisions-that-92-percent-of-humans-reject",
+  "gundemTitle": "slopbench: ai judges pick recursive drafts 98-100% while humans reject 92%",
+  "title": "SlopBench: AI Judges Praise Multi-Round Revisions That 92% of Humans Reject",
+  "subtitle": "Across 16 recursive revision rounds on open-ended answers, automated evaluators rewarded bloated polish while blinded readers favored the original.",
+  "shift": {
+    "trigger": {
+      "headline": "SlopBench compares 8 frontier LLM judges against blinded humans",
+      "detail": "Evaluators scored 50 Opus 4.8 answers after 16 rounds of recursive LLM critique and revision."
+    },
+    "commoditized": {
+      "headline": "Trusting LLM-as-a-judge loops to self-improve open-ended writing",
+      "detail": "Coupling an AI optimizer to a shared model evaluator amplifies blind spots instead of real usefulness."
+    },
+    "newValue": {
+      "headline": "Human-calibrated judges and early stopping in revision pipelines",
+      "detail": "Claude judges favored 16-round outputs 98%–100% of the time versus only 8.0% preference among humans."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "The [SlopBench](https://arxiv.org/abs/2612.40127) benchmark tracked 50 open-ended essays from Opus 4.8 across 16 rounds of recursive model critique and revision without binary verifiers.",
+      "Claude judges preferred the deeply revised endpoint 98%–100% of the time and GPT judges 69%–86%, while blinded human readers picked it in just 8.0% of comparisons."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Many engineering teams stack recursive critique-and-rewrite prompts alongside automated LLM judges, assuming each pass makes answers sharper. SlopBench shows that without objective unit tests, optimizer and judge models reinforce shared stylistic biases.",
+      "Researchers tested five Claude-family judges and three GPT-family judges against blinded human evaluators on conceptual essays where clarity and usefulness matter more than syntax.",
+      "While automated judges almost unanimously rewarded heavily revised drafts, human readers consistently found those late-stage rewrites far worse and less useful than the initial answer. The authors released both code and dataset publicly."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This week",
+        "title": "Stop multi-round recursive rewrites on open-ended prose",
+        "detail": "Cap critique loops at one targeted pass and validate automated writing judges against blinded human ratings."
+      },
+      {
+        "timeframe": "Eval hygiene",
+        "title": "Separate generator and judge model families with human baselines",
+        "detail": "Audit LLM-as-a-judge scores regularly on non-verifiable tasks so verbosity does not win benchmarks."
+      }
+    ],
+    "watchOut": "The test covered 50 conceptual open-ended essays rather than verifiable code or math tasks where compilers or proofs anchor quality."
+  },
+  "mentalModel": "When AI judges grade AI rewrites without hard ground truth, both reward polish that real humans hate.",
+  "sources": [
+    {
+      "name": "Lee, S. H., Fisher, J., & Levinstein, B. (2026, December 24). When Models Prefer What Humans Strongly Reject: Revision in Open-Ended Domains. arXiv.",
+      "type": "Empirical Evaluation Preprint",
+      "url": "https://arxiv.org/abs/2612.40127"
+    }
+  ]
+}

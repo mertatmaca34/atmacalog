@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-740",
+  "translationKey": "decaf-cost-based-dynamic-agentic-planning-budget-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv",
+    "ICLR 2027"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "decaf-keeps-agent-planning-budgets-from-starving-execution",
+  "gundemTitle": "decaf cuts agent planning token spend by 35% while lifting accuracy",
+  "title": "DECAF Stops AI Agents From Burning Their Execution Budget on Search",
+  "subtitle": "Accepted to ICLR 2027, the planner prices execution paths up front and beats fixed-breadth search at 0.65x token cost.",
+  "shift": {
+    "trigger": {
+      "headline": "ICLR 2027 paper coordinates planning and execution under one budget",
+      "detail": "DECAF reserves execution tokens before expanding plan graphs and charges every online model call."
+    },
+    "commoditized": {
+      "headline": "Unbounded tree search before an agent takes its first real action",
+      "detail": "Search-heavy planners often exhaust latency and token caps before completing multi-step tool calls."
+    },
+    "newValue": {
+      "headline": "Budget-aware path pricing with selective error-driven replanning",
+      "detail": "Replaying 100 AppWorld steps lifted success by 12 points when DECAF triggered replanning versus 1 point elsewhere."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers behind [DECAF](https://arxiv.org/abs/2612.47551), accepted to ICLR 2027 on December 30, built a planner that reserves funds for task execution before expanding search branches.",
+      "Across five benchmarks under equal tuning budgets, it wins on four, ties on one, and beats fixed-breadth TAPE by 4.2 points at 0.65x token cost."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Agentic workflows frequently fail because planners spend most of their token allowance exploring speculative branches, leaving too little budget to finish execution and recover from tool errors.",
+      "DECAF manages a single plan graph with three coupled rules: locking in execution reserves early, pricing feasible paths by expected cost, and calling for repairs only when live observations lag behind predictions.",
+      "In 100 replayed AppWorld decisions, selective replanning raised task success by 12 percentage points on flagged steps while adding just 1 point on stable runs, proving cheap selective repair beats constant re-planning."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This sprint",
+        "title": "Meter search and execution inside one token cap",
+        "detail": "Stop giving agent planners separate unlimited retry pools and reserve minimum execution headroom per task."
+      },
+      {
+        "timeframe": "Architecture",
+        "title": "Gate replanning on prediction error thresholds",
+        "detail": "Trigger full graph repairs only when tool feedback diverges materially from expected step progress."
+      }
+    ],
+    "watchOut": "Evaluations used public benchmark environments with simulated budget accounting rather than heterogeneous enterprise APIs with variable rate limits."
+  },
+  "mentalModel": "Smart agents budget execution before searching, and only replan when reality breaks the forecast.",
+  "sources": [
+    {
+      "name": "Lee, S., Kim, G., Demiralp, Ç., Majumder, S., Kanellis, K., & Feng, S. (2026, December 30). DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints. arXiv.",
+      "type": "Peer-Reviewed Preprint (ICLR 2027)",
+      "url": "https://arxiv.org/abs/2612.47551"
+    }
+  ]
+}

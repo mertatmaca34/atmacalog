@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-744",
+  "translationKey": "moganocr-tr-turkish-ocr-benchmark-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-25",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv",
+    "TurkishOCR-Bench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "moganocr-tr-lifts-2b-turkish-ocr-score-from-51-to-89-9",
+  "gundemTitle": "moganocr-tr lifts 2b turkish document ocr score from 51.0 to 89.9",
+  "title": "MoganOCR-TR Lifts Open 2B Turkish Document Parsing From 51.0 to 89.9",
+  "subtitle": "A new 488-page benchmark shows 41% of Turkish character errors create valid wrong words that standard spellcheckers miss.",
+  "shift": {
+    "trigger": {
+      "headline": "Open 2B VLM and 488-page TurkishOCR-Bench release publicly",
+      "detail": "Fine-tuned Qwen3.5-2B on 357,763 samples turns scans into Markdown with HTML tables and LaTeX."
+    },
+    "commoditized": {
+      "headline": "Using aggregate edit-distance scores or English spellcheckers to judge OCR",
+      "detail": "Swapping Turkish diacritics creates real dictionary words in 41% of errors while barely denting average scores."
+    },
+    "newValue": {
+      "headline": "Page-level unit tests across text, tables, and formulas",
+      "detail": "MoganOCR-TR ranked fourth among 18 models and second on text, trailing GPT-6.1 Sol at 96.2."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Released December 25, [MoganOCR-TR](https://arxiv.org/abs/2612.41708) fine-tunes Qwen3.5-2B on 357,763 mostly Turkish samples to parse degraded pages, handwriting, tables, and formulas into structured Markdown.",
+      "Evaluated on the 488-page TurkishOCR-Bench, it lifts scores from 51.0 to 89.9, while showing 41% of Turkish character mistakes produce valid wrong words spellcheckers miss."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Small open OCR models frequently fail on Turkish letters, cursive handwriting, and faded scans, yet traditional edit-distance metrics mask the damage. On a 2,000-character page, 32 wrong letters trim the score by just 1.6 points while corrupting meaning.",
+      "Three human annotators checked 488 difficult pages across 368 documents in 10 categories word by word to create TurkishOCR-Bench, combining automated unit tests with correction-effort estimates across text, tables, and formulas.",
+      "Across 18 tested models, GPT-6.1 Sol led at 96.2 while open-weight 2B MoganOCR-TR reached 89.9, ranking fourth overall and second on text."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This sprint",
+        "title": "Replace character-distance OCR checks with dictionary-aware tests",
+        "detail": "Audit non-English document pipelines for valid-word diacritic swaps that pass standard spellcheckers."
+      },
+      {
+        "timeframe": "Local OCR",
+        "title": "Test MoganOCR-TR weights for Turkish PDFs and tables",
+        "detail": "Benchmark the open 2B model against hosted APIs on degraded scans and LaTeX-heavy archives."
+      }
+    ],
+    "watchOut": "The model and benchmark target Turkish document structure and diacritics, so gains do not generalize automatically to unrelated scripts."
+  },
+  "mentalModel": "Aggregate edit distance hides diacritic swaps that silently turn real words into other real words.",
+  "sources": [
+    {
+      "name": "Yilmaz, F., Tasdemir, H. A., & Gozay, M. F. (2026, December 25). MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing. arXiv.",
+      "type": "Open Model & Benchmark Preprint",
+      "url": "https://arxiv.org/abs/2612.41708"
+    }
+  ]
+}
