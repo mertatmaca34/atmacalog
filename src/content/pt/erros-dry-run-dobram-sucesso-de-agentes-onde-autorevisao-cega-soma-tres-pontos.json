@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-761",
+  "translationKey": "pre-execution-dry-run-checks-tool-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "BFCL"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Liu, Y., Zhang, Z., Zhou, K., Yu, X., Pan, C., & Cao, J. (2026, December 30). When a second look helps tool-using agents: Timing and information in pre-execution checks. arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.48948v1"
+    }
+  ],
+  "lang": "pt",
+  "slug": "erros-dry-run-dobram-sucesso-de-agentes-onde-autorevisao-cega-soma-tres-pontos",
+  "gundemTitle": "erros dry-run dobram acerto de agentes onde revisao cega soma tres pontos",
+  "title": "Erros de dry-run dobram sucesso de agentes onde autorrevisão cega soma apenas três pontos",
+  "subtitle": "Experimentos controlados com cinco modelos abertos mostram que agentes precisam ver rejeições reais antes de agir, não avisos genéricos.",
+  "shift": {
+    "trigger": {
+      "headline": "Estudo isola momento e informação em checagens pré-execução",
+      "detail": "Cinco modelos abertos foram testados de forma randomizada em BFCL e tau-bench."
+    },
+    "commoditized": {
+      "headline": "Prompts genéricos pedindo para o modelo revisar a chamada",
+      "detail": "Parar em uma chamada errada sem novo retorno rendeu só 3 pontos no BFCL."
+    },
+    "newValue": {
+      "headline": "Endpoints de dry-run que expõem erros reais de rejeição",
+      "detail": "Mostrar a falha antecipada levou o Qwen3-8B de 18,1% para 39,3% no BFCL."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um [estudo controlado de 30 de dezembro](https://arxiv.org/abs/2612.48948v1) avaliou cinco modelos abertos no BFCL e no tau-bench para separar quando uma revisão prévia ajuda de fato e qual dado precisa aparecer.",
+      "Pedir ao agente para reavaliar uma chamada errada sem retorno externo somou apenas 3 pontos no BFCL, enquanto exibir antes o erro de rejeição da ferramenta elevou o Qwen3-8B de 18,1% para 39,3%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O momento pesa bastante: checar antes do primeiro erro ajuda muito mais do que tentar corrigir depois. Ainda assim, pausar no erro não basta por si só, pois substituir chamadas erradas deu ganho de 39 pontos contra só 3 quando a checagem não trazia pista nova.",
+      "Quando o ambiente rejeitaria a operação, antecipar a mensagem de erro elevou o desempenho sem ajustes extras no ToolSandbox e em dois de três domínios do tau-2-bench. Já quando uma chamada errada roda sem gerar erro, nenhum sinal de autorrevisão testado ajudou de forma consistente."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Este sprint",
+        "title": "Criar modo dry-run para ferramentas de alto impacto",
+        "detail": "Devolver erros claros de esquema e estado antes de alterar registros reais."
+      },
+      {
+        "timeframe": "Próximo mês",
+        "title": "Cortar turnos cegos de reflexão em loops de agentes",
+        "detail": "Trocar prompts genéricos de revisão por checagem determinística logo na primeira chamada."
+      }
+    ],
+    "watchOut": "Os testes cobrem cinco modelos abertos, e falhas silenciosas aceitas sem erro pela API continuam passando sem aviso."
+  },
+  "mentalModel": "Agentes raramente acham erros olhando a própria chamada; precisam da mensagem real de rejeição de um dry-run."
+}

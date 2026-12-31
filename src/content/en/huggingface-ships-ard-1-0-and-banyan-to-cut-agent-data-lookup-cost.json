@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-760",
+  "translationKey": "huggingface-ard-1-0-banyan-open-data-discovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "MCP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Smith, S., & Guha, R. V. (2026, December 30). Agentic Resource Discovery 1.0 and Banyan: Connecting agents to the world’s open data. Hugging Face Blog.",
+      "type": "Official Engineering Release",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery"
+    }
+  ],
+  "lang": "en",
+  "slug": "huggingface-ships-ard-1-0-and-banyan-to-cut-agent-data-lookup-cost",
+  "gundemTitle": "huggingface ships ard 1.0 and banyan cutting agent data lookup time by 65%",
+  "title": "Hugging Face Ships ARD 1.0 and Banyan to Cut Agent Data Lookup Cost by Half",
+  "subtitle": "Instead of stuffing thousands of API schemas into context, agents query lightweight Markdown variable cards and fetch live numbers directly.",
+  "shift": {
+    "trigger": {
+      "headline": "Hugging Face stabilizes ARD 1.0 and launches Banyan over MCP",
+      "detail": "Banyan indexes 125,000+ public variables from SEC EDGAR, Census, World Bank, and Eurostat."
+    },
+    "commoditized": {
+      "headline": "Hardcoding connectors or scraping stale data tables into prompts",
+      "detail": "Agents waste turns hunting publisher schemas and burn extra input tokens across retries."
+    },
+    "newValue": {
+      "headline": "Runtime discovery via Markdown variable cards and live fetches",
+      "detail": "Live lookup cut wall time 65% and inference cost 50% across 720 test runs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Hugging Face released [Agentic Resource Discovery (ARD) 1.0 and Banyan](https://huggingface.co/blog/agentic-resource-discovery) on December 30, giving AI agents a shared MCP and HTTP endpoint to discover datasets, skills, and tools at runtime.",
+      "Banyan describes more than 125,000 public indicators in plain Markdown using the Open Knowledge Format (OKF), cutting multi-step data lookup wall time by 65% and inference cost by 50% in Hugging Face testing."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Rather than copying raw tables into a vector store, Banyan serves compact OKF variable cards containing the publisher API template, unit metadata, and filing caveats. On SEC EDGAR queries, for example, the card tells the agent how to zero-pad CIK numbers and filter fiscal-year filings before calling the official endpoint directly.",
+      "Across 18 multi-step public-data questions run five times per model (720 attempts per setup), adding ARD discovery cut average wall time from 130.8s to 45.9s. Uncached and output tokens fell from 41.2k to 18.3k (with 83% fewer cumulative input tokens), dropping average inference cost from 4.30 cents to 2.15 cents.",
+      "Organizations can run the same ARD 1.0 protocol inside private networks by generating OKF cards from internal data warehouses with per-caller permissions."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Test Banyan MCP endpoint against custom data connectors",
+        "detail": "Connect https://huggingface-banyan-search.hf.space/mcp in your agent client to compare token spend against hardcoded tool schemas."
+      },
+      {
+        "timeframe": "Next Sprint",
+        "title": "Generate OKF Markdown cards for internal warehouse tables",
+        "detail": "Expose schema caveats and query templates behind an internal ARD endpoint instead of dumping full DDL into prompts."
+      }
+    ],
+    "watchOut": "Benchmark gains reflect Hugging Face’s 18-question public-data suite, and real reliability still depends on upstream publisher APIs staying reachable."
+  },
+  "mentalModel": "Shipping lightweight schema cards with API caveats beats stuffing huge tool catalogs or stale data copies into agent prompts."
+}

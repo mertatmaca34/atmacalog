@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-761",
+  "translationKey": "pre-execution-dry-run-checks-tool-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "BFCL"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Liu, Y., Zhang, Z., Zhou, K., Yu, X., Pan, C., & Cao, J. (2026, December 30). When a second look helps tool-using agents: Timing and information in pre-execution checks. arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.48948v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "erreurs-dry-run-doublent-reussite-agents-face-autorelecture-aveugle",
+  "gundemTitle": "les erreurs dry-run doublent le succes d outils contre 3 points en relecture aveugle",
+  "title": "Les erreurs en simulation doublent le succès des agents là où la relecture aveugle gagne trois points",
+  "subtitle": "Des essais contrôlés sur cinq modèles ouverts montrent qu’un agent a besoin du vrai motif de rejet avant exécution, pas d’une simple relance.",
+  "shift": {
+    "trigger": {
+      "headline": "Une étude isole le moment et le contenu des vérifications préalables",
+      "detail": "Cinq modèles ouverts ont été évalués de façon randomisée sur BFCL et tau-bench."
+    },
+    "commoditized": {
+      "headline": "Consignes génériques demandant à l’agent de se relire",
+      "detail": "Suspendre un mauvais appel sans information neuve n’ajoute que 3 points sur BFCL."
+    },
+    "newValue": {
+      "headline": "Appels à blanc renvoyant les erreurs de rejet réelles",
+      "detail": "Afficher l’erreur avant exécution fait passer Qwen3-8B de 18,1 % à 39,3 % sur BFCL."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une [étude contrôlée du 30 décembre](https://arxiv.org/abs/2612.48948v1) a testé cinq modèles ouverts sur BFCL et tau-bench pour mesurer quand une vérification préalable aide vraiment un agent à outils.",
+      "Demander au modèle de revérifier un appel erroné sans signal neuf ne rapporte que 3 points sur BFCL, alors que lui montrer à l’avance le message d’erreur de l’outil fait passer Qwen3-8B de 18,1 % à 39,3 %."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Le moment compte d’abord : vérifier avant la première erreur aide nettement plus qu’après. Mais s’arrêter au mauvais appel ne suffit pas : remplacer les appels faux ajoute 39 points là où une pause muette n’en gagne que 3.",
+      "Quand l’outil s’apprête à rejeter une requête, transmettre ce message d’erreur par simulation améliore sans ajustement les scores sur ToolSandbox et deux des trois domaines de tau-2-bench. À l’inverse, si un mauvais appel passe sans erreur, aucun indice d’autocritique testé n’a aidé de façon fiable."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Ce sprint",
+        "title": "Ajouter un mode simulation sur les outils sensibles",
+        "detail": "Renvoyer les rejets de schéma et d’état avant toute écriture en production."
+      },
+      {
+        "timeframe": "Mois prochain",
+        "title": "Retirer les boucles d’autocritique aveugles",
+        "detail": "Remplacer les invites génériques de relecture par un contrôle déterministe dès le premier appel."
+      }
+    ],
+    "watchOut": "L’expérience porte sur cinq modèles ouverts ; les erreurs silencieuses acceptées par l’API échappent encore à ce filtre."
+  },
+  "mentalModel": "Un agent corrige rarement ses appels en se relisant seul ; il lui faut le vrai message de rejet d’une simulation."
+}

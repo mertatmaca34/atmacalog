@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-761",
+  "translationKey": "pre-execution-dry-run-checks-tool-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "BFCL"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Liu, Y., Zhang, Z., Zhou, K., Yu, X., Pan, C., & Cao, J. (2026, December 30). When a second look helps tool-using agents: Timing and information in pre-execution checks. arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.48948v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "controlled-tool-study-dry-run-errors-double-agent-success-over-self-checks",
+  "gundemTitle": "dry-run error previews double qwen3-8b tool success while blind self-checks add 3 points",
+  "title": "Dry-Run Tool Errors Double Agent Success Where Blind Self-Checks Add Three Points",
+  "subtitle": "Controlled runs across five open models show agents need real rejection errors before execution, not generic prompts to double-check.",
+  "shift": {
+    "trigger": {
+      "headline": "Controlled study isolates timing and feedback in tool checks",
+      "detail": "Researchers randomized pre-execution checks across five open models on BFCL and tau-bench."
+    },
+    "commoditized": {
+      "headline": "Generic \"review your tool call before running\" prompts",
+      "detail": "Checking a wrong call without external signal added just 3 percentage points on BFCL."
+    },
+    "newValue": {
+      "headline": "Dry-run tool endpoints returning explicit rejection errors",
+      "detail": "Previewing rejection messages lifted Qwen3-8B BFCL accuracy from 18.1% to 39.3%."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A [December 30 controlled study](https://arxiv.org/abs/2612.48948v1) tested five open-weight models on BFCL and tau-bench to separate when pre-execution checks help from what information they must show.",
+      "Asking an agent to re-check a flawed call without new feedback lifted BFCL success by just 3 points, while showing the tool’s rejection error in advance pushed Qwen3-8B from 18.1% to 39.3%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Timing mattered sharply: a second look helps before the first bad tool call and delivers far less value once an agent has already wandered off path. Yet simply pausing at the wrong call is not enough on its own, because replacing wrong calls raised BFCL scores by 39 points whereas an uninformative pause added only 3.",
+      "When the underlying environment would reject a call, surfacing its validation error before execution transferred reliably to ToolSandbox and two of three tau-2-bench domains without retraining. By contrast, when a bad call executes silently with no error, none of the deployable self-check cues helped reliably across models."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Sprint",
+        "title": "Expose dry-run validation on high-stakes agent tools",
+        "detail": "Return clear schema and state rejection errors from a check mode before mutating production records."
+      },
+      {
+        "timeframe": "Next Month",
+        "title": "Remove redundant blind reflection turns in tool loops",
+        "detail": "Replace generic \"are you sure?\" critique prompts with deterministic parameter checks on the first tool call."
+      }
+    ],
+    "watchOut": "Results come from five open-weight models on tool benchmarks, and silent logic errors that pass API validation still slip past pre-execution checks."
+  },
+  "mentalModel": "Tool-using agents rarely catch mistakes by staring at their own call; they need deterministic dry-run rejection errors."
+}

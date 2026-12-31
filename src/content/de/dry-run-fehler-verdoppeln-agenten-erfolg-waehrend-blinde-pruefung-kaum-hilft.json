@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-761",
+  "translationKey": "pre-execution-dry-run-checks-tool-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "BFCL"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Liu, Y., Zhang, Z., Zhou, K., Yu, X., Pan, C., & Cao, J. (2026, December 30). When a second look helps tool-using agents: Timing and information in pre-execution checks. arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.48948v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "dry-run-fehler-verdoppeln-agenten-erfolg-waehrend-blinde-pruefung-kaum-hilft",
+  "gundemTitle": "dry-run fehlermeldungen verdoppeln erfolg bei tool-agenten gegenueber blinder pruefung",
+  "title": "Dry-Run-Fehlermeldungen verdoppeln Tool-Erfolg, während blinde Selbstprüfung drei Punkte bringt",
+  "subtitle": "Kontrollierte Versuche mit fünf offenen Modellen zeigen: Agenten brauchen echte Ablehnungsgründe vorab statt allgemeiner Prüf-Prompts.",
+  "shift": {
+    "trigger": {
+      "headline": "Studie trennt Zeitpunkt und Inhalt von Pre-Execution-Checks",
+      "detail": "Fünf offene Modelle wurden randomisiert auf BFCL und tau-bench getestet."
+    },
+    "commoditized": {
+      "headline": "Pauschale Prompts wie \"prüfe deinen Aufruf noch einmal\"",
+      "detail": "Ein zweiter Blick ohne neue Daten hob BFCL-Werte nur um 3 Punkte."
+    },
+    "newValue": {
+      "headline": "Dry-Run-Endpunkte mit konkreten Fehlermeldungen",
+      "detail": "Vorab gezeigte Ablehnungen steigerten Qwen3-8B auf BFCL von 18,1 % auf 39,3 %."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Eine [kontrollierte Studie vom 30. Dezember](https://arxiv.org/abs/2612.48948v1) prüfte fünf offene Modelle auf BFCL und tau-bench, um den Nutzen von Vorab-Checks vor Tool-Aufrufen sauber zu messen.",
+      "Ein blinder zweiter Blick ohne Zusatzinfo brachte nur 3 Punkte mehr auf BFCL, während das Vorab-Anzeigen echter System-Fehlermeldungen Qwen3-8B von 18,1 % auf 39,3 % verdoppelte."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Entscheidend ist zuerst der Zeitpunkt: Ein Check hilft vor dem ersten falschen Tool-Aufruf und danach kaum noch. Doch reines Innehalten genügt nicht, denn das direkte Korrigieren falscher Aufrufe brachte 39 Punkte Plus gegenüber nur 3 Punkten ohne Rückmeldung.",
+      "Lehnt das Zielsystem einen Aufruf ab, übertrug sich das Vorab-Anzeigen der Fehlermeldung unverändert auf ToolSandbox und zwei von drei tau-2-bench-Domänen. Läuft ein falscher Aufruf dagegen fehlerfrei durch, half keines der getesteten Selbstprüfungs-Signale zuverlässig."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Dieser Sprint",
+        "title": "Dry-Run-Prüfung für sensible Tool-APIs anbieten",
+        "detail": "Klare Schema- und Statusfehler vor der eigentlichen Ausführung zurückgeben."
+      },
+      {
+        "timeframe": "Nächster Monat",
+        "title": "Blinde Reflexionsschleifen aus Tool-Loops streichen",
+        "detail": "Generische Rückfragen durch deterministische Vorab-Validierung vor dem ersten Aufruf ersetzen."
+      }
+    ],
+    "watchOut": "Getestet wurden fünf offene Modelle; stille Logikfehler ohne API-Ablehnung bleiben weiter unentdeckt."
+  },
+  "mentalModel": "Tool-Agenten finden eigene Fehler kaum durch Selbstbetrachtung, sondern erst durch harte Dry-Run-Fehlermeldungen."
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-760",
+  "translationKey": "huggingface-ard-1-0-banyan-open-data-discovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Hugging Face",
+    "MCP"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Smith, S., & Guha, R. V. (2026, December 30). Agentic Resource Discovery 1.0 and Banyan: Connecting agents to the world’s open data. Hugging Face Blog.",
+      "type": "Official Engineering Release",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery"
+    }
+  ],
+  "lang": "fr",
+  "slug": "huggingface-lance-ard-1-0-et-banyan-reduit-cout-donnees-agents",
+  "gundemTitle": "huggingface lance ard 1.0 et banyan et coupe de 65 % le temps de requete",
+  "title": "Hugging Face lance ARD 1.0 et Banyan pour diviser par deux le coût des requêtes de données",
+  "subtitle": "Au lieu d’injecter des milliers de schémas dans le contexte, les agents lisent des fiches Markdown légères et interrogent les sources en direct.",
+  "shift": {
+    "trigger": {
+      "headline": "Hugging Face fige ARD 1.0 et ouvre Banyan en MCP",
+      "detail": "Le service indexe plus de 125 000 variables publiques (SEC EDGAR, US Census, Banque mondiale, Eurostat)."
+    },
+    "commoditized": {
+      "headline": "Coder des connecteurs figés ou copier des tables dans les prompts",
+      "detail": "Les agents gaspillaient des tours et des jetons à deviner la structure de chaque API."
+    },
+    "newValue": {
+      "headline": "Découverte à la volée via fiches OKF en Markdown",
+      "detail": "Sur 720 essais, le temps d’exécution chute de 65 % et le coût d’inférence de 50 %."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Hugging Face a publié le 30 décembre [Agentic Resource Discovery (ARD) 1.0 et Banyan](https://huggingface.co/blog/agentic-resource-discovery), un protocole MCP et HTTP permettant aux agents de découvrir dynamiquement outils, compétences et jeux de données.",
+      "Banyan décrit plus de 125 000 indicateurs publics au format Markdown OKF, réduisant de 65 % le temps total d’exécution et de 50 % le coût d’inférence lors des essais."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Plutôt que de dupliquer des tables brutes, Banyan fournit des fiches OKF contenant le modèle d’URL officiel, les unités et les pièges connus du producteur. Sur SEC EDGAR, l’agent sait aussitôt comment formater un identifiant ou filtrer un exercice avant d’appeler la source originale.",
+      "Sur 18 questions publiques en plusieurs étapes (720 tentatives par configuration), la découverte a ramené le temps moyen de 130,8 à 45,9 secondes. Les jetons non mis en cache et générés sont passés de 41,2k à 18,3k (83 % de jetons d’entrée cumulés en moins), abaissant le coût moyen de 4,30 à 2,15 cents.",
+      "Les organisations peuvent déployer ARD 1.0 en interne sur leurs entrepôts de données tout en conservant le contrôle d’accès par utilisateur."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Tester le serveur MCP Banyan face aux connecteurs actuels",
+        "detail": "Brancher https://huggingface-banyan-search.hf.space/mcp pour comparer l’usage de jetons aux schémas codés en dur."
+      },
+      {
+        "timeframe": "Prochain sprint",
+        "title": "Produire des fiches OKF pour vos tables internes clés",
+        "detail": "Exposer gabarits et mises en garde derrière un catalogue ARD interne au lieu d’alourdir les prompts."
+      }
+    ],
+    "watchOut": "Les gains mesurés portent sur un jeu de 18 questions conçu par Hugging Face et restent tributaires de la disponibilité des APIs sources."
+  },
+  "mentalModel": "Des fiches légères décrivant comment interroger la source valent mieux que d’encombrer le contexte avec des milliers d’outils."
+}

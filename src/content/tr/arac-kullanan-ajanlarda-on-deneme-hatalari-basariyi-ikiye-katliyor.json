@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-761",
+  "translationKey": "pre-execution-dry-run-checks-tool-agents-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "BFCL"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Liu, Y., Zhang, Z., Zhou, K., Yu, X., Pan, C., & Cao, J. (2026, December 30). When a second look helps tool-using agents: Timing and information in pre-execution checks. arXiv.",
+      "type": "Research Preprint",
+      "url": "https://arxiv.org/abs/2612.48948v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "arac-kullanan-ajanlarda-on-deneme-hatalari-basariyi-ikiye-katliyor",
+  "gundemTitle": "arac cagrilarinda on deneme hatasi gostermek ajan basarisini ikiye katladi",
+  "title": "Araç kullanan ajanlarda ön deneme hataları başarıyı ikiye katladı, kör kontrol 3 puanda kaldı",
+  "subtitle": "Beş açık modelle yapılan kontrollü deneyler, ajanların genel öz eleştiri istemleri yerine işlem öncesi gerçek sistem reddi görmeye ihtiyaç duyduğunu gösterdi.",
+  "shift": {
+    "trigger": {
+      "headline": "Kontrollü çalışma araç kontrollerinin zamanını ve içeriğini ayırdı",
+      "detail": "Beş açık ağırlıklı model BFCL ve tau-bench üzerinde rastgeleleştirilmiş testlerden geçti."
+    },
+    "commoditized": {
+      "headline": "Ajanlara genel ifadelerle kendini tekrar kontrol et demek",
+      "detail": "Yeni bilgi vermeden durdurmak BFCL puanını yalnızca 3 puan artırdı."
+    },
+    "newValue": {
+      "headline": "Gerçek ret mesajını önceden dönen ön deneme (dry-run) uç noktaları",
+      "detail": "Ön deneme hatasını göstermek Qwen3-8B'nin BFCL başarısını %18,1'den %39,3'e çıkardı."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "30 Aralık'ta yayımlanan [kontrollü bir araştırma](https://arxiv.org/abs/2612.48948v1), beş açık ağırlıklı modeli BFCL ve tau-bench üzerinde sınayarak araç çağrısı öncesi ikinci kontrolün ne zaman işe yaradığını ölçtü.",
+      "Ajana ek bilgi vermeden hatalı çağrıyı yeniden düşündürtmek başarıyı sadece 3 puan artırırken, sistemin vereceği ret hatasını önceden göstermek Qwen3-8B'yi %18,1'den %39,3'e taşıdı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Zamanlama belirleyici rol oynuyor: kontrol ilk hatadan önce yapıldığında fayda sağlıyor, hata olduktan sonra etkisi hızla düşüyor. Ancak yanlış çağrıda yalnızca durmak da yetmiyor; hatalı çağrıyı doğrudan düzeltmek 39 puan kazandırırken bilgisiz duraksama 3 puanda kalıyor.",
+      "Araç ortamı bir çağrıyı reddedecekse bu hata mesajını çalıştırmadan önce göstermek, ek eğitim olmadan ToolSandbox ve tau-2-bench alanlarının üçte ikisinde başarıyı yukarı çekti. Buna karşılık yanlış çağrı hata vermeden sessizce çalışıyorsa, test edilen hiçbir öz kontrol ipucu modeller arasında tutarlı fayda sağlamadı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Sprint",
+        "title": "Kritik araçlara ön deneme (dry-run) doğrulaması ekleyin",
+        "detail": "Gerçek kayıtları değiştirmeden önce şema ve durum ret hatalarını ajana geri döndürün."
+      },
+      {
+        "timeframe": "Gelecek Ay",
+        "title": "Kör öz eleştiri turlarını araç döngülerinden çıkarın",
+        "detail": "Genel \"emin misin?\" istemleri yerine ilk çağrıda deterministik parametre kontrolü çalıştırın."
+      }
+    ],
+    "watchOut": "Deneyler beş açık modelle sınırlı ve API'nin sessizce kabul ettiği mantık hataları ön deneme kontrolünden yine geçebiliyor."
+  },
+  "mentalModel": "Ajanlar kendi çağrısına bakarak hatayı nadiren yakalar; gerçek sonucu değiştiren şey ön deneme ret mesajıdır."
+}
