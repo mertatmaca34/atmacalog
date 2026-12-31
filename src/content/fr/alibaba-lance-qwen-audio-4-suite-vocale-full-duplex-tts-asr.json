@@ -1,0 +1,112 @@
+{
+  "id": "SIG-2026-752",
+  "translationKey": "alibaba-releases-qwen-audio-4-voice-suite-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Alibaba Cloud Model Studio",
+    "Artificial Analysis"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Alibaba Cloud. (2026, December 30). Qwen-Audio-4-Live, Qwen-Audio-4-TTS, and Qwen-Audio-4-ASR documentation. Alibaba Cloud Model Studio.",
+      "type": "Official Technical Documentation",
+      "url": "https://help.aliyun.com/en/model-studio/qwen-audio-4-live"
+    },
+    {
+      "name": "Alibaba Cloud. (2026, December 30). Model Studio billing and pricing reference. Alibaba Cloud.",
+      "type": "Official Pricing Reference",
+      "url": "https://help.aliyun.com/en/model-studio/model-pricing"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December 31). Text-to-speech and speech-to-speech leaderboards. Artificial Analysis.",
+      "type": "Independent Benchmark Leaderboard",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+  ],
+  "lang": "fr",
+  "slug": "alibaba-lance-qwen-audio-4-suite-vocale-full-duplex-tts-asr",
+  "gundemTitle": "alibaba lance qwen-audio-4 et prend la tete du classement tts",
+  "title": "Alibaba lance Qwen-Audio-4 : trois API vocales en tête du classement TTS",
+  "subtitle": "La suite sépare la parole en temps réel du raisonnement en arrière-plan et prend la première place de l’arène TTS.",
+  "verdict": {
+    "score": "1370 TTS · 89 Live",
+    "label": "Repères AA Voix et TTS",
+    "summary": "Qwen-Audio-4-TTS domine le classement TTS avec 1370 Elo, et Qwen-Audio-4-Live atteint 89 Elo à 2,34 $/h.",
+    "comparisons": [
+      {
+        "metric": "AA TTS Arena Elo",
+        "candidate": "1370 (#1)",
+        "baseline": "Voxtral 3.1 TTS: 1346"
+      },
+      {
+        "metric": "AA Speech-to-Speech",
+        "candidate": "89 (#5 · $2.34/hr)",
+        "baseline": "GPT-Live-1.2: 88 ($7.50/hr)"
+      },
+      {
+        "metric": "Latence vocale",
+        "candidate": "1,76 s",
+        "baseline": "Gemini Live 1: 0,55 s"
+      },
+      {
+        "metric": "Tarif Alibaba Cloud",
+        "candidate": "0,003 CNY/s · 1,4/10k",
+        "baseline": "Qwen-3.1-Live: 0,00333 CNY/s"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Alibaba scinde l’audio en trois API spécialisées",
+      "detail": "Live gère le dialogue full-duplex, TTS couvre 138 langues et ASR transcrit 153 langues avec identification des locuteurs."
+    },
+    "commoditized": {
+      "headline": "Bots vocaux figés pendant les appels d’outils",
+      "detail": "Les architectures monolithiques imposaient de longs silences dès qu’une requête backend devait aboutir."
+    },
+    "newValue": {
+      "headline": "Dissocier parole frontale et raisonnement arrière",
+      "detail": "Un modèle vocal gère les interruptions pendant que le modèle arrière exécute les tâches, avec un mode veille à demi-tarif."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Alibaba Cloud a lancé le 30 décembre la gamme [Qwen-Audio-4](https://help.aliyun.com/en/model-studio/qwen-audio-4-live) à Pékin et Singapour, en séparant dialogue en direct, synthèse et transcription dans trois API distinctes.",
+      "Sur [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models), Qwen-Audio-4-TTS prend la première place à 1370 Elo, tandis que le modèle conversationnel se classe cinquième pour environ un tiers du tarif horaire de GPT-Live-1.2."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Qwen-Audio-4-Live associe un modèle vocal frontal à un modèle de raisonnement en arrière-plan pour permettre les interruptions, ajouts ou annulations en cours d’exécution. Les sessions mises en pause basculent vers un tarif de veille divisé par deux.",
+      "Côté synthèse et reconnaissance, TTS dissocie timbre et style sur 138 langues et 24 dialectes, et ASR étiquette les locuteurs sur 153 langues. Contrairement aux modèles texte ouverts d’Alibaba, ces trois services restent des API propriétaires."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Tester le passage explicite en veille sur les appels longs",
+        "detail": "Couper le micro ne suffit pas à réduire la facture ; appelez session.paused dès qu’une session reste inactive."
+      },
+      {
+        "timeframe": "Prochain Sprint",
+        "title": "Mesurer la latence face aux concurrents sous la seconde",
+        "detail": "Comparez les 1,76 s de réponse aux 0,55 s de Gemini Live 1 avant de migrer des dialogues très interactifs."
+      }
+    ],
+    "watchOut": "Aucun poids ouvert n’est publié, et les jetons du modèle arrière ainsi que les silences en ASR sont facturés en supplément."
+  },
+  "mentalModel": "Alibaba renonce aux poids ouverts pour dominer la synthèse TTS avec des agents vocaux plus économiques mais moins réactifs."
+}

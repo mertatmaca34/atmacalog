@@ -1,0 +1,112 @@
+{
+  "id": "SIG-2026-752",
+  "translationKey": "alibaba-releases-qwen-audio-4-voice-suite-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "Alibaba Cloud Model Studio",
+    "Artificial Analysis"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Alibaba Cloud. (2026, December 30). Qwen-Audio-4-Live, Qwen-Audio-4-TTS, and Qwen-Audio-4-ASR documentation. Alibaba Cloud Model Studio.",
+      "type": "Official Technical Documentation",
+      "url": "https://help.aliyun.com/en/model-studio/qwen-audio-4-live"
+    },
+    {
+      "name": "Alibaba Cloud. (2026, December 30). Model Studio billing and pricing reference. Alibaba Cloud.",
+      "type": "Official Pricing Reference",
+      "url": "https://help.aliyun.com/en/model-studio/model-pricing"
+    },
+    {
+      "name": "Artificial Analysis. (2026, December 31). Text-to-speech and speech-to-speech leaderboards. Artificial Analysis.",
+      "type": "Independent Benchmark Leaderboard",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+  ],
+  "lang": "tr",
+  "slug": "alibaba-qwen-audio-4-ses-ailesini-yayinladi-tts-lideri",
+  "gundemTitle": "alibaba qwen-audio-4 ses modellerini yayinladi tts siralamasinda birinci",
+  "title": "Alibaba, Qwen-Audio-4 ses ailesini yayınladı: TTS listesinde birincilik ve tam çift yönlü akış",
+  "subtitle": "Üç ayrı API olarak sunulan yeni ses modelleri, konuşmayı arka plan muhakemesinden ayırarak maliyet ve kalite dengesini değiştiriyor.",
+  "verdict": {
+    "score": "1370 TTS · 89 Live",
+    "label": "AA Ses ve Konuşma Kıyaslaması",
+    "summary": "Qwen-Audio-4-TTS 1370 Elo ile AA TTS lideri olurken, Qwen-Audio-4-Live saatlik 2,34 dolarla 89 Elo puana ulaştı.",
+    "comparisons": [
+      {
+        "metric": "AA TTS Arena Elo",
+        "candidate": "1370 (#1)",
+        "baseline": "Voxtral 3.1 TTS: 1346"
+      },
+      {
+        "metric": "AA Speech-to-Speech",
+        "candidate": "89 (#5 · $2.34/saat)",
+        "baseline": "GPT-Live-1.2: 88 ($7.50/saat)"
+      },
+      {
+        "metric": "Yanıt Gecikmesi",
+        "candidate": "1,76 sn",
+        "baseline": "Gemini Live 1: 0,55 sn"
+      },
+      {
+        "metric": "Alibaba Cloud Tarifesi",
+        "candidate": "0,003 CNY/sn · 1,4/10k",
+        "baseline": "Qwen-3.1-Live: 0,00333 CNY/sn"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Alibaba ses yığınını üç uzman API servisine böldü",
+      "detail": "Live gerçek zamanlı diyaloğu, TTS 138 dilde seslendirmeyi, ASR ise 153 dilde konuşmacı etiketli deşifreyi üstleniyor."
+    },
+    "commoditized": {
+      "headline": "Araç çağrısı beklerken donan tek katmanlı ses botları",
+      "detail": "Tek modelli yapılarda arka uç işlemi uzadığında sesli asistan konuşmayı kesip kullanıcıyı sessizlikte bekletiyordu."
+    },
+    "newValue": {
+      "headline": "Ön yüz konuşması ile arka plan muhakemesini ayırmak",
+      "detail": "Ön model kesintileri ve tonlamayı yönetirken karmaşık görevler arka modele devrediliyor; bekleme modu yarı fiyatına düşüyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Alibaba Cloud, 30 Aralık'ta [Qwen-Audio-4](https://help.aliyun.com/en/model-studio/qwen-audio-4-live) serisini Pekin ve Singapur bölgelerinde kullanıma açarak gerçek zamanlı konuşma, ses sentezi ve deşifreyi üç ayrı API servisine ayırdı.",
+      "Bağımsız [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) testlerinde Qwen-Audio-4-TTS 1370 Elo ile birinci sıraya yerleşirken, canlı diyalog modeli saatlik 2,34 dolarla GPT-Live-1.2'nin üçte bir maliyetine yakın performans verdi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Qwen-Audio-4-Live ön plandaki konuşma modelini arka plandaki muhakeme modeliyle eşleştiriyor. Böylece araç çağrıları arka planda çalışırken kullanıcı konuşmayı bölebiliyor, isteğini değiştirebiliyor veya işlemi iptal edebiliyor. Açık kalan oturumlar duraklatıldığında bekleme tarifesi aktif ücretin yarısına iniyor.",
+      "Ses sentezi tarafında 138 dil ve 24 lehçe, deşifre tarafında ise 153 dil ve konuşmacı ayrımı destekleniyor. Açık ağırlıklı Qwen metin modellerinin aksine bu üç model yalnızca Alibaba Cloud üzerinde kapalı API olarak sunuluyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Bekleme modu geçişlerini oturum kodunda test edin",
+        "detail": "Mikrofonu sessize almak tek başına bekleme tarifesini başlatmıyor; maliyeti yarıya indirmek için session.paused çağrısını kullanın."
+      },
+      {
+        "timeframe": "Sonraki Sprint",
+        "title": "Söz kesme yoğun hatlarda gecikmeyi ölçün",
+        "detail": "1,76 saniyelik yanıt süresini Gemini Live 1'in 0,55 saniyelik hızıyla kıyaslayıp çağrı akışına göre yönlendirme yapın."
+      }
+    ],
+    "watchOut": "Üç modelin de açık ağırlıkları paylaşılmadı; ayrıca arka plan muhakeme token'ları ve ASR'deki sessiz saniyeler faturaya ayrı ekleniyor."
+  },
+  "mentalModel": "Alibaba açık ağırlıklardan vazgeçip ses kalitesinde zirveyi alıyor ama gecikmede Google'ın gerisinde kalıyor."
+}
