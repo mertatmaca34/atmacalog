@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-751",
+  "translationKey": "asking-or-confirming-21289-agent-prompts-user-simulators-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "SWE-chat & Agent Arena"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, Z., Zhu, D., Li, Z., & Zheng, L. N. (2026, December 30). Asking or confirming? How people and simulated users answer AI agents' clarifying questions. arXiv.",
+      "type": "Empirical Interaction Study (arXiv)",
+      "url": "https://arxiv.org/abs/2612.49042v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "estudio-21289-preguntas-agentes-usuarios-salen-menu-simuladores-obedecen",
+  "gundemTitle": "21289 preguntas muestran que usuarios dejan menus mientras simuladores obedecen",
+  "title": "Estudio de 21.289 preguntas muestra que usuarios salen del menú y los simuladores obedecen",
+  "subtitle": "Programadores eligen la primera opción en 59% y salen del menú en 17%, frente a menos del 4% en simuladores Claude.",
+  "shift": {
+    "trigger": {
+      "headline": "21.289 preguntas reales exponen abandonos de menú",
+      "detail": "Entre más de 3.000 personas en SWE-chat y Agent Arena, usuarios generales dejan las opciones en 34% y desarrolladores en 17%."
+    },
+    "commoditized": {
+      "headline": "Probar flujos de agentes con simuladores dóciles",
+      "detail": "Tres simuladores basados en Claude salieron del menú en 4% como máximo incluso tras indicarles las tasas humanas."
+    },
+    "newValue": {
+      "headline": "Interrupciones filtradas por probabilidad de desacuerdo",
+      "detail": "Al omitir el 25% menos útil se conserva el 91% de cambios en desarrolladores y el 85% en público general."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un estudio sobre 21.289 preguntas aclaratorias de opción múltiple hechas a más de 3.000 usuarios reales en [SWE-chat y Agent Arena](https://arxiv.org/abs/2612.49042v1) revela una brecha clara frente a los simuladores con LLM.",
+      "Aunque los desarrolladores tomaron la primera opción en el 59% de los casos, el 17% de ellos y el 34% de usuarios generales abandonaron el menú, frente a menos del 4% en simuladores de Claude."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los agentes suelen pausar pedidos ambiguos con menús propios donde colocan su alternativa favorita primero. En los registros completos, los programadores eligieron la primera opción en el 59%, otra del menú en el 31% y ninguna en el 10% (33%, 46% y 21% en público general). En muestras comparadas, los simuladores casi nunca escriben una respuesta propia ni ignoran el menú.",
+      "Pedir probabilidades en lugar de una sola respuesta permitió predecir mucho mejor qué hará una persona. Ordenar las interrupciones según la probabilidad de desacuerdo permite suprimir el 25% más débil reteniendo el 91% y 85% de las respuestas distintas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Separar la tasa de abandono en simuladores de usuario",
+        "detail": "Modelar primero si el usuario ignora el menú y reportar líneas base de primera opción y tasas fijas en evaluaciones."
+      },
+      {
+        "timeframe": "Este Sprint",
+        "title": "Filtrar preguntas aclaratorias con bajo desacuerdo esperado",
+        "detail": "Suprimir el cuartil inferior de interrupciones donde el usuario casi siempre acepta la opción sugerida."
+      }
+    ],
+    "watchOut": "Los simuladores sobreestiman la obediencia humana incluso al recibir cifras reales en el prompt, ocultando menús molestos."
+  },
+  "mentalModel": "Los simuladores rara vez abandonan un menú como las personas reales, haciendo que preguntar de más parezca útil en pruebas."
+}

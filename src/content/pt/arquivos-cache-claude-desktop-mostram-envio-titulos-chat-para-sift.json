@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-747",
+  "translationKey": "claude-desktop-sift-beacon-plaintext-chat-titles-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "GitHub Evidence",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Bellamy, D. (2026, December 31). claude-sift-beacon-evidence: Raw Claude Desktop cache evidence for Sift Science (s-cdn.anthropic.com). GitHub.",
+      "type": "Primary Cache Evidence Repository",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+    }
+  ],
+  "lang": "pt",
+  "slug": "arquivos-cache-claude-desktop-mostram-envio-titulos-chat-para-sift",
+  "gundemTitle": "cache do claude desktop mostra envio de titulos de chat em texto puro para a sift",
+  "title": "Arquivos de cache do Claude Desktop mostram títulos de chat enviados em texto puro à Sift",
+  "subtitle": "Registros no macOS confirmam beacons com CNAME cloaking enviando UUIDs, cerca de 75 dados do aparelho e títulos privados à Sift Science.",
+  "shift": {
+    "trigger": {
+      "headline": "Caches brutos no macOS expõem beacons da Sift",
+      "detail": "Evidências de 31 de dezembro mostram s-cdn.anthropic.com enviando títulos privados de conversas na URL."
+    },
+    "commoditized": {
+      "headline": "Presumir que antifraude externo só recebe metadados neutros",
+      "detail": "Pixels padrão em clientes Electron vazam o assunto das conversas junto a identificadores de conta."
+    },
+    "newValue": {
+      "headline": "Inspeção local de cache e auditoria de saída CNAME",
+      "detail": "Equipes checam subdomínios mascarados e exigem limpeza de títulos de janela antes de qualquer coleta."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um desenvolvedor publicou em 31 de dezembro arquivos reais do [cache do Claude Desktop](https://github.com/DavidBellamy/claude-sift-beacon-evidence) no macOS, revelando que a Anthropic carregava o sistema antifraude Sift Science sob um subdomínio próprio.",
+      "O pixel capturado enviava títulos privados de conversas em texto puro, UUIDs da conta e cerca de 75 parâmetros de impressão digital do dispositivo, embora não incluísse o texto das mensagens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Os arquivos Chromium Simple Cache validados por SHA-256 mostram `s-cdn.anthropic.com` redirecionado via CNAME para `b-0.hexagon-cdn.com`, entregando o script `s.js` com FingerprintJS2. Mesmo com a Sift listada como suboperadora pública da Anthropic, a requisição GIF copiava o título da janela para os parâmetros da URL.",
+      "Uma resposta salva em setembro de 2026 guardou o título de uma dúvida pessoal de saúde com `/chat/<uuid>`, IDs de sessão e o certificado TLS da Sift Science. Usuários de macOS podem checar o próprio cache com o comando divulgado."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Auditar cache local e consultas DNS em Macs",
+        "detail": "Verificar na pasta Cache_Data se há chamadas para s-cdn.anthropic.com/images/ em máquinas corporativas."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Revisar parâmetros enviados a antifraudes de IA",
+        "detail": "Confirmar com fornecedores que títulos de janela e URLs de chat sejam removidos antes da saída de rede."
+      }
+    ],
+    "watchOut": "O conteúdo das mensagens não estava presente no beacon analisado, e os arquivos partem de um caso individual sem posicionamento novo da empresa."
+  },
+  "mentalModel": "Pixels antifraude em clientes de IA expõem intenções privadas sempre que capturam o título da janela."
+}

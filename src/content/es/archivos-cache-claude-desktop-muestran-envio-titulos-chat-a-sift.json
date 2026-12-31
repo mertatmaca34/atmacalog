@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-747",
+  "translationKey": "claude-desktop-sift-beacon-plaintext-chat-titles-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "GitHub Evidence",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Bellamy, D. (2026, December 31). claude-sift-beacon-evidence: Raw Claude Desktop cache evidence for Sift Science (s-cdn.anthropic.com). GitHub.",
+      "type": "Primary Cache Evidence Repository",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+    }
+  ],
+  "lang": "es",
+  "slug": "archivos-cache-claude-desktop-muestran-envio-titulos-chat-a-sift",
+  "gundemTitle": "archivos de cache de claude desktop muestran envio de titulos de chat a sift",
+  "title": "Archivos de caché de Claude Desktop revelan el envío de títulos de chat en texto plano a Sift",
+  "subtitle": "Pruebas en macOS confirman balizas bajo CNAME cloaking con UUIDs, unos 75 parámetros del dispositivo y títulos privados hacia Sift Science.",
+  "shift": {
+    "trigger": {
+      "headline": "Cachés reales en macOS exponen balizas de Sift",
+      "detail": "Evidencias publicadas el 31 de diciembre muestran que s-cdn.anthropic.com enviaba títulos privados de chat en la URL."
+    },
+    "commoditized": {
+      "headline": "Asumir que los subprocesadores antifraude solo ven hashes",
+      "detail": "Píxeles estándar en clientes Electron filtran la intención de consultas sensibles junto a identificadores de cuenta."
+    },
+    "newValue": {
+      "headline": "Auditoría local de caché y resolución CNAME en clientes IA",
+      "detail": "Los equipos revisan subdominios propios y bloquean la captura del título de ventana en scripts de terceros."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un desarrollador publicó el 31 de diciembre archivos reales de [caché de Claude Desktop](https://github.com/DavidBellamy/claude-sift-beacon-evidence) en macOS que muestran la carga del proveedor antifraude Sift Science bajo un subdominio propio.",
+      "La baliza capturada transmitía títulos de conversaciones privadas en texto plano, identificadores de cuenta y unos 75 parámetros de huella del dispositivo, aunque no incluía el cuerpo de los mensajes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El análisis de los archivos Chromium Simple Cache verificados por SHA-256 muestra que `s-cdn.anthropic.com` apuntaba por CNAME a `b-0.hexagon-cdn.com` para servir un script `s.js` con FingerprintJS2. Aunque Sift figura en la lista pública de subprocesadores de Anthropic, la petición GIF de un píxel copiaba el título de la ventana en la cadena de consulta.",
+      "Una respuesta archivada de septiembre de 2026 conservó el título de una consulta médica personal junto a `/chat/<uuid>`, identificadores de sesión y el certificado TLS de Sift Science. Cualquier usuario en macOS puede comprobar localmente su carpeta de caché con el comando publicado."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Inspeccionar caché local y registros DNS en macOS",
+        "detail": "Verificar en equipos corporativos si Cache_Data conserva peticiones a s-cdn.anthropic.com/images/ y revisar sus parámetros."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Exigir saneamiento de títulos en scripts antifraude",
+        "detail": "Confirmar con proveedores de IA que las balizas de riesgo eliminen títulos de página y rutas de chat antes de salir del equipo."
+      }
+    ],
+    "watchOut": "La prueba confirma que no se envió el texto de los mensajes y parte de un único equipo en macOS a la espera de respuesta del proveedor."
+  },
+  "mentalModel": "Los píxeles antifraude dentro de apps de IA filtran la intención privada del usuario si leen el título de la ventana."
+}

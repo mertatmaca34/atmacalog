@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2026-746",
+  "translationKey": "nist-deprecates-p256-ed25519-post-quantum-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "high",
+  "importanceScore": 93,
+  "sourcePlatforms": [
+    "NIST CSRC",
+    "White House EO 14412",
+    "Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "National Institute of Standards and Technology. (2026, December 30). Cryptographic Algorithm Transitions. U.S. Department of Commerce.",
+      "type": "Official Cryptographic Standard",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions"
+    }
+  ],
+  "lang": "en",
+  "slug": "nist-immediately-deprecates-p256-and-ed25519-under-accelerated-post-quantum-rules",
+  "gundemTitle": "nist immediately deprecates p-256 and ed25519 and sets dec 2027 ban",
+  "title": "NIST Immediately Deprecates P-256 and Ed25519 Under Accelerated Post-Quantum Rules",
+  "subtitle": "Updated federal transition timelines supersede SP 800-131A, banning under-384-bit elliptic curves after 2027 and RSA after 2032.",
+  "shift": {
+    "trigger": {
+      "headline": "NIST deprecates P-256 and Ed25519 effective now",
+      "detail": "December 30 guidelines supersede SP 800-131A and NIST IR 8547, citing quantum progress and lab cryptanalysis disclosures."
+    },
+    "commoditized": {
+      "headline": "Defaulting to 256-bit elliptic curves and RSA in production",
+      "detail": "Under-384-bit curves face a full ban after December 31, 2027, while RSA and P-384 enter deprecation after 2028."
+    },
+    "newValue": {
+      "headline": "Immediate migration to ML-KEM, ML-DSA, and SLH-DSA",
+      "detail": "Engineering and security teams must adopt FIPS 203, 204, and 205 standards to stay compliant under EO 14412."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "NIST updated its official [Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions) schedule on December 30, immediately deprecating elliptic-curve cryptography below 384 bits, including P-256 and Ed25519.",
+      "The accelerated timeline supersedes SP 800-131A and NIST IR 8547 under Executive Order 14412, disallowing those curves after December 31, 2027 and directing teams toward ML-KEM, ML-DSA, and SLH-DSA."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The updated federal schedule narrows migration windows across TLS certificates, SSH keys, code signing, and API authentication. Finite-field Diffie-Hellman and MQV using FIPS 186-type parameters are now disallowed immediately, while P-256 and Ed25519 move into active deprecation with only a 12-month grace period.",
+      "After December 31, 2027, curves under 384 bits will be disallowed except for verifying legacy signatures or recomputing keys on already protected data. Larger curves such as P-384 and RSA will be deprecated after December 31, 2028, with broad disallowance of quantum-vulnerable public-key algorithms planned after December 31, 2032."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Inventory all P-256, Ed25519, and Diffie-Hellman keys",
+        "detail": "Audit TLS endpoints, SSH host keys, JWT signing, and FIPS 186 DH dependencies across production services and vendors."
+      },
+      {
+        "timeframe": "Before Dec 2027",
+        "title": "Plan migration to FIPS 203, 204, and 205 algorithms",
+        "detail": "Schedule transitions to ML-KEM, ML-DSA, and SLH-DSA across CI/CD signing, identity providers, and federal compliance scopes."
+      }
+    ],
+    "watchOut": "Legacy verification exceptions after 2027 apply strictly to data already protected, so new key generation and signing flows cannot rely on P-256 or Ed25519."
+  },
+  "mentalModel": "NIST moved post-quantum migration from distant planning to an active 2027 cutoff for P-256 and Ed25519."
+}

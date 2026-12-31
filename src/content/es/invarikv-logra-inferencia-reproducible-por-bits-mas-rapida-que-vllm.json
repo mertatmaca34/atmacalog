@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-748",
+  "translationKey": "invarikv-bit-reproducible-reasoning-inference-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GitHub / Systems"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, S., Ouyang, J., Jin, Z., Dong, X., Zhu, S., Fu, H., Liao, J., He, Y., & Liang, J. (2026, December 30). InvariKV: A fast, bit-reproducible inference system for long reasoning chains. arXiv.",
+      "type": "Systems Preprint (arXiv)",
+      "url": "https://arxiv.org/abs/2612.48839v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "invarikv-logra-inferencia-reproducible-por-bits-mas-rapida-que-vllm",
+  "gundemTitle": "invarikv logra inferencia reproducible por bits mas rapida que vllm dinamico",
+  "title": "InvariKV logra inferencia reproducible por bits más rápida que vLLM dinámico",
+  "subtitle": "Su caché KV de 4 bits invariante al planificador elimina saltos en AIME por carga y supera a vLLM bajo presión de memoria.",
+  "shift": {
+    "trigger": {
+      "headline": "Caché KV invariante elimina la penalización de 8-10x por determinismo",
+      "detail": "InvariKV entrega salidas idénticas por bit ante cambios de carga y supera entre 1,08x y 1,32x al modo más veloz de vLLM."
+    },
+    "commoditized": {
+      "headline": "Limitar la concurrencia para lograr salidas deterministas",
+      "detail": "Los modos reproducibles actuales en vLLM y SGLang frenan 8-10x el rendimiento al evitar desalojos de memoria."
+    },
+    "newValue": {
+      "headline": "Estado de caché ligado solo a tokens confirmados",
+      "detail": "Los equipos obtienen auditorías reproducibles hasta 64k tokens con apenas 1,1 puntos de diferencia frente a caché completa."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Los autores de [InvariKV](https://arxiv.org/abs/2612.48839v1) demostraron el 30 de diciembre que la carga del servidor basta para mover la nota AIME de un modelo 4B en vLLM entre 38 y 47 sobre 60, mientras los modos deterministas actuales van de 8 a 10 veces más lentos.",
+      "Al hacer que una caché KV de 4 bits dependa solo de los tokens confirmados, el sistema produce resultados idénticos por bit hasta 64k tokens y supera al modo más rápido de vLLM bajo escasez de memoria."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Las cadenas largas de razonamiento amplifican cualquier variación de planificación. En las pruebas del estudio, las 45 cadenas AIME que expulsaban entradas de caché divergían al cambiar el tamaño de paso incluso con núcleos numéricos invariantes al lote, obligando a vLLM y SGLang a frenar la concurrencia.",
+      "InvariKV resuelve el cuello de botella con cinco reglas de diseño cuya sobrecarga de caché es solo del 3%. En seis modelos probados, supera entre 1,59x y 1,68x a una caché FP8 reproducible, gana entre 1,08x y 1,32x al modo no reproducible más rápido de vLLM bajo presión y mantiene la precisión a 1,1 puntos de la caché completa."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Medir deriva por carga en evaluaciones de razonamiento",
+        "detail": "Repetir pruebas largas con tráfico concurrente para comprobar si la planificación dinámica altera puntuaciones."
+      },
+      {
+        "timeframe": "Este Mes",
+        "title": "Evaluar caché invariante al horario en entornos auditables",
+        "detail": "Probar las reglas de InvariKV en flujos regulatorios o pruebas de regresión de hasta 64k tokens."
+      }
+    ],
+    "watchOut": "La identidad bit a bit requiere fijar el número de ranuras y asume una variación de hasta 1,1 puntos frente a caché completa sin compresión."
+  },
+  "mentalModel": "La inferencia determinista mantiene su velocidad solo cuando la caché KV depende de tokens confirmados y no del planificador."
+}

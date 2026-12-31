@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-748",
+  "translationKey": "invarikv-bit-reproducible-reasoning-inference-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GitHub / Systems"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, S., Ouyang, J., Jin, Z., Dong, X., Zhu, S., Fu, H., Liao, J., He, Y., & Liang, J. (2026, December 30). InvariKV: A fast, bit-reproducible inference system for long reasoning chains. arXiv.",
+      "type": "Systems Preprint (arXiv)",
+      "url": "https://arxiv.org/abs/2612.48839v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "invarikv-offre-inference-reproductible-au-bit-plus-rapide-que-vllm",
+  "gundemTitle": "invarikv reussit une inference reproductible au bit plus rapide que vllm",
+  "title": "InvariKV réussit une inférence reproductible au bit près plus rapide que vLLM dynamique",
+  "subtitle": "Son cache KV 4 bits indépendant de l’ordonnanceur supprime les écarts AIME liés à la charge et devance vLLM sous contrainte mémoire.",
+  "shift": {
+    "trigger": {
+      "headline": "Un cache KV invariant supprime le surcoût de 8 à 10x",
+      "detail": "InvariKV garantit des sorties identiques au bit près tout en devançant vLLM dynamique de 1,08x à 1,32x sous pression mémoire."
+    },
+    "commoditized": {
+      "headline": "Brider la concurrence pour garder des sorties déterministes",
+      "detail": "Les modes reproductibles de vLLM et SGLang ralentissent 8 à 10 fois pour éviter les préemptions et évictions."
+    },
+    "newValue": {
+      "headline": "État du cache indexé uniquement sur les jetons validés",
+      "detail": "Les équipes gagnent des audits reproductibles jusqu’à 64k jetons à moins de 1,1 point du cache complet."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "L’équipe d’[InvariKV](https://arxiv.org/abs/2612.48839v1) a montré le 30 décembre que la charge serveur suffit à faire varier le score AIME d’un modèle 4B sous vLLM entre 38 et 47 sur 60, alors que les modes déterministes sont 8 à 10 fois plus lents.",
+      "En faisant dépendre un cache KV 4 bits uniquement des jetons validés, le moteur produit des sorties identiques au bit près jusqu’à 64k jetons et bat le mode le plus rapide de vLLM sous pression mémoire."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les longues chaînes de raisonnement amplifient la moindre variation d’ordonnancement. Dans les tests des auteurs, les 45 chaînes AIME subissant une éviction divergeaient dès que la taille de pas changeait, même avec des noyaux numériques invariants au lot, obligeant vLLM et SGLang à limiter la concurrence.",
+      "InvariKV contourne cet écueil via cinq règles dont le surcoût sur le cache ne dépasse pas 3% du débit. Sur six modèles, il tourne 1,59x à 1,68x plus vite qu’un cache FP8 reproductible, dépasse le mode non reproductible le plus véloce de vLLM de 1,08x à 1,32x sous contrainte mémoire et reste à 1,1 point du cache complet."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mesurer la variance liée à la charge sur vos évaluations",
+        "detail": "Relancer vos benchmarks de raisonnement sous trafic concurrent pour repérer les écarts dus à la préemption."
+      },
+      {
+        "timeframe": "Ce Mois",
+        "title": "Tester un cache invariant pour les flux auditables",
+        "detail": "Évaluer les règles d’InvariKV sur les pipelines sensibles aux régressions jusqu’à 64k jetons."
+      }
+    ],
+    "watchOut": "Le déterminisme s’applique à nombre d’emplacements fixe et cède jusqu’à 1,1 point face à un cache complet non compressé."
+  },
+  "mentalModel": "Le raisonnement reproductible garde son débit uniquement lorsque le cache KV dépend des jetons validés plutôt que de l’ordonnanceur."
+}

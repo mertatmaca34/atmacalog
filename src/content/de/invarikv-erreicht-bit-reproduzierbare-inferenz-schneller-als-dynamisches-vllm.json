@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-748",
+  "translationKey": "invarikv-bit-reproducible-reasoning-inference-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GitHub / Systems"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, S., Ouyang, J., Jin, Z., Dong, X., Zhu, S., Fu, H., Liao, J., He, Y., & Liang, J. (2026, December 30). InvariKV: A fast, bit-reproducible inference system for long reasoning chains. arXiv.",
+      "type": "Systems Preprint (arXiv)",
+      "url": "https://arxiv.org/abs/2612.48839v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "invarikv-erreicht-bit-reproduzierbare-inferenz-schneller-als-dynamisches-vllm",
+  "gundemTitle": "invarikv liefert bit-reproduzierbare inferenz schneller als dynamisches vllm",
+  "title": "InvariKV liefert bit-reproduzierbare Reasoning-Inferenz schneller als dynamisches vLLM",
+  "subtitle": "Ein ablaufunabhängiger 4-Bit-KV-Cache beseitigt lastbedingte AIME-Schwankungen und überholt vLLM bei Speicherdruck.",
+  "shift": {
+    "trigger": {
+      "headline": "Ablaufunabhängiger KV-Cache spart Faktor 8 bis 10 an Tempo",
+      "detail": "InvariKV erzeugt bit-identische Ausgaben über alle Laststufen und schlägt den schnellsten vLLM-Modus um 1,08x bis 1,32x."
+    },
+    "commoditized": {
+      "headline": "Gedrosselte Parallelität für reproduzierbare KI-Antworten",
+      "detail": "Bisherige deterministische Modi in vLLM und SGLang bremsen um den Faktor 8 bis 10, weil Verdrängung Ergebnisse ändert."
+    },
+    "newValue": {
+      "headline": "Cache-Zustände allein anhand festgeschriebener Tokens",
+      "detail": "Infrastrukturteams erhalten exakte Prüfbarkeit bis 64k Tokens bei maximal 1,1 Punkten Abstand zum vollen Cache."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Forscher haben am 30. Dezember mit [InvariKV](https://arxiv.org/abs/2612.48839v1) gezeigt, dass allein die Serverlast den AIME-Wert eines 4B-Modells in vLLM zwischen 38 und 47 von 60 Punkten verschiebt, während deterministische Modi 8- bis 10-mal langsamer laufen.",
+      "Indem ein 4-Bit-KV-Cache ausschließlich von festgeschriebenen Tokens abhängt, bleiben Ausgaben bis 64k Tokens bit-identisch und schlagen unter Speicherdruck sogar das schnellste vLLM."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Lange Denkketten verstärken kleinste Unterschiede bei Batch-Größen und Speicherverdrängung. Im Test wichen sämtliche 45 AIME-Ketten mit Verdrängung trotz stapel-invarianter Rechenkerne ab, sobald sich die Schrittgröße änderte, weshalb vLLM und SGLang Parallelität stark deckeln müssen.",
+      "InvariKV löst diesen Zielkonflikt mit fünf Planungsregeln, deren reine Cache-Kosten nur 3% Durchsatz betragen. Auf sechs Modellen arbeitet das System 1,59x bis 1,68x schneller als ein reproduzierbarer FP8-Cache, übertrifft vLLMs schnellsten Modus bei Speicherdruck um 1,08x bis 1,32x und bleibt innerhalb von 1,1 Punkten am Voll-Cache."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Eigene Reasoning-Benchmarks auf Lastabhängigkeit testen",
+        "detail": "Lange Testketten unter realer Parallelität wiederholen, um Schwankungen durch dynamisches Scheduling sichtbar zu machen."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Ablaufunabhängigen KV-Cache für Audit-Workloads prüfen",
+        "detail": "Regeln von InvariKV für reproduzierbare Regressionstests und regulierte Pipelines bis 64k Kontext evaluieren."
+      }
+    ],
+    "watchOut": "Die Bit-Identität gilt bei fester Slot-Zahl und kostet bis zu 1,1 Genauigkeitspunkte gegenüber einem unkomprimierten Voll-Cache."
+  },
+  "mentalModel": "Reproduzierbares Reasoning bleibt nur dann schnell, wenn der KV-Cache strikt von bestätigten Tokens statt vom Scheduler abhängt."
+}

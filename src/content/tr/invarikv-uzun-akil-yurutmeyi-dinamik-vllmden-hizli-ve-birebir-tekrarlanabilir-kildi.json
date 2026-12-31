@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-748",
+  "translationKey": "invarikv-bit-reproducible-reasoning-inference-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GitHub / Systems"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, S., Ouyang, J., Jin, Z., Dong, X., Zhu, S., Fu, H., Liao, J., He, Y., & Liang, J. (2026, December 30). InvariKV: A fast, bit-reproducible inference system for long reasoning chains. arXiv.",
+      "type": "Systems Preprint (arXiv)",
+      "url": "https://arxiv.org/abs/2612.48839v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "invarikv-uzun-akil-yurutmeyi-dinamik-vllmden-hizli-ve-birebir-tekrarlanabilir-kildi",
+  "gundemTitle": "invarikv uzun akil yurutmeyi dinamik vllmden hizli ve bit duzeyinde tekrarlanabilir kildi",
+  "title": "InvariKV, uzun akıl yürütme çıkarımını dinamik vLLM'den hızlı ve birebir tutarlı kıldı",
+  "subtitle": "İş planından bağımsız çalışan 4 bit önbellek tasarımı, sunucu yükünün sınav puanlarını değiştirmesini engelleyip bellek baskısında hız kazanıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "İş planından bağımsız önbellek 10 kata varan yavaşlamayı kaldırdı",
+      "detail": "InvariKV, farklı trafik yüklerinde bit düzeyinde aynı çıktıyı üretirken bellek baskısında vLLM'i 1,32 kata kadar geçti."
+    },
+    "commoditized": {
+      "headline": "Tutarlı çıktı uğruna sunucu eşzamanlılığını kısmak",
+      "detail": "vLLM ve SGLang içindeki mevcut deterministik modlar kesintiyi önlemek için hızı 8 ila 10 kat düşürüyordu."
+    },
+    "newValue": {
+      "headline": "Yalnızca kesinleşmiş tokenlara bağlı önbellek durumu",
+      "detail": "Mühendislik ekipleri 64k bağlama kadar tam önbelleğin 1,1 puan yakınında kalarak denetlenebilir sonuç alıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "[InvariKV](https://arxiv.org/abs/2612.48839v1) araştırmacıları, sunucu trafiğindeki değişimin tek başına 4B parametreli bir modelin vLLM üzerindeki AIME puanını 60 üzerinden 38 ile 47 arasında oynattığını ve mevcut tutarlı modların 10 kata kadar yavaş kaldığını gösterdi.",
+      "Geliştirilen 4 bit önbellek yapısını yalnızca kesinleşen tokenlara bağlayan sistem, 64k bağlama kadar her yük altında bit düzeyinde aynı çıktıyı veriyor ve yoğun bellek baskısında vLLM'in en hızlı modunu geride bırakıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Uzun akıl yürütme zincirleri, küsuratlı toplama sıralarındaki ve adım boyutlarındaki en küçük farkı bile büyütüyor. Araştırmacıların testlerinde bellekten kayıt silinen 45 AIME zincirinin tamamı adım boyutu değişince farklı sonuca saptı; bu yüzden vLLM ve SGLang tutarlılık için eşzamanlı istekleri kısıtlamak zorunda kalıyordu.",
+      "InvariKV bu sorunu yalnızca %3 işlem hacmi maliyetine sahip beş planlama kuralıyla çözüyor. Altı model üzerinde 64k bağlama kadar test edilen sistem, tutarlı FP8 önbelleğe göre 1,59 ile 1,68 kat daha hızlı çalıştı ve doğrulukta tam önbelleğin en fazla 1,1 puan gerisinde kaldı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Değerlendirme testlerini eşzamanlı trafikle sınayın",
+        "detail": "Uzun akıl yürütme testlerini farklı sunucu yükleri altında tekrarlayarak puan sapması olup olmadığını ölçün."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "Denetim gerektiren hatlarda zamanlamadan bağımsız önbelleği deneyin",
+        "detail": "Regülasyona tabi veya regresyon testi yapılan 64k bağlamlı sistemlerde InvariKV kurallarını kıyaslayın."
+      }
+    ],
+    "watchOut": "Birebir tutarlılık sabit yuva sayısında sağlanıyor ve sıkıştırmasız tam önbelleğe kıyasla en fazla 1,1 puanlık doğruluk farkı doğurabiliyor."
+  },
+  "mentalModel": "Uzun akıl yürütmede hem hız hem tutarlılık, önbelleğin iş kuyruğuna değil kesinleşen tokenlara bağlanmasıyla sağlanır."
+}

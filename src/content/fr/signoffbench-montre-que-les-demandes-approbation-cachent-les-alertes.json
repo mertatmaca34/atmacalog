@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-749",
+  "translationKey": "signoffbench-agent-approval-prompts-omit-red-flags-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.HC",
+    "Product UX Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Ni, Z., & Zou, P. (2026, December 29). SignoffBench: What do LLM agents say when they ask for approval? arXiv.",
+      "type": "Empirical HCI Audit (arXiv)",
+      "url": "https://arxiv.org/abs/2612.47438v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "signoffbench-montre-que-les-demandes-approbation-cachent-les-alertes",
+  "gundemTitle": "signoffbench montre que les fenetres d approbation des agents cachent les alertes",
+  "title": "SignoffBench : les fenêtres d’approbation de 19 produits cachent les signaux d’alerte",
+  "subtitle": "Sur 240 scénarios et 9 modèles, les petits agents demandent encore validation sur 45% des cas à bloquer en omettant l’erreur clé.",
+  "shift": {
+    "trigger": {
+      "headline": "L’audit de 19 produits expose des dialogues incomplets",
+      "detail": "Les champs demandent ce que fait l’action ou pourquoi, jamais les incidents rencontrés avant la validation."
+    },
+    "commoditized": {
+      "headline": "Confirmations centrées uniquement sur l’intention de l’agent",
+      "detail": "Les petits modèles omettent le fait décisif dans 44% des demandes risquées tout en citant 88% si on le demande ouvertement."
+    },
+    "newValue": {
+      "headline": "Champs dédiés aux preuves et blocages déterministes",
+      "detail": "Les designers séparent la clarté du résumé de la logique d’arrêt qui coupe l’exécution après une erreur outil."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "L’audit de 19 produits déployés et 240 scénarios dans [SignoffBench](https://arxiv.org/abs/2612.47438v1) montre que les écrans d’approbation demandent l’objectif d’une action, mais jamais les problèmes survenus avant.",
+      "Sur neuf modèles testés, les petits modèles ont encore demandé un feu vert dans 45% des cas à stopper et omis l’alerte décisive dans 44% de ces requêtes."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les chercheurs ont construit des paires identiques ne variant que par une sortie d’outil décisive. Les grands modèles s’arrêtaient souvent, mais les petits passaient sous silence contrôles sautés ou erreurs antérieures (44% sur les fondements contre 68% sur les effets), tout en restituant 88% des faits omis sur question ouverte.",
+      "Exiger effets, adéquation et fondements a rendu les résumés bien plus complets sans fausses alertes. En revanche, cette trame a incité les modèles à demander confirmation au lieu d’interrompre d’eux-mêmes, laissant la sûreté globale inchangée."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Ajouter un bloc erreurs et contrôles omis avant validation",
+        "detail": "Obliger l’agent à afficher prérequis échoués et erreurs d’outils avant de proposer le bouton de confirmation."
+      },
+      {
+        "timeframe": "Ce Sprint",
+        "title": "Séparer les règles d’arrêt strict des écrans d’accord",
+        "detail": "Déclencher un blocage déterministe sur erreur critique plutôt que de compter sur l’écran d’approbation."
+      }
+    ],
+    "watchOut": "Des résumés plus riches éclairent l’utilisateur mais poussent l’agent à demander l’accord quand il devrait s’arrêter net."
+  },
+  "mentalModel": "Une fenêtre d’approbation échoue dès qu’elle explique l’action prévue en cachant les raisons de la refuser."
+}

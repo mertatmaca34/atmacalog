@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2026-751",
+  "translationKey": "asking-or-confirming-21289-agent-prompts-user-simulators-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "SWE-chat & Agent Arena"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, Z., Zhu, D., Li, Z., & Zheng, L. N. (2026, December 30). Asking or confirming? How people and simulated users answer AI agents' clarifying questions. arXiv.",
+      "type": "Empirical Interaction Study (arXiv)",
+      "url": "https://arxiv.org/abs/2612.49042v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "study-of-21289-agent-prompts-shows-users-leave-menus-while-simulators-obey",
+  "gundemTitle": "21,289 agent prompts show users leave menus while llm simulators obey",
+  "title": "Study of 21,289 Agent Prompts Shows Users Leave Menus While Simulators Obey",
+  "subtitle": "Developers pick an agent's first option 59% of the time and exit menus 17% of the time, while Claude simulators exit under 4%.",
+  "shift": {
+    "trigger": {
+      "headline": "21,289 real clarifying prompts expose menu walk-aways",
+      "detail": "Across >3,000 users in SWE-chat and Agent Arena, general users leave agent menus 34% of the time and developers 17%."
+    },
+    "commoditized": {
+      "headline": "Evaluating agent UX with obedient LLM user simulators",
+      "detail": "Three Claude user simulators exited menus in at most 4% of questions even when instructed on human exit rates."
+    },
+    "newValue": {
+      "headline": "Probability-ranked interruptions and walk-away baselines",
+      "detail": "Teams skip the bottom 25% of low-value questions while keeping 91% of developer overrides and 85% of general changes."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A working paper analyzing 21,289 multiple-choice clarifying prompts put to over 3,000 people in [SWE-chat and Agent Arena](https://arxiv.org/abs/2612.49042v1) reveals a sharp gap between real users and LLM user simulators.",
+      "While developers chose the agent's top recommended option 59% of the time, 17% of developers and 34% of general users rejected the menu outright, whereas Claude user simulators left menus in under 4% of cases."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Coding and chat agents increasingly pause underspecified tasks with self-authored multiple-choice menus that place their favored option first. In full logs, developers picked option one 59% of the time, another menu choice 31%, and left 10% open; general users chose 33%, 46%, and 21%, respectively. Yet on sampled items, LLM simulators almost never typed custom answers or walked away, creating misleadingly high agreement scores.",
+      "The authors show that asking models for answer probabilities instead of a single choice predicts human behavior far better. Ranking interruptions by disagreement odds lets agents drop the least useful 25% of questions while preserving 91% of developer changes and 85% of general-user changes."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Stop relying solely on closed-menu user simulators in evals",
+        "detail": "Model menu exit rates separately before choosing options and report fixed-rate plus first-option baselines."
+      },
+      {
+        "timeframe": "This Sprint",
+        "title": "Suppress low-disagreement clarifying interruptions",
+        "detail": "Score candidate questions by how likely users are to override the default and drop the lowest-ranked quartile."
+      }
+    ],
+    "watchOut": "Simulators overstate user compliance even when prompted with real exit percentages, masking annoying or poorly framed prompts in testing."
+  },
+  "mentalModel": "User simulators rarely reject agent menus like real humans do, making interrupting menus look far more helpful than they are."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2026-748",
+  "translationKey": "invarikv-bit-reproducible-reasoning-inference-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GitHub / Systems"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, S., Ouyang, J., Jin, Z., Dong, X., Zhu, S., Fu, H., Liao, J., He, Y., & Liang, J. (2026, December 30). InvariKV: A fast, bit-reproducible inference system for long reasoning chains. arXiv.",
+      "type": "Systems Preprint (arXiv)",
+      "url": "https://arxiv.org/abs/2612.48839v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "invarikv-achieves-bit-reproducible-reasoning-inference-faster-than-dynamic-vllm",
+  "gundemTitle": "invarikv delivers bit-reproducible reasoning inference faster than dynamic vllm",
+  "title": "InvariKV Achieves Bit-Reproducible Reasoning Inference Faster Than Dynamic vLLM",
+  "subtitle": "Co-designing a 4-bit evicting KV cache with schedule invariance removes load-driven AIME swings and beats vLLM under memory pressure.",
+  "shift": {
+    "trigger": {
+      "headline": "Schedule-invariant KV cache removes 8-10x determinism penalty",
+      "detail": "InvariKV keeps outputs bit-identical across loads and preemption while running 1.08-1.32x faster than non-reproducible vLLM."
+    },
+    "commoditized": {
+      "headline": "Capping server concurrency to keep reasoning outputs deterministic",
+      "detail": "Standard reproducible modes in vLLM and SGLang slow throughput 8-10x because preemption and KV eviction alter results."
+    },
+    "newValue": {
+      "headline": "Committed-token cache states and exact speculative decoding",
+      "detail": "Inference teams gain reproducible audits and evaluations up to 64k tokens within 1.1 points of full-cache accuracy."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers behind [InvariKV](https://arxiv.org/abs/2612.48839v1) showed on December 30 that server load alone swings a 4B model's AIME score in vLLM from 38 to 47 out of 60, while existing deterministic modes run 8 to 10 times slower.",
+      "By making a 4-bit evicting KV cache depend solely on committed tokens, the new engine delivers bit-identical outputs across varying loads up to 64k tokens and outperforms vLLM's fastest mode under memory pressure."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Long reasoning chains amplify tiny floating-point and scheduling shifts. When dynamic batching or KV eviction changes step sizes, all 45 evicting AIME chains in the authors' tests diverged even when batch-invariant math kernels were enabled, forcing current engines like vLLM and SGLang to disable preemption and cap concurrency.",
+      "InvariKV resolves that trade-off with a multi-position kernel and five scheduling rules whose cache-only constraints cost just 3% of throughput. Across six tested models, the engine runs 1.59x to 1.68x faster than reproducible FP8 caches, beats vLLM's fastest non-reproducible mode by 1.08x to 1.32x under memory pressure, and stays within 1.1 points of full-cache accuracy."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Check evaluation harnesses for load-induced variance",
+        "detail": "Re-run long-chain reasoning benchmarks under concurrent traffic to see if batching or preemption shifts pass rates."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Benchmark schedule-invariant KV eviction for audit workloads",
+        "detail": "Test InvariKV's committed-token caching rules on regulated or regression-sensitive reasoning pipelines up to 64k context."
+      }
+    ],
+    "watchOut": "Determinism holds at a fixed slot count with 4-bit eviction, trading up to 1.1 accuracy points against an uncompressed full KV cache."
+  },
+  "mentalModel": "Reproducible long-chain reasoning only keeps full throughput when KV cache state depends strictly on committed tokens, not batch schedules."
+}
