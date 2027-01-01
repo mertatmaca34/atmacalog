@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-015",
+  "translationKey": "two-parsers-one-tool-call-agent-governance-bypasses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Agent Frameworks Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Shaw, A. (2026, December 31). Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives. arXiv.",
+      "type": "Reproducible Systems Security Audit",
+      "url": "https://arxiv.org/abs/2612.50997v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "parser-mismatches-let-agent-tool-calls-bypass-security-guards",
+  "gundemTitle": "parser mismatches let agent tool calls bypass security guards in 4242 runs",
+  "title": "Parser Mismatches Let Agent Tool Calls Bypass Security Guards",
+  "subtitle": "Across 4,242 runs on 14 agent stacks, hooks and JS-to-Python gateways often inspected different JSON values than the tool executed.",
+  "shift": {
+    "trigger": {
+      "headline": "4,242-run audit exposes agent JSON parser drift",
+      "detail": "Evaluating 14 agent frameworks against 101 malformed or edge-case tool payloads revealed silent policy flips."
+    },
+    "commoditized": {
+      "headline": "Checking raw JSON strings in pre-execution hooks or JS proxies",
+      "detail": "Duplicate keys, schema coercion, and 64-bit integers cause policy guards to read stale values."
+    },
+    "newValue": {
+      "headline": "Canonical parsing right at the executed tool boundary",
+      "detail": "Teams enforce policies on post-coercion typed objects inside the exact runtime executing the call."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In [4,242 test runs](https://arxiv.org/abs/2612.50997v1) across 14 agent frameworks, researchers sent 101 edge-case JSON tool calls and compared what security guards inspected against the exact arguments executed by tools.",
+      "Frameworks disagreed on the executed value for 24 of 101 payloads, while only 502 of 746 pre-execution hook checks matched what the tool actually received."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Policy layers routinely decode tool-call JSON separately from the runtime executing the function. Testing 11 edge-case classes, including duplicate keys, prototype keys, Unicode escapes, and integers above 2^53, showed six payloads flipped policy verdicts.",
+      "Cross-language stacks amplified the bug: a JavaScript gateway validating arguments ahead of a Python tool admitted nine blocked accounts because numbers above 2^53 lost precision during JS parsing. One guard library suffered nine bypasses simply by reading an unset framework attribute."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Today",
+        "title": "Move guard checks past schema validation and coercion",
+        "detail": "Inspect the exact typed payload produced after schema coercion inside the tool runtime rather than raw LLM text."
+      },
+      {
+        "timeframe": "This Week",
+        "title": "Reject duplicate keys and oversized JSON numbers",
+        "detail": "Enforce strict JSON parsing at gateways and encode 64-bit IDs or account numbers as strings across JS-Python boundaries."
+      }
+    ],
+    "watchOut": "Overly strict custom guards carry the opposite failure mode: one defensive implementation blocked 43 valid calls that the executed policy allowed."
+  },
+  "mentalModel": "Agent security policies fail whenever a gateway or hook parses tool JSON differently from the function that runs it."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-016",
+  "translationKey": "verifying-the-verifiers-15-agent-benchmarks-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Gradient Network & Lehigh"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Song, D., Qian, Y., Sun, L., Shi, T., & Yang, E. (2026, December 31). Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks. arXiv.",
+      "type": "Calibrated Empirical Benchmark Audit",
+      "url": "https://arxiv.org/abs/2612.50941v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "un-audit-calibre-revele-de-graves-biais-dans-15-benchmarks-d-agents",
+  "gundemTitle": "un audit revele de graves erreurs de notation dans 15 benchmarks d agents",
+  "title": "Un audit calibré révèle de graves erreurs dans 15 benchmarks d’agents",
+  "subtitle": "Entre 17% et 96% des tâches analysées comportaient un défaut de notation, décalant les moyennes jusqu’à 9,7 points.",
+  "shift": {
+    "trigger": {
+      "headline": "Audit calibré sur 15 benchmarks phares d’agents",
+      "detail": "Verifier² a étalonné sa détection sur des bugs connus avant d’examiner 15 suites."
+    },
+    "commoditized": {
+      "headline": "Arbitrer un modèle sur quelques points d’écart public",
+      "detail": "Retirer les tâches suspectes ne repère le biais qu’à partir d’écarts massifs de 9 à 16 points."
+    },
+    "newValue": {
+      "headline": "Vérifier les scripts de notation avant de changer de modèle",
+      "detail": "Les équipes auditent leurs tests internes plutôt que de suivre des scores agrégés."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Des chercheurs de Gradient Network et de l’université Lehigh ont conçu l’agent [Verifier²](https://arxiv.org/abs/2612.50941v1) pour auditer 15 benchmarks d’agents fréquemment cités lors des sorties de modèles.",
+      "Selon la suite, 17% à 96% des tâches présentaient un défaut confirmé de notation, déplaçant les scores moyens de -5,0 à +9,7 points après correction."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Pour éviter de juger à l’aveugle, les auteurs ont mesuré Verifier² sur des anomalies déjà documentées, retrouvant 70% des bugs connus contre 51% avec un prompt simple, avant validation par un second modèle.",
+      "L’étude met aussi en doute le réflexe consistant à supprimer les tâches signalées. En simulation, ce filtrage n’atteint 80% de puissance statistique que lorsque les erreurs amputent la moitié des modèles de 9 à 16 points, et échoue sur trois classements sur huit."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Relativiser les faibles écarts des classements publics",
+        "detail": "Ne pas basculer en production sur un gain de un à cinq points sans validation directe sur vos propres tâches."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Auditer vos propres scripts de test pour agents",
+        "detail": "Relire les assertions et jeux de référence internes afin d’éliminer les faux positifs de validation."
+      }
+    ],
+    "watchOut": "La réévaluation réelle avec un vérificateur modifié sur trois benchmarks n’a changé que 0,7% à 4,4% des cas sans reproduire tout l’écart estimé."
+  },
+  "mentalModel": "Les classements d’agents fluctuent de plusieurs points quand leurs propres scripts d’évaluation notent de travers."
+}

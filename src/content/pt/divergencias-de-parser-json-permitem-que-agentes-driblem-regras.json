@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-015",
+  "translationKey": "two-parsers-one-tool-call-agent-governance-bypasses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Agent Frameworks Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Shaw, A. (2026, December 31). Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives. arXiv.",
+      "type": "Reproducible Systems Security Audit",
+      "url": "https://arxiv.org/abs/2612.50997v1"
+    }
+  ],
+  "lang": "pt",
+  "slug": "divergencias-de-parser-json-permitem-que-agentes-driblem-regras",
+  "gundemTitle": "divergencias de parser json permitem que agentes driblem filtros de seguranca",
+  "title": "Divergências de parser JSON permitem que agentes driblem filtros de segurança",
+  "subtitle": "Em 4.242 testes com 14 pilhas de agentes, ganchos prévios e proxies leram argumentos diferentes dos executados pela ferramenta.",
+  "shift": {
+    "trigger": {
+      "headline": "Auditoria de 4.242 execuções expõe falha de duplo parse",
+      "detail": "101 chamadas JSON extremas revelaram divergências entre camadas de política e execução real."
+    },
+    "commoditized": {
+      "headline": "Validar JSON bruto antes da conversão de esquema",
+      "detail": "Chaves duplicadas e inteiros grandes alteram dados entre o proxy e a função final."
+    },
+    "newValue": {
+      "headline": "Checar políticas no objeto tipado dentro do runtime",
+      "detail": "Equipes barram chaves repetidas e enviam IDs de 64 bits como texto entre JS e Python."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Em [4.242 execuções reproduzíveis](https://arxiv.org/abs/2612.50997v1) em 14 estruturas de agentes, um estudo enviou 101 chamadas JSON limítrofes para comparar o que os filtros viam e o que cada ferramenta recebeu.",
+      "As pilhas discordaram do valor final em 24 dos 101 casos, e apenas 502 de 746 ganchos prévios coincidiram com o argumento realmente executado."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Camadas de governança costumam decodificar o texto JSON separadamente do ambiente que executa a ferramenta. Testando onze classes de falha, como chaves repetidas, escapes Unicode e inteiros acima de 2^53, seis casos inverteram decisões de segurança.",
+      "A mistura de linguagens agrava o problema: um filtro JavaScript antes de uma função Python deixou passar nove contas bloqueadas porque o JS arredondou números grandes. Outra biblioteca teve nove desvios ao ler um atributo nunca preenchido."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Aplicar regras após a coerção de esquema",
+        "detail": "Avaliar permissões sobre o objeto já tipado no runtime da ferramenta em vez do texto bruto do modelo."
+      },
+      {
+        "timeframe": "Esta semana",
+        "title": "Rejeitar chaves duplicadas e IDs numéricos longos",
+        "detail": "Adotar parse estrito nos proxies e trafegar identificadores de 64 bits como strings entre JavaScript e Python."
+      }
+    ],
+    "watchOut": "Travas excessivas causam o problema oposto: uma configuração sem desvios acabou bloqueando 43 chamadas válidas."
+  },
+  "mentalModel": "Regras de segurança falham sempre que o filtro lê o JSON da chamada de forma diferente da ferramenta."
+}

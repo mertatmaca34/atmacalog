@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-015",
+  "translationKey": "two-parsers-one-tool-call-agent-governance-bypasses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Agent Frameworks Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Shaw, A. (2026, December 31). Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives. arXiv.",
+      "type": "Reproducible Systems Security Audit",
+      "url": "https://arxiv.org/abs/2612.50997v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "json-ayristirici-farklari-ajan-guvenlik-denetimlerini-asiyor",
+  "gundemTitle": "json ayristirici farklari ajan cagrilarinda guvenlik filtrelerini asiyor",
+  "title": "JSON ayrıştırıcı farkları ajan çağrılarında güvenlik filtrelerini aşıyor",
+  "subtitle": "14 ajan çatısında yapılan 4.242 testte, ön denetim katmanları ile aracın çalıştırdığı verinin sıkça uyuşmadığı görüldü.",
+  "shift": {
+    "trigger": {
+      "headline": "4.242 koşuluk test çift ayrıştırma açığını gösterdi",
+      "detail": "101 sınır durum JSON girdisi ajan kancaları ile araç girdileri arasındaki farkı kanıtladı."
+    },
+    "commoditized": {
+      "headline": "Şema dönüşümü öncesi ham JSON metnini denetlemek",
+      "detail": "Tekrarlı anahtarlar ve büyük tam sayılar geçit ile araç arasında farklı okunuyor."
+    },
+    "newValue": {
+      "headline": "Politikayı aracın çalıştırdığı doğrulanmış nesnede uygulamak",
+      "detail": "Ekipler katı JSON kuralları koyuyor ve 64 bit numaraları metin olarak aktarıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Araştırmacılar 14 ajan geliştirme çatısında yaptıkları [4.242 test koşusunda](https://arxiv.org/abs/2612.50997v1) 101 sınır durum araç çağrısı göndererek güvenlik katmanlarının gördüğü veri ile aracın çalıştırdığı veriyi karşılaştırdı.",
+      "Çatılar 101 girdinin 24 tanesinde farklı değer çalıştırdı ve 14 ön denetim noktasındaki 746 gözlemin yalnızca 502 tanesi aracın aldığı gerçek değerle örtüştü."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Yetki denetim araçları modelden gelen JSON metnini çoğu zaman fonksiyonu çalıştıran ortamdan ayrı şekilde çözümlüyor. Yinelenen anahtarlar, Unicode kaçış dizileri ve 2^53 sınırının üzerindeki sayılar dahil 11 kategori test edildiğinde 6 girdi doğrudan izin kararını tersine çevirdi.",
+      "Diller arası geçiş açığı büyütüyor: Python tabanlı bir aracın önündeki JavaScript denetimi, büyük sayılardaki hassasiyet kaybı yüzünden yasaklı 9 hesabı içeri aldı. Bir başka güvenlik kütüphanesi ise çatının hiç doldurmadığı bir alanı okuduğu için 9 kez atlatıldı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": "Yetki kontrolünü şema doğrulama sonrasına alın",
+        "detail": "Güvenlik kuralını modelden gelen ham metne göre değil, aracın çalıştıracağı tiplenmiş nesne üzerinden denetleyin."
+      },
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Tekrarlı anahtarları ve büyük tam sayıları reddedin",
+        "detail": "Geçitlerde katı JSON ayrıştırma açın ve JavaScript ile Python arasında 64 bit hesap kimliklerini metin olarak taşıyın."
+      }
+    ],
+    "watchOut": "Aşırı katı yazılan tek bir kural ters etki yaratabiliyor; açık vermeyen bir koruma katmanı geçerli 43 çağrıyı gereksiz yere engelledi."
+  },
+  "mentalModel": "Güvenlik katmanı ile aracı çalıştıran kod JSON verisini farklı okuduğunda koruma kuralları sessizce bozuluyor."
+}

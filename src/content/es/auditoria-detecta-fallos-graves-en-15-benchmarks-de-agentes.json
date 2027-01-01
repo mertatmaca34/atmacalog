@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-016",
+  "translationKey": "verifying-the-verifiers-15-agent-benchmarks-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Gradient Network & Lehigh"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Song, D., Qian, Y., Sun, L., Shi, T., & Yang, E. (2026, December 31). Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks. arXiv.",
+      "type": "Calibrated Empirical Benchmark Audit",
+      "url": "https://arxiv.org/abs/2612.50941v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "auditoria-detecta-fallos-graves-en-15-benchmarks-de-agentes",
+  "gundemTitle": "auditoria halla fallos graves de calificacion en 15 benchmarks de agentes",
+  "title": "Una auditoría detecta fallos graves en 15 benchmarks de agentes",
+  "subtitle": "Entre el 17% y el 96% de las tareas revisadas presentaban errores de evaluación capaces de mover las tablas hasta 9,7 puntos.",
+  "shift": {
+    "trigger": {
+      "headline": "Auditoría calibrada revisa 15 pruebas clave de agentes",
+      "detail": "Verifier² validó su tasa de acierto frente a fallos conocidos antes de evaluar 15 suites."
+    },
+    "commoditized": {
+      "headline": "Elegir modelos por ventajas mínimas en tablas públicas",
+      "detail": "Quitar tareas sospechosas no detecta sesgos hasta que los fallos mueven 9 a 16 puntos."
+    },
+    "newValue": {
+      "headline": "Validar los propios evaluadores antes de comparar modelos",
+      "detail": "Los equipos revisan aserciones y trazas internas en lugar de fiarse del ranking agregado."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Investigadores de Gradient Network y la Universidad de Lehigh crearon el agente auditor [Verifier²](https://arxiv.org/abs/2612.50941v1) para revisar 15 pruebas de referencia citadas en lanzamientos de modelos avanzados.",
+      "Según el benchmark, entre el 17% y el 96% de las tareas tenía fallos graves confirmados, moviendo las medias de la clasificación entre -5,0 y +9,7 puntos al corregir veredictos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Para no fiarse de un juez sin calibrar, el equipo midió primero cuántos errores documentados detectaba Verifier², alcanzando un 70% frente al 51% de una instrucción simple antes de pasar cada hallazgo por un segundo modelo verificador.",
+      "El estudio cuestiona además el truco habitual de borrar tareas dudosas. Las simulaciones revelaron que esa limpieza solo logra un 80% de potencia estadística cuando los fallos quitan entre 9 y 16 puntos a la mitad de los modelos, y falló por completo en tres de ocho tablas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Desconfiar de márgenes cortos en tablas públicas",
+        "detail": "Evitar cambios de proveedor basados en diferencias de uno a cinco puntos en rankings públicos sin revisar trazas propias."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Auditar las pruebas internas que califican agentes",
+        "detail": "Revisar los scripts de evaluación propios para detectar comprobaciones débiles que aprueban entregas defectuosas."
+      }
+    ],
+    "watchOut": "Al reevaluar envíos con verificadores corregidos en tres pruebas, cambió entre el 0,7% y el 4,4% de los casos sin confirmar todo el giro teórico."
+  },
+  "mentalModel": "Los rankings de agentes oscilan varios puntos cuando sus propios scripts de evaluación califican mal las tareas."
+}

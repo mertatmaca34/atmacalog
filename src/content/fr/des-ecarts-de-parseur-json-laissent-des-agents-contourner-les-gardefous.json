@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-015",
+  "translationKey": "two-parsers-one-tool-call-agent-governance-bypasses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Agent Frameworks Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Shaw, A. (2026, December 31). Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives. arXiv.",
+      "type": "Reproducible Systems Security Audit",
+      "url": "https://arxiv.org/abs/2612.50997v1"
+    }
+  ],
+  "lang": "fr",
+  "slug": "des-ecarts-de-parseur-json-laissent-des-agents-contourner-les-gardefous",
+  "gundemTitle": "des ecarts de parseur json laissent des agents contourner la securite",
+  "title": "Des écarts de parseur JSON laissent des agents contourner la sécurité",
+  "subtitle": "Sur 4 242 exécutions dans 14 architectures d’agents, les filtres préalables n’inspectaient pas toujours les arguments reçus par l’outil.",
+  "shift": {
+    "trigger": {
+      "headline": "Un audit de 4 242 essais révèle la dérive des parseurs",
+      "detail": "101 appels JSON limites ont testé 14 piles d’agents et quatre bibliothèques de gouvernance."
+    },
+    "commoditized": {
+      "headline": "Filtrer le JSON brut avant la conversion de schéma",
+      "detail": "Clés dupliquées et entiers de 64 bits faussent la lecture entre passerelle et outil."
+    },
+    "newValue": {
+      "headline": "Appliquer les règles sur l’objet typé juste avant exécution",
+      "detail": "Les équipes rejettent les clés doublons et passent les grands identifiants en texte."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Lors de [4 242 exécutions](https://arxiv.org/abs/2612.50997v1) sur 14 piles d’agents, un chercheur a soumis 101 appels JSON atypiques pour comparer ce que voient les filtres de sécurité et ce que reçoit l’outil.",
+      "Les environnements ont divergé sur la valeur exécutée dans 24 cas sur 101, et seuls 502 des 746 points d’accroche correspondaient aux arguments réels de la fonction."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les couches de contrôle décodent souvent le texte JSON séparément du moteur qui lance l’outil. À travers onze classes de pièges, dont les clés en double, les échappements Unicode et les entiers au-delà de 2^53, six cas ont inversé le verdict de sécurité.",
+      "Le passage entre langages amplifie le risque : une règle JavaScript placée devant un outil Python a laissé passer neuf comptes interdits à cause d’un arrondi numérique. Un autre outil a subi neuf contournements en lisant un attribut jamais renseigné."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Aujourd’hui",
+        "title": "Déplacer les contrôles après la validation de schéma",
+        "detail": "Vérifier les politiques sur l’objet déjà converti au sein du moteur d’exécution plutôt que sur la chaîne brute."
+      },
+      {
+        "timeframe": "Cette semaine",
+        "title": "Bloquer les doublons JSON et coder les IDs en texte",
+        "detail": "Imposer un parseur strict aux passerelles et transmettre les identifiants longs en chaînes entre JS et Python."
+      }
+    ],
+    "watchOut": "Un durcissement naïf produit l’effet inverse : un des systèmes sans contournement a bloqué à tort 43 appels pourtant autorisés."
+  },
+  "mentalModel": "Un garde-fou échoue dès que la passerelle et l’outil exécuté ne lisent pas le même JSON."
+}

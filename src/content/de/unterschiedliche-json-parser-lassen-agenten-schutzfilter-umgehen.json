@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-015",
+  "translationKey": "two-parsers-one-tool-call-agent-governance-bypasses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Agent Frameworks Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Shaw, A. (2026, December 31). Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives. arXiv.",
+      "type": "Reproducible Systems Security Audit",
+      "url": "https://arxiv.org/abs/2612.50997v1"
+    }
+  ],
+  "lang": "de",
+  "slug": "unterschiedliche-json-parser-lassen-agenten-schutzfilter-umgehen",
+  "gundemTitle": "json parser fehler lassen ki agenten schutzregeln umgehen",
+  "title": "Unterschiedliche JSON-Parser lassen Agenten Schutzfilter umgehen",
+  "subtitle": "In 4.242 Läufen auf 14 Agenten-Stacks sahen Vorab-Hooks und Gateways oft andere Argumente als die ausgeführte Funktion.",
+  "shift": {
+    "trigger": {
+      "headline": "Audit mit 4.242 Läufen zeigt Parser-Abweichungen",
+      "detail": "101 Grenzwert-Payloads prüften, ob Sicherheits-Hooks genau das sehen, was beim Tool ankommt."
+    },
+    "commoditized": {
+      "headline": "Rohe JSON-Strings in Gateways vor Typumwandlung prüfen",
+      "detail": "Doppelte Keys und große Ganzzahlen verfälschen Werte zwischen JavaScript und Python."
+    },
+    "newValue": {
+      "headline": "Richtlinien direkt am validierten Tool-Objekt erzwingen",
+      "detail": "Teams verbieten doppelte Schlüssel und senden 64-Bit-IDs strikt als Strings."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "In [4.242 Testläufen](https://arxiv.org/abs/2612.50997v1) über 14 Agenten-Frameworks prüfte eine Studie mit 101 speziellen JSON-Aufrufen, ob Schutzebenen exakt dieselben Werte sehen wie das ausgeführte Werkzeug.",
+      "Bei 24 von 101 Payloads wichen die ausgeführten Werte zwischen Frameworks ab, und nur 502 von 746 Hook-Prüfungen stimmten mit den tatsächlichen Funktionsargumenten überein."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Kontrollschichten dekodieren Werkzeugaufrufe oft getrennt von der Laufzeitumgebung. Beim Test von elf Fehlerklassen, etwa doppelten Keys, Unicode-Escapes und Zahlen über 2^53, kippten sechs Payloads das Sicherheitsurteil.",
+      "Sprachgrenzen verschärfen das Problem: Ein JavaScript-Proxy vor einem Python-Tool ließ neun gesperrte Konten durch, weil JavaScript große Zahlen rundete. Eine andere Schutzbibliothek erlaubte neun Umgehungen, weil ihr Filter ein vom Framework nie gesetztes Feld abfragte."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Heute",
+        "title": "Regeln erst nach Schema-Validierung prüfen",
+        "detail": "Zugriffsregeln auf den typisierten Objekten in der Ziel-Laufzeit ausführen statt auf rohem Modelltext."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "Doppelte Keys sperren und 64-Bit-IDs als Text senden",
+        "detail": "Strikte JSON-Parser aktivieren und Kontonummern zwischen JS und Python konsequent als Strings übergeben."
+      }
+    ],
+    "watchOut": "Zu strenge Gegenmaßnahmen erzeugen Fehlalarme: Eine Variante ohne Lücken blockierte 43 regulär erlaubte Aufrufe."
+  },
+  "mentalModel": "Schutzregeln für Agenten versagen, sobald Gateway und Werkzeug den JSON-Aufruf unterschiedlich auslegen."
+}

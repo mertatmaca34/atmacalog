@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-016",
+  "translationKey": "verifying-the-verifiers-15-agent-benchmarks-audit-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "Gradient Network & Lehigh"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Song, D., Qian, Y., Sun, L., Shi, T., & Yang, E. (2026, December 31). Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks. arXiv.",
+      "type": "Calibrated Empirical Benchmark Audit",
+      "url": "https://arxiv.org/abs/2612.50941v1"
+    }
+  ],
+  "lang": "en",
+  "slug": "calibrated-audit-finds-serious-grading-flaws-in-15-agent-benchmarks",
+  "gundemTitle": "audit finds serious grading flaws across 15 cited agent benchmarks",
+  "title": "Calibrated Audit Finds Serious Grading Flaws in 15 Agent Benchmarks",
+  "subtitle": "Between 17% and 96% of tasks across 15 lab-cited agent evals held confirmed flaws, shifting leaderboard averages up to 9.7 points.",
+  "shift": {
+    "trigger": {
+      "headline": "Audit checks 15 flagship agent benchmarks",
+      "detail": "Verifier² calibrated its flaw detection against known bugs before auditing 15 popular suites."
+    },
+    "commoditized": {
+      "headline": "Trusting single-digit leaderboard gaps or task-drop checks",
+      "detail": "Removing flagged items fails to detect distortion until errors swing averages by 9 to 16 points."
+    },
+    "newValue": {
+      "headline": "Calibrated verifier audits and execution-level re-grading",
+      "detail": "Teams verify grading tests directly and audit failure traces before switching production models."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers at Gradient Network and Lehigh University built a calibrated audit agent called [Verifier²](https://arxiv.org/abs/2612.50941v1) and checked 15 agent benchmarks frequently cited in frontier model launches.",
+      "Depending on the suite, 17% to 96% of tasks contained confirmed serious grading flaws, shifting model averages by -5.0 to +9.7 points when misgraded verdicts were flipped."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Rather than trusting an uncalibrated LLM judge, the authors first measured how well Verifier² caught documented benchmark bugs—recovering 70% of known defects versus 51% for a simple prompt—before sending each finding to a second confirming model.",
+      "The audit also broke a common defense. Dropping flagged tasks looks reassuring on paper, yet simulations showed that check only reaches 80% statistical power once flaws cost half of models 9 to 16 points, and on three of eight boards it failed completely."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Treat narrow public benchmark leads as noise",
+        "detail": "Discount model-selection claims built on 1 to 5 point public agent leaderboard differences without internal trace verification."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Audit internal evaluation scripts for false passes",
+        "detail": "Inspect reference tests and grading harnesses on high-stakes tasks to ensure failing runs are not passing on weak assertions."
+      }
+    ],
+    "watchOut": "Re-running submissions with modified verifiers on three benchmarks altered 0.7% to 4.4% of outcomes without reproducing the full judge-predicted swings."
+  },
+  "mentalModel": "Public agent leaderboards wobble by several points because flawed task graders quietly misscore both passes and failures."
+}

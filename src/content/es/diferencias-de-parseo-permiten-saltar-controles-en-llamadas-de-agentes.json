@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-015",
+  "translationKey": "two-parsers-one-tool-call-agent-governance-bypasses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 86,
+  "sourcePlatforms": [
+    "arXiv cs.CR",
+    "Agent Frameworks Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Shaw, A. (2026, December 31). Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives. arXiv.",
+      "type": "Reproducible Systems Security Audit",
+      "url": "https://arxiv.org/abs/2612.50997v1"
+    }
+  ],
+  "lang": "es",
+  "slug": "diferencias-de-parseo-permiten-saltar-controles-en-llamadas-de-agentes",
+  "gundemTitle": "diferencias de parseo json permiten saltar filtros de seguridad en agentes",
+  "title": "Diferencias de parseo JSON permiten eludir filtros de seguridad en agentes",
+  "subtitle": "En 4.242 ejecuciones sobre 14 marcos de agentes, los ganchos previos leyeron argumentos distintos a los que recibió la herramienta.",
+  "shift": {
+    "trigger": {
+      "headline": "Auditoría de 4.242 pruebas expone fallos de doble parseo",
+      "detail": "Se enviaron 101 cadenas JSON límite a 14 arquitecturas de agentes y cuatro librerías de control."
+    },
+    "commoditized": {
+      "headline": "Validar texto JSON crudo antes de convertir tipos",
+      "detail": "Claves repetidas o enteros de 64 bits cambian de valor entre la pasarela y la herramienta."
+    },
+    "newValue": {
+      "headline": "Evaluar reglas sobre el objeto tipado que ejecuta la función",
+      "detail": "Los equipos bloquean claves duplicadas y exigen IDs como texto entre JavaScript y Python."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "En [4.242 pruebas reproducibles](https://arxiv.org/abs/2612.50997v1) sobre 14 entornos de agentes, un estudio envió 101 llamadas JSON límite para comparar qué veían las capas de seguridad frente a lo que ejecutó cada herramienta.",
+      "Los marcos discreparon en el valor final en 24 de 101 casos, y solo 502 de 746 ganchos previos coincidieron con el argumento real recibido por la función."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Las capas de control suelen decodificar el JSON del modelo por separado respecto al entorno que ejecuta la herramienta. Al probar 11 clases límite, como claves duplicadas, escapes Unicode y enteros mayores a 2^53, seis casos invirtieron la decisión de seguridad.",
+      "El salto entre lenguajes agrava el fallo: una regla en JavaScript frente a una herramienta en Python dejó pasar nueve cuentas prohibidas porque JavaScript redondeó enteros grandes. Otra librería tuvo nueve evasiones al leer un atributo que el marco nunca rellena."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Aplicar reglas tras la validación de esquema",
+        "detail": "Evaluar políticas sobre el objeto ya tipado justo antes de invocar la función y nunca sobre el texto crudo."
+      },
+      {
+        "timeframe": "Esta semana",
+        "title": "Rechazar claves repetidas e IDs numéricos gigantes",
+        "detail": "Exigir parseo estricto y pasar identificadores de 64 bits como cadenas en puentes entre JavaScript y Python."
+      }
+    ],
+    "watchOut": "Un filtro demasiado agresivo provoca el error inverso: una configuración sin evasiones bloqueó por error 43 llamadas válidas."
+  },
+  "mentalModel": "Un filtro de seguridad falla si interpreta el JSON de la herramienta con reglas distintas al código que la ejecuta."
+}
