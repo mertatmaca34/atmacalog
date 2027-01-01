@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2027-009",
+  "translationKey": "zapier-looker-breach-customer-records-step-keys-2027",
+  "editorId": "kaan-eng",
+  "publishedAt": "2027-01-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Zapier",
+    "The Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lakshmanan, R. (2027, January 1). Zapier breach exposes customer records and may have compromised API keys and access tokens. The Hacker News.",
+      "type": "Security Breach Disclosure Coverage",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+    }
+  ],
+  "lang": "de",
+  "slug": "zapier-datenleck-ueber-looker-legt-kundendaten-und-schluessel-offen",
+  "gundemTitle": "zapier-leck ueber looker legt kundendaten und webhook-schluessel offen",
+  "title": "Zapier-Leck über Looker legt Kundendaten und offene Step-Schlüssel offen",
+  "subtitle": "Unbefugte Abfragen zwischen März und Juli 2026 erfassten Kundenprofile, Support-Tickets sowie direkt in Zap-Schritte kopierte API-Keys.",
+  "shift": {
+    "trigger": {
+      "headline": "Zapier meldet viermonatigen Looker-Vorfall",
+      "detail": "Ein gekapertes Mitarbeiterkonto ermöglichte Abfragen von März bis Juli 2026."
+    },
+    "commoditized": {
+      "headline": "API-Tokens direkt in Webhook- oder Code-Schritte eintragen",
+      "detail": "Klartext-Geheimnisse außerhalb von App Connections liegen direkt in den Konfigurationsdaten."
+    },
+    "newValue": {
+      "headline": "Verschlüsselte App Connections und automatische Schlüsselbereinigung",
+      "detail": "Teams nutzen Zapiers Cleanup-Tool, rotieren betroffene Tokens und aktivieren durchgängig MFA."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Der Automatisierungsdienst Zapier meldete am 1. Januar laut [The Hacker News](https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html), dass ein Unbefugter über ein Mitarbeiterkonto von März bis Juli 2026 auf Looker zugriff.",
+      "Betroffen sind Namen, E-Mails, gehashte Passwörter, Ticket-Auszüge sowie Zap-Konfigurationen, wodurch direkt in Webhooks oder Code-Schritte eingetragene API-Schlüssel gefährdet sind."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Laut Zapier gibt es keine Hinweise darauf, dass im verschlüsselten App-Connections-Speicher abgelegte Zugangsdaten abgeflossen sind oder Angreifer sich direkt in Kundenkonten einloggten. Anders liegt der Fall bei Tokens, Auth-Headern oder Passwörtern, die direkt in Webhooks, Code by Zapier, StoreClient oder URLs standen.",
+      "Zapier widerrief Sitzungen, verschärfte interne SSO- und MFA-Pflichten und stellte ein Bereinigungswerkzeug bereit. Da viele KI-Workflows externe Dienste per Webhook anbinden, müssen nicht rotierte Schlüssel umgehend ausgetauscht werden."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Heute",
+        "title": "Cleanup-Tool starten und Step-Schlüssel tauschen",
+        "detail": "Suchen Sie alle im Klartext in Webhooks, Code-Schritten oder URLs hinterlegten Tokens und widerrufen Sie diese sofort."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "Externe API-Logs auf Missbrauch seit März 2026 prüfen",
+        "detail": "Kontrollieren Sie angebundene Dienste auf fremde Zugriffe und verschieben Sie Zugangsdaten in App Connections."
+      }
+    ],
+    "watchOut": "Die genaue Zahl betroffener Konten steht noch aus, da Zapier den Umfang der abgefragten Datensätze weiter prüft."
+  },
+  "mentalModel": "Klartext-Schlüssel in Automatisierungsschritten machen jedes Analyse-Leck zu einem offenen API-Risiko."
+}

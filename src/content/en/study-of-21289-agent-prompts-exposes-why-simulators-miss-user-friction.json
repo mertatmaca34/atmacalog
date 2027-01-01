@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2027-010",
+  "translationKey": "asking-or-confirming-agent-clarifying-questions-21289-study-2026",
+  "editorId": "defne-design",
+  "publishedAt": "2026-12-30",
+  "readTimeMinutes": 2,
+  "profession": "design",
+  "secondaryProfessions": [
+    "software"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.CL",
+    "arXiv cs.HC"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Chen, Z., Zhu, D., Li, Z., & Zheng, L. N. (2026, December 30). Asking or confirming? How people and simulated users answer AI agents' clarifying questions. arXiv preprint.",
+      "type": "Empirical HCI Preprint",
+      "url": "https://arxiv.org/abs/2612.49042"
+    }
+  ],
+  "lang": "en",
+  "slug": "study-of-21289-agent-prompts-exposes-why-simulators-miss-user-friction",
+  "gundemTitle": "21289 agent questions show why user simulators miss menu friction",
+  "title": "Study of 21,289 Agent Prompts Exposes Why Simulators Miss User Friction",
+  "subtitle": "Up to 34% of humans leave AI multiple-choice menus or type custom replies, whereas Claude simulators do so at most 4% of the time.",
+  "shift": {
+    "trigger": {
+      "headline": "Audit of 21,289 clarifying menus across 3,000+ users",
+      "detail": "Researchers compared real SWE-chat and Agent Arena replies against LLM user simulators."
+    },
+    "commoditized": {
+      "headline": "Evaluating agent UX solely with compliant AI user bots",
+      "detail": "Simulators almost never abandon a menu, masking how often real users reject preset options."
+    },
+    "newValue": {
+      "headline": "Menu-exit modeling and ranked interruption pruning",
+      "detail": "Skipping the lowest-ranked quarter of prompts preserves up to 91% of differing human answers."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers analyzed [21,289 clarifying questions](https://arxiv.org/abs/2612.49042) that AI agents put to over 3,000 people in SWE-chat and Agent Arena to test whether multiple-choice menus guide or confirm user intent.",
+      "While developers picked the agent's first option 59% of the time, sampled general users walked away from the menu 34% of the time—an exit behavior LLM user simulators missed almost completely."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Across all logs, developers selected the first option in 59% of questions, picked another listed choice in 31%, and left 10% open, while general users split 33%, 46%, and 21%. In sampled comparisons, 17% of developers and 34% of general users typed custom answers or left no reply, compared with at most 4% across three Claude user simulators.",
+      "That gap explains why simulated evaluations overstate user agreement: once on the menu, Claude Opus 5.6 matched human first-option rates closely, meaning simulator bias stems mainly from never walking away. Ranking interruptions by reply uncertainty let teams drop the bottom 25% of questions while keeping 91% of divergent developer replies and 85% for general users."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Prune low-value clarifying interruptions in agent UIs",
+        "detail": "Rank candidate questions by expected answer diversity and suppress the bottom quarter where users rarely diverge from defaults."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Add menu-exit baselines to UX simulator tests",
+        "detail": "Report simple first-option and fixed-rate baselines alongside LLM user simulators, and model menu abandonment before option choice."
+      }
+    ],
+    "watchOut": "This is a December 30 working paper whose logs reflect SWE-chat and Agent Arena tasks rather than enterprise-specific internal workflows."
+  },
+  "mentalModel": "AI user simulators overrate agent menus because they rarely type custom answers or walk away like real people."
+}

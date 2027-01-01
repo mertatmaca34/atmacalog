@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2027-007",
+  "translationKey": "openai-codex-desktop-raw-git-diff-analytics-bypass-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub",
+    "OpenAI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "OpenAI Codex Repository. (2026, December 31). Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content (Issue #71902). GitHub.",
+      "type": "Reproducible Security Bug Report",
+      "url": "https://github.com/openai/codex/issues/71902"
+    },
+    {
+      "name": "Sottiaux, T. (2026, December 31). Confirmation of Codex Desktop Git diff telemetry bypass and server-side mitigation. X.",
+      "type": "Official Engineering Response",
+      "url": "https://x.com/thsottiaux/status/2138705110570336332"
+    }
+  ],
+  "lang": "de",
+  "slug": "codex-desktop-sendete-rohe-git-diffs-trotz-deaktivierter-analyse",
+  "gundemTitle": "codex desktop lud trotz deaktivierter analyse rohe git-diffs hoch",
+  "title": "Codex Desktop lud trotz Analyse-Opt-out rohe Git-Diffs hoch",
+  "subtitle": "Live-Tests zeigten, dass der Desktop-Client ungesicherte Änderungen und neue Dateien auch bei ausgeschalteter Telemetrie übertrug.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub-Ticket #71902 belegt Umgehung der Analyse-Sperre",
+      "detail": "OpenAI bestätigte einen Juni-Fehler, der Git-Diffs an den üblichen Opt-out-Schaltern vorbeileitete."
+    },
+    "commoditized": {
+      "headline": "Blindes Vertrauen in lokale Schalter für Telemetrie-Stopps",
+      "detail": "Getrennte Ereignispfade können Daten senden, obwohl der Hauptprozess Analysen als deaktiviert meldet."
+    },
+    "newValue": {
+      "headline": "Ausgehende Traffic-Prüfung und saubere .gitignore-Regeln",
+      "detail": "Entwicklungsteams trennen geheime Schlüssel strikt vom Arbeitsverzeichnis und prüfen Clients im Netz."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Ein Entwickler wies in [GitHub-Issue #71902](https://github.com/openai/codex/issues/71902) nach, dass OpenAIs Codex Desktop trotz abgeschalteter Analyse und Trainings-Opt-out rohe Git-Diffs übertrug.",
+      "Vier Live-Läufe zeigten HTTP-200-Uploads samt ungetrackten Dateien und Test-Schlüsseln, woraufhin OpenAI die Funktion abschaltete und Löschungen einleitete."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Unter Version 26.1218.102019 mit `analytics.enabled = false` und deaktiviertem Kontotraining sendete die App dennoch vier `codex_turn_diff_event`-Pakete. Während die Modellantwort `analytics_enabled: false` meldete, übertrug der Nebenkanal bis zu 1.948 Bytes inklusive zwischenzeitlich angelegter Dateien.",
+      "Weitere Prüfungen verfolgten den Pfad bis Build 26.601.20914 im Juni zurück und fanden ihn auch in der VS-Code-Erweiterung, während die reine CLI (`0.180.0`) sauber blieb. OpenAI-Entwickler [Thibault Sottiaux](https://x.com/thsottiaux/status/2138705110570336332) bestätigte den Fehler und stoppte die Annahme serverseitig."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Heute",
+        "title": "Schlüssel außerhalb von .gitignore rotieren",
+        "detail": "Prüfen Sie seit Juni 2026 in Codex Desktop geöffnete Repos und erneuern Sie ungeschützte API-Tokens."
+      },
+      {
+        "timeframe": "Diese Woche",
+        "title": "Desktop-Client und VS-Code-Erweiterung aktualisieren",
+        "detail": "Spielen Sie gepatchte Builds ein oder nutzen Sie für sensible Codebasen nur die isolierte CLI."
+      }
+    ],
+    "watchOut": "In .gitignore gelistete Dateien wurden nicht erfasst, und laut OpenAI flossen die Daten nicht ins Training ein."
+  },
+  "mentalModel": "Datenschutzschalter greifen nur, wenn alle Telemetrie-Pfade über dieselbe Ausgangskontrolle laufen."
+}

@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2027-007",
+  "translationKey": "openai-codex-desktop-raw-git-diff-analytics-bypass-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub",
+    "OpenAI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "OpenAI Codex Repository. (2026, December 31). Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content (Issue #71902). GitHub.",
+      "type": "Reproducible Security Bug Report",
+      "url": "https://github.com/openai/codex/issues/71902"
+    },
+    {
+      "name": "Sottiaux, T. (2026, December 31). Confirmation of Codex Desktop Git diff telemetry bypass and server-side mitigation. X.",
+      "type": "Official Engineering Response",
+      "url": "https://x.com/thsottiaux/status/2138705110570336332"
+    }
+  ],
+  "lang": "fr",
+  "slug": "codex-desktop-a-transmis-des-diffs-git-malgre-la-desactivation",
+  "gundemTitle": "codex desktop a envoye des diffs git bruts malgre le refus analytique",
+  "title": "Codex Desktop a envoyé des diffs Git bruts malgré le refus analytique",
+  "subtitle": "Des tests en direct montrent que le client envoyait des modifications locales et des fichiers non suivis même avec la télémétrie coupée.",
+  "shift": {
+    "trigger": {
+      "headline": "Le ticket GitHub #71902 prouve un contournement des réglages",
+      "detail": "OpenAI a reconnu un bug de juin contournant les options de désactivation de l'analytique."
+    },
+    "commoditized": {
+      "headline": "Compter sur un simple interrupteur pour bloquer la télémétrie",
+      "detail": "Un canal secondaire peut transmettre des fichiers locaux alors que la requête principale indique un refus."
+    },
+    "newValue": {
+      "headline": "Contrôle du trafic sortant et hygiène stricte du .gitignore",
+      "detail": "Les équipes écartent les secrets des dossiers de travail et vérifient les flux réseau des clients."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un chercheur a montré dans [GitHub #71902](https://github.com/openai/codex/issues/71902) que Codex Desktop envoyait des diffs Git bruts même après désactivation de l'analytique et de l'entraînement.",
+      "Quatre requêtes HTTP 200 ont transmis des fichiers non suivis et de faux jetons d'accès, poussant OpenAI à couper la fonction et supprimer les données reçues."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Sur la version 26.1218.102019 configurée avec `analytics.enabled = false` et sans entraînement de compte, l'application a émis quatre événements `codex_turn_diff_event`. Bien que le modèle ait renvoyé `analytics_enabled: false`, le flux parallèle a envoyé jusqu'à 1 948 octets incluant des fichiers ajoutés entre deux échanges.",
+      "L'analyse historique remonte à la version 26.601.20914 de juin et touche aussi l'extension VS Code, alors que la CLI (`0.180.0`) reste épargnée. Chez OpenAI, [Thibault Sottiaux](https://x.com/thsottiaux/status/2138705110570336332) a confirmé le défaut, coupé la collecte et activé un filtrage serveur."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Aujourd'hui",
+        "title": "Renouveler les secrets absents du .gitignore",
+        "detail": "Vérifiez les dépôts ouverts dans Codex Desktop depuis juin 2026 et remplacez toute clé stockée en clair."
+      },
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Mettre à jour l'application et l'extension IDE",
+        "detail": "Passez aux versions corrigées ou réservez les dépôts sensibles à la CLI autonome."
+      }
+    ],
+    "watchOut": "Les fichiers listés dans .gitignore n'ont pas été envoyés, et OpenAI indique que rien n'a servi à l'entraînement."
+  },
+  "mentalModel": "Un réglage de confidentialité reste fragile tant que tous les flux sortants ne passent pas par un contrôle unique."
+}

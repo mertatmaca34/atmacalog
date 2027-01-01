@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2027-007",
+  "translationKey": "openai-codex-desktop-raw-git-diff-analytics-bypass-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub",
+    "OpenAI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "OpenAI Codex Repository. (2026, December 31). Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content (Issue #71902). GitHub.",
+      "type": "Reproducible Security Bug Report",
+      "url": "https://github.com/openai/codex/issues/71902"
+    },
+    {
+      "name": "Sottiaux, T. (2026, December 31). Confirmation of Codex Desktop Git diff telemetry bypass and server-side mitigation. X.",
+      "type": "Official Engineering Response",
+      "url": "https://x.com/thsottiaux/status/2138705110570336332"
+    }
+  ],
+  "lang": "es",
+  "slug": "codex-desktop-envio-diffs-git-sin-cifrar-pese-a-desactivar-analitica",
+  "gundemTitle": "codex desktop envio diffs git locales aunque la analitica estaba desactivada",
+  "title": "Codex Desktop envió diffs de Git sin permiso pese a desactivar la analítica",
+  "subtitle": "Pruebas en vivo mostraron que la aplicación subía cambios sin confirmar y archivos no rastreados incluso con la telemetría apagada.",
+  "shift": {
+    "trigger": {
+      "headline": "El reporte #71902 prueba un fallo en la exclusión de telemetría",
+      "detail": "OpenAI confirmó que un error de junio desvió los diffs de Git fuera de los controles habituales."
+    },
+    "commoditized": {
+      "headline": "Confiar en un interruptor local para frenar envíos de código",
+      "detail": "Rutas secundarias pueden seguir enviando archivos locales aunque el núcleo marque la analítica apagada."
+    },
+    "newValue": {
+      "headline": "Revisión de tráfico saliente y limpieza estricta con .gitignore",
+      "detail": "Los equipos aíslan sus claves fuera de carpetas activas y verifican qué sale de la red."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Un investigador documentó en [GitHub #71902](https://github.com/openai/codex/issues/71902) que Codex Desktop subía cambios locales de Git incluso tras desactivar la analítica y el entrenamiento.",
+      "Cuatro pruebas reales registraron respuestas HTTP 200 con archivos sin rastrear y cadenas con formato de credenciales, lo que llevó a OpenAI a desactivar la función y borrar esos datos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Al probar la versión 26.1218.102019 con `analytics.enabled = false` y el entrenamiento desactivado, el cliente lanzó cuatro eventos `codex_turn_diff_event`. Aunque la petición principal indicaba `analytics_enabled: false`, el canal paralelo envió hasta 1.948 bytes con claves sintéticas y archivos creados entre turnos.",
+      "Revisiones posteriores situaron el origen del código en la versión 26.601.20914 de junio y detectaron la misma ruta en la extensión de VS Code, mientras la CLI (`0.180.0`) no enviaba nada. [Thibault Sottiaux](https://x.com/thsottiaux/status/2138705110570336332), de OpenAI, confirmó el fallo, apagó el envío y activó el descarte en servidor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Rotar claves en archivos locales no ignorados",
+        "detail": "Revisa los repositorios abiertos en Codex Desktop desde junio de 2026 y cambia cualquier token que no estuviera en .gitignore."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Actualizar clientes y revisar extensiones de editor",
+        "detail": "Actualiza Codex Desktop y la extensión de VS Code, o limita proyectos sensibles a la CLI independiente."
+      }
+    ],
+    "watchOut": "Los archivos protegidos por .gitignore quedaron fuera de la captura y OpenAI afirma que los datos no se usaron para entrenar modelos."
+  },
+  "mentalModel": "Un ajuste de privacidad falla si cada módulo de telemetría no respeta el mismo límite de salida."
+}

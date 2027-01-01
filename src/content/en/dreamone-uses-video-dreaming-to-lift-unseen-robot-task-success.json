@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2027-011",
+  "translationKey": "dreamone-video-only-dreaming-world-action-models-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 78,
+  "sourcePlatforms": [
+    "arXiv cs.RO",
+    "UPenn & Princeton"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Zhang, J., Zhang, M., Dong, R., He, X., Zhu, E., Zhou, Y., Gupta, S., Liu, C. K., Shah, D., Zhang, H., & Mao, J. (2026, December 31). DreamOne: Video-only dreaming enables self-improving unified world-action models. arXiv preprint.",
+      "type": "Robotics & Multimodal AI Preprint",
+      "url": "https://arxiv.org/abs/2612.51192"
+    }
+  ],
+  "lang": "en",
+  "slug": "dreamone-uses-video-dreaming-to-lift-unseen-robot-task-success",
+  "gundemTitle": "dreamone uses self-rewarded video dreaming to lift unseen robot tasks",
+  "title": "DreamOne Uses Video-Only Dreaming to Lift Unseen Robot Task Success",
+  "subtitle": "Test-time video self-finetuning lifts Cosmos3-Nano unseen LIBERO scores from 5.0% to 38.3% and boosts real Franka robot success by 40%.",
+  "shift": {
+    "trigger": {
+      "headline": "DreamOne introduces test-time video-only adaptation",
+      "detail": "Unified world-action models generate, score, and train on imagined task videos without action labels."
+    },
+    "commoditized": {
+      "headline": "Collecting real robot teleoperation demos for every new task",
+      "detail": "Pretrained policies fail on unseen object-goal mixes unless adapted on expensive physical rollouts."
+    },
+    "newValue": {
+      "headline": "Self-rewarded video imagination at test time",
+      "detail": "Filtering successful synthetic videos and finetuning lifts out-of-distribution robot execution."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Researchers from UPenn, Princeton, Stanford, UIUC, and Amazon FAR released [DreamOne](https://arxiv.org/abs/2612.51192), a test-time adaptation framework for robotics world-action models that learns strictly from generated video rollouts.",
+      "Without new action demonstrations or physical retries, DreamOne lifted Cosmos3-Nano out-of-distribution LIBERO accuracy from 5.0% to 38.3% and raised real-world Franka robot unseen-task success by 40 percentage points."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Robot policies built on internet video priors often fail when asked to combine familiar objects and goals in new settings. Instead of capturing costly real-world teleoperation trajectories, DreamOne expands task prompts, imagines multiple future video rollouts, and uses the unified model's own video-understanding head to keep only successful clips.",
+      "Finetuning on those self-selected videos preserves in-distribution performance (94.7% base on Cosmos3-Nano) while raising unseen LIBERO performance by 20.1 percentage points in round one and 33.3 points cumulatively in round two. Paired with VPP2* and Qwen3-VL-235B, unseen scores jumped from 64.1% to 89.4%, confirming the method works across architectures."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Month",
+        "title": "Benchmark video-only test-time tuning on failed OOD tasks",
+        "detail": "Evaluate whether self-scored synthetic video rollouts fix compositional failures before scheduling physical robot data collection."
+      },
+      {
+        "timeframe": "This Quarter",
+        "title": "Pair non-unified policies with multimodal video judges",
+        "detail": "If your action model lacks native video evaluation, attach an external vision-language verifier like VPP2* with Qwen3-VL-235B."
+      }
+    ],
+    "watchOut": "DreamOne still depends on base video generators producing physically plausible clips and was tested on 11 unseen Franka tasks plus LIBERO benchmarks."
+  },
+  "mentalModel": "Checking whether an imagined video succeeds is far cheaper than running physical robot trials, yet still improves real actions."
+}

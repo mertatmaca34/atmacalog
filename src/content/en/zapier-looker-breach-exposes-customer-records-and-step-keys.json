@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2027-009",
+  "translationKey": "zapier-looker-breach-customer-records-step-keys-2027",
+  "editorId": "kaan-eng",
+  "publishedAt": "2027-01-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Zapier",
+    "The Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lakshmanan, R. (2027, January 1). Zapier breach exposes customer records and may have compromised API keys and access tokens. The Hacker News.",
+      "type": "Security Breach Disclosure Coverage",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+    }
+  ],
+  "lang": "en",
+  "slug": "zapier-looker-breach-exposes-customer-records-and-step-keys",
+  "gundemTitle": "zapier looker breach exposes customer records and webhook step keys",
+  "title": "Zapier Looker Breach Exposes Customer Records and Unencrypted Step Keys",
+  "subtitle": "Unauthorized Looker queries between March and July 2026 accessed customer profiles, support tickets, and plaintext credentials pasted into Zap steps.",
+  "shift": {
+    "trigger": {
+      "headline": "Zapier discloses four-month Looker analytics breach",
+      "detail": "An attacker abused a team account to query customer records and Zap configs from March 30 to July 27, 2026."
+    },
+    "commoditized": {
+      "headline": "Pasting bearer tokens or keys directly into webhook steps",
+      "detail": "Secrets outside encrypted App Connections sit inside Zap configuration payloads exposed in analytics exports."
+    },
+    "newValue": {
+      "headline": "Encrypted App Connections and automated secret cleanup",
+      "detail": "Teams run Zapier's cleanup tool, rotate plaintext tokens, and enforce SSO and MFA."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Automation platform Zapier disclosed on Jan. 1 that an unauthorized party accessed its internal Looker analytics tool via a staff account between March 30 and July 27, 2026, as reported by [The Hacker News](https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html).",
+      "Exposed data includes customer names, emails, hashed passwords, support ticket snippets, and Zap configurations, putting any API keys or bearer tokens pasted directly into Webhooks or Code steps at risk."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Zapier clarified that credentials stored inside its encrypted App Connections vault showed no evidence of exposure, and attackers did not log directly into individual customer accounts or view live execution payloads. However, keys pasted directly into Webhooks headers, Code by Zapier scripts, StoreClient calls, or raw URLs are stored inside Zap configuration data and must be treated as compromised.",
+      "In response, Zapier revoked sessions linked to the breached employee account, tightened SSO and MFA enforcement across internal systems, and shipped a credential cleanup utility. Because AI agents and SaaS teams heavily rely on Zapier webhooks to bridge CRMs, databases, and model APIs, unrotated step secrets create immediate lateral-movement exposure."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Today",
+        "title": "Run Zapier cleanup tool and rotate step secrets",
+        "detail": "Identify every API key, password, or bearer token pasted into Webhooks, Code steps, or URLs and revoke or replace them immediately."
+      },
+      {
+        "timeframe": "This Week",
+        "title": "Audit connected API logs and migrate to App Connections",
+        "detail": "Review third-party API audit logs for anomalous calls since March 2026 and enforce MFA on all workspace accounts."
+      }
+    ],
+    "watchOut": "Zapier has not yet disclosed the total count of affected customers and says the exact scope of exposed records remains under investigation."
+  },
+  "mentalModel": "Hardcoding keys inside automation step fields turns an analytics breach into live API exposure."
+}

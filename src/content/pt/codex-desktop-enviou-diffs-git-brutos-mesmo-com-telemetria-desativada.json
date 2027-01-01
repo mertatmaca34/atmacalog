@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2027-007",
+  "translationKey": "openai-codex-desktop-raw-git-diff-analytics-bypass-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub",
+    "OpenAI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "OpenAI Codex Repository. (2026, December 31). Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content (Issue #71902). GitHub.",
+      "type": "Reproducible Security Bug Report",
+      "url": "https://github.com/openai/codex/issues/71902"
+    },
+    {
+      "name": "Sottiaux, T. (2026, December 31). Confirmation of Codex Desktop Git diff telemetry bypass and server-side mitigation. X.",
+      "type": "Official Engineering Response",
+      "url": "https://x.com/thsottiaux/status/2138705110570336332"
+    }
+  ],
+  "lang": "pt",
+  "slug": "codex-desktop-enviou-diffs-git-brutos-mesmo-com-telemetria-desativada",
+  "gundemTitle": "codex desktop enviou diffs git locais mesmo com analitica desligada",
+  "title": "Codex Desktop enviou diffs Git brutos mesmo com telemetria desligada",
+  "subtitle": "Testes ao vivo mostraram o cliente enviando edições locais e arquivos não rastreados mesmo após o usuário desativar coleta e treino.",
+  "shift": {
+    "trigger": {
+      "headline": "Issue #71902 no GitHub comprova desvio de telemetria",
+      "detail": "A OpenAI confirmou um erro de junho que enviava diffs Git ignorando os ajustes de privacidade."
+    },
+    "commoditized": {
+      "headline": "Confiar apenas em chaves locais para barrar envios de código",
+      "detail": "Rotas paralelas ainda podem enviar arquivos do disco enquanto o núcleo relata analítica desativada."
+    },
+    "newValue": {
+      "headline": "Auditoria de saída na rede e uso rigoroso de .gitignore",
+      "detail": "Equipes isolam segredos fora de repositórios locais e verificam o tráfego dos clientes desktop."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Um pesquisador provou na [issue #71902 do GitHub](https://github.com/openai/codex/issues/71902) que o Codex Desktop enviava diffs Git brutos mesmo com analítica e treinamento desativados.",
+      "Quatro envios ao vivo retornaram HTTP 200 levando arquivos não rastreados e chaves simuladas, fazendo a OpenAI desligar o recurso e iniciar a exclusão dos dados."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Na versão 26.1218.102019 com `analytics.enabled = false` e treinamento desligado na conta, o cliente ainda disparou quatro eventos `codex_turn_diff_event`. Embora a chamada principal marcasse `analytics_enabled: false`, o canal paralelo enviou até 1.948 bytes com arquivos criados entre turnos.",
+      "Auditorias rastrearam a falha até a versão 26.601.20914, de junho, e a acharam também na extensão do VS Code, enquanto a CLI (`0.180.0`) não vazou nada. [Thibault Sottiaux](https://x.com/thsottiaux/status/2138705110570336332), da OpenAI, confirmou o erro, desativou a coleta e bloqueou os eventos no servidor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoje",
+        "title": "Trocar chaves fora do .gitignore",
+        "detail": "Revise repositórios abertos no Codex Desktop desde junho de 2026 e gire tokens expostos em arquivos locais."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Atualizar o app desktop e a extensão",
+        "detail": "Instale as compilações corrigidas ou restrinja código sensível à CLI isolada ou contas Enterprise ZDR."
+      }
+    ],
+    "watchOut": "Arquivos protegidos pelo .gitignore não foram capturados, e a OpenAI informa que nenhum dado alimentou treinos de modelos."
+  },
+  "mentalModel": "Opções de privacidade só protegem o código quando toda rota de telemetria obedece à mesma barreira de saída."
+}

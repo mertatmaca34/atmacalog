@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2027-009",
+  "translationKey": "zapier-looker-breach-customer-records-step-keys-2027",
+  "editorId": "kaan-eng",
+  "publishedAt": "2027-01-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "Zapier",
+    "The Hacker News"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Lakshmanan, R. (2027, January 1). Zapier breach exposes customer records and may have compromised API keys and access tokens. The Hacker News.",
+      "type": "Security Breach Disclosure Coverage",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+    }
+  ],
+  "lang": "es",
+  "slug": "brecha-en-zapier-expone-registros-de-clientes-y-claves-en-pasos",
+  "gundemTitle": "brecha en looker de zapier expone clientes y claves en webhooks",
+  "title": "Una brecha en Zapier expone datos de clientes y claves sin cifrar en pasos",
+  "subtitle": "Consultas no autorizadas en Looker entre marzo y julio de 2026 accedieron a perfiles, tickets y credenciales pegadas en Webhooks o código.",
+  "shift": {
+    "trigger": {
+      "headline": "Zapier revela acceso indebido a Looker durante cuatro meses",
+      "detail": "Una cuenta interna permitió consultar perfiles y configuraciones entre el 30 de marzo y el 27 de julio de 2026."
+    },
+    "commoditized": {
+      "headline": "Pegar tokens o contraseñas directo en pasos de Webhooks",
+      "detail": "Los secretos guardados fuera de App Connections quedan expuestos en los datos de configuración."
+    },
+    "newValue": {
+      "headline": "Uso obligatorio de App Connections cifradas y rotación de claves",
+      "detail": "Los equipos usan la herramienta de limpieza de Zapier, rotan tokens y refuerzan SSO y MFA."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La plataforma Zapier reveló el 1 de enero que un tercero accedió a su herramienta Looker mediante una cuenta interna entre el 30 de marzo y el 27 de julio de 2026, según [The Hacker News](https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html).",
+      "El incidente alcanzó nombres, correos, contraseñas cifradas con hash, parte de tickets de soporte y configuraciones de Zaps, comprometiendo claves API pegadas en Webhooks o pasos de código."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Zapier indicó que las credenciales guardadas en su almacén cifrado App Connections no muestran señales de exposición y que los atacantes no entraron en cuentas de clientes ni vieron cargas útiles ejecutadas. En cambio, todo token, cabecera o contraseña escrita a mano en Webhooks, Code by Zapier, StoreClient o URLs debe considerarse expuesta.",
+      "La compañía revocó sesiones, impuso SSO y MFA internos y lanzó una utilidad de limpieza para localizar credenciales en texto plano. Como muchos flujos de IA conectan APIs externas mediante webhooks, cualquier secreto sin rotar abre una vía directa de acceso."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hoy",
+        "title": "Ejecutar la herramienta de limpieza y rotar tokens",
+        "detail": "Localiza todas las claves API o contraseñas pegadas en Webhooks, código o URLs y revócalas de inmediato."
+      },
+      {
+        "timeframe": "Esta Semana",
+        "title": "Revisar registros API y activar MFA",
+        "detail": "Audita llamadas inusuales en servicios conectados desde marzo de 2026 y migra los secretos a App Connections."
+      }
+    ],
+    "watchOut": "Zapier aún no ha publicado el número total de usuarios afectados mientras termina de delimitar el alcance."
+  },
+  "mentalModel": "Guardar claves dentro de campos de automatización convierte un fallo en analítica en acceso vivo a tus APIs."
+}

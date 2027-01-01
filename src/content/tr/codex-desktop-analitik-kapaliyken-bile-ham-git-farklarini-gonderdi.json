@@ -1,0 +1,80 @@
+{
+  "id": "SIG-2027-007",
+  "translationKey": "openai-codex-desktop-raw-git-diff-analytics-bypass-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 85,
+  "sourcePlatforms": [
+    "GitHub",
+    "OpenAI"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "OpenAI Codex Repository. (2026, December 31). Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content (Issue #71902). GitHub.",
+      "type": "Reproducible Security Bug Report",
+      "url": "https://github.com/openai/codex/issues/71902"
+    },
+    {
+      "name": "Sottiaux, T. (2026, December 31). Confirmation of Codex Desktop Git diff telemetry bypass and server-side mitigation. X.",
+      "type": "Official Engineering Response",
+      "url": "https://x.com/thsottiaux/status/2138705110570336332"
+    }
+  ],
+  "lang": "tr",
+  "slug": "codex-desktop-analitik-kapaliyken-bile-ham-git-farklarini-gonderdi",
+  "gundemTitle": "codex desktop analitik kapaliyken bile yerel git farklarini sunucuya gonderdi",
+  "title": "Codex Desktop, analitik kapalıyken bile ham Git farklarını sunucuya gönderdi",
+  "subtitle": "Canlı testler, masaüstü uygulamasının izleme ve eğitim ayarları kapalı olsa bile yerel dosya değişikliklerini yüklediğini doğruladı.",
+  "shift": {
+    "trigger": {
+      "headline": "GitHub #71902 kaydı telemetri atlamasını doğruladı",
+      "detail": "OpenAI, hazirandaki bir hatanın Git farklarını ayar kontrollerinin dışından gönderdiğini kabul etti."
+    },
+    "commoditized": {
+      "headline": "Veri çıkışını yalnızca uygulama içi ayarlarla engellediğini sanmak",
+      "detail": "Ana istek analitiği kapalı gösterse bile ayrı telemetri yolları yereldeki dosyaları dışarı taşıyabiliyor."
+    },
+    "newValue": {
+      "headline": "Çıkış trafiği denetimi ve sıkı .gitignore disiplini",
+      "detail": "Ekipler gizli anahtarları proje klasörlerinden ayırıp masaüstü istemcilerin ağ çıkışını doğrudan izliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Bir geliştirici, [GitHub #71902](https://github.com/openai/codex/issues/71902) kaydında OpenAI'ın Codex Desktop uygulamasının analitik ve eğitim seçenekleri kapalıyken bile ham Git farklarını gönderdiğini belgeledi.",
+      "Dört canlı testte izlenmeyen dosyaları ve anahtar biçimli satırları içeren HTTP 200 yüklemeleri görüldü; OpenAI özelliği kapatıp verileri silmeye başladı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Araştırmacı, 26.1218.102019 sürümünde yerel analitiği ve hesap eğitimini kapattığı halde uygulamanın dört kez `codex_turn_diff_event` isteği attığını saptadı. Aynı turdaki model isteği `analytics_enabled: false` raporlarken, ayrı kanal turlar arasında eklenen dosyalarla birlikte 1.948 bayta kadar veri gönderdi.",
+      "İncelemeler bu kod yolunun hazirandaki 26.601.20914 sürümüne uzandığını ve VS Code eklentisinde de bulunduğunu, buna karşın bağımsız `codex` CLI aracının (`0.180.0`) temiz kaldığını gösterdi. OpenAI mühendislik lideri [Thibault Sottiaux](https://x.com/thsottiaux/status/2138705110570336332) hatayı doğrulayıp sunucu tarafında gelen kayıtları reddetmeye başladı."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bugün",
+        "title": ".gitignore dışındaki anahtarları yenileyin",
+        "detail": "Haziran 2026'dan beri Codex Desktop ile açılan projelerdeki API anahtarlarını ve parola dosyalarını döndürün."
+      },
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Masaüstü ve IDE eklentilerini güncelleyin",
+        "detail": "Yamalı sürüme geçin veya hassas depoları yalnızca bağımsız CLI ya da sıfır veri saklama hesaplarıyla açın."
+      }
+    ],
+    "watchOut": ".gitignore içindeki dosyalar yüklemeye dahil edilmedi ve OpenAI bu kayıtların model eğitiminde kullanılmadığını bildirdi."
+  },
+  "mentalModel": "Tüm veri çıkışları tek bir denetim kapısından geçmedikçe gizlilik ayarları kağıt üzerinde kalır."
+}
