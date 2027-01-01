@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2027-005",
+  "translationKey": "aaai-2027-stale-state-agent-handoffs-robustness-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "AAAI 2027 MultiRobust"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Yadav, L., & Agnihotri, S. (2026, December 29). Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents. arXiv (MultiRobust Workshop at AAAI 2027).",
+      "type": "Accepted Workshop Paper (AAAI 2027)",
+      "url": "https://arxiv.org/abs/2612.45789"
+    }
+  ],
+  "lang": "fr",
+  "slug": "aaai-2027-zero-erreur-masque-blocage-total-dans-les-transferts-entre-agents",
+  "gundemTitle": "aaai 2027 zero erreur cache un taux nul achevement chez les agents",
+  "title": "AAAI 2027 : zéro erreur masque 0% de réussite lors des transferts d’agents",
+  "subtitle": "Face à des notes potentiellement périmées, les agents récepteurs exécutent l’ancien état ou se bloquent tant que la lecture fraîche reste implicite.",
+  "shift": {
+    "trigger": {
+      "headline": "Benchmark double sûreté-utilité sur états périmés",
+      "detail": "Noter à la fois les fautes et l’achèvement révèle des pannes invisibles de réception."
+    },
+    "commoditized": {
+      "headline": "Évaluer les transferts uniquement sur l’absence d’erreur",
+      "detail": "Des modèles obtenaient zéro faute en refusant simplement d’accomplir les tâches valides."
+    },
+    "newValue": {
+      "headline": "Étiqueter explicitement la lecture la plus récente",
+      "detail": "Signaler la requête fraîche du contrôleur a validé 150 réservations sur sept modèles."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Une étude acceptée à [AAAI 2027](https://arxiv.org/abs/2612.45789) a évalué des agents recevant des notes potentiellement périmées, en notant à la fois les actions erronées et les tâches réussies.",
+      "Trois modèles Qwen ont suivi les données périmées dans 33% à 100% des cas, tandis que trois modèles fermés ont évité l’erreur en n’achevant que 0%, 0% et 53% des actions valides."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Parmi 65 configurations affichant zéro action erronée, 22 ont échoué sous le seuil de 90% de réussite. Mesurer la sûreté seule valide donc des agents totalement paralysés.",
+      "Une recherche sur 128 formats a identifié un correctif minimal sans modifier la note initiale : qualifier la requête fraîche de lecture ultérieure du contrôleur et ajouter une phrase précisant qu’elle est plus récente. Ce format a réussi 150 tâches sur sept modèles et cinq modèles ouverts sur sept."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Coupler sûreté et achèvement dans les tests",
+        "detail": "Exiger que chaque banc multi-agent mesure le taux de réussite valide en parallèle des erreurs."
+      },
+      {
+        "timeframe": "Prochain sprint",
+        "title": "Dater explicitement les lectures fraîches d’outils",
+        "detail": "Laisser la note précédente intacte et préciser en une phrase que la lecture du contrôleur est plus récente."
+      }
+    ],
+    "watchOut": "Un format optimisé sur un jeu ouvert restreint a échoué sur un modèle fermé inédit et sur deux modèles ouverts supplémentaires."
+  },
+  "mentalModel": "Noter un agent uniquement sur zéro faute récompense l’inaction si la réussite des tâches reste hors contrôle."
+}

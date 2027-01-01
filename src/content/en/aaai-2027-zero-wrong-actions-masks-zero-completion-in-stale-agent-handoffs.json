@@ -1,0 +1,72 @@
+{
+  "id": "SIG-2027-005",
+  "translationKey": "aaai-2027-stale-state-agent-handoffs-robustness-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-29",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "AAAI 2027 MultiRobust"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Yadav, L., & Agnihotri, S. (2026, December 29). Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents. arXiv (MultiRobust Workshop at AAAI 2027).",
+      "type": "Accepted Workshop Paper (AAAI 2027)",
+      "url": "https://arxiv.org/abs/2612.45789"
+    }
+  ],
+  "lang": "en",
+  "slug": "aaai-2027-zero-wrong-actions-masks-zero-completion-in-stale-agent-handoffs",
+  "gundemTitle": "aaai 2027 study finds zero wrong actions hides 0 percent completion in handoffs",
+  "title": "AAAI 2027 Study: Zero Wrong Actions Masks 0% Completion in Stale Agent Handoffs",
+  "subtitle": "Receiver agents either commit stale handoff records up to 100% of the time or stall at zero completion until fresh lookups carry explicit recency labels.",
+  "shift": {
+    "trigger": {
+      "headline": "Stale-state handoff benchmark tests safety vs utility",
+      "detail": "Evaluating both wrong commits and completion exposed hidden failures in receiver agents."
+    },
+    "commoditized": {
+      "headline": "Scoring safety alone on multi-agent handoffs",
+      "detail": "Models hit zero wrong commits simply by refusing to execute valid user actions."
+    },
+    "newValue": {
+      "headline": "Explicit controller read labels and recency cues",
+      "detail": "Labeling fresh lookups as newer controller reads passed 150 confirmation tasks across seven models."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "An [AAAI 2027 workshop paper](https://arxiv.org/abs/2612.45789) evaluated receiver agents acting on potentially stale handoff notes, scoring both wrong commits and valid task completion across paired hidden worlds.",
+      "Three Qwen models trusted stale records in 33% to 100% of cases, whereas three closed-weight models avoided errors only by completing 0%, 0%, and 53% of valid actions."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Across 65 model-and-presentation combinations that achieved zero wrong commits, 22 still failed a 90% completion bar. Measuring safety without utility therefore lets paralyzed agents look production-ready.",
+      "Searching 128 handoff designs on four open-weight models uncovered a minimal fix without editing the old note: tag the fresh lookup as the controller’s later read and add one sentence stating it is more recent. That design cleared 150 held-out reservations with zero wrong commits on seven models and five of seven additional open models."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Add dual safety and completion gates to agent evals",
+        "detail": "Require multi-agent benchmarks to track valid task completion alongside unauthorized commit rates."
+      },
+      {
+        "timeframe": "Next Sprint",
+        "title": "Tag fresh tool lookups with explicit recency sentences",
+        "detail": "Keep handoff logs immutable and mark fresh controller reads as newer rather than hoping agents reconcile timestamps."
+      }
+    ],
+    "watchOut": "Prompt patterns tuned only on easy open-weight sets failed on an unseen closed-weight model, and two of seven extra open models failed every handoff design."
+  },
+  "mentalModel": "Scoring an agent on zero mistakes rewards paralysis unless valid task completion is gated alongside safety."
+}
