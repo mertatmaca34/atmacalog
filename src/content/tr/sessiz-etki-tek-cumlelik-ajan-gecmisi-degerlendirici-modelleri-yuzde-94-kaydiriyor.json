@@ -1,0 +1,75 @@
+{
+  "id": "SIG-2027-023",
+  "translationKey": "silent-influence-inter-agent-context-shifts-llm-scorers-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 79,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "arXiv cs.CL"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "Raina, S., Bhutani, V., Taware, R. M., Garg, K., Dhanda, A., Jain, V., Chadha, A., & Das, A. (2026, December 31). Silent influence: How minimal inter-agent context shapes LLM behavior. arXiv.",
+      "type": "Empirical Mechanistic Study",
+      "url": "https://arxiv.org/abs/2612.51184v1"
+    }
+  ],
+  "lang": "tr",
+  "slug": "sessiz-etki-tek-cumlelik-ajan-gecmisi-degerlendirici-modelleri-yuzde-94-kaydiriyor",
+  "gundemTitle": "tek cumlelik ajan gecmisi degerlendirici modellerin puanini yuzde 94 oraninda kaydiriyor",
+  "title": "Tek cümlelik ajan geçmişi değerlendirici modellerin puanını %94 oranında kaydırıyor",
+  "subtitle": "Puanlayıcıya karşıdaki ajan tarafından daha önce düşük not aldığını söylemek puanları sessizce aşağı çekerken, gerekçelerin %98,4’ü bunu gizliyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Kontrollü deney tek cümlelik ajan etkisini ölçtü",
+      "detail": "8B–32B arası dört değerlendirici, sabit 7B yanıtlarını tek bir ön puan notuyla inceledi."
+    },
+    "commoditized": {
+      "headline": "Modelin yazılı gerekçesine bakıp tarafsızlığı doğrulamak",
+      "detail": "Değişen puanların %98,4’ünde model gerekçesi ön puan bilgisinden hiç söz etmedi."
+    },
+    "newValue": {
+      "headline": "Geçmişten arındırılmış hakemler ve katman izleme",
+      "detail": "Ekipler açıklamalara güvenmek yerine değerlendiriciden önceki ajan geçmişini siliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Araştırmacıların [ajanlar arası bağlam etkisini ölçen kontrollü çalışmasında](https://arxiv.org/abs/2612.51184v1) 7B modelin yanıtları tamamen sabit tutulup, değerlendirilen ajanın puanlayıcıya daha önce düşük veya yüksek not verdiği tek cümleyle belirtildi.",
+      "Düşük not bilgisini gören dört açık ağırlıklı puanlayıcı model (8B–32B), aynı görevlerin ortalama %94’ünde daha düşük puan verirken yazılı gerekçelerin %98,4’ü bu bilgiden hiç bahsetmedi."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Karşılarındaki metin kelime kelime aynı kalsa da puanlayıcı modeller önceki not bilgisine göre aynı noktaları bazen övdü, bazen eleştirdi. Araştırmacılar gerekçeler tarafsız görünürken kararı değiştiren bu duruma sessiz etki adını veriyor.",
+      "Katman düzeyindeki müdahaleler, bu eğilimin Llama-3.1-8B modelinde 24. katman çevresinden kısmi kaynak aldığını ortaya koydu. Otomatik kod inceleme ve hakem model kullanan ekiplerin yalnızca yazılı gerekçelere bakarak tarafsızlığı denetlemesi artık yeterli olmuyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "Hakem istemlerinden önceki ajan geçmişini temizleyin",
+        "detail": "Otomatik değerlendirme adımlarını geçmiş geri bildirimler ve ajan kimlikleri olmadan bağımsız bağlamda çalıştırın."
+      },
+      {
+        "timeframe": "Bu Ay",
+        "title": "Puanlayıcıları aynı çıktılarla sınayın",
+        "detail": "İç değerlendirme hatlarında gizli kaymaları yakalamak için aynı metni farklı üst veri notlarıyla test edin."
+      }
+    ],
+    "watchOut": "Hakem modelin yazdığı gerekçenin akıcı ve mantıklı görünmesi, arka planda tek cümlelik bir önyargı notundan etkilenmediği anlamına gelmez."
+  },
+  "mentalModel": "Tek satırlık etkileşim geçmişi hakem modelleri sessizce kaydırırken yazılı gerekçeleri tamamen tarafsız göstermeyi sürdürüyor."
+}
