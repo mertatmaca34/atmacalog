@@ -1,0 +1,110 @@
+{
+  "id": "SIG-2027-024",
+  "translationKey": "river-ai-releases-river-1-base-50x-sparse-moe-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "sourcePlatforms": [
+    "River AI",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "River AI. (2026, December 31). Introducing River-1-Base: Beyond frontier efficiency. River AI Technical Report.",
+      "type": "Official Technical Report",
+      "url": "https://river.ai/river-1-base"
+    },
+    {
+      "name": "River AI. (2026, December 31). riverai-org/River-1-Base model weights and configuration. Hugging Face.",
+      "type": "Open-Weight Model Release",
+      "url": "https://huggingface.co/riverai-org/River-1-Base"
+    }
+  ],
+  "lang": "es",
+  "slug": "river-ai-lanza-river-1-base-modelo-abierto-2-66t-eficiencia-gb300",
+  "gundemTitle": "river ai lanza el modelo abierto river-1-base de 2.66t entrenado por $7.5m",
+  "title": "River AI lanza River-1-Base: modelo abierto de 2,66T entrenado al 57% de MFU",
+  "subtitle": "Un equipo de cuatro ingenieros entrenó este MoE de dispersión 50,4x en 60 días y superó a DeepSeek-V4-Pro-Base en código y matemáticas.",
+  "verdict": {
+    "score": "59,9% SWE · $7,5M",
+    "label": "Eficiencia de preentrenamiento abierto",
+    "summary": "River-1-Base supera a DeepSeek-V4-Pro-Base en código y matemáticas con la mitad de cómputo, aunque aún espera índice oficial de Artificial Analysis.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "Checkpoint base (sin evaluar)"
+      },
+      {
+        "metric": "Parámetros (Total / Activos)",
+        "candidate": "2,66T / 52,8B (50,4x)",
+        "baseline": "DSv4 Pro: 1,60T / 49B"
+      },
+      {
+        "metric": "SWE-bench Verified Func",
+        "candidate": "59,91% (n=232)",
+        "baseline": "DSv4 Pro Base: 44,40%"
+      },
+      {
+        "metric": "MATH 4-Shot / LongBench 256K+",
+        "candidate": "82,18% / 58,33%",
+        "baseline": "DSv4 Pro Base: 71,24% / 45,83%"
+      },
+      {
+        "metric": "Cómputo y MFU",
+        "candidate": "2.304 GB300 · 57,3% MFU",
+        "baseline": "15,42T tokens (~$7,5M)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "River AI publica pesos abiertos de River-1-Base el 31 de diciembre",
+      "detail": "Cuatro ingenieros entrenaron un modelo MoE de 2,66T en unos 60 días con kernels propios en Rust y CUDA."
+    },
+    "commoditized": {
+      "headline": "Presuponer presupuestos de más de 30T tokens para código puntero",
+      "detail": "La dispersión 50,4x y las tablas Engram reducen el cómputo a la mitad frente a DeepSeek-V4-Pro-Base."
+    },
+    "newValue": {
+      "headline": "Colectivos propios en Blackwell y memoria en RAM del host",
+      "detail": "Sostener 57,3% de MFU con 1.536 expertos abre modelos multitrillonarios a equipos pequeños."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La startup estadounidense River AI publicó [River-1-Base](https://river.ai/river-1-base) en Hugging Face el 31 de diciembre, liberando un modelo fundacional abierto de 2,66 billones de parámetros con 52,8B activos por token y contexto nativo de 1M.",
+      "Entrenado por cuatro ingenieros en unos 60 días sobre 2.304 GPU NVIDIA GB300 con un coste cercano a 7,5 millones de dólares, supera a DeepSeek-V4-Pro-Base en pruebas de código, matemáticas y documentos largos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El verdadero avance está en el aprovechamiento del hardware con alta dispersión. Los modelos MoE públicos suelen quedar entre 20% y 35% de MFU por la congestión entre expertos, mientras la pila propia en Rust y CUDA de River mantuvo 57,3% de MFU y 97,7% de rendimiento útil.",
+      "Antes de adoptarlo conviene considerar dos límites claros. River-1-Base es un checkpoint base de 5,32 TB sin ajuste conversacional que exige posentrenamiento, y su foco en STEM y código penaliza el recuerdo factual general y en idiomas distintos al inglés."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta Semana",
+        "title": "Revisar la cláusula de nombre en la licencia River",
+        "detail": "Confirma el requisito de mantener 'River' en los nombres de modelos derivados antes de iniciar ajustes comerciales."
+      },
+      {
+        "timeframe": "1T 2027",
+        "title": "Dimensionar RAM del host para tablas Engram",
+        "detail": "Reserva 469 GB en memoria del host para las tablas Engram si despliegas el modelo completo empaquetado de 1,88 TB."
+      }
+    ],
+    "watchOut": "Es un checkpoint base sin ajuste de chat, ocupa 5,32 TB en BF16 y rinde por debajo en cultura general y web no inglesa."
+  },
+  "mentalModel": "La dispersión 50x junto a kernels propios en Blackwell permite a cuatro ingenieros igualar entrenamientos masivos por $7,5M."
+}

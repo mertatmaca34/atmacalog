@@ -1,0 +1,110 @@
+{
+  "id": "SIG-2027-024",
+  "translationKey": "river-ai-releases-river-1-base-50x-sparse-moe-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "sourcePlatforms": [
+    "River AI",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "River AI. (2026, December 31). Introducing River-1-Base: Beyond frontier efficiency. River AI Technical Report.",
+      "type": "Official Technical Report",
+      "url": "https://river.ai/river-1-base"
+    },
+    {
+      "name": "River AI. (2026, December 31). riverai-org/River-1-Base model weights and configuration. Hugging Face.",
+      "type": "Open-Weight Model Release",
+      "url": "https://huggingface.co/riverai-org/River-1-Base"
+    }
+  ],
+  "lang": "fr",
+  "slug": "river-ai-publie-river-1-base-modele-ouvert-2-66t-gb300",
+  "gundemTitle": "river ai publie le modele ouvert river-1-base de 2.66t entraine pour 7.5 m$",
+  "title": "River AI publie River-1-Base : modèle ouvert de 2,66T entraîné à 57% de MFU",
+  "subtitle": "Quatre ingénieurs ont entraîné ce MoE à parcimonie 50,4x en 60 jours sur GB300, devançant DeepSeek-V4-Pro-Base en code et mathématiques.",
+  "verdict": {
+    "score": "59,9 % SWE · 7,5 M$",
+    "label": "Efficacité du pré-entraînement ouvert",
+    "summary": "River-1-Base devance DeepSeek-V4-Pro-Base en code et mathématiques avec deux fois moins de calcul ; le score Artificial Analysis reste en attente pour ce modèle de base.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "Modèle de base (non classé)"
+      },
+      {
+        "metric": "Paramètres (Total / Actifs)",
+        "candidate": "2,66T / 52,8B (50,4x)",
+        "baseline": "DSv4 Pro : 1,60T / 49B"
+      },
+      {
+        "metric": "SWE-bench Verified Func",
+        "candidate": "59,91 % (n=232)",
+        "baseline": "DSv4 Pro Base : 44,40 %"
+      },
+      {
+        "metric": "MATH 4-Shot / LongBench 256K+",
+        "candidate": "82,18 % / 58,33 %",
+        "baseline": "DSv4 Pro Base : 71,24 % / 45,83 %"
+      },
+      {
+        "metric": "Matériel / MFU",
+        "candidate": "2 304 GB300 · 57,3 % MFU",
+        "baseline": "15,42T jetons (~7,5 M$)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "River AI libère River-1-Base le 31 décembre",
+      "detail": "Quatre ingénieurs ont entraîné un MoE de 2,66T en 60 jours via des noyaux Rust et CUDA dédiés."
+    },
+    "commoditized": {
+      "headline": "L'idée qu'il faut 30T+ jetons pour dominer les benchmarks de code",
+      "detail": "La parcimonie 50,4x et 235B de mémoire Engram divisent par deux le calcul requis."
+    },
+    "newValue": {
+      "headline": "Collectives Blackwell sur mesure et mémoire déportée sur hôte",
+      "detail": "Tenir 57,3 % de MFU sur 1 536 experts rend l'échelle multi-trillions accessible aux petits labos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La startup américaine River AI a publié [River-1-Base](https://river.ai/river-1-base) sur Hugging Face le 31 décembre, offrant un modèle de base ouvert de 2,66 billions de paramètres avec 52,8 milliards actifs par jeton et un contexte natif de 1M.",
+      "Entraîné par quatre ingénieurs en environ 60 jours sur 2 304 GPU NVIDIA GB300 pour près de 7,5 millions de dollars, il dépasse DeepSeek-V4-Pro-Base sur le code, les mathématiques et les textes longs."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Le saut technique tient à l'efficacité matérielle sous très forte parcimonie. Les architectures MoE ouvertes plafonnent souvent à 20 %–35 % de MFU à cause des échanges entre experts, tandis que le compilateur Rust et la couche RuCCL de River ont soutenu 57,3 % de MFU.",
+      "Deux limites encadrent son adoption immédiate. River-1-Base reste un modèle brut de 5,32 To nécessitant un post-entraînement avant tout usage conversationnel, et son budget centré sur les STEM réduit sa couverture générale hors anglais."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette Semaine",
+        "title": "Vérifier l'obligation de nommage de la licence River",
+        "detail": "Assurez-vous d'inclure 'River' dans le nom de tout modèle dérivé avant de lancer un affinage commercial."
+      },
+      {
+        "timeframe": "T1 2027",
+        "title": "Prévoir la RAM hôte pour les tables Engram",
+        "detail": "Allouez 469 Go en mémoire CPU pour les tables Engram en plus des 1,88 To de poids compressés sur GPU."
+      }
+    ],
+    "watchOut": "Ce modèle brut n'est pas réglé pour le chat, pèse 5,32 To en BF16 et reste en retrait sur les faits généraux non anglophones."
+  },
+  "mentalModel": "Une parcimonie 50x et des noyaux Blackwell maison permettent à quatre ingénieurs d'égaler les géants pour 7,5 M$."
+}

@@ -1,0 +1,110 @@
+{
+  "id": "SIG-2027-024",
+  "translationKey": "river-ai-releases-river-1-base-50x-sparse-moe-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "sourcePlatforms": [
+    "River AI",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "River AI. (2026, December 31). Introducing River-1-Base: Beyond frontier efficiency. River AI Technical Report.",
+      "type": "Official Technical Report",
+      "url": "https://river.ai/river-1-base"
+    },
+    {
+      "name": "River AI. (2026, December 31). riverai-org/River-1-Base model weights and configuration. Hugging Face.",
+      "type": "Open-Weight Model Release",
+      "url": "https://huggingface.co/riverai-org/River-1-Base"
+    }
+  ],
+  "lang": "tr",
+  "slug": "river-ai-river-1-base-acik-agirlikli-2-66t-modelini-yayimladi",
+  "gundemTitle": "river ai 7.5 milyon dolara egittigi 2.66t acik model river-1-basei yayimladi",
+  "title": "River AI, 2,66 trilyon parametreli açık model River-1-Base'i yayımladı",
+  "subtitle": "Dört kişilik ekip 60 günde eğittiği seyrek MoE modeliyle kod ve matematikte DeepSeek-V4-Pro-Base'i yarı maliyetle geride bıraktı.",
+  "verdict": {
+    "score": "%59,9 SWE · $7,5M",
+    "label": "Açık ön eğitim verimliliği",
+    "summary": "River-1-Base kod ve matematikte DeepSeek-V4-Pro-Base'i yarı işlem gücüyle geçiyor; ham temel model olduğu için Artificial Analysis puanı henüz beklemede.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "Ham temel model (puansız)"
+      },
+      {
+        "metric": "Parametre (Toplam / Aktif)",
+        "candidate": "2,66T / 52,8B (50,4x)",
+        "baseline": "DSv4 Pro: 1,60T / 49B"
+      },
+      {
+        "metric": "SWE-bench Verified Func",
+        "candidate": "%59,91 (n=232)",
+        "baseline": "DSv4 Pro Base: %44,40"
+      },
+      {
+        "metric": "MATH 4-Shot / LongBench 256K+",
+        "candidate": "%82,18 / %58,33",
+        "baseline": "DSv4 Pro Base: %71,24 / %45,83"
+      },
+      {
+        "metric": "Donanım / Verimlilik",
+        "candidate": "2.304 GB300 · %57,3 MFU",
+        "baseline": "15,42T token (~$7,5M)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "River AI, River-1-Base ağırlıklarını 31 Aralık'ta açtı",
+      "detail": "Dört mühendis 2,66T MoE modelini Rust ve CUDA çekirdekleriyle yaklaşık 60 günde eğitti."
+    },
+    "commoditized": {
+      "headline": "Kod modelleri için 30T+ token bütçesi gerektiği varsayımı",
+      "detail": "50,4x seyreklik ve Engram bellek tabloları gereken işlem gücünü yarıya indiriyor."
+    },
+    "newValue": {
+      "headline": "Özel Blackwell haberleşmesi ve ana belleğe bellek kaydırma",
+      "detail": "Katman başına 1.536 uzmanda %57,3 MFU yakalamak küçük ekiplere de dev model yolu açıyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "ABD merkezli River AI, 31 Aralık'ta [River-1-Base](https://river.ai/river-1-base) modelini Hugging Face üzerinde açık ağırlıklı olarak yayımladı; model 2,66 trilyon toplam parametrenin her tokenda 52,8 milyarını çalıştırıyor.",
+      "Dört mühendisin 2.304 NVIDIA GB300 GPU üzerinde yaklaşık 60 günde 7,5 milyon dolarlık işlem bütçesiyle eğittiği model, kodlama ve matematikte 33T tokenlık DeepSeek-V4-Pro-Base'i geride bıraktı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Asıl sıçrama yüksek seyreklik altında yakalanan donanım verimliliğinde yatıyor. Açık MoE modelleri uzmanlar arası veri trafiği yüzünden genellikle %20 ile %35 MFU bandında takılırken River'ın özel Rust derleyicisi ve RuCCL kütüphanesi %57,3 MFU değerini korudu.",
+      "Pratik kullanım öncesinde iki sınır öne çıkıyor. River-1-Base diskte 5,32 TB yer kaplayan ham bir temel model olduğu için sohbet veya ajan işlerinde ek ince ayar gerektiriyor; ayrıca fen ve kod ağırlıklı veri seti genel kültür ve İngilizce dışı web başarısını düşürüyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu Hafta",
+        "title": "River açık lisansındaki ad kuralını inceleyin",
+        "detail": "Ticari türev model çıkarmadan önce ürün adında 'River' ibaresini koruma şartını kontrol edin."
+      },
+      {
+        "timeframe": "2027 İlk Çeyrek",
+        "title": "Engram tabloları için ana bellek planlayın",
+        "detail": "Tam ağırlıkları çalıştıracaksanız 469 GB boyutundaki Engram tablolarını işlemci RAM'inde tutacak küme yapısı kurun."
+      }
+    ],
+    "watchOut": "Sohbet ayarı yapılmamış ham bir temel model olması, BF16 formatında 5,32 TB tutması ve İngilizce dışı genel bilgide geride kalması ilk kullanım engelleri."
+  },
+  "mentalModel": "50 kat seyreklik ve özel Blackwell çekirdekleri, dört kişilik bir ekibin 7,5 milyon dolara dev eğitimlerle yarışmasını sağlıyor."
+}

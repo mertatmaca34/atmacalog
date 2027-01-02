@@ -1,0 +1,110 @@
+{
+  "id": "SIG-2027-024",
+  "translationKey": "river-ai-releases-river-1-base-50x-sparse-moe-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "sourcePlatforms": [
+    "River AI",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "sources": [
+    {
+      "name": "River AI. (2026, December 31). Introducing River-1-Base: Beyond frontier efficiency. River AI Technical Report.",
+      "type": "Official Technical Report",
+      "url": "https://river.ai/river-1-base"
+    },
+    {
+      "name": "River AI. (2026, December 31). riverai-org/River-1-Base model weights and configuration. Hugging Face.",
+      "type": "Open-Weight Model Release",
+      "url": "https://huggingface.co/riverai-org/River-1-Base"
+    }
+  ],
+  "lang": "en",
+  "slug": "river-ai-releases-river-1-base-2-66t-open-weights-at-57-mfu",
+  "gundemTitle": "river ai releases 2.66t open model river-1-base trained for $7.5m on gb300s",
+  "title": "River AI Releases River-1-Base: 2.66T Open Model Trained at 57% MFU",
+  "subtitle": "A four-person team trained the 50.4x-sparse MoE foundation model on 15.42T tokens in 60 days, beating 33T-token DeepSeek-V4-Pro-Base on code and math.",
+  "verdict": {
+    "score": "59.9% SWE · $7.5M run",
+    "label": "Open Pretraining Efficiency Snapshot",
+    "summary": "River-1-Base beats 33T-token DeepSeek-V4-Pro-Base across coding and reasoning evals with half the compute, while Artificial Analysis Index scores remain pending for this raw base checkpoint.",
+    "comparisons": [
+      {
+        "metric": "AA Intelligence Index v5",
+        "candidate": "Pending AA Index",
+        "baseline": "Base checkpoint (unscored)"
+      },
+      {
+        "metric": "Params (Total / Active)",
+        "candidate": "2.66T / 52.8B (50.4x)",
+        "baseline": "DSv4 Pro: 1.60T / 49B"
+      },
+      {
+        "metric": "SWE-bench Verified Func",
+        "candidate": "59.91% (n=232)",
+        "baseline": "DSv4 Pro Base: 44.40%"
+      },
+      {
+        "metric": "MATH 4-Shot / LongBench 256K+",
+        "candidate": "82.18% / 58.33%",
+        "baseline": "DSv4 Pro Base: 71.24% / 45.83%"
+      },
+      {
+        "metric": "Training Stack / MFU",
+        "candidate": "2,304 GB300 · 57.3% MFU",
+        "baseline": "15.42T tokens (~$7.5M)"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "River AI open-weights River-1-Base on Dec 31",
+      "detail": "Four engineers trained a 2.66T MoE with 52.8B active parameters in ~60 days using custom Rust and CUDA kernels."
+    },
+    "commoditized": {
+      "headline": "Assuming 30T+ token budgets are required for frontier code models",
+      "detail": "50.4x sparsity plus 235B Engram memory tables cut pretraining compute to half of DeepSeek-V4-Pro-Base."
+    },
+    "newValue": {
+      "headline": "Custom Blackwell collectives and host-offloaded conditional memory",
+      "detail": "Sustaining 57.3% MFU across 1,536 experts opens multi-trillion open weights to small specialist labs."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "US startup River AI released [River-1-Base](https://river.ai/river-1-base) on Hugging Face on December 31, sharing a 2.66-trillion-parameter open-weight foundation model that activates 52.8 billion parameters per token with native 1M context.",
+      "Built by four engineers in roughly 60 days on 2,304 NVIDIA GB300 GPUs for about $7.5 million in compute, the checkpoint outperforms 33T-token DeepSeek-V4-Pro-Base across coding, math, and long-document benchmarks."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "River's main breakthrough sits in hardware utilization at extreme sparsity. Public MoE models normally stall around 20% to 35% MFU as all-to-all expert traffic explodes, whereas River's custom Rust graph compiler and collective library sustained 57.3% MFU and 97.7% goodput across 1,536 experts per layer.",
+      "Two practical limits apply before engineering teams jump in. River-1-Base is an unaligned base checkpoint spanning 5.32 TB on disk, so it needs post-training before handling chat or agent loops, and its 15.42T-token STEM focus trades off general trivia and non-English web recall."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Audit the River Open Model License for naming rules",
+        "detail": "Verify the downstream naming requirement requiring 'River' in derivative releases before fine-tuning weights for commercial products."
+      },
+      {
+        "timeframe": "Q1 2027",
+        "title": "Plan Grace host DRAM offload for 1.88 TB packed inference",
+        "detail": "Size multi-node clusters for the 469 GB Engram lookup tables in host memory if deploying the full 2.66T checkpoint."
+      }
+    ],
+    "watchOut": "River-1-Base is a raw base checkpoint rather than a chat model, weighs 5.32 TB in BF16, and trails rivals on closed-book trivia and non-English web recall."
+  },
+  "mentalModel": "Extreme 50x sparsity paired with custom Blackwell kernels lets a four-person lab match mega-scale pretraining for $7.5M."
+}
