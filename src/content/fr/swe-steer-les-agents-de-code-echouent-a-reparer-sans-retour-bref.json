@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-030",
+  "translationKey": "swe-steer-coding-agent-error-state-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "SWE-Steer Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "swe-steer-les-agents-de-code-echouent-a-reparer-sans-retour-bref",
+  "gundemTitle": "swe-steer les agents de code peinent a se corriger sans indice bref",
+  "title": "SWE-Steer : les agents peinent à réparer un code cassé sans retour ciblé",
+  "subtitle": "Sur 13 940 exécutions après échec, les relances autonomes tombent jusqu’à 4,9 % alors qu’une note brève ajoute jusqu’à 43,8 points.",
+  "shift": {
+    "trigger": {
+      "headline": "SWE-Steer teste la reprise après session ratée",
+      "detail": "L’étude évalue 13 modèles et six harnais sur 164 tâches issues de vrais échecs de programmation."
+    },
+    "commoditized": {
+      "headline": "Laisser l’agent boucler seul sur un dépôt abîmé",
+      "detail": "Sous Claude Code sans indice, la reprise oscille de 4,9 % à 38,8 % et GPT-6.1 Sol ne corrige que 9,5 % de ses ratés."
+    },
+    "newValue": {
+      "headline": "Injecter un écart comportemental concis avant relance",
+      "detail": "Ce retour court relève chaque modèle de 27,4 à 43,8 points et réduit jusqu’à 57 % la médiane de jetons."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "La plupart des tests partent d’un dépôt propre ; [SWE-Steer](https://arxiv.org/abs/2612.50907v1) a évalué comment 13 modèles avancés repartent d’un espace déjà dégradé par des modifications partielles et des builds cassés.",
+      "Sur 13 940 essais, la correction autonome plafonne très bas, tandis qu’une note brève décrivant l’anomalie observée double les réussites et coupe jusqu’à 57 % des jetons."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les chercheurs ont bâti 164 tâches à partir de 82 échecs réels de GPT-6.1 Sol sur quatre bancs longs, comparant sur le même état dégradé l’auto-diagnostic pur et le guidage par écarts observés.",
+      "Sans indice sous Claude Code, la reprise s’étage entre 4,9 % et 38,8 %, et GPT-6.1 Sol ne répare que 9,5 % de ses propres erreurs. Globalement, Gemini 4 Neon mène à 52,3 % en Pass@1 et DeepSeek V4.1-Flash passe de 38,0 % à 51,8 % en Pass@4.",
+      "Avec un constat d’erreur concis, chaque modèle gagne de 27,4 à 43,8 points (atteignant 44,5 % à 66,2 %) pour un taux de régression descendant à 1,8 %."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Remplacer les relances aveugles par un constat court",
+        "detail": "Lorsqu’un agent casse un build, fournissez deux lignes sur le symptôme exact avant de lancer la session corrective."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Tester vos harnais sur des branches déjà salies",
+        "detail": "Mesurez vos orchestrateurs sur des échecs interrompus plutôt que sur des dépôts neufs, les coûts variant fortement."
+      }
+    ],
+    "watchOut": "Relancer la même famille de modèles sur sa propre trace erronée brise rarement l’impasse, GPT-6.1 Sol échouant à corriger plus de 90 % des siennes."
+  },
+  "mentalModel": "Un agent répare rarement seul un dépôt cassé, mais redresse vite la barre avec une note brève sur l’écart observé.",
+  "sources": [
+    {
+      "name": "Niu, F., Zheng, L., Lin, S., Gong, Y., Luo, G., Hu, X., Zhang, M., Chen, Y., Zhang, T., Tang, J., Lu, S., & Zheng, Z. (2026, December 31). SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions. arXiv.",
+      "type": "Benchmark Empirique d’Agents",
+      "url": "https://arxiv.org/abs/2612.50907v1"
+    }
+  ]
+}

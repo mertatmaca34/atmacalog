@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-032",
+  "translationKey": "quantized-ai-safeguards-hidden-detection-losses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GuardBench Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "quantized-ai-safeguards-keep-99-percent-f1-yet-drop-4-percent-of-unsafe-prompts",
+  "gundemTitle": "quantized safeguards keep 99% f1 yet miss 4.2% of caught threats",
+  "title": "4-Bit Compressed AI Safeguards Keep 99% F1 Yet Quietly Drop 4.2% of Caught Threats",
+  "subtitle": "Running 99,531 paired prompts on Llama Guard 4 12B showed aggregate tables mask silent safety regressions across 27 of 39 tasks.",
+  "shift": {
+    "trigger": {
+      "headline": "Paired audit tests quantized Llama Guard 4 12B",
+      "detail": "Researchers compared 4-bit and 8-bit safeguards against the full model across 99,531 prompts and 39 safety tasks."
+    },
+    "commoditized": {
+      "headline": "Signing off quantized guardrails on average F1 parity",
+      "detail": "Published scores keep over 99% F1 while 4-bit compression drops 1,150 of 27,688 previously caught unsafe prompts (4.2%)."
+    },
+    "newValue": {
+      "headline": "Logging paired decision flips during deployment evals",
+      "detail": "Tracking exact prompt-level disagreements catches regressions on 27 of 39 tasks that aggregate tables miss on 10."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Teams routinely shrink moderation models with 4-bit or 8-bit quantization to save GPU memory, assuming near-identical F1 scores mean identical protection. A [99,531-prompt audit](https://arxiv.org/abs/2612.49790v1) of Llama Guard 4 12B shows aggregate averages conceal real threat misses.",
+      "While both compressed versions kept over 99% of original F1 across 39 tasks, 4-bit dropped 1,150 unsafe prompts that the full model caught (4.2%), masking regressions on 10 tasks."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Running every prompt through both original and compressed checkpoints showed asymmetric flips. Four-bit quantization missed 1,150 of 27,688 unsafe prompts caught by the baseline (4.2%) while catching 414 others, and 8-bit missed 626 (2.3%) while catching 342 others.",
+      "Aggregate tables alone obscure these losses because gains on one prompt offset misses on another. More than 1% of unsafe prompts were newly missed on 27 tasks at 4-bit and 14 tasks at 8-bit, yet total score tables flagged only 17 and 4 tasks respectively.",
+      "When teams saved only summary totals, the authors show a random recheck test holding false passes at 5% costs nearly a full re-run near the loss limit, making paired decision logging far cheaper."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Log paired decisions before swapping guardrail weights",
+        "detail": "Record per-prompt pass/block flips between FP16 and quantized safety classifiers rather than comparing only mean F1."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Set per-category miss caps on compressed moderation tiers",
+        "detail": "Require explicit flip-rate thresholds across high-risk harm categories before shipping 4-bit safety filters in production."
+      }
+    ],
+    "watchOut": "A compressed guardrail can report 99% F1 parity while failing over 1% more unsafe prompts on more than two-thirds of safety tasks."
+  },
+  "mentalModel": "Aggregate F1 hides silent safety drops in quantized guardrails unless teams count prompt-level decision flips.",
+  "sources": [
+    {
+      "name": "Nwakamma, S., & Nwakamma, L. (2026, December 31). What Does a Compressed AI Safeguard Miss? Counting the Detections Lost After Quantization. arXiv.",
+      "type": "Empirical Safety Audit",
+      "url": "https://arxiv.org/abs/2612.49790v1"
+    }
+  ]
+}

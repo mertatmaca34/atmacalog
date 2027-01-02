@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-030",
+  "translationKey": "swe-steer-coding-agent-error-state-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "SWE-Steer Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "swe-steer-shows-coding-agents-fail-self-recovery-without-short-feedback",
+  "gundemTitle": "swe-steer shows coding agents fail self-recovery without short feedback",
+  "title": "SWE-Steer: Coding Agents Struggle to Fix Broken Builds Without Short Human Feedback",
+  "subtitle": "Across 13,940 rollouts on failed workspaces, unguided retries recovered as little as 4.9% while brief discrepancy notes lifted every model up to 43.8 points.",
+  "shift": {
+    "trigger": {
+      "headline": "SWE-Steer benchmarks recovery from broken runs",
+      "detail": "Researchers tested 13 frontier models and six harnesses across 164 tasks built from real failed coding sessions."
+    },
+    "commoditized": {
+      "headline": "Letting coding agents retry blindly in dirty repos",
+      "detail": "Unguided recovery under Claude Code scored 4.9% to 38.8%, and GPT-6.1 Sol fixed only 9.5% of its own failures."
+    },
+    "newValue": {
+      "headline": "Feeding concise failure diffs at recovery time",
+      "detail": "Observed behavioral discrepancies lifted every model by 27.4 to 43.8 points and cut median tokens by up to 57%."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Most coding benchmarks test models in spotless repositories, so the [SWE-Steer benchmark](https://arxiv.org/abs/2612.50907v1) measured how 13 frontier models recover after a real failed run leaves behind partial edits and broken builds.",
+      "Blind retries stalled badly across 13,940 runs, whereas giving the agent a brief note on what behaved wrongly doubled recovery rates and cut median token spend by up to 57%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The researchers built 164 tasks from 82 real solving failures of GPT-6.1 Sol across four benchmarks and tested each post-failure workspace both unguided and with concise behavioral discrepancy feedback across six agent harnesses.",
+      "Without guidance under Claude Code, self-recovery ranged from 4.9% to 38.8%, and GPT-6.1 Sol fixed just 9.5% of its own broken sessions. Across all harnesses, Gemini 4 Neon led Pass@1 at 52.3%, while DeepSeek V4.1-Flash climbed from 38.0% Pass@1 to 51.8% at Pass@4.",
+      "Adding short discrepancy feedback boosted every tested model by 27.4 to 43.8 percentage points (reaching 44.5% to 66.2%) with regressions as low as 1.8%, proving targeted error cues beat autonomous re-prompting."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Replace blind retry loops with discrepancy summaries",
+        "detail": "When a coding agent breaks a build, capture the exact test or behavior mismatch in two lines before triggering recovery."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Benchmark harnesses on dirty post-failure states",
+        "detail": "Evaluate coding scaffolds on interrupted branches rather than clean checkouts, since compute and token costs swing sharply across wrappers."
+      }
+    ],
+    "watchOut": "Passing a full messy transcript back into the same model family rarely breaks the loop, as GPT-6.1 Sol fixed under one in ten of its own failures."
+  },
+  "mentalModel": "Coding agents rarely rescue broken builds alone, yet recover fast when handed a concise note on what actually broke.",
+  "sources": [
+    {
+      "name": "Niu, F., Zheng, L., Lin, S., Gong, Y., Luo, G., Hu, X., Zhang, M., Chen, Y., Zhang, T., Tang, J., Lu, S., & Zheng, Z. (2026, December 31). SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions. arXiv.",
+      "type": "Empirical Agent Benchmark",
+      "url": "https://arxiv.org/abs/2612.50907v1"
+    }
+  ]
+}

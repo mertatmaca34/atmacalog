@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-030",
+  "translationKey": "swe-steer-coding-agent-error-state-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "SWE-Steer Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "swe-steer-muestra-que-agentes-fallan-al-corregir-compilaciones-rotas",
+  "gundemTitle": "swe-steer muestra que los agentes fallan al reparar errores sin guia breve",
+  "title": "SWE-Steer: los agentes fallan al reparar código roto si no reciben pistas breves",
+  "subtitle": "En 13,940 ejecuciones sobre entornos fallidos, los reintentos autónomos apenas recuperaron desde 4.9% y la guía breve sumó hasta 43.8 puntos.",
+  "shift": {
+    "trigger": {
+      "headline": "SWE-Steer evalúa la recuperación tras sesiones rotas",
+      "detail": "El estudio probó 13 modelos y seis entornos en 164 tareas derivadas de fallos reales de programación."
+    },
+    "commoditized": {
+      "headline": "Dejar al agente reintentar a ciegas sobre errores propios",
+      "detail": "Sin guía en Claude Code, la recuperación cayó al rango de 4.9% a 38.8%, y GPT-6.1 Sol solo reparó el 9.5%."
+    },
+    "newValue": {
+      "headline": "Aportar discrepancias concretas antes de reintentar",
+      "detail": "Indicar el fallo observado elevó el éxito entre 27.4 y 43.8 puntos y redujo hasta 57% el gasto mediano de tokens."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Las pruebas habituales parten de repositorios limpios, por lo que [SWE-Steer](https://arxiv.org/abs/2612.50907v1) midió cómo se recuperan 13 modelos avanzados cuando un intento previo deja cambios parciales y compilaciones rotas.",
+      "En 13,940 ejecuciones, reintentar sin guía fracasó con frecuencia, mientras que añadir una breve nota sobre el fallo observado duplicó la reparación y redujo el consumo de tokens hasta un 57%."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "El equipo creó 164 tareas a partir de 82 fallos reales de GPT-6.1 Sol en cuatro benchmarks largos y comparó la corrección autónoma frente a la guiada por discrepancias en seis entornos distintos.",
+      "Sin ayuda en Claude Code, los agentes solo resolvieron entre 4.9% y 38.8%, y GPT-6.1 Sol apenas corrigió el 9.5% de sus propios fallos. En el cómputo global, Gemini 4 Neon lideró con 52.3% en Pass@1 y DeepSeek V4.1-Flash pasó de 38.0% a 51.8% en Pass@4.",
+      "Al sumar una nota concisa del comportamiento erróneo, todos los modelos subieron entre 27.4 y 43.8 puntos porcentuales (hasta 44.5%–66.2%) con apenas 1.8% de regresiones mínimas."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Sustituir reintentos ciegos por notas de fallo concretas",
+        "detail": "Si un agente rompe una compilación, resuma en dos líneas la discrepancia exacta antes de pedirle otra iteración."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Evaluar flujos sobre ramas ya modificadas",
+        "detail": "Pruebe sus herramientas de programación sobre estados sucios tras errores reales para medir su costo real en tokens."
+      }
+    ],
+    "watchOut": "Reinyectar el historial roto al mismo modelo casi nunca rompe el bloqueo: GPT-6.1 Sol solo rescató el 9.5% de sus propios errores."
+  },
+  "mentalModel": "Un agente casi nunca rescata solo una sesión rota, pero corrige rápido cuando recibe una pista breve del fallo exacto.",
+  "sources": [
+    {
+      "name": "Niu, F., Zheng, L., Lin, S., Gong, Y., Luo, G., Hu, X., Zhang, M., Chen, Y., Zhang, T., Tang, J., Lu, S., & Zheng, Z. (2026, December 31). SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions. arXiv.",
+      "type": "Benchmark Empírico de Agentes",
+      "url": "https://arxiv.org/abs/2612.50907v1"
+    }
+  ]
+}

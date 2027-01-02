@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-032",
+  "translationKey": "quantized-ai-safeguards-hidden-detection-losses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GuardBench Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "les-garde-fous-ia-quantifies-gardent-99-pour-cent-f1-mais-ratent-4-pour-cent-menaces",
+  "gundemTitle": "les garde-fous ia quantifies gardent 99% f1 mais ratent 4,2% des menaces",
+  "title": "Les filtres IA quantifiés gardent 99 % de F1 mais ratent 4,2 % des menaces connues",
+  "subtitle": "Un test apparié sur 99 531 requêtes avec Llama Guard 4 12B révèle des pertes cachées sur 27 des 39 tâches évaluées.",
+  "shift": {
+    "trigger": {
+      "headline": "Audit apparié de Llama Guard 4 12B compressé",
+      "detail": "Les chercheurs ont comparé le modèle complet aux versions 4 bits et 8 bits sur 99 531 requêtes et 39 tâches."
+    },
+    "commoditized": {
+      "headline": "Valider un filtre compressé sur son seul score F1 moyen",
+      "detail": "Les totaux conservent plus de 99 % du F1 alors que le 4 bits manque 1 150 des 27 688 requêtes risquées bloquées (4,2 %)."
+    },
+    "newValue": {
+      "headline": "Compter les divergences requête par requête dès le test",
+      "detail": "Le suivi apparié repère des reculs sur 27 tâches sur 39, là où les bilans globaux n’en montrent que 17."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Pour réduire le coût mémoire, les équipes quantifient souvent leurs classificateurs de sûreté en 4 ou 8 bits en se fiant à un F1 quasi inchangé. Un [audit sur 99 531 requêtes](https://arxiv.org/abs/2612.49790v1) de Llama Guard 4 12B montre que ces moyennes masquent de vrais oublis.",
+      "Bien que les versions compressées gardent plus de 99 % du F1 initial sur 39 tâches, le modèle 4 bits laisse passer 1 150 requêtes dangereuses captées par l’original (4,2 %)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "L’enregistrement paire par paire dévoile des basculements asymétriques : en 4 bits, 1 150 des 27 688 requêtes dangereuses bloquées sont manquées (4,2 %) pour 414 nouvelles attrapées ; en 8 bits, 626 sont perdues (2,3 %) pour 342 gagnées.",
+      "Les tableaux agrégés gomment ces pertes parce que les gains compensent les oublis dans la moyenne. Plus de 1 % des requêtes dangereuses échappent au filtre sur 27 tâches en 4 bits et 14 en 8 bits, contre seulement 17 et 4 visibles dans les totaux.",
+      "Sans journaux appariés, un contrôle statistique à 5 % de faux positifs coûte presque autant qu’une réexécution complète."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Journaliser les écarts unitaires lors de la quantification",
+        "detail": "Mesurez les désaccords entre modèle plein et version compressée requête par requête au lieu de juger au seul F1 moyen."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Plafonner les pertes par catégorie critique",
+        "detail": "Imposez un seuil maximal d’oublis par type de risque avant de déployer des filtres 4 bits en production."
+      }
+    ],
+    "watchOut": "Un filtre quantifié affichant 99 % de F1 peut pourtant laisser passer plus de 1 % de menaces en plus sur deux tiers des tâches."
+  },
+  "mentalModel": "Un score F1 moyen masque les failles silencieuses des garde-fous compressés tant qu’on ne compte pas les écarts par requête.",
+  "sources": [
+    {
+      "name": "Nwakamma, S., & Nwakamma, L. (2026, December 31). What Does a Compressed AI Safeguard Miss? Counting the Detections Lost After Quantization. arXiv.",
+      "type": "Audit Empirique de Sûreté",
+      "url": "https://arxiv.org/abs/2612.49790v1"
+    }
+  ]
+}

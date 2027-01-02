@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2027-029",
+  "translationKey": "cisa-kev-halopsa-halo2shell-cve-2026-160777-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "sourcePlatforms": [
+    "CISA",
+    "MITRE CVE",
+    "Halo Service Solutions",
+    "Huntress"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "cisa-halopsa-halo2shell-acigi-icin-72-saatte-yama-ve-inceleme-istedi",
+  "gundemTitle": "cisa halopsa halo2shell acigi icin 72 saatte yama istedi",
+  "title": "CISA, HaloPSA içindeki Halo2Shell açığı için 72 saatlik yama ve sızma kontrolü istedi",
+  "subtitle": "Kimlik doğrulamasız /api/Tickets açığı saldırganların kendi barındırılan sunucularda yönetici anahtarı üretip komut çalıştırmasına yol açıyor.",
+  "shift": {
+    "trigger": {
+      "headline": "Halo2Shell KEV listesine girdi",
+      "detail": "CISA, 31 Aralık'ta CVE-2026-160777 (CVSS 9,8) kaydını 3 Ocak bitişli zorunlu yama ve inceleme kapsamına aldı."
+    },
+    "commoditized": {
+      "headline": "Log taramadan yalnızca sürüm yükseltmek",
+      "detail": "Yeni sürüm kurmak sonraki saldırıları keser ancak önceden açılmış yönetici anahtarlarını temizlemez."
+    },
+    "newValue": {
+      "headline": "Güncelleme öncesi log yedeği ve kalıcılık taraması",
+      "detail": "Ekipler IIS kayıtlarını yedekleyip 2.250.115 veya 2.264.9 sürümlerine geçiyor ve SentItems klasörlerini inceliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "ABD Siber Güvenlik Ajansı CISA, HaloPSA yazılımındaki aktif istismar edilen [Halo2Shell açığını](https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog) 31 Aralık'ta KEV listesine ekleyerek 3 Ocak'a kadar yama ve adli inceleme süresi tanıdı.",
+      "HaloPSA faturalama kayıtlarının yanı sıra Microsoft 365 ve uzaktan yönetim araçlarının parolalarını tuttuğu için tek bir sunucu ihlali bağlı tüm müşteri ağlarını riske atıyor."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "CVE-2026-160777 (CVSS 9,8) açığı `/api/Tickets` ucundaki Slack içe aktarma bayraklarından kaynaklanıyor. Giriş yapmayan saldırganlar özel SQL sorgularıyla yönetici API anahtarı üretiyor, `EmailStore` üzerinden sunucuya dosya yazıp şablon önizlemesiyle komut çalıştırıyor.",
+      "İstismar kodu 27 Aralık'ta herkese açık paylaşıldı ve [Huntress telemetrisi](https://www.huntress.com/blog/halo2shell-halopsa) ertesi sabah gerçek saldırılar görerek yaklaşık 56 HaloPSA sunucusunu uyardı.",
+      "Halo bulut ortamlarını 28 Aralık'ta yamalayıp 2.250.115 kararlı ve 2.264.9 beta sürümlerini yayınladı, ancak şirket içi sunucularda güncelleme öncesi IIS kayıtlarının yedeklenmesini istedi."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Hemen",
+        "title": "IIS kayıtlarını yedekleyip 2.250.115'e geçin",
+        "detail": "Güncelleme kanıtları silmeden önce IIS logları ile veritabanını yedekleyin, 2.250.115 veya 2.264.9 kurun ve girişsiz uçları kapalı tutun."
+      },
+      {
+        "timeframe": "48 saat içinde",
+        "title": "API anahtarlarını ve SentItems klasörlerini tarayın",
+        "detail": "Kayıtlarda `/Attachments/SentItems/` yolunu arayın, tanımadığınız yönetici API anahtarlarını iptal edin ve bağlı parolaları yenileyin."
+      }
+    ],
+    "watchOut": "Yama kurmak yalnızca yeni saldırıları durdurur, önceden yönetici anahtarı ya da Windows hesabı açmış saldırganı içeriden çıkarmaz."
+  },
+  "mentalModel": "Açık yakalanan servis masasını güncellemek, yama öncesi yönetici anahtarı üreten saldırganı sistemden çıkarmaz.",
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 31). CISA Adds One Known Exploited Vulnerability to Catalog. CISA.",
+      "type": "Resmi Siber Güvenlik Uyarısı",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
+    },
+    {
+      "name": "CVE Program. (2026, December 28). CVE-2026-160777: HaloPSA unauthenticated authentication bypass via Slack import in /api/Tickets. MITRE CVE.",
+      "type": "Resmi Güvenlik Açığı Kaydı",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160777"
+    },
+    {
+      "name": "Halo Service Solutions. (2026, December 28). Checking an on-premise Halo server for the Halo2Shell exploit. Halo Service Solutions.",
+      "type": "Üretici Adli İnceleme Rehberi",
+      "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+    },
+    {
+      "name": "Bernstein, B. (2026, December 28). Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers. Huntress.",
+      "type": "Tehdit İstihbaratı Raporu",
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+    }
+  ]
+}

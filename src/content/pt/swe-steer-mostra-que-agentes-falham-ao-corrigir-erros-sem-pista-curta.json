@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-030",
+  "translationKey": "swe-steer-coding-agent-error-state-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "SWE-Steer Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "swe-steer-mostra-que-agentes-falham-ao-corrigir-erros-sem-pista-curta",
+  "gundemTitle": "swe-steer mostra que agentes falham ao corrigir builds sem feedback curto",
+  "title": "SWE-Steer: agentes falham ao recuperar builds quebrados sem feedback curto",
+  "subtitle": "Em 13.940 execuções após falhas reais, tentativas sem guia caíram para 4,9%, enquanto notas breves elevaram todos os modelos em até 43,8 pontos.",
+  "shift": {
+    "trigger": {
+      "headline": "SWE-Steer mede recuperação em sessões já quebradas",
+      "detail": "O estudo avaliou 13 modelos de ponta e seis arquiteturas em 164 tarefas vindas de falhas reais de código."
+    },
+    "commoditized": {
+      "headline": "Deixar o agente tentar sozinho em código sujo",
+      "detail": "Sem ajuda no Claude Code, a taxa ficou entre 4,9% e 38,8%, e o GPT-6.1 Sol recuperou só 9,5% das próprias falhas."
+    },
+    "newValue": {
+      "headline": "Enviar discrepâncias observadas antes da nova tentativa",
+      "detail": "Um resumo curto do erro elevou todos os modelos em 27,4 a 43,8 pontos e cortou até 57% dos tokens."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Avaliações comuns começam em repositórios limpos, mas o [benchmark SWE-Steer](https://arxiv.org/abs/2612.50907v1) testou como 13 modelos avançados reagem depois que uma tentativa anterior deixa edições incompletas e builds quebrados.",
+      "Ao longo de 13.940 rodadas, tentar corrigir sozinho falhou na maior parte das vezes, ao passo que indicar brevemente o desvio observado dobrou os acertos e cortou até 57% do gasto mediano de tokens."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Os autores criaram 164 tarefas com base em 82 falhas reais do GPT-6.1 Sol em quatro conjuntos longos, comparando recuperação autônoma contra correção guiada no mesmo estado pós-falha em seis frameworks.",
+      "Sem orientação no Claude Code, os acertos foram de 4,9% a 38,8%, com o GPT-6.1 Sol salvando apenas 9,5% dos próprios erros. No geral, o Gemini 4 Neon liderou com 52,3% em Pass@1 e o DeepSeek V4.1-Flash subiu de 38,0% para 51,8% em Pass@4.",
+      "Com notas curtas de discrepância, cada modelo ganhou de 27,4 a 43,8 pontos percentuais (chegando a 44,5%–66,2%) e regressões de apenas 1,8%."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Trocar loops cegos por resumos curtos de falha",
+        "detail": "Quando o agente quebrar o build, descreva em duas linhas a diferença entre o esperado e o obtido antes de reiniciar."
+      },
+      {
+        "timeframe": "Este mês",
+        "title": "Testar fluxos em estados intermediários quebrados",
+        "detail": "Avalie ferramentas de código a partir de falhas parciais, pois o custo computacional varia muito entre wrappers."
+      }
+    ],
+    "watchOut": "Reenviar o rastro completo para a mesma família de modelos raramente resolve o erro, já que o GPT-6.1 Sol salvou menos de 10% das próprias falhas."
+  },
+  "mentalModel": "Agentes raramente salvam um build quebrado sozinhos, mas corrigem rápido quando recebem uma nota curta sobre o erro.",
+  "sources": [
+    {
+      "name": "Niu, F., Zheng, L., Lin, S., Gong, Y., Luo, G., Hu, X., Zhang, M., Chen, Y., Zhang, T., Tang, J., Lu, S., & Zheng, Z. (2026, December 31). SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions. arXiv.",
+      "type": "Benchmark Empírico de Agentes",
+      "url": "https://arxiv.org/abs/2612.50907v1"
+    }
+  ]
+}

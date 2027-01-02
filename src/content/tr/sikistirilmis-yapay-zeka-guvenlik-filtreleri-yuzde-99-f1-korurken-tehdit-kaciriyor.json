@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-032",
+  "translationKey": "quantized-ai-safeguards-hidden-detection-losses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GuardBench Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "sikistirilmis-yapay-zeka-guvenlik-filtreleri-yuzde-99-f1-korurken-tehdit-kaciriyor",
+  "gundemTitle": "sikistirilmis guvenlik filtreleri %99 f1 korurken tehditlerin %4,2 sini kaciriyor",
+  "title": "Sıkıştırılmış yapay zeka güvenlik filtreleri %99 F1 korurken yakalanan tehditlerin %4,2'sini kaçırıyor",
+  "subtitle": "Llama Guard 4 12B üzerinde 99.531 istemle yapılan eşleştirmeli denetim, 39 görevin 27'sinde gizli güvenlik kaybı ortaya çıkardı.",
+  "shift": {
+    "trigger": {
+      "headline": "Eşleştirmeli denetim Llama Guard 4 12B'yi ölçtü",
+      "detail": "Araştırmacılar tam model ile 4 bit ve 8 bit sıkıştırılmış sürümleri 99.531 istemde ve 39 görevde kıyasladı."
+    },
+    "commoditized": {
+      "headline": "Sıkıştırılmış güvenlik filtresini yalnızca ortalama F1 ile onaylamak",
+      "detail": "Genel puan %99'un üzerinde kalırken 4 bit sürüm, tam modelin yakaladığı 27.688 zararlı istemin 1.150'sini (%4,2) kaçırıyor."
+    },
+    "newValue": {
+      "headline": "Değerlendirme sırasında istem bazlı karar farklarını saymak",
+      "detail": "Eşleştirmeli kayıt 39 görevin 27'sindeki kaybı yakalarken, toplam puan tabloları bunun yalnızca 17'sini gösterebiliyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Maliyet ve bellek düşürmek için güvenlik sınıflandırıcılarını 4 bit veya 8 bit düzeyine sıkıştıran ekipler, ortalama F1 puanı değişmediğinde korumanın da sürdüğünü varsayıyor. Llama Guard 4 12B üzerinde yapılan [99.531 istemlik denetim](https://arxiv.org/abs/2612.49790v1), genel ortalamaların gerçek güvenlik açıklarını gizlediğini gösterdi.",
+      "Sıkıştırılmış iki sürüm de 39 görevde orijinal F1 puanının %99'undan fazlasını korudu, ancak 4 bit sürüm daha önce yakalanan 1.150 zararlı istemi (%4,2) gözden kaçırdı."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Her istemi hem tam hem sıkıştırılmış modelden geçirip kararları tek tek eşleştirmek dengesiz kayıplar ortaya koydu. 4 bit sürüm 27.688 zararlı istemin 1.150'sini (%4,2) kaçırıp 414 farklı örnek yakalarken, 8 bit sürüm 626 istemi (%2,3) atlayıp 342 yenisini tuttu.",
+      "Yeni yakalanan örnekler kaybedilenleri istatistikte örttüğü için toplam puan tabloları aldatıcı oluyor. 4 bit model 27 görevde, 8 bit model ise 14 görevde zararlı istemlerin %1'inden fazlasını fazladan kaçırırken, genel puanlar bunu sadece 17 ve 4 görevde belli etti.",
+      "Araştırmacılar yalnızca özet puan saklayan ekipler için %5 hata paylı bir örnekleme testi de sundu, ancak değerlendirme anında karar farklarını kaydetmek çok daha ucuza geliyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu hafta",
+        "title": "Filtre sıkıştırmada istem bazlı karar farkı tutun",
+        "detail": "Tam model ile sıkıştırılmış sürüm arasındaki geçişte ortalama F1 yerine kaç zararlı istemde karar değiştiğini kaydedin."
+      },
+      {
+        "timeframe": "Bu ay",
+        "title": "Kritik risk kategorilerine ayrı kayıp sınırı koyun",
+        "detail": "4 bit güvenlik filtrelerini canlıya almadan önce her zarar kategorisi için izin verilen azami kaçırma oranını belirleyin."
+      }
+    ],
+    "watchOut": "Ortalama F1 puanında %99 uyum gösteren sıkıştırılmış bir güvenlik filtresi, görevlerin üçte ikisinden fazlasında %1'i aşan gizli kaçaklara yol açabiliyor."
+  },
+  "mentalModel": "Ortalama F1 puanı sıkıştırılmış güvenlik filtrelerindeki gizli kaçakları örter, karar farklarını tek tek saymak gerekir.",
+  "sources": [
+    {
+      "name": "Nwakamma, S., & Nwakamma, L. (2026, December 31). What Does a Compressed AI Safeguard Miss? Counting the Detections Lost After Quantization. arXiv.",
+      "type": "Deneysel Güvenlik Denetimi",
+      "url": "https://arxiv.org/abs/2612.49790v1"
+    }
+  ]
+}

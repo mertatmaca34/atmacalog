@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-030",
+  "translationKey": "swe-steer-coding-agent-error-state-recovery-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 84,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "SWE-Steer Benchmark"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "swe-steer-zeigt-coding-agenten-scheitern-ohne-kurzes-fehlerfeedback",
+  "gundemTitle": "swe-steer zeigt warum coding-agenten ohne kurzes feedback scheitern",
+  "title": "SWE-Steer: Coding-Agenten scheitern bei der Selbstreparatur ohne kurzes Feedback",
+  "subtitle": "In 13.940 Läufen auf defekten Builds erreichten blinde Retries ab 4,9 %, während knappe Fehlerhinweise bis zu 43,8 Punkte Zuwachs brachten.",
+  "shift": {
+    "trigger": {
+      "headline": "SWE-Steer misst Rettung nach abgebrochenen Sessions",
+      "detail": "Forscher testeten 13 Frontier-Modelle und sechs Harnesses auf 164 Aufgaben aus echten Fehlversuchen."
+    },
+    "commoditized": {
+      "headline": "Agenten blind auf defekten Zwischenständen weiterlaufen lassen",
+      "detail": "Ohne Hinweis lagen Erfolge unter Claude Code bei 4,9 % bis 38,8 %; GPT-6.1 Sol reparierte nur 9,5 % eigener Fehler."
+    },
+    "newValue": {
+      "headline": "Knappe Abweichungshinweise vor dem Neustart einspeisen",
+      "detail": "Beobachtete Fehlerbeschreibungen hoben alle Modelle um 27,4 bis 43,8 Punkte und sparten bis zu 57 % Token."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Übliche Benchmarks starten auf sauberen Repositories, weshalb [SWE-Steer](https://arxiv.org/abs/2612.50907v1) prüfte, wie 13 Top-Modelle mit kaputten Builds und halbfertigen Änderungen aus echten Fehlschlägen umgehen.",
+      "Über 13.940 Durchläufe hinweg versagten blinde Korrekturen meist, während ein kurzer Hinweis auf das Fehlverhalten die Erfolgsrate verdoppelte und bis zu 57 % Token einsparte."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die Autoren leiteten 164 Aufgaben aus 82 realen Fehlschlägen von GPT-6.1 Sol ab und verglichen auf exakt demselben defekten Arbeitsstand autonome Reparatur gegen gezielte Fehlerhinweise in sechs Agenten-Rahmen.",
+      "Ohne Führung erreichten Modelle unter Claude Code nur 4,9 % bis 38,8 %, und GPT-6.1 Sol behob lediglich 9,5 % seiner eigenen Patzer. Insgesamt führte Gemini 4 Neon mit 52,3 % Pass@1, während DeepSeek V4.1-Flash von 38,0 % auf 51,8 % bei Pass@4 sprang.",
+      "Mit knappen Abweichungshinweisen stiegen sämtliche Modelle um 27,4 bis 43,8 Prozentpunkte auf 44,5 % bis 66,2 %, bei minimalen Rückschritten von bis zu 1,8 %."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Blinde Retry-Schleifen durch kurze Fehlerdiagnosen ersetzen",
+        "detail": "Übergeben Sie nach einem Build-Abbruch in zwei Sätzen die konkrete Testabweichung, statt den Agenten neu raten zu lassen."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Agenten-Wrapper auf verschmutzten Branches testen",
+        "detail": "Prüfen Sie Ihre Tool-Pipelines anhand realer Fehlersitzungen, da Rechen- und Tokenkosten zwischen Scaffolds stark schwanken."
+      }
+    ],
+    "watchOut": "Dasselbe Modell allein auf seinem eigenen Fehlerverlauf weiterarbeiten zu lassen hilft kaum, wie die 9,5-%-Quote von GPT-6.1 Sol zeigt."
+  },
+  "mentalModel": "Coding-Agenten retten kaputte Builds kaum allein, korrigieren aber zuverlässig mit einem knappen Hinweis zur Abweichung.",
+  "sources": [
+    {
+      "name": "Niu, F., Zheng, L., Lin, S., Gong, Y., Luo, G., Hu, X., Zhang, M., Chen, Y., Zhang, T., Tang, J., Lu, S., & Zheng, Z. (2026, December 31). SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions. arXiv.",
+      "type": "Empirischer Agenten-Benchmark",
+      "url": "https://arxiv.org/abs/2612.50907v1"
+    }
+  ]
+}

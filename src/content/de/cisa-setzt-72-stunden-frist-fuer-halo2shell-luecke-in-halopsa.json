@@ -1,0 +1,93 @@
+{
+  "id": "SIG-2027-029",
+  "translationKey": "cisa-kev-halopsa-halo2shell-cve-2026-160777-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 87,
+  "sourcePlatforms": [
+    "CISA",
+    "MITRE CVE",
+    "Halo Service Solutions",
+    "Huntress"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "cisa-setzt-72-stunden-frist-fuer-halo2shell-luecke-in-halopsa",
+  "gundemTitle": "cisa setzt 72-stunden-frist fuer halo2shell-luecke in halopsa",
+  "title": "CISA setzt 72-Stunden-Frist für Halo2Shell-Lücke und Forensik in HaloPSA",
+  "subtitle": "Aktive Angriffe über /api/Tickets erlauben Angreifern ohne Login Admin-API-Schlüssel und SYSTEM-Befehle auf eigenen Servern.",
+  "shift": {
+    "trigger": {
+      "headline": "Halo2Shell landet im CISA-KEV-Katalog",
+      "detail": "Am 31. Dezember listete die CISA CVE-2026-160777 (CVSS 9,8) mit Patch- und Forensik-Frist bis zum 3. Januar."
+    },
+    "commoditized": {
+      "headline": "Service-Desks ohne vorherige Log-Prüfung patchen",
+      "detail": "Ein Update stoppt neue Scans, belässt aber bereits angelegte Admin-Schlüssel und Web-Skripte auf dem Server."
+    },
+    "newValue": {
+      "headline": "IIS-Logs sichern und gezielt auf Persistenz prüfen",
+      "detail": "Admins sichern Logs vorab, aktualisieren auf 2.250.115 oder 2.264.9 und kontrollieren SentItems-Verzeichnisse."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Die US-Behörde CISA hat am 31. Dezember die aktiv ausgenutzte [Halo2Shell-Schwachstelle](https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog) in HaloPSA (CVE-2026-160777, CVSS 9,8) in den KEV-Katalog aufgenommen und eine Frist bis zum 3. Januar gesetzt.",
+      "Weil HaloPSA Abrechnungsdaten und Zugänge zu Microsoft 365 sowie Fernwartungs-Tools verwaltet, gefährdet ein gekaperter Server auch angebundene Kundenumgebungen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die Lücke liegt im ungeschützten Endpunkt `/api/Tickets`, wo Slack-Import-Flags (`_isimport` und `_importtype`) beliebige SQL-Abfragen ohne Anmeldung auslösen. So erzeugen Angreifer einen Admin-API-Schlüssel, legen Dateien über `EmailStore` ab und starten Code in der Vorlagenvorschau.",
+      "Am 27. Dezember erschien öffentlicher Exploit-Code, und bereits am nächsten Morgen sah [Huntress](https://www.huntress.com/blog/halo2shell-halopsa) aktive Angriffe sowie rund 56 potenziell exponierte HaloPSA-Server.",
+      "Halo schloss die Cloud-Instanzen bis zum 28. Dezember und stellte die festen Versionen 2.250.115 (Stable) und 2.264.9 (Beta) bereit, warnte jedoch vor Datenverlust in IIS-Logs beim Update."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Sofort",
+        "title": "IIS-Logs sichern und mindestens 2.250.115 einspielen",
+        "detail": "Sichern Sie IIS-Logs und Datenbank vor dem Update auf 2.250.115 (oder Beta 2.264.9) und lassen Sie anonyme Endpunkte gesperrt."
+      },
+      {
+        "timeframe": "Innerhalb von 48 Stunden",
+        "title": "API-Anwendungen und SentItems-Ordner prüfen",
+        "detail": "Durchsuchen Sie Logs nach `/Attachments/SentItems/`, entfernen Sie unbekannte Admin-Token und rotieren Sie verbundene Zugangsdaten."
+      }
+    ],
+    "watchOut": "Das Sicherheitsupdate blockiert neue Exploit-Versuche, entfernt aber keine zuvor angelegten Admin-API-Schlüssel oder Windows-Konten."
+  },
+  "mentalModel": "Ein Patch für exponierte IT-Service-Server vertreibt keine Angreifer, die sich vorab Admin-Schlüssel gesichert haben.",
+  "sources": [
+    {
+      "name": "Cybersecurity and Infrastructure Security Agency. (2026, December 31). CISA Adds One Known Exploited Vulnerability to Catalog. CISA.",
+      "type": "Offizielle Cybersicherheitswarnung",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
+    },
+    {
+      "name": "CVE Program. (2026, December 28). CVE-2026-160777: HaloPSA unauthenticated authentication bypass via Slack import in /api/Tickets. MITRE CVE.",
+      "type": "Offizieller Schwachstelleneintrag",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160777"
+    },
+    {
+      "name": "Halo Service Solutions. (2026, December 28). Checking an on-premise Halo server for the Halo2Shell exploit. Halo Service Solutions.",
+      "type": "Forensische Herstelleranleitung",
+      "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+    },
+    {
+      "name": "Bernstein, B. (2026, December 28). Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers. Huntress.",
+      "type": "Bedrohungsanalysebericht",
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+    }
+  ]
+}

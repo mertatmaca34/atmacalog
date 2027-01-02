@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-032",
+  "translationKey": "quantized-ai-safeguards-hidden-detection-losses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GuardBench Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "quantisierte-ki-schutzfilter-halten-99-prozent-f1-doch-uebersehen-4-prozent-gefahren",
+  "gundemTitle": "quantisierte ki-schutzfilter halten 99% f1 doch uebersehen 4,2% bedrohungen",
+  "title": "Quantisierte KI-Schutzfilter halten 99 % F1, übersehen aber 4,2 % erkannter Gefahren",
+  "subtitle": "Ein Paarvergleich über 99.531 Prompts mit Llama Guard 4 12B zeigt versteckte Sicherheitsverluste in 27 von 39 Aufgaben.",
+  "shift": {
+    "trigger": {
+      "headline": "Paar-Audit prüft komprimiertes Llama Guard 4 12B",
+      "detail": "Über 99.531 Prompts und 39 Aufgaben verglichen Forschende das Originalmodell mit 4-Bit- und 8-Bit-Versionen."
+    },
+    "commoditized": {
+      "headline": "Quantisierte Filter allein per F1-Durchschnitt freigeben",
+      "detail": "Gesamttabellen halten über 99 % F1, doch die 4-Bit-Variante verfehlt 1.150 von 27.688 zuvor erkannten Risiken (4,2 %)."
+    },
+    "newValue": {
+      "headline": "Entscheidungswechsel pro Prompt direkt beim Test protokollieren",
+      "detail": "Paarweise Zählungen decken Verluste in 27 von 39 Aufgaben auf, während Summen nur 17 anzeigen."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Entwicklungsteams komprimieren Sicherheitsfilter gern auf 4 oder 8 Bit, um Speicher zu sparen, und verlassen sich auf stabile F1-Werte. Eine [Untersuchung mit 99.531 Prompts](https://arxiv.org/abs/2612.49790v1) an Llama Guard 4 12B zeigt jedoch verdeckte Lücken.",
+      "Obwohl beide gekürzten Modelle über 99 % des Ausgangs-F1 über 39 Aufgaben hielten, ließ die 4-Bit-Fassung 1.150 unsichere Eingaben durch, die das volle Modell blockiert hatte (4,2 %)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Der direkte Vergleich pro Eingabe offenbarte asymmetrische Verschiebungen: Bei 4 Bit gingen 1.150 von 27.688 erkannten Verstößen verloren (4,2 %), während 414 neue erkannt wurden. Bei 8 Bit fehlten 626 Treffer (2,3 %) bei 342 neuen.",
+      "Summenwerte verdecken diese Lücken, weil neue Treffer verlorene Blockaden rechnerisch ausgleichen. Über 1 % verlorene Warnungen traten bei 4 Bit in 27 Aufgaben und bei 8 Bit in 14 auf; die Gesamttabellen verrieten das nur in 17 bzw. 4 Fällen.",
+      "Wer nur Endwerte speichert, zahlt für eine Stichprobenprüfung (maximal 5 % Fehlfreigabe) fast so viel Rechenzeit wie für einen kompletten Neulauf."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Abweichungen pro Prompt bei Modellkompression erfassen",
+        "detail": "Protokollieren Sie direkt bei der Bewertung, wie oft FP16- und quantisierte Filter unterschiedlich entscheiden."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Verlustgrenzen pro Risikokategorie festlegen",
+        "detail": "Definieren Sie harte Maximalwerte für übersehene kritische Prompts, bevor 4-Bit-Schutzfilter produktiv gehen."
+      }
+    ],
+    "watchOut": "Selbst bei 99 % F1-Gleichstand kann ein quantisierter Filter in über zwei Dritteln aller Aufgaben mehr als 1 % zusätzliche Angriffe verpassen."
+  },
+  "mentalModel": "Durchschnittliche F1-Werte verbergen stille Sicherheitsverluste nach Quantisierung, solange keine Einzelentscheidungen verglichen werden.",
+  "sources": [
+    {
+      "name": "Nwakamma, S., & Nwakamma, L. (2026, December 31). What Does a Compressed AI Safeguard Miss? Counting the Detections Lost After Quantization. arXiv.",
+      "type": "Empirisches Sicherheitsaudit",
+      "url": "https://arxiv.org/abs/2612.49790v1"
+    }
+  ]
+}

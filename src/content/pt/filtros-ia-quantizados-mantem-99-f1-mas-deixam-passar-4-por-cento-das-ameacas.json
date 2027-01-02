@@ -1,0 +1,76 @@
+{
+  "id": "SIG-2027-032",
+  "translationKey": "quantized-ai-safeguards-hidden-detection-losses-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "law"
+  ],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "arXiv cs.LG",
+    "GuardBench Audit"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "filtros-ia-quantizados-mantem-99-f1-mas-deixam-passar-4-por-cento-das-ameacas",
+  "gundemTitle": "filtros ia quantizados mantem 99% f1 mas perdem 4,2% das ameacas",
+  "title": "Filtros de IA em 4 bits mantêm 99% de F1, mas deixam passar 4,2% das ameaças",
+  "subtitle": "Teste pareado com 99.531 prompts no Llama Guard 4 12B mostra perdas ocultas em 27 de 39 tarefas de segurança.",
+  "shift": {
+    "trigger": {
+      "headline": "Auditoria pareada testa Llama Guard 4 12B comprimido",
+      "detail": "Pesquisadores compararam versões de 4 e 8 bits ao modelo cheio em 99.531 prompts e 39 tarefas."
+    },
+    "commoditized": {
+      "headline": "Aprovar moderação comprimida apenas pela média de F1",
+      "detail": "As médias preservam mais de 99% do F1 enquanto o corte de 4 bits falha em 1.150 de 27.688 prompts perigosos (4,2%)."
+    },
+    "newValue": {
+      "headline": "Registrar trocas de decisão prompt a prompt",
+      "detail": "A contagem pareada flagra recuos em 27 tarefas de 39, onde os totais agregados mostram só 17."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Equipes costumam comprimir modelos moderadores para 4 ou 8 bits visando economizar GPU e confiam em notas F1 quase iguais. Uma [auditoria de 99.531 prompts](https://arxiv.org/abs/2612.49790v1) no Llama Guard 4 12B mostra que médias escondem perdas reais.",
+      "Mesmo mantendo mais de 99% do F1 original em 39 tarefas, a versão de 4 bits deixou escapar 1.150 prompts inseguros que o modelo completo havia barrado (4,2%)."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O registro pareado revelou trocas assimétricas: em 4 bits, o modelo perdeu 1.150 dos 27.688 prompts inseguros detectados antes (4,2%) e pegou 414 outros; em 8 bits, perdeu 626 (2,3%) e captou 342.",
+      "Tabelas agregadas escondem esse recuo porque novos acertos mascaram falhas em outro ponto. Mais de 1% das entradas inseguras passaram sem bloqueio em 27 tarefas em 4 bits e 14 em 8 bits, mas os totais acusaram apenas 17 e 4.",
+      "Para quem só guardou totais, um teste amostral com 5% de risco custa quase o mesmo que reprocessar todo o conjunto."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Gravar decisões pareadas antes de trocar pesos",
+        "detail": "Meça divergências por prompt entre o filtro completo e a versão quantizada em vez de olhar só o F1 médio."
+      },
+      {
+        "timeframe": "Este mês",
+        "title": "Limitar perdas por categoria de risco na moderação",
+        "detail": "Exija teto máximo de falhas em categorias sensíveis antes de adotar filtros de 4 bits em produção."
+      }
+    ],
+    "watchOut": "Um filtro comprimido pode exibir 99% de paridade no F1 e ainda deixar escapar mais de 1% extra de ataques em dois terços das tarefas."
+  },
+  "mentalModel": "A média de F1 esconde falhas silenciosas em filtros quantizados se ninguém contar decisões perdidas caso a caso.",
+  "sources": [
+    {
+      "name": "Nwakamma, S., & Nwakamma, L. (2026, December 31). What Does a Compressed AI Safeguard Miss? Counting the Detections Lost After Quantization. arXiv.",
+      "type": "Auditoria Empírica de Segurança",
+      "url": "https://arxiv.org/abs/2612.49790v1"
+    }
+  ]
+}
