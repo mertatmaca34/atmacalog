@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-040",
+  "translationKey": "paired-llm-evaluation-power-limits-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "SWE-bench Verified"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "es",
+  "slug": "comparar-llm-por-totales-exige-79-por-ciento-mas-tareas-que-pruebas-pareadas",
+  "gundemTitle": "comparar llm solo por puntuacion total exige 79 % mas tareas que el conteo pareado",
+  "title": "Comparar LLM solo por totales exige un 79% más de tareas que el conteo pareado",
+  "subtitle": "Evaluar modelos únicamente con porcentajes agregados oculta las discrepancias por tarea y obliga a usar al menos 287 casos para igualar la potencia de 160.",
+  "shift": {
+    "trigger": {
+      "headline": "Demuestran el límite de potencia al comparar dos totales",
+      "detail": "En 74 pares de SWE-bench Verified sin empate, igualar una prueba pareada Mono de 160 tareas requiere al menos 287 tareas con totales."
+    },
+    "commoditized": {
+      "headline": "Declarar ganadores solo desde dos porcentajes globales de acierto",
+      "detail": "Los totales ocultan cuántas veces acierta exactamente un modelo en la misma tarea y mantienen una brecha persistente de potencia."
+    },
+    "newValue": {
+      "headline": "Publicar un conteo de desacuerdo pareado por cada par evaluado",
+      "detail": "Anotar victorias y fallos por tarea permite decidir con significancia estadística sobre subconjuntos más pequeños y baratos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Los equipos técnicos suelen elegir qué modelo gana comparando dos porcentajes globales sobre un mismo subconjunto de pruebas. Un [nuevo estudio estadístico](https://arxiv.org/abs/2612.50984v1) demuestra que omitir cuántas veces acierta solo uno de los modelos reduce drásticamente la capacidad de detectar al ganador real.",
+      "En 74 pares no empatados de SWE-bench Verified, alcanzar la potencia media de una prueba pareada Mono de 160 tareas exigió al menos 287 tareas usando solo totales."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Los autores deducen una cota superior exacta para cualquier prueba basada solo en dos totales manteniendo en 2,5% por lado los falsos positivos. Bajo alternativas locales, la brecha frente a pruebas pareadas persiste aunque crezca el tamaño del benchmark.",
+      "En tres archivos públicos de evaluación, la prueba exacta de McNemar supera en potencia media ese límite de dos puntuaciones. Reportar un único conteo de desacuerdos por par planeado habilita análisis pareados sin repetir inferencias."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Registre desacuerdos por tarea en evaluaciones internas",
+        "detail": "Guarde en cuántas pruebas acertó el modelo A mientras falló el B, y viceversa, además del porcentaje total."
+      },
+      {
+        "timeframe": "Este mes",
+        "title": "Adopte pruebas pareadas McNemar o Mono en sus comparativas",
+        "detail": "Reduzca el gasto de evaluación midiendo significancia estadística sobre unas 160 tareas compartidas en lugar de ampliar el conjunto."
+      }
+    ],
+    "watchOut": "Las pruebas de desacuerdo pareado exigen ejecutar ambos modelos exactamente sobre el mismo subconjunto de tareas."
+  },
+  "mentalModel": "Los totales agregados ocultan aciertos y fallos individuales; registrar un conteo de desacuerdos reduce las tareas necesarias para elegir ganador.",
+  "sources": [
+    {
+      "name": "Zhang, H., Wu, X., & Meng, H. (2026, December 31). Before declaring a winner in LLM evaluation: The power limits of two aggregate scores. arXiv.",
+      "type": "Preprint de Evaluación Estadística",
+      "url": "https://arxiv.org/abs/2612.50984v1"
+    }
+  ]
+}

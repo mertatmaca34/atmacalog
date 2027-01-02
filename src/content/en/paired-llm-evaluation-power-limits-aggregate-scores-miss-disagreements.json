@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-040",
+  "translationKey": "paired-llm-evaluation-power-limits-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "SWE-bench Verified"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "paired-llm-evaluation-power-limits-aggregate-scores-miss-disagreements",
+  "gundemTitle": "why comparing two aggregate llm scores loses statistical power without disagreements",
+  "title": "Two-Score LLM Comparisons Need 79% More Tasks Than Paired Disagreement Counts",
+  "subtitle": "Evaluating models solely by aggregate benchmark totals discards per-task disagreement counts, forcing teams to run at least 287 tasks to match 160-task paired power.",
+  "shift": {
+    "trigger": {
+      "headline": "Finite-sample proof bounds two-score benchmark power",
+      "detail": "Across 74 non-tied SWE-bench Verified pairs, totals-only tests need 287+ tasks to equal a 160-task monotone paired test."
+    },
+    "commoditized": {
+      "headline": "Declaring benchmark winners from two aggregate pass percentages",
+      "detail": "Aggregate totals hide how often exactly one model passes on the same task, creating a persistent statistical power gap."
+    },
+    "newValue": {
+      "headline": "Reporting one paired disagreement count per model comparison",
+      "detail": "Including task-level win/loss disagreements alongside totals lets evaluation teams reach statistical significance on smaller subsets."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Engineering teams routinely pick a winning LLM by comparing two overall pass percentages on a shared benchmark subset. A [new statistical study](https://arxiv.org/abs/2612.50984v1) proves that omitting how often only one model succeeds severely caps the chance of spotting the true winner.",
+      "Across 74 non-tied SWE-bench Verified pairs, reaching the mean power of a 160-task monotone paired test required at least 287 tasks when relying on aggregate totals alone."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "The authors derive an exact finite-sample upper bound on any test using only two success totals while holding false declarations to 2.5% per direction. Under local alternatives, the power deficit against paired tests does not vanish even as sample size grows.",
+      "Across three public evaluation archives, the exact McNemar test beats that two-score ceiling on average. Reporting just one disagreement count per planned model pair unlocks paired testing without changing benchmark tasks or running extra inference."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Log per-task disagreement counts in internal model evals",
+        "detail": "Record how many prompts Model A passed while Model B failed, and vice versa, instead of saving only aggregate pass percentages."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Switch A/B model selection gates to McNemar or Mono paired tests",
+        "detail": "Cut benchmark subset evaluation spend by running paired significance checks on ~160 tasks rather than inflating sample sizes."
+      }
+    ],
+    "watchOut": "Paired disagreement tests require evaluating both candidate models on the exact same task subset rather than comparing mismatched splits."
+  },
+  "mentalModel": "Aggregate pass scores hide per-task wins and losses; reporting one disagreement count cuts the sample size needed to pick winners.",
+  "sources": [
+    {
+      "name": "Zhang, H., Wu, X., & Meng, H. (2026, December 31). Before declaring a winner in LLM evaluation: The power limits of two aggregate scores. arXiv.",
+      "type": "Preprint Statistical Evaluation Study",
+      "url": "https://arxiv.org/abs/2612.50984v1"
+    }
+  ]
+}

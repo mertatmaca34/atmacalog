@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-039",
+  "translationKey": "graphmeta-metamorphic-testing-agent-handoffs-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "GraphMetaBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "en",
+  "slug": "graphmeta-metamorphic-testing-catches-silent-agent-handoff-failures",
+  "gundemTitle": "graphmeta catches silent multi-agent handoff swaps before code runs",
+  "title": "GraphMeta Catches Silent Multi-Agent Handoff Failures Before Any Code Is Written",
+  "subtitle": "Rewriting intermediate schema and module handoffs catches six times more downstream SQL failures than retrying prompts when teams lack test oracles.",
+  "shift": {
+    "trigger": {
+      "headline": "Metamorphic testing targets pre-code agent handoffs",
+      "detail": "GraphMeta predicts 51 of 152 later SQL failures on MaDI-Bench versus 8 for prompt repeats by checking provenance under equivalent rewrites."
+    },
+    "commoditized": {
+      "headline": "Retrying prompts or checking field names for agent handoffs",
+      "detail": "Exact-name checks reject harmless alias renames while simple prompt retries keep repeating the same silent schema swap."
+    },
+    "newValue": {
+      "headline": "Provenance-preserving rewrite checks prior to code generation",
+      "detail": "Disagreements across rewritten handoffs turn into ranked developer alerts and safe automatic fixes before execution."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Multi-agent coding pipelines pass schema mappings and module designs between roles before generating runnable code, where silent swaps corrupt data downstream. Researchers introduced [GraphMeta](https://arxiv.org/abs/2612.51150v1), a metamorphic testing framework that tests handoffs without needing finished unit tests.",
+      "GraphMeta queries the same agent on equivalent handoffs with altered aliases and item order, checking if outputs keep tracing to the same origin. On MaDI-Bench, it predicted 51 of 152 SQL failures versus eight for repeated prompts."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Intermediate agent artifacts lack execution test oracles, creating a blind spot between design and code. Basic completeness checks miss swapped columns, strict string checks penalize valid renamings, and re-running identical prompts yields the same flawed mapping.",
+      "GraphMeta avoids brittle name matching by asserting structural invariance: regardless of alias or order, each output must map back to the same source column or reachable Python module. Across GraphMetaBench, disagreements more than tripled repair counts from 39.90 to 142.75 at 10% inspection and uncovered 46 more broken Python modules than link checks."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "This Week",
+        "title": "Stop relying on prompt retries to validate design handoffs",
+        "detail": "Add alias-permutation and order-shuffle checks between planner and coder agents in schema or module-design pipelines."
+      },
+      {
+        "timeframe": "This Month",
+        "title": "Route handoff disagreements to human review queues",
+        "detail": "Flag any intermediate artifact whose provenance graph diverges across equivalent rewrites before downstream agents emit SQL or Python."
+      }
+    ],
+    "watchOut": "Metamorphic checks still miss errors when an agent produces the exact same wrong mapping consistently across all rewrites."
+  },
+  "mentalModel": "Testing whether agent handoffs preserve provenance under harmless renames exposes silent design swaps before code ever runs.",
+  "sources": [
+    {
+      "name": "Huang, R., Wang, C., Wei, L., Liu, F., Wang, H., Wu, J., Zhang, T., Wu, Y., & Li, Y. (2026, December 31). Can we catch silent handoff failures in agent teams before code exists? A metamorphic testing approach. arXiv.",
+      "type": "Preprint Software Engineering Study",
+      "url": "https://arxiv.org/abs/2612.51150v1"
+    }
+  ]
+}

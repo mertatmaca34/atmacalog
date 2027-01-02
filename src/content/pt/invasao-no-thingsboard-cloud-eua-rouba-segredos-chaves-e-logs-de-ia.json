@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-037",
+  "translationKey": "thingsboard-cloud-us-ai-speed-breach-2027",
+  "editorId": "kaan-eng",
+  "publishedAt": "2027-01-01",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "structural",
+  "importanceScore": 82,
+  "sourcePlatforms": [
+    "ThingsBoard",
+    "ThingsBoard Cloud"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "invasao-no-thingsboard-cloud-eua-rouba-segredos-chaves-e-logs-de-ia",
+  "gundemTitle": "invasao no thingsboard cloud eua rouba segredos, chaves e logs de ia",
+  "title": "Invasão no ThingsBoard Cloud EUA rouba segredos de clientes, chaves de criptografia e logs de IA",
+  "subtitle": "Ataque automatizado em velocidade de IA em 31 de dezembro atingiu a região americana, poupando bancos europeus e instalações próprias.",
+  "shift": {
+    "trigger": {
+      "headline": "Ataque automatizado de duas horas atinge ThingsBoard Cloud EUA",
+      "detail": "Entre 17:00 e 19:18 UTC de 31 de dezembro, milhares de comandos extraíram o Secrets Storage junto das chaves de proteção."
+    },
+    "commoditized": {
+      "headline": "Guardar segredos cifrados ao lado das chaves de decifragem",
+      "detail": "Quando o invasor leva os dados e as chaves juntos, trocar credenciais apenas dentro da plataforma não protege nada."
+    },
+    "newValue": {
+      "headline": "Revogação na origem e revisão dos históricos de IA",
+      "detail": "Equipes de IoT nos EUA devem revogar tokens da AWS, GitHub e dispositivos no provedor original e checar chats."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A ThingsBoard divulgou em 1º de janeiro que um invasor comprometeu sua nuvem nos EUA (`thingsboard.cloud`) na véspera de Ano Novo. No [comunicado oficial](https://thingsboard.io/blog/thingsboard-cloud-security-incident/), o CEO Andrii Shvaika apontou que a velocidade de milhares de comandos indica uso de IA.",
+      "Os invasores levaram dados do Secrets Storage junto às chaves de criptografia, credenciais de dispositivos e conversas do assistente de IA. A região europeia (`eu.thingsboard.cloud`) e servidores próprios não tiveram dados de clientes extraídos."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "A equipe detectou a invasão por volta das 17:00 UTC de 31 de dezembro e bloqueou o último acesso às 19:18 UTC. Nessa janela, o invasor obteve leitura no banco americano, expondo nomes, e-mails, hashes bcrypt, configurações de 2FA e chaves de API.",
+      "Como as chaves que protegiam o Secrets Storage também foram levadas, qualquer token da AWS, GitHub, e-mail ou SMS ali salvo deve ser tratado como exposto. A ThingsBoard trocou suas chaves internas, mas cabe ao cliente revogar cada segredo diretamente nos serviços externos."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Imediatamente",
+        "title": "Revogue na origem todos os segredos de contas nos EUA",
+        "detail": "Gere novos tokens na AWS, GitHub, e-mail e dispositivos primeiro no provedor externo, revogue os antigos e só depois atualize na ThingsBoard."
+      },
+      {
+        "timeframe": "Esta semana",
+        "title": "Redefina 2FA, senhas e audite registros do assistente de IA",
+        "detail": "Reconfigure o aplicativo autenticador e códigos de backup, troque senhas reutilizadas e revise logs desde 31 de dezembro."
+      }
+    ],
+    "watchOut": "Alterar um segredo só na ThingsBoard deixa a chave roubada ativa na AWS ou no GitHub; usuários da UE receberam um alerta prévio antes de a empresa descartar vazamento na Europa."
+  },
+  "mentalModel": "Invasões automatizadas punem chaves guardadas junto aos dados; sempre revogue integrações vazadas direto no provedor de origem.",
+  "sources": [
+    {
+      "name": "Shvaika, A. (2027, January 1). ThingsBoard Cloud security incident: What happened and what to do. ThingsBoard Blog.",
+      "type": "Comunicado Oficial de Segurança",
+      "url": "https://thingsboard.io/blog/thingsboard-cloud-security-incident/"
+    }
+  ]
+}

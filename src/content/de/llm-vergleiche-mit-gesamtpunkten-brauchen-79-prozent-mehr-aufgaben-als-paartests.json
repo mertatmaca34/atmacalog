@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-040",
+  "translationKey": "paired-llm-evaluation-power-limits-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "SWE-bench Verified"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "de",
+  "slug": "llm-vergleiche-mit-gesamtpunkten-brauchen-79-prozent-mehr-aufgaben-als-paartests",
+  "gundemTitle": "zwei-werte-llm-vergleiche brauchen 79 prozent mehr aufgaben als paarweise zaehlung",
+  "title": "LLM-Vergleiche über Gesamtwerte brauchen 79 % mehr Aufgaben als paarweise Tests",
+  "subtitle": "Wer Modelle nur per Gesamtergebnis vergleicht, verschenkt Fall-Unterschiede und benötigt mindestens 287 statt 160 Aufgaben für dieselbe Teststärke.",
+  "shift": {
+    "trigger": {
+      "headline": "Endliche Stichproben-Schranke für Zwei-Werte-Tests bewiesen",
+      "detail": "Über 74 SWE-bench-Verified-Paare braucht ein reiner Summenvergleich mindestens 287 Aufgaben für die Stärke eines 160-Aufgaben-Paartests."
+    },
+    "commoditized": {
+      "headline": "Sieger allein anhand zweier Gesamt-Prozentsätze küren",
+      "detail": "Summenwerte verbergen, wie oft genau ein Modell je Aufgabe löst, wodurch selbst auf großen Benchmarks eine Power-Lücke bleibt."
+    },
+    "newValue": {
+      "headline": "Eine paarweise Abweichungszahl je Modellvergleich angeben",
+      "detail": "Aufgabenbezogene Sieg-Niederlage-Differenzen neben Gesamtzahlen ermöglichen belastbare Entscheidungen bei kleineren Testsets."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Entwicklungsteams küren neue Sprachmodelle oft anhand zweier Gesamtquoten auf derselben Stichprobe. Eine [neue Statistikstudie](https://arxiv.org/abs/2612.50984v1) beweist, dass das Weglassen der Einzel-Abweichungen die Chance schmälert, den echten Sieger zu erkennen.",
+      "Über 74 nicht unentschiedene Paare in SWE-bench Verified waren mit bloßen Gesamtwerten mindestens 287 Aufgaben nötig, um die Teststärke eines paarweisen 160-Aufgaben-Verfahrens zu erreichen."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Die Autoren leiten eine exakte Obergrenze für jeden Test her, der nur zwei Erfolgsummen nutzt und Fehlalarme je Richtung auf 2,5 % begrenzt. Unter lokalen Alternativen verschwindet dieser Nachteil gegenüber Paartests selbst bei wachsendem Benchmark nicht.",
+      "In drei öffentlichen Evaluationsarchiven übertraf der exakte McNemar-Test diese Zwei-Summen-Grenze im Mittel. Eine einzige dokumentierte Abweichungszahl pro Modellpaar erlaubt paarweise Signifikanzprüfungen ohne zusätzliche Inferenzläufe."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Diese Woche",
+        "title": "Aufgabenbezogene Abweichungen in internen Evals mitloggen",
+        "detail": "Protokollieren Sie neben Gesamtraten auch, wie oft nur Modell A statt Modell B eine Aufgabe bestand."
+      },
+      {
+        "timeframe": "Diesen Monat",
+        "title": "Modell-Gates auf McNemar- oder Mono-Paartests umstellen",
+        "detail": "Senken Sie Prüfkosten durch paarweise Signifikanztests auf rund 160 gemeinsamen Aufgaben statt größerer Sets."
+      }
+    ],
+    "watchOut": "Paarweise Abweichungstests setzen voraus, dass beide Kandidaten exakt auf derselben Aufgabenmenge ausgewertet wurden."
+  },
+  "mentalModel": "Gesamtscores verdecken Einzelergebnisse je Aufgabe; eine einzige Abweichungszahl senkt die nötige Testgröße spürbar.",
+  "sources": [
+    {
+      "name": "Zhang, H., Wu, X., & Meng, H. (2026, December 31). Before declaring a winner in LLM evaluation: The power limits of two aggregate scores. arXiv.",
+      "type": "Statistik-Preprint zur Modellevaluation",
+      "url": "https://arxiv.org/abs/2612.50984v1"
+    }
+  ]
+}

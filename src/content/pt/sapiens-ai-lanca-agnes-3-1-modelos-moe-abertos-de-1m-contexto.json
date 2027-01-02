@@ -1,0 +1,107 @@
+{
+  "id": "SIG-2027-038",
+  "translationKey": "sapiens-ai-agnes-3-1-pro-flash-moe-release-2026",
+  "editorId": "mert-models",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [
+    "design"
+  ],
+  "signalStrength": "emerging",
+  "importanceScore": 80,
+  "sourcePlatforms": [
+    "Sapiens AI",
+    "Hugging Face"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "sapiens-ai-lanca-agnes-3-1-modelos-moe-abertos-de-1m-contexto",
+  "gundemTitle": "sapiens ai lanca agnes 3.1 pro e flash abertos com 1m de contexto e tabelas na ram",
+  "title": "Sapiens AI lança Agnes 3.1: modelos MoE abertos de 1M de contexto com tabelas na RAM",
+  "subtitle": "Agnes 3.1 Pro e Flash sob Apache 2.0 combinam camadas em loop e tabelas n-gram na memória principal para agentes multimodais com poucos pesos ativos.",
+  "verdict": {
+    "score": "Pending AA Index",
+    "label": "Benchmarks Internos MoE",
+    "summary": "A Sapiens AI relata 79,6 no DeepSWE 1.1 e 64,44 no OfficeQA Pro v2 para o Agnes 3.1 Pro com 8,3B ativos, aguardando validação no AA Index.",
+    "comparisons": [
+      {
+        "metric": "Ativos / Tabela RAM",
+        "candidate": "8,3B Pro · 4,4B Flash",
+        "baseline": "51B / 20B n-gram na RAM"
+      },
+      {
+        "metric": "DeepSWE 1.1",
+        "candidate": "79,6 Pro · 73,45 Flash",
+        "baseline": "75,5 Kimi K3.1 · 74,2 Opus 5.5"
+      },
+      {
+        "metric": "OfficeQA Pro v2",
+        "candidate": "64,44 (Agnes 3.1 Pro)",
+        "baseline": "64,4 Kimi K3.1 · 62,2 Opus 5.5"
+      },
+      {
+        "metric": "Terminal-Bench 4.1",
+        "candidate": "50,8 Pro · 27,87 Flash",
+        "baseline": "68,2 Kimi K3.1 · 66,4 Opus 5.5"
+      }
+    ]
+  },
+  "shift": {
+    "trigger": {
+      "headline": "Agnes 3.1 Pro e Flash chegam ao Hugging Face em 31 de dezembro",
+      "detail": "Os dois modelos suportam contexto de 1M de tokens, imagem e vídeo e inferência vLLM com tabelas n-gram na CPU."
+    },
+    "commoditized": {
+      "headline": "Manter toda tabela de embeddings dentro da VRAM de GPU",
+      "detail": "Mover 20B a 51B parâmetros n-gram para a RAM do host permite rodar o Flash em duas GPUs de 80 GB com 41 GB de RAM."
+    },
+    "newValue": {
+      "headline": "Pesos MoE com profundidade em loop para código e cenas 3D",
+      "detail": "Equipes ganham o Flash em Apache 2.0 para dois nós de GPU enquanto avaliam a licença própria do Pro e seus 345 GB de VRAM."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "A Sapiens AI liberou em 31 de dezembro os pesos abertos de [Agnes 3.1 Pro](https://huggingface.co/Agnes-AI/Agnes-3.1-Pro) e [Agnes 3.1 Flash](https://huggingface.co/Agnes-AI/Agnes-3.1-Flash), com plugins Transformers e vLLM para agentes multimodais de 1M de contexto. Ambos unem atenção linear Gated DeltaNet, atenção esparsa e camadas em loop.",
+      "Ao mover tabelas n-gram de 20B a 51B para a RAM do servidor, o Flash em Apache 2.0 ativa só 4,4B pesos por token em ~84 GB de VRAM. O Pro declara 79,6 no DeepSWE 1.1, mas marca 50,8 no Terminal-Bench 4.1 antes de auditoria independente."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "O Agnes 3.1 Pro (~147B totais e 8,3B ativos em 512 especialistas top-10) mira código, escritório e criação iterativa de cenas 3D, pedindo ~345 GB de VRAM e ~100 GB de RAM. O Flash (~42B totais e 4,4B ativos) inclui predição multitoken de 0,9B e cabe em duas GPUs de 80 GB.",
+      "Os números vêm de avaliações internas diante de placares externos com configurações distintas. No Terminal-Bench 4.1 (50,8) e HLE-Diamond (40,7), o Pro fica atrás do Kimi K3.1 Pro e do Claude Opus 5.5, além de usar licença própria em vez da Apache 2.0 do Flash."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Teste o Agnes 3.1 Flash em nós vLLM de duas GPUs",
+        "detail": "Avalie o Flash (Apache 2.0) em tarefas de código e documentos longos, reservando 41 GB de RAM livre para sua tabela n-gram."
+      },
+      {
+        "timeframe": "Antes da produção",
+        "title": "Revise a licença do Pro e o código remoto customizado",
+        "detail": "Os dois checkpoints exigem `trust_remote_code` e plugin próprio no vLLM; audite os carregadores Python e a licença do Pro antes de implantar."
+      }
+    ],
+    "watchOut": "As notas em DeepSWE 1.1 e OfficeQA Pro v2 vêm do ambiente próprio da Sapiens AI e ainda não há pontuação independente no Artificial Analysis."
+  },
+  "mentalModel": "O Agnes 3.1 troca RAM do servidor por contexto local de 1M de tokens, mas ainda depende de testes independentes.",
+  "sources": [
+    {
+      "name": "Sapiens AI. (2026, December 31). Agnes 3.1 Pro model card and benchmarks. Hugging Face.",
+      "type": "Lançamento Oficial de Modelo",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro"
+    },
+    {
+      "name": "Sapiens AI. (2026, December 31). Agnes 3.1 Flash model card and benchmarks. Hugging Face.",
+      "type": "Lançamento Oficial Open-Weight",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash"
+    }
+  ]
+}

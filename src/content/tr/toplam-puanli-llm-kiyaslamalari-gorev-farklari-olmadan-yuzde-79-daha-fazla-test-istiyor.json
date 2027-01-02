@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-040",
+  "translationKey": "paired-llm-evaluation-power-limits-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "SWE-bench Verified"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "toplam-puanli-llm-kiyaslamalari-gorev-farklari-olmadan-yuzde-79-daha-fazla-test-istiyor",
+  "gundemTitle": "iki toplam puanla llm kiyaslamak eslestirilmis teste gore yuzde 79 daha fazla gorev istiyor",
+  "title": "İki toplam puanla model kıyaslamak, eşleştirilmiş teste göre %79 daha fazla görev gerektiriyor",
+  "subtitle": "Modelleri yalnızca genel başarı yüzdesiyle ölçmek hangi görevde tek modelin geçtiğini gizlediği için 160 görevlik istatistiksel güce 287 görevde ulaşılabiliyor.",
+  "shift": {
+    "trigger": {
+      "headline": "İki puanlı kıyaslamanın istatistiksel güç sınırı kanıtlandı",
+      "detail": "74 SWE-bench Verified çiftinde, 160 görevlik eşleştirilmiş Mono testinin gücünü yakalamak için yalnızca toplam puanlarla en az 287 görev gerekti."
+    },
+    "commoditized": {
+      "headline": "İki genel başarı yüzdesine bakarak kazanan model seçmek",
+      "detail": "Toplam başarı sayıları, aynı soruda yalnızca bir modelin doğru çözdüğü ayrışma bilgisini attığı için test büyüdükçe bile güç kaybı kalıyor."
+    },
+    "newValue": {
+      "headline": "Planlanan her model çiftinde ayrışma sayısını paylaşmak",
+      "detail": "Toplam skorun yanına görev bazlı kazanan-kaybeden farkını eklemek, ek çıkarım maliyeti olmadan daha küçük test kümelerinde net karar veriyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Mühendislik ekipleri yeni bir dil modelini seçerken genellikle aynı kıyaslama kümesindeki iki genel başarı yüzdesini karşılaştırıyor. [Yeni bir istatistik çalışması](https://arxiv.org/abs/2612.50984v1), aynı görevde yalnızca bir modelin başarılı olduğu ayrışma sayılarını gizlemenin gerçek kazananı bulma olasılığını düşürdüğünü kanıtladı.",
+      "Araştırmacılar SWE-bench Verified üzerindeki 74 model çiftini inceledi ve yalnızca toplam puanlarla 160 görevlik eşleştirilmiş testin gücüne erişmek için en az 287 görev gerektiğini buldu."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Yazarlar yanlış kazanan ilan etme riskini her iki yönde %2,5 düzeyinde tutan herhangi bir iki puanlı test için kesin güç üst sınırı çıkardı. Sonuçlar, örneklem büyüdüğünde bile eşleştirilmiş test ile yalnızca toplam puana dayalı test arasındaki güç açığının kapanmadığını gösteriyor.",
+      "Üç ayrı açık değerlendirme arşivinde klasik McNemar testi bu iki puanlı tavanı ortalama güçte geride bıraktı. Ekipler her model çifti için tek bir ayrışma sayısı raporlayarak ek model çalıştırması yapmadan eşleştirilmiş sınamaya geçebiliyor."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu hafta",
+        "title": "İç model testlerinde görev bazlı ayrışma sayılarını kaydedin",
+        "detail": "Yalnızca toplam başarı yüzdesi yerine A modelinin geçip B'nin kaldığı görev sayısını ayrı tutun."
+      },
+      {
+        "timeframe": "Bu ay",
+        "title": "Model seçim kapılarını McNemar veya Mono testine geçirin",
+        "detail": "Örneklem büyütüp çıkarım faturasını artırmak yerine ~160 ortak görev üzerinden eşleştirilmiş anlamlılık hesabı yapın."
+      }
+    ],
+    "watchOut": "Eşleştirilmiş ayrışma testleri, aday modellerin farklı alt kümeler yerine birebir aynı görev setinde çalıştırılmasını gerektirir."
+  },
+  "mentalModel": "Genel başarı puanları görev bazlı farkları gizler; tek bir ayrışma sayısını tutmak doğru modeli seçmek için gereken test sayısını düşürür.",
+  "sources": [
+    {
+      "name": "Zhang, H., Wu, X., & Meng, H. (2026, December 31). Before declaring a winner in LLM evaluation: The power limits of two aggregate scores. arXiv.",
+      "type": "İstatistiksel Değerlendirme Ön Baskısı",
+      "url": "https://arxiv.org/abs/2612.50984v1"
+    }
+  ]
+}

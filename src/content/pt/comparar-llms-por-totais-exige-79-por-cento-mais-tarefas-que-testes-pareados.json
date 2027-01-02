@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-040",
+  "translationKey": "paired-llm-evaluation-power-limits-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "SWE-bench Verified"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "pt",
+  "slug": "comparar-llms-por-totais-exige-79-por-cento-mais-tarefas-que-testes-pareados",
+  "gundemTitle": "comparar llms so por totais exige 79 % mais tarefas do que contagem pareada",
+  "title": "Comparar LLMs apenas por totais exige 79% mais tarefas do que a contagem pareada",
+  "subtitle": "Avaliar modelos só por porcentagens agregadas esconde discordâncias por tarefa e obriga a usar ao menos 287 casos para igualar o poder de 160.",
+  "shift": {
+    "trigger": {
+      "headline": "Prova estatística limita testes baseados em dois totais",
+      "detail": "Em 74 pares do SWE-bench Verified sem empate, igualar o poder de um teste pareado Mono de 160 tarefas exige ao menos 287 tarefas só com totais."
+    },
+    "commoditized": {
+      "headline": "Declarar vencedor olhando apenas duas taxas globais de acerto",
+      "detail": "Totais agregados descartam quantas vezes apenas um modelo acerta na mesma tarefa, mantendo um déficit de poder estatístico."
+    },
+    "newValue": {
+      "headline": "Registrar uma contagem de discordância pareada por comparação",
+      "detail": "Guardar vitórias e derrotas por tarefa junto aos totais permite decidir com rigor em conjuntos menores e mais baratos."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Equipes costumam escolher um modelo vencedor comparando duas porcentagens globais num mesmo recorte de testes. Um [novo estudo estatístico](https://arxiv.org/abs/2612.50984v1) prova que omitir quantas vezes só um modelo acerta reduz a chance de achar o vencedor real.",
+      "Em 74 pares sem empate do SWE-bench Verified, atingir o poder médio de um teste pareado Mono de 160 tarefas exigiu ao menos 287 tarefas usando apenas totais."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Os autores provam um limite superior exato para qualquer teste apoiado em apenas dois totais, controlando falsos positivos em 2,5% por direção. Sob alternativas locais, a desvantagem diante de testes pareados persiste mesmo quando o benchmark cresce.",
+      "Em três arquivos públicos, o teste exato de McNemar superou em média esse teto de dois escores. Divulgar apenas uma contagem de discordâncias por par planejado libera testes pareados sem rodar novas inferências."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Esta semana",
+        "title": "Salve discordâncias por tarefa em avaliações internas",
+        "detail": "Registre em quantas tarefas só o modelo A passou enquanto o B falhou, e vice-versa, além da taxa global."
+      },
+      {
+        "timeframe": "Este mês",
+        "title": "Adote testes pareados McNemar ou Mono na seleção de modelos",
+        "detail": "Reduza custos de inferência checando significância estatística pareada em ~160 tarefas compartilhadas em vez de ampliar o lote."
+      }
+    ],
+    "watchOut": "Testes pareados de discordância exigem rodar os dois modelos exatamente sobre o mesmo subconjunto de tarefas."
+  },
+  "mentalModel": "Totais agregados escondem acertos e falhas individuais; registrar uma contagem de discordância reduz os testes para escolher vencedores.",
+  "sources": [
+    {
+      "name": "Zhang, H., Wu, X., & Meng, H. (2026, December 31). Before declaring a winner in LLM evaluation: The power limits of two aggregate scores. arXiv.",
+      "type": "Pré-Publicação de Avaliação Estatística",
+      "url": "https://arxiv.org/abs/2612.50984v1"
+    }
+  ]
+}

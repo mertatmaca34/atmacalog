@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-040",
+  "translationKey": "paired-llm-evaluation-power-limits-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 76,
+  "sourcePlatforms": [
+    "arXiv cs.AI",
+    "SWE-bench Verified"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "comparer-llm-par-scores-globaux-exige-79-pour-cent-de-taches-en-plus",
+  "gundemTitle": "comparer deux llm par scores globaux exige 79 % de taches en plus qu'un test apparié",
+  "title": "Comparer deux LLM par scores globaux exige 79 % de tâches en plus que le suivi apparié",
+  "subtitle": "Se limiter aux totaux de réussite masque les désaccords par tâche et oblige à tester au moins 287 cas pour égaler la puissance de 160 tâches appariées.",
+  "shift": {
+    "trigger": {
+      "headline": "Une borne prouve la perte de puissance des scores agrégés",
+      "detail": "Sur 74 paires SWE-bench Verified sans égalité, atteindre un test apparié Mono à 160 tâches demande au moins 287 tâches avec les seuls totaux."
+    },
+    "commoditized": {
+      "headline": "Désigner un vainqueur à partir de deux pourcentages globaux",
+      "detail": "Les totaux ignorent combien de fois un seul modèle réussit sur une même tâche, creusant un déficit statistique durable."
+    },
+    "newValue": {
+      "headline": "Publier un décompte de désaccords par paire comparée",
+      "detail": "Noter les écarts tâche par tâche avec les totaux permet de trancher avec rigueur statistique sur des jeux plus compacts."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Les équipes choisissent souvent un modèle en comparant deux taux globaux de réussite sur un même échantillon. Une [nouvelle étude statistique](https://arxiv.org/abs/2612.50984v1) prouve qu'ignorer le nombre de tâches où un seul modèle réussit réduit fortement la capacité à identifier le vrai gagnant.",
+      "Sur 74 paires non ex aequo de SWE-bench Verified, obtenir la puissance moyenne d'un test apparié Mono sur 160 tâches a nécessité au moins 287 tâches avec les seuls totaux."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les chercheurs établissent une borne supérieure exacte pour tout test fondé sur deux totaux, en limitant les fausses détections à 2,5 % par direction. Même lorsque la taille du benchmark augmente, un écart de puissance demeure face aux tests appariés.",
+      "Dans trois archives publiques, le test exact de McNemar dépasse en moyenne ce plafond à deux scores. Publier un simple compteur de désaccords par paire prévue autorise une analyse appariée sans relancer d'inférences."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Enregistrer les désaccords par tâche dans vos évaluations",
+        "detail": "Comptez combien de tâches le modèle A réussit quand B échoue, et inversement, en plus du score global."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Basculer la sélection de modèles vers McNemar ou Mono",
+        "detail": "Réduisez le coût des benchmarks en testant la significativité appariée sur ~160 tâches partagées plutôt que d'allonger les séries."
+      }
+    ],
+    "watchOut": "Les tests appariés exigent d'exécuter les deux modèles exactement sur le même sous-ensemble de tâches."
+  },
+  "mentalModel": "Les scores globaux cachent les écarts par tâche ; noter un seul compteur de désaccords réduit le nombre d'essais requis.",
+  "sources": [
+    {
+      "name": "Zhang, H., Wu, X., & Meng, H. (2026, December 31). Before declaring a winner in LLM evaluation: The power limits of two aggregate scores. arXiv.",
+      "type": "Prépublication d'Évaluation Statistique",
+      "url": "https://arxiv.org/abs/2612.50984v1"
+    }
+  ]
+}

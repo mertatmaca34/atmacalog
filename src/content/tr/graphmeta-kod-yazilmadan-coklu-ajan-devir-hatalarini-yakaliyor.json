@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-039",
+  "translationKey": "graphmeta-metamorphic-testing-agent-handoffs-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "GraphMetaBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "tr",
+  "slug": "graphmeta-kod-yazilmadan-coklu-ajan-devir-hatalarini-yakaliyor",
+  "gundemTitle": "graphmeta kod yazilmadan once coklu ajan devir hatalarini altmis kata yakin farkla yakaladi",
+  "title": "GraphMeta, çoklu ajan ekiplerindeki sessiz aktarım hatalarını daha kod yazılmadan yakalıyor",
+  "subtitle": "Ara şema ve modül devirlerini eşdeğer biçimde yeniden yazarak sınamak, aynı istemi tekrarlamaya göre altı kat fazla SQL hatasını önceden buldu.",
+  "shift": {
+    "trigger": {
+      "headline": "Kod öncesi ajan aktarımlarına metamorfik test uygulandı",
+      "detail": "GraphMeta, eşdeğer yeniden yazımlarda kaynak izini izleyerek MaDI-Bench'teki 152 SQL hatasının 51'ini önceden tahmin etti."
+    },
+    "commoditized": {
+      "headline": "Ajan çıktılarını doğrulamak için aynı istemi tekrar çalıştırmak",
+      "detail": "Birebir isim kontrolleri zararsız ad değişikliklerine takılırken istem tekrarı aynı sessiz eşleme hatasını üretmeye devam ediyor."
+    },
+    "newValue": {
+      "headline": "Kod üretimi öncesi kaynak koruyan devir denetimleri",
+      "detail": "Yeniden yazımlar arasındaki çelişkiler, %10 inceleme bütçesinde düzeltme sayısını 39,90'dan 142,75'e çıkararak erken uyarı üretiyor."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Çoklu ajan ekiplerinde planlayıcı roller kod yazmadan önce şema eşlemeleri ve modül tasarımları üretir; buradaki sessiz bir kayma sonraki tüm kodu bozar. Araştırmacılar birim testi olmayan bu aşama için [GraphMeta yöntemini](https://arxiv.org/abs/2612.51150v1) geliştirdi.",
+      "Yöntem, aynı ajana takma adları ve sırası değiştirilmiş eşdeğer ara girdiler verip çıktının aynı kaynağa bağlanıp bağlanmadığını ölçüyor. MaDI-Bench deneyinde tekrarlı istemler yalnızca sekiz SQL hatası yakalarken GraphMeta 152 hatanın 51'ini önceden buldu."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Kod öncesi ara belgelerde çalıştırılabilir test olmadığı için hatalı devirler kolayca gözden kaçıyor. Alan tamlığı kontrolleri yer değiştirmiş sütunları görmüyor, katı ad eşleştirmesi ise geçerli yeniden adlandırmalarda yanlış alarm veriyor.",
+      "GraphMeta metin adı yerine köken sürekliliğine bakıyor: Sıralama veya takma ad değişse bile her çıktının aynı kaynak sütuna veya Python modülüne ulaşması gerekiyor. GraphMetaBench testlerinde bu çelişkiler %10 inceleme düzeyinde 39,90 yerine 142,75 düzeltme sağladı ve doğrudan bağlantı kontrollerinden 46 fazla bozuk Python modülü buldu."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Bu hafta",
+        "title": "Devir doğrulamasında yalnızca istem tekrarına güvenmeyi bırakın",
+        "detail": "Planlayıcı ve kodlayıcı ajanlar arasına takma ad değiştirme ve sıra karıştırma denetimleri ekleyin."
+      },
+      {
+        "timeframe": "Bu ay",
+        "title": "Köken grafiği sapan ara çıktıları inceleme kuyruğuna alın",
+        "detail": "Eşdeğer yeniden yazımlarda farklı modüle veya sütuna bağlanan taslakları SQL ya da Python üretilmeden işaretleyin."
+      }
+    ],
+    "watchOut": "Bir ajan her eşdeğer yeniden yazımda aynı hatalı eşlemeyi tutarlı biçimde sürdürürse metamorfik kontrol o hatayı yakalayamaz."
+  },
+  "mentalModel": "Ajan devirlerini zararsız ad değişiklikleriyle yeniden sınamak, sessiz tasarım kaymalarını kod yazılmadan ortaya çıkarır.",
+  "sources": [
+    {
+      "name": "Huang, R., Wang, C., Wei, L., Liu, F., Wang, H., Wu, J., Zhang, T., Wu, Y., & Li, Y. (2026, December 31). Can we catch silent handoff failures in agent teams before code exists? A metamorphic testing approach. arXiv.",
+      "type": "Yazılım Mühendisliği Ön Baskı Çalışması",
+      "url": "https://arxiv.org/abs/2612.51150v1"
+    }
+  ]
+}

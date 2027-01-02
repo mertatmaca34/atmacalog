@@ -1,0 +1,73 @@
+{
+  "id": "SIG-2027-039",
+  "translationKey": "graphmeta-metamorphic-testing-agent-handoffs-2026",
+  "editorId": "kaan-eng",
+  "publishedAt": "2026-12-31",
+  "readTimeMinutes": 2,
+  "profession": "software",
+  "secondaryProfessions": [],
+  "signalStrength": "emerging",
+  "importanceScore": 77,
+  "sourcePlatforms": [
+    "arXiv cs.SE",
+    "GraphMetaBench"
+  ],
+  "stats": {
+    "likes": 0,
+    "comments": 0,
+    "saves": 0
+  },
+  "initialComments": [],
+  "lang": "fr",
+  "slug": "graphmeta-detecte-erreurs-silencieuses-de-transfert-entre-agents-avant-le-code",
+  "gundemTitle": "graphmeta detecte les erreurs silencieuses de transfert entre agents avant le code",
+  "title": "GraphMeta détecte les erreurs silencieuses de transfert entre agents avant même le code",
+  "subtitle": "Réécrire de manière équivalente les schémas et plans intermédiaires prédit six fois plus d'échecs SQL que la simple répétition des prompts.",
+  "shift": {
+    "trigger": {
+      "headline": "Des tests métamorphiques appliqués aux passages de relais pré-code",
+      "detail": "En suivant la provenance sous réécritures équivalentes, GraphMeta prédit 51 des 152 échecs SQL sur MaDI-Bench contre 8 par répétition."
+    },
+    "commoditized": {
+      "headline": "Répéter les prompts ou vérifier les noms exacts des champs",
+      "detail": "Le contrôle strict des noms rejette des alias valides tandis que relancer un prompt répète la même permutation silencieuse."
+    },
+    "newValue": {
+      "headline": "Vérification de provenance avant toute génération de code",
+      "detail": "Les écarts entre variantes triplent les corrections de 39,90 à 142,75 pour 10 % d'inspection manuelle."
+    }
+  },
+  "fieldPulse": {
+    "summary": [
+      "Dans les équipes multi-agents, les rôles se transmettent schémas et plans de modules avant d'écrire du code, créant un risque de corruption silencieuse sans tests unitaires. Des chercheurs proposent [GraphMeta](https://arxiv.org/abs/2612.51150v1), un cadre de test métamorphique pour ces passages de relais.",
+      "GraphMeta soumet au même agent des versions équivalentes aux alias et à l'ordre modifiés, et vérifie si chaque sortie garde la même origine. Sur MaDI-Bench, il anticipe 51 des 152 pannes SQL contre huit avec des prompts répétés."
+    ]
+  },
+  "deepDive": {
+    "analysis": [
+      "Les livrables intermédiaires manquent d'oracles exécutables entre conception et code. Les vérifications d'exhaustivité laissent passer des inversions de colonnes, les contrôles nominaux bloquent des renommages bénins et la réexécution du prompt reproduit l'erreur.",
+      "GraphMeta teste l'invariance de provenance : quels que soient l'ordre ou les alias, chaque sortie doit remonter à la même colonne source ou au même module Python. Sur GraphMetaBench, il porte les corrections à 142,75 contre 39,90 à 10 % d'inspection et trouve 46 modules Python défaillants de plus."
+    ],
+    "actionItems": [
+      {
+        "timeframe": "Cette semaine",
+        "title": "Cesser de valider les relais par simple relance de prompt",
+        "detail": "Ajoutez des permutations d'alias et d'ordre entre agents planificateurs et codeurs dans vos pipelines de schémas et modules."
+      },
+      {
+        "timeframe": "Ce mois-ci",
+        "title": "Router les divergences de provenance vers la revue humaine",
+        "detail": "Signalez tout artefact intermédiaire dont le graphe d'origine varie selon des réécritures équivalentes avant de générer du SQL ou du Python."
+      }
+    ],
+    "watchOut": "Le test métamorphique reste aveugle lorsqu'un agent reproduit exactement la même correspondance erronée sur toutes les variantes."
+  },
+  "mentalModel": "Tester si les transferts entre agents préservent l'origine sous des renommages neutres révèle les erreurs avant d'écrire du code.",
+  "sources": [
+    {
+      "name": "Huang, R., Wang, C., Wei, L., Liu, F., Wang, H., Wu, J., Zhang, T., Wu, Y., & Li, Y. (2026, December 31). Can we catch silent handoff failures in agent teams before code exists? A metamorphic testing approach. arXiv.",
+      "type": "Prépublication en Génie Logiciel",
+      "url": "https://arxiv.org/abs/2612.51150v1"
+    }
+  ]
+}
